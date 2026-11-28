@@ -1,12 +1,14 @@
 # STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-11-28 00:30 (full wake, woken by an ALERT; no job ran, nothing launched).
+Last wake: 2026-11-29 00:30 (bookkeeping wake, woken by an ALERT; no job ran, nothing launched).
 NEXT: `waiting-owner` — the final checkpoint is in BLOCKED.md (close now, or fund one repeat of arm U).
 Question: where do long inputs lose accuracy (eval, training data, length, `<MEM>` reading, positions, long-chunk
 training)? Diagnosis only: inference probes and CPU audits, no training.
 
 ## This wake
-- ALERT (00:08) "crontab has no 'campaign tick' line — the loop is not armed": the same false alarm as on 2026-11-27
+- ALERT (2026-11-29 00:17) "crontab has no 'campaign tick' line": same false alarm for the third time (tick sensor
+  `cron=6`, 46 identical ticks since). Gripe e8d30dc9 +1, ALERT deleted, nothing else changed. Earlier wake (11-28):
+  ALERT (00:08) "crontab has no 'campaign tick' line — the loop is not armed": the same false alarm as on 2026-11-27
   (known_issues.md row "ALERT crontab has no tick line"). The 00:30 tick's sensor reads `cron=6`, and that tick
   launched this wake. +1 on gripe e8d30dc9 (entry c0daa64a). The guard refuses any crontab read (hard rule 3), so
   I did not check it myself. ALERT file deleted.
