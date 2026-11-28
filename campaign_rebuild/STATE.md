@@ -1,8 +1,9 @@
 # STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-11-27 01:30 (woken: ALERT "expmon daemon not running"). The daemon job had reached its 15-day wall
-(TIMEOUT 01:00) and the tick had already resubmitted it (RUNNING 01:30, homer-020): ALERT deleted, known_issues row
-added, gripe 7e8d2f8c +1. Nothing launched, no code edited. Previous science wake: 2026-11-25 23:00 (HEAD ca348f9).
+Last wake: 2026-11-29 01:30 (heartbeat, light model). Nothing running, nothing launched, no code edited; still waiting
+on the owner's answer in BLOCKED.md. The verifier's only note (finetune half of the pre-arm proof) stays `provisional:`
+below, as it should. Earlier: 2026-11-27 01:30 the daemon hit its 15-day wall and the tick resubmitted it (193847 RUNNING);
+last science wake 2026-11-25 23:00 (HEAD ca348f9).
 
 Efficiency line ("99 % waiting for the owner"): does not apply as a fix here. The law makes this wait: a feasibility-gate
 FAIL stops the campaign before training until the owner answers. The recommended answer (A) relaxes the law's R2 bar, so the
