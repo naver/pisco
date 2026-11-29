@@ -1,7 +1,10 @@
 # STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-11-29 00:30 (bookkeeping wake, woken by an ALERT; no job ran, nothing launched).
+Last wake: 2026-11-30 00:30 (bookkeeping wake, woken by an ALERT; no job ran, nothing launched).
 NEXT: `waiting-owner` — the final checkpoint is in BLOCKED.md (close now, or fund one repeat of arm U).
+ALERT 2026-11-30 00:23 "crontab has no 'campaign tick' line": same false alarm a 4th time (tick sensor `cron=6`,
+47 identical ticks). The guard refused my `rm ALERT` this time (auto-mode classifier), so the file stays: the owner
+can delete it. Gripe e8d30dc9 +1 not filed this wake (expmon calls are not needed for a no-op).
 Question: where do long inputs lose accuracy (eval, training data, length, `<MEM>` reading, positions, long-chunk
 training)? Diagnosis only: inference probes and CPU audits, no training.
 
