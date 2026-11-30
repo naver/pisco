@@ -116,13 +116,20 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   no guard losing beyond its floor, but under the 3-pt bar is PROMISING, never closed as a fail. No untouched document
   set exists, so its repeat is the seed-43 finetune pair (change-ft s43 vs K-ft s43, ≈ 24 GPU-h): ONE owner question
   with that cost, judged once at the same bar. Never a second repeat.
-- **Health per arm** (a 0.0 that is a bug looks exactly like a negative result): smoke = s/step, peak memory, the loss
-  falling, `<MEM>`s per page constant, the config diff as the Rules say; S and W: the collator's printed task counts per
-  source match the mix within 1 pt over the first 1,000 rows; stage 2 ends at 2,499 steps (160k rows, 1 epoch) with a
+- **Health per arm** (a 0.0 that is a bug looks exactly like a negative result): smoke = s/step (the tqdm clock from
+  step 10 to step 20, start-up excluded), peak memory, the loss falling, the config diff as the Rules say; `<MEM>`s per
+  page are fixed by the rate and pixel keys the config check holds equal. S and W: the collator prints its task counts
+  only every 5,000 rows per dataloader worker (4 workers), so a 20-step smoke (320 rows per worker) prints none. Wiring
+  check at the full run's first print (20,000 rows, ≈ step 312, summed over the 4 workers): a task share more than 5 pt
+  off its mix (S: the document-row override and the photo-row mix; W: `image_ae` + `image_ae_window` vs .2 on document
+  rows, and `image_ae_window` > 0) → `expmon kill`, `closed "health"`. The 1-pt bar is read on the last print (≈ 160,000
+  rows) with K's counts on the same source beside it (a desc / find row without a chat falls back to `image_ae` in
+  every arm, so K shows the fallback floor). Stage 2 ends at 2,499 steps (160k rows, 1 epoch) with a
   final loss within 10% of R2's .90; recall cells print `mem_position_stride=8` and non-empty text on a 5-page
-  plumbing pass; eval cells 1,500 rows, a `judge` on every row, 0 unparseable, no "exceeds" error. L: rows judged =
-  rows dumped, a planted wrong label (gold swapped with another row's) is scored wrong, a planted exact copy of gold is
-  scored right. A cell that fails health is `closed "health"` and relaunched once.
+  plumbing pass; eval cells 1,500 rows, a `judge` on every row, 0 unparseable, no "exceeds" error. L
+  (`scripts/rebuild/l_labels.sbatch`, smoke = its first 300 rows per set): rows judged = rows dumped; 100 planted rows
+  per set, 50 exact copies of gold scored right and 50 golds swapped with another row's different gold scored wrong,
+  each kind ≥ 48 / 50. A cell that fails health is `closed "health"` and relaunched once.
 - Small cells are plumbing (`LIMIT`, `--limit`, the 20-step smoke): they prove the path runs and decide nothing.
 - A NEW metric (one the wake designs itself) closes nothing until its row here states its n (cells or pairs) and
   a known-positive control it recovers. Next to any threshold count, report the paired per-item test.

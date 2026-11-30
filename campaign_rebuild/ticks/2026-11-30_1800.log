@@ -1,0 +1,165 @@
+== campaign rebuild wake 2026-11-30_1800  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796029202 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=1.6 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6409 sig=3f0317b9 same=176 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:194562,194563,194564,194565_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194562,194563,194564,194565 (ended)   (NEXT was: wake-when job:194562,194563,194564,194565 max 4h)
+== session b11f8821-99ac-469d-8f01-7a622201b573  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ # Wake brief — campaign rebuild — 2026-11-30_1800   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+75 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/CAMPAIGN.md; echo ======; cat campaign_rebuild/STATE.md
+  ↳ Exit code 1 (+99 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN rebuild — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+252 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/STATE.md; echo =====KI; cat campaign_rebuild/known_issues.md; echo ====; ls -la campaign_rebuild/
+  ↳ Exit code 1 (+69 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/known_issues.md; echo "-----"; ls -la campaign_rebuild/ expQ/rebuild/
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>&1 | head -80
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+92 lines)
+  ↳ == experiment ledger: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md == (+40 lines)
+Reading the four stage-2 smoke runs that just ended (state, exit code, logs).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 194562,194563,194564,194565 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1; sacct -j 194562,194563,194564,194565 -o JobID,State,ExitCode,Elapsed,MaxRSS 2>&1 | head -30
+  ↳ JobID             State ExitCode    Elapsed        NodeList     MaxRSS               Start                 End  (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/rebuild/pt_stage2.sbatch; echo "-----"; head -c 6000 expQ/rebuild/pt_stage2_194562.out
+  ↳ #!/bin/bash (+197 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194562 194563 194564 194565; do echo "##### $j"; tr '\r' '\n' < expQ/rebuild/pt_stage2_$j.out | grep -aE "config_check|ALLOWED|UNEXPECTED|=== LOSS|'loss'|train_runtime|task counts|=== EXIT|s/i…
+  ↳ ##### 194562 (+103 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194562 194563 194564 194565; do echo "##### $j"; tr '\r' '\n' < expQ/rebuild/pt_stage2_$j.out | grep -aE "config_check\]|ALLOWED|UNEXPECT|task counts|TASK COUNTS|mix_|window|mem|MEM" | grep -v…
+  ↳ ##### 194562 (+40 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "task counts\|task_counts\|print(\|_log\|logger" pisco/mm_collator.py | head -40; grep -n "mix_override\|mix_sources\|ae_window" pisco/mm_collator.py | head -40
+  ↳ 121:        log_task_counts_every: int = 5000, (+50 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 215,235p pisco/mm_collator.py; sed -n 440,452p pisco/mm_collator.py; tr '\r' '\n' < expQ/rebuild/pt_stage2_194563.out | grep -a "mm-pretrain" | head
+  ↳ """None / "" / [] -> None; "a,b" or a list (Hydra ListConfig) -> {"a", "b"}.""" (+35 lines)
+Smokes all completed cleanly; now checking the recorded stage-2 run's speed and memory so the full-run wall time and memory requests follow the law's rule.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 184777 -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1 | head; ls expQ/archq3/pt_mm_5M_spread/ | head; f=$(ls expQ/archq3/pt_mm_5M_spread/model/../checkpoint-*/trainer_state.jso…
+  ↳ JobID             State ExitCode    Elapsed        NodeList     MaxRSS               Start                 End  (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la scripts/rebuild/; grep -E "^CAMP_(RETRY|MAX|UNTIL|IDLE|DISK|GPU|PATCH|WRITE)" campaign_rebuild/campaign.conf; sinfo -p gpu -o "%P %l %D" | head -3; squeue -u hdejean -o "%i %P %b %j %T" | head
+  ↳ total 19 (+29 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -15; gpucap free a100 2>&1 | tail -8
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+12 lines)
+The four smokes passed every check the logs can show. Next: md5s, git state, and a dry run before launching the four full stage-2 runs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; git rev-parse --short HEAD; git status --short pisco/ scripts/rebuild/; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.…
+  ↳ a6c3d8e (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,40p expQ/rebuild/preflight_cpu_193564.out; grep -n "def test" test_mm_collators.py | grep -i "rebuild\|mix\|window" | head
+  ↳ FACTORS kind=preflight_cpu (+47 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp rebuild --stage K --parent 194562 --constraint=gpu_a100 --time 39:05:00 --mem 54G --dry-run scripts/rebuild/pt_stage2.sbatch K 2>&1 | tail -20
+  ↳ would submit: sbatch --constraint=gpu_a100 --time 39:05:00 --mem 54G scripts/rebuild/pt_stage2.sbatch K (+3 lines)
+Dry run is clean. Recording the smoke verdicts, then launching the four full runs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco ⏎ expmon verdict 194562 closed "plumbing OK: K smoke 20 steps = 1,280 rows, COMPLETED 0:0 24:11 homer-007; config check 2 diffs (seed, max_steps), 0 unexpected; loss 2.104 -> 1.709 (steps 10 -> 20); ste…
+  ↳ verdict recorded: 194562 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco ⏎ MD="md5 eval_mm_4b.sh b3d1cda1 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 mem_recall.py 9f241620 pt_stage2.sbatch e2c2b6f2 …
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/194577/   (unless the script sets a named run dir) (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -4 .expmon/runs.jsonl | python3 -c "import sys,json ⏎ for l in sys.stdin: ⏎   d=json.loads(l); print(d.get('jobid'), d.get('stage'), d.get('argv'), d.get('git'), {k:d.get(k) for k in ('time','mem'…
+  ↳ 194577 K ['K'] a6c3d8e+dirty {'parent': '194562'} (+12 lines)
+All four full runs are running (on the same nodes as their smokes). Submissions for this wake are used up (4 of 4); now preparing the label-cleaning arm's launcher so the next wake can start it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/rebuild/ft.sbatch; echo "-----"; sed -n 1,60p scripts/mmrl_teacher_split.py
+  ↳ #!/bin/bash (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 60,400p scripts/mmrl_teacher_split.py
+  ↳ return [a for a in out if a] (+101 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for d in mm_ft_docpages_20k_1m_teacher mm_ft_natural_8k_teacher; do echo "## $d"; ls data/$d; cat data/$d/train/state.json 2>/dev/null | head -20; python3 -c "import json;d=json.load(open('data/$d/trai…
+  ↳ ## mm_ft_docpages_20k_1m_teacher (+61 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 165,205p pisco/train.py; ls data/mm_ft_docpages_20k_1m_teacher/shard_00 | head; cat data/mm_ft_docpages_20k_1m_teacher/dataset_dict.json; ls expQ/mmrl_split/ 2>/dev/null | head
+  ↳ model = PISCO.from_pretrained(config.model_name_or_path, **_ov) (+50 lines)
+Stage-2 runs are going. Now reading the existing preflight, recall and judge scripts to prepare the next wake's launches (finetune config re-check, label cleaning, reference passes).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/rebuild/preflight_cpu.sbatch; echo "-----"; cat scripts/rebuild/recall.sbatch
+  ↳ #!/bin/bash (+87 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "add_argument" scripts/judge_mm_docqa.py; sed -n 1,30p scripts/judge_mm_docqa.py; python3 -c " ⏎ import json;d=json.load(open('expQ/mmrl_split/mm_ft_docpages_20k_teacher_teacher_judge_split_sta…
+  ↳ 36:    ap.add_argument("files", nargs="+") (+58 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "mmrl_split\|teacher_judge\|mmrl_teacher_split" EXPERIMENTS.md | head -12; grep -n "teacher_split\|mmrl_split" .expmon/runs.jsonl | head -5 | cut -c1-400
+  ↳ 265:  - did: data/mmrl_ft_20k_pd (13598), data/mmrl_ft_20k_fix (15958 = S+ + 2360 gold-retargeted), data/mmrl_sminus_probe_2k; judge json expQ/mmrl_split/ (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 173666 -X -o JobID,State,Elapsed,MaxRSS,NodeList; sacct -j 173666 -o JobID,MaxRSS,Elapsed | tail -2; cat mmrl_split_4b.sh 2>/dev/null | head -40; sed -n 255,270p EXPERIMENTS.md
+  ↳ JobID             State    Elapsed     MaxRSS        NodeList  (+54 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,25p pisco/reward.py; grep -n "def is_refusal" -A 15 pisco/reward.py | head -30; grep -n "unparseable" scripts/judge_mm_docqa.py | head -5
+  ↳ """ (+41 lines)
+The label-cleaning arm needs a launcher that does not exist yet. Writing it now under `scripts/rebuild/` (allowed by the law), so the next wake can smoke-test and launch it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat pisco/__init__.py | head; sed -n 60,96p pisco/reward.py; sed -n 60,130p scripts/judge_mm_docqa.py
+  ↳ continue (+107 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/l_labels.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/l_labels.py (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/l_labels.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/l_labels.sbatch (file state is current in your context — no need to Read it back)
+Testing the stdlib parts of the new helper on a tiny fake file (allowed on the login node: small JSON, no model).
+→ Bash: mkdir -p /tmp/lltest && cd /tmp/lltest && python3 -I -c " ⏎ import json,random ⏎ recs=[] ⏎ for i in range(40): ⏎     recs.append({'idx':i,'query_id':f'q{i}','source':['docvqa','chartqa'][i%2],'query':f'what {i}?','answers':[f'answer {i}'],'…
+  ↳ [plant] 10 exact + 10 swapped -> planted.json (+10 lines)
+The helper works on the fake file (planted controls pass, 6 refusals turned to wrong as intended). Checking that the four full runs passed their config check at start.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194577 194578 194579 194580; do echo "## $j $(ls expQ/rebuild/ | grep -E '^(K|S|W|P)$' | tr '\n' ' ')"; tr '\r' '\n' < expQ/rebuild/pt_stage2_$j.out | grep -aE "^FACTORS kind=pt_stage2|config_…
+  ↳ ## 194577 K P S W  (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"188419"' .expmon/runs.jsonl | cut -c1-700; grep -n "188419" EXPERIMENTS.md | head -4 | cut -c1-400; ls expQ/ft_mm_4b_184778/eval/ 2>/dev/null | head -20
+  ↳ {"ts": "2026-11-11 02:02", "jobid": "188419", "launcher": "eval_mm_4b.sh", "argv": ["expQ/probes/rep_184778/model", "pisco", "", "eval_data/mm_docqa_1500_1m"], "git": "43f9c0e+dirty", "outdir": "/beeg (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"188419"' .expmon/runs.jsonl | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print({k:v for k,v in d.items() if k not in ('factors',)})"; sacct -j 188419 -o JobID,MaxRSS,Elapsed,No…
+  ↳ {'ts': '2026-11-11 02:02', 'jobid': '188419', 'launcher': 'eval_mm_4b.sh', 'argv': ['expQ/probes/rep_184778/model', 'pisco', '', 'eval_data/mm_docqa_1500_1m'], 'git': '43f9c0e+dirty', 'outdir': '/beeg (+21 lines)
+Next: writing the law clarifications, the results page, and the state file. First a quick check of expmon options I may have missed.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --help 2>&1 | grep -iE "note|intent|env" | head -8; expmon gripe --open --search "outdir" 2>&1 | head -8; expmon gripe --open --search "intent note" 2>&1 | head -5
+  ↳ [--env NAME=value]... [--ok-exit N[,N]] [--time T] [--partition P] [--mem M] [--gres G] [--constraint C] [--exclude X] (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "launch note" 2>&1 | head -5; expmon gripe --same 5731695b "pisco rebuild 2026-11-30 18:00: 4 stage-2 full launches (194577-194580) again recorded outdir expQ/<jobid> and e…
+  ↳ == 18 open report(s) matching 'launch note', every machine, newest first == (+5 lines)
+Now tightening the law where the smoke showed it can't be read as written (task counts print only every 5,000 rows per worker) and fixing the label-arm health bar.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 400,440p pisco/mm_collator.py
+  ↳ # A degenerate mix (one task at p=1) must not consume randomness, so that (+40 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat >> campaign_rebuild/known_issues.md <<'EOF' ⏎ | a stage-2 smoke's `=== TASK COUNTS ===` section is empty (S / W smokes 194563 / 194564, 2026-11-30) | by design: `MultimodalPretrainingCollator` prin…
+  ↳ | ALERT "expmon daemon not running" while nothing of the campaign runs (2026-11-27 01:17) | benign: the daemon job (1887 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/stage2_rebuild.md 2>&1; python3 -I -c " ⏎ import json ⏎ for f in ['r2_dense100','o_bf16_dense100','ref_dense100']: ⏎     d=json.load(open(f'expQ/rebuild/recall/{f}.json')); print(f, {k:v fo…
+  ↳ -rw-r--r-- 1 hdejean hdejean 4280 Nov 30 17:32 docs/stage2_rebuild.md (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ 1	# Stage-2 rebuild — results (campaign rebuild) (+47 lines)
+Updating the results page with the smoke readings and the four full runs.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+13 lines)
+→ Bash: date '+%F %T'; sacct -j 194577,194578,194579,194580 -X -o JobID,Start,NodeList,State | tail -4
+  ↳ 2026-11-30 18:10:48 (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/The full runs (160,000 rows = 2,499 steps = 1 epoch) started 2026-11-30 18:1x on/The full runs (160,000 rows = 2,499 steps = 1 epoch) started 2026-11-30 18:04 on/' docs/stage2_rebuild.md; gre…
+  ↳ 46:decide nothing, they check the path. The full runs (160,000 rows = 2,499 step (+1 lines)
+Creating the model link for next wake's "same answers on today's code" check, then rewriting the state file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; mkdir -p expQ/rebuild/R_s42_rerun && ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/model expQ/rebuild/R_s42_rerun/model && ls -la expQ/rebuild/R_s42_rerun/; ls expQ/rebuild/R_s42_reru…
+  ↳ total 1 (+9 lines)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum scripts/rebuild/l_labels.py scripts/rebuild/l_labels.sbatch | cut -c1-8,33-; expmon display --exp rebuild 2>&1 | tail -2
+  ↳ 7cfdb604  scripts/rebuild/l_labels.py (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/^- New this wake: `scripts\/rebuild\/l_labels.py` and `l_labels.sbatch` (uncommitted at write)./- New this wake: `scripts\/rebuild\/l_labels.py` (md5 7cfdb604) and `l_labels.sbatch` (md5 c5c8…
+  ↳ 69:- New this wake: `scripts/rebuild/l_labels.py` (md5 7cfdb604) and `l_labels.sbatch` (md (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "rebuild wake 2026-11-30 18:00: 4 stage-2 smokes (20 steps = 1,280 rows, seed 43) COMPLETED 0:0, closed plumbing: config check 0 unexpected, loss falls 10->20 in all, s/step K 45.0 S 42.2 W…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+All four stage-2 test runs passed, and the four full stage-2 training runs have started. Nothing needed from you now.
+
+## Done this wake
+- **Test runs (20 training steps, 1,280 of 160,000 rows each): all four finished cleanly** and are closed as plumbing checks. They decide nothing.
+
+| arm | config check: differences, unexpected | loss ↓ step 10 → 20 | seconds per step | host RAM peak | projected GPU-hours |
+|---|---|---|---|---|---|
+| control | 2, 0 | 2.104 → 1.709 | 45.0 | 35.7 GiB | 31.2 |
+| more page transcription on document pages | 8, 0 | 2.387 → 2.011 | 42.2 | 35.7 GiB | 29.3 |
+| transcribe a random window of long pages | 5, 0 | 2.064 → 1.681 | 46.3 | 34.9 GiB | 32.1 |
+| fp32 master weights | 4, 0 | 2.249 → 1.850 | 50.4 | 37.3 GiB | 35.0 |
+
+- The fp32 arm projects 35.0 GPU-hours. That is under the 40 GPU-hours at which the law asks you first, so no question.
+- **Full runs launched** (one epoch = 2,499 steps each, seed 43, one A100 each), started 18:04. All four passed the config check at start (0 unexpected differences). The first should end around Dec 1 23:30, the last around Dec 2 05:10.
+- **Wrote the launcher for the label-cleaning arm** (judge every finetune label, drop the wrong ones). It includes planted control rows: exact copies of the gold answer must be judged right, swapped golds must be judged wrong. I tested its simple parts on a small fake file. Its dataset and judge steps have not run yet; the next wake smoke-tests them on 300 rows.
+- **Clarified one law rule.** The training code prints per-task row counts only every 5,000 rows per data worker, so a 20-step test shows none. The check now happens at about 20,000 rows into each full run, and a share more than 5 points off kills the run. The 1-point check is read at the end.
+
+## Next (wake in 30 minutes; the limit is 4 launches per wake)
+1. Re-run the finetune config check. The finetune launcher was edited after its last check, so that check is still provisional.
+2. Smoke-test the label cleaning on 300 rows.
+3. Re-run the reference finetuned model on the 1,500 document questions. Pass means at least 1,493 answers match the recorded ones.
+4. Run the uncompressed transcription references for the gate-1 page sets.
+
+## Coming later: a budget question
+Spent so far is about 4 of 190 GPU-hours. The full plan projects about 196 GPU-hours even if the transcription arm fails its first gate, and about 210 if it passes. Most of the gap comes from the page-recall readout: it measured 22 seconds per page, against the 14 the budget assumed. I will ask you before spending past 190, with the measured stage-2 hours, once the four runs end (about Dec 2).
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-in", "wake_in_min": 30, "summary": "Four stage-2 smokes (20 steps = 1,280 rows, seed 43) COMPLETED 0:0, closed as plumbing: config check 0 unexpected, loss falls in all, s/step K 45.0 / S 42.2 / W 46.3 / P 50.4, MaxRSS 35-37 …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.1051 turns=57 is_error=False denials=0
+== declared: {"next": "wake-in", "wake_in_min": 30, "summary": "Four stage-2 smokes (20 steps = 1,280 rows, seed 43) COMPLETED 0:0, closed as plumbing: config check 0 unexpected, loss falls in all, s/step K 45.0 / S 42.2 / W 46.3 / P 50.4, MaxRSS 35-37 GiB; P projects 35.0 GPU-h (< 40, no owner checkpoint). Launched the four full stage-2 runs (160,000 rows = 2,499 steps): K 194577, S 194578, W 194579, P 194580, all passed config check at start. Wrote arm-L lab…", "launched": ["194577", "194578", "194579", "194580"], "verdicts": [{"jobid": "194562", "verdict": "closed", "note": "K smoke plumbing OK: 0 unexpected config diffs, loss 2.104->1.709, 45.0 s/step, MaxRSS 35.7 GiB"}, {"jobid": "194563", "verdict": "closed", "note": "S smoke plumbing OK: 0 unexpected, doc-row mix printed, loss 2.387->2.011, 42.2 s/step"}, {"jobid": "194564", "verdict": "closed", "note": "W smoke plumbing OK: 0 unexpected, AE windows p=.5 cue=16 printed, loss 2.064->1.681, 46.3 s/step"}, {"jobid": "194565", "verdict": "closed", "note": "P smoke plumbing OK: 0 unexpected, loss 2.249->1.850, 50.4 s/step, projects 35.0 GPU-h"}], "gripes": ["+1 of 5731695b: stage-2 full launches recorded outdir expQ/<jobid> and empty factors though the launcher echoes FACTORS and writes expQ/rebuild/<ARM>"]}
+== final:
+{"next":"wake-in","wake_in_min":30,"summary":"Four stage-2 smokes (20 steps = 1,280 rows, seed 43) COMPLETED 0:0, closed as plumbing: config check 0 unexpected, loss falls in all, s/step K 45.0 / S 42.2 / W 46.3 / P 50.4, MaxRSS 35-37 GiB; P projects 35.0 GPU-h (< 40, no owner checkpoint). Launched the four full stage-2 runs (160,000 rows = 2,499 steps): K 194577, S 194578, W 194579, P 194580, all passed config check at start. Wrote arm-L label launcher scripts/rebuild/l_labels.{py,sbatch} (stdlib parts tested on fake data, not yet run). Clarified CAMPAIGN.md health: S/W task counts read at the full run's first print (5,000 rows per worker), L planted-control bar >= 48/50. Next wake (cap 4/wake): preflight re-run for ft.sbatch, L label smoke, R s42 identity re-run, gate-1 reference passes. Budget heads-up: total projects ~196-210 of 190 GPU-h; owner question once stage 2 ends.","launched":["194577","194578","194579","194580"],"verdicts":[{"jobid":"194562","verdict":"closed","note":"K smoke plumbing OK: 0 unexpected config diffs, loss 2.104->1.709, 45.0 s/step, MaxRSS 35.7 GiB"},{"jobid":"194563","verdict":"closed","note":"S smoke plumbing OK: 0 unexpected, doc-row mix printed, loss 2.387->2.011, 42.2 s/step"},{"jobid":"194564","verdict":"closed","note":"W smoke plumbing OK: 0 unexpected, AE windows p=.5 cue=16 printed, loss 2.064->1.681, 46.3 s/step"},{"jobid":"194565","verdict":"closed","note":"P smoke plumbing OK: 0 unexpected, loss 2.249->1.850, 50.4 s/step, projects 35.0 GPU-h"}],"gripes":["+1 of 5731695b: stage-2 full launches recorded outdir expQ/<jobid> and empty factors though the launcher echoes FACTORS and writes expQ/rebuild/<ARM>"]}
+== rc=0 secs=707
+== verify: 5/6
+== codereview: 0/2

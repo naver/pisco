@@ -1,0 +1,23 @@
+== code review 2026-11-30_1800  model=claude-sonnet-5-5  files=2 (the wake's own: 2)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/CODEREVIEW_INPUT.md
+== session 8d234640-2ab8-422d-84d1-5fa151682a94  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign rebuild -- 2026-11-30_1800 (+246 lines)
+→ Grep: {"pattern": "def is_refusal|^import|^from", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/reward.py", "output_mode": "content"}
+  ↳ 19:import re (+3 lines)
+→ Grep: {"pattern": "argparse|add_argument|def |records|summary|\"idx\"|query_id|json.dump", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/mmrl_teacher_split.py", "output_mode": "content"}
+  ↳ 9:  dump   dataset -> records json in the eval_mm_docqa format (prediction = teacher label), (+28 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/mmrl_teacher_split.py
+  ↳ 60	    return [a for a in out if a] (+81 lines)
+→ Grep: {"pattern": "judge_unparseable|add_argument|\"judge\"\\]|\\[\"judge\"|\\.get\\(\"judge|json.dump|sys.argv|nargs", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py", "output_mode": "content"}
+  ↳ 36:    ap.add_argument("files", nargs="+") (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py
+  ↳ 55	    ).to(device).eval() (+69 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/reward.py
+  ↳ 85	    return is_correct(example.get("mistral_label"), example.get("labels"), **kwargs) (+26 lines)
+→ StructuredOutput: {"summary": "The change adds an arm-L pipeline that dumps the teacher labels of the finetune rows, judges them with the Qwen3-8B rubric judge and plants 100 known-right and known-wrong control rows per set. It then counts refusals as wrong …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1752 turns=9 is_error=False denials=0
+== declared: {"summary": "The change adds an arm-L pipeline that dumps the teacher labels of the finetune rows, judges them with the Qwen3-8B rubr…", "findings": [{"file": "scripts/rebuild/l_labels.py", "line": 101, "severity": "suggestion", "problem": "The health check does not gate on `judge_unparseable`. `judge_mm_docqa.py` turns an unparseable verdict into 0, and `bui…", "fix": "Fail `check` (or at least print a loud warning) when `judge_unparseable` exceeds a small fraction of the rows, for examp…"}, {"file": "scripts/rebuild/l_labels.py", "line": 118, "severity": "suggestion", "problem": "`is_refusal` is a broad regex (`cannot`, `no information`, `not clear`, and others). It also drops rows whose correct te…", "fix": "Skip the override when the gold also matches `is_refusal`, or review the per-source refusal counts from the smoke run be…"}]}
+== final:
+{"summary":"The change adds an arm-L pipeline that dumps the teacher labels of the finetune rows, judges them with the Qwen3-8B rubric judge and plants 100 known-right and known-wrong control rows per set. It then counts refusals as wrong and builds cleaned datasets. I traced the record keys, the row-count checks, resume behaviour and exit codes against `mmrl_teacher_split.py`, `judge_mm_docqa.py` and `reward.py` and found no crash or number-corrupting bug, so it is safe to run. I did not run it.","findings":[{"file":"scripts/rebuild/l_labels.py","line":101,"severity":"suggestion","problem":"The health check does not gate on `judge_unparseable`. `judge_mm_docqa.py` turns an unparseable verdict into 0, and `build` then drops that row. If the judge's JSON parsing fails often on long Docmatix-style answers, many good rows would be silently dropped. The planted rows could still pass.","fix":"Fail `check` (or at least print a loud warning) when `judge_unparseable` exceeds a small fraction of the rows, for example 1%."},{"file":"scripts/rebuild/l_labels.py","line":118,"severity":"suggestion","problem":"`is_refusal` is a broad regex (`cannot`, `no information`, `not clear`, and others). It also drops rows whose correct teacher label legitimately contains those words, such as long Docmatix answers or golds that are themselves non-answers. The `reward.py` docstring says refusals should be kept when the gold is a non-answer, but `final` overrides every refusal. This could skew the source mix of the cleaned set.","fix":"Skip the override when the gold also matches `is_refusal`, or review the per-source refusal counts from the smoke run before the full run."}]}
+== rc=0

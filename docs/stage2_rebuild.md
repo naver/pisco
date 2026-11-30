@@ -40,8 +40,20 @@ Why the R2 bar was missed (evidence, not a guess):
 - Not settled: the node-level cause. A candidate is the Triton kernels of Qwen3.5's linear-attention layers
   (flash-linear-attention picks its kernel settings by timing them), which changes bf16 rounding; untested.
 
-## Gate 1, gate 2
+## Stage-2 runs (training, no gate yet)
 
-Not read yet. 2026-11-30 17:30: the four stage-2 test runs (20 optimizer steps = 1,280 rows each, seed 43, one A100)
-started for arms K, S, W, P; they measure speed, memory and the config check before the full runs (160,000 rows,
-1 epoch each).
+Test runs of 20 optimizer steps (1,280 of the 160,000 rows, seed 43, one A100 each) ended 2026-11-30 17:55-17:58; they
+decide nothing, they check the path. The full runs (160,000 rows = 2,499 steps = 1 epoch) started 2026-11-30 18:04 on
+the same nodes as their test runs.
+
+| arm (one change vs K) | test run | config check (differences, unexpected) | loss ↓ step 10 → 20 | s/step (steps 10 → 20) | host RAM peak | stage 2 projected, GPU-h | full run |
+|---|---|---|---|---|---|---|---|
+| K control | 194562 | 2, 0 | 2.104 → 1.709 | 45.0 | 35.7 GiB | 31.2 | 194577, `expQ/rebuild/K` |
+| S transcription share | 194563 | 8, 0 | 2.387 → 2.011 | 42.2 | 35.7 GiB | 29.3 | 194578, `expQ/rebuild/S` |
+| W window targets | 194564 | 5, 0 | 2.064 → 1.681 | 46.3 | 34.9 GiB | 32.1 | 194579, `expQ/rebuild/W` |
+| P fp32 masters | 194565 | 4, 0 | 2.249 → 1.850 | 50.4 | 37.3 GiB | 35.0 | 194580, `expQ/rebuild/P` |
+
+Test-run differences are the seed and `max_steps` plus the arm's own keys. The recorded stage 2 (R2, job 184777) took
+30.2 h for the same 2,499 steps (43.5 s/step with its evaluations). S's higher loss is consistent with more rows asking for a
+full page transcription (not tested). The full runs passed the same config check at start (K 1, S 7, W 4, P 3
+differences, 0 unexpected). Gate 1 (page word recall, change − K) is read when all four end.
