@@ -1,0 +1,139 @@
+== campaign longdoc wake 2026-11-30_1730  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796027402 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=110.7 min_util=- alert=1 unpushed=0 cron=6 daemon=1 disk_gb=6440 sig=260cc69f same=34 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/hook.log
+== session 05c05df6-7b0d-4035-9411-3c9568def5a5  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; ls -la; cat GATE REQUEST 2>/dev/null; cat NEXT 2>/dev/null
+  ↳ <persisted-output> (+26 lines)
+  ↳ total 180 (+21 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/05c05df6-7b0d-4035-9411-3c9568def5a5/tool-results/bgq4e4ueb.txt
+  ↳ 1	# Wake brief — campaign longdoc — 2026-11-30_1730   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+217 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; cat campaign.conf; echo ----; cat BLOCKED.md; echo ----; cat DECISIONS.md
+  ↳ # campaign.conf — knobs for `expmon campaign` (sourced by preflight / tick / watchdog). Created 2026-11-16. (+112 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -n 1,200p CAMPAIGN.md
+  ↳ # CAMPAIGN longdoc — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+199 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -n 200,341p CAMPAIGN.md
+  ↳ failing items are grouped by shared condition across checks, and causes are ranked by items repaired, each lead (+141 lines)
+Executing the owner's answer: run one repeat of the slot-reading probe on new documents. Reading the state and the existing set builder now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -n 1,80p STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls scripts/longdoc/; wc -l scripts/longdoc/*.py scripts/longdoc/*.sbatch | tail -40; ls eval_data | grep longdoc
+  ↳ # STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append) (+79 lines)
+  ↳ ae_nll.py (+70 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longdoc/build_long.sbatch scripts/longdoc/build_long_pages.py; sed -n 1,140p scripts/longdoc/longdoc_build.py
+  ↳ #!/bin/bash (+165 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 140,473p scripts/longdoc/longdoc_build.py
+  ↳ doc = task (+333 lines)
+→ Bash: cd /tmp; timeout 30 curl -s https://huggingface.co/api/datasets/yubo2333/MMLongBench-Doc | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('cardData',{}).get('license'), d.get('cardData',{}).get('configs')); s=d.get('siblin…
+  ↳ None [{'config_name': 'default', 'data_files': [{'split': 'train', 'path': 'data/train-*'}]}] (+2 lines)
+→ Bash: cd /tmp; timeout 30 curl -sL https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/raw/main/README.md | head -60
+  ↳ --- (+28 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 192287 192326 193536 191776 191878 193645 192265 191515 191774; do grep "\"$j\"" .expmon/runs.jsonl | python3 -c "import json,sys ⏎ for l in sys.stdin: ⏎   d=json.loads(l); print(d.get('jobid'…
+  ↳ 192287 | {'launcher': 'scripts/longdoc/eval_mnt.sbatch', 'slurm': {'partition': 'gpu-be', 'exclude': 'homer-[005-009]', 'time': '8:00:00'}, 'env': {'CML': '1024', 'MNT': '512', 'PX': '1003520', 'TOPK' (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -E '"(192287|192326|193536|191878|193645)"' .expmon/runs.jsonl | python3 -c "import json,sys ⏎ for l in sys.stdin: ⏎   d=json.loads(l); print(d.get('jobid'), d.get('args'), d.get('mem'), d.get('sl…
+  ↳ 191878 None None {'partition': 'gpu-be', 'exclude': 'homer-[005-009]', 'time': '1:35:00'} None None (+131 lines)
+Writing the new-documents builder next (MMLongBench-Doc, 10- and 40-page windows). First checking how the reference cells were launched.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 192326 193536 192287 191776 191878; do echo "== $j"; grep -m3 -E 'FACTORS|^\+ |eval_mm_docqa.py' expQ/longdoc/eval_mnt_$j.out | cut -c1-400; done; grep -E 'intent' EXPERIMENTS.md | grep -E '19…
+  ↳ == 192326 (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 193536,192326,192287,191776,193606,193645,191878 -X -o JobID,Elapsed,MaxRSS,SubmitLine%330 -n 2>/dev/null | cut -c1-420; ls -la expQ/longdoc/ | grep -E '^l|e_r4|u_r4' | head; sacct -j 193536,1…
+  ↳ 191776         00:30:07                                                                                                                         sbatch --time 5:00:00 --mem 4G -p gpu-be --exclude=homer (+41 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 191515 -X -o JobID,Elapsed,NCPUS,MaxRSS -n; grep -m5 -E 'rendered|usable|done in' expQ/longdoc/build_long_191515.out; cat scripts/longdoc/split_buckets.sbatch | tail -5; grep -n "strip_bucket\…
+  ↳ 191515         00:31:12          3             (+19 lines)
+Now writing the builder for the new documents.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/build_mmlb.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/build_mmlb.py (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='scripts/longdoc/build_mmlb.py' ⏎ s=open(p).read() ⏎ old='''    texts = {d: L.doc_text(d) for d in docs} ⏎ ''' ⏎ new='''    texts = {} ⏎     for d in docs: ⏎         try: ⏎       …
+  ↳ COMPILE_OK (+2 lines)
+Now recording the owner's decision and the repeat's pass/fail rule in the campaign law, before any cell runs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; python3 - <<'EOF' ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old="shared eval file changes; its gate is a 300-row `MPOS=0` run equal to the recorded R plain predictions.]" ⏎ new=old+""" [O…
+  ↳ 148:- **Arm U repeat (owner 2026-11-30, written before any of its cells; the one repeat of "Promising, then ONE repeat").** (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py pisco/model.py scripts/longdoc/eval_mnt.sbatch scripts/longdoc/build_mmlb.py | awk '{print substr($1,1,8), $2}'; git log -1 --for…
+  ↳ b3d1cda1 eval_mm_4b.sh (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --dry-run --exp longdoc --stage U --time 1:35:00 --mem 32G --partition gpu-be --exclude 'homer-[005-009]' scripts/longdoc/build_mmlb.sbatch 2>&1 | tail -15
+  ↳ would submit: sbatch --time 1:35:00 --mem 32G --partition gpu-be --exclude homer-[005-009] scripts/longdoc/build_mmlb.sbatch  (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp longdoc --stage U --time 1:35:00 --mem 32G --partition gpu-be --exclude 'homer-[005-009]' scripts/longdoc/build_mmlb.sbatch 2>&1 | tail -5
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=1:35:00 (+4 lines)
+Build job submitted. Now chaining the three soundness cells (no-document answers, uncompressed at 10 and 40 pages) to start only if the build succeeds.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ED=/beegfs/scratch/user/hdejean/pisco/eval_data; expmon launch --dry-run --exp longdoc --stage U --time 1:30:00 --mem 4G --partition gpu-be --exclude 'homer-[005-009]' --dependency afterok:194566 --env…
+  ↳ would submit: sbatch --time 1:30:00 --mem 4G --partition gpu-be --exclude homer-[005-009] --dependency afterok:194566 scripts/longdoc/eval_mnt.sbatch expQ/longdoc/e_r42/model base  /beegfs/scratch/use (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ED=/beegfs/scratch/user/hdejean/pisco/eval_data; X='homer-[005-009]' ⏎ expmon launch --exp longdoc --stage U --time 1:30:00 --mem 4G --partition gpu-be --exclude "$X" --dependency afterok:194566 --env …
+  ↳ Submitted batch job 194567 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; M="md5 eval_mm_4b.sh b3d1cda1 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 model.py 2a1cc007 eval_mnt.sbatch 1c874b32" ⏎ expmon note -j 194566 "intent: arm U repeat (owner REQUEST 2026-11-30 'l…
+  ↳ JOBID      STATE         TIME     NODELIST(REASON) (+47 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; grep -n "^## \|^\*\*" STATE.md; sed -n '/^\*\*Open/,$p' STATE.md | head -80
+  ↳ 11:## This wake (+88 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -n '242,$p' STATE.md; tail -3 ../expQ/longdoc/build_mmlb_194566.out | tr '\r' '\n' | grep -v Fetching | tail -5
+  ↳ ## Blockers / needs the owner (+7 lines)
+The build failed on one PDF download (a size check error from the Hugging Face download library). Checking the cause and the three waiting cells.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 194567,194568,194569 -o "%.8i %.10T %.30R" 2>&1; grep -i -c "consistency\|hf_hub\|force_download" campaign_longdoc/known_issues.md; tr '\r' '\n' < expQ/longdoc/build_mmlb_194566.out | grep -v…
+→ ToolSearch: {"query": "select:WebSearch", "max_results": 1}
+  ↳ JOBID      STATE               NODELIST(REASON) (+29 lines)
+→ WebSearch: {"query": "huggingface_hub \"Consistency check failed: file should be of size\" \"but has size\" larger snapshot_download", "mode": "standard"}
+  ↳ Web search results for query: "huggingface_hub "Consistency check failed: file should be of size" "but has size" larger snapshot_download" (+15 lines)
+→ Bash: cd /tmp; timeout 20 curl -sIL https://huggingface.co/datasets/yubo2333/MMLongBench-Doc/resolve/main/documents/mi_phone.pdf | grep -iE "^HTTP|content-length|x-linked-size|x-linked-etag|content-encoding|location" | head -12; timeout 20 curl -…
+  ↳ HTTP/2 302  (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -iE "requeue|kept_|exists|skip|SLURM_RESTART" eval_mm_4b.sh | head -20; grep -n -iE "requeue|signal|#SBATCH" eval_mm_4b.sh | head
+  ↳ 62:# Requeue resume (gpu-be preempts): a step that THIS job already finished is not redone when SLURM requeues it. (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 60,70p eval_mm_4b.sh
+  ↳ echo "FACTORS kind=eval_mm mode=$MODE ckpt=$(basename $RUN_DIR) data=$(basename $DATA) limit=${LIMIT:-all} image_rate=${RATE:-ckpt} topk=$TOPK max_pixels=$PX merged=${MERGE:-0} samples_per_q=$NSAMP ra (+10 lines)
+Packaging decision: the eval launcher keeps per-job "done" markers, so several evals can run in one job and survive a preemption. Patching the downloader to skip the one bad PDF.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='scripts/longdoc/build_mmlb.py' ⏎ s=open(p).read() ⏎ old='''    from huggingface_hub import snapshot_download ⏎     import pyarrow.parquet as pq ⏎     d = snapshot_download(REPO, …
+  ↳ COMPILE_OK (+2 lines)
+Now cancelling the three cells stuck behind the failed build, and recording verdicts.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon kill 194567 194568 194569 2>&1 | tail -3; expmon verdict --help 2>&1 | head -5
+  ↳ 194562     pt_stage2.sbatch  RUNNING        6:48       gpu homer-007 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 194567,194568,194569 -h 2>&1 | head; sacct -j 194566,194567,194568,194569 -X -o JobID,State,Elapsed,ExitCode -n ⏎ expmon verdict 194566 closed "build failed (exit 1, 0:03 on homer-020): huggi…
+  ↳ 194566           FAILED   00:00:40      1:0  (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 194566 closed "build failed (FAILED 1:0, 0:40 on homer-020): huggingface_hub consistency check, documents/mi_phone.pdf served at 31,841,340 bytes vs hub record 24,877,442 (curl HEAD repr…
+  ↳ OK (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "GATE file\|\bGATE\b" campaign_longdoc/known_issues.md | head -5; expmon help 2>&1 | grep -i -A2 "GATE" | head -10; tail -5 campaign_longdoc/known_issues.md | cut -c1-200
+  ↳ 14:| `gpucap free <type>` prints "total: 0" for hours while squeue shows that GPU type running | the type string matches no gres — a gate failing CLOSED | fix CAMP_GPU_TYPE in campaign.conf (owner), B (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; rm BLOCKED.md && echo RM_BLOCKED; python3 - <<'EOF' ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old="""no repeat). Cells (14, all `eval_mnt.sbatch`, cap 512, CML 1024, PX 1003520, TOPK 1000…
+  ↳ RM_BLOCKED (+1 lines)
+Now rewriting STATE.md (header, this wake, running, next steps).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; python3 - <<'EOF' ⏎ import re ⏎ p='STATE.md' ⏎ s=open(p).read() ⏎ i=s.index('## TL;DR') ⏎ head='''# STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append) ⏎  …
+  ↳ 8:## This wake (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; grep -n "BLOCKED\|96 of 96\|96 →\|beyond 96" STATE.md | cut -c1-220
+  ↳ 11:  MMLongBench-Doc. Law amended before any cell: budget cells 96 → 111, GPU-h 114 → 116; gate "Arm U repeat" under (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -i 's/new items comes next; it needs runs beyond 96 → the owner question in BLOCKED.md\. My reading/new items comes next; the owner funded it on 2026-11-30 (MMLongBench-Doc, in pro…
+  ↳ cause = CI inside ±3 at both → no (upper bounds +5.3 / +6.0). By the "Promising, then ONE repeat" rule a repeat on (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "DependencyNeverSatisfied" 2>&1 | head -5; expmon gripe --open --search "crontab tick" 2>&1 | head -3
+  ↳ == 1 open report(s) matching 'dependencyneversatisfied', every machine, newest first == (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same e8d30dc9 "longdoc 2026-11-30 17:30: ALERT 'crontab has no campaign tick line' again while the tick sensor reads cron=6 (5th time on this campaign)" 2>&1 | tail -1; expmon gripe -c g…
+  ↳ logged as a +1 of e8d30dc9 (entry 63903132) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+I started the repeat you asked for, but the first attempt failed, so nothing is running right now. The next wake, in about 30 minutes, starts it again.
+
+**What you approved:** one repeat of the slot-reading test on new documents (MMLongBench-Doc). The test keeps only the eighth of the compressed slots the model attends to most, and compares 40-page documents with 10-page ones.
+
+**Done this wake**
+- **Budget and rule written in first.** The cap went from 96 to 111 runs and from 114 to 116 GPU-hours. I set the pass rule before any run: the slot-reading effect is confirmed only if it gains at least 3 points, with its confidence interval above zero, at both seeds. Otherwise the test closes with both reads, the first set and the new one, and gets no third read.
+- **New code:**
+  - a builder for the new documents (10- and 40-page windows, plus a no-document set and a hidden-fact check);
+  - a launcher that runs several evals of one model in a single job.
+- **Licence:** the new documents are CC BY-NC 4.0, so research use is allowed.
+- **The failure:** the build job died after 40 seconds. Hugging Face's download server sends one PDF (`mi_phone.pdf`) at 31.8 MB, while the hub's own record says 24.9 MB. I reproduced this with a plain `curl` request, so it fails the same way every time.
+  - **Fix:** the builder now downloads one file at a time and skips any file whose size doesn't match. The questions on that PDF are dropped.
+  - **Cost:** the three evals queued to start after the build could never run, so I cancelled them. Those 4 submissions count against the cap, which leaves 11 runs.
+- **Packing:** to fit what is left, the evals now run several to a job. The repeat needs 7 more runs: build 1, uncompressed checks 1, compressed model 4, second-judge re-score 1. That leaves 4 spare for relaunches.
+- The crontab alert was the known false alarm again. I deleted it and logged it with the tooling. I also logged a tooling gap: jobs that never started still count against the cap.
+
+**Next**
+1. Rebuild the new document set on its own, with nothing waiting on it.
+2. If it yields at least 300 usable questions, run the checks and the 8 compressed-model evals.
+3. Re-score with the second judge prompt, then the verdict, then close the campaign.
+
+Expected cost is about 12 of the 17.7 GPU-hours left.
+
+**Main risk:** this source has few documents of 40 pages or more. If fewer than 300 questions qualify, the build stops and the repeat cannot run. In that case the campaign closes on its first reading.
+
+Nothing needed from you.
+
+Sources for the error lookup: [HF forum on consistency-check failures](https://discuss.huggingface.co/t/solving-interrupted-downloads-of-large-models-on-hugging-face-consistency-check-failure-with-deepseek-v3/155462), [datacomp issue #33](https://github.com/mlfoundations/datacomp/issues/33). None of them describes a served file larger than the recorded size; my own size check showed it.
+→ StructuredOutput: {"next": "wake-in", "wake_in_min": 30, "summary": "Executed owner REQUEST (option B, 'long input repeat'): one repeat of arm U on MMLongBench-Doc. Law amended before any cell (cells 96->111, GPU-h 114->116, gate 'Arm U repeat'). Wrote build…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.5053 turns=47 is_error=False denials=0
+== declared: {"next": "wake-in", "wake_in_min": 30, "summary": "Executed owner REQUEST (option B, 'long input repeat'): one repeat of arm U on MMLongBench-Doc. Law amended before any cell (cells 96->111, GPU-h 114->116, gate 'Arm U repeat'). Wrote build_mmlb.py/.sbatch and eval_seq.sbatch. Build 194566 FAILED after 40 s: the HF CDN serves mi_phone.pdf at a size other than the hub's record (deterministic). Fixed in build_mmlb.py 54c3aef6 (per-file download, skip and list). The 3 chained cells 194567-194569 were held DependencyNeverSatisfied and killed. Cells 100/111; evals packed per model (7 cells planned, 4 margin). REQUEST, ALERT and BLOCKED.md deleted. Next wake relaunches the build alone (this wake's 4 submissions are used).", "launched": ["194566", "194567", "194568", "194569"], "verdicts": [{"jobid": "194566", "verdict": "closed", "note": "build failed: HF CDN size mismatch on mi_phone.pdf (31,841,340 vs 24,877,442), deterministic; fixed build_mmlb.py 54c3aef6"}, {"jobid": "194567", "verdict": "closed", "note": "launch fault: held on failed build, cancelled, never ran"}, {"jobid": "194568", "verdict": "closed", "note": "launch fault: held on failed build, cancelled, never ran"}, {"jobid": "194569", "verdict": "closed", "note": "launch fault: held on failed build, cancelled, never ran"}], "gripes": ["+1 e8d30dc9: crontab false-alarm ALERT while cron=6", "gap: afterok children of a failed parent never ran yet count as campaign cells and per-wake submissions"]}
+== final:
+{"next":"wake-in","wake_in_min":30,"summary":"Executed owner REQUEST (option B, 'long input repeat'): one repeat of arm U on MMLongBench-Doc. Law amended before any cell (cells 96->111, GPU-h 114->116, gate 'Arm U repeat'). Wrote build_mmlb.py/.sbatch and eval_seq.sbatch. Build 194566 FAILED after 40 s: the HF CDN serves mi_phone.pdf at a size other than the hub's record (deterministic). Fixed in build_mmlb.py 54c3aef6 (per-file download, skip and list). The 3 chained cells 194567-194569 were held DependencyNeverSatisfied and killed. Cells 100/111; evals packed per model (7 cells planned, 4 margin). REQUEST, ALERT and BLOCKED.md deleted. Next wake relaunches the build alone (this wake's 4 submissions are used).","launched":["194566","194567","194568","194569"],"verdicts":[{"jobid":"194566","verdict":"closed","note":"build failed: HF CDN size mismatch on mi_phone.pdf (31,841,340 vs 24,877,442), deterministic; fixed build_mmlb.py 54c3aef6"},{"jobid":"194567","verdict":"closed","note":"launch fault: held on failed build, cancelled, never ran"},{"jobid":"194568","verdict":"closed","note":"launch fault: held on failed build, cancelled, never ran"},{"jobid":"194569","verdict":"closed","note":"launch fault: held on failed build, cancelled, never ran"}],"gripes":["+1 e8d30dc9: crontab false-alarm ALERT while cron=6","gap: afterok children of a failed parent never ran yet count as campaign cells and per-wake submissions"]}
+== rc=0 secs=618
+== verify: 4/25
+== codereview: 0/0

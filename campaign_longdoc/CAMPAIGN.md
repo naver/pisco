@@ -145,6 +145,23 @@ the repeat to be "adopted". Decide arms as soon as their cells complete — do n
   statistics. D ≥ +3 pt with the CI above 0, at both seeds → the decoder reads many `<MEM>`s worse than few, and the
   most-attended eighth recovers that share. Picking: `RAW=route1` − `RAW=gold` at the long size ≤ −3 pt with the CI
   below 0 → the pick limits route-then-expand at length (already seen on whole documents: −.115 at 11-20 pages, 500 Q).
+- **Arm U repeat (owner 2026-11-30, written before any of its cells; the one repeat of "Promising, then ONE repeat").**
+  New items: MMLongBench-Doc (CC BY-NC 4.0, research), `scripts/longdoc/build_mmlb.sbatch` → `eval_data/longdoc_mmlb_pages_p10`
+  / `_p40` (arm E's pages construction; buckets 10 / 40 only; no per-PDF cap), `longdoc_mmlb_closedbook`,
+  `longdoc_mmlb_needle_pages`. The rule's named document set `mm_docqa_longdoc_1m` cannot reach 40 pages, so the owner's
+  answer replaces it. Size = every usable question the build keeps (fixed by the build, before any model cell; < 300 =
+  no repeat). Every eval = `eval_mnt.sbatch` (cap 512, CML 1024, PX 1003520, TOPK 1000). [2026-11-30 tightening: the
+  first chain (build 194566 + 3 cells held on it) died on a bad download and cost 4 of the 15 cells, so the evals are
+  packed per model and mode with `scripts/longdoc/eval_seq.sbatch` (the same eval_mnt runs in sequence in ONE job; each
+  output = the single-set cell's): build 1, base 1 (closed-book, needle, p10, p40), R 4 (e_r42, u_r42, e_r43, u_r43,
+  each p10 then p40), re-judge 1 = 7 cells, 101-107 of 111. The build runs ALONE first; nothing is chained on it.] Soundness =
+  closed-book, uncompressed p10 and p40, needle (arm E bars: uncompressed − closed-book ≥ 20 pt per bucket, needle
+  match AND judge ≥ 90% per bucket uncompressed); R plain p10 / p40 and eighth (`KEEPF=0.125 KEEPM=attn_global`) p10 /
+  p40 at s42 (e_r42 / u_r42) and s43 (e_r43 / u_r43), `DML=5612`; one project-prompt re-judge of the 8 R files.
+  D as arm U, `length_effect.py --strip_bucket`. Verdict, judged once: rank 2a CONFIRMED if D ≥ +3 pt with the CI above
+  0 at both seeds; otherwise closed with both reads (LongDocURL and MMLongBench-Doc), never a third read or more seeds.
+  Report beside it the sign test, the other scorers (project prompt, match, EM) and, because several questions share
+  a PDF, a bootstrap that resamples PDFs (reported, never deciding).
 - **Locate (arm T, both seeds):** the documents deficit L1024 − C256 (−6.2 / −4.3 pt in the plain cells) sits:
   - IN THE COMPRESSED PAGE if it stays ≤ −3 pt (CI below 0) with `GOLD=1` and shrinks inside ±2 pt with `RAW=route1`;
   - IN MULTI-PAGE READING if it shrinks inside ±2 pt with `GOLD=1`.
@@ -227,7 +244,9 @@ plumbing cell per new variant (the 20-page prompt fits on one A100, and the flag
   REQUEST 18:40, words "A": the final checkpoint's option A — fund arms U and P on page images at 40 vs 10 pages
   (U 4 cells, P 4 cells, one second-judge re-score): cells 96, GPU-hours unchanged at 114. Arm P is implemented as
   `scripts/longdoc/eval_mpos.py` (imports `scripts/eval_mm_docqa.py` unchanged, env `MPOS`; freely patchable), so no
-  shared eval file changes; its gate is a 300-row `MPOS=0` run equal to the recorded R plain predictions.] The estimate uses measured walls: a judged 1,500-Q document
+  shared eval file changes; its gate is a 300-row `MPOS=0` run equal to the recorded R plain predictions.] [Owner,
+  2026-11-30 REQUEST 17:11, words "long input repeat": the final checkpoint's option B — ONE repeat of arm U on new
+  documents (MMLongBench-Doc): cells 96 → 111, GPU-hours 114 → 116. Its cells and gate: "Arm U repeat" under Decision gates.] The estimate uses measured walls: a judged 1,500-Q document
   cell took 28-98 min, photos 18 min, text 17 min (campaign_probes/CAMPAIGN.md:116-120). About 62 cells are planned
   (A 2, J 3, L ~24, U ~12, P ~5, T ~16), mostly ≤ 1.6 h each. Uncompressed 20-page cells are unmeasured: the first one
   measures, with `--time 4:54:00` until then. CPU jobs count 0 GPU-h. A cell = every `expmon launch --exp longdoc`
