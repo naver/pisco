@@ -78,5 +78,15 @@ are `expQ/rebuild/<ARM>`.
   fails gate 1, ≈ 210 if S passes. The wake asks the owner (BLOCKED.md) before the spend goes over 190, with the
   measured stage-2 hours. 13 of 60 cells.
 
+## Bookkeeping wake 2026-11-30 19:00 (light model, no launches)
+- Four stage-2 runs still RUNNING and OK (about 56 min in, `expmon check` clean). Nothing launched or decided.
+- The four submissions in the table above (preflight re-run, L label smoke, R re-run check, gate-1 references) were
+  NOT launched: the light model cannot. NEXT = `wake-in 1` so the pinned model launches them.
+- Code review of `l_labels.py` (2 suggestions, to apply before the full L label run, not before the smoke):
+  (1) `check` should fail when `judge_unparseable` exceeds ~1% of rows (unparseable verdicts become 0 and `build` drops them);
+  (2) `is_refusal` regex is broad: skip the refusal override when the gold itself matches `is_refusal`, and read the
+  per-source refusal counts from the smoke first.
+- Verifier: the finetune-half proof stays provisional (see Settled); the preflight re-run fixes it.
+
 ## Blockers / needs the owner
 - None now. Coming: the budget question above, once stage 2 has ended.
