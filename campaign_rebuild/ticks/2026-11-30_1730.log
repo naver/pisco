@@ -1,0 +1,62 @@
+== campaign rebuild wake 2026-11-30_1730  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796027402 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=114.6 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6440 sig=3f0317b9 same=175 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== session 2c3f8553-3b80-4ed2-93d5-52f8f382da9d  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ # Wake brief — campaign rebuild — 2026-11-30_1730   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+112 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/CAMPAIGN.md; echo ======; cat campaign_rebuild/STATE.md; echo =====; cat campaign_rebuild/GATE; echo ====; cat campaign_rebuild/REQUEST; ls -la campaign_rebuild/
+  ↳ Exit code 1 (+99 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ 30	Stage-2 recipe = the recorded overrides of `expQ/archq3/pt_mm_5M_spread/.hydra/overrides.yaml`, exactly: start (+129 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/STATE.md; echo; echo "-- GATE"; cat campaign_rebuild/GATE; echo "-- ls"; ls -la campaign_rebuild/ scripts/rebuild/
+  ↳ # STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append) (+103 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ 159	## Pre-authorised actions (the agent may do these without asking) and their loop guards (+59 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/known_issues.md | head -80; echo "-- DECISIONS"; cat campaign_rebuild/DECISIONS.md; echo "-- VERIFY"; cat campaign_rebuild/VERIFY.md
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+95 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/rebuild/pt_stage2.sbatch; echo "-- git"; git status --short pisco/ scripts/rebuild/ test_mm_collators.py; git log --oneline -5 -- pisco/ scripts/rebuild/; md5sum pisco/model.py pisco/mm_col…
+  ↳ #!/bin/bash (+106 lines)
+The owner said yes to starting the stage-2 test runs. I'm checking GPU capacity, then launching the four 20-step smoke trainings.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; gpucap land a100 1 2>&1 | tail -15; sacct -j 184777 -o JobID,State,Elapsed,MaxRSS,ReqMem,NodeList -P 2>&1 | head -5
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp rebuild --stage K_smoke --constraint=gpu_a100 --time 1:30:00 --mem 65G --dry-run scripts/rebuild/pt_stage2.sbatch K 20 2>&1 | tail -20
+  ↳ would submit: sbatch --constraint=gpu_a100 --time 1:30:00 --mem 65G scripts/rebuild/pt_stage2.sbatch K 20 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "rebuild wake 2026-11-30 17:30: owner REQUEST 17:10 = BLOCKED answer 'stage 2: yes' (option A): feasibility gate counted as passed (R2 .715 vs .702 +-.01 = readout noise, not code); launchi…
+  ↳ expmon note: 87 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -4 .expmon/runs.jsonl | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎   d=json.loads(l); print(d.get('jobid'),d.get('stage'),d.get('argv'),d.get('git'))"; expmon status 2>&1 | head -10
+  ↳ 194562 K_smoke ['K', '20'] 9505f09+dirty (+12 lines)
+All four smoke trainings are running. Now recording the owner's decision in the campaign law and state files.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; rm REQUEST BLOCKED.md && ls; cat /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/ticks/2026-11-30_1730.log 2>/dev/null | head -5; cat NEXT
+  ↳ campaign.conf (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/stage2_rebuild.md 2>&1; ls expQ/rebuild/ expQ/rebuild/recall/; for j in 194562 194563 194564 194565; do echo "== $j"; tail -5 expQ/rebuild/pt_stage2_$j.out 2>/dev/null; done
+  ↳ -rw-r--r-- 1 hdejean hdejean 3853 Nov 25 23:07 docs/stage2_rebuild.md (+53 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat docs/stage2_rebuild.md; head -30 expQ/rebuild/pt_stage2_194562.out
+  ↳ # Stage-2 rebuild — results (campaign rebuild) (+72 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ p='docs/stage2_rebuild.md' ⏎ s=open(p).read() ⏎ s=s.replace("## Feasibility gate — can gate 1 be read on today's code? (2026-11-25; result: one bar missed, owner question open)",…
+  ↳ - Not settled: the node-level cause. A candidate is the Triton kernels of Qwen3.5's linear-attention layers (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194562 194563 194564 194565; do echo "== $j"; grep -aE "CONFIG CHECK|unexpected|OK|FAILED|Error|error" expQ/rebuild/pt_stage2_$j.out | grep -v nvidia | tail -6; tr '\r' '\n' < expQ/rebuild/pt_…
+  ↳ == 194562 (+11 lines)
+The smokes are still starting up. I'm writing the campaign state file and refreshing the results page; I won't wait for the smokes inside this wake.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves rebuild 2>&1 | head -40; expmon display --exp rebuild 2>&1 | tail -2
+  ↳ **Settled** (+12 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "outdir jobid" 2>&1 | head -8; expmon gripe --open --search "display 0 table" 2>&1 | head -5; grep -c '<tr' display_rebuild.html
+  ↳ == 5 open report(s) matching 'outdir jobid', every machine, newest first == (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 5731695b "still on 2026-11-30 (rebuild smokes 194562-194565): launch prints 'output: expQ/<jobid>/' and dry-run 'factors: (empty)' although scripts/rebuild/pt_stage2.sbatch sets OUT…
+  ↳ logged as a +1 of 5731695b (entry bda17380) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194562 194563 194564 194565; do echo "== $j $(squeue -h -j $j -o '%T %M' 2>/dev/null)"; tr '\r' '\n' < expQ/rebuild/pt_stage2_$j.out | grep -av '^??' | tail -3 | cut -c1-160; done; expmon note…
+  ↳ == 194562 RUNNING 1:59 (+16 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:194562,194563,194564,194565 max 4h", "summary": "Owner REQUEST ('stage 2: yes', option A) executed: feasibility gate counted as passed (R2 .715 vs .702±.01 = readout noise), written into CAMPAIGN.md w…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.4712 turns=25 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:194562,194563,194564,194565 max 4h", "summary": "Owner REQUEST ('stage 2: yes', option A) executed: feasibility gate counted as passed (R2 .715 vs .702±.01 = readout noise), written into CAMPAIGN.md with the new gate-1 read rule (all models of one page set in one recall job, fresh R2 beside K); REQUEST and resolved BLOCKED.md deleted; docs/stage2_rebuild.md updated. Launched the four stage-2 20-step smokes (K 194562, S 194563, W 194564, P 194565; seed 43, 1 A100 -p gpu, --time 1:30:00, --mem 65G = R2 MaxRSS 42.8 GB x 1.5), all RUNNING and loading models at wake end. Next wake: read smokes (config check, s/step, MaxRSS, loss, task counts), then the four full runs; ft.sbatch config re-check, gate-1 references and arm L follow.", "launched": ["194562", "194563", "194564", "194565"], "gripes": ["+1 of 5731695b: launch prints outdir expQ/<jobid> and empty factors for a launcher that sets a named OUT and echoes FACTORS"]}
+== final:
+{"next":"wake-when","wake_when":"job:194562,194563,194564,194565 max 4h","summary":"Owner REQUEST ('stage 2: yes', option A) executed: feasibility gate counted as passed (R2 .715 vs .702±.01 = readout noise), written into CAMPAIGN.md with the new gate-1 read rule (all models of one page set in one recall job, fresh R2 beside K); REQUEST and resolved BLOCKED.md deleted; docs/stage2_rebuild.md updated. Launched the four stage-2 20-step smokes (K 194562, S 194563, W 194564, P 194565; seed 43, 1 A100 -p gpu, --time 1:30:00, --mem 65G = R2 MaxRSS 42.8 GB x 1.5), all RUNNING and loading models at wake end. Next wake: read smokes (config check, s/step, MaxRSS, loss, task counts), then the four full runs; ft.sbatch config re-check, gate-1 references and arm L follow.","launched":["194562","194563","194564","194565"],"gripes":["+1 of 5731695b: launch prints outdir expQ/<jobid> and empty factors for a launcher that sets a named OUT and echoes FACTORS"]}
+== rc=0 secs=211
+== verify: 3/4
+== codereview: none

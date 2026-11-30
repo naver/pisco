@@ -76,6 +76,10 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   overfit model `expQ/slotcheck/o_bf16/model` .921 ± .01 (known positive, job 192209), the reference paired with itself
   1.000. FAIL → the campaign STOPS before any training: BLOCKED.md "gate 1 cannot be read on today's code" with the
   numbers, NEXT `waiting-owner`. A bug in the new launcher is not a finding: fix it and re-run.
+  **Read 2026-11-25, decided by the owner 2026-11-30 17:10 ("stage 2: yes", option A): PASSED.** o_bf16 .921 (100 / 100
+  identical, 193566), reference 1.000 (193567); R2 .715 (193565) missed .702 ± .01 by .003 = greedy-readout noise of a
+  non-confident model (today − recorded +1.3 pt [−2.4, +5.2], sign p .54), counted as passed. In exchange, gate 1 below
+  reads every model of one page set in ONE recall job (one node), with a fresh R2 pass beside K.
 - **Seed floor (first read of gate 1):** K − R2 per page on every gate-1 set. A change arm's gain must exceed |K − R2|
   on that set, or it is reported as inside the floor, never as a gain.
 - **Gate 1 (S, P; n = 100 + 100 + 360 pages, paired per page, sign test + bootstrap CI):** plain-AE page word recall on
@@ -84,7 +88,9 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   reference = one `--arm ref` pass shared by every model). PASS = change − K ≥ +3 pt with the CI above 0 and above the
   seed floor on held-out dense pages AND on eval pages → its gate-2 finetune. FAIL on both → `closed`, no finetune.
   One of two → reported, ONE owner question. Report beside it: recall by fifth of the page (the .87 → .75 top-to-bottom
-  slope) and the share of document AE targets cut at 768 tokens.
+  slope) and the share of document AE targets cut at 768 tokens. **Read rule (owner, option A, 2026-11-30):** all models
+  of one page set (K, S, W, P and a fresh R2) are read in ONE `recall.sbatch` job (one node, several `NAME:MODEL:SET`
+  passes); R2's read-to-read difference (fresh − 193565 on dense100) is reported beside the seed floor.
 - **Gate 1 for W (n = 100 long pages + the sets above):** guard = W's plain-AE recall on the three sets above is not
   below K by more than the seed floor. Its own read: on 100 untrained pdfa pages over 768 tokens (`eval_data/rebuild_long100`,
   to build from the untrained tail like build 191891), the cued readout of each page's LAST 768 tokens (the W prompt,
