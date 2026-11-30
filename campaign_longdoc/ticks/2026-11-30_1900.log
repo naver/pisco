@@ -1,0 +1,93 @@
+== campaign longdoc wake 2026-11-30_1900  reasons=idle,scheduled  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796032802 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=1.4 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6399 sig=3f0317b9 same=2 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-in_1
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/hook.log
+== session f502311c-5d41-4a80-ab44-f022f8449b01  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Bash: sed -n 1,200p /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/f502311c-5d41-4a80-ab44-f022f8449b01/tool-results/byvqq69l6.txt | cut -c1-600
+  ↳ <persisted-output> (+22 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/f502311c-5d41-4a80-ab44-f022f8449b01/tool-results/byvqq69l6.txt
+  ↳ 14	- BLOCKED.md: absent (+119 lines)
+→ Bash: F=/home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/f502311c-5d41-4a80-ab44-f022f8449b01/tool-results/byvqq69l6.txt; grep -n '^## ' $F; wc -l $F
+  ↳ 5:## Sensors (newest first, 3 ticks) (+11 lines)
+→ Bash: F=/home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/f502311c-5d41-4a80-ab44-f022f8449b01/tool-results/byvqq69l6.txt; sed -n '150,195p' $F | cut -c1-200; sed -n '166,195p' $F | cut -c200-1500 | grep -v '^$' | head -40
+  ↳ 191306     T    -        ended     closed     eval_mm  pisco    t_c256_s43 text_hotpotqa_1500 all      ckpt       10       451584     0        0             none       brief        0         none      (+58 lines)
+Reading the campaign state and law now. The last wake left a plan: relaunch the long-document data build alone.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; wc -l STATE.md CAMPAIGN.md known_issues.md; cat STATE.md
+  ↳ 255 STATE.md (+258 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls .expmon/campaign/longdoc/; cat .expmon/campaign/longdoc/VERIFY.md 2>/dev/null | sed -n '1,80p' | cut -c1-2000 | grep -n 'Arm U repeat, plan\|untracked' 
+  ↳ alerted (+47 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json;d=json.load(open('.expmon/campaign/longdoc/verify.result.json')); ⏎ print(type(d));  ⏎ import sys ⏎ s=json.dumps(d) ⏎ i=s.find('untracked'); print(s[i-1500:i+1500]) ⏎ "; git …
+  ↳ <class 'dict'> (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; git ls-files scripts/longdoc/ | grep -E 'mmlb|eval_seq'; git status --short scripts/ pisco/ | head; md5sum scripts/longdoc/build_mmlb.py scripts/longdoc/build_mmlb.sbatch scripts/longdoc/eval_seq.sbatc…
+  ↳ scripts/longdoc/build_mmlb.py (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; grep -n '^## \|^### ' CAMPAIGN.md; sed -n '140,175p' CAMPAIGN.md
+  ↳ 9:## Mission (+47 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -n '240,398p' CAMPAIGN.md
+  ↳ ## Budget and caps (+158 lines)
+Next step: relaunch the long-document data build (MMLongBench-Doc) alone, after checking the download fix and the timing rule.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longdoc/build_mmlb.sbatch; sed -n 1,80p scripts/longdoc/build_mmlb.py; tail -15 campaign_longdoc/known_issues.md | cut -c1-400
+  ↳ #!/bin/bash (+114 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 191515,194566 -o JobID,State,Elapsed,MaxRSS,ExitCode -n | head; grep -n '1:35' campaign_longdoc/STATE.md EXPERIMENTS.md | tail -5 | cut -c1-400
+  ↳ 191515        COMPLETED   00:31:12                 0:0  (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls eval_data/ | grep -i mmlb; ls eval_data/longdoc_src_mmlb 2>/dev/null; du -sh eval_data/longdoc_src_mmlb 2>/dev/null; ls eval_data/longdoc_src_mmlb/hf/documents 2>/dev/null | wc -l; tail -5 expQ/long…
+  ↳ longdoc_src_mmlb (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"194566"\|194566' .expmon/runs.jsonl | head -2 | cut -c1-1200
+  ↳ {"ts": "2026-11-30 17:35", "jobid": "194566", "launcher": "scripts/longdoc/build_mmlb.sbatch", "argv": [], "git": "9505f09+dirty", "outdir": "/beegfs/scratch/user/hdejean/pisco/expQ/194566", "exp": "l
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --dry-run --exp longdoc --stage U -p gpu-be --exclude='homer-[005-009]' --time 1:35:00 --mem 45G scripts/longdoc/build_mmlb.sbatch 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --time 1:35:00 --mem 45G scripts/longdoc/build_mmlb.sbatch  (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp longdoc --stage U -p gpu-be --exclude='homer-[005-009]' --time 1:35:00 --mem 45G scripts/longdoc/build_mmlb.sbatch 2>&1 | tail -8
+  ↳ Submitted batch job 194603 (+6 lines)
+The data build is submitted (job 194603). Recording the intent and checking it starts cleanly.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 194603 "intent: arm U repeat, cell 101 of 111: relaunch of the MMLongBench-Doc build ALONE (build_mmlb.py 54c3aef6: per-file download, a size-mismatching PDF is skipped and its questions…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat expQ/longdoc/build_mmlb_194603.out | cut -c1-300 | tail -20
+  ↳ FACTORS kind=build_long arm=U sets=mmlb_pages_p10,p40,closedbook,needle_pages suffix=none source=MMLongBench-Doc px=1003520 (+2 lines)
+→ ToolSearch: {"query": "select:Monitor", "max_results": 1}
+While the build runs, I'll fix one verifier point: the 10→40 page drop of the compressed model has no confidence interval yet. A small paired calculation on existing result files gives it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,30p scripts/longdoc/length_effect.py | cut -c1-250; ls expQ/longdoc/e_r42/eval/ | grep pages_1500_p
+  ↳ """Paired contrasts of judged eval files (campaign longdoc, arms J / L / U). Stdlib only. (+32 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for s in 42 43; do E=expQ/longdoc/e_r$s/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500; python3 -I scripts/longdoc/length_effect.py --strip_bucket --json expQ/longdoc/length/R_dr…
+  ↳ + 0.4286  (rows 1407)  expQ/longdoc/e_r42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 194603 -h -o '%T %M'; tail -4 expQ/longdoc/build_mmlb_194603.out | cut -c1-300; expmon campaign report --section leaves 2>&1 | head -40 | cut -c1-300
+  ↳ RUNNING 0:47 (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/length; for f in U_D_pages_s4{2,3}_{match,em}.json; do python3 -c " ⏎ import json,sys;d=json.load(open('$f'));print('$f',{k:d[k] for k in d if k not in ('files','terms')})" | cut -c1-300; d…
+  ↳ U_D_pages_s42_match.json {'metric': 'match', 'n': 1407, 'mean': 0.01847903340440654, 'ci95': [-0.0014214641080312722, 0.03909026297085998], 'pos': 100, 'neg': 79, 'sign_p': 0.1347243493166651} (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 194603 -h -o '%T %M'; tail -5 expQ/longdoc/build_mmlb_194603.out | cut -c1-300
+  ↳ RUNNING 0:58 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; python3 - <<'EOF' ⏎ s=open('STATE.md').read() ⏎ a=s.index('## This wake'); b=s.index('## TL;DR') ⏎ new_head='''# STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; neve…
+  ↳ 14:- Verifier point fixed: R's own 10 → 40 page drop now has its paired test (`length_effect.py --strip_bucket`, n 1,407, (+4 lines)
+Updating the campaign state file with this wake's facts (build relaunched, new confidence intervals).
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ 38	  - s43: 40 pages +3.8 [+1.9, +5.9] 136 / 82 (193608 .461 vs 192364 .422); 10 pages +0.5 [−1.4, +2.3] 91 / 84 (193607 (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ 129	 (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; python3 - <<'EOF' ⏎ s=open('STATE.md').read() ⏎ old1='''match +1.9 [−0.1, +3.9] / +1.9 [−0.1, +3.9]; EM +1.8 [−0.1, +3.6] / +1.9 [−0.1, +3.7]. Sign kept and ⏎     within 2 pt of the ru…
+  ↳ 1 (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ST=$(sacct -j 194603 -X -n -o Start | tr -d ' '); echo $ST; sed -i "s/started 19:0x/started ${ST#*T}/; s/5 cells\n     in one wake (4 per wake: base + 3 R, the 4th R next wake, or base waits):/X/" camp…
+  ↳ 2026-11-30T19:02:39 (+5 lines)
+The download stage passed: 1,091 questions on 135 PDFs, one PDF skipped as planned. The build is now rendering pages. Checking whether my tooling complaints are already filed.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep 194603 .expmon/runs.jsonl | cut -c1-400; expmon gripe --open --search brief large 2>&1 | head -8 | cut -c1-250; expmon gripe --open --search grid brief 2>&1 | head -8 | cut -c1-250
+  ↳ {"ts": "2026-11-30 19:02", "jobid": "194603", "launcher": "scripts/longdoc/build_mmlb.sbatch", "argv": [], "git": "5f047f9+dirty", "outdir": "/beegfs/scratch/user/hdejean/pisco/expQ/194603", "exp": "l (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search mem manifest 2>&1 | head -6 | cut -c1-250
+  ↳ == 1 open report(s) matching 'mem manifest', every machine, newest first == (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 24989ea7 "pisco/longdoc 2026-11-30 19:00: BRIEF.md 67 KB, 48 KB of it the 'expmon grid longdoc' section (101 runs x ~50 factor columns, mostly '-'); one Read and one cat both spille…
+  ↳ logged as a +1 of 24989ea7 (entry 275434f0) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; grep -n 'mi_phone' known_issues.md | cut -c1-50; grep 'mi_phone' known_issues.md | sed 's/.*| download per file/| download per file/'
+  ↳ 48:| a build job dies with `OSError: Consistency c (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longdoc; sed -i '48s/| download per file, skip and list a mismatching document (build_mmlb.py 54c3aef6); never chain cells on an unproven build |/| download per file, skip and list a mismatchin…
+  ↳ 340 vs `x-linked-size` 24,877,442): deterministic, a retry fails again | download per file, skip and list a mismatching document (build_mmlb.py 54c3aef6; worked in 194603: the per-file fetch got HTTP  (+5 lines)
+While the pages render, I'll read the batch-eval launcher so the next wake can submit the eval jobs without delay.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longdoc wake 2026-11-30 19:00: arm U repeat build relaunched ALONE as 194603 (cell 101 of 111, CPU, --time 1:35 = 191515 0:31 x3, --mem 45G = 29.5 GiB x1.5); download stage passed in 1:20:…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:194603 max 2h", "summary": "Relaunched the MMLongBench-Doc data build on its own as job 194603. This is cell 101 of 111 and runs on CPU. The build is for the one repeat of the slot-reading probe that …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.9422 turns=39 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:194603 max 2h", "summary": "Relaunched the MMLongBench-Doc data build on its own as job 194603. This is cell 101 of 111 and runs on CPU. The build is for the one repeat of the slot-reading probe that the owner approved. Its time limit is 1:35 (the LongDocURL build's 0:31 wall × 3) and its memory request is 45G (29.5 GiB × 1.5). The download stage has passed. The PDF the CDN serves at the wrong size, mi_phone.pdf, was skipped as designed. That leaves 1,091 questions on 135 documents, with 1 PDF missing. The job is now rendering pages. I fixed three points the verifier raised. First, the builder scripts were already committed (a6c3d8e) and are clean in git. Second, the compressed model's 10→40 page drop now has a paired test, n 1,407: s42 −7.8 [−10.0, −5.7], p 6e-13; s43 −6.7 [−8.8, −4.6], p 1e-9. Third, the dilution D under match and EM is now written to two decimals with its sign tests. STATE.md, known_issues.md and NEXT are updated. When the build ends, the next wake reads the usable question count (300 or more is needed) and submits the base and R eval jobs through eval_seq.sbatch.", "launched": ["194603"], "verdicts": [], "gripes": ["+1 24989ea7: longdoc BRIEF.md is 67 KB, 48 KB of it the grid section", "+1 72b72e60: the brief's 'this campaign's check' lists the rebuild campaign's jobs and the daemon", "new gap: --mem is not recorded in the slurm dict of runs.jsonl"]}
+== final:
+{"next":"wake-when","wake_when":"job:194603 max 2h","summary":"Relaunched the MMLongBench-Doc data build on its own as job 194603. This is cell 101 of 111 and runs on CPU. The build is for the one repeat of the slot-reading probe that the owner approved. Its time limit is 1:35 (the LongDocURL build's 0:31 wall × 3) and its memory request is 45G (29.5 GiB × 1.5). The download stage has passed. The PDF the CDN serves at the wrong size, mi_phone.pdf, was skipped as designed. That leaves 1,091 questions on 135 documents, with 1 PDF missing. The job is now rendering pages. I fixed three points the verifier raised. First, the builder scripts were already committed (a6c3d8e) and are clean in git. Second, the compressed model's 10→40 page drop now has a paired test, n 1,407: s42 −7.8 [−10.0, −5.7], p 6e-13; s43 −6.7 [−8.8, −4.6], p 1e-9. Third, the dilution D under match and EM is now written to two decimals with its sign tests. STATE.md, known_issues.md and NEXT are updated. When the build ends, the next wake reads the usable question count (300 or more is needed) and submits the base and R eval jobs through eval_seq.sbatch.","launched":["194603"],"verdicts":[],"gripes":["+1 24989ea7: longdoc BRIEF.md is 67 KB, 48 KB of it the grid section","+1 72b72e60: the brief's 'this campaign's check' lists the rebuild campaign's jobs and the daemon","new gap: --mem is not recorded in the slurm dict of runs.jsonl"]}
+== rc=0 secs=281
+== verify: fail
+== codereview: none

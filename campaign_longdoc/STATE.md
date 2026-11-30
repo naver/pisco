@@ -1,27 +1,19 @@
 # STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-11-30 17:30 (woken by the owner's REQUEST + GATE). NEXT: `wake-in 30` (this wake used its 4
-submissions; the next wake relaunches the build ALONE).
+Last wake: 2026-11-30 19:00 (idle, scheduled). NEXT: `wake-when job:194603 max 2h` (the MMLongBench-Doc build).
 Question: where do long inputs lose accuracy (eval, training data, length, `<MEM>` reading, positions, long-chunk
 training)? Diagnosis only: inference probes and CPU audits, no training.
 
 ## This wake
-- OWNER REQUEST 2026-11-30 17:11 executed: answer "repeat — option B" (owner's words "long input repeat") to the final
-  checkpoint. ONE repeat of arm U (keep the most-attended eighth of the slots, 40 vs 10 pages) on new documents,
-  MMLongBench-Doc. Law amended before any cell: budget cells 96 → 111, GPU-h 114 → 116; gate "Arm U repeat" under
-  Decision gates (CONFIRMED only if D ≥ +3 with the CI above 0 at both seeds; otherwise closed with both reads).
-  REQUEST and BLOCKED.md deleted. MMLongBench-Doc licence: data CC BY-NC 4.0 (research use), recorded by the arm E
-  check in `scripts/longdoc/longdoc_build.py`'s header; research use is allowed.
-- New code (freely patchable): `scripts/longdoc/build_mmlb.py` (54c3aef6) + `build_mmlb.sbatch`: pages windows of 10 /
-  40 pages (arm E construction, no per-PDF cap), closed-book set, needle set. `scripts/longdoc/eval_seq.sbatch`: runs
-  `eval_mnt.sbatch` on several sets of one model in one job (each output = the single-set cell's).
-- First chain FAILED, 4 cells spent: build 194566 died after 0:40 (FAILED 1:0): `OSError: Consistency check failed:
-  file should be of size 24877442 but has size 31841340 (mi_phone.pdf)`. `curl -I` on the file: the CDN serves
-  31,841,340 bytes, the hub records 24,877,442 → deterministic, a retry fails. Fix (`build_mmlb.py` — the
-  `snapshot_download` line): per-file download, a mismatching PDF is skipped and listed. The 3 cells chained on it
-  (closed-book 194567, uncompressed p10 194568, p40 194569) were held `DependencyNeverSatisfied`; killed with
-  `expmon kill`, verdicts closed "launch fault". Known issue row added.
-- ALERT "crontab has no 'campaign tick' line": the known false alarm (the tick's sensor `cron=6`); ALERT deleted.
+- Verifier point fixed: `build_mmlb.py` (54c3aef6), `build_mmlb.sbatch` (481f8e3a) and `eval_seq.sbatch` (a0a2a212) are
+  committed (tick commit a6c3d8e) and clean in git before the build launched.
+- Relaunched the MMLongBench-Doc build ALONE: job 194603 (cell 101 of 111), RUNNING on homer-018. `--time 1:35:00` =
+  LongDocURL build 191515 wall 0:31:12 × 3; `--mem 45G` = 191515 MaxRSS 29.5 GiB × 1.5. 134 of 135 PDFs (643 MB) are
+  already on disk from 194566; the per-file download skips the size-mismatching `mi_phone.pdf` and drops its
+  questions. Nothing is chained on it (law, 2026-11-30 tightening).
+- Verifier point fixed: R's own 10 → 40 page drop now has its paired test (`length_effect.py --strip_bucket`, n 1,407,
+  tables `expQ/longdoc/length/R_drop_pages_p40_p10_s4{2,3}.json`), in the Open block below.
+- Verifier point fixed: match / EM D written to two decimals with their sign tests (no rounding up).
 
 ## TL;DR — where this leaves the question
 **Settled**
@@ -46,8 +38,9 @@ training)? Diagnosis only: inference probes and CPU audits, no training.
   - s43: 40 pages +3.8 [+1.9, +5.9] 136 / 82 (193608 .461 vs 192364 .422); 10 pages +0.5 [−1.4, +2.3] 91 / 84 (193607
     .494 vs 192360 .489); D +3.3 [+0.8, +6.0] sign 173 / 135 p .035.
   - other scorers, D s42 / s43: project prompt +1.8 [−0.9, +4.5] p .24 / +3.8 [+0.9, +6.6] p .012 (193645 copies vs
-    192405 copies); match +1.9 [−0.1, +3.9] / +1.9 [−0.1, +3.9]; EM +1.8 [−0.1, +3.6] / +1.9 [−0.1, +3.7]. Sign kept and
-    within 2 pt of the rubric at each seed, so D is not judge-sensitive.
+    192405 copies); match +1.85 [−0.14, +3.91] sign 100 / 79 p .13 / +1.92 [−0.07, +3.91] 101 / 80 p .14; EM +1.78 [−0.07, +3.62]
+    81 / 62 p .13 / +1.85 [−0.07, +3.70] 89 / 70 p .15 (`U_D_pages_s4{2,3}_{match,em}.json`). Sign kept and within 2 pt
+    of the rubric at each seed, so D is not judge-sensitive; the match / EM CIs touch 0.
   - Gate (CAMPAIGN.md:144-146): cause = D ≥ +3 with the CI above 0 at both seeds → missed at s42 by 0.2 pt; not this
     cause = CI inside ±3 at both → no (upper bounds +5.3 / +6.0). By the "Promising, then ONE repeat" rule a repeat on
     new items comes next; the owner funded it on 2026-11-30 (MMLongBench-Doc, in progress). My reading, not the law's letter:
@@ -136,24 +129,28 @@ training)? Diagnosis only: inference probes and CPU audits, no training.
     191221), −0.6 [−2.7, +1.3] 121 / 130 (s43; 191307 vs 191306): the same seed pattern as arm E's long text.
 
 **Open, and running**
-- Nothing running. Cells used 100 of 111 (96 + 4 of the failed chain); GPU-h 98.3 of 116 by sacct (the 4 new jobs used
-  no GPU time: one CPU job, three never ran).
+- RUNNING: the MMLongBench-Doc build, job 194603 (CPU, homer-018, started 19:02:39, `--time 1:35`). Cells used 101 of 111;
+  GPU-h 98.3 of 116 by sacct (194566-194569 and 194603 use no GPU).
 - Arm U repeat, plan (7 cells, 101-107; the 4 left are the relaunch margin):
-  1. next wake: build `scripts/longdoc/build_mmlb.sbatch` ALONE (`--time 1:35:00 --mem 32G`, CPU), `wake-when job:<build>`.
-     Check its log: usable questions (≥ 300, else no repeat), PDFs skipped, evidence base, rendered pages.
-  2. then, `eval_seq.sbatch` (all `--env MNT=512 --env PX=1003520`; `-p gpu-be --exclude='homer-[005-009]'`):
+  1. NOW: the build 194603 runs alone. When it ends, read its log: usable questions (≥ 300, else no repeat; the
+     script exits non-zero below 300), PDFs skipped (expected 1: `mi_phone.pdf`), questions dropped, rendered pages;
+     verdict it.
+  2. then, `eval_seq.sbatch` (all `--env MNT=512 --env PX=1003520`; `-p gpu-be --exclude='homer-[005-009]'`): 5 eval
+     jobs + the re-judge = 6 submissions, over two wakes (cap 4 per wake): base + 3 R first, the 4th R + re-judge next:
      - base: `expQ/longdoc/e_r42/model base TOPK=0 <ED>/longdoc_mmlb_closedbook TOPK=1000 CML=1024
        <ED>/longdoc_mmlb_needle_pages <ED>/longdoc_mmlb_pages_p10 <ED>/longdoc_mmlb_pages_p40`;
      - R: `expQ/longdoc/{e_r42,e_r43}/model pisco TOPK=1000 CML=1024 DML=5612 <ED>/longdoc_mmlb_pages_p10
        <ED>/longdoc_mmlb_pages_p40`, and `{u_r42,u_r43}` the same plus `KEEPF=0.125 KEEPM=attn_global`;
      - `--time` = the sum of the measured 1,407-row walls × 3 × n / 1,407 (walls: closed-book 0:30, needle 0:20,
        uncompressed p10 1:22 / p40 3:22, R plain p10 1:13 / p40 3:53, eighth p10 1:10 / p40 3:12); `--mem` = the
-       largest MaxRSS × 1.5 (base 22G, plain 9G, eighth 26G).
+       largest MaxRSS × 1.5 (base 22G, plain 9G, eighth 26G). Read `eval_seq.sbatch`'s argument shape before the
+       first launch and `--dry-run` each.
   3. last: one project-prompt re-judge (`rejudge.sbatch UREP_mmlb <8 R files>`, afterok the 4 R jobs), then
      `length_effect.py --strip_bucket` for D per seed, and a PDF-resampling bootstrap (to add to length_effect.py).
 - Arm U on LongDocURL (the first read, unchanged): D +2.8 [+0.4, +5.3] (s42) / +3.3 [+0.8, +6.0] (s43), between the bars.
-- The 40-page loss to explain: Δ_len −6.5 (s42) / −5.3 (s43); R's own 10 → 40 page drop .507 → .429 = −7.8 (s42,
-  192326 → 192324), .489 → .422 = −6.7 (s43, 192360 → 192364). Arm P bounds the position cost only on 10-page inputs
+- The 40-page loss to explain: Δ_len −6.5 (s42) / −5.3 (s43); R's own 10 → 40 page drop, paired per question (n 1,407,
+  `R_drop_pages_p40_p10_s4{2,3}.json`): s42 .507 → .429 −7.8 [−10.0, −5.7] sign 64 / 174 p 6e-13 (192326 → 192324),
+  s43 .489 → .422 −6.7 [−8.8, −4.6] 73 / 167 p 1e-9 (192360 → 192364). Arm P bounds the position cost only on 10-page inputs
   moved to 40-page position ids (CI lower bound −1.4 pt); it was not measured on the 40-page inputs themselves.
 - provisional (plumbing, 300 rows, never decides): R s42 − uncompressed on LongDocURL. Pages cap 256 −17.0 [−23.0,
   −11.0] (24 / 75; 191673 vs 191669); text cap 256 −16.3 [−21.7, −11.0] (15 / 64; 191674 vs 191670); mixed cap 512
@@ -187,6 +184,7 @@ logs `expQ/longdoc/eval_mnt_<jobid>.out`.
 ## Owned jobs
 | job | arm | state | rows | note |
 |---|---|---|---|---|
+| 194603 | U repeat: MMLongBench-Doc build (relaunch) | RUNNING (CPU, homer-018) | — | build_mmlb.py 54c3aef6; `--time 1:35 --mem 45G` |
 | 194566 | U repeat: MMLongBench-Doc build | FAILED 1:0 at 0:40, verdict closed | — | CDN size mismatch on mi_phone.pdf; fixed in build_mmlb.py 54c3aef6 |
 | 194567 / 194568 / 194569 | U repeat: closed-book / uncompressed p10 / p40 | CANCELLED (held on the failed build), verdict closed "launch fault" | — | never ran |
 | 193645 | J project-prompt re-judge of the 6 U / P files | COMPLETED, verdict closed "health OK" | 6 × 1,407 | copies in `expQ/longdoc/rejudge/UP_pages_p10_p40/` |
@@ -207,7 +205,7 @@ logs `expQ/longdoc/eval_mnt_<jobid>.out`.
 | 191517 | J re-judge (first try) | FAILED, verdict closed "launch fault" | — | replaced by 191629 |
 | 191515 / 191516 / 191392 / 191393 / 191375-191378 / 191390 / 191391 / 191305-191308 / 191218-191221 / 191169-191172 / 191148-191155 / 191165-191168 / 191145-191147 | E, L, T, A | COMPLETED, verdict closed | | |
 
-Cells used: 100 of 111 (`.expmon/runs.jsonl`, exp longdoc). Code md5 for the arm E grid: eval_mm_4b.sh b3d1cda1,
+Cells used: 101 of 111 (`.expmon/runs.jsonl`, exp longdoc). Code md5 for the arm E grid: eval_mm_4b.sh b3d1cda1,
 eval_mm_docqa.py dfe32aa0, judge_mm_docqa.py 02bc8748, pisco/model.py f8ae6efe, eval_mnt.sbatch 1c874b32; U / P cells
 the same but model.py 2a1cc007.
 
@@ -218,7 +216,7 @@ the same but model.py 2a1cc007.
 | arm | status | next |
 |---|---|---|
 | E long-document yardstick | DONE (provisional): gap −16 to −24 pt at every size, seeds within 2 pt; length loss on page images at 40 pages (both seeds, judge / project / match); no bar elsewhere; long-chunk text: seeds disagree | — |
-| U reading many `<MEM>`s | BETWEEN THE BARS (provisional): D +2.8 / +3.3, positive under every scorer, s42 below +3 | ONE repeat on MMLongBench-Doc (owner 2026-11-30): build, then 6 eval cells; gate "Arm U repeat" |
+| U reading many `<MEM>`s | BETWEEN THE BARS (provisional): D +2.8 / +3.3, positive under every scorer, s42 below +3 | ONE repeat on MMLongBench-Doc (owner 2026-11-30): build 194603 running, then 5 eval cells + 1 re-judge; gate "Arm U repeat" |
 | P positions | DECIDED (provisional): not this cause, −0.6 / −0.1 (project −0.4 / −0.1) | — |
 | L length on a fixed model | NOT DECIDED (cap confound); 512 re-run not approved | answered by arm E |
 | J instrument | control 1 PASS; project prompt run on every number that decides | — |
