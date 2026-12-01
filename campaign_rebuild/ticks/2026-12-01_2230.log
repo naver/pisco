@@ -1,0 +1,85 @@
+== campaign rebuild wake 2026-12-01_2230  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796131801 live=194800:PENDING,194797:PENDING,194795:RUNNING,194796:RUNNING,194580:RUNNING,194579:RUNNING,194578:RUNNING,194577:RUNNING,194803:PENDING,194802:PENDING,194801:PENDING running=6 pending=5 problems=0 problems_other=0 new=0 gpuh24=102.5 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=6 daemon=1 disk_gb=5727 sig=904a688c same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194795,194796_max_10h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== session c0a51111-7de9-4c93-a554-1aaeca8243df  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ # Wake brief — campaign rebuild — 2026-12-01_2230   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+158 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; ls -la; cat GATE; echo ---; cat REQUEST; echo ---; cat STATE.md
+  ↳ total 102 (+147 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; cat CAMPAIGN.md
+  ↳ # CAMPAIGN rebuild — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+264 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "gate\b\|GATE" campaign_rebuild/known_issues.md | head -20; echo ---; ls scripts/rebuild/; echo ---; cat scripts/rebuild/recall.sbatch
+  ↳ 14:| `gpucap free <type>` prints "total: 0" for hours while squeue shows that GPU type running | the type string matches no gres — a gate failing CLOSED | fix CAMP_GPU_TYPE in campaign.conf (owner), B (+74 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/rebuild/recall/ expQ/rebuild/; grep -E '"(193565|193566|193567|194769|194801)"' .expmon/runs.jsonl | head -5 | cut -c1-1500
+  ↳ expQ/rebuild/: (+68 lines)
+Executing the owner's request (close the usage-limit question), then chaining the gate-1 recall reads behind the four stage-2 runs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sinfo -p gpu-be,gpu -o "%P %l" | sort -u; sacct -j 193565,193566,193567,194769 --format=JobID,Elapsed,MaxRSS,State -n -P | grep -v extern; ls expQ/rebuild/K expQ/rebuild/S | head -30
+  ↳ gpu 15-00:00:00 (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 193565,193566 --duplicates --format=JobID,Start,Elapsed,MaxRSS,State,NodeList -n -P | grep -v extern; grep -E "^=== |plumbing|EXIT|real|s/it|it/s\]" expQ/rebuild/recall_193565.out | tail -8; g…
+  ↳ 193565|2026-11-25T21:17:24|00:10:00||PREEMPTED|homer-019 (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "model\b\|output_dir\|/model" scripts/rebuild/pt_stage2.sbatch | head; ls expQ/archq3/pt_mm_5M_spread/; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_ju…
+  ↳ 27:START=$R/expQ/archq3/pt_text_5M_spread/model (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon help 2>&1 | grep -i -n "gate" | head; grep -rn "GATE" campaign_rebuild/ticks/*.log 2>/dev/null | tail -5; git log --oneline -3 -- campaign_rebuild/GATE
+  ↳ 2:Companion to gpucap (capacity). Job plumbing is generic; results/monitoring are delegated to (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -ln "GATE" campaign_rebuild/ticks/2026-12-01_19*.log; grep -h -o "rm [^;]*\(GATE\|REQUEST\|BLOCKED\)[^;]*" campaign_rebuild/ticks/2026-12-01_19*.log | head
+  ↳ campaign_rebuild/ticks/2026-12-01_1930.verify.log (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && rm REQUEST BLOCKED.md && ls
+  ↳ campaign.conf (+11 lines)
+Owner's request done (usage-limit question closed, REQUEST and BLOCKED.md removed). Now dry-running the three gate-1 recall jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; Q=/beegfs/scratch/user/hdejean/pisco/expQ; R2=$Q/archq3/pt_mm_5M_spread/model ⏎ expmon launch --exp rebuild --stage g1_heldout --dry-run -p gpu-be --exclude 'homer-[005-009]' --time 12:30:00 --mem 11G …
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009] --time 12:30:00 --mem 11G --dependency afterok:194577:194578:194579:194580 scripts/rebuild/recall.sbatch k_heldout:/beegfs/scratch/user/hdejean (+3 lines)
+The shell (zsh) ate the R2 pass's `:slotcheck…` suffix as a modifier; re-running with braces.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; Q=/beegfs/scratch/user/hdejean/pisco/expQ; R2=$Q/archq3/pt_mm_5M_spread/model ⏎ for SET in slotcheck_dense100_heldout; do echo "${R2}:${SET}"; done ⏎ expmon launch --exp rebuild --stage g1_heldout --dr…
+  ↳ /beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model:slotcheck_dense100_heldout (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -E '"194802"' .expmon/runs.jsonl | cut -c1-900; sacct -j 191531,191661 --format=JobID,Elapsed,MaxRSS,State -n -P | grep -v extern | head -6; ls expQ/ft_mm_4b_184778/eval/ expQ/freeze/ref_s42/eval/…
+  ↳ {"ts": "2026-12-01 21:35", "jobid": "194802", "launcher": "eval_mm_4b.sh", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_L_s42/model", "pisco", "", "/beegfs/scratch/user/hdejean/pisco/e (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; Q=/beegfs/scratch/user/hdejean/pisco/expQ ⏎ expmon launch --exp rebuild --stage L_eval --parent 194795 --dry-run --env PX=1003520 -p gpu-be --exclude 'homer-[005-009]' --time 0:57:00 --mem 8G --depende…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009] --time 0:57:00 --mem 8G --dependency afterok:194795 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_L_s42/model pisco  /beegfs (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "intent: gate 1 reads for S and P (and W's guard), one recall.sbatch job per page set (owner rule option A: K, S, W, P and a fresh R2 in ONE job), afterok all four stage-2 runs 194577-19458…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note --long "intent: gate 1 reads for S and P (and W's guard), one recall.sbatch job per page set (owner rule option A: K, S, W, P and a fresh R2 in ONE job), afterok all four stage-2 runs 19457…
+  ↳ expmon note: 186 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; Q=/beegfs/scratch/user/hdejean/pisco/expQ; R2=$Q/archq3/pt_mm_5M_spread/model; D=afterok:194577:194578:194579:194580 ⏎ expmon launch --exp rebuild --stage g1_heldout -p gpu-be --exclude 'homer-[005-009…
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/194826/   (unless the script sets a named run dir) (+11 lines)
+Four jobs submitted (three gate-1 recall reads, one arm-L photos eval). Now verifying their argv and current training progress, then rewriting STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194826 194827 194828 194829; do grep "\"$j\"" .expmon/runs.jsonl | python3 -I -c "import json,sys; r=json.loads(sys.stdin.readline()); print(r['jobid'], r['stage'], len(r['argv']), r['argv'][-…
+  ↳ 194826 g1_heldout 5 expQ/archq3/pt_mm_5M_spread/model:slotcheck_dense100_heldout {'partition': 'gpu-be', 'exclude': 'homer-[005-009]', 'time': '12:30:00'} {} (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194577 194578 194579 194580; do python3 -I - expQ/rebuild/pt_stage2_$j.out <<'EOF' ⏎ import re,sys ⏎ t=open(sys.argv[1],errors='ignore').read() ⏎ L=[(float(m.group(1)),float(m.group(2))) for m…
+  ↳ 194577 213 0.923 0.8523 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 194577 --step 136320 loss_last10=0.923 epoch=0.852 2>&1|tail -1; expmon probe 194578 --step 156800 loss_last10=0.807 epoch=0.980 2>&1|tail -1; expmon probe 194579 --step 151040 loss_last10…
+  ↳ probe recorded: 194577 @136320 (loss_last10=0.923 epoch=0.852)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; IDS=$(python3 -I -c "import json; print(','.join(sorted({json.loads(l)['jobid'] for l in open('.expmon/runs.jsonl') if json.loads(l).get('exp')=='rebuild'})))"); echo $IDS | tr ',' '\n' | wc -l; sacct …
+  ↳ 33 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194577 194578 194579; do python3 -I - expQ/rebuild/pt_stage2_$j.out <<'EOF' ⏎ import re,sys,ast,collections ⏎ last={} ⏎ for l in open(sys.argv[1],errors='ignore'): ⏎     m=re.search(r"task cou…
+  ↳ 194577 workers 4 rows 120008 doc rows 87599 {'desc': 0.071, 'find': 0.093, 'image_ae': 0.259, 'image_ae_over_cap': 0.059, 'image_cont': 0.047, 'text': 0.471} (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "over_cap\|image_ae_window'\|task_counts\[" pisco/mm_collator.py | head -12
+  ↳ 433:                    self._count_task(sources[idx], "image_ae_over_cap")
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 420,440p pisco/mm_collator.py
+  ↳ task = str(np.random.choice(names, p=probs)) (+20 lines)
+Checked: the "over cap" count is a side counter, not a task. Recomputing the shares without it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194577 194578 194579; do python3 -I - expQ/rebuild/pt_stage2_$j.out <<'EOF' ⏎ import re,sys,ast,collections ⏎ last={} ⏎ for l in open(sys.argv[1],errors='ignore'): ⏎     m=re.search(r"task cou…
+  ↳ 194577 rows 120008 doc rows 82449 {'desc': 0.076, 'find': 0.099, 'image_ae': 0.275, 'image_cont': 0.049, 'text': 0.501} over_cap/AE 0.227 (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; head -12 known_issues.md; tail -4 known_issues.md; wc -l known_issues.md; cat NEXT; ls ../docs/stage2_rebuild.md 2>&1
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; cat >> known_issues.md <<'EOF' ⏎ | a `recall.sbatch` / `cued_recall.sbatch` pass spec built from a shell variable loses its `:SET` suffix in `--dry-run` (`r2_heldout:/…/model` with no …
+  ↳ | a `recall.sbatch` / `cued_recall.sbatch` pass spec built from a shell variable
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 194577 --step 120008 doc_image_ae=0.275 doc_text=0.501 doc_desc=0.076 doc_find=0.099 doc_cont=0.049 ae_over_cap_share=0.227 2>&1|tail -1; expmon probe 194578 --step 140008 doc_image_ae=0.5…
+  ↳ probe recorded: 194577 @120008 (doc_image_ae=0.275 doc_text=0.501 doc_desc=0.076 doc_find=0.099 doc_cont=0.049 ae_over_cap_share=0.227)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+2 lines)
+Now rewriting STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign point arm-l-finetune-smoke-steps --close "smoke done: job 194794 COMPLETED, 20/20 steps" 2>&1 | tail -1; expmon campaign point arm-l-finetune-steps 55/324 "arm-L full finetunes s42/s43,…
+  ↳ point arm-l-finetune-smoke-steps closed (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; echo "wake-when job:194577 max 6h" > NEXT; cat NEXT; ls
+  ↳ wake-when job:194577 max 6h (+12 lines)
+→ StructuredOutput: {"next": "wake-when", "summary": "The owner's request is done: the usage-limit question is closed, and nothing had to move (login 51 now takes over when login 28 hits its limit). REQUEST and BLOCKED.md are deleted, and no question is open. …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.0994 turns=35 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "The owner's request is done: the usage-limit question is closed, and nothing had to move (login 51 now takes over when login 28 hits its limit). REQUEST and BLOCKED.md are deleted, and no question is open. I submitted 4 new jobs, all waiting on other jobs to finish first. Three are the gate-1 page word recall reads (how many of a page's words the model can rebuild from its compressed slots), one job per page set, each reading 5 models (K, S, W, P and a fresh R2). They start when all four stage-2 runs end: held-out dense pages (194826), dense pages (194827) and the gold pages of the document eval set, 120 per source (194828). The fourth (194829) evaluates the arm-L seed-42 finetune on photos and starts when that finetune ends. Stage-2 progress at 22:35, in rows of 160,000: K 136k, S 157k, W 151k, P 112k. The task-mix check still holds at 120k-140k rows: S image AE .525, which is .450 after K's shift (target .45); W AE + window .276 vs K .275. About 23% of document AE targets are cut at 768 tokens. The two arm-L finetunes are at step 55 of 324 and end around 05:00. Spent 124.6 of 225 GPU-h; 33 of 60 cells used. Next wake: when K's stage-2 run ends (around 02:45). Then I close the S, W and K stage-2 runs if healthy and chain the remaining arm-L evals plus the K finetune's documents eval.", "launched": ["194826", "194827", "194828", "194829"], "wake_when": "job:194577 max 6h", "blocked": "", "gripes": [], "verdicts": []}
+== final:
+{"next":"wake-when","summary":"The owner's request is done: the usage-limit question is closed, and nothing had to move (login 51 now takes over when login 28 hits its limit). REQUEST and BLOCKED.md are deleted, and no question is open. I submitted 4 new jobs, all waiting on other jobs to finish first. Three are the gate-1 page word recall reads (how many of a page's words the model can rebuild from its compressed slots), one job per page set, each reading 5 models (K, S, W, P and a fresh R2). They start when all four stage-2 runs end: held-out dense pages (194826), dense pages (194827) and the gold pages of the document eval set, 120 per source (194828). The fourth (194829) evaluates the arm-L seed-42 finetune on photos and starts when that finetune ends. Stage-2 progress at 22:35, in rows of 160,000: K 136k, S 157k, W 151k, P 112k. The task-mix check still holds at 120k-140k rows: S image AE .525, which is .450 after K's shift (target .45); W AE + window .276 vs K .275. About 23% of document AE targets are cut at 768 tokens. The two arm-L finetunes are at step 55 of 324 and end around 05:00. Spent 124.6 of 225 GPU-h; 33 of 60 cells used. Next wake: when K's stage-2 run ends (around 02:45). Then I close the S, W and K stage-2 runs if healthy and chain the remaining arm-L evals plus the K finetune's documents eval.","launched":["194826","194827","194828","194829"],"wake_when":"job:194577 max 6h","blocked":"","gripes":[],"verdicts":[]}
+== rc=0 secs=382
+== verify: 14/18
+== codereview: none
