@@ -1,0 +1,88 @@
+== campaign rebuild wake 2026-12-01_2030  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796124602 live=194580:RUNNING,194579:RUNNING,194578:RUNNING,194577:RUNNING,194769:RUNNING running=5 pending=0 problems=0 problems_other=0 new=0 gpuh24=98.7 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=6 daemon=1 disk_gb=5774 sig=b2e767ae same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194777,194780_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194777,194780 (ended)   (NEXT was: wake-when job:194777,194780 max 4h)
+== session 7ead7d9f-53b5-4b8a-9139-45d0169d475c  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ # Wake brief — campaign rebuild — 2026-12-01_2030   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+120 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ 265 CAMPAIGN.md (+268 lines)
+→ Bash: cat STATE.md && echo ======= && cat known_issues.md
+  ↳ Exit code 1 (+102 lines)
+→ Bash: cat known_issues.md; ls -la; expmon ledger 40 2>&1 | head -5
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+74 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_rebuild/VERIFY.md | head -60; cat campaign_rebuild/BLOCKED.md
+  ↳ # VERIFY — campaign rebuild — 2026-12-01_1930   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+30 lines)
+Reading the results of the two jobs that just ended (arm L's label judge and arm W's readout plumbing).
+→ Bash: sacct -j 194777,194780 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -P; sacct -j 194777,194780 -o JobID,State,ExitCode,Elapsed,MaxRSS -P | head; tail -60 expQ/rebuild/labels_194777.out
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|MaxRSS (+140 lines)
+→ Bash: grep -v '^\s*$' expQ/rebuild/cued_194780.out | grep -vi 'warn' | tail -60; ls -la expQ/rebuild/recall/cued_lim5/
+  ↳ [5/5] 130s (+72 lines)
+→ Bash: head -30 scripts/rebuild/cued_pair.py | grep -n import; md5sum scripts/rebuild/cued_pair.py scripts/rebuild/cued_recall.sbatch scripts/rebuild/cued_recall.py; git log --oneline -3 -- scripts/rebuild/; git status --short scripts/rebuild/ pis…
+  ↳ 14:import argparse (+22 lines)
+→ Bash: cat scripts/rebuild/ft.sbatch; md5sum scripts/rebuild/ft.sbatch scripts/rebuild/config_check.py
+  ↳ #!/bin/bash (+81 lines)
+→ Bash: cat ft_mm_4b.sh | head -60; grep -n "training_dataset\|samples\|num_train_epochs\|max_steps\|gradient_accum\|per_device_train" expQ/ft_mm_4b_184778/training_config.yaml
+  ↳ #!/bin/bash (+43 lines)
+→ Bash: grep -n "samples" pisco/train.py | head -20
+  ↳ 196:    ds = ds.select(range(min(len(ds), config.data.samples)))
+Arm L's cleaned data is built and healthy; arm W's readout plumbing works. Now sizing the arm-L finetune chain (smoke, then seeds 42 and 43).
+→ Bash: sacct -j 184778,184780,183814 -o JobID,State,Elapsed,MaxRSS,NodeList -P | grep -v '\.0|\.extern'; gpucap land a100 1 2>&1 | tail -8; squeue -u hdejean -p gpu -o "%i %j %b %T" 
+  ↳ JobID|State|Elapsed|MaxRSS|NodeList (+82 lines)
+→ Bash: tail -6 .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d.get('jobid'), d.get('stage'), d.get('parent'), d.get('argv'), d.get('slurm'), d.get('env'), d.get('dependency')) ⏎ "
+  ↳ 194768 R_rerun None ['/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/R_s42_rerun/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m'] {'partition': 'gpu-be', 'exclude (+5 lines)
+Recording verdicts for the two finished jobs first.
+→ Bash: expmon verdict 194777 closed "health OK: arm L labels full, COMPLETED 0:0 24:26 homer-018, MaxRSS 17.3 GiB; judged 20,000/20,000 docpages + 8,000/8,000 natural, unparseable 0; planted exact right 50/50 + 50/50, swapped wrong 50/50 + 50/50 (…
+  ↳ verdict recorded: 194777 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: for j in 194577 194578 194579 194580; do f=expQ/rebuild/pt_stage2_$j.out; n=$(tr '\r' '\n' < $f | grep -aoE "\{'loss': '?[0-9.]+'?[^}]*\}" | wc -l); last=$(tr '\r' '\n' < $f | grep -aoE "\{'loss': '?[0-9.]+'?[^}]*\}" | tail -10 | grep -oE "…
+  ↳ 194577 logs=196 last10=0.872 1960/2499 [26:26:31<5:58:55, 39.96s/it] (+3 lines)
+→ Bash: expmon probe 194577 --step 125440 loss_last10=0.872 epoch=0.784 && expmon probe 194578 --step 145984 loss_last10=0.813 epoch=0.913 && expmon probe 194579 --step 140608 loss_last10=0.886 epoch=0.879 doc_ae_plus_window=0.282 doc_window=0.033 …
+  ↳ probe recorded: 194577 @125440 (loss_last10=0.872 epoch=0.784)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+3 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py ft_mm_4b.sh pisco/train.py pisco/mm_utils.py | cut -c1-8,33-; git rev-parse --…
+  ↳ b3d1cda1  eval_mm_4b.sh (+58 lines)
+→ Bash: ls data/mm_ft_docpages_20k_1m_teacher data/mm_ft_natural_8k_teacher; cat data/rebuild_ft_clean_docpages/dataset_dict.json; ls data/rebuild_ft_clean_docpages/train | head -3; cat data/rebuild_ft_clean_docpages/train/dataset_info.json | pytho…
+  ↳ data/mm_ft_docpages_20k_1m_teacher: (+19 lines)
+→ Bash: python3 -c "import json; d=json.load(open('data/rebuild_ft_clean_natural/train/dataset_info.json')); print(list(d['features'].keys())); print(d['features'].get('label_origin'))"; grep -n "label_origin\|remove_unused_columns\|concatenate_dat…
+  ↳ ['docs', 'doc_images', 'query', 'answers', 'gold_positions', 'source', 'query_id', 'gold_label', 'mistral_label', 'label_origin'] (+7 lines)
+Data checks pass (the extra column is a constant the collator ignores). Dry-running the arm-L finetune smoke now.
+→ Bash: expmon launch --exp rebuild --stage L_ft_smoke --parent 194777 --time 1:10:00 --mem 36G --dry-run scripts/rebuild/ft.sbatch L 42 20 2>&1 | tail -20
+  ↳ would submit: sbatch --time 1:10:00 --mem 36G scripts/rebuild/ft.sbatch L 42 20 (+3 lines)
+→ Bash: expmon launch --exp rebuild --stage L_ft_smoke --parent 194777 --constraint gpu_a100 --time 1:10:00 --mem 36G --dry-run scripts/rebuild/ft.sbatch L 42 20 2>&1 | tail -6; grep '"194577"' .expmon/runs.jsonl | python3 -c "import sys,json; d=js…
+  ↳ would submit: sbatch --constraint gpu_a100 --time 1:10:00 --mem 36G scripts/rebuild/ft.sbatch L 42 20 (+4 lines)
+→ Bash: expmon note "intent: arm L finetune SMOKE (plumbing, decides nothing): scripts/rebuild/ft.sbatch L 42 20 (8f9eb8d6, committed) = R s42's argv (184778) from R2 on data/rebuild_ft_clean_docpages (14,468 rows) + data/rebuild_ft_clean_natural (…
+  ↳ expmon note: 126 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+5 lines)
+→ Bash: expmon launch --exp rebuild --stage L_ft --parent 194794 --dependency afterok:194794 --constraint gpu_a100 --time 13:00:00 --mem 36G --dry-run scripts/rebuild/ft.sbatch L 42 2>&1 | tail -3
+  ↳ factors:       (+2 lines)
+→ Bash: expmon note "intent: arm L full finetunes s42 + s43 (gate 2 for L), afterok smoke 194794: scripts/rebuild/ft.sbatch L 42 / L 43 (8f9eb8d6) = R s42 / s43 argv (184778 / 184780) from R2 on the 20,782 cleaned rows (≈324 optimizer steps vs R's …
+  ↳ expmon note: 89 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+5 lines)
+→ Bash: tail -3 .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d.get('jobid'), d.get('stage'), d.get('parent'), d.get('argv'), d.get('slurm'))"; squeue -j 194794,194795,194796 -o "%i %T %r %l …
+  ↳ 194794 L_ft_smoke 194777 ['L', '42', '20'] {'partition': 'gpu', 'constraint': 'gpu_a100', 'time': '1:10:00'} (+6 lines)
+Arm L's finetune chain is queued (smoke running, both seeds wait on it). Now queuing the control arm K's finetune smoke to start when K's stage-2 run ends.
+→ Bash: expmon launch --exp rebuild --stage K_ft_smoke --parent 194577 --dependency afterok:194577 --constraint gpu_a100 --time 1:10:00 --mem 36G --dry-run scripts/rebuild/ft.sbatch K 42 20 2>&1 | tail -2 && expmon note "intent: K-ft SMOKE (plumbin…
+  ↳ outdir:       /beegfs/scratch/user/hdejean/pisco/expQ/<jobid>   exp=rebuild (+6 lines)
+→ Bash: tr '\r' '\n' < expQ/rebuild/ft_194794.out | grep -av "^\s*$" | head -30
+  ↳ FACTORS kind=ft arm=L seed=42 max_steps=20 start=pt_mm_5M_spread rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+29 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+16 lines)
+→ Bash: tr '\r' '\n' < expQ/rebuild/recall_194769.out | grep -aE "^\[|wrote|===" | tail -5; sacct -j 194769 -D -X -o JobID,State,Start,Elapsed,NodeList -P; IDS=$(python3 -c " ⏎ import json ⏎ ids=[json.loads(l)['jobid'] for l in open('.expmon/runs.j…
+  ↳ [160/360] 1454s, mean 131 words (+8 lines)
+→ Bash: expmon gripe --open --search md5 note 2>&1 | head -10; expmon gripe --open --search "words ledger" 2>&1 | head -5
+  ↳ == 0 open report(s) matching 'md5 note', every machine, newest first == (+8 lines)
+→ Bash: expmon gripe --same 71b872f7 "pisco/rebuild 2026-12-01: every intent note must carry 8-15 md5s + git SHA by law (~45 words alone), so each launch note warns 81-126 words. Suggest: 'expmon note --md5 <files…>' that appends a compact md5 bloc…
+  ↳ logged as a +1 of 71b872f7 (entry 1580f000) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+Writing the state file for the next wake.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note "rebuild wake 2026-12-01 20:30: arm L cleaned data built (194777: kept 14,468/20,000 doc + 6,314/8,000 photo rows, 0 unparseable, planted 50/50 x4); W readout plumbing OK on R2 (194780, n 5, control +.108). Launched L finetune s…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: tr '\r' '\n' < expQ/rebuild/ft_194794.out | grep -aE "CONFIG CHECK|unexpected|OK|FAILED|Error|rows|examples\]" | grep -v Flattening | tail -6
+  ↳ [2026-12-01 20:35:24,840][httpx][INFO] - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B "HTTP/1.1 200 OK" (+5 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:194794 max 2h", "summary": "Both jobs I was waiting on ended healthy. (1) Arm L's label judge (job 194777) built the cleaned finetune data. 0 unparseable verdicts; all four planted-row checks scored 5…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2631 turns=36 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:194794 max 2h", "summary": "Both jobs I was waiting on ended healthy. (1) Arm L's label judge (job 194777) built the cleaned finetune data. 0 unparseable verdicts; all four planted-row checks scored 50/50. Kept 14,468 of 20,000 document rows and 6,314 of 8,000 photo rows, so 20,782 rows (about 324 training steps) against R's 28,000 rows and 437 steps. (2) Arm W's readout plumbing on R2 (job 194780, 5 long pages, 8 passes) wo…", "launched": ["194794 arm L finetune smoke (ft.sbatch L 42 20)", "194795 arm L full finetune seed 42 (afterok 194794)", "194796 arm L full finetune seed 43 (afterok 194794)", "194797 K-ft smoke (ft.sbatch K 42 20, afterok K stage 2 194577)"], "verdicts": [{"jobid": "194777", "verdict": "closed", "note": "health OK: 20,000/20,000 + 8,000/8,000 judged, 0 unparseable, planted 50/50 x4, keep_gold_refusal=1; kept 14,468 doc + 6,314 photo rows = 20,782"}, {"jobid": "194780", "verdict": "closed", "note": "plumbing OK: stride 8, non-empty rebuilds, ref files written, W/K prompts on one model identical (null diff 0), control +.108 n 5"}], "blocked": "BLOCKED.md question 3 only: move the loop's login to a login slot with room. Only the owner can do this (it is under ~/.claude). It blocks nothing.", "gripes": ["+1 of 71b872f7: every intent note must carry 8-15 md5s by law, so each launch note goes over the 80-word note limit; suggest an 'expmon note --md5 <files>' option that stores the md5s outside the word count"]}
+== final:
+{"next":"wake-when","wake_when":"job:194794 max 2h","summary":"Both jobs I was waiting on ended healthy. (1) Arm L's label judge (job 194777) built the cleaned finetune data. 0 unparseable verdicts; all four planted-row checks scored 50/50. Kept 14,468 of 20,000 document rows and 6,314 of 8,000 photo rows, so 20,782 rows (about 324 training steps) against R's 28,000 rows and 437 steps. (2) Arm W's readout plumbing on R2 (job 194780, 5 long pages, 8 passes) works. Passes with the W prompt and the K prompt on the same model gave identical texts, so the gate difference is exactly 0, as it should be. The known-positive control read +.108 on n 5 pages (plumbing only, decides nothing). I launched 4 jobs: the arm L finetune smoke (194794, running; the data loaded with 20,718 train rows as predicted), the arm L full finetunes for seeds 42 and 43 (194795 / 194796, waiting for the smoke to pass), and the K finetune smoke (194797, waiting for K's stage-2 run to end). The four stage-2 runs are healthy at 125k / 146k / 141k / 103k of 160k rows (K / S / W / P). Budget: 112.8 of 225 GPU-hours spent, about 219 projected; 25 of 60 cells. I fixed the verifier's two points (W's stale wiring probe, the long-page scan wording). Next wake: read the arm L smoke's health, then launch the K finetune full run and the gate-1 recall jobs, chained after all four stage-2 runs.","launched":["194794 arm L finetune smoke (ft.sbatch L 42 20)","194795 arm L full finetune seed 42 (afterok 194794)","194796 arm L full finetune seed 43 (afterok 194794)","194797 K-ft smoke (ft.sbatch K 42 20, afterok K stage 2 194577)"],"verdicts":[{"jobid":"194777","verdict":"closed","note":"health OK: 20,000/20,000 + 8,000/8,000 judged, 0 unparseable, planted 50/50 x4, keep_gold_refusal=1; kept 14,468 doc + 6,314 photo rows = 20,782"},{"jobid":"194780","verdict":"closed","note":"plumbing OK: stride 8, non-empty rebuilds, ref files written, W/K prompts on one model identical (null diff 0), control +.108 n 5"}],"blocked":"BLOCKED.md question 3 only: move the loop's login to a login slot with room. Only the owner can do this (it is under ~/.claude). It blocks nothing.","gripes":["+1 of 71b872f7: every intent note must carry 8-15 md5s by law, so each launch note goes over the 80-word note limit; suggest an 'expmon note --md5 <files>' option that stores the md5s outside the word count"]}
+== rc=0 secs=368
+== verify: 14/16
+== codereview: none
