@@ -1,0 +1,38 @@
+== verifier 2026-12-01_2130  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+== session b42a4f5d-04d7-46b1-ba35-e5aa6a29af77  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign rebuild (+330 lines)
+→ Glob: {"pattern": "expQ/rebuild/*.out", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Grep: {"pattern": "225", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild", "output_mode": "content", "glob": "*.md"}
+  ↳ campaign_rebuild/BLOCKED.md:1:# BLOCKED — campaign rebuild (rewritten 2026-12-01 19:30 wake). The owner answered question 1 (budget: yes, 225 GPU-h) and question 2 (arm L keeps a refusal label whose g (+7 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/VERIFY.md
+  ↳ 1	# VERIFY — campaign rebuild — 2026-12-01_2030   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+24 lines)
+→ Grep: {"pattern": "config_check|'loss'|epoch': 0.06", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194794.out", "output_mode": "content"}
+  ↳ 10:29ad1852  scripts/rebuild/config_check.py (+6 lines)
+→ Grep: {"pattern": "config_check|'loss'|unexpected", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194795.out", "output_mode": "content"}
+  ↳ 10:29ad1852  scripts/rebuild/config_check.py (+3 lines)
+→ Grep: {"pattern": "config_check|'loss'|unexpected", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194796.out", "output_mode": "content"}
+  ↳ 10:29ad1852  scripts/rebuild/config_check.py (+3 lines)
+→ Grep: {"pattern": "\\{'loss'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194795.out", "output_mode": "content", "-o": true}
+  ↳ 4405:{'loss'
+→ Grep: {"pattern": "\\{'loss': '[0-9.]+'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194796.out", "output_mode": "content", "-o": true}
+  ↳ 4406:{'loss': '0.6033'
+Checking the arm-L finetune logs line by line; one claim left to confirm for L s42, then the stage-2 rows and the reference job.
+→ Grep: {"pattern": "\\{'loss': '[0-9.]+'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194795.out", "output_mode": "content", "-o": true}
+  ↳ 4405:{'loss': '0.5929'
+→ Grep: {"pattern": "\\[(100|360)/(100|360)\\]|wrote|empty", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall_194769.out", "output_mode": "content"}
+  ↳ 122:[100/100] 2229s, mean 473 words (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194795.out
+  ↳ 4395	        [0, 0, 0,  ..., 1, 1, 1]]) (+32 lines)
+→ Grep: {"pattern": "case|K\\)|S\\)|W\\)|P\\)|L\\)|\\*\\)|allow", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch", "output_mode": "content"}
+  ↳ 24:case $SEED in (+6 lines)
+→ Glob: {"pattern": "ref_s4*/eval/*text*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/freeze"}
+  ↳ expQ/freeze/ref_s42/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json (+3 lines)
+→ StructuredOutput: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, option A). o_bf16 .921 on slotcheck_dense100 (n 100), 100/100 texts identical, job 193566; reference self-pair 1.000, job 193567; R2 .715 vs bar .70…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.8368 turns=16 is_error=False denials=0
+== declared: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-3…", "status": "supported", "reason": "The probes give recall_dense100=0.921 with identical_texts=1…"}, {"claim": "Pre-arm proof, stage-2 half: job 193564, RESULT preflight_cp…", "status": "supported", "reason": "The probe for 193564 reads preflight_cpu_ok=1. Its verdict r…"}, {"claim": "Pre-arm proof, finetune half: job 194766 COMPLETED 0:0 9:16 …", "status": "supported", "reason": "The verdict for 194766 matches every number, and its probe i…"}, {"claim": "R re-run check PASSED (arm L's baseline): R s42 on mm_docqa_…", "status": "supported", "reason": "Grid row 194768 has the probe identical_predictions=1500, n=…"}, "… +13 more"], "summary": "I checked all 17 claims against the grid, verdicts, probes a…"}
+== final:
+{"claims":[{"claim":"Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, option A). o_bf16 .921 on slotcheck_dense100 (n 100), 100/100 texts identical, job 193566; reference self-pair 1.000, job 193567; R2 .715 vs bar .702 ± .01, today − recorded +1.3 pt [−2.4, +5.2], 52/45 pages, sign p .54, n 100, job 193565 (readout noise).","status":"supported","reason":"The probes give recall_dense100=0.921 with identical_texts=100 (193566), self_pair=1.000 (193567) and 0.715 vs recorded 0.702 (193565), each on n_pages 100. The verdict for 193565 gives +1.3 [−2.4, +5.2], 52/45, sign p .54. The law (gates, line 13) records the owner counting the .003 miss as passed, and the claim states the miss."},{"claim":"Pre-arm proof, stage-2 half: job 193564, RESULT preflight_cpu_ok=1, 40/40 unit tests, K/S/W/P configs differ from the recorded one only in the law's keys.","status":"supported","reason":"The probe for 193564 reads preflight_cpu_ok=1. Its verdict reads '40/40 unit tests … K/S/W/P stage-2 … configs differ only in the law's keys'."},{"claim":"Pre-arm proof, finetune half: job 194766 COMPLETED 0:0 9:16 on git 6a59c04 (ft.sbatch 8f9eb8d6), 40/40 unit tests, config check 0 unexpected for stage-2 K/S/W/P and finetunes K 42, K 43, L 42, L 43, P 42. S-ft and W-ft take the same ft.sbatch branch as K.","status":"supported","reason":"The verdict for 194766 matches every number, and its probe is preflight_cpu_ok=1. ft.sbatch:31 reads 'K|S|W|P) START=$R/expQ/rebuild/$ARM/model; ALLOW=model_name_or_path', so S-ft and W-ft take K's branch."},{"claim":"R re-run check PASSED (arm L's baseline): R s42 on mm_docqa_1500_1m, PX 1,003,520, today's md5s, job 194768: 1,500/1,500 answers identical (bar ≥ 1,493), judge .610 = recorded, 0 unparseable; R's recorded eval files (docs/photos in expQ/ft_mm_4b_18478{8,0}/eval/, text in expQ/freeze/ref_s4{2,3}/eval/) are arm L's gate-2 baseline.","status":"supported","reason":"Grid row 194768 has the probe identical_predictions=1500, n=1500, judge=0.610, which clears the law's 99.5% bar. The text files exist: expQ/freeze/ref_s4{2,3}/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json. I did not check that they are symlinks to the same two models."},{"claim":"Stage-2 smokes (20 steps = 1,280 of 160,000 rows each, seed 43; plumbing), jobs 194562-194565: config check 0 unexpected in all four; loss K 2.104→1.709, S 2.387→2.011, W 2.064→1.681, P 2.249→1.850; s/step K 45.0, S 42.2, W 46.3, P 50.4.","status":"supported","reason":"All four 2026-11-30 18:04 verdicts carry exactly these losses, s/step and '0 unexpected'. The claim labels them plumbing, so they decide nothing."},{"claim":"Arm-L label smoke (first 300 rows per set; plumbing), job 194767: 0 unparseable, planted 50/50, 50/50, 50/50, 49/50 (bar 48).","status":"supported","reason":"The verdict for 194767 reads 'judged 300/300 + 300/300, unparseable 0; planted exact right 50/50 + 50/50, swapped wrong 50/50 + 49/50 (bar 48)'. Every count is at or above the law's b
+== rc=0
