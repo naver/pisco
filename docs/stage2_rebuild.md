@@ -40,6 +40,16 @@ Why the R2 bar was missed (evidence, not a guess):
 - Not settled: the node-level cause. A candidate is the Triton kernels of Qwen3.5's linear-attention layers
   (flash-linear-attention picks its kernel settings by timing them), which changes bf16 rounding; untested.
 
+## Checks gate 2 relies on (decided 2026-12-01)
+
+| check | what was run | n | result | bar | verdict |
+|---|---|---|---|---|---|
+| finetune launchers train what R trained | `scripts/rebuild/preflight_cpu.sbatch` on the committed `ft.sbatch` (job 194766) | 40 unit tests; 9 resolved configs (stage 2 K / S / W / P, finetunes K 42 / 43, L 42 / 43, P 42) | 40 / 40 tests pass; every config differs from the recorded one only in the keys the law allows (0 unexpected) | 0 unexpected | pass |
+| R's recorded answers still come out of today's code (arm L's baseline) | R s42 (`expQ/ft_mm_4b_184778/model`) re-run on the 1,500 document questions, PX 1,003,520 (job 194768) | 1,500 questions | 1,500 / 1,500 answers identical to the recorded file, judge accuracy ↑ .610 = recorded .610 | ≥ 1,493 / 1,500 identical | pass: R's six recorded eval files are arm L's baseline, no re-run |
+
+**What it means:** a gate-2 difference against R or against the control finetune is not a code-drift artefact of the
+finetune path.
+
 ## Stage-2 runs (training, no gate yet)
 
 Test runs of 20 optimizer steps (1,280 of the 160,000 rows, seed 43, one A100 each) ended 2026-11-30 17:55-17:58; they

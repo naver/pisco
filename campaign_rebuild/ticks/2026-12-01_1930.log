@@ -1,0 +1,215 @@
+== campaign rebuild wake 2026-12-01_1930  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796121022 live=194580:RUNNING,194579:RUNNING,194578:RUNNING,194577:RUNNING,194769:RUNNING,194768:RUNNING running=6 pending=0 problems=0 problems_other=0 new=0 gpuh24=96.9 idle_h=0.0 min_util=99 alert=0 unpushed=0 cron=6 daemon=1 disk_gb=5820 sig=6a01b9cf same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194766,194768_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== session 4ab24760-bf77-4665-9f4c-17f8d47606b0  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ # Wake brief — campaign rebuild — 2026-12-01_1930   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+155 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/CAMPAIGN.md; echo ======; cat campaign_rebuild/REQUEST; echo =====; cat campaign_rebuild/GATE; echo ====; ls -la campaign_rebuild/
+  ↳ Exit code 1 (+99 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 40,140p campaign_rebuild/CAMPAIGN.md
+  ↳ | W. window targets | `scripts/rebuild/pt_stage2.sbatch W` | on document rows whose page text exceeds 768 tokens, half of the image-AE rows (`ae_window_p` .5) target a 768-token window starting at a u (+100 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 140,230p campaign_rebuild/CAMPAIGN.md
+  ↳ a known-positive control it recovers. Next to any threshold count, report the paired per-item test. (+90 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/STATE.md; echo =====; cat campaign_rebuild/campaign.conf 2>/dev/null | grep -v '^#' | head -40
+  ↳ Exit code 1 (+90 lines)
+Reading the campaign state; the owner's request is to raise the budget to 225 GPU-hours. Next I check the finished jobs and launch the planned cells.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "Owned jobs" -A 22 campaign_rebuild/STATE.md | sed -n 1,30p
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_rebuild/known_issues.md | head -60; ls campaign_rebuild/
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+68 lines)
+  ↳ 48:## Owned jobs (jobid | arm | state | elapsed | rows / pages | eta | note) (+22 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -v '^#' campaign_rebuild/campaign.conf | grep -v '^$' | head -40; echo; cat campaign_rebuild/DECISIONS.md | tail -30
+  ↳ CAMP_LABEL='rebuild'            # the expmon --exp label every campaign run carries (grid/sweep/verdict key) (+67 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la campaign_rebuild/GATE campaign_rebuild/REQUEST; tail -30 campaign_rebuild/ticks/2026-12-01_1930.log; expmon help 2>&1 | grep -i -n gate | head
+  ↳ -rw-rw-r-- 1 hdejean hdejean   0 Dec  1 19:30 campaign_rebuild/GATE (+27 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>&1 | tail -12 | cut -c1-900
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "RESULT\|finetune\|unexpected\|FAIL\|passed" expQ/rebuild/preflight_cpu_194766.out | tail -30; sacct -j 194766 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n
+  ↳ - 2026-11-30 19:02 [job 194603] intent: arm U repeat, cell 101 of 111: relaunch of the MMLongBench-Doc build ALONE (build_mmlb.py 54c3aef6: per-file download, a size-mismatching PDF is skipped and its (+11 lines)
+  ↳ 10:[config_check] 1 difference(s), 0 unexpected -> OK (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,9p expQ/rebuild/preflight_cpu_194766.out | cut -c1-300; grep -n "Ran \|OK$\|passed\|tests" expQ/rebuild/preflight_cpu_194766.out | head; sed -n 56,64p expQ/rebuild/preflight_cpu_194766.out
+  ↳ FACTORS kind=preflight_cpu (+27 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 194766 closed "pre-arm proof finetune half PASSED: COMPLETED 0:0 9:16 homer-020 on git 6a59c04 (ft.sbatch 8f9eb8d6 committed); 40/40 unit tests OK; config_check 0 unexpected for stage-2 …
+  ↳ verdict recorded: 194766 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"194768"' .expmon/runs.jsonl | python3 -c "import sys,json; r=json.loads(sys.stdin.readline()); print(r.get('log'), r.get('outdir'), r.get('argv'), r.get('env'))"; ls expQ/rebuild/ | head -50; gr…
+  ↳ None /beegfs/scratch/user/hdejean/pisco/expQ/194768 ['/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/R_s42_rerun/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m']  (+39 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon logs 194768 8 2>&1 | cut -c1-300; ls -la expQ/rebuild/R_s42_rerun/eval/ 2>&1 | head
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/eval_mm_4b_194768.out (last 8) <== (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 194768 -X -o JobID,State,ExitCode,Elapsed,NodeList -n; cat > /tmp/cmp_rerun.py <<'EOF' ⏎ import json,sys ⏎ def load(p): ⏎     d=json.load(open(p)) ⏎     rows=d['results'] if isinstance(d,dict)…
+  ↳ Exit code 1 (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i "s/rows=d\['results'\] if isinstance(d,dict) and 'results' in d else (d.get('rows') if isinstance(d,dict) else d)/rows=d['records']/" /tmp/cmp_rerun.py; python3 -I /tmp/cmp_rerun.py expQ/ft_mm_4…
+  ↳ dict ['summary', 'records'] (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 194768 closed "R re-run check PASSED: R s42 (ft_mm_4b_184778) on mm_docqa_1500_1m PX 1003520 with today's md5s, COMPLETED 0:0 27:14 homer-012: 1,500/1,500 predictions identical to the re…
+  ↳ verdict recorded: 194768 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+Two checks passed (finetune config proof; R re-run gives 1,500 of 1,500 identical answers). Now applying the owner's budget answer to the law.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "190" campaign_rebuild/CAMPAIGN.md
+  ↳ 150:- GPU-hours: **190** (owner's figure ≈ 175 = 90 + 85; the +15 is the label judge, arm L's six evals and recall on five (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ 149	## Budget and caps (+8 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 25,80p campaign_rebuild/BLOCKED.md
+  ↳ **When it bites.** Spend crosses 190 when the finetunes run (≈ 2026-12-03). Until then the wake runs only cells inside 190 (stage 2 ends, gate-1 reads, label judge, R re-run check). (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_rebuild/BLOCKED.md' ⏎ s=open(p).read() ⏎ i=s.index('## 1. Budget'); j=s.index('## 2. Arm L') ⏎ head='# BLOCKED — campaign rebuild (rewritten 2026-12-01 19:30 wake; quest…
+  ↳ # BLOCKED — campaign rebuild (rewritten 2026-12-01 19:30 wake; question 1, the budget, was answered "yes" = 225 GPU-h). Work goes on meanwhile; nothing below stops a running job. (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon questions --help 2>&1 | head -20; expmon questions --all 2>&1 | head -40
+  ↳ questions                 every question waiting for you (BLOCKED.md sections, ended windows, registered document lists) (+9 lines)
+Checking whether the owner also answered the refusal-label question (the queue says so, but the request file holds only the budget answer).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -rl "ae8037" .expmon/ campaign_rebuild/ 2>/dev/null | head; grep -rl "ae8037" ~/.local/share/expmon 2>/dev/null | head -5
+  ↳ campaign_rebuild/ticks/2026-12-01_1930.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -rl "0eeeff\|Arm L: keep a refusal" ~/.local/share/expmon ~/.cache/expmon ~/.expmon 2>/dev/null | head -5; ls ~/.local/share/expmon 2>/dev/null | head; grep -n "answers\|answered" $(which expmon) …
+  ↳ 1710:# so sbatch failed at submit, and -p cpu, so jobs pended for days). `sbatch --test-only` is not used: on NLE it answered
+→ Bash: EX=$(readlink -f $(which expmon)); dirname $EX; grep -rn "waiting for the campaign's next wake" $(dirname $EX)/ 2>/dev/null | head -3
+  ↳ /home/hdejean/.claude/expmon (+2 lines)
+→ Bash: sed -n 1200,1265p /home/hdejean/.claude/expmon/loops.py
+  ↳ def doc_questions(entry): (+65 lines)
+→ Bash: grep -n "def campaign_questions" -A 40 /home/hdejean/.claude/expmon/loops.py | grep -n "answered" 
+  ↳ 20:1182-                          answered="\u00ab%s\u00bb" % head.strip() in req))
+→ Bash: sed -n 1160,1185p /home/hdejean/.claude/expmon/loops.py
+  ↳ question=question, detail=detail, since=since, kind=kind, **kw) (+25 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la --time-style=full-iso campaign_rebuild/REQUEST; cat campaign_rebuild/REQUEST
+  ↳ -rw-rw-r-- 1 hdejean hdejean 468 2026-12-01 19:30:48.000000000 +0900 campaign_rebuild/REQUEST (+5 lines)
+Both owner answers are in the request: budget 225 GPU-hours, and keep refusal labels whose dataset answer is also a refusal. Applying the second to the law and the block file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "refusals count as wrong" campaign_rebuild/CAMPAIGN.md | cut -c1-120; grep -n "keep_gold_refusal\|L_KEEP_GOLD_REFUSAL\|is_refusal\|def final" scripts/rebuild/l_labels.py scripts/rebuild/l_label…
+  ↳ 42:| L. cleaned finetune labels | `scripts/rebuild/ft.sbatch L <42\|43>` over `data/rebuild_ft_clean_{docpages,natural}` (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/rebuild/l_labels.sbatch; sed -n 105,150p scripts/rebuild/l_labels.py; git status --short scripts/rebuild/ ; md5sum scripts/rebuild/l_labels.py scripts/rebuild/l_labels.sbatch | cut -c1-8
+  ↳ #!/bin/bash (+126 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; git log --oneline -3; cat scripts/rebuild/long100.sbatch; echo ----; cat scripts/rebuild/cued_recall.sbatch
+  ↳ 0155a1b campaign rebuild: wake 2026-12-01_1900 (rc=0, heartbeat,scheduled) (+64 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,40p scripts/rebuild/build_long100.py; grep -n "add_argument\|eval_data\|save_to_disk\|def main" scripts/rebuild/build_long100.py
+  ↳ """Campaign rebuild, gate 1 for arm W (CAMPAIGN.md "Gate 1 for W"): 100 untrained LONG pdfa pages. (+54 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,60p scripts/rebuild/cued_recall.py; grep -n "add_argument\|def \|del model\|gc\.\|empty_cache" scripts/rebuild/cued_recall.py
+  ↳ """Campaign rebuild, gate 1 for arm W (CAMPAIGN.md "Gate 1 for W"): cued readout of one 768-token window of a long (+70 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 89,140p scripts/rebuild/cued_recall.py; echo ----; sed -n 60,95p scripts/rebuild/cued_pair.py
+  ↳ def main(): (+88 lines)
+Applying the two small code-review fixes to the long-page readout tools, then submitting four jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='scripts/rebuild/cued_pair.py' ⏎ s=open(p).read() ⏎ old="""        per[name] = rows ⏎         g = stats(""" ⏎ new="""        if not rows: ⏎             sys.exit(f"{name}: 0 pages …
+  ↳ 14:import argparse (+14 lines)
+→ Bash: mkdir -p /tmp/cp_test && cd /tmp/cp_test && for n in ref_last ref_top w_wae_last_own w_wae_last_other k_wae_last_own k_wae_last_other k_cont_last_own k_cont_last_other k_cont_top_own k_cont_top_other; do echo '{"records": []}' > $n.json; do…
+  ↳ w_wae_last: 0 pages paired (ref 0, own 0, other 0) -- check --dir / --suffix (+1 lines)
+Guard works (clean exit 1 instead of a crash). Now checking free GPUs and submitting.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; gpucap free 2>&1 | head -15; sinfo -p gpu-be -o "%n %C %e %G" 2>/dev/null | grep -v "homer-00[5-9]" | head -20
+  ↳ NODE        TYPE                    FREE PARTITIONS                 CUDA (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -d data/rebuild_ft_clean_* eval_data/rebuild_long100* expQ/rebuild/labels/* 2>&1 | head; expmon runs 2>&1 | grep -i "l_labels\|long100\|cued" | head
+  ↳ (eval):1: no matches found: data/rebuild_ft_clean_* (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/rebuild/labels/; ls eval_data | grep rebuild; expmon launch --exp rebuild --stage L_labels --dry-run -p gpu-be --exclude='homer-[005-009]' --time 5:40:00 --mem 22G --env L_KEEP_GOLD_REFUSAL=1 s…
+  ↳ smoke300 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py scripts/mmrl_teacher_split.py scripts/j…
+  ↳ b3d1cda1  eval_mm_4b.sh (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; MD="md5 eval_mm_4b.sh b3d1cda1 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 mem_recall.py 9f241620 mmrl_teacher_split.py abfaf…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -1 .expmon/runs.jsonl | python3 -c "import sys,json; r=json.loads(sys.stdin.read()); print(r['job'] if 'job' in r else r.get('jobid'), r.get('argv'), r.get('env'), r.get('stage'))"; expmon note -j…
+  ↳ 194777 [] {'L_KEEP_GOLD_REFUSAL': '1'} L_labels (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp rebuild --stage W_long100_smoke --dry-run -p gpu-be --gres=gpu:0 --exclude='homer-[005-009]' --time 0:09:00 --mem 4G scripts/rebuild/long100.sbatch 3000 _smoke 5 2>&1 | tail -6
+  ↳ would submit: sbatch -p gpu-be --gres=gpu:0 --exclude=homer-[005-009] --time 0:09:00 --mem 4G scripts/rebuild/long100.sbatch 3000 _smoke 5 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "intent: arm W gate-1 set, SMOKE build (plumbing): scripts/rebuild/long100.sbatch afe16d3d / build_long100.py 4ece353e, scan 3,000 tail rows of data/mm_pretrain_pdfa_1m, 5 untrained pdfa pa…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 44,100p scripts/rebuild/build_long100.py; grep -n "scan" scripts/slotcheck/dense100.sbatch scripts/slotcheck/*.sbatch 2>/dev/null | head -3
+  ↳ import datasets (+58 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "intent: arm W gate-1 set, FULL build: long100.sbatch afe16d3d / build_long100.py 4ece353e, scan 60,000 tail rows of data/mm_pretrain_pdfa_1m, 100 untrained pdfa pages of 1,536-6,000 tokens…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+Set builds submitted. Now the readout plumbing pass on the recorded stage-2 model (5 pages, 8 prompt/slot combinations).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; M=/beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model; ls ${M}/config.json >/dev/null && echo model-ok; P=("w_wae_last_own:${M}:wae:last:own" "w_wae_last_other:${M}:wae:last:other" "k_…
+  ↳ model-ok (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; M=/beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model; P=("w_wae_last_own:${M}:wae:last:own" "w_wae_last_other:${M}:wae:last:other" "k_wae_last_own:${M}:wae:last:own" "k_wae_last_other…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+Four jobs submitted (the cap): full label judge, long-page set smoke and full build, readout plumbing. Now updating the law for the refusal rule, then the stage-2 progress.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_rebuild/CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old="DROPPED, not replaced (owner 2026-11-25; refusals count as wrong)" ⏎ assert s.count(old)==1, s.count(old) ⏎ s=s.replace(ol…
+  ↳ 1
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_rebuild/BLOCKED.md' ⏎ s=open(p).read() ⏎ j=s.index('## 3. The account') ⏎ head='# BLOCKED — campaign rebuild (rewritten 2026-12-01 19:30 wake). The owner answered questi…
+  ↳ # BLOCKED — campaign rebuild (rewritten 2026-12-01 19:30 wake). The owner answered question 1 (budget: yes, 225 GPU-h) and question 2 (arm L keeps a refusal label whose gold is also a refusal: yes); b (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194577 194578 194579 194580; do f=expQ/rebuild/pt_stage2_$j.out; echo "== $j"; grep -o "'loss': '[0-9.]*'.*'epoch': '[0-9.]*'" $f | tail -1 | cut -c1-200; grep -o "'loss': [0-9.]*.*'epoch': [0…
+  ↳ == 194577 (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat > /tmp/loss_parse.py <<'EOF' ⏎ import re,sys ⏎ def parse(f): ⏎     out=[] ⏎     for m in re.finditer(r"\{'loss': '([0-9.]+)'.*?'epoch': '([0-9.]+)'\}", open(f,errors='replace').read()): ⏎         o…
+  ↳ K logs 188 last epoch 0.7523 rows 120368 mean last10 0.864 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 194577 --step 120448 loss_last10=0.864 epoch=0.752 2>&1 | tail -1; expmon probe 194578 --step 140928 loss_last10=0.793 epoch=0.880 2>&1 | tail -1; expmon probe 194579 --step 135680 loss_la…
+  ↳ probe recorded: 194577 @120448 (loss_last10=0.864 epoch=0.752)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -u hdejean -j 194777,194778,194779,194780,194769 -o "%.8i %.20j %.9T %.10M %.20R" 2>&1; head -5 expQ/rebuild/labels_194777.out 2>/dev/null | cut -c1-200
+  ↳ JOBID                 NAME     STATE       TIME     NODELIST(REASON) (+9 lines)
+The long-page smoke set already built; reading its log, and watching the dependent jobs start.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 194778 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n; sacct -j 194778 -o JobID,MaxRSS -n | tail -2; cat expQ/rebuild/long100_194778.out | tail -15 | cut -c1-300
+  ↳ 194778        COMPLETED      0:0   00:00:56       homer-011             (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 194778 closed "plumbing OK (decides nothing): long-page set smoke COMPLETED 0:0 0:56 homer-011, MaxRSS 0.9 GiB; 5 pages 1,593/1,845/3,426 tokens (min/median/max), pool 98 of 3,000 scanne…
+  ↳ verdict recorded: 194778 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "REQUEST brief" 2>&1 | head -10; expmon gripe --open --search "REQUEST truncated" 2>&1 | head -10
+  ↳ == 2 open report(s) matching 'request brief', every machine, newest first == (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe -c defect "campaign brief 'Owner files' shows only the FIRST block of a multi-answer REQUEST (rebuild 2026-12-01 19:30: REQUEST held two '## REQUEST' blocks, answers to BLOCKED Q1 budget a…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/stage2_rebuild.md 2>&1; grep "/100\]\|/360\]\|wrote\|=== pass\|pass " expQ/rebuild/recall_194769.out | tail -4; tail -4 expQ/rebuild/cued_194780.out | cut -c1-200
+  ↳ -rw-r--r-- 1 hdejean hdejean 5423 Nov 30 18:10 docs/stage2_rebuild.md (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat docs/stage2_rebuild.md
+  ↳ # Stage-2 rebuild — results (campaign rebuild) (+58 lines)
+Writing the results doc section for the two decided checks, then STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40 | cut -c1-400
+  ↳ **Settled** (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -u hdejean -S 2026-11-25 -X -n -P -o JobID,Elapsed,AllocTRES,ElapsedRaw 2>/dev/null > /tmp/sacct_all.txt; python3 -I - <<'EOF' ⏎ import json,re ⏎ ids=set() ⏎ for l in open('/beegfs/scratch/user/h…
+  ↳ rebuild jobs 1 sacct rows 0 GPU-h 0.0
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -3 .expmon/runs.jsonl | python3 -c "import sys,json; [print(sorted(json.loads(l).keys())) for l in sys.stdin][:1]" | head -1; grep -c . .expmon/runs.jsonl
+  ↳ ['argv', 'env', 'exp', 'git', 'jobid', 'launcher', 'outdir', 'slurm', 'stage', 'ts'] (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ import json,re ⏎ ids=set() ⏎ for l in open('/beegfs/scratch/user/hdejean/pisco/.expmon/runs.jsonl'): ⏎     try: r=json.loads(l) ⏎     except Exception: continue ⏎     if r.get('e…
+  ↳ rebuild jobs 21 sacct rows 21 GPU-h 105.8 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -u hdejean -S 2026-11-25 -X -D -n -P -o JobID,AllocTRES,ElapsedRaw 2>/dev/null > /tmp/sacct_D.txt; python3 -I - <<'EOF' ⏎ import json,re ⏎ ids=set() ⏎ for l in open('/beegfs/scratch/user/hdejean/…
+  ↳ GPU-h every attempt 107.5
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+Recording the new known issue, then checking the readout plumbing once.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat >> campaign_rebuild/known_issues.md <<'EOF' ⏎ | the brief's "Owner files" lists one answer under REQUEST while `expmon questions` marks a second BLOCKED question "answered" (2026-12-01 19:30: budge…
+  ↳ [cued] model /beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model: mem_position_stride=8 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,30p scripts/rebuild/recall.sbatch | grep "^#" ; grep -n "pt_mm_5M_spread\|ref_\|per_source" scripts/rebuild/recall.sbatch | head; grep '"194769"' .expmon/runs.jsonl | python3 -c "import sys,js…
+  ↳ #!/bin/bash (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sinfo -p gpu-be -o "%P %l" | head -3; sinfo -p gpu -o "%P %l" | head -2; sed -n 150,157p campaign_rebuild/CAMPAIGN.md | cut -c1-150
+  ↳ PARTITION TIMELIMIT (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/Measured split (BLOCKED.md 2026-12-01): spent 104.4/Measured split (wake 2026-12-01 19:00, from sacct and tqdm): spent 104.4/' campaign_rebuild/CAMPAIGN.md; grep -c "wake 2026-12-01 19:00, fr…
+  ↳ 1 (+1 lines)
+Now rewriting STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep "pass \|/5\]\|wrote\|Error\|Traceback" expQ/rebuild/cued_194780.out | tail -8 | cut -c1-200; tail -2 expQ/rebuild/long100_194779.out | cut -c1-300; sacct -j 194779,194780 -X -n -o JobID,State,Elap…
+  ↳ wrote /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall/cued_lim5/ref_last.json (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 194779 -n -o JobID,MaxRSS,ExitCode | tail -1; expmon verdict 194779 closed "health OK: arm W long-page set built, COMPLETED 0:0 2:29 homer-011: 100 untrained pdfa pages, one per docid, 1,538 /…
+  ↳ 194779.batch   1334644K      0:0  (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -c '<tr' display_rebuild.html; python3 - <<'EOF' ⏎ p='campaign_rebuild/STATE.md' ⏎ s=open(p).read() ⏎ old_row=[l for l in s.splitlines() if l.startswith('- 194779 |')][0] ⏎ new_row="- 194779 | W l…
+  ↳ 22 (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 3,9p campaign_rebuild/STATE.md
+  ↳ Last wake: 2026-12-01 19:30 (owner REQUEST + GATE). Executed the REQUEST, both blocks: budget 190 → **225 GPU-h** (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep "pass \|/5\]" expQ/rebuild/cued_194780.out | tail -3 | cut -c1-160; echo "wake-when job:194777,194780 max 4h" > campaign_rebuild/NEXT; cat campaign_rebuild/NEXT; expmon note "rebuild wake 2026-12-…
+  ↳ === pass w_wae_last_own: model=/beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model format=wae window=last slots=own pages=5 === (+2 lines)
+Checking that the readout plumbing pass is progressing (no output for a few minutes).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; date; ls -la --time-style=+%H:%M:%S expQ/rebuild/cued_194780.out expQ/rebuild/recall/cued_lim5/; tail -c 400 expQ/rebuild/cued_194780.out; expmon occupancy 194780 2>&1 | tail -4
+  ↳ Tue Dec  1 07:42:16 PM KST 2026 (+13 lines)
+The pass is generating (4 pages done, GPU in use); it is just slower than the printing interval. Correcting the clock times in STATE.md (it is 19:42, not 19:50).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_rebuild/STATE.md' ⏎ s=open(p).read() ⏎ rep=[("Rows seen at the last logged loss (19:50)","Rows seen at the last logged loss (19:38)"), ⏎ ("tqdm ends: S ≈ 12-01 23:15, W …
+  ↳ ok
+I applied both of your answers, two checks passed, and four jobs are running or done. Nothing needs you this time except the login question below.
+
+**Your two answers, now in the campaign rules**
+- **Budget:** raised from 190 to 225 GPU-hours. So far 107.5 have been spent (all attempts counted).
+- **Refusal labels:** the cleaned-label arm keeps a teacher answer like "the document does not specify …" when the dataset's own answer says the same. It drops it in every other case.
+
+**Done this wake**
+- **Finetune setup check: passed.** All 40 unit tests pass. The 9 training configs differ from the recorded ones only in the allowed settings.
+- **Old finetuned model re-run on the 1,500 document questions: passed.** It gave 1,500 of 1,500 identical answers, and judge accuracy is 0.610, the same as recorded. So its saved results can serve as the baseline for the cleaned-label arm, with no re-run needed.
+- **Long-page test set: built.** It has 100 untrained document pages of 1,538 to 4,442 tokens. It will test the arm that trains on random windows of a page.
+
+**Running now**
+- **Stage-2 training (the 4 runs):** all healthy. They have seen between 98,000 and 141,000 of their 160,000 rows. The first ends about 23:00 tonight, the last about 09:00 tomorrow.
+- **Training-loss hint, not a result:** the fp32 run (trainable weights kept in 32-bit precision) has a lower training loss than the control on the same rows. The gap is 0.032, at all 153 shared log points. The page-recall test decides this arm.
+- **Label check for the cleaned-label arm:** a judge model is scoring 28,000 finetune labels (about 2 h).
+- **Small test of the long-page readout:** 5 pages on the recorded stage-2 model (about 25 min).
+- **Uncompressed page transcriptions:** the reference that the page-recall test compares against (about 2.5 h).
+
+**Next wake**
+- The campaign wakes when the label check and the small readout test both finish (at most 4 h).
+- It then starts the cleaned-label finetunes: a short test, then one run per seed.
+- It also queues the control finetune to start when the control's stage-2 run ends.
+
+I logged one tooling problem with expmon (the experiment tool). The wake summary showed only the first of your two answers, and I found the second only by reading the request file in full.
+
+Your decision: the loop's login slot keeps hitting its usage limit, and that delayed planned jobs by a day. Moving the loop to a login slot with room is only yours to do (`cc-team usage`, then `cc-team <slot> /beegfs/scratch/user/hdejean/pisco`). Nothing else needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Executed owner REQUEST (2 blocks): budget 190->225 GPU-h and arm L keeps refusal labels whose gold is itself a refusal (L_KEEP_GOLD_REFUSAL=1); law, BLOCKED.md rewritten, REQUEST deleted. Decided: finetune …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.1457 turns=83 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Executed owner REQUEST (2 blocks): budget 190->225 GPU-h and arm L keeps refusal labels whose gold is itself a refusal (L_KEEP_GOLD_REFUSAL=1); law, BLOCKED.md rewritten, REQUEST deleted. Decided: finetune config proof 194766 (40/40 tests, 0 unexpected in 9 configs) and R re-run 194768 (1,500/1,500 identical answers, judge .610 = recorded) -> R's files are arm L's baseline. Launched L label judge …", "launched": ["194777", "194778", "194779", "194780"], "verdicts": [{"jobid": "194766", "verdict": "closed", "note": "pre-arm proof finetune half passed: 40/40 tests, 0 unexpected config diffs"}, {"jobid": "194768", "verdict": "closed", "note": "R re-run check passed: 1,500/1,500 identical, judge .610"}, {"jobid": "194778", "verdict": "closed", "note": "long-page set smoke plumbing OK, 5 pages"}, {"jobid": "194779", "verdict": "closed", "note": "long-page set built: 100 untrained pdfa pages 1,538-4,442 tokens"}], "blocked": "BLOCKED.md question 3 only: move the loop's login to a slot with usage room (owner-only, under ~/.claude); stops nothing.", "gripes": ["defect: campaign brief 'Owner files' shows only the first '## REQUEST' block of a multi-answer REQUEST; the second owner answer was visible only via expmon questions / cat REQUEST"], "wake_when": "job:194777,194780 max 4h"}
+== final:
+{"next":"wake-when","summary":"Executed owner REQUEST (2 blocks): budget 190->225 GPU-h and arm L keeps refusal labels whose gold is itself a refusal (L_KEEP_GOLD_REFUSAL=1); law, BLOCKED.md rewritten, REQUEST deleted. Decided: finetune config proof 194766 (40/40 tests, 0 unexpected in 9 configs) and R re-run 194768 (1,500/1,500 identical answers, judge .610 = recorded) -> R's files are arm L's baseline. Launched L label judge full 194777, W long-page set smoke 194778 (OK) + full 194779 (100 pages, OK), W readout plumbing on R2 194780. Applied the two code-review points (cued_pair empty guard, cued_recall mem 16G). Stage 2 healthy: rows K 120k, S 141k, W 136k, P 98k of 160k. Spent 107.5 of 225 GPU-h, 21 of 60 cells.","launched":["194777","194778","194779","194780"],"verdicts":[{"jobid":"194766","verdict":"closed","note":"pre-arm proof finetune half passed: 40/40 tests, 0 unexpected config diffs"},{"jobid":"194768","verdict":"closed","note":"R re-run check passed: 1,500/1,500 identical, judge .610"},{"jobid":"194778","verdict":"closed","note":"long-page set smoke plumbing OK, 5 pages"},{"jobid":"194779","verdict":"closed","note":"long-page set built: 100 untrained pdfa pages 1,538-4,442 tokens"}],"blocked":"BLOCKED.md question 3 only: move the loop's login to a slot with usage room (owner-only, under ~/.claude); stops nothing.","gripes":["defect: campaign brief 'Owner files' shows only the first '## REQUEST' block of a multi-answer REQUEST; the second owner answer was visible only via expmon questions / cat REQUEST"],"wake_when":"job:194777,194780 max 4h"}
+== rc=0 secs=708
+== verify: 13/15
+== codereview: none

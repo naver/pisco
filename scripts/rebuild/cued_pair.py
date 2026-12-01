@@ -72,6 +72,8 @@ def main():
             ro, rx = recall(rn, norm(own[q]["text"])), recall(rn, norm(oth[q]["text"]))
             if ro is not None and rx is not None:
                 rows[q] = (ro, rx)
+        if not rows:
+            sys.exit(f"{name}: 0 pages paired (ref {len(r)}, own {len(own)}, other {len(oth)}) -- check --dir / --suffix")
         per[name] = rows
         g = stats([o - x for o, x in rows.values()])
         print(f"{name:12s} recall own {sum(o for o, _ in rows.values()) / len(rows):.3f} other "
