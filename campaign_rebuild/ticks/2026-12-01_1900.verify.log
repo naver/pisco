@@ -1,0 +1,55 @@
+== verifier 2026-12-01_1900  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+== session 6f0cda6f-7eba-4d22-a423-19ce1a0b5e99  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign rebuild (+268 lines)
+→ Glob: {"pattern": "expQ/rebuild/*.out", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ 1	# STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append) (+19 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "task|window", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194579.out", "output_mode": "content", "-i": true, "head_limit": 60}
+  ↳ 77:  ae_window_p: 0.5 (+38 lines)
+→ Grep: {"pattern": "task counts pid=\\d+ rows=(5002|40002|30002|35002):", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194577.out", "output_mode": "content", "head_limit": 20}
+  ↳ 4563: (+5 lines)
+→ Grep: {"pattern": "task counts pid=\\d+ rows=(5002|40002|35002):", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194578.out", "output_mode": "content", "head_limit": 20}
+  ↳ 4582: (+5 lines)
+→ Grep: {"pattern": "task counts pid=\\d+ rows=5002:", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194580.out", "output_mode": "content", "head_limit": 20}
+  ↳ 4568: (+5 lines)
+Checking the wake's numbers against the run logs. So far the first-print task shares for K, S, W and P match the logs exactly. Next I'm checking the latest prints and the losses.
+→ Grep: {"pattern": "task counts pid=\\d+ rows=(2\\d|3\\d)\\d{3}2:", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194579.out", "output_mode": "content", "offset": 0, "head_limit": 40}
+  ↳ No matches found
+→ Grep: {"pattern": "task counts pid=\\d+ rows=(3[05]002|2[05]002|1\\d5002|1\\d0002):", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194579.out", "output_mode": "content", "head_limit": 40}
+  ↳ 5250:[Omitted long matching line] (+13 lines)
+→ Grep: {"pattern": "'loss'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194580.out", "output_mode": "content", "head_limit": 0, "offset": 140}
+  ↳ 5348:[Omitted long matching line] (+11 lines)
+→ Grep: {"pattern": "'loss': '?[0-9.]+'?, 'grad_norm'[^}]*'epoch': '?[0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194580.out", "output_mode": "content", "-o": true, "head_limit": 0, "offset": 90}
+  ↳ 5065:'loss': '0.9359', 'grad_norm': '1.485', 'learning_rate': '2.009e-05', 'ce': '0.8427', 'kd': '0.1863', 'epoch': '0.3641 (+61 lines)
+→ Grep: {"pattern": "'loss': '?[0-9.]+'?, 'grad_norm'[^}]*'epoch': '?0\\.(39|4|5)[0-9]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194577.out", "output_mode": "content", "-o": true, "head_limit": 0}
+  ↳ 5071:'loss': '0.8657', 'grad_norm': '1.289', 'learning_rate': '1.921e-05', 'ce': '0.7661', 'kd': '0.1993', 'epoch': '0.3922 (+51 lines)
+→ Grep: {"pattern": "'loss': '?[0-9.]+'?, 'grad_norm'[^}]*'epoch': '?0\\.7[0-9]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/pt_stage2_194577.out", "output_mode": "content", "-o": true, "head_limit": 0}
+  ↳ 5581:'loss': '0.8455', 'grad_norm': '28.75', 'learning_rate': '9.478e-06', 'ce': '0.7622', 'kd': '0.1666', 'epoch': '0.7003 (+10 lines)
+Most numbers check out so far. Task shares and P-vs-K losses match the logs line by line. Now checking the owner's decision record, the label-smoke log and the preflight re-run output.
+→ Grep: {"pattern": "stage 2: yes", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild", "output_mode": "content", "head_limit": 10}
+  ↳ campaign_rebuild/STATE.md:12:- Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, "stage 2: yes", option A). Known positive (+11 lines)
+→ Grep: {"pattern": "RESULT|FAIL|finetune P 42|unexpected", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/preflight_cpu_194766.out", "output_mode": "content", "head_limit": 40}
+  ↳ 10:[config_check] 1 difference(s), 0 unexpected -> OK (+10 lines)
+→ Grep: {"pattern": "planted|unparseable|kept|refusal|judged", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/labels_194767.out", "output_mode": "content", "-i": true, "head_limit": 40}
+  ↳ 14:[plant] 50 exact + 50 swapped -> /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/labels/smoke300/docpages_planted.json (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/labels_194767.out
+  ↳ 1	GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-1ddd4509-9b33-8881-0c04-852610a67d8c) (+94 lines)
+→ Grep: {"pattern": "fallback|falls back|chat", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild/known_issues.md", "output_mode": "content", "-i": true, "head_limit": 10}
+  ↳ 23:[Omitted long matching line] (+3 lines)
+→ Grep: {"pattern": "desc.*image_ae|image_ae.*desc|no chat|'chat'|\\\"chat\\\"", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content", "head_limit": 20}
+  ↳ 163:        self.task_probs = self._task_mix(p_image_ae, p_text, p_image_cont, p_desc, p_find) (+5 lines)
+→ Grep: {"pattern": "fallback|falls back", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild/known_issues.md", "output_mode": "content", "-o": true, "-i": true, "head_limit": 10}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 325	        n = int(np.random.randint(lo, hi + 1)) (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/preflight_cpu_194766.out
+  ↳ 1	FACTORS kind=preflight_cpu (+66 lines)
+→ StructuredOutput: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, \"stage 2: yes\", option A). Known positive o_bf16 .921 on slotcheck_dense100 (n 100), 100/100 texts identical — 193566; reference self-pair 1.000 —…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.3214 turns=24 is_error=False denials=0
+== declared: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-3…", "status": "supported", "reason": "Every number matches the closed verdicts and probes of 19356…"}, {"claim": "Pre-arm proof, stage-2 half: job 193564 COMPLETED 0:0, RESUL…", "status": "supported", "reason": "The 193564 verdict is closed and says 40/40 tests and 8 conf…"}, {"claim": "Stage-2 smokes (20 steps = 1,280 rows each, seed 43, all COM…", "status": "supported", "reason": "All the numbers match the four closed verdicts of 194562-194…"}, {"claim": "Arm-L label smoke (first 300 rows per set, rubric judge Qwen…", "status": "supported", "reason": "labels_194767.out lines 44 and 58: judged 300/300, unparseab…"}, "… +5 more"], "summary": "Every Settled bullet checks out against the closed verdicts …"}
+== final:
+{"claims":[{"claim":"Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, \"stage 2: yes\", option A). Known positive o_bf16 .921 on slotcheck_dense100 (n 100), 100/100 texts identical — 193566; reference self-pair 1.000 — 193567; R2 .715 vs bar .702 ± .01, today − recorded +1.3 pt [−2.4, +5.2], 52/45 pages, sign p .54, n 100 — 193565 (readout noise).","status":"supported","reason":"Every number matches the closed verdicts and probes of 193565, 193566 and 193567: .715 / .921 / 1.000, n_pages 100, identical_texts 100, diff_vs_recorded .013. R2 missed the law's ±.01 bar by .003. The pass rests on the owner's decision, which CAMPAIGN.md:79 records in those words."},{"claim":"Pre-arm proof, stage-2 half: job 193564 COMPLETED 0:0, RESULT preflight_cpu_ok=1, 40/40 unit tests, K/S/W/P configs differ from the recorded one only in the law's keys.","status":"supported","reason":"The 193564 verdict is closed and says 40/40 tests and 8 configs OK, probe preflight_cpu_ok=1. Re-run 194766 agrees: its log shows 'Ran 40 tests … OK'. Its stage-2 config checks show only the allowed keys: K 1 difference, S 7, W 4, P 3, 0 unexpected. The W full-run log, lines 104-107, shows the same allowed keys."},{"claim":"Stage-2 smokes (20 steps = 1,280 rows each, seed 43, all COMPLETED 0:0, closed = plumbing): config check 0 unexpected in all four; loss K 2.104→1.709, S 2.387→2.011, W 2.064→1.681, P 2.249→1.850; s/step K 45.0, S 42.2, W 46.3, P 50.4 — 194562-194565.","status":"supported","reason":"All the numbers match the four closed verdicts of 194562-194565: losses, s/step, '0 unexpected', COMPLETED 0:0. The claim is plumbing only and does not ask for more."},{"claim":"Arm-L label smoke (first 300 rows per set, rubric judge Qwen3-8B; plumbing) — 194767, COMPLETED 0:0 3:14: judged 300/300 + 300/300, 0 unparseable; planted exact right 50/50 + 50/50, swapped wrong 50/50 + 49/50 (bar 48/50); kept documents 185/300, photos 233/300; refusal rule removed 6 + 1 rows, 5/6 + 1/1 with a refusal gold.","status":"supported","reason":"labels_194767.out lines 44 and 58: judged 300/300, unparseable 0, exact 50/50, swapped 50/50 and 49/50, all OK. Lines 47-49 and 61-63: kept 185 and 233, refusal_overridden 6 and 1, EXIT 0. The verdict is closed. The 5/6 split is not printed by the job itself (its 'both refusal' column reads 6 / 1). It comes from the verdict and does not contradict the log."},{"claim":"provisional: pre-arm proof, finetune half. ft.sbatch (md5 8f9eb8d6) was edited after 193564 ended, so its K/L/P finetune config checks did not test the committed file; the re-run (job 194766, running) settles it.","status":"provisional","reason":"The wake marked it provisional, so it stays provisional. Since then 194766 has ended: grid shows it ended with probe preflight_cpu_ok=1 at 19:14, and its log line 65 reads RESULT preflight_cpu_ok=1. The finetune checks K 42/43, L 42/43 and P 42 show 0 unexpected differences. No verdict is recorded yet. The next wake can move this to Set
+== rc=0

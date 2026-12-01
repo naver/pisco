@@ -92,8 +92,10 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   of one page set (K, S, W, P and a fresh R2) are read in ONE `recall.sbatch` job (one node, several `NAME:MODEL:SET`
   passes); R2's read-to-read difference (fresh − 193565 on dense100) is reported beside the seed floor.
 - **Gate 1 for W (n = 100 long pages + the sets above):** guard = W's plain-AE recall on the three sets above is not
-  below K by more than the seed floor. Its own read: on 100 untrained pdfa pages over 768 tokens (`eval_data/rebuild_long100`,
-  to build from the untrained tail like build 191891), the cued readout of each page's LAST 768 tokens (the W prompt,
+  below K by more than the seed floor. Its own read: on 100 untrained pdfa pages of at least 1,536 tokens, so the last
+  window shares no token with the top window every arm trains on (`eval_data/rebuild_long100`, built from the untrained
+  tail like build 191891 by `scripts/rebuild/build_long100.py`; readout `scripts/rebuild/cued_recall.py`, reference = the
+  window's own text layer after the cue, paired by `scripts/rebuild/cued_pair.py`), the cued readout of each page's LAST 768 tokens (the W prompt,
   same cue length), for W and K, each with the page's own slots and with another page's slots. Content gain = own −
   other recall. K is read twice: in the W prompt and in the image-continuation prompt (the same 16 tokens in clear
   before the slots, no `<AE>` — a format K trained on); K's content gain is the LARGER of the two, so a W pass cannot
@@ -122,7 +124,10 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   only every 5,000 rows per dataloader worker (4 workers), so a 20-step smoke (320 rows per worker) prints none. Wiring
   check at the full run's first print (20,000 rows, ≈ step 312, summed over the 4 workers): a task share more than 5 pt
   off its mix (S: the document-row override and the photo-row mix; W: `image_ae` + `image_ae_window` vs .2 on document
-  rows, and `image_ae_window` > 0) → `expmon kill`, `closed "health"`. The 1-pt bar is read on the last print (≈ 160,000
+  rows, and `image_ae_window` > 0) → `expmon kill`, `closed "health"`. "Off its mix" is read after K's fallback
+  shift on the same source (K, first print, document rows: image_ae .277 / desc .077 for a .2 / .15 mix, +7.7 / −7.3 pt:
+  desc rows without a chat become image_ae): an arm's share minus K's shift, vs its mix (read 2026-12-01: S .524 − .077
+  = .447 vs .45, W .282 vs K .277, all others within 1 pt). The 1-pt bar is read on the last print (≈ 160,000
   rows) with K's counts on the same source beside it (a desc / find row without a chat falls back to `image_ae` in
   every arm, so K shows the fallback floor). Stage 2 ends at 2,499 steps (160k rows, 1 epoch) with a
   final loss within 10% of R2's .90; recall cells print `mem_position_stride=8` and non-empty text on a 5-page

@@ -69,7 +69,8 @@ for ns in "${NAMES[@]}"; do
   python3 -I scripts/rebuild/l_labels.py check --dump "$OUT/${NAME}_judge.json" --planted "$OUT/${NAME}_planted.json" \
     || { echo "HEALTH FAIL $NAME"; RC=4; continue; }
   echo "=== $NAME: refusals count as wrong ==="
-  python3 -I scripts/rebuild/l_labels.py final --judged "$OUT/${NAME}_judge.json" --out "$OUT/${NAME}_final.json" || exit 1
+  python3 -I scripts/rebuild/l_labels.py final --judged "$OUT/${NAME}_judge.json" --out "$OUT/${NAME}_final.json" \
+    ${L_KEEP_GOLD_REFUSAL:+--keep_gold_refusal} || exit 1   # env L_KEEP_GOLD_REFUSAL=1: owner question 2026-12-01
   if [[ -n "$LIMIT" ]]; then CLEAN=$OUT/clean_$NAME; else CLEAN=$R/data/rebuild_ft_clean_$NAME; fi
   if [[ -e "$CLEAN" ]]; then echo "exists, kept: $CLEAN"; continue; fi
   pixi run python -u scripts/mmrl_teacher_split.py build --data "$SRC" --judged "$OUT/${NAME}_final.json" \

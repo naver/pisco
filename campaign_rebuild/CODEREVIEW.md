@@ -1,12 +1,13 @@
-# CODE REVIEW — campaign rebuild — 2026-11-30_1800   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
+# CODE REVIEW — campaign rebuild — 2026-12-01_1900   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
 
-Files reviewed (2): scripts/rebuild/l_labels.py, scripts/rebuild/l_labels.sbatch
+Files reviewed (5): scripts/rebuild/build_long100.py, scripts/rebuild/cued_pair.py, scripts/rebuild/cued_recall.py, scripts/rebuild/cued_recall.sbatch, scripts/rebuild/long100.sbatch
+Changed during this wake by someone else, reviewed apart: scripts/rebuild/l_labels.py, scripts/rebuild/l_labels.sbatch
 
-The change adds an arm-L pipeline that dumps the teacher labels of the finetune rows, judges them with the Qwen3-8B rubric judge and plants 100 known-right and known-wrong control rows per set. It then counts refusals as wrong and builds cleaned datasets. I traced the record keys, the row-count checks, resume behaviour and exit codes against `mmrl_teacher_split.py`, `judge_mm_docqa.py` and `reward.py` and found no crash or number-corrupting bug, so it is safe to run. I did not run it.
+The change adds a long-page builder, a cued-readout runner and pairing script, and two sbatch launchers for gate 1 of arm W. It also changes l_labels (an unparseable-verdict bar and a gold-refusal option) outside the wake. I found no bug that would crash a run or corrupt a number, so it looks safe to run.
 
 2 finding(s): 0 critical · 2 suggestion(s)
 
 | severity | file:line | problem | fix |
 |---|---|---|---|
-| suggestion | scripts/rebuild/l_labels.py:101 | The health check does not gate on `judge_unparseable`. `judge_mm_docqa.py` turns an unparseable verdict into 0, and `build` then drops that row. If the judge's JSON parsing fails often on long Docmatix-style answers, many good rows would be silently dropped. The planted rows could still pass. | Fail `check` (or at least print a loud warning) when `judge_unparseable` exceeds a small fraction of the rows, for example 1%. |
-| suggestion | scripts/rebuild/l_labels.py:118 | `is_refusal` is a broad regex (`cannot`, `no information`, `not clear`, and others). It also drops rows whose correct teacher label legitimately contains those words, such as long Docmatix answers or golds that are themselves non-answers. The `reward.py` docstring says refusals should be kept when the gold is a non-answer, but `final` overrides every refusal. This could skew the source mix of the cleaned set. | Skip the override when the gold also matches `is_refusal`, or review the per-source refusal counts from the smoke run before the full run. |
+| suggestion | scripts/rebuild/cued_recall.sbatch:6 | A job with several passes loads a second 4B PISCO model into host RAM under --mem=10G, and the old model is freed only by `del model` (the collator still holds tokenizer references). The existing recall.sbatch also uses 10G, but it loads one model per job. If W and K passes run in one job the host-RAM peak is higher, and an out-of-memory kill would only show up on the K passes, after the W passes have been written. This is a risk I could not confirm. | Request --mem=16G, as scripts/longdoc/mem_recall.sbatch does, or run W and K in separate jobs. |
+| suggestion | scripts/rebuild/cued_pair.py:77 | If a pass has zero rows after the `query_id` join (an empty or mismatched `--limit` plumbing directory), the `/ len(rows)` division raises ZeroDivisionError. The crash happens before any verdict is written. | Skip the pass or exit with a clear message when `rows` is empty. |

@@ -98,8 +98,11 @@ def check(a):
     sw_n = by["swap", 1] + by["swap", 0]
     ex_ok = by["exact", 1] / max(ex_n, 1)
     sw_ok = by["swap", 0] / max(sw_n, 1)
-    ok = judged == len(recs) and ex_n > 0 and sw_n > 0 and ex_ok >= a.min_ok and sw_ok >= a.min_ok
-    print(f"[check] {a.dump}: judged {judged}/{len(recs)} unparseable {unp}; planted exact judged right "
+    unp_share = (unp or 0) / max(len(recs), 1)  # judge_mm_docqa turns an unparseable verdict into 0 = dropped
+    ok = (judged == len(recs) and ex_n > 0 and sw_n > 0 and ex_ok >= a.min_ok and sw_ok >= a.min_ok
+          and unp_share <= a.max_unparseable)
+    print(f"[check] {a.dump}: judged {judged}/{len(recs)} unparseable {unp} = {unp_share:.4f} (bar "
+          f"{a.max_unparseable}); planted exact judged right "
           f"{by['exact', 1]}/{ex_n} = {ex_ok:.3f}, swapped judged wrong {by['swap', 0]}/{sw_n} = {sw_ok:.3f} "
           f"(bar {a.min_ok}) -> {'OK' if ok else 'FAIL'}")
     if pl["summary"].get("judge_unparseable"):
@@ -115,22 +118,29 @@ def final(a):
         c = by[r.get("source", "?")]
         c["n"] += 1
         c["judged_right"] += int(r["judge"] == 1)
+        gold_refusal = any(is_refusal(g) for g in (r.get("answers") or []))
+        c["gold_refusal"] += int(gold_refusal)
         if is_refusal(r["prediction"]):
             c["refusal"] += 1
-            if r["judge"] == 1:
+            c["refusal_gold_refusal"] += int(gold_refusal)  # reported; dropped too unless --keep_gold_refusal
+            if r["judge"] == 1 and not (a.keep_gold_refusal and gold_refusal):
                 c["refusal_judged_right"] += 1
                 r["judge_before_refusal_rule"] = 1
                 r["judge"] = 0
         c["kept"] += int(r["judge"] == 1)
     tot = collections.Counter()
-    print(f"{'source':18s}{'rows':>7}{'judged right':>14}{'refusals':>10}{'refusal->wrong':>16}{'kept':>7}")
+    print(f"{'source':18s}{'rows':>7}{'judged right':>14}{'refusals':>10}{'refusal->wrong':>16}{'kept':>7}"
+          f"{'gold refusal':>14}{'both refusal':>14}")
     for s, c in sorted(by.items(), key=lambda kv: -kv[1]["n"]):
         tot.update(c)
-        print(f"{s:18s}{c['n']:>7}{c['judged_right']:>14}{c['refusal']:>10}{c['refusal_judged_right']:>16}{c['kept']:>7}")
-    print(f"{'all':18s}{tot['n']:>7}{tot['judged_right']:>14}{tot['refusal']:>10}{tot['refusal_judged_right']:>16}{tot['kept']:>7}")
+        print(f"{s:18s}{c['n']:>7}{c['judged_right']:>14}{c['refusal']:>10}{c['refusal_judged_right']:>16}{c['kept']:>7}"
+              f"{c['gold_refusal']:>14}{c['refusal_gold_refusal']:>14}")
+    print(f"{'all':18s}{tot['n']:>7}{tot['judged_right']:>14}{tot['refusal']:>10}{tot['refusal_judged_right']:>16}{tot['kept']:>7}"
+          f"{tot['gold_refusal']:>14}{tot['refusal_gold_refusal']:>14}")
     d["summary"]["refusal_rule"] = {s: dict(c) for s, c in by.items()}
     with open(a.out, "w") as f:
         json.dump(d, f, indent=1, ensure_ascii=False)
+    print(f"[final] keep_gold_refusal={int(a.keep_gold_refusal)}")
     print(f"[final] -> {a.out}  RESULT n={tot['n']} kept={tot['kept']} refusal_overridden={tot['refusal_judged_right']}")
 
 
@@ -144,7 +154,11 @@ def main():
     p.add_argument("--n", type=int, default=100); p.add_argument("--seed", type=int, default=0)
     p = sub.add_parser("check"); p.add_argument("--dump", required=True); p.add_argument("--planted", required=True)
     p.add_argument("--min_ok", type=float, default=0.95)
+    p.add_argument("--max_unparseable", type=float, default=0.01)
     p = sub.add_parser("final"); p.add_argument("--judged", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--keep_gold_refusal", action="store_true",
+                   help="keep a refusal label the judge accepted when the gold is itself a refusal (default: the "
+                        "owner's rule of 2026-11-25, every refusal label counts as wrong)")
     a = ap.parse_args()
     {"nrows": nrows, "subset": subset, "plant": plant, "check": check, "final": final}[a.cmd](a)
 

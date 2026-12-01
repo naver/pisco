@@ -1,0 +1,30 @@
+== code review 2026-12-01_1900  model=claude-sonnet-5-5  files=7 (the wake's own: 5)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/CODEREVIEW_INPUT.md
+== session fc157b8f-f2d3-4adc-ad93-4f62ab511a6c  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign rebuild -- 2026-12-01_1900 (+542 lines)
+→ Grep: {"pattern": "def example_chunks|def clean_text|def make_collator|def collate_compressor|def _reset_rope_deltas|total_mems|def decoder_eos_ids|def decoder_position_ids|mem_token_id|ae_token|def escape_vision_tokens", "path": "/beegfs/scratch…
+  ↳ pisco/mm_collator.py:56:    def clean_text(self, text: str) -> str: (+61 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 50	    return to_rgb(x) (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/collator.py
+  ↳ 55	        assert ( (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 225	        d = self._task_counts.setdefault(fam, {}) (+79 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 590	            # via preprend_query_to_docs in the parent). (+49 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/mem_recall.py
+  ↳ 25	import torch (+79 lines)
+→ Grep: {"pattern": "--mem=", "path": "/beegfs/scratch/user/hdejean/pisco/scripts", "glob": "**/*recall*.sbatch", "output_mode": "content"}
+  ↳ scripts/rebuild/cued_recall.sbatch:6:#SBATCH --mem=10G (+3 lines)
+→ Grep: {"pattern": "def pick_rows", "path": "/beegfs/scratch/user/hdejean/pisco/scripts", "output_mode": "content", "-A": 15}
+  ↳ scripts/probe_mem_recall.py:38:def pick_rows(ds, per_source): (+15 lines)
+Checking the `recall` signature that `cued_pair.py` imports, then I'll finish.
+→ Grep: {"pattern": "^def (norm|recall)", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/analyze_mem_recall.py", "output_mode": "content", "-A": 12}
+  ↳ 19:def norm(s): (+24 lines)
+→ StructuredOutput: {"summary": "The change adds a long-page builder, a cued-readout runner and pairing script, and two sbatch launchers for gate 1 of arm W. It also changes l_labels (an unparseable-verdict bar and a gold-refusal option) outside the wake. I fo…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.3364 turns=12 is_error=False denials=0
+== declared: {"summary": "The change adds a long-page builder, a cued-readout runner and pairing script, and two sbatch launchers for gate 1 of arm W. It also changes l_labels (an unparseable-verdict bar and a gold-refusal option) outside the wake. I found no bug that would crash a run or corrupt a number, so it looks safe to run.", "findings": [{"file": "scripts/rebuild/cued_recall.sbatch", "severity": "suggestion", "line": 6, "problem": "A job with several passes loads a second 4B PISCO model into host RAM under --mem=10G, and the old model is freed only by `del model` (the collator still holds tokenizer references). The existing recall.sbatch also uses 10G, but it loads one model per job. If W and K passes run in one job the host-RAM peak is higher, and an out-of-memory kill would only show up on the K passes, after the W passes have been written. This is a risk I could not confirm.", "fix": "Request --mem=16G, as scripts/longdoc/mem_recall.sbatch does, or run W and K in separate jobs."}, {"file": "scripts/rebuild/cued_pair.py", "severity": "suggestion", "line": 77, "problem": "If a pass has zero rows after the `query_id` join (an empty or mismatched `--limit` plumbing directory), the `/ len(rows)` division raises ZeroDivisionError. The crash happens before any verdict is written.", "fix": "Skip the pass or exit with a clear message when `rows` is empty."}]}
+== final:
+{"summary":"The change adds a long-page builder, a cued-readout runner and pairing script, and two sbatch launchers for gate 1 of arm W. It also changes l_labels (an unparseable-verdict bar and a gold-refusal option) outside the wake. I found no bug that would crash a run or corrupt a number, so it looks safe to run.","findings":[{"file":"scripts/rebuild/cued_recall.sbatch","severity":"suggestion","line":6,"problem":"A job with several passes loads a second 4B PISCO model into host RAM under --mem=10G, and the old model is freed only by `del model` (the collator still holds tokenizer references). The existing recall.sbatch also uses 10G, but it loads one model per job. If W and K passes run in one job the host-RAM peak is higher, and an out-of-memory kill would only show up on the K passes, after the W passes have been written. This is a risk I could not confirm.","fix":"Request --mem=16G, as scripts/longdoc/mem_recall.sbatch does, or run W and K in separate jobs."},{"file":"scripts/rebuild/cued_pair.py","severity":"suggestion","line":77,"problem":"If a pass has zero rows after the `query_id` join (an empty or mismatched `--limit` plumbing directory), the `/ len(rows)` division raises ZeroDivisionError. The crash happens before any verdict is written.","fix":"Skip the pass or exit with a clear message when `rows` is empty."}]}
+== rc=0
