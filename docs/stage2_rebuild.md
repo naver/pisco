@@ -50,20 +50,46 @@ Why the R2 bar was missed (evidence, not a guess):
 **What it means:** a gate-2 difference against R or against the control finetune is not a code-drift artefact of the
 finetune path.
 
-## Stage-2 runs (training, no gate yet)
+## Arm L — finetune with the judged-wrong teacher labels removed (gate 2 read 2026-12-02; verdict waits for the finetune floor)
+
+Change: finetune rows whose teacher label the Qwen3-8B rubric judge scores wrong against the dataset gold are dropped
+(a refusal label counts as wrong unless the gold is a refusal). Kept 20,782 of 28,000 rows (documents 14,468 / 20,000,
+photos 6,314 / 8,000; job 194777) = 324 optimizer steps; R (the reference finetunes) trained 28,000 rows = 437 steps.
+Both start from R2, same recipe, 1 epoch. Metric: judge accuracy ↑ (Qwen3-8B rubric, greedy, answer cap 32), paired per
+question by `scripts/paired_judge.py` (bootstrap 95% CI, exact McNemar). Compression rate: 8 tokens per slot; documents
+107.7 slots per page (430.7 per question, 4 pages), photos 52.9 slots per photo, text 53.3 slots per question.
+
+| arm | model | set | n pairs | L judge accuracy ↑ | R judge accuracy ↑ | L − R (95% CI, McNemar L-only / R-only, p) | finetune floor | uncompressed judge accuracy ↑ | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L s42 | `expQ/rebuild/ft_L_s42` (194795 → eval 194802) | documents | 1,500 | .619 | .610 | +0.9 pt [−1.2, +2.9], 134 / 121, p .45 | pending (K-ft) | .809 | 1,500 rows, 0 unparseable | under the 3-pt bar |
+| L s43 | `expQ/rebuild/ft_L_s43` (194796 → 194803) | documents | 1,500 | .639 | .615 | +2.4 pt [+0.3, +4.5], 146 / 110, p .029 | — | .809 | idem | under the 3-pt bar |
+| L s42 | idem (194829) | photos | 1,500 | .685 | .677 | +0.9 pt [−0.8, +2.6], 92 / 79, p .36 | pending | .717 (451k px) | idem | guard held |
+| L s43 | idem (194879) | photos | 1,500 | .691 | .685 | +0.6 pt [−1.1, +2.4], 95 / 86, p .55 | — | .717 | idem | guard held |
+| L s42 | idem (194880) | text (CML 4096) | 1,500 | .725 | .718 | +0.7 pt [−1.1, +2.3], 92 / 82, p .50 | pending | .807 | idem | guard held |
+| L s43 | idem (194881) | text | 1,500 | .736 | .724 | +1.2 pt [−0.5, +3.0], 98 / 80, p .20 | — | .807 | idem | guard held |
+| both seeds pooled | — | documents | 3,000 | .629 | .613 | +1.6 pt [+0.2, +3.1], 280 / 231, p .034 | — | .809 | — | — |
+
+Documents per source, L − R: infovqa +1.2 / +4.8 pt (s42 / s43; s43 p .010), mpdocvqa −0.8 / −0.2, slidevqa +2.2 / +2.6.
+Finetune loss, mean of the last 10 logs: L .344 / .347 vs R .435 / .436 (fewer hard rows, not comparable as quality).
+
+**What it means for the recipe (provisional until the K-ft floor, ≈ 15:30 2026-12-02):** dropping the judged-wrong
+labels does not reach the +3-pt bar at either seed (+0.9 and +2.4 pt), so arm L cannot PASS; it loses nothing on photos or
+text. The prediction "L ties R within ±2 pt at both seeds" holds at s42 and misses at s43 (+2.4). Even a gain would not
+separate cleaner labels from fewer rows / steps (324 vs 437): that needs a random-drop control finetune.
+
+## Stage-2 runs (training)
 
 Test runs of 20 optimizer steps (1,280 of the 160,000 rows, seed 43, one A100 each) ended 2026-11-30 17:55-17:58; they
-decide nothing, they check the path. The full runs (160,000 rows = 2,499 steps = 1 epoch) started 2026-11-30 18:04 on
-the same nodes as their test runs.
+decide nothing, they check the path. The full runs (160,000 rows = 2,499 steps = 1 epoch) started 2026-11-30 18:04.
 
-| arm (one change vs K) | test run | config check (differences, unexpected) | loss ↓ step 10 → 20 | s/step (steps 10 → 20) | host RAM peak | stage 2 projected, GPU-h | full run |
-|---|---|---|---|---|---|---|---|
-| K control | 194562 | 2, 0 | 2.104 → 1.709 | 45.0 | 35.7 GiB | 31.2 | 194577, `expQ/rebuild/K` |
-| S transcription share | 194563 | 8, 0 | 2.387 → 2.011 | 42.2 | 35.7 GiB | 29.3 | 194578, `expQ/rebuild/S` |
-| W window targets | 194564 | 5, 0 | 2.064 → 1.681 | 46.3 | 34.9 GiB | 32.1 | 194579, `expQ/rebuild/W` |
-| P fp32 masters | 194565 | 4, 0 | 2.249 → 1.850 | 50.4 | 37.3 GiB | 35.0 | 194580, `expQ/rebuild/P` |
+| arm (one change vs K) | test run | config check (differences, unexpected) | loss ↓ step 10 → 20 | s/step (steps 10 → 20) | host RAM peak | full run | full-run loss ↓ (last-10 mean; R2 .880) | document-row task shares at 140,008 rows (image AE / text / cont / desc / find) | health |
+|---|---|---|---|---|---|---|---|---|---|
+| K control | 194562 | 2, 0 | 2.104 → 1.709 | 45.0 | 35.7 GiB | 194577, 32:53 h | .892 | .275 / .501 / .050 / .076 / .098 | OK |
+| S transcription share | 194563 | 8, 0 | 2.387 → 2.011 | 42.2 | 35.7 GiB | 194578, 28:59 h | .795 | .525 / .250 / .050 / .076 / .100 | OK |
+| W window targets | 194564 | 5, 0 | 2.064 → 1.681 | 46.3 | 34.9 GiB | 194579, 30:05 h | .881 | .244 + window .032 / .499 / .050 / .074 / .101 | OK |
+| P fp32 masters | 194565 | 4, 0 | 2.249 → 1.850 | 50.4 | 37.3 GiB | 194580, running (2,311 / 2,499 steps at 06:05) | .830 at 144,000 rows | — | running |
 
-Test-run differences are the seed and `max_steps` plus the arm's own keys. The recorded stage 2 (R2, job 184777) took
-30.2 h for the same 2,499 steps (43.5 s/step with its evaluations). S's higher loss is consistent with more rows asking for a
-full page transcription (not tested). The full runs passed the same config check at start (K 1, S 7, W 4, P 3
-differences, 0 unexpected). Gate 1 (page word recall, change − K) is read when all four end.
+Desc rows without a chat fall back to image AE in every arm, so K's document shares sit +7.5 / −7.4 pt off the .2 / .15
+mix; each arm is read after that shift (S .525 − .075 = .450 vs .45). Share of document image-AE targets cut at 768
+tokens: K .227, S .226, W .227. S's lower loss is consistent with 2.25× the image-AE share. Gate 1 (page word recall,
+change − K) is read when P ends (recall jobs chained after it).

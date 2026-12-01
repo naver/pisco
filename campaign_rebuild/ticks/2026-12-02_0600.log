@@ -1,0 +1,133 @@
+== campaign rebuild wake 2026-12-02_0600  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796158802 live=194800:RUNNING,194580:RUNNING,194882:PENDING,194828:PENDING,194827:PENDING,194826:PENDING,194801:RUNNING running=3 pending=4 problems=0 problems_other=0 new=0 gpuh24=108.1 idle_h=0.0 min_util=47 alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6920 sig=c722e946 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194802,194803,194829,194879,194880,194881_max_6h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194802,194803,194829,194879,194880,194881 (ended)   (NEXT was: wake-when job:194802,194803,194829,194879,194880,194881 max 6h)
+== session 3347878f-6621-44d1-9380-f90b80178b17  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ <persisted-output> (+12 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/3347878f-6621-44d1-9380-f90b80178b17/tool-results/bltudc31q.txt
+  ↳ 1	# Wake brief — campaign rebuild — 2026-12-02_0600   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+141 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ 265 CAMPAIGN.md (+268 lines)
+→ Bash: cat STATE.md && echo ---- && cat known_issues.md
+  ↳ <persisted-output> (+27 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/3347878f-6621-44d1-9380-f90b80178b17/tool-results/b65cf3hro.txt
+  ↳ 1	# STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append) (+178 lines)
+Checking the six finished arm-L evals and the finetunes they came from.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 194795,194796,194802,194803,194829,194879,194880,194881,194797,194800,194580,194801 -X -o JobID,State,ExitCode,Elapsed,NodeList,Start,End,MaxRSS -P 2>&1 | head -30; ls -la expQ/rebuild/ft_L_…
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|Start|End|MaxRSS (+29 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob('expQ/rebuild/ft_L_s4*/eval/*.json')): ⏎     d=json.load(open(f)) ⏎     if isinstance(d,dict): ⏎         keys=list(d.keys()) ⏎         rows=d.get('results') or d.get('rows'…
+  ↳ expQ/rebuild/ft_L_s42/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json ['summary', 'records'] (+11 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob('expQ/rebuild/ft_L_s4*/eval/*.json')): ⏎     d=json.load(open(f)); s=d['summary']; r=d['records'] ⏎     jk=[k for k in s if 'judge' in k] ⏎     print(f.split('/')[2], f.spl…
+  ↳ ft_L_s42 text n 1500 judge rows 1500 {'judge': 0.7246666666666667, 'judge/mrqa_BioASQ': 0.916, 'judge/mrqa_DROP': 0.576, 'judge/mrqa_DuoRC': 0.616, 'judge/mrqa_RACE': 0.532, 'judge/mrqa_RelationExtrac (+30 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/rebuild/ft_L_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json')) ⏎ for x in d['records']: ⏎     s=json.dumps(x).lower() ⏎     if 'exceed' in s: ⏎         i=s.find('exceed');…
+  ↳ ysmc0228_p5.jpg-3 source": "mpdocvqa", "query": "what is the percentage of men in 20-29 age group exceeding best weight by 20% or more?",  (+14 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py scripts/rebuild/ft.sbatch | awk '{print substr($1,1,8), $2}'; git log --onelin…
+  ↳ b3d1cda1 eval_mm_4b.sh (+21 lines)
+→ Bash: sed -n 1,60p scripts/paired_judge.py | grep -n -E "argparse|add_argument|def |usage|\"\"\"" | head -30
+  ↳ 1:"""Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+15 lines)
+All six arm-L eval files are healthy (1,500 rows, judged, 0 unparseable). Now pairing them against the reference finetunes.
+→ Bash: sed -n 50,120p scripts/paired_judge.py | grep -n add_argument; for s in 42 43; do if [ $s = 42 ]; then R=expQ/ft_mm_4b_184778; else R=expQ/ft_mm_4b_184780; fi; for set in mm_docqa_1500_1m mm_naturalqa_1500; do echo "== s$s $set"; python3 -I…
+  ↳ 3:    ap.add_argument("a") (+58 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -E "1500_1m|naturalqa_1500|mrqa_ood" ; python3 -I - <<'EOF' ⏎ import json, math, random ⏎ def rec(p): return {r['query_id']:r['judge'] for r in json.load(open(p))['records']} ⏎ pairs={'docs':[('expQ/ft_mm…
+  ↳ mm_docqa_base_k10_px1003520_xd6_mm_docqa_1500_1m.json (+16 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ for f in ['mm_docqa_base_px1003520_mm_docqa_1500_1m.json','mm_docqa_base_mm_naturalqa_1500.json','mm_docqa_base_px1003520_text_mrqa_ood_1500.json']: ⏎     d=json.load(open('expQ/base_qwen35_4b/eval/'+f))…
+  ↳ mm_docqa_base_px1003520_mm_docqa_1500_1m.json n 1500 judge 0.8086666666666666 px 1003520 unp 0 prompt rubric {'judge/slidevqa': 0.774, 'judge/infovqa': 0.726, 'judge/mpdocvqa': 0.926} (+27 lines)
+→ Bash: grep -E '"(194879|194880|194882)"' .expmon/runs.jsonl | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print({k:d.get(k) for k in ('jobid','argv','env','stage','parent','sbatch','slurm','launcher','factors','…
+  ↳ {'jobid': '194879', 'argv': ['/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_L_s43/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/mm_naturalqa_1500'], 'env': {'PX': '1003520'}, (+42 lines)
+→ Bash: sacct -j 194829,194879,194880,194881,194802 -o JobID,MaxRSS,Elapsed -P | grep -E "batch"; tail -c 400 expQ/rebuild/ft_194800.out; echo; gpucap land a100 1 2>&1 | tail -3
+  ↳ 194802.batch|2718100K|00:27:30 (+14 lines)
+→ Bash: expmon launch --help 2>&1 | head -40
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+16 lines)
+Launching the two missing evals of the control finetune (photos and text), chained after it ends.
+→ Bash: M=/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/model; expmon launch --dry-run --exp rebuild --stage K_ft_eval --parent 194800 --dependency afterok:194800 --env PX=1003520 -p gpu-be --exclude 'homer-[005-009]' --time 0:55:00 --me…
+  ↳ Exit code 1 (+6 lines)
+→ Bash: M=/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/model; expmon launch --dry-run --exp rebuild --stage K_ft_eval --parent 194800 --dependency afterok:194800 --env CML=4096 --env PX=1003520 -p gpu-be --exclude 'homer-[005-009]' --ti…
+  ↳ would submit: sbatch --dependency afterok:194800 -p gpu-be --exclude homer-[005-009] --time 0:52:00 --mem 15G eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/model pisco  /beegf (+4 lines)
+→ Bash: expmon note "intent: K-ft (finetune floor) photos + text evals, the last 2 of its 3 gate-2 cells, eval_mm_4b.sh pisco on expQ/rebuild/ft_K_s42/model, PX=1003520, gpu-be exclude homer-[005-009], afterok 194800 (K-ft full, step 99 / 437 at 06…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+8 lines)
+→ Bash: for j in 194927 194928; do expmon note -j $j "intent: chained this wake (2026-12-02 06:00), see the intent note above" | tail -1; done ⏎ expmon verdict 194795 closed "health OK: arm L finetune s42 (cleaned labels, from R2) COMPLETED 0:0 8:0…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+9 lines)
+Now recording the numbers as grid probes so the table carries them.
+→ Bash: expmon probe 194802 judge=0.6187 r_judge=0.610 l_minus_r=0.009 ci_lo=-0.012 ci_hi=0.029 mcnemar_p=0.452 n=1500 unparseable=0 | tail -1 ⏎ expmon probe 194803 judge=0.6387 r_judge=0.615 l_minus_r=0.024 ci_lo=0.003 ci_hi=0.045 mcnemar_p=0.029 …
+  ↳ probe recorded: 194802 (judge=0.6187 r_judge=0.610 l_minus_r=0.009 ci_lo=-0.012 ci_hi=0.029 mcnemar_p=0.452 n=1500 unparseable=0)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+10 lines)
+→ Bash: expmon probe 194580 --step 144000 loss_last10=0.830 ckpt_step=2250 note_prev_probe_step_mislabelled=147904 | tail -1; ls expQ/rebuild/ | grep -E "^ft_K|recall"; ls expQ/rebuild/recall/ | head -30
+  ↳ probe recorded: 194580 @144000 (loss_last10=0.830 ckpt_step=2250 note_prev_probe_step_mislabelled=147904)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+18 lines)
+→ Bash: grep -n -E "config_check|unexpected|CONFIG|RESULT" expQ/rebuild/ft_194797.out | head -10; python3 -I - <<'EOF' ⏎ import json,glob ⏎ c=sorted(glob.glob('expQ/rebuild/ft_K_s42_smoke20/checkpoint-*'),key=lambda p:int(p.split('-')[-1])) ⏎ print…
+  ↳ 10:29ad1852  scripts/rebuild/config_check.py (+13 lines)
+→ Bash: grep -o "10/20 \[[^]]*\]" expQ/rebuild/ft_194797.out | tail -1; expmon verdict 194797 closed "health OK: K-ft smoke (ft.sbatch K 42 20) COMPLETED 0:0 35:42 homer-007; config check 2 differences (start model, max_steps), 0 unexpected; loss .…
+  ↳ 10/20 [17:23<15:00, 90.06s/it] (+2 lines)
+→ Bash: ls -la docs/stage2_rebuild.md 2>&1 && cat docs/stage2_rebuild.md
+  ↳ -rw-r--r-- 1 hdejean hdejean 6437 Dec  1 19:40 docs/stage2_rebuild.md (+69 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ for f in ['mm_naturalqa_1500','cml4096_text_mrqa_ood_1500','mm_docqa_1500_1m']: ⏎     d=json.load(open(f'expQ/rebuild/ft_L_s42/eval/mm_docqa_pisco_px1003520_{f}.json')) ⏎     r=d['records']; m=sum(x['mem…
+  ↳ mm_naturalqa_1500 mems/question 52.9 images 1500 mems/image 52.9 compr None None (+2 lines)
+Writing the arm-L results into the results doc (marked provisional until the control finetune gives the noise floor).
+→ Bash: python3 -I - <<'EOF' ⏎ p='docs/stage2_rebuild.md' ⏎ s=open(p).read() ⏎ i=s.index('## Stage-2 runs (training, no gate yet)') ⏎ new='''## Arm L — finetune with the judged-wrong teacher labels removed (gate 2 read 2026-12-02; verdict waits for…
+  ↳ 95
+→ Bash: cat .expmon/campaign/rebuild/VERIFY.md 2>/dev/null | cut -c1-1500 || find . -maxdepth 3 -name VERIFY.md
+  ↳ (Bash completed with no output)
+→ Bash: find . .expmon campaign_rebuild -maxdepth 4 -name 'VERIFY*' 2>/dev/null | head; ls .expmon/campaign/rebuild/ | head -30
+  ↳ campaign_rebuild/VERIFY.md (+39 lines)
+→ Bash: cat campaign_rebuild/VERIFY.md
+  ↳ # VERIFY — campaign rebuild — 2026-12-02_0300   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+24 lines)
+→ Bash: grep -m2 "task counts" expQ/rebuild/pt_stage2_194579.out | cut -c1-700
+  ↳ 12%|█▏        | 310/2499 [3:49:30<25:16:49, 41.58s/it][mm-pretrain] task counts pid=113877 rows=5002: {'pdfa': {'find': 234, 'image_ae': 592, 'text': 1194, 'image_ae_over_cap': 181, 'image_ae_window': (+2 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import re,ast ⏎ def last(f): ⏎     best={} ⏎     for l in open(f,errors='replace'): ⏎         for m in re.finditer(r"task counts pid=(\d+) rows=(\d+): (\{.*?\}\})",l): ⏎             pid,rows,d=m.group(1),int(m.group(2…
+  ↳ K 140008 photo n 43737 {'desc': 0.1521, 'find': 0.0988, 'image_ae': 0.2015, 'image_cont': 0.0509, 'text': 0.4967} (+2 lines)
+Fixing the verifier's three notes, then the state file. Getting the campaign's GPU-hour count first.
+→ Bash: timeout 60 expmon campaign report --section leaves 2>&1 | head -40; timeout 60 expmon campaign report 2>&1 | grep -i -E "gpu-?h|budget|cells" | head -5
+  ↳ **Settled** (+19 lines)
+→ Bash: expmon campaign point arm-l-finetune-steps --close "both arm-L finetunes finished 324 / 324 steps (20,782 rows, 1 epoch) at 05:09; all six evals done 05:37" 2>&1 | tail -2; expmon campaign point k-ft-steps 99/437 "control finetune (K-ft s42…
+  ↳ point arm-l-finetune-steps closed (+1 lines)
+→ Bash: ls -la --time-style=+%H:%M expQ/rebuild/recall/cued/; grep -n -E "pass|spec|NAME|wrote|exists" expQ/rebuild/cued_194801.out | head -20
+  ↳ total 1163 (+18 lines)
+→ Bash: git status --short pisco/ scripts/ docs/stage2_rebuild.md campaign_rebuild/ | head; date +%H:%M
+  ↳ D campaign_rebuild/NEXT (+5 lines)
+Now rewriting the state file in full.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cat >> campaign_rebuild/known_issues.md <<'EOF' ⏎ | an eval cell's `sacct` MaxRSS is above its `--mem` and the job still COMPLETED 0:0 (L text 194881: 9.5 GiB under `--mem 8G`, 2026-12-02; the s42 twin 194880 4.1 GiB) | not a failure: the r…
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_rebuild.html   (0 table rows, 0 media files from 0 runs) (+1 lines)
+→ Bash: expmon note "rebuild wake 2026-12-02 06:00: arm L (cleaned finetune labels) all 6 cells read, healthy (1,500 Q each, 0 unparseable): judge accuracy L - R documents s42 +0.9 pt [-1.2, +2.9] p .45, s43 +2.4 pt [+0.3, +4.5] p .029 (pooled 3,00…
+  ↳ expmon note: 130 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+No action needed from you. The finetune with wrong labels removed scored a little higher than the reference finetunes, but stayed under the +3-point bar at both seeds, so it cannot pass. Its final verdict waits for the control finetune, around 15:30 today.
+
+**Done this wake**
+- The two finetunes with judged-wrong teacher labels dropped both finished: 20,782 rows, 1 epoch, no errors.
+- All six of their evals are healthy: 1,500 questions each, every answer judged, none unreadable.
+
+Judge accuracy, new finetune minus reference finetune, 1,500 paired questions per row. Each document page is compressed to about 108 slots of 8 tokens each.
+
+| set | seed 42 | seed 43 | uncompressed model |
+|---|---|---|---|
+| documents | +0.9 pt [−1.2, +2.9], p .45 | +2.4 pt [+0.3, +4.5], p .03 | .809 |
+| photos | +0.9 pt, p .36 | +0.6 pt, p .55 | .717 |
+| text | +0.7 pt, p .50 | +1.2 pt, p .20 | .807 |
+
+- The seed 43 gain is real by its p-value, but the bar asks for +3 points with the confidence interval above 0 at both seeds.
+- Photos and text did not get worse.
+- Even a pass could not show whether cleaner labels helped, or just fewer rows (324 training steps vs 437).
+- I launched the two missing evals of the control finetune (photos and text). They are chained to start when it ends. With them, all three control evals are queued.
+- `docs/stage2_rebuild.md` and the campaign state file now hold these numbers. The verifier's three notes are fixed.
+
+**Running now**
+- **fp32 run:** the stage-2 training that keeps weights in full 32-bit precision (fp32) is at 92% of its 160,000 rows. It should end around 08:35.
+- **Long-page test of the window arm:** this test checks whether the window arm (trained to rebuild a random part of long pages) recalls the bottom of a page. It is 4 of 8 passes done, ending around 09:00.
+- **Control finetune:** step 99 of 437, ending around 14:30. It sets the noise floor that every finetune comparison is checked against.
+- **Page-word-recall tests:** these measure how many of a page's words the model can rebuild from its slots, and they start when the fp32 run ends. The dense-page sets should finish around 13:00, the eval-page set around 01:00 tomorrow.
+
+**Open issue**
+One health check is still marked provisional. The transcription-share arm's final training loss is 11.7% below the reference's 0.90. The law's band is ±10%, so it misses on the low side. Against the reference's average of its last 10 losses it is −9.7%, inside the band. A lower loss is expected with 2.25× more transcription rows, and the recall test will check its slots directly.
+
+**Budget:** 158.5 of 225 GPU-hours used, 39 of 60 jobs. I project about 205 GPU-hours at the end.
+
+**Next wake:** when the fp32 run, the long-page test, the dense-page recall tests and the control finetune's evals have all ended (about 15:30, at most 11 hours from now).
+→ StructuredOutput: {"next": "wake-when", "summary": "Arm L (cleaned finetune labels): both finetunes (324/324 steps, 20,782 rows) and all 6 evals healthy (1,500 Q, 0 unparseable). Judge L − R documents s42 +0.9 pt [−1.2,+2.9] p .45, s43 +2.4 pt [+0.3,+4.5] p …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.8483 turns=42 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Arm L (cleaned finetune labels): both finetunes (324/324 steps, 20,782 rows) and all 6 evals healthy (1,500 Q, 0 unparseable). Judge L − R documents s42 +0.9 pt [−1.2,+2.9] p .45, s43 +2.4 pt [+0.3,+4.5] p .029; photos +0.9/+0.6, text +0.7/+1.2 (guards held). Under the +3-pt bar at both seeds → cannot pass; verdict after the K-ft finetune floor. Launched K-ft photos + text evals afterok 194800. He…", "launched": ["194927", "194928"], "verdicts": [{"jobid": "194795", "verdict": "closed", "note": "health OK, L s42 finetune 324/324 steps, loss last-10 .344"}, {"jobid": "194796", "verdict": "closed", "note": "health OK, L s43 finetune 324/324 steps, loss last-10 .347"}, {"jobid": "194802", "verdict": "closed", "note": "health OK; L s42 docs .619 vs R .610, +0.9 pt [-1.2,+2.9] p .45"}, {"jobid": "194803", "verdict": "closed", "note": "health OK; L s43 docs .639 vs R .615, +2.4 pt [+0.3,+4.5] p .029"}, {"jobid": "194829", "verdict": "closed", "note": "health OK; L s42 photos +0.9 pt p .36"}, {"jobid": "194879", "verdict": "closed", "note": "health OK; L s43 photos +0.6 pt p .55"}, {"jobid": "194880", "verdict": "closed", "note": "health OK; L s42 text +0.7 pt p .50"}, {"jobid": "194881", "verdict": "closed", "note": "health OK; L s43 text +1.2 pt p .20"}, {"jobid": "194797", "verdict": "closed", "note": "K-ft smoke plumbing OK, 0 unexpected config diffs"}], "wake_when": "job:194580,194801,194826,194827,194882,194927,194928 max 11h", "gripes": []}
+== final:
+{"next":"wake-when","summary":"Arm L (cleaned finetune labels): both finetunes (324/324 steps, 20,782 rows) and all 6 evals healthy (1,500 Q, 0 unparseable). Judge L − R documents s42 +0.9 pt [−1.2,+2.9] p .45, s43 +2.4 pt [+0.3,+4.5] p .029; photos +0.9/+0.6, text +0.7/+1.2 (guards held). Under the +3-pt bar at both seeds → cannot pass; verdict after the K-ft finetune floor. Launched K-ft photos + text evals afterok 194800. Health verdicts on L finetunes/evals and K-ft smoke; probes recorded; docs/stage2_rebuild.md and STATE.md rewritten; verifier notes fixed (path typo, W photo 0.5 pt, S loss band provisional). P at 147,904/160,000 rows, W read 4/8 passes, gate-1 recall chained after P. 158.5 of 225 GPU-h, 39 of 60 cells.","launched":["194927","194928"],"verdicts":[{"jobid":"194795","verdict":"closed","note":"health OK, L s42 finetune 324/324 steps, loss last-10 .344"},{"jobid":"194796","verdict":"closed","note":"health OK, L s43 finetune 324/324 steps, loss last-10 .347"},{"jobid":"194802","verdict":"closed","note":"health OK; L s42 docs .619 vs R .610, +0.9 pt [-1.2,+2.9] p .45"},{"jobid":"194803","verdict":"closed","note":"health OK; L s43 docs .639 vs R .615, +2.4 pt [+0.3,+4.5] p .029"},{"jobid":"194829","verdict":"closed","note":"health OK; L s42 photos +0.9 pt p .36"},{"jobid":"194879","verdict":"closed","note":"health OK; L s43 photos +0.6 pt p .55"},{"jobid":"194880","verdict":"closed","note":"health OK; L s42 text +0.7 pt p .50"},{"jobid":"194881","verdict":"closed","note":"health OK; L s43 text +1.2 pt p .20"},{"jobid":"194797","verdict":"closed","note":"K-ft smoke plumbing OK, 0 unexpected config diffs"}],"wake_when":"job:194580,194801,194826,194827,194882,194927,194928 max 11h","gripes":[]}
+== rc=0 secs=522
+== verify: 15/18
+== codereview: none
