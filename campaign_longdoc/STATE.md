@@ -1,29 +1,22 @@
 # STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-01 19:00 (heartbeat, idle, condition: job 194603 ended). NEXT: `waiting-owner` (final checkpoint
-in BLOCKED.md).
+Last wake: 2026-12-01 19:30 (owner REQUEST + GATE). NEXT: `done`; campaign in STAND-DOWN (`expmon campaign standby`).
 Question: where do long inputs lose accuracy (eval, training data, length, `<MEM>` reading, positions, long-chunk
-training)? Diagnosis only: inference probes and CPU audits, no training.
+training)? Diagnosis only: inference probes and CPU audits, no training. CLOSED 2026-12-01 by the owner.
 
 ## This wake
-- The MMLongBench-Doc build 194603 ended FAILED 2:0 at 3:22 (homer-018), BY DESIGN: 282 usable questions on 52 PDFs,
-  under the 300 floor (drops: PDF under 40 pages 491, unanswerable 242, evidence span > 8 53, no evidence 9, outside
-  the PDF 5; source 1,091 questions on 135 PDFs; log `expQ/longdoc/build_mmlb_194603.out`). No set written. The one
-  skipped PDF (`mi_phone.pdf`, HTTP 416 on resume) holds 9 questions, at most 7 usable (HF datasets-server `/rows`,
-  read from the frontend with curl + stdlib), so at most 289: the floor is missed either way. Verdict 194603 closed.
-- By the law ("< 300 = no repeat", written before the build), the arm U repeat is VOID and arm U closes on its one
-  LongDocURL read: consistent with, not confirmed. Law tightened with that outcome (CAMPAIGN.md, "Arm U repeat").
-- Final checkpoint written to BLOCKED.md (law, "Owner checkpoint"): ranked causes + the training arm each motivates;
-  recommendation A = close (0 GPU-h). `docs/longdoc_diagnosis.md` header, rank 2a row and arm U reading updated.
-- ALERT (crontab "not armed", 00:30) was the known false alarm (known_issues row; sensors show cron=6 at every tick,
-  the tick launched this wake): +1 gripe e8d30dc9, ALERT deleted.
-- Efficiency line "SPEED: held by the login's usage limit 100 %": the build ended 2026-11-30 19:06 but this wake came
-  ~24 h later. Moving logins is the owner's `~/.claude` tooling, and the campaign now waits on the owner only, so no
-  change from here; gripe filed (the brief does not say when a wake-when condition was met).
-- Verifier points from the last STATE.md: all its rows are provisional and match their verdicts; none marked
-  unsupported. Kept as they were.
-- Guard refusal (expected, hard rule 3): updating the project memory under `~/.claude` with the campaign outcome.
-  Not done; the owner's chat can copy the BLOCKED.md table there.
+- Owner REQUEST 2026-12-01 19:29: "yes" to the final checkpoint (option A: close now, 0 GPU-h). Executed:
+  - `expmon campaign report` → REPORT.md; `expmon campaign retro` → RETRO.md, Lessons rewritten by hand.
+  - Retro line journalled (`expmon gripe -c retro`).
+  - Cause 2a's training arm (finetune with 10-40-page document rows, 1,000-5,000 `<MEM>`s, paired against R on
+    LongDocURL pages 10 / 40, both seeds; after campaign rebuild reports) filed to the pisco chats as hand-off 41c66d
+    (`--chats-only`: a training campaign is the owner's call).
+  - `docs/longdoc_diagnosis.md` header now says CLOSED; `expmon display --exp longdoc` refreshed.
+  - BLOCKED.md and REQUEST deleted (question answered). GATE was empty.
+- No job launched, none running. Nothing to diagnose: the brief had no ✗ line of this campaign.
+- Verifier rows of the last STATE.md: all provisional and matching their verdicts, none unsupported; kept as written.
+- The owner still pastes `campaign_longdoc/SYNC.md` into `~/.claude/SYNC.md` and runs `expmon campaign disarm`
+  (hard rule 3 keeps the wake out of both).
 
 ## TL;DR — where this leaves the question
 **Settled**
@@ -137,14 +130,13 @@ training)? Diagnosis only: inference probes and CPU audits, no training.
   - Text QA (`text_hotpotqa_1500`, CML 4,096, cap 32): L1024 − C256 +2.3 [+0.3, +4.4] 136 / 101 (s42; 191305 vs
     191221), −0.6 [−2.7, +1.3] 121 / 130 (s43; 191307 vs 191306): the same seed pattern as arm E's long text.
 
-**Open, and running**
+**Open (left unresolved at close; nothing running)**
 - Nothing running. Cells used 101 of 111; GPU-h 98.3 of 116 by sacct (194566-194569 and 194603 use no GPU).
-- WAITING ON THE OWNER: the final checkpoint (BLOCKED.md): ranked causes, the training arm each motivates, and the
-  choice close (A, recommended, 0 GPU-h) / another repeat (B, needs a rule change) / a training test (C, new campaign).
-  If A comes back: write RETRO.md (Lessons), the one-line retro gripe, then `expmon campaign standby`.
+- Arm U's cause (the decoder reads thousands of `<MEM>`s worse) is consistent, not confirmed: its test is now a
+  training arm, hand-off 41c66d to the pisco chats.
 - Unused, kept for reference: `scripts/longdoc/eval_seq.sbatch` (a0a2a212) packs several eval_mnt sets in one job;
   never launched.
-- The 40-page loss to explain: Δ_len −6.5 (s42) / −5.3 (s43); R's own 10 → 40 page drop, paired per question (n 1,407,
+- provisional: the 40-page loss to explain: Δ_len −6.5 (s42) / −5.3 (s43); R's own 10 → 40 page drop, paired per question (n 1,407,
   `R_drop_pages_p40_p10_s4{2,3}.json`): s42 .507 → .429 −7.8 [−10.0, −5.7] sign 64 / 174 p 6e-13 (192326 → 192324),
   s43 .489 → .422 −6.7 [−8.8, −4.6] 73 / 167 p 1e-9 (192360 → 192364). Arm P bounds the position cost only on 10-page inputs
   moved to 40-page position ids (CI lower bound −1.4 pt); it was not measured on the 40-page inputs themselves.
@@ -208,11 +200,11 @@ the same but model.py 2a1cc007.
 ## Adopted jobs
 (none — the other jobs in the queue are the expmon daemons 193847 (pisco) / 162472 (Reranking))
 
-## Open arms and the next decision for each
+## Arms at close
 | arm | status | next |
 |---|---|---|
 | E long-document yardstick | DONE (provisional): gap −16 to −24 pt at every size, seeds within 2 pt; length loss on page images at 40 pages (both seeds, judge / project / match); no bar elsewhere; long-chunk text: seeds disagree | — |
-| U reading many `<MEM>`s | CLOSED on one read (provisional): D +2.8 / +3.3, positive under every scorer, s42 below +3; consistent with, not confirmed | — (repeat void: MMLongBench-Doc 282 usable < 300, job 194603) |
+| U reading many `<MEM>`s | CLOSED on one read (provisional): D +2.8 / +3.3, positive under every scorer, s42 below +3; consistent with, not confirmed | training test proposed: hand-off 41c66d |
 | P positions | DECIDED (provisional): not this cause, −0.6 / −0.1 (project −0.4 / −0.1) | — |
 | L length on a fixed model | NOT DECIDED (cap confound); 512 re-run not approved | answered by arm E |
 | J instrument | control 1 PASS; project prompt run on every number that decides | — |
@@ -245,4 +237,5 @@ the same but model.py 2a1cc007.
 
 
 ## Blockers / needs the owner
-- BLOCKED.md, one question: the final checkpoint (close the campaign, recommendation A, 0 GPU-h). NEXT `waiting-owner`.
+- None from the loop. Owner-only close-out steps: paste `campaign_longdoc/SYNC.md` into `~/.claude/SYNC.md`, then
+  `expmon campaign disarm`.
