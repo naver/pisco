@@ -1,0 +1,141 @@
+== campaign longdoc wake 2026-12-01_1900  reasons=heartbeat,idle,condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796119202 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=23.9 min_util=- alert=1 unpushed=0 cron=6 daemon=1 disk_gb=5858 sig=260cc69f same=35 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194603_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/hook.log
+== wait condition met: job:194603 (ended)   (NEXT was: wake-when job:194603 max 2h)
+== session 05d749b8-493d-4baf-9f76-951323257cd8  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longdoc/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Bash: sed -n 1,200p /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/05d749b8-493d-4baf-9f76-951323257cd8/tool-results/bqpdp2rkm.txt | cut -c1-400
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/05d749b8-493d-4baf-9f76-951323257cd8/tool-results/bqpdp2rkm.txt
+  ↳ 18	- NEXT: absent (+79 lines)
+→ Bash: F=/home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/05d749b8-493d-4baf-9f76-951323257cd8/tool-results/bqpdp2rkm.txt; grep -n '^## ' $F
+  ↳ 5:## Sensors (newest first, 3 ticks) (+12 lines)
+→ Bash: F=/home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/05d749b8-493d-4baf-9f76-951323257cd8/tool-results/bqpdp2rkm.txt; sed -n '150,260p' $F | cut -c1-600
+  ↳ 191172     T    -        ended     closed     -        -        -        -        -        -          -        -          -        -             -          -            -         -         -           (+63 lines)
+Reading the brief: the build job for the long-document repeat (job 194603) has ended; checking whether it succeeded before chaining the evals.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l campaign_longdoc/CAMPAIGN.md campaign_longdoc/STATE.md campaign_longdoc/known_issues.md; cat campaign_longdoc/ALERT; ls campaign_longdoc/
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon logs 194603 60 2>&1 | tail -60; sacct -j 194603 --format=JobID,State,ExitCode,Elapsed,MaxRSS,NodeList -n
+  ↳ 398 campaign_longdoc/CAMPAIGN.md (+17 lines)
+  ↳ no log file for 194603 yet — pattern '*_%j.out' matched no existing file. Dir listing: (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep 194603 .expmon/runs.jsonl | head -3 | cut -c1-1500; sacct -j 194603 --format=StdOut%120,StdErr%120,WorkDir%100 -n 2>/dev/null | head
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ {"ts": "2026-11-30 19:02", "jobid": "194603", "launcher": "scripts/longdoc/build_mmlb.sbatch", "argv": [], "git": "5f047f9+dirty", "outdir": "/beegfs/scratch/user/hdejean/pisco/expQ/194603", "exp": "l (+1 lines)
+  ↳ 1	# STATE — campaign longdoc   (rewritten WHOLESALE by every LLM wake; never append) (+253 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -60 expQ/longdoc/build_mmlb_194603.out | cut -c1-400
+  ↳ FACTORS kind=build_long arm=U sets=mmlb_pages_p10,p40,closedbook,needle_pages suffix=none source=MMLongBench-Doc px=1003520 (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,60p campaign_longdoc/CAMPAIGN.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 120,260p campaign_longdoc/CAMPAIGN.md
+  ↳ - Before a probe env is used for the first time on a mode, set or path, read `main()` of `scripts/eval_mm_docqa.py` and (+140 lines)
+  ↳ # CAMPAIGN longdoc — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+59 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n 'MMLB\|cache\|samples.json\|meta\|out_dir\|OUT\|300' scripts/longdoc/build_mmlb.py | head -40; cat scripts/longdoc/build_mmlb.sbatch | head -40
+  ↳ 28:MIN_Q = 300   # fewer usable questions than this = a builder fault, not a set: exit non-zero (dependent cells stay held) (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 20,140p scripts/longdoc/build_mmlb.py
+  ↳ from multiprocessing import Pool (+120 lines)
+The long-document build finished but kept only 282 usable questions, below the 300 minimum the campaign rules set for the repeat. Now checking whether the one skipped PDF could have changed that.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; D=eval_data/longdoc_src_mmlb/hf; ls -la $D/documents/mi_phone.pdf* 2>&1 | head; ls $D/data; timeout 60 pixi run python -I -c " ⏎ import pyarrow.parquet as pq,glob,collections ⏎ rows=[] ⏎ for f in sorte…
+  ↳ (eval):1: no matches found: eval_data/longdoc_src_mmlb/hf/documents/mi_phone.pdf* (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls ~/.pixi/bin/ 2>/dev/null | head; ls .pixi/envs/ 2>/dev/null; ls -la eval_data/longdoc_src_mmlb/hf/data/; cat ~/.claude/projects/-beegfs-scratch-user-hdejean-pisco/memory/never-compute-on-frontend.md…
+  ↳ bwrap (+35 lines)
+→ Bash: cd /tmp; curl -s -m 30 "https://datasets-server.huggingface.co/filter?dataset=yubo2333/MMLongBench-Doc&config=default&split=train&where=%22doc_id%22%3D%27mi_phone.pdf%27&length=100" -o /tmp/mmlb_miphone.json; python3 -c " ⏎ import json,ast …
+  ↳ n 0 None (+1 lines)
+→ Bash: head -c 600 /tmp/mmlb_miphone.json; echo; curl -s -m 30 "https://datasets-server.huggingface.co/search?dataset=yubo2333/MMLongBench-Doc&config=default&split=train&query=mi_phone&length=100" -o /tmp/mmlb_miphone2.json; head -c 300 /tmp/mmlb_…
+  ↳ Exit code 1 (+2 lines)
+→ Bash: cd /tmp; for o in 0 100 200 300 400 500 600 700 800 900 1000; do curl -s -m 30 "https://datasets-server.huggingface.co/rows?dataset=yubo2333/MMLongBench-Doc&config=default&split=train&offset=$o&length=100" -o /tmp/mmlb_rows_$o.json; done; p…
+  ↳ rows 1091 (+3 lines)
+Even with the skipped PDF, the build would reach at most 289 questions (9 on that PDF, 7 usable), so the shortfall is real, not a download fault. Reading the rest of the law for how to close.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 260,398p campaign_longdoc/CAMPAIGN.md | cut -c1-500
+  ↳ Set to 4 by the owner on 2026-11-16; one wake is also capped at $8 (CAMP_MAX_USD). (+138 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l docs/longdoc_diagnosis.md campaign_longdoc/DECISIONS.md; tail -40 campaign_longdoc/DECISIONS.md | cut -c1-700
+  ↳ 312 docs/longdoc_diagnosis.md (+26 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n '^#' docs/longdoc_diagnosis.md; sed -n 1,60p docs/longdoc_diagnosis.md | cut -c1-600
+  ↳ 1:# Long inputs: where is the bottleneck? (campaign longdoc) (+69 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 82,101p docs/longdoc_diagnosis.md | cut -c1-900; grep -il 'cron\|armed' campaign_longdoc/ticks/2026-12-01_1900.log && grep -i 'cron' campaign_longdoc/ticks/2026-12-01_1900.log | head -5
+  ↳ ### Arm U detail: keep only the most-attended eighth of the slots (LongDocURL pages, 1,407 Q per cell, cap 512) (+22 lines)
+Recording the outcome: build closed, the repeat is void under the rule written before it ran, and arm U stays "consistent with, not confirmed".
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 194603 closed "no repeat by the size rule: build FAILED 2:0 at 3:22 (homer-018) by design, MMLongBench-Doc keeps 282 usable questions on 52 docs < 300 floor (drops: pdf under 40 pages 49…
+  ↳ verdict recorded: 194603 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search wake-when quota 2>&1 | head -5; expmon gripe --open --search condition held 2>&1 | head -5
+  ↳ == 2 open report(s) matching 'wake-when quota', every machine, newest first == (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe -c gap "longdoc 2026-12-01: 'wake-when job:194603 max 2h' was met at 2026-11-30 19:06 (build ended) but the LLM wake came 2026-12-01 19:00, ~24 h later, held by the login usage limit (brie…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ 1	# Long inputs: where is the bottleneck? (campaign longdoc) (+13 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md has been updated successfully.
+Updated the findings doc. Now writing the final question to the owner, the state file, and the wait marker.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -4 campaign_longdoc/known_issues.md | cut -c1-300; grep -n 'Arm U repeat (owner 2026-11-30' campaign_longdoc/CAMPAIGN.md; grep -n 'a PDF, a bootstrap that resamples PDFs' campaign_longdoc/CAMPAIGN…
+  ↳ | a `LIMIT=300` cell (identity check 193533, `--time 0:50`) TIMEOUTs after 930 of 1,407 rows; its FACTORS line reads `limit=all`; the launch had `--env LIMIT=300` and argv arg 3 `''` (2026-11-25) | la (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep "crontab has no" campaign_longdoc/known_issues.md | cut -c280-700; grep -c '' campaign_longdoc/known_issues.md
+  ↳ fuses it); +1 the gripe, delete ALERT, note it in STATE.md | (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same e8d30dc9 "longdoc 2026-12-01 00:30 again: ALERT 'crontab has no campaign tick line' while the sensors at every tick since show cron=6 and the 19:00 tick launched this wake" 2>&1 | t…
+  ↳ logged as a +1 of e8d30dc9 (entry 9b00d3b4) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Now the "Open, and running" block, the jobs table, the arms table, and the blockers line.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 100 expmon display --exp longdoc 2>&1 | tail -3; echo waiting-owner > campaign_longdoc/NEXT; cat campaign_longdoc/NEXT; git status --short campaign_longdoc docs/longdoc_diagnosis.md
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_longdoc.html   (0 table rows, 0 media files from 0 runs) (+9 lines)
+→ Bash: cd ~/.claude/projects/-beegfs-scratch-user-hdejean-pisco/memory/; grep -n -i 'longdoc' pisco-multimodal-campaign.md | cut -c1-400
+  ↳ 114:  asked WHY long inputs always fail → diagnosis campaign `campaign_longdoc` (probe kind, no training), armed 2026-11-17. (+2 lines)
+→ Bash: cd ~/.claude/projects/-beegfs-scratch-user-hdejean-pisco/memory/; sed -n 112,122p pisco-multimodal-campaign.md
+  ↳ owner's long-document goal reopened. **Long-chunk stage 1 FAILED (campaign_longchunk, closed 2026-11-16):** 1,024-token (+11 lines)
+→ Bash: cd ~/.claude/projects/-beegfs-scratch-user-hdejean-pisco/memory/; python3 - <<'EOF' ⏎ p='pisco-multimodal-campaign.md' ⏎ s=open(p).read() ⏎ old="  eval keeps only the first CML tokens of a text doc unless `chunk_docs` is on (pisco/mm_collat…
+  ↳ PreToolUse:Bash hook error: campaign guard: python open(pisco-multimodal-campaign.md): ~/.claude is off limits to a wake (hard rule 3). Do not look for another spelling: note it in STATE.md (BLOCKED.m
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+The long-document diagnosis campaign is done with its experiments and now needs your decision: close it or not. Nothing new was launched this wake.
+
+**Why the planned repeat could not run**
+- The repeat was meant to re-test one result on a second set of long documents (MMLongBench-Doc, compared at 10 and 40 pages).
+- Building that set kept only 282 usable questions. The minimum, fixed before the build, was 300.
+- Most questions were dropped because their PDF has fewer than 40 pages (491) or the question has no answer (242).
+- The download skipped one PDF, but it holds at most 7 usable questions. So the count stays under 300 either way: this is not a download problem.
+- Under the campaign rules, no repeat is allowed when the set is under 300. So the slot-reading result closes on its one read.
+
+**The ranked answer** (1,407 questions from LongDocURL, a long-document question set; two training seeds; accuracy scored by a model judge, higher is better; 1 point = 1% accuracy)
+
+| rank | cause | accuracy lost (seed 42 / 43) | status |
+|---|---|---|---|
+| 1 | compression itself, at every length | −16.6 / −18.3 points at 10 pages | measured |
+| 2 | extra loss going from 10 to 40 page images | −6.5 / −5.3 points | decided at both seeds |
+| 2a | part of rank 2: the decoder (the model that writes the answer) reads ~4,800 compressed slots worse than ~580 | +2.8 / +3.3 points recovered by keeping the best eighth of the slots | likely, but not confirmed: seed 42 falls short of the 3-point bar |
+| 2b | part of rank 2: position numbers beyond what training covered | −0.6 / −0.1 points | not a cause |
+
+The full numbers are in `docs/longdoc_diagnosis.md`. The campaign has used 101 of 111 allowed jobs and 98.3 of 116 GPU-hours.
+
+**Housekeeping**
+- The alert that said "the campaign loop is not armed" was a known false alarm: the loop is running. I deleted it.
+- This wake came about 24 hours after the build finished. The account's usage limit held it back. I filed a tooling report about it.
+- The safety guard blocked my update to the project memory, as its rules require.
+
+Your decision (the question is in `campaign_longdoc/BLOCKED.md`):
+- **A. Close the campaign (my recommendation, 0 GPU-hours).** The next wake writes the wrap-up and stops the loop. Its one training idea, giving the decoder training examples with 10–40 pages, waits for a later training campaign. That campaign should start after the stage-2 rebuild campaign (running now) reports.
+- **B. Another repeat on a different set** (about 6–8 GPU-hours). This needs a rule change only you can make.
+- **C. Test the training idea directly.** This is a new training campaign.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "The repeat test on new long documents is void: the MMLongBench-Doc build (job 194603) kept 282 usable questions, under the 300 minimum fixed before the build, and at most 289 even with the one skipped P…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.3816 turns=48 is_error=False denials=1
+== declared: {"next": "waiting-owner", "summary": "The repeat test on new long documents is void: the MMLongBench-Doc build (job 194603) kept 282 usable questions, under the 300 minimum fixed before the build, and at most 289 even with the one skipped PDF. So the slot-reading result closes on its one LongDocURL read: +2.8 / +3.3 points, consistent with, not confirmed. Final checkpoint written to BLOCKED.md: ranked causes plus the training idea each points to; recommendation A = close the campaign, 0 GPU-hours. Updated docs/longdoc_diagnosis.md, STATE.md, known_issues.md and the law's repeat gate. Deleted the false cron alert. NEXT is waiting-owner.", "launched": [], "verdicts": [{"jobid": "194603", "verdict": "closed", "note": "no repeat by the size rule: 282 usable questions < 300 (at most 289 with the skipped mi_phone.pdf); no set written"}], "blocked": "Final checkpoint for the owner (BLOCKED.md): close the campaign (A, recommended, 0 GPU-hours), fund a different repeat (B, needs a rule change), or test the training idea in a new campaign (C).", "gripes": ["gap: the brief's 'Your wait is over' line does not say when the wait condition was met or how long the login's usage limit held the wake (here ~24 h)", "+1 e8d30dc9: false 'crontab has no campaign tick line' alert again while the sensors show cron=6"]}
+== final:
+{"next":"waiting-owner","summary":"The repeat test on new long documents is void: the MMLongBench-Doc build (job 194603) kept 282 usable questions, under the 300 minimum fixed before the build, and at most 289 even with the one skipped PDF. So the slot-reading result closes on its one LongDocURL read: +2.8 / +3.3 points, consistent with, not confirmed. Final checkpoint written to BLOCKED.md: ranked causes plus the training idea each points to; recommendation A = close the campaign, 0 GPU-hours. Updated docs/longdoc_diagnosis.md, STATE.md, known_issues.md and the law's repeat gate. Deleted the false cron alert. NEXT is waiting-owner.","launched":[],"verdicts":[{"jobid":"194603","verdict":"closed","note":"no repeat by the size rule: 282 usable questions < 300 (at most 289 with the skipped mi_phone.pdf); no set written"}],"blocked":"Final checkpoint for the owner (BLOCKED.md): close the campaign (A, recommended, 0 GPU-hours), fund a different repeat (B, needs a rule change), or test the training idea in a new campaign (C).","gripes":["gap: the brief's 'Your wait is over' line does not say when the wait condition was met or how long the login's usage limit held the wake (here ~24 h)","+1 e8d30dc9: false 'crontab has no campaign tick line' alert again while the sensors show cron=6"]}
+== rc=0 secs=450
+== verify: 6/25
+== codereview: none

@@ -162,6 +162,9 @@ the repeat to be "adopted". Decide arms as soon as their cells complete — do n
   0 at both seeds; otherwise closed with both reads (LongDocURL and MMLongBench-Doc), never a third read or more seeds.
   Report beside it the sign test, the other scorers (project prompt, match, EM) and, because several questions share
   a PDF, a bootstrap that resamples PDFs (reported, never deciding).
+  [2026-12-01, outcome: the build (job 194603) kept 282 usable questions on 52 PDFs, at most 289 with the one
+  skipped PDF: under 300, so NO repeat. Arm U is closed on its one LongDocURL read (consistent with, not confirmed);
+  no other set or bucket may stand in for it without the owner.]
 - **Locate (arm T, both seeds):** the documents deficit L1024 − C256 (−6.2 / −4.3 pt in the plain cells) sits:
   - IN THE COMPRESSED PAGE if it stays ≤ −3 pt (CI below 0) with `GOLD=1` and shrinks inside ±2 pt with `RAW=route1`;
   - IN MULTI-PAGE READING if it shrinks inside ±2 pt with `GOLD=1`.

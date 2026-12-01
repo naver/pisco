@@ -1,6 +1,6 @@
 # Long inputs: where is the bottleneck? (campaign longdoc)
 
-Rewritten by each campaign wake when an arm decides. Last rewrite 2026-11-26 03:10: every funded cell is in (96 of 96 runs, 98.3 GPU-h of 114). Arm U (slot reading) is positive at both seeds but meets the 3-pt cause bar at one seed only (D +2.8 / +3.3 pt); arm P (positions) is not a cause at either seed, also under the second judge prompt. The ranked answer below goes to the owner as the final checkpoint.
+Rewritten by each campaign wake when an arm decides. Last rewrite 2026-12-01 19:00: every cell is in (101 of 111 runs, 98.3 GPU-h of 116). Arm U (slot reading) is positive at both seeds but meets the 3-pt cause bar at one seed only (D +2.8 / +3.3 pt). Its one repeat on new documents could not run: MMLongBench-Doc keeps only 282 usable questions at 40 pages (job 194603), under the 300 floor fixed before the build, so arm U closes on its one read. Arm P (positions) is not a cause at either seed, also under the second judge prompt. The ranked answer below goes to the owner as the final checkpoint.
 Question (owner): every attempt at long inputs loses accuracy — is the cause the evaluation, the training data,
 training itself, or how the decoder reads many `<MEM>` slots (one `<MEM>` = one compressed slot, 8 tokens each)?
 
@@ -9,7 +9,7 @@ training itself, or how the decoder reads many `<MEM>` slots (one `<MEM>` = one 
 |---|---|---|---|---|
 | 1 | the compression itself, at every length (not a length effect) | ~233 (s42) / ~258 (s43) already at 10 pages | measured at both seeds, every set (−16.6 / −18.3 pt at 10 pages) | better slots (stage 2: campaigns slotcheck / rebuild) |
 | 2 | extra loss with length, page images, 40 vs 10 pages | ~91 / ~75 (Δ_len −6.5 / −5.3 pt) | DECIDED (provisional) at both seeds, three of four scorers | — (split below) |
-| 2a | of which: the decoder reads thousands of `<MEM>`s worse than a few hundred | ~40 / ~47 (D +2.8 / +3.3 pt) | positive at both seeds and under every scorer; meets the 3-pt bar at s43 only: consistent with, not confirmed | train the decoder on long inputs: finetune / stage-2 rows with 10-40 pages (1,000-5,000 slots; today ≤ 488) |
+| 2a | of which: the decoder reads thousands of `<MEM>`s worse than a few hundred | ~40 / ~47 (D +2.8 / +3.3 pt) | positive at both seeds and under every scorer; meets the 3-pt bar at s43 only: consistent with, not confirmed. CLOSED on one read: the repeat set (MMLongBench-Doc) has 282 usable questions < 300 (job 194603) | train the decoder on long inputs: finetune / stage-2 rows with 10-40 pages (1,000-5,000 slots; today ≤ 488) |
 | 2b | of which: position ids past the trained range | 0 (−0.6 / −0.1 pt) | NOT a cause at both seeds | none |
 | 2c | of which: unexplained | ~2-4 pt (Δ_len minus D; approximate: D is measured on the compressed reader alone) | — | — |
 | 3 | long-chunk stage-1 training (1,024-token chunks) | ~93 / ~65 of 1,500 on 4-page documents | CLOSED (arm T): hurts image pages in stage 2; long text: seeds disagree | keep the 256-token stage 1 |
@@ -95,7 +95,11 @@ pages: .672 (10 pages), .659 (40 pages).
 Reading (provisional): dropping 7 of every 8 slots costs nothing at 10 pages and helps at 40 pages, at both seeds:
 the decoder answers better from ~580 well-chosen slots than from all ~4,800. It recovers about a third to a half of
 R's own 10 → 40 page drop (−7.8 / −6.7 pt). The kept 580 slots sit near the most the decoder saw in finetuning (488),
-which fits "the decoder was never trained to read thousands of slots", but this is not tested directly. Health: every
+which fits "the decoder was never trained to read thousands of slots", but this is not tested directly. The one
+repeat on new documents (MMLongBench-Doc, 10 / 40 pages, owner 2026-11-30) never ran: its build keeps 282 usable
+questions on 52 PDFs (491 questions sit on PDFs under 40 pages, 242 are unanswerable; job 194603), under the 300 floor
+fixed before any cell; the one PDF the download skipped holds at most 7 usable questions, so the floor is missed either
+way. Arm U is closed on this one read: consistent with, not confirmed. Health: every
 row judged, 0 unparseable, answers at the cap 0.6-2.0%, slots used .121 of the plain cells by design, code
 model.py 2a1cc007. Tables `expQ/longdoc/length/U_D_pages_s4{2,3}_{judge,match,em,project}.json`.
 
