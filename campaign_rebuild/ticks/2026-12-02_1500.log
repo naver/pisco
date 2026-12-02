@@ -1,0 +1,155 @@
+== campaign rebuild wake 2026-12-02_1500  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796191202 live=194828:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=100.1 idle_h=0.0 min_util=46 alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6762 sig=6e19ed89 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194580,194801,194826,194827,194882,194927,194928_max_11h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194580,194801,194826,194827,194882,194927,194928 (ended)   (NEXT was: wake-when job:194580,194801,194826,194827,194882,194927,194928 max 11h)
+== session 801b87b0-0515-4f9d-b86e-87d7b15f4c93  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/801b87b0-0515-4f9d-b86e-87d7b15f4c93/tool-results/bqhqghfw5.txt
+  ↳ 1	# Wake brief — campaign rebuild — 2026-12-02_1500   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+125 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ 265 CAMPAIGN.md (+268 lines)
+→ Bash: cat STATE.md && echo ---- && cat known_issues.md
+  ↳ <persisted-output> (+27 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/801b87b0-0515-4f9d-b86e-87d7b15f4c93/tool-results/bm93l1kep.txt
+  ↳ 1	# STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append) (+204 lines)
+Reading the campaign state; next I check the jobs that just ended (P stage 2, the W read, two recall cells, K-ft and its three evals).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 194580,194801,194826,194827,194828,194800,194882,194927,194928 -X -o JobID,JobName%20,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1 | head -30; expmon ledger 40 2>&1 | tail -25
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList     MaxRSS               Start                 End  (+35 lines)
+→ Bash: ls expQ/rebuild/ expQ/rebuild/P expQ/rebuild/recall/ expQ/rebuild/recall/cued 2>&1; ls expQ/rebuild/ft_K_s42 expQ/rebuild/ft_K_s42/eval 2>&1
+  ↳ expQ/rebuild/: (+116 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,math ⏎ for name,p in [("P","expQ/rebuild/P/checkpoint-2499/trainer_state.json"),("K","expQ/rebuild/K/checkpoint-2499/trainer_state.json"),("Kft","expQ/rebuild/ft_K_s42/checkpoint-437/trainer_state.json"),(…
+  ↳ P global_step 2499 max_steps 2499 epoch 1.0 nlog 249 nan 0 first 2.0608121871948244 last10 0.8397 last 0.7783665180206298 (+25 lines)
+→ Bash: grep -aE "unexpected|CONFIG CHECK (OK|FAIL)|differences|^  - |^ok" expQ/rebuild/pt_stage2_194580.out | head -12; ls -la expQ/rebuild/P/model | head; ls -la expQ/rebuild/ft_K_s42/model | head -5; grep -aE "unexpected|difference" expQ/rebuild…
+  ↳ [config_check] 3 difference(s), 0 unexpected -> OK (+18 lines)
+→ Bash: head -40 scripts/rebuild/cued_pair.py; grep -n "^import\|^from" scripts/rebuild/cued_pair.py scripts/longdoc/recall_pair.py; tail -15 expQ/rebuild/cued_194801.out
+  ↳ """Campaign rebuild, gate 1 for arm W: pair the cued-readout passes of scripts/rebuild/cued_recall.py. Stdlib only. (+69 lines)
+→ Bash: python3 -I scripts/rebuild/cued_pair.py --dir expQ/rebuild/recall/cued 2>&1 | tail -40
+  ↳ w_wae_last   recall own 0.169 other 0.048  content gain +0.121 [+0.091, +0.151]  n 100  +77/-20  sign p 4.6e-09 (+8 lines)
+W's own gate-1 read is done: no pass (W − K −0.6 pt). Now pairing the plain page-recall reads for S, W, P against K.
+→ Bash: sed -n 1,12p scripts/longdoc/recall_pair.py; grep -n "add_argument" scripts/longdoc/recall_pair.py; tail -4 expQ/rebuild/recall_194826.out expQ/rebuild/recall_194827.out expQ/rebuild/recall_194828.out; grep -a "wrote\|\[plumbing\]" expQ/reb…
+  ↳ """Pair two transcription-probe rebuilds per page against one reference (campaign longdoc, arm T). Stdlib only. (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall && for set in heldout dense100 docqa; do for a in s w p; do echo "=== $set: K vs $a"; python3 -I ../../../scripts/longdoc/recall_pair.py --ref ref_$set.json --a k_$set.json --b ${a}_…
+  ↳ === heldout: K vs s (+50 lines)
+→ Bash: ls -la --time-style=+%m-%d_%H:%M *.json | awk '{print $6, $7, $5}'; grep -a "wrote" ../recall_194826.out ../recall_194827.out
+  ↳ 12-02_09:18 k_dense100.json 293082 (+35 lines)
+→ Bash: P=../../../scripts/longdoc/recall_pair.py; echo "=== heldout R2 vs K"; python3 -I $P --ref ref_heldout.json --a r2_heldout.json --b k_heldout.json | tail -2; echo "=== dense100 R2fresh vs K"; python3 -I $P --ref ref_dense100.json --a r2fres…
+  ↳ === heldout R2 vs K (+22 lines)
+Gate-1 reads are in. Checking one possible confound before deciding: whether the fp32 arm (P) is also *read* at a different precision than the control.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && for a in K P S R2; do d=expQ/rebuild/$a/model; [ $a = R2 ] && d=expQ/archq3/pt_mm_5M_spread/model; echo "== $a"; ls $d | tr '\n' ' '; echo; python3 -I -c "import json,sys;c=json.load(open('$d/config.…
+  ↳ == K (+11 lines)
+→ Bash: grep -n "frozen_base_dtype" pisco/model.py | head -20; grep -n "from_pretrained\|bfloat16\|float32\|\.to(" scripts/longdoc/mem_recall.py | head -20; grep -n "from_pretrained\|bfloat16\|torch_dtype" scripts/eval_mm_docqa.py | head -10
+  ↳ 81:        frozen_base_dtype: Optional[str] = None, (+18 lines)
+→ Bash: sed -n 650,680p pisco/model.py; sed -n 30,70p scripts/longdoc/mem_recall.py; grep -a "option2\|promoted" expQ/rebuild/recall_194826.out | head -3
+  ↳ print( (+71 lines)
+→ Bash: grep -an "option2\|=== pass\|^\[pass\|checkpoint_path\|PASS \|wrote\|loaded trainable state" expQ/rebuild/recall_194826.out | head -30
+  ↳ 29:[pisco] loaded trainable state from /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/K/model (decoder=True, compressor=lora, connector=<All keys matched successfully>) (+17 lines)
+→ Bash: ls expQ/ft_mm_4b_184778/eval/ expQ/freeze/ref_s42/eval/ | grep -E "1003520|cml4096"; python3 -I - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob("expQ/rebuild/ft_K_s42/eval/*.json")): ⏎     d=json.load(open(f)) ⏎     recs=d["records…
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_text_hotpotqa_1500.json (+23 lines)
+→ Bash: R=expQ/ft_mm_4b_184778/eval; K=expQ/rebuild/ft_K_s42/eval; T=expQ/freeze/ref_s42/eval; L=expQ/rebuild/ft_L_s42/eval; for s in mm_docqa_1500_1m mm_naturalqa_1500; do echo "=== floor $s: R s42 vs K-ft"; python3 -I scripts/paired_judge.py $R/m…
+  ↳ === floor mm_docqa_1500_1m: R s42 vs K-ft (+24 lines)
+Finetune floor read: K-ft − R s42 is +0.6 pt on documents, −1.5 on photos, +0.4 on text. Next: the "recall by fifth of the page" report the law asks beside gate 1, and the budget.
+→ Bash: grep -rln "fifth\|quintile\|by_fifth" scripts/ docs/*.md campaign_slotcheck/*.md 2>/dev/null | head; expmon campaign report 2>&1 | grep -iE "gpu-h|cells|budget" | head -5
+  ↳ docs/connector_probe.md (+4 lines)
+→ Bash: grep -rn "\.87\|fifth" docs/slot_checks.md campaign_slotcheck/REPORT.md 2>/dev/null | head -8; ls scripts/slotcheck/ scripts/rebuild/
+  ↳ scripts/rebuild/: (+34 lines)
+→ Bash: grep -rn "\.87 → \.75\|0\.87\|top-to-bottom\|by position\|position in the page" docs/*.md campaign_*/*.md 2>/dev/null | head -8; sed -n 1,40p scripts/analyze_mem_recall.py | head -50; python3 -I -c "import json;d=json.load(open('expQ/rebuil…
+  ↳ docs/hierarchical_video.md:38:| [Video-XL](https://arxiv.org/abs/2409.14485) (CVPR 2025) | one Visual Summarization Token per interval; the interval lives on as that token's KV | adaptive per interval (+42 lines)
+→ Bash: grep -rln "fifth" --include=*.md --include=*.py . 2>/dev/null | grep -v node_modules | head; grep -rn "fifth" docs/slot_checks.md docs/review_2026-11-18.md campaign_slotcheck/ 2>/dev/null | head -5
+  ↳ (eval):1: no matches found: --include=*.md
+→ Bash: grep -rln -e "fifth" -e "quintile" docs campaign_slotcheck campaign_longdoc scripts 2>/dev/null | head; grep -rn -e "\.87" docs/slot_checks.md docs/review_2026-11-18.md docs/longdoc_diagnosis.md 2>/dev/null | head -5
+  ↳ docs/connector_probe.md (+3 lines)
+→ Bash: sed -n 28,38p docs/review_2026-11-18.md; grep -n "fifth\|quintile" docs/training_plan.md docs/connector_probe.md | head -5
+  ↳ ## Findings (+13 lines)
+→ Bash: sed -n 236,246p docs/training_plan.md
+  ↳ uncompressed teacher itself gain in evidence mode?); (3) **counterfactual rows** (gold page swapped; zero-cost probe (+10 lines)
+Writing a small stdlib script for "recall by fifth of the page" (the law asks it beside gate 1; it decides nothing).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/recall_fifths.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/recall_fifths.py (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall && F=../../../scripts/rebuild/recall_fifths.py; echo "== control: ref vs itself"; python3 -I $F --ref ref_heldout.json --models k=ref_heldout.json | tail -2; for set in heldout dense…
+  ↳ == control: ref vs itself (+36 lines)
+Recall-by-fifth computed (P gains on every fifth of the dense pages; on eval pages only the top fifth). Now recording verdicts in expmon.
+→ Bash: expmon help 2>&1 | grep -iE "verdict|probe|note|point|display" | head -12
+  ↳ all paths relative to the dir that holds it (EXP_ROOT). Point EXP_CONF at a file to override. (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && \ ⏎ expmon verdict 194580 closed "health OK: arm P stage 2 (fp32 trainable weights, seed 43) COMPLETED 0:0 1-14:29:38 homer-020; 2,499 / 2,499 steps = 160,000 rows = 1 epoch, 249 logged losses, no Na…
+  ↳ verdict recorded: 194580 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+4 lines)
+→ Bash: \ ⏎ expmon probe 194826 k=0.691 s=0.714 w=0.708 p=0.777 r2=0.689 s_minus_k=0.023 w_minus_k=0.017 p_minus_k=0.086 p_lo=0.049 p_hi=0.127 k_minus_r2=0.001 n=100 >/dev/null && \ ⏎ expmon probe 194827 k=0.732 s=0.712 w=0.691 p=0.791 r2fresh=0.71…
+  ↳ probe recorded: 194801 (gate_w_diff=-0.0057 lo=-0.0346 hi=0.0220 w_gain=0.121 k_gain=0.127 control_top=0.148 control_ok=1 n=100)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+3 lines)
+→ Bash: \ ⏎ expmon verdict 194578 closed "arm S (transcription share) FAILS gate 1 on both page sets -> closed, no finetune. Page word recall S - K, paired per page: held-out dense +2.3 pt [-2.5, +6.9] sign p .003 (n 100, floor .1); eval gold pages…
+  ↳ verdict recorded: 194578 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: grep -n "model_name_or_path\|from_pretrained\|model_config_overrides" pisco/train.py | head -12; grep -n "torch_dtype\|model_config_overrides\|frozen" pisco/configs/finetune_mm.yaml scripts/rebuild/ft.sbatch | head; grep -n "torch_dtype\|dt…
+  ↳ 157:    if getattr(config, "model_name_or_path", None) is not None: (+12 lines)
+→ Bash: h=$(git log -n1 --format=%h -- campaign_rebuild/BLOCKED.md); echo $h; git show $h^:campaign_rebuild/BLOCKED.md 2>/dev/null | head -30
+  ↳ 9a03093 (+8 lines)
+→ Bash: wc -l docs/stage2_rebuild.md && cat docs/stage2_rebuild.md
+  ↳ 95 docs/stage2_rebuild.md (+95 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall && python3 -I -c " ⏎ import json ⏎ for f in ['k_heldout.json','k_dense100.json','k_docqa.json','p_heldout.json','p_docqa.json']: ⏎     r=json.load(open(f))['records']; m=[x['mems'] f…
+  ↳ k_heldout.json 100 117 119.9 121 {8} (+35 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall/cued && python3 -I -c " ⏎ import json ⏎ r=json.load(open('w_wae_last_own.json'))['records']; print(list(r[0].keys())); m=[x.get('mems') for x in r if x.get('mems')]; print(len(r), mi…
+  ↳ ['query_id', 'source', 'query', 'answers', 'gold_page', 'text', 'mems', 'stride', 'format', 'window', 'slots', 'slot_page', 'cue'] (+1 lines)
+Now rewriting the results document (`docs/stage2_rebuild.md`) with the gate-1 and gate-2 tables.
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 -I - <<'EOF' ⏎ p="docs/stage2_rebuild.md"; s=open(p).read() ⏎ a="−0.6 pt [−2.7, +1.3], 171 / 141 (down / up), p .10"; b="−0.6 pt [−2.7, +1.3], 171 / 141, p .10" ⏎ c="−1.9 pt [−6.0, +2.2], 41 …
+  ↳ ok
+Now the owner question for arm P (BLOCKED.md).
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Bash: sed -n 60,95p scripts/rebuild/cued_pair.py; grep -n "mem" scripts/rebuild/cued_recall.sbatch | head -3
+  ↳ a = ap.parse_args() (+37 lines)
+Both code-review suggestions are already handled in the scripts (`--mem=16G`, and an explicit exit on 0 paired pages). Now the ledger notes for each decided gate.
+→ Bash: \ ⏎ expmon note "rebuild GATE 1 read 2026-12-02 (page word recall, change - K, paired per page, all models of a set in one job on homer-013; 8 tokens/slot, ~120 slots/page): S held-out dense +2.3 pt [-2.5, +6.9] n 100, eval gold pages +1.6 …
+  ↳ expmon note: 102 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+3 lines)
+→ Bash: expmon display --exp rebuild 2>&1 | tail -3; grep -c '<tr' display_rebuild.html; expmon campaign point k-ft-steps --close "K-ft COMPLETED 437/437 steps (28,000 rows), job 194800; floor read" 2>&1 | tail -2
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_rebuild.html   (0 table rows, 0 media files from 0 runs) (+2 lines)
+→ Bash: cat >> campaign_rebuild/known_issues.md <<'EOF' ⏎ | a read of an fp32-trained checkpoint (arm P: `dtype float32`, `frozen_base_dtype bfloat16` in its config.json) logs `[option2] base in bfloat16; promoted 0 trainable tensors to bfloat16` (…
+  ↳ | an eval cell's `sacct` MaxRSS is above its `--mem` and the job still COMPLETED 0:0 (L text 194881: 9.5 GiB under `--me (+1 lines)
+Marking the refuted predictions in the law (kept, not deleted, as the law requires).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40; git status --short pisco/ scripts/ | head; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/…
+  ↳ **Settled** (+20 lines)
+→ Bash: expmon probe 194580 --step 160000 loss_last10=0.840 k_loss_last10=0.892 steps=2499 epoch=1.0 recall_heldout=0.777 recall_dense100=0.791 recall_docqa=0.697 2>&1 | tail -1; expmon probe 194800 --step 28000 loss_last10=0.420 r_loss_last10=0.43…
+  ↳ probe recorded: 194580 @160000 (loss_last10=0.840 k_loss_last10=0.892 steps=2499 epoch=1.0 recall_heldout=0.777 recall_dense100=0.791 recall_docqa=0.697)   (-> /beegfs/scratch/user/hdejean/pisco/.expm (+1 lines)
+Writing STATE.md (wholesale rewrite).
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note --did "rebuild wake 2026-12-02 15:00: read gate 1 (S, P, W guard), W's own gate, finetune floor, arm L gate 2; verdicts recorded; docs/stage2_rebuild.md rewritten" --saw "S closed (+2.3 held-out, +1.6 eval pages); W closed (-0.6…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+11 lines)
+**One owner decision is open.** The fp32 stage-2 variant (arm P) clearly improved how well image slots keep a page's words, but only on dense test pages. Should it get its finetune and QA test? That costs about 12.7 GPU-hours.
+
+**What was read this wake.** Every job that ended finished cleanly, and each has its health verdict recorded. Page word recall is the share of a page's words the model can write back from the page's compressed slots alone. Judge accuracy is the share of answers a Qwen3-8B judge scores right. The compression rate is 8 visual tokens per slot, about 120 slots per page.
+
+| arm (one change vs the control) | test | n | change − control (95% CI) | bar | verdict |
+|---|---|---|---|---|---|
+| S: more page transcription in stage 2 | recall ↑, untrained dense pages | 100 pages | +2.3 pt [−2.5, +6.9] | +3 pt, CI above 0 | closed |
+| S | recall ↑, pages of the eval questions | 360 pages | +1.6 pt [−0.6, +3.7] | same | closed |
+| W: transcribe a random window of long pages | recall ↑ of a long page's last 768 tokens | 100 pages | −0.6 pt [−3.5, +2.2] | same | closed |
+| W, guard check | recall ↑, second dense set | 100 pages | −4.0 pt [−7.4, −0.5] | no loss beyond 1.7 pt | failed |
+| P: fp32 trainable weights | recall ↑, untrained dense pages | 100 pages | **+8.6 pt [+4.9, +12.7]** | +3 pt, CI above 0 | passes this set |
+| P | recall ↑, second dense set | 100 pages | +5.9 pt [+2.9, +8.8] | same | passes |
+| P | recall ↑, pages of the eval questions | 360 pages | +1.5 pt [−1.0, +3.9] | same | fails this set |
+| L: finetune without the judged-wrong labels | judge accuracy ↑, documents, seed 42 / 43 | 1,500 questions each | +0.9 pt / +2.4 pt | +3 pt at both seeds | closed |
+
+- **Finetune noise level.** The control stage 2 was finetuned and compared with the earlier reference finetune. They differ by +0.6 pt on documents, −1.5 pt on photos and +0.4 pt on text (1,500 questions each). A real gain at the finetune stage has to beat these numbers.
+- **P's gain is real, not a reading artefact.** P's slots were read at the same precision (bf16) as the control's, so the gain does not come from how the slots were read.
+- **Predictions.** Three predictions written before any run were wrong: the ones for S, W and P. They are kept and marked as wrong in `campaign_rebuild/CAMPAIGN.md`.
+- **Still running.** The reference model's read on the eval-question pages is the last part of one recall job and should end around 15:50. It gives the noise level for that set. No verdict depends on it.
+
+**Budget and outputs.** 186.1 of 225 GPU-hours spent. Nothing was launched this wake.
+- The results tables are in `docs/stage2_rebuild.md`.
+- I added one small report script, `scripts/rebuild/recall_fifths.py`. It shows recall by fifth of the page and decides nothing.
+- The next wake starts when the running recall job ends (at most 4 hours).
+
+Your decision (in `campaign_rebuild/BLOCKED.md`):
+- **Yes (my recommendation):** finetune P and test it on documents, photos and text against the control finetune, at the same +3-pt bar. About 12.7 GPU-hours. It fits under the 225 cap because S's finetune, which the budget held, is no longer needed.
+- **No:** close P now. The campaign then ends with no stage-2 recipe to adopt.
+→ StructuredOutput: {"next": "wake-when", "summary": "Read every gate that the ended jobs allowed (all COMPLETED 0:0, health verdicts recorded). Gate 1 (page word recall vs control K, paired per page): S +2.3 pt held-out dense / +1.6 eval pages -> closed; W bo…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.6053 turns=53 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Read every gate that the ended jobs allowed (all COMPLETED 0:0, health verdicts recorded). Gate 1 (page word recall vs c…", "launched": [], "verdicts": [{"jobid": "194580", "verdict": "closed", "note": "P stage 2 health OK, 2,499 steps, loss last-10 .840; gate 1 one of two sets -> owner question"}, {"jobid": "194800", "verdict": "closed", "note": "K-ft health OK, 437 steps, 28,000 rows, loss .420"}, {"jobid": "194882", "verdict": "closed", "note": "K-ft documents .616 vs R .610, floor .6 pt"}, {"jobid": "194927", "verdict": "closed", "note": "K-ft photos .662 vs R .677, floor 1.5 pt"}, {"jobid": "194928", "verdict": "closed", "note": "K-ft text .722 vs R .718, floor .4 pt"}, {"jobid": "194826", "verdict": "closed", "note": "gate-1 held-out dense: S +2.3, W +1.7, P +8.6 [+4.9,+12.7] vs K .691, n 100"}, "… +6 more"], "blocked": "BLOCKED.md question 1: run arm P's (fp32 stage-2) finetune s42 + 3 evals for gate 2 (~12.7 GPU-h, recommended) or close …", "wake_when": "job:194828 max 4h", "gripes": []}
+== final:
+{"next":"wake-when","summary":"Read every gate that the ended jobs allowed (all COMPLETED 0:0, health verdicts recorded). Gate 1 (page word recall vs control K, paired per page): S +2.3 pt held-out dense / +1.6 eval pages -> closed; W bottom-window content gain -0.6 pt [-3.5,+2.2] and guard broken on dense100 (-4.0) -> closed; P +8.6 pt [+4.9,+12.7] held-out dense, +5.9 dense100, +1.5 [-1.0,+3.9] eval pages -> one of two sets -> owner question in BLOCKED.md (P finetune + gate 2, ~12.7 GPU-h, recommended). Finetune floor |K-ft - R s42|: documents .6, photos 1.5, text .4 pt (n 1,500 each). Arm L gate 2: +0.9 / +2.4 pt documents, bar +3 at both seeds missed -> closed. Wrong predictions marked in CAMPAIGN.md; docs/stage2_rebuild.md rewritten; display refreshed; new stdlib report script scripts/rebuild/recall_fifths.py. 186.1 of 225 GPU-h, nothing launched. Waiting on job 194828 (R2 pass on eval pages = eval-page seed floor, decides nothing) and the owner's answer.","launched":[],"verdicts":[{"jobid":"194580","verdict":"closed","note":"P stage 2 health OK, 2,499 steps, loss last-10 .840; gate 1 one of two sets -> owner question"},{"jobid":"194800","verdict":"closed","note":"K-ft health OK, 437 steps, 28,000 rows, loss .420"},{"jobid":"194882","verdict":"closed","note":"K-ft documents .616 vs R .610, floor .6 pt"},{"jobid":"194927","verdict":"closed","note":"K-ft photos .662 vs R .677, floor 1.5 pt"},{"jobid":"194928","verdict":"closed","note":"K-ft text .722 vs R .718, floor .4 pt"},{"jobid":"194826","verdict":"closed","note":"gate-1 held-out dense: S +2.3, W +1.7, P +8.6 [+4.9,+12.7] vs K .691, n 100"},{"jobid":"194827","verdict":"closed","note":"gate-1 dense100: S -1.9, W -4.0, P +5.9 vs K .732; R2 read-to-read 0.0"},{"jobid":"194801","verdict":"closed","note":"W content gain - K -0.6 pt [-3.5,+2.2] -> no pass; known positive OK"},{"jobid":"194578","verdict":"closed","note":"arm S fails gate 1 on both sets, no finetune"},{"jobid":"194579","verdict":"closed","note":"arm W fails its gate 1; guard broken on dense100"},{"jobid":"194795","verdict":"closed","note":"arm L gate 2 no pass: s42 +0.9, s43 +2.4 pt, bar +3 at both seeds"},{"jobid":"194796","verdict":"closed","note":"arm L s43, read with s42: no pass"}],"blocked":"BLOCKED.md question 1: run arm P's (fp32 stage-2) finetune s42 + 3 evals for gate 2 (~12.7 GPU-h, recommended) or close P.","wake_when":"job:194828 max 4h","gripes":[]}
+== rc=0 secs=642
+== verify: 7/13
+== codereview: 0/0

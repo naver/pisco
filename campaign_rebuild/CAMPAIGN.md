@@ -215,6 +215,10 @@ The prediction written before any cell, kept and marked if wrong: S raises held-
 overfit reached .921) and gains 1-3 pt on documents at gate 2; W leaves plain-AE recall inside the floor and raises
 bottom-window content recall; P ties K inside the floor (fp32 tied bf16 at finetune, round 1); L ties R within ±2 pt
 at both seeds (prior null).
+**Marked 2026-12-02 (gate 1 / gate 2 read):** S — WRONG (held-out dense +2.3 pt [−2.5, +6.9], eval pages +1.6; job
+194826 / 194828). W — WRONG on both halves (plain recall −4.0 pt on dense100, beyond the 1.7 floor, job 194827;
+bottom-window content gain W − K −0.6 pt, job 194801). P — WRONG at gate 1 (+8.6 pt held-out dense, +5.9 dense100,
++1.5 eval pages; gate 2 not read). L — held at s42 (+0.9), missed at s43 (+2.4).
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp rebuild` / `expmon sweep --exp rebuild`; never raw sbatch (enforced).

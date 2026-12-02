@@ -1,7 +1,7 @@
-# Campaign report — rebuild (2026-12-02 06:07)
+# Campaign report — rebuild (2026-12-02 15:05)
 Successor of campaign 'slotcheck' (report `campaign_slotcheck/REPORT.md`, brief `campaign_slotcheck/SUCCESSOR.md`, findings `docs/slot_checks.md`). **Question (owner, 2026-11-25 18:40 / 18:54 / ~19:25, hand-offs 4c0b26 + d30825):** rebuild stage 2 so the image slots keep the page's words. Owner's words: "A — a new campaign, stage 2 with a larger
-window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 307 ticks · 17 wakes (0 rc≠0) · 158.5 GPU-h over 39 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 114.6 h of its 153.0 h window (74%) — with work outstanding, that is the main operational fact.
+window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 325 ticks · 18 wakes (0 rc≠0) · 186.1 GPU-h over 39 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+⚠ The campaign idled 114.6 h of its 162.0 h window (70%) — with work outstanding, that is the main operational fact.
 
 ## Where this leaves the question
 **Settled**
@@ -14,12 +14,12 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 307 ticks · 17 wakes (0 
 - … 24 more
 
 **Open, and running**
-- pt_stage2.sbatch — job 194580 RUNNING 1-12:02:29
-- ft.sbatch — job 194800 RUNNING 2:34:09
-- cued_recall.sbatch — job 194801 RUNNING 3:09:51
-- recall.sbatch — job 194826 PENDING 0:00
-- recall.sbatch — job 194827 PENDING 0:00
-- recall.sbatch — job 194828 PENDING 0:00
+- recall.sbatch — job 194828 RUNNING 6:30:42
+- pt_stage2.sbatch — job 194580 COMPLETED, no verdict
+- ft.sbatch — job 194800 COMPLETED, no verdict
+- cued_recall.sbatch — job 194801 COMPLETED, no verdict
+- recall.sbatch — job 194826 COMPLETED, no verdict
+- recall.sbatch — job 194827 COMPLETED, no verdict
 - … 3 more
 
 ## Arms
@@ -37,7 +37,7 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 307 ticks · 17 wakes (0 
 | pt_stage2.sbatch | 194577 | COMPLETED | 32.9 | closed | health OK: arm K stage 2 (control, seed 43) COMPLETED 0:0 1-08:52:46 homer-007;  |
 | kind=pt_mm backbone=qwen3.5-4b init=pt_text_5M_spread samples=160000 bs=8 accum=8 vision_lora=merger max_pixels=451584 rate=8 | 194578 | COMPLETED | 29.0 | closed | health OK: arm S stage 2 (transcription share, seed 43) COMPLETED 0:0 1-04:59:17 |
 | pt_stage2.sbatch | 194579 | COMPLETED | 30.1 | closed | health OK: arm W stage 2 (window targets, seed 43) COMPLETED 0:0 1-06:05:15 home |
-| pt_stage2.sbatch | 194580 | RUNNING | 36.0 | - | probe @144000 loss_last10=0.830 ckpt_step=2250 note_prev_probe_step_mislabelled= |
+| pt_stage2.sbatch | 194580 | COMPLETED | 38.5 | - | probe @144000 loss_last10=0.830 ckpt_step=2250 note_prev_probe_step_mislabelled= |
 | preflight_cpu.sbatch | 194766 | COMPLETED | 0.0 | closed | pre-arm proof finetune half PASSED: COMPLETED 0:0 9:16 homer-020 on git 6a59c04  |
 | l_labels.sbatch | 194767 | COMPLETED | 0.1 | closed | plumbing OK: arm L label smoke, first 300 rows per set, COMPLETED 0:0 3:14 homer |
 | kind=eval_mm mode=pisco ckpt=R_s42_rerun data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 PX=1003520 | 194768 | COMPLETED | 0.5 | closed | R re-run check PASSED: R s42 (ft_mm_4b_184778) on mm_docqa_1500_1m PX 1003520 wi |
@@ -55,12 +55,12 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 307 ticks · 17 wakes (0 
 - health OK: L s42 photos mm_naturalqa_1500, 1,500 rows, judge on all, 0 unparseable; judge .685 vs R s42 .677: L - R +0.9 pt [-0.8, +2.6], p .36 (guard held) (job 194829, closed)
 
 ## What went wrong
-- The campaign idled 114.6 h of its 153.0 h window (74%) — with work outstanding, that is the main operational fact.
+- The campaign idled 114.6 h of its 162.0 h window (70%) — with work outstanding, that is the main operational fact.
 - Alert raised: expmon daemon not running (the tick resubmits it; if this pe|2026-11-27.
 - 1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 193554.
 
 ## Left, and what it costs
-- 9 arm(s) without a verdict; at the median arm cost of 0.4 GPU-h that is ~3.9 GPU-h
+- 9 arm(s) without a verdict; at the median arm cost of 0.5 GPU-h that is ~4.1 GPU-h
 - window: until 2027-02-23
 
 ## Artifacts

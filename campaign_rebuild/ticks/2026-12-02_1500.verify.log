@@ -1,0 +1,59 @@
+== verifier 2026-12-02_1500  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+== session c0b9d50d-673c-400f-8216-2daa4a4973f8  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign rebuild (+247 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/VERIFY_INPUT.md
+  ↳ 249	194767     L_labels_smoke -        ended     closed     -        -        -        -        -        -        -        -        -        -           -          -        -        -        -         (+125 lines)
+→ Glob: {"pattern": "expQ/rebuild/recall/**", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md
+  ↳ 1	# BLOCKED — campaign rebuild (written 2026-12-02 15:00 wake). One question. Nothing below stops a running job. (+35 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall"}
+  ↳ expQ/rebuild/recall/r2_dense100_lim5.json (+45 lines)
+→ Grep: {"pattern": "sign|\\[-?\\+?[0-9.]+, ?[-+]?[0-9.]+\\]", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild/ticks/2026-12-02_1500.log", "output_mode": "content", "head_limit": 80}
+  ↳ 28:  ↳ w_wae_last   recall own 0.169 other 0.048  content gain +0.121 [+0.091, +0.151]  n 100  +77/-20  sign p 4.6e-09 (+8 lines) (+6 lines)
+Checking the cited numbers against the recall files and logs; a few more reads to go.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/ticks/2026-12-02_1500.log
+  ↳ 1	== campaign rebuild wake 2026-12-02_1500  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+79 lines)
+→ Grep: {"pattern": "held-out|sign|floor|fifth|bf16|P −|S −|W −", "path": "/beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md", "output_mode": "content"}
+  ↳ 11:slots beyond the seed floor: +8.6 / +5.9 pt page word recall on two sets of untrained dense pages, but +1.5 pt (CI (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ 60	the slots keep more of the page; W even loses 4 pt on one dense set. Training the adapters in fp32 (P, same lr) is the (+69 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/eval"}
+  ↳ expQ/rebuild/ft_K_s42/eval/.done/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json.194928.gen (+8 lines)
+→ Grep: {"pattern": "\"summary\"|\"judge_mean\"|\"judge\":\\s*0\\.[0-9]{3,}|\"judge_unparseable\"|\"image_max_pixels\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json", "output…
+  ↳ 2: "summary": { (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json
+  ↳ 1	{ (+59 lines)
+→ Grep: {"pattern": "\"judge\": 0\\.|\"judge_unparseable\"|\"n\":|\"image_max_pixels\"|\"checkpoint_path\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/eval/mm_docqa_pisco_px1003520_mm_naturalqa_1500.json", "output_mode": "co…
+  ↳ 19:  "n": 1500, (+3 lines)
+→ Grep: {"pattern": "\"judge\": 0\\.|\"judge_unparseable\"|\"n\":|\"image_max_pixels\"|\"checkpoint_path\"|\"compressor_max_length\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa…
+  ↳ 31:  "n": 1500, (+3 lines)
+→ Grep: {"pattern": "\"judge\": 0\\.|\"checkpoint\":|\"image_max_pixels\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/freeze/ref_s42/eval", "glob": "*cml4096_text_mrqa_ood_1500.json", "output_mode": "content", "head_limit": 10}
+  ↳ expQ/freeze/ref_s42/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json:33:  "checkpoint": "expQ/freeze/ref_s42/model", (+2 lines)
+→ Grep: {"pattern": "\"judge\": 0\\.|\"checkpoint\":|\"image_max_pixels\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/eval", "glob": "*px1003520_mm_*1500*.json", "output_mode": "content", "head_limit": 20}
+  ↳ expQ/ft_mm_4b_184778/eval/mm_docqa_pisco_px1003520_mm_naturalqa_1500.json:21:  "checkpoint": "expQ/ft_mm_4b_184778/model", (+5 lines)
+Checking the K-ft and R baseline eval files matched (.616/.662/.722 vs .610/.677/.718); now reading the prediction lines in CAMPAIGN.md and the P finetune launcher.
+→ Grep: {"pattern": "[Pp]rediction|WRONG|HELD|held at|missed at", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 213:when evidence refutes it — a wrong prediction is kept and marked, never quietly deleted. (+5 lines)
+→ Grep: {"pattern": "bf16|bfloat16|float32|torch_dtype|ARM.*P|P\\)", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch", "output_mode": "content"}
+  ↳ 13:# ft_mm_4b_184780 (seed 43), argv field by field (28k rows, bs 1 x accum 64, lr 2e-5, bf16, 1,003,520 px). (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ 210	## The wake owns the science (+13 lines)
+→ Grep: {"pattern": "promoted|loaded trainable state", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall_194826.out", "output_mode": "content", "head_limit": 20}
+  ↳ 29:[pisco] loaded trainable state from /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/K/model (decoder=True, compressor=lora, connector=<All keys matched successfully>) (+6 lines)
+→ Grep: {"pattern": "option2|promoted", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "-n": true}
+  ↳ 667:            print(f"[option2] base in {config.frozen_base_dtype}; promoted "
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 640	                self.image_processor = None (+34 lines)
+→ Grep: {"pattern": "torch_dtype|frozen_base_dtype|bfloat16|float32", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/mem_recall.py", "output_mode": "content", "-n": true}
+  ↳ No matches found
+→ Grep: {"pattern": "ref_s42", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_freeze", "output_mode": "content", "head_limit": 6}
+  ↳ campaign_freeze/REPORT.json:193:   "arm": "kind=eval_mm mode=pisco ckpt=ref_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answe (+7 lines)
+→ StructuredOutput: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, option A): overfit .921 on slotcheck_dense100 (n 100, 100/100 identical) — 193566; reference self-pair 1.000 — 193567; R2 .715 vs bar .702 ± .01 — 1…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.6411 turns=26 is_error=False denials=0
+== declared: {"claims": [{"claim": "Feasibility gate PASSED by owner decision (REQUEST 2026-11-3…", "status": "supported", "reason": "Grid probes: 193566 recall_dense100=0.921 identical_texts=10…"}, {"claim": "Pre-arm proof: jobs 193564 / 194766 (40 / 40 unit tests, 0 u…", "status": "supported", "reason": "Verdicts 193564 and 194766 both say 40/40 unit tests and 0 u…"}, {"claim": "R re-run check PASSED: R s42 documents, 1,500 / 1,500 answer…", "status": "supported", "reason": "Grid 194768: identical_predictions=1500 n=1500 judge=0.610. …"}, {"claim": "Stage-2 runs, health OK (2,499/2,499 steps, seed 43, no NaN;…", "status": "provisional", "reason": "Every number matches the grid probes: loss_last10 .892/.795/…"}, "… +9 more"], "summary": "The cited numbers all trace to the grid probes, the verdicts…"}
+== final:
+{"claims":[{"claim":"Feasibility gate PASSED by owner decision (REQUEST 2026-11-30 17:10, option A): overfit .921 on slotcheck_dense100 (n 100, 100/100 identical) — 193566; reference self-pair 1.000 — 193567; R2 .715 vs bar .702 ± .01 — 193565 (readout noise).","status":"supported","reason":"Grid probes: 193566 recall_dense100=0.921 identical_texts=100 n_pages=100; 193567 self_pair=1.000; 193565 recall .715, diff_vs_recorded .013 (a miss of .003). The law (Decision gates, line 13) records that the owner decided it 'PASSED' on 2026-11-30 17:10, option A."},{"claim":"Pre-arm proof: jobs 193564 / 194766 (40 / 40 unit tests, 0 unexpected config differences for every arm).","status":"supported","reason":"Verdicts 193564 and 194766 both say 40/40 unit tests and 0 unexpected config differences. 194766 lists K/S/W/P stage 2 and the K42, K43, L42, L43 and P42 finetunes. Grid probe preflight_cpu_ok=1 on both jobs."},{"claim":"R re-run check PASSED: R s42 documents, 1,500 / 1,500 answers identical, judge .610 — job 194768.","status":"supported","reason":"Grid 194768: identical_predictions=1500 n=1500 judge=0.610. The law's bar is ≥ 99.5% identical."},{"claim":"Stage-2 runs, health OK (2,499/2,499 steps, seed 43, no NaN; last-10 loss, R2 .880): K .892 — 194577; S .795 — 194578; W .881 — 194579; P .840 — 194580 (config check 3 differences, 0 unexpected).","status":"provisional","reason":"Every number matches the grid probes: loss_last10 .892/.795/.881/.840, steps 2499, epoch 1.0. But the law's health bar is 'final loss within 10% of R2's .90', and S at .795 is −11.7% from it. The 194578 verdict itself says so. S is only inside the band (−9.7%) when the wake re-bases to R2's last-10 mean .880, a convention the law does not state. P's single last value is .778 (tick log, trainer_state), so the result also depends on that convention."},{"claim":"K-ft (control finetune, s42), health OK — job 194800: 437/437 steps = 28,000 rows, no NaN, last-10 loss .420 (R s42 .435).","status":"supported","reason":"Grid 194800 probe: steps=437, loss_last10=0.420, r_loss_last10=0.435. Verdict 194800: 43 logged losses, 0 NaN, config check 1 difference (start model), 0 unexpected."},{"claim":"Finetune floor = |K-ft − R s42|, n 1,500 paired per set: documents .616 vs .610 +0.6 [−1.5,+2.7] p .63 — 194882; photos .662 vs .677 −1.5 [−3.3,+0.3] p .12 — 194927; text .722 vs .718 +0.4 [−1.2,+2.1] p .69 — 194928; 1,500 rows, judge on each, 0 unparseable.","status":"supported","reason":"Read the eval summaries directly. ft_K_s42/eval documents judge 0.616, photos 0.662, text 0.722, each n 1500, judge_unparseable 0, image_max_pixels 1003520. R baselines: ft_mm_4b_184778 docs 0.61 and photos 0.6767; freeze/ref_s42 text 0.718. Grid 194800: floor_docs .006, floor_photos −.015, floor_text .004. CIs and McNemar p are in verdicts 194882/194927/194928. This is a floor measurement, not a gate pass."},{"claim":"provisional: gate 1, page word recall, change − K, paired per page: held-out n 100 — 194826
+== rc=0
