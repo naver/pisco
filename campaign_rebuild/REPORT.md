@@ -1,7 +1,7 @@
-# Campaign report — rebuild (2026-12-02 16:03)
+# Campaign report — rebuild (2026-12-02 21:35)
 Successor of campaign 'slotcheck' (report `campaign_slotcheck/REPORT.md`, brief `campaign_slotcheck/SUCCESSOR.md`, findings `docs/slot_checks.md`). **Question (owner, 2026-11-25 18:40 / 18:54 / ~19:25, hand-offs 4c0b26 + d30825):** rebuild stage 2 so the image slots keep the page's words. Owner's words: "A — a new campaign, stage 2 with a larger
-window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 327 ticks · 19 wakes (0 rc≠0) · 186.9 GPU-h over 39 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 114.6 h of its 163.0 h window (70%) — with work outstanding, that is the main operational fact.
+window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 338 ticks · 20 wakes (0 rc≠0) · 186.9 GPU-h over 43 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+⚠ The campaign idled 114.6 h of its 168.5 h window (68%) — with work outstanding, that is the main operational fact.
 
 ## Where this leaves the question
 **Settled**
@@ -14,7 +14,10 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 327 ticks · 19 wakes (0 
 - … 33 more
 
 **Open, and running**
-- (none)
+- ft.sbatch — job 194988 RUNNING 2:01
+- ft.sbatch — job 194989 PENDING 0:00
+- PX=1003520 — job 194990 PENDING 0:00
+- PX=1003520 — job 194991 PENDING 0:00
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -39,7 +42,7 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 327 ticks · 19 wakes (0 
 | kind=l_labels limit=full judge=Qwen3-8B prompt=rubric L_KEEP_GOLD_REFUSAL=1 | 194777 | COMPLETED | 0.4 | closed | health OK: arm L labels full, COMPLETED 0:0 24:26 homer-018, MaxRSS 17.3 GiB; ju |
 | long100.sbatch | 194778 | COMPLETED | 0.0 | closed | plumbing OK (decides nothing): long-page set smoke COMPLETED 0:0 0:56 homer-011, |
 | long100.sbatch | 194779 | COMPLETED | 0.0 | closed | health OK: arm W long-page set built, COMPLETED 0:0 2:29 homer-011: 100 untraine |
-| … 19 more | | | | | |
+| … 23 more | | | | | |
 
 ## Findings (from verdicts, not prose)
 - health OK: gate-1 recall, eval gold pages of mm_docqa_1500_1m (120 per source), 5 passes (K S W P R2) on homer-013, COMPLETED 0:0 7:17:20, 360 / 360 pages each, stride 8. Recall: K .683, S .698, W .676, P .697, R2 .664. vs K: S +1.6 [-0.6, +3.7] p .12; W -0.6 [-2.7, +1.3]; P +1.5 [-1.0, +3.9] p .038. Eval-page seed floor |K - R2| = 1.9 pt [-0.3, +4.0] p .14 (infovqa +5.5 [+1.5, +9.5], mpdocvqa +1.1, slidevqa -0.9): S and P are INSIDE the floor on eval pages; P's gate-1 status unchanged (one set of two) (job 194828, closed)
@@ -49,16 +52,15 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 327 ticks · 19 wakes (0 
 - health OK: gate-1 recall, slotcheck_dense100, 5 passes (K S W P fresh R2) on homer-013 COMPLETED 0:0 3:26:21, 100 / 100 pages each. Recall: K .732, S .712, W .691, P .791, R2 fresh .715. vs K: S -1.9 [-6.0, +2.2] p .11; W -4.0 [-7.4, -0.5] p .13; P +5.9 [+2.9, +8.8] p 3e-10; seed floor |K - R2| 1.7 pt; R2 read-to-read (fresh - 193565) 0.0, 100 / 100 pages equal (job 194827, closed)
 
 ## What went wrong
-- The campaign idled 114.6 h of its 163.0 h window (70%) — with work outstanding, that is the main operational fact.
+- The campaign idled 114.6 h of its 168.5 h window (68%) — with work outstanding, that is the main operational fact.
 - Alert raised: expmon daemon not running (the tick resubmits it; if this pe|2026-11-27.
 - 1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 193554.
-- BLOCKED.md is standing: BLOCKED — campaign rebuild (written 2026-12-02 15:00 wake; seed floor on eval pages filled 16:00). One question. No job is running..
 
 ## Left, and what it costs
-- 0 arm(s) without a verdict
+- 4 arm(s) without a verdict; at the median arm cost of 0.5 GPU-h that is ~1.8 GPU-h
 - window: until 2027-02-23
 
 ## Artifacts
 - (no best/runner-up run yet)
-- campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild (STATE.md, BLOCKED.md)
-- ledger: 70 entries of this campaign — expmon ledger (linked, never pasted)
+- campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild (STATE.md)
+- ledger: 74 entries of this campaign — expmon ledger (linked, never pasted)
