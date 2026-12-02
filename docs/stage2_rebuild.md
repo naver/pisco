@@ -7,9 +7,9 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-02 15:00):** S, W and L are closed (no pass). P is the only stage-2 change that moved the
+**Where it stands (2026-12-02 16:00):** S, W and L are closed (no pass). P is the only stage-2 change that moved the
 slots beyond the seed floor: +8.6 / +5.9 pt page word recall on two sets of untrained dense pages, but +1.5 pt (CI
-includes 0) on the gold pages of the evaluation questions. The law makes that an owner question (P's finetune + gate 2,
+includes 0, inside the 1.9-pt seed floor) on the gold pages of the evaluation questions. The law makes that an owner question (P's finetune + gate 2,
 ≈ 12.7 GPU-h): `campaign_rebuild/BLOCKED.md`.
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
@@ -24,20 +24,20 @@ and above the seed floor, on held-out dense pages AND on eval pages.
 | arm | model | set | n pages | recall ↑ | K (control) recall ↑ | change − K (95% CI, pages up / down, sign p) | seed floor \|K − R2\| | text-layer ceiling | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S transcription share | `expQ/rebuild/S/model` | held-out dense (job 194826) | 100 | .714 | .691 | +2.3 pt [−2.5, +6.9], 64 / 34, p .003 | 0.1 pt | .983 | 100 rows, stride 8 | under the bar |
-| S | idem | eval gold pages (194828) | 360 | .698 | .683 | +1.6 pt [−0.6, +3.7], 175 / 146, p .12 | pending (R2 pass) | — | 360 rows | under the bar |
+| S | idem | eval gold pages (194828) | 360 | .698 | .683 | +1.6 pt [−0.6, +3.7], 175 / 146, p .12 | 1.9 pt | — | 360 rows | under the bar, inside the floor |
 | S | idem | dense100 (194827) | 100 | .712 | .732 | −1.9 pt [−6.0, +2.2], 58 / 41, p .11 | 1.7 pt | .974 | 100 rows | — |
 | **S verdict** | | | | | | | | | | **closed: fails both sets, no finetune** |
 | P fp32 weights | `expQ/rebuild/P/model` | held-out dense | 100 | **.777** | .691 | **+8.6 pt [+4.9, +12.7]**, 68 / 31, p .0003 | 0.1 pt | .983 | 100 rows | pass on this set |
-| P | idem | eval gold pages | 360 | .697 | .683 | +1.5 pt [−1.0, +3.9], 179 / 141, p .038 | pending | — | 360 rows | under the bar |
+| P | idem | eval gold pages | 360 | .697 | .683 | +1.5 pt [−1.0, +3.9], 179 / 141, p .038 | 1.9 pt | — | 360 rows | under the bar, inside the floor |
 | P | idem | dense100 | 100 | .791 | .732 | +5.9 pt [+2.9, +8.8], 79 / 18, p 3e-10 | 1.7 pt | .974 | 100 rows | above the floor |
 | **P verdict** | | | | | | | | | | **one set of two: owner question** |
 | W window targets (guard) | `expQ/rebuild/W/model` | held-out dense | 100 | .708 | .691 | +1.7 pt [−2.3, +5.6], 53 / 47, p .62 | 0.1 pt | .983 | 100 rows | guard held |
-| W | idem | eval gold pages | 360 | .676 | .683 | −0.6 pt [−2.7, +1.3], 171 / 141, p .10 | pending | — | 360 rows | guard held |
+| W | idem | eval gold pages | 360 | .676 | .683 | −0.6 pt [−2.7, +1.3], 171 / 141, p .10 | 1.9 pt | — | 360 rows | guard held |
 | W | idem | dense100 | 100 | .691 | .732 | −4.0 pt [−7.4, −0.5], 42 / 58, p .13 | 1.7 pt | .974 | 100 rows | **guard broken** (below K by more than the floor) |
 
-Seed floor and readout noise: K − R2 = +0.1 pt [−3.9, +4.4] (held-out dense) and +1.7 pt [−2.3, +5.4] (dense100); the
-R2 pass on eval pages is still running (job 194828), so that floor is pending — no verdict above depends on it (S and P
-miss the bar there on the CI alone). R2 read twice on dense100 (job 193565, 2026-11-25, and today in 194827): identical
+Seed floor and readout noise: K − R2 = +0.1 pt [−3.9, +4.4] (held-out dense), +1.7 pt [−2.3, +5.4] (dense100) and
++1.9 pt [−0.3, +4.0], 171 / 144 pages, p .14 (eval gold pages, R2 .664, job 194828; per source infovqa +5.5 [+1.5, +9.5],
+mpdocvqa +1.1, slidevqa −0.9), so on eval pages the gains of S (+1.6) and P (+1.5) are inside the seed floor. R2 read twice on dense100 (job 193565, 2026-11-25, and today in 194827): identical
 on 100 / 100 pages (0.0 pt). P is read in bf16 like K (its log: "promoted 0 trainable tensors to bfloat16"), so its gain
 is not a read-precision effect. Eval gold pages per source, P − K: infovqa +1.0, mpdocvqa +3.8 pt [−0.4, +7.9] (86 / 25
 pages, p 5e-9), slidevqa −0.4 (36 / 58, p .03); S − K: infovqa +2.6, mpdocvqa −1.6, slidevqa +3.8 [+0.2, +7.7].

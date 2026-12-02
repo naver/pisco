@@ -1,4 +1,4 @@
-# BLOCKED — campaign rebuild (written 2026-12-02 15:00 wake). One question. Nothing below stops a running job.
+# BLOCKED — campaign rebuild (written 2026-12-02 15:00 wake; seed floor on eval pages filled 16:00). One question. No job is running.
 
 ## 1. Arm P (fp32 trainable weights in stage 2): run its finetune and the QA test?
 In plain words: if you say yes, the loop finetunes the one stage-2 variant whose image slots now keep clearly more of a page's words and tests whether that gives better answers on documents; it costs about 12.7 GPU-hours and one day.
@@ -12,7 +12,7 @@ P − K, paired per page:
 |---|---|---|---|---|---|---|
 | held-out dense pages (untrained) | 100 | .777 | .691 | **+8.6 pt [+4.9, +12.7]** | 0.1 pt | yes |
 | second dense set (untrained) | 100 | .791 | .732 | +5.9 pt [+2.9, +8.8] | 1.7 pt | yes |
-| gold pages of the evaluation questions | 360 | .697 | .683 | +1.5 pt [−1.0, +3.9] | pending | no |
+| gold pages of the evaluation questions | 360 | .697 | .683 | +1.5 pt [−1.0, +3.9] | 1.9 pt | no (inside the floor) |
 
 The law's bar is +3 pt with the CI above 0 on the held-out dense pages AND on the evaluation pages. P meets it on one of
 the two, and the law says: "One of two → reported, ONE owner question". P's finetune is also priced outside the
