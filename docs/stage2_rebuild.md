@@ -7,11 +7,12 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-02 21:30):** S, W and L are closed (no pass). P is the only stage-2 change that moved the
+**Where it stands (2026-12-02 22:30):** S, W and L are closed (no pass). P is the only stage-2 change that moved the
 slots beyond the seed floor: +8.6 / +5.9 pt page word recall on two sets of untrained dense pages, but +1.5 pt (CI
 includes 0, inside the 1.9-pt seed floor) on the gold pages of the evaluation questions. The owner said yes to P's
-gate 2 (2026-12-02 21:08): P's finetune (seed 42, the control finetune's recipe, in bf16) and its three evals run now;
-gate 2 = P-ft − K-ft judge accuracy, expected ≈ 2026-12-03 10:00.
+gate 2 (2026-12-02 21:08): P's finetune (seed 42, the control finetune's recipe, in bf16) trains now (28,000 rows,
+≈ 11 h); its three evals (documents, photos, text) are queued behind it. Gate 2 = P-ft − K-ft judge accuracy, expected
+≈ 2026-12-03 10:00.
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
 

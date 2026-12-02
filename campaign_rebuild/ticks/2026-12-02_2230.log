@@ -1,0 +1,91 @@
+== campaign rebuild wake 2026-12-02_2230  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796218202 live=194989:RUNNING,194991:PENDING,194990:PENDING running=1 pending=2 problems=0 problems_other=0 new=0 gpuh24=65.4 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6532 sig=e70b6fe6 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194988_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194988 (ended)   (NEXT was: wake-when job:194988 max 3h)
+== session 44d9e0e1-b665-45f5-b5af-5427ff6e9238  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/44d9e0e1-b665-45f5-b5af-5427ff6e9238/tool-results/bz8faj257.txt
+  ↳ 1	# Wake brief — campaign rebuild — 2026-12-02_2230   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+129 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md
+  ↳ 270 CAMPAIGN.md (+119 lines)
+→ Bash: cat CAMPAIGN.md
+  ↳ # CAMPAIGN rebuild — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+269 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_rebuild/known_issues.md | head -70; sacct -j 194988,194989 --format=JobID,State,ExitCode,Elapsed,MaxRSS,NodeList,Start -P 2>&1 | head -20
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+65 lines)
+Checking the finished finetune smoke test for arm P, then submitting its text eval.
+→ Bash: L=expQ/rebuild/ft_194988.out; ls -la $L; grep -nE "config_check|loaded trainable|'loss'|loss.:|Error|Traceback|nan|it\]|s/it" $L | grep -vE "Creating fresh" | tail -40
+  ↳ -rw-r--r-- 1 hdejean hdejean 213477 Dec  2 22:08 expQ/rebuild/ft_194988.out (+47 lines)
+→ Bash: for j in 194797 194794; do f=$(ls expQ/rebuild/ft_${j}.out 2>/dev/null); echo "== $j $f"; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+'" $f | sort -u; grep -oE "'eval_loss': '[0-9.]+'" $f; grep -oE "\[[0-9:]+<00:00, *[0-9.]+s/it\]" …
+  ↳ == 194797 expQ/rebuild/ft_194797.out (+11 lines)
+→ Bash: grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+', 'learning_rate': '[0-9.e-]+'" expQ/rebuild/ft_194797.out | head -2; expmon ledger 200 2>/dev/null | grep -E "194797" | head -5
+  ↳ {'loss': '0.6052', 'grad_norm': '0.4746', 'learning_rate': '1.158e-05' (+5 lines)
+→ Bash: grep -E '"(194928|194990|194991)"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print({k:d.get(k) for k in ('jobid','stage','parent','argv','env','slurm','script','launcher','sbatch_args',…
+  ↳ {'jobid': '194928', 'stage': 'K_ft_eval', 'parent': '194800', 'argv': ['/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s42/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/text (+3 lines)
+Now the full run's early log, to see whether its loss behaves.
+→ Bash: ls -la expQ/rebuild/ft_194989.out expQ/rebuild/ | head -30; grep -nE "config_check\] [0-9]+ diff|loaded trainable|Traceback|Error" expQ/rebuild/ft_194989.out | head; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+', 'learning_rate': '[…
+  ↳ -rw-r--r--  1 hdejean hdejean 209198 Dec  2 22:30 expQ/rebuild/ft_194989.out (+33 lines)
+→ Bash: for j in 194800 194795; do echo "== $j"; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+', 'learning_rate': '[0-9.e-]+'" expQ/rebuild/ft_$j.out | head -4; done; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+', 'learning_rate': '[…
+  ↳ == 194800 (+17 lines)
+→ Bash: expmon launch --exp rebuild --stage P_ft_eval --parent 194989 --dependency afterok:194989 -p gpu-be --exclude 'homer-[005-009]' --time 0:52:00 --mem 15G --env CML=4096 --env PX=1003520 --dry-run eval_mm_4b.sh /beegfs/scratch/user/hdejean/pi…
+  ↳ would submit: sbatch --dependency afterok:194989 -p gpu-be --exclude homer-[005-009] --time 0:52:00 --mem 15G eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model pisco  /beegf (+4 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py ft_mm_4b.sh pisco/train.py scripts/rebuild/config_check.py scripts/rebuild/ft.…
+  ↳ b3d1cda1 eval_mm_4b.sh (+11 lines)
+All code fingerprints match the control's eval cells. Submitting.
+→ Bash: expmon note "intent: arm P gate 2, 5th cell = P-ft text eval (text_mrqa_ood_1500, CML 4096, PX 1003520) = K-ft text eval 194928's argv with ft_P_s42 in place of ft_K_s42; afterok P-ft full 194989; -p gpu-be exclude homer-[005-009], --time 0…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+8 lines)
+→ Bash: tail -1 .expmon/runs.jsonl | python3 -c "import sys,json; d=json.loads(sys.stdin.read()); print(d['jobid'], len(d['argv']), d['argv'], d.get('env'), d.get('slurm'))"; squeue -j 195047,194989,194990,194991 -o "%i %T %E %l" 2>&1
+  ↳ 195047 4 ['/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/text_mrqa_ood_1500'] {'CML': '4096', 'PX': '1003520'} {'partition (+5 lines)
+Launch record matches the control's text eval (4 arguments, same env). Now the smoke verdict and an in-flight probe on the full run.
+→ Bash: expmon note -j 195047 "intent: P-ft text eval, see the 5th-cell intent note above" && expmon verdict 194988 closed "health OK (plumbing, decides nothing): P-ft smoke (ft.sbatch P 42 20) COMPLETED 0:0 35:33 homer-013; config check 4 differen…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: grep -n -i -A12 "where it stands" docs/stage2_rebuild.md | head -30
+  ↳ 10:**Where it stands (2026-12-02 21:30):** S, W and L are closed (no pass). P is the only stage-2 change that moved the (+12 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/known_issues.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/known_issues.md has been updated successfully.
+→ Bash: expmon campaign report 2>&1 | grep -iE "gpu-h|GPU h|runs|budget" | head -8
+  ↳ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 340 ticks · 21 wakes (0 rc≠0) · 187.9 GPU-h over 44 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>) (+2 lines)
+→ Bash: grep '"194578"' .expmon/verdicts.jsonl | tail -3 | cut -c1-900
+  ↳ {"ts": "2026-12-02 03:03", "jobid": "194578", "verdict": "closed", "note": "health OK: arm S stage 2 (transcription share, seed 43) COMPLETED 0:0 1-04:59:17 homer-019; 2,499 / 2,499 steps = 160,000 ro (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+13 lines)
+Text eval submitted (job 195047). Now rewriting the campaign's state file, then setting the wait.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon gripe --open --search "leaves running" 2>&1 | head -8; expmon gripe --open --search "Open running label" 2>&1 | head -5
+  ↳ == 11 open report(s) matching 'leaves running', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe --same 98903ef4 "rebuild 2026-12-02 22:30: still so — the 3 pending gate-2 evals print 'PX=1003520 — job 194990' / 'CML=4096 PX=1003520 — job 195047' and the finetune 'ft.sbatch — job 194989'; the run rows carry stage (P_ft_eva…
+  ↳ logged as a +1 of 98903ef4 (entry 8a5e9008) -> /home/hdejean/.claude/feedback/ncp.log (+3 lines)
+Arm P's finetune smoke test passed, and the last of its five gate-2 jobs is now queued. Nothing needed from you.
+
+**Done this wake**
+- **Smoke test (20 steps, 1,280 rows, checks the plumbing only):** finished cleanly in 36 minutes, at about the same speed and memory as the control's smoke.
+  - The config check found 0 unexpected differences, and P's trained weights loaded.
+  - The loss did not fall from step 10 to step 20 (.515 → .519). That is not a fault: the smoke's learning rate drops almost to zero by step 20.
+  - On the same rows, P's loss sits below the control's (.515 vs .605 at step 10).
+- **Full finetune (28,000 rows, about 11 h):** training on one A100. At step 10 its loss is .575, against .660 for the control finetune on the same rows and learning rate.
+- **Evals:** the text eval (job 195047) is now queued with the documents and photos evals. All three start when the finetune ends.
+  - Its settings are the same as the control's text eval.
+  - The eval and model code is unchanged since the control ran, so the scores can be compared question by question.
+
+**Next**
+- The finetune should end around 2026-12-03 09:15. The three evals take under 1.5 h each after that.
+- The next wake reads gate 2: P's finetune minus the control finetune, judge accuracy, 1,500 paired questions per set (documents, photos, text).
+  - P passes if documents gain at least 3 points, the confidence interval is above 0, and the gain beats the 0.6-point seed noise.
+  - Photos and text must not lose 3 points or more.
+- The wake is set to fire when those three evals finish, or after 16 h at most.
+
+**Budget:** 187.9 GPU-hours spent. The cap is 225, plus the 12.7 you released for P's gate 2. 44 of 60 runs used.
+
+**Housekeeping:** I updated the state file and the "Where it stands" paragraph of `docs/stage2_rebuild.md`. I added one row to the known-issues table: a flat smoke loss is not a fault when the model already starts lower than the control. I also added a +1 to an open expmon report: the campaign summary lists queued evals by their settings instead of their arm and dataset.
+→ StructuredOutput: {"next": "wake-when", "summary": "Arm P gate 2 under way. P-ft smoke 194988 verdicted closed (plumbing OK: config 0 unexpected, P state loaded, 88-90 s/step, 20.7 GiB; loss flat .515->.519 from lr decay, below K on the same rows -.090/-.042…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.6448 turns=27 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Arm P gate 2 under way. P-ft smoke 194988 verdicted closed (plumbing OK: config 0 unexpected, P state loaded, 88-90 s/step, 20.7 GiB; loss flat .515->.519 from lr decay, below K on the same rows -.090/-.042; full run step 10 .575 vs K-ft .660). Submitted the 5th gate-2 cell, P-ft text eval 195047 (afterok full finetune 194989, same argv/env as K-ft text eval 194928, md5s unchanged). Full finetune runs on homer-009, 91 s/step, ends ~12-03 09:15; documents/photos/text evals 194990/194991/195047 queued behind it. 187.9 GPU-h, 44/60 cells. STATE.md rewritten, docs/stage2_rebuild.md status updated, known_issues row added.", "launched": ["195047"], "verdicts": [{"jobid": "194988", "verdict": "closed", "note": "P-ft smoke plumbing OK (decides nothing): COMPLETED 0:0 35:33, config 4 diffs 0 unexpected, loss .515->.519 flat but below K on same rows, no NaN, MaxRSS 20.7 GiB"}], "gripes": ["+1 of 98903ef4: campaign report leaves block labels pending eval cells by env (PX=1003520 — job …) instead of stage + set"], "wake_when": "job:194990,194991,195047 max 16h"}
+== final:
+{"next":"wake-when","summary":"Arm P gate 2 under way. P-ft smoke 194988 verdicted closed (plumbing OK: config 0 unexpected, P state loaded, 88-90 s/step, 20.7 GiB; loss flat .515->.519 from lr decay, below K on the same rows -.090/-.042; full run step 10 .575 vs K-ft .660). Submitted the 5th gate-2 cell, P-ft text eval 195047 (afterok full finetune 194989, same argv/env as K-ft text eval 194928, md5s unchanged). Full finetune runs on homer-009, 91 s/step, ends ~12-03 09:15; documents/photos/text evals 194990/194991/195047 queued behind it. 187.9 GPU-h, 44/60 cells. STATE.md rewritten, docs/stage2_rebuild.md status updated, known_issues row added.","launched":["195047"],"verdicts":[{"jobid":"194988","verdict":"closed","note":"P-ft smoke plumbing OK (decides nothing): COMPLETED 0:0 35:33, config 4 diffs 0 unexpected, loss .515->.519 flat but below K on same rows, no NaN, MaxRSS 20.7 GiB"}],"gripes":["+1 of 98903ef4: campaign report leaves block labels pending eval cells by env (PX=1003520 — job …) instead of stage + set"],"wake_when":"job:194990,194991,195047 max 16h"}
+== rc=0 secs=255
+== verify: 13/18
+== codereview: none

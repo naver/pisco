@@ -1,10 +1,9 @@
 # STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-02 21:30 (owner REQUEST 21:08: "yes" to BLOCKED.md question 1, option A = arm P's finetune + gate 2,
-≈ 12.7 GPU-h outside the 225 by owner checkpoint 1). Executed it: chained P's finetune smoke → full finetune → documents
-and photos evals (4 submissions = the per-wake cap). The text eval is the 5th cell: it goes in at the next wake (smoke
-end). REQUEST and BLOCKED.md deleted (no open question). CAMPAIGN.md owner checkpoint (1) marks the answer.
-`docs/stage2_rebuild.md` "Where it stands" updated. No code written; `git status pisco/ scripts/` clean, HEAD ea1764a.
+Last wake: 2026-12-02 22:30 (woken by `wake-when job:194988`: arm P's finetune smoke ended). Verdicted the smoke
+(plumbing OK), submitted the 5th and last cell of arm P's gate 2 (the text eval), probed the full finetune at step 12.
+No code written; `git status pisco/ scripts/` clean, HEAD d423284. `docs/stage2_rebuild.md` "Where it stands" updated;
+one known_issues row added (flat smoke loss on a model that starts lower than the control).
 
 ## TL;DR — where this leaves the question (readable as an email)
 **Settled**
@@ -34,6 +33,9 @@ end). REQUEST and BLOCKED.md deleted (no open question). CAMPAIGN.md owner check
 - Arm P (fp32 trainable weights) passed gate 1 on one set of two: held-out dense +8.6 pt (job 194826) passes; eval
   pages +1.5 pt, CI includes 0, inside the 1.9-pt floor (job 194828) fails → owner question → owner said yes to gate 2
   (REQUEST 2026-12-02 21:08).
+- P-ft smoke, plumbing OK (decides nothing) — job 194988: COMPLETED 0:0, 35:33, 20 steps = 1,280 rows, config check 4
+  differences 0 unexpected, ≈ 88-90 s/step, MaxRSS 20.7 GiB. Loss .515 → .519 (step 10 → 20), flat; K's smoke on the same
+  rows .605 → .560, so P is below K in both windows (−.090 / −.042); no NaN, grad norm .62 → .40.
 - Predictions marked in CAMPAIGN.md: S wrong, W wrong on both halves, P wrong at gate 1, L held at s42 / missed at s43.
 
 **Settled with a judgment call the owner rules on at the end (checkpoint 4)**
@@ -43,7 +45,8 @@ end). REQUEST and BLOCKED.md deleted (no open question). CAMPAIGN.md owner check
   letter; the law's "closed health + one relaunch" was not applied. Why: the band catches a broken run; S trains 2.25×
   the image-AE share (a lower-loss task), its slots read at or above K's on 2 of 3 sets, and a relaunch of the same
   seed-43 recipe cannot change its loss (known_issues row "a stage-2 arm with a different task mix ends outside R2's
-  loss band on the LOW side"). The owner rules on it at checkpoint 4.
+  loss band on the LOW side"). S's first verdict (2026-12-02 03:03) called it "inside the 10 % band" by the R2-mean
+  reading; its later gate-1 verdict (15:06) supersedes it. The owner rules on it at checkpoint 4.
 - provisional: arm S closed at gate 1, fails both pass sets (held-out +2.3 [−2.5, +6.9]; eval pages +1.6, inside the
   1.9 floor) — verdict on job 194578; no S finetune. Not PROMISING: dense100 −1.9.
 - provisional: arm L closed, no pass — verdicts on jobs 194795 / 194796: documents L − R s42 +0.9 pt [−1.2, +2.9] p .45
@@ -53,14 +56,13 @@ end). REQUEST and BLOCKED.md deleted (no open question). CAMPAIGN.md owner check
   asks for IS a seed-43 finetune pair, which this gate already read at the same bar. So no repeat is left to ask for.
 
 **Open, and running**
-- Arm P gate 2 (P's finetune s42 + 3 evals vs K-ft), started 2026-12-02 21:33:
-  - P-ft smoke (20 steps = 1,280 rows, plumbing) — job 194988 RUNNING on homer-013; config check 4 differences, 0
-    unexpected (start model, torch_dtype bf16, frozen_base_dtype null, max_steps); P's trained state loaded
-    (connector all keys matched). Loss not printed yet.
-  - P-ft full (28,000 rows = 437 steps, 1 epoch) — job 194989 PENDING afterok smoke; ≈ 11 h → ≈ 12-03 09:10.
-  - P-ft documents eval (mm_docqa_1500_1m, PX 1003520) — job 194990 PENDING afterok full.
-  - P-ft photos eval (mm_naturalqa_1500, PX 1003520) — job 194991 PENDING afterok full.
-  - P-ft text eval (text_mrqa_ood_1500, CML 4096) — NOT yet submitted (per-wake cap 4): next wake.
+- Arm P gate 2 (P's finetune s42 + 3 evals vs K-ft):
+  - P-ft full (28,000 rows = 437 steps, 1 epoch) — job 194989 RUNNING on homer-009 (A100) since 22:08; at step 12
+    (768 rows) 91 s/step → ends ≈ 2026-12-03 09:15 (limit 13:40 h). Loss at step 10 .575; K-ft full on the same rows and
+    lr .660.
+  - P-ft documents eval (mm_docqa_1500_1m, PX 1003520) — job 194990 PENDING afterok 194989.
+  - P-ft photos eval (mm_naturalqa_1500, PX 1003520) — job 194991 PENDING afterok 194989.
+  - P-ft text eval (text_mrqa_ood_1500, CML 4096, PX 1003520) — job 195047 PENDING afterok 194989.
 
 ## Owned jobs (jobid | arm | state | elapsed | rows / pages | note)
 - 193554 | unit tests | FAILED rc 1, closed | 3:10 | — | superseded by 193564
@@ -79,37 +81,38 @@ end). REQUEST and BLOCKED.md deleted (no open question). CAMPAIGN.md owner check
 - 194882 / 194927 / 194928 | K-ft documents / photos / text evals | COMPLETED 0:0, closed | 28:17 / 18:49 / 16:37 | 1,500 Q each | `expQ/rebuild/ft_K_s42/eval/`
 - 194801 | W gate-1 cued read | COMPLETED 0:0, closed | 5:34:13 | 100 pages × 8 passes | `expQ/rebuild/recall/cued/gate_w.json`
 - 194826 / 194827 / 194828 | gate-1 recall held-out dense / dense100 / eval gold pages | COMPLETED 0:0, closed | 3:25:10 / 3:26:21 / 7:17:20 | 5 × 100 / 5 × 100 / 5 × 360 pages | `expQ/rebuild/recall/<arm>_<set>.json`
-- 194988 | P-ft smoke (`ft.sbatch P 42 20`) | RUNNING homer-013 since 21:33 | — | 1,280 rows | `expQ/rebuild/ft_P_s42_smoke20`, log `expQ/rebuild/ft_194988.out`; `-p gpu -C gpu_a100 --time 1:10:00 --mem 36G`
-- 194989 | P-ft full (`ft.sbatch P 42`) | PENDING afterok 194988 | — | 28,000 rows | `expQ/rebuild/ft_P_s42/model`; `--time 13:40:00 --mem 36G`
-- 194990 / 194991 | P-ft documents / photos evals (`eval_mm_4b.sh <ft_P_s42/model> pisco '' <set>`, PX=1003520) | PENDING afterok 194989 | — | 1,500 Q each | `expQ/rebuild/ft_P_s42/eval/`; gpu-be exclude homer-[005-009], `--time 1:26:00` / `0:55:00`, `--mem 8G`
+- 194988 | P-ft smoke (`ft.sbatch P 42 20`) | COMPLETED 0:0, closed (plumbing OK) | 35:33 | 1,280 rows | `expQ/rebuild/ft_P_s42_smoke20`, log `expQ/rebuild/ft_194988.out`
+- 194989 | P-ft full (`ft.sbatch P 42`) | RUNNING homer-009 since 22:08 | — | 28,000 rows | `expQ/rebuild/ft_P_s42/model`, log `expQ/rebuild/ft_194989.out`; `-p gpu -C gpu_a100 --time 13:40:00 --mem 36G`
+- 194990 / 194991 / 195047 | P-ft documents / photos / text evals (`eval_mm_4b.sh <ft_P_s42/model> pisco '' <set>`, PX=1003520; text also CML=4096) | PENDING afterok 194989 | — | 1,500 Q each | `expQ/rebuild/ft_P_s42/eval/`; gpu-be exclude homer-[005-009], `--time 1:26:00` / `0:55:00` / `0:52:00`, `--mem 8G` / `8G` / `15G`
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
-(none; 193847 is the expmon daemon; 194720 / 194744-194749 / 162472 belong to other chats)
+(none; 193847 is the expmon daemon; 194744-194749 / 162472 belong to other chats)
 
 ## Open arms and the next decision for each
 | arm | status | next |
 |---|---|---|
-| P (fp32 weights) | gate 2 running | NEXT wake (smoke 194988 ends): smoke health (loss step 10 → 20 falling, s/step, MaxRSS, 0 unexpected config keys) → `expmon verdict 194988 closed "plumbing OK …"`; submit the text eval: `expmon launch --exp rebuild --stage P_ft_eval --parent 194989 --dependency afterok:194989 -p gpu-be --exclude 'homer-[005-009]' --time 0:52:00 --mem 15G --env CML=4096 --env PX=1003520 eval_mm_4b.sh <R>/expQ/rebuild/ft_P_s42/model pisco '' <R>/eval_data/text_mrqa_ood_1500` (as K-ft 194928; check argv length 4). If the smoke s/step × 437 × 1.25 > 13:40, lower nothing, note it (requeue resumes). Then wake when 194990, 194991 and the text eval end → gate 2 P-ft − K-ft per set with `scripts/paired_judge.py` against `expQ/rebuild/ft_K_s42/eval/` files: PASS = documents ≥ +3 pt with CI above 0 and above the .6 floor, photos / text not losing ≥ 3 pt with CI below 0 (floors 1.5 / .4); report per source, uncompressed decoder, rate column. PROMISING → ONE owner question (seed-43 pair, ≈ 24 GPU-h) |
+| P (fp32 weights) | gate 2 running | NEXT wake (194990, 194991 and 195047 all ended, ≈ 12-03 10:00): health of the full finetune 194989 (437 / 437 steps, no NaN, last-10 loss beside K-ft's .420; verdict it) and of each eval file (1,500 rows, a judge on every row, 0 unparseable, no "exceeds" error; known_issues "preempted eval" row if requeued). Then gate 2 = P-ft − K-ft per set with `scripts/paired_judge.py` against `expQ/rebuild/ft_K_s42/eval/` files: PASS = documents ≥ +3 pt with CI above 0 and above the .6 floor, photos / text not losing ≥ 3 pt with CI below 0 (floors 1.5 / .4); report per source (infovqa / mpdocvqa / slidevqa), uncompressed decoder on the same questions (`expQ/base_qwen35_4b/eval/`), rate column; rewrite `docs/stage2_rebuild.md` (gate-2 table), `expmon display --exp rebuild`. PROMISING → ONE owner question (seed-43 pair, ≈ 24 GPU-h); otherwise checkpoint 4. If the finetune fails (TIMEOUT / node), relaunch per the pre-authorised table (it resumes) |
 | S, W, L | closed | none (S's health and L's PROMISING label go into checkpoint 4) |
 | end of campaign | after P's gate 2 | checkpoint (4): the verdicts as ONE owner question (incl. S's low-side loss and L's label), then report / retro / standby |
 
 ## Health evidence this wake (numbers, not adjectives)
-- REQUEST read in full (`cat`): one block, "yes" to question 1 (option A).
-- Before submitting: brief's running jobs had none of the campaign; `expmon runs --running` empty; no
-  `expQ/rebuild/ft_P_s42*` dir except the config-only `ft_P_s42_cfg` (12-01 19:14). `gpucap land a100 1`: yes, 11 nodes
-  free, 0 of 8 owner `gpu` GPUs in use.
-- Launch records (`.expmon/runs.jsonl`): 194988 argv [P, 42, 20], 194989 [P, 42], both gpu / gpu_a100; 194990 / 194991
-  argv length 4 = K-ft evals' argv with `ft_P_s42` in place of `ft_K_s42`, env PX=1003520, gpu-be, exclude
-  homer-[005-009]. `squeue`: dependencies afterok as intended.
-- Smoke log `expQ/rebuild/ft_194988.out` (2 min in): `[config_check] 4 difference(s), 0 unexpected -> OK`; resolved
-  `image_max_pixels: 1003520` (the `FACTORS … max_pixels=451584` line from `ft_mm_4b.sh` is cosmetic: K's smoke 194797
-  prints the same); `[pisco] loaded trainable state from expQ/rebuild/P/model (… connector=<All keys matched successfully>)`.
-- md5 at this wake (unchanged since 12-01): eval_mm_4b.sh b3d1cda1, eval_mm_docqa.py dfe32aa0, judge_mm_docqa.py
-  02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc007, mm_collator.py 12d80001, mem_recall.py 9f241620, ft_mm_4b.sh
-  4522a9fc, train.py c208fd69, config_check.py 29ad1852, ft.sbatch 8f9eb8d6; HEAD ea1764a. Same md5s as the K-ft
-  cells, so P-ft and K-ft pair.
-- Budget: `expmon campaign report`: **186.9 GPU-h of 225** over 43 runs (SLURM only) before P's gate 2; P's ≈ 12.7 is
-  released by the owner. 43 of 60 cells (text eval next wake = 44).
+- Smoke 194988: `sacct` COMPLETED 0:0, 00:35:33, MaxRSS 21,722,320 K (20.7 GiB), homer-013. Log: `[config_check] 4
+  difference(s), 0 unexpected -> OK` (allowed: model_name_or_path, torch_dtype, frozen_base_dtype, max_steps);
+  `loaded trainable state from expQ/rebuild/P/model (… connector=<All keys matched successfully>)`; logged losses
+  .515 (lr 1.158e-5) / .5185 (lr 1.053e-6); eval loss .4275; tqdm 87.9-90.1 s/it from step 10 on.
+- Same-row comparison (both seed 42, same data): K smoke 194797 .6052 / .5603, eval .4749; K-ft full 194800 step 10
+  .6595 (lr 8.182e-6) vs P-ft full 194989 step 10 .5754 (lr 8.182e-6).
+- Full 194989: `[config_check] 3 difference(s), 0 unexpected -> OK`; P state loaded; 12 / 437 steps at 20:08, 91.18 s/it
+  → 437 × 91.2 s = 11.1 h, under the 13:40 limit.
+- Text eval 195047: dry-run then launch; `.expmon/runs.jsonl` argv length 4 = K-ft text eval 194928's argv with
+  `ft_P_s42` in place of `ft_K_s42`, env CML=4096 PX=1003520, gpu-be exclude homer-[005-009], 0:52:00. `squeue`: all three
+  evals `afterok:194989(unfulfilled)`.
+- md5 at this wake (unchanged since 12-01, = K-ft cells, so P-ft and K-ft pair): eval_mm_4b.sh b3d1cda1,
+  eval_mm_docqa.py dfe32aa0, judge_mm_docqa.py 02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc007, mm_collator.py
+  12d80001, mem_recall.py 9f241620, ft_mm_4b.sh 4522a9fc, train.py c208fd69, config_check.py 29ad1852, ft.sbatch
+  8f9eb8d6; HEAD d423284, `git status pisco/ scripts/` clean.
+- Budget: `expmon campaign report`: **187.9 GPU-h** over 44 runs (SLURM only), against 225 + the owner's ≈ 12.7 for P's
+  gate 2 (release REQUEST 2026-12-02 21:08). 44 of 60 cells.
 
 ## Blockers / needs the owner
 Nothing. The owner's next decision is checkpoint 4 (the verdicts) after P's gate 2, or a seed-43 repeat question if P
