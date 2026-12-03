@@ -157,8 +157,12 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   ONE question. **Answered for P (REQUEST 2026-12-02 21:08, "yes" to option A): P's finetune s42 + its 3 evals, ≈ 12.7
   GPU-h, nothing more; W closed, so no other checkpoint-1 spend exists.** (2) A PROMISING gate 2 → the seed-43 repeat, ONE question. A gate-2 PASS on one finetune seed (P, read 2026-12-03) is
   not a conclusion (hard rule 4): its seed-43 pair (change-ft s43 vs K-ft s43 + 6 evals, ≈ 24 GPU-h) is the same ONE
-  question, and the adopt hand-off to the pisco chats waits for that answer. (3) P's smoke projects stage 2 over 40 GPU-h → ONE
-  question before its full run. (4) The end: the verdicts as ONE question.
+  question, and the adopt hand-off to the pisco chats waits for its read. **Answered for P (REQUEST 2026-12-03 17:55,
+  "yes" to option A): `ft.sbatch P 43` + `ft.sbatch K 43` + their 6 evals, ≈ 24 GPU-h inside the 225, read once at the
+  gate-2 bar; never a third seed.** (3) P's smoke projects stage 2 over 40 GPU-h → ONE question before its full run.
+  (4) The end: the verdicts as ONE question. **S and L ruled early (REQUEST 2026-12-03 17:56, "yes" to option A): S
+  closed at gate 1, its low stage-2 loss (.795) accepted as its task mix, no relaunch; L closed, no pass, no repeat.**
+  What is left for (4): P's verdict after the seed-43 read.
 - at most CAMP_MAX_TRAIN (6) trainings in flight; at most CAMP_MAX_SUBMIT_PER_WAKE (4) new submissions per wake.
 - Trainings: 1 A100, `-p gpu` (the owner's shared 8-GPU cap; `--requeue`, resumable), after `gpucap land a100 1`;
   `--time` = the smoke's s/step × steps × 1.25. Inference and CPU cells: `-p gpu-be --exclude=homer-[005-009]`,

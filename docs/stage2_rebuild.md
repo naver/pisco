@@ -7,11 +7,12 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-03 09:30):** P passed gate 2 at one finetune seed. Training the stage-2 adapters in fp32
+**Where it stands (2026-12-03 18:00):** P passed gate 2 at one finetune seed. Training the stage-2 adapters in fp32
 (P) and then finetuning as usual answers +3.3 pt more document questions than the same finetune of the control
 (.649 vs .616, 1,500 paired questions, p .003), also +2.2 pt on photos, and loses nothing on text. That clears the
-+3-pt bar, but only just, on one seed: the campaign's rule asks for a repeat at finetune seed 43 before calling it a
-conclusion (≈ 24 GPU-h, an owner question). S, W and L are closed (no pass).
++3-pt bar, but only just, on one seed. The owner said yes to the repeat (2026-12-03 17:55): P-ft and K-ft at finetune
+seed 43 are training now (28,000 rows each, ≈ 11 h), then the same three evals, read once at the same bar. S, W and L
+are closed (no pass); the owner accepted S's and L's closing as they stand (2026-12-03 17:56).
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
 
@@ -94,7 +95,7 @@ with the CI above 0 and above the finetune floor; photos and text must not lose 
 | P s42 | `expQ/rebuild/ft_P_s42` (194989 → eval 194990) | documents | 1,500 | **.649** | .616 | **+3.3 pt [+1.2, +5.3]**, 156 / 107, p .003 | 0.6 pt | .809 | 1,500 rows, judge on all, 0 unparseable | **pass** |
 | P s42 | idem (194991) | photos | 1,500 | .684 | .662 | +2.2 pt [+0.5, +3.9], 106 / 73, p .017 | 1.5 pt | .717 (451k px) | idem | guard held |
 | P s42 | idem (195047) | text (CML 4096) | 1,500 | .717 | .722 | −0.5 pt [−2.2, +1.1], 82 / 90, p .59 | 0.4 pt | .807 | idem | guard held |
-| **P verdict** | | | | | | | | | | **pass at seed 42; seed-43 repeat = owner question** |
+| **P verdict** | | | | | | | | | | **pass at seed 42; seed-43 repeat running (owner yes, 2026-12-03)** |
 
 Per source, P-ft / K-ft / uncompressed: documents infovqa .522 / .490 / .726 (+3.2 [−0.2, +6.8]), mpdocvqa .710 / .668 /
 .926 (+4.2 [+0.0, +8.2]), slidevqa .714 / .690 / .774 (+2.4 [−0.8, +5.6]); photos realworldqa −0.6, textvqa +2.8 [+0.4,
@@ -165,7 +166,7 @@ Full runs: 160,000 rows = 2,499 steps = 1 epoch, seed 43, one A100 each, started
 | arm (one change vs K) | test run (20 steps) | config check (differences, unexpected) | s/step | full run | full-run loss ↓ (last-10 mean; R2 .880) | document-row task shares at 140,008 rows (image AE / text / cont / desc / find) | health |
 |---|---|---|---|---|---|---|---|
 | K control | 194562 | 2, 0 | 45.0 | 194577, 32:53 h | .892 | .275 / .501 / .050 / .076 / .098 | OK |
-| S transcription share | 194563 | 8, 0 | 42.2 | 194578, 28:59 h | .795 | .525 / .250 / .050 / .076 / .100 | OK |
+| S transcription share | 194563 | 8, 0 | 42.2 | 194578, 28:59 h | .795 (−11.7 % of .90: below the band; owner accepted, 2026-12-03) | .525 / .250 / .050 / .076 / .100 | OK by owner ruling |
 | W window targets | 194564 | 5, 0 | 46.3 | 194579, 30:05 h | .881 | .244 + window .032 / .499 / .050 / .074 / .101 | OK |
 | P fp32 weights | 194565 | 3, 0 (full run) | 50.4 | 194580, 38:30 h | .840 | the recipe's mix (not read: P changes no task) | OK |
 
