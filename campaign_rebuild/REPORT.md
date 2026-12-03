@@ -1,7 +1,7 @@
-# Campaign report — rebuild (2026-12-03 18:04)
+# Campaign report — rebuild (2026-12-04 03:04)
 Successor of campaign 'slotcheck' (report `campaign_slotcheck/REPORT.md`, brief `campaign_slotcheck/SUCCESSOR.md`, findings `docs/slot_checks.md`). **Question (owner, 2026-11-25 18:40 / 18:54 / ~19:25, hand-offs 4c0b26 + d30825):** rebuild stage 2 so the image slots keep the page's words. Owner's words: "A — a new campaign, stage 2 with a larger
-window 2026-11-25 → 2026-12-03 (until 2027-02-23) · 379 ticks · 23 wakes (0 rc≠0) · 199.4 GPU-h over 48 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 114.6 h of its 189.0 h window (60%) — with work outstanding, that is the main operational fact.
+window 2026-11-25 → 2026-12-04 (until 2027-02-23) · 397 ticks · 27 wakes (0 rc≠0) · 217.4 GPU-h over 52 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+⚠ The campaign idled 114.6 h of its 198.0 h window (57%) — with work outstanding, that is the main operational fact.
 
 ## Where this leaves the question
 **Settled**
@@ -14,10 +14,13 @@ window 2026-11-25 → 2026-12-03 (until 2027-02-23) · 379 ticks · 23 wakes (0 
 - … 38 more
 
 **Open, and running**
-- ft.sbatch — job 195192 RUNNING 1:26
-- ft.sbatch — job 195193 RUNNING 1:18
+- ft.sbatch — job 195192 RUNNING 9:01:21
+- ft.sbatch — job 195193 RUNNING 9:01:13
 - PX=1003520 — job 195194 PENDING 0:00
 - PX=1003520 — job 195195 PENDING 0:00
+- PX=1003520 — job 195296 PENDING 0:00
+- CML=4096 PX=1003520 — job 195297 PENDING 0:00
+- … 2 more
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -42,7 +45,7 @@ window 2026-11-25 → 2026-12-03 (until 2027-02-23) · 379 ticks · 23 wakes (0 
 | kind=l_labels limit=full judge=Qwen3-8B prompt=rubric L_KEEP_GOLD_REFUSAL=1 | 194777 | COMPLETED | 0.4 | closed | health OK: arm L labels full, COMPLETED 0:0 24:26 homer-018, MaxRSS 17.3 GiB; ju |
 | long100.sbatch | 194778 | COMPLETED | 0.0 | closed | plumbing OK (decides nothing): long-page set smoke COMPLETED 0:0 0:56 homer-011, |
 | long100.sbatch | 194779 | COMPLETED | 0.0 | closed | health OK: arm W long-page set built, COMPLETED 0:0 2:29 homer-011: 100 untraine |
-| … 28 more | | | | | |
+| … 32 more | | | | | |
 
 ## Findings (from verdicts, not prose)
 - arm L s43 finetune: gate 2 read with s42, NO PASS, closed, no repeat (owner ruling 2026-12-03 17:56, option A). Documents L - R s43 +2.4 pt [+0.3, +4.5] p .029, n 1,500 paired; s42 +0.9 [-1.2, +2.9] p .45. See 194795 (job 194796, closed)
@@ -52,16 +55,16 @@ window 2026-11-25 → 2026-12-03 (until 2027-02-23) · 379 ticks · 23 wakes (0 
 - arm P (fp32 trainable weights in stage 2, lr 3e-5, seed 43): gate 1 one set of two (held-out dense +8.6 pt, eval pages +1.5 inside floor); gate 2 PASS at finetune seed 42 via 194989 (documents +3.3 pt [+1.2, +5.3] p .003, guards held). Stage-2 health: 2,499/2,499 steps = 160,000 rows, last-10 loss .840. provisional until the seed-43 repeat (job 194580, best)
 
 ## What went wrong
-- The campaign idled 114.6 h of its 189.0 h window (60%) — with work outstanding, that is the main operational fact.
+- The campaign idled 114.6 h of its 198.0 h window (57%) — with work outstanding, that is the main operational fact.
 - Alert raised: expmon daemon not running (the tick resubmits it; if this pe|2026-11-27.
 - 1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 193554.
 
 ## Left, and what it costs
-- 4 arm(s) without a verdict; at the median arm cost of 0.5 GPU-h that is ~1.8 GPU-h
+- 8 arm(s) without a verdict; at the median arm cost of 0.5 GPU-h that is ~3.7 GPU-h
 - window: until 2027-02-23
 
 ## Artifacts
 - /beegfs/scratch/user/hdejean/pisco/expQ/194989
 - /beegfs/scratch/user/hdejean/pisco/expQ/194580
 - campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild (STATE.md)
-- ledger: 88 entries of this campaign — expmon ledger (linked, never pasted)
+- ledger: 96 entries of this campaign — expmon ledger (linked, never pasted)

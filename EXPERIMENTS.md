@@ -1819,3 +1819,14 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-03 18:06 did: rebuild wake 2026-12-03 18:00: owner REQUEST 17:55/17:56 executed: 'yes' to P's seed-43 repeat -> P-ft s43 195192 + K-ft s43 195193 running (config OK), documents evals 195194/195195 afterok; 'yes' to S/L rulings -> verdicts 194578/194795/194796 re-recorded; BLOCKED.md + REQUEST deleted
   - saw: 199.4 GPU-h (≈ 186.9 inside the 225, repeat ≈ +24); 48 of 60 cells
   - next: next wake: photos + text evals of both (4 cells), then read P-ft s43 - K-ft s43 once
+- 2026-12-04 03:04 intent: arm P seed-43 repeat, wake 2026-12-04 03:00: last 4 of the 6 evals chained afterok on the finetunes: photos eval_mm_4b.sh <ft_X_s43/model> pisco '' eval_data/mm_naturalqa_1500 PX=1003520 --time 0:58:00 (19:14 x 3, job 194991) --mem 8G (largest photo MaxRSS 4.1 GiB); text ... eval_data/text_mrqa_ood_1500 CML=4096 PX=1003520 --time 0:52:00 (17:18 x 3, job 195047) --mem 15G; -p gpu-be --exclude homer-[005-009]. P: 195296 (photos) 195297 (text) afterok 195192; K: 195298 / 195299 afterok 195193. md5 = the s42 cells': eval_mm_4b.sh b3d1cda1 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 mem_recall.py 9f241620; HEAD 788aa69 (pisco/ scripts/ clean). Read once after all 6 end: P-ft s43 - K-ft s43 at the gate-2 bar
+- 2026-12-04 03:04 [job 195296] intent: arm P seed-43 repeat, photos / text eval chained 2026-12-04 03:00, see the intent note of that wake
+- 2026-12-04 03:04 [job 195297] intent: arm P seed-43 repeat, photos / text eval chained 2026-12-04 03:00, see the intent note of that wake
+- 2026-12-04 03:04 [job 195298] intent: arm P seed-43 repeat, photos / text eval chained 2026-12-04 03:00, see the intent note of that wake
+- 2026-12-04 03:04 [job 195299] intent: arm P seed-43 repeat, photos / text eval chained 2026-12-04 03:00, see the intent note of that wake
+- 2026-12-04 03:04 [job 195192] progress 03:03: 356 / 437 steps (≈ 22,800 of 28,000 rows), 89 s/step, ≈ 2 h left (ends ≈ 05:05, wall 13:40 holds); loss .592 → last-10 .398 (K-ft s43 .421 at the same step); no NaN
+- 2026-12-04 03:04 [job 195193] progress 03:03: 356 / 437 steps (≈ 22,800 of 28,000 rows), 89 s/step, ≈ 2 h left; loss .663 → last-10 .421; no NaN
+- 2026-12-04 03:06 rebuild wake 03:00
+  - did: rebuild wake 2026-12-04 03:00: chained photos + text evals of P-ft s43 (195296/195297) and K-ft s43 (195298/195299), afterok; verifier fixes: feasibility bullet relabelled, P-ft dtype keys written into CAMPAIGN.md Arms
+  - saw: finetunes 356/437 steps (22,800 of 28,000 rows), P last-10 loss .398 vs K .421; 217.4 GPU-h over 52 runs (≈ 205 inside the 225)
+  - next: read P-ft s43 − K-ft s43 once when the 6 evals end

@@ -7,11 +7,12 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-03 18:00):** P passed gate 2 at one finetune seed. Training the stage-2 adapters in fp32
+**Where it stands (2026-12-04 03:00):** P passed gate 2 at one finetune seed. Training the stage-2 adapters in fp32
 (P) and then finetuning as usual answers +3.3 pt more document questions than the same finetune of the control
 (.649 vs .616, 1,500 paired questions, p .003), also +2.2 pt on photos, and loses nothing on text. That clears the
 +3-pt bar, but only just, on one seed. The owner said yes to the repeat (2026-12-03 17:55): P-ft and K-ft at finetune
-seed 43 are training now (28,000 rows each, ≈ 11 h), then the same three evals, read once at the same bar. S, W and L
+seed 43 are at 356 of 437 steps (≈ 22,800 of 28,000 rows; ends ≈ 05:00 12-04); their six evals (documents, photos,
+text) are queued to start when each finetune ends, then read once at the same bar. S, W and L
 are closed (no pass); the owner accepted S's and L's closing as they stand (2026-12-03 17:56).
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
