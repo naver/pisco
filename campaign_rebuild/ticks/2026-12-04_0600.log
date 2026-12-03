@@ -1,0 +1,118 @@
+== campaign rebuild wake 2026-12-04_0600  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796331602 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=28.1 idle_h=0.5 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=6314 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:195194,195195,195296,195297,195298,195299_max_6h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:195194,195195,195296,195297,195298,195299 (ended)   (NEXT was: wake-when job:195194,195195,195296,195297,195298,195299 max 6h)
+== session 703f90b9-2053-4164-b852-b00a07130fa6  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/703f90b9-2053-4164-b852-b00a07130fa6/tool-results/bukzj2n7q.txt
+  ↳ 1	# Wake brief — campaign rebuild — 2026-12-04_0600   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+130 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild && cat CAMPAIGN.md && ls -la
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/703f90b9-2053-4164-b852-b00a07130fa6/tool-results/bww3xcyq5.txt
+  ↳ 1	# CAMPAIGN rebuild — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+295 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append) (+119 lines)
+All six seed-43 evals ended. I'm checking their health, then reading arm P against the control.
+→ Bash: cat known_issues.md | head -150; echo ----; cat VERIFY.md | tail -40
+  ↳ <persisted-output> (+20 lines)
+→ Bash: sed -n 1,400p known_issues.md | cut -c1-400 | tail -n +15 | head -80
+  ↳ | LLM wake rc≠0 within seconds, tick log < 1 KB | login / auth expired | ALERT is already written; the owner must run `claude` once interactively | (+49 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 195192,195193,195194,195195,195296,195297,195298,195299 -X -o JobID,JobName%12,State,ExitCode,Elapsed,NodeList,MaxRSS -P; for j in 195194 195195 195296 195297 195298 195299; do echo "== $j";…
+  ↳ JobID|JobName|State|ExitCode|Elapsed|NodeList|MaxRSS (+14 lines)
+→ Bash: ls -la expQ/rebuild/ft_P_s43/ expQ/rebuild/ft_K_s43/ expQ/rebuild/ft_P_s43/eval expQ/rebuild/ft_K_s43/eval expQ/rebuild/ft_P_s42/eval expQ/rebuild/ft_K_s42/eval 2>&1 | head -60; ls expQ/rebuild/ | head -50
+  ↳ expQ/rebuild/ft_K_s42/eval: (+109 lines)
+→ Bash: ls -la expQ/rebuild/ft_P_s43/eval; tail -5 expQ/rebuild/ft_195192.out; tail -5 expQ/rebuild/ft_195193.out; grep -h "'loss'" expQ/rebuild/ft_195192.out | tail -3; grep -h "train_loss\|eval_loss" expQ/rebuild/ft_195192.out expQ/rebuild/ft_195…
+  ↳ total 2440 (+40 lines)
+→ Bash: for f in expQ/rebuild/ft_195192.out expQ/rebuild/ft_195193.out; do echo "== $f"; grep -o "{'loss': '[0-9.]*'" $f | grep -o "[0-9.]*'" | tr -d "'" | awk '{a[NR]=$1} END{s=0; for(i=NR-9;i<=NR;i++) s+=a[i]; printf "n_logs=%d first=%s last10=%.…
+  ↳ == expQ/rebuild/ft_195192.out (+51 lines)
+Both seed-43 finetunes and all six evals finished cleanly. Now checking each eval file's health, then running the paired comparison.
+→ Bash: for f in expQ/rebuild/ft_195192.out expQ/rebuild/ft_195193.out expQ/rebuild/ft_194989.out expQ/rebuild/ft_194800.out; do grep -o "{'loss': '[0-9.]*'" $f | sed "s/.*'\([0-9.]*\)'/\1/" | awk -v f=$f '{a[NR]=$1} END{s=0; for(i=NR-9;i<=NR;i++) …
+  ↳ expQ/rebuild/ft_195192.out n=63 first=0.5923 last10=0.4003 (+15 lines)
+→ Bash: grep '"195194"\|195194' .expmon/runs.jsonl | tail -1 | cut -c1-800; find . -maxdepth 3 -name '*195194*' -not -path './.git/*' 2>/dev/null | head
+  ↳ {"ts": "2026-12-03 18:03", "jobid": "195194", "launcher": "eval_mm_4b.sh", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model", "pisco", "", "/beegfs/scratch/user/hdejean/pisco/e (+1 lines)
+→ Bash: for j in 195194 195195 195296 195297 195298 195299 194990 194882; do L=eval_mm_4b_${j}.out; echo "$j exceeds=$(grep -c exceeds $L) host=$(grep -m1 -o 'homer-[0-9]*' $L) | $(grep -iE 'unparseable|judge.*mean|wrote' $L | tail -3 | tr '\n' ' '…
+  ↳ 195194 exceeds=0 host= | wrote /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json   unparseable: 0  (+7 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py | cut -c1-8,33-; git log -1 --format='%h %ci'; git status --short pisco/ scrip…
+  ↳ b3d1cda1  eval_mm_4b.sh (+12 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,glob ⏎ for arm in ["ft_P_s43","ft_K_s43"]: ⏎     for f in sorted(glob.glob(f"expQ/rebuild/{arm}/eval/*.json")): ⏎         d=json.load(open(f)); r=d["records"] ⏎         nj=sum(1 for x in r if x.get("judge"…
+  ↳ ft_P_s43 mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json rows 1500 judged 1500 acc 0.7187 px 1003520 ckpt  (+17 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -E "1500_1m|naturalqa_1500|mrqa_ood_1500"; grep -h "base_judge\|base file\|base_qwen35_4b/eval/" EXPERIMENTS.md | grep -i "1949\|base_qwen35_4b/eval/mm" | tail -4 | cut -c1-400
+  ↳ mm_docqa_base_k10_px1003520_xd6_mm_docqa_1500_1m.json (+15 lines)
+Running the paired comparison now: arm P against its control at seed 43, on documents, photos and text.
+→ Bash: P=expQ/rebuild/ft_P_s43/eval; K=expQ/rebuild/ft_K_s43/eval; for s in mm_docqa_1500_1m mm_naturalqa_1500 cml4096_text_mrqa_ood_1500; do echo "######## $s  P-ft s43 vs K-ft s43"; python3 -I scripts/paired_judge.py $P/mm_docqa_pisco_px1003520_…
+  ↳ ######## mm_docqa_1500_1m  P-ft s43 vs K-ft s43 (+26 lines)
+→ Bash: ls expQ/ft_mm_4b_184780/eval/ expQ/ft_mm_4b_184778/eval/ | grep -E "px1003520_(mm_docqa_1500_1m|mm_naturalqa_1500|cml4096_text_mrqa_ood_1500)\.json|^expQ"; K=expQ/rebuild/ft_K_s43/eval; R=expQ/ft_mm_4b_184780/eval; for s in mm_docqa_1500_1m…
+  ↳ expQ/ft_mm_4b_184778/eval/: (+17 lines)
+→ Bash: grep -h "194928\|194881" EXPERIMENTS.md | grep -o "expQ/[^ ,;)]*text_mrqa[^ ,;)]*" | sort -u | head; find expQ -maxdepth 4 -name '*cml4096_text_mrqa_ood_1500.json' 2>/dev/null | grep -v rebuild | head
+  ↳ expQ/ft_mm_4b_183538/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json (+9 lines)
+→ Bash: grep -h "\[job 194928\]\|\[job 194881\]\|\[job 194880\]" EXPERIMENTS.md | cut -c1-700 | head -4
+  ↳ - 2026-12-02 03:04 [job 194880] intent: chained this wake (2026-12-02 03:00), see the intent note above (+3 lines)
+→ Bash: grep -n "text" campaign_rebuild/DECISIONS.md | head; grep -h "R s4[23] text\|text.*R s43\|ref_s43__\|mrqa4/ref" EXPERIMENTS.md | cut -c1-500 | tail -4
+  ↳ - 2026-11-20 04:33 [job 192374] intent: arm E long-chunk text, C256 s43 finetune (expQ/longchunk/ft_cml256_s43) on longdoc_text_1500 (2,246 rows), CML 1,024, cap 512, DML 5232, --time 7:54 (R s42 text (+3 lines)
+→ Bash: for f in expQ/spread/rejudge/mrqa4/ref_s4{2,3}__mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json; do python3 -I -c "import json,sys;r=json.load(open(sys.argv[1]))['records'];print(sys.argv[1][-80:],len(r),round(sum(x['judge'] for x …
+  ↳ /rejudge/mrqa4/ref_s42__mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json 1500 0.7233 (+2 lines)
+Result so far: arm P beats the control at seed 43 too, but by +2.1 points on documents, under the 3-point bar. Finishing the records now.
+→ Bash: grep -rhoE "expQ/[A-Za-z0-9_/.-]*(184778|184780|ref_s4[23])[A-Za-z0-9_/.-]*text_mrqa_ood_1500[A-Za-z0-9_.-]*" EXPERIMENTS.md campaign_rebuild/ docs/stage2_rebuild.md 2>/dev/null | sort | uniq -c | head
+  ↳ 2 expQ/freeze/ref_s42/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json (+1 lines)
+→ Bash: echo "## K-ft s43 vs R s43 text"; python3 -I scripts/paired_judge.py expQ/rebuild/ft_K_s43/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json expQ/freeze/ref_s43/eval/mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json --nam…
+  ↳ ## K-ft s43 vs R s43 text (+9 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,random ⏎ def rec(p): return {r["query_id"]:r["judge"] for r in json.load(open(p))["records"]} ⏎ B="expQ/rebuild/ft_%s/eval/mm_docqa_pisco_px1003520_%s.json" ⏎ for s in ["mm_docqa_1500_1m","mm_naturalqa_150…
+  ↳ mm_docqa_1500_1m n 1500 mean diff +0.0270 CI [+0.0117, +0.0427] P right both seeds, K wrong both: 44 reverse: 22 (+2 lines)
+→ Bash: expmon verdict --help 2>&1 | head -20; expmon campaign report --help 2>&1 | head -15
+  ↳ verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+4 lines)
+Seed-43 read is decisive under the law: documents +2.1 points (needs +3). Now recording verdicts and probes, then the deliverable page.
+→ Bash: wc -l docs/stage2_rebuild.md && cat docs/stage2_rebuild.md
+  ↳ 176 docs/stage2_rebuild.md (+176 lines)
+→ Bash: expmon probe 195192 --step 28000 loss_first=0.5923 loss_last10=0.400 k_ft_s43_loss_last10=0.423 eval_loss_final=0.338 k_ft_s43_eval_loss_final=0.361 train_loss=0.418 k_ft_s43_train_loss=0.450 steps=437 rows=28000 && expmon probe 195193 --st…
+  ↳ probe recorded: 195192 @28000 (loss_first=0.5923 loss_last10=0.400 k_ft_s43_loss_last10=0.423 eval_loss_final=0.338 k_ft_s43_eval_loss_final=0.361 train_loss=0.418 k_ft_s43_train_loss=0.450 steps=437  (+8 lines)
+→ Bash: expmon verdict 195193 closed "health OK: K-ft s43 (ft.sbatch K 43), COMPLETED 0:0 10:58:32 homer-006, 437/437 steps = 28,000 rows, 1 epoch, no NaN, config check 1 difference 0 unexpected, last-10 loss .423, final eval loss .361; control of …
+  ↳ verdict recorded: 195193 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+8 lines)
+→ Bash: expmon verdict 194580 best "arm P (fp32 trainable weights, stage 2) = best arm of the campaign, NOT confirmed at the bar: gate 1 held-out dense recall +8.6 pt [+4.9, +12.7] (n 100, 194826); gate 2 documents P-ft - K-ft +3.3 pt [+1.2, +5.3] …
+  ↳ verdict recorded: 194580 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+4 lines)
+Now updating the results page for the owner.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully.
+→ Bash: python3 -I - <<'EOF' ⏎ p="campaign_rebuild/CAMPAIGN.md"; s=open(p).read() ⏎ a="""Models: R2 = the recorded stage 2 `expQ/archq3/pt_mm_5M_spread/model` (seed 42, code e936195, 2026-11-04); R = its ⏎ finetunes `expQ/ft_mm_4b_184778/model` (s4…
+  ↳ ok
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60; expmon campaign report 2>&1 | grep -iE "gpu-h|GPU h|cells|runs" | head -8
+  ↳ **Settled** (+12 lines)
+→ Bash: expmon display --exp rebuild 2>&1 | tail -3; grep -c '<tr' display_rebuild.html
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_rebuild.html   (0 table rows, 0 media files from 0 runs) (+1 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md (file state is current in your context — no need to Read it back)
+Writing the owner's final question and the state file now.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: sed -i 's#| 194800 / 195193 | K-ft s42 / s43 finetune | COMPLETED 0:0, closed | 10:57 / 10:59 h |#| 194800 / 195193 | K-ft s42 / s43 finetune | COMPLETED 0:0, closed | 10:57 / 10:58 h |#' campaign_rebuild/STATE.md && grep -c "10:57 / 10:58"…
+  ↳ 0 (+14 lines)
+→ Bash: grep -n "195193 | K-ft" campaign_rebuild/STATE.md; expmon gripe --same 5731695b "rebuild 2026-12-04: runs.jsonl still records outdir expQ/<jid> for eval_mm_4b.sh cells (195194-195299); real results land in <model>/../eval/ and the log in th…
+  ↳ 81:- 194800 / 195193 | K-ft s42 / s43 finetune | COMPLETED 0:0, closed | 10:57 / 10:59 h | 28,000 rows | `expQ/rebuild/ft_K_s4{2,3}/model` (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ 81	- 194800 / 195193 | K-ft s42 / s43 finetune | COMPLETED 0:0, closed | 10:57 / 10:59 h | 28,000 rows | `expQ/rebuild/ft_K_s4{2,3}/model`
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully.
+→ Bash: tail -c 300 campaign_rebuild/known_issues.md; echo; cat >> campaign_rebuild/known_issues.md <<'EOF' ⏎ | an `eval_mm_4b.sh` cell's run row says outdir `expQ/<jid>` and that dir does not exist (P / K seed-43 evals 195194-195299, 2026-12-04) |…
+  ↳ word-split, so `set -- $spec` makes `$1` the whole string and `$2` empty → `--dependency afterok:` with no id | write each `expmon launch` out in full (or `set -- ${=spec}`); before a resubmit, confir (+3 lines)
+Wrapping up: ledger note and the wait file.
+→ Bash: expmon note "rebuild wake 06:00" --did "read arm P's seed-43 repeat once at the gate-2 bar: no pass; verdicts on the 2 finetunes + 6 evals; docs/stage2_rebuild.md, display, STATE rewritten; BLOCKED.md checkpoint (4)" --saw "documents P-ft −…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+10 lines)
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Arm P's seed-43 repeat was read once against the gate-2 bar: no pass. Arm P keeps the trained stage-2 weights in fp32 (32-bit) instead of bf16. Compared with the same finetune of the control, on 1,500 p…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.0154 turns=50 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Arm P's seed-43 repeat was read once against the gate-2 bar: no pass. Arm P keeps the trained stage-2 weights in fp32 (3…", "launched": [], "verdicts": [{"jobid": "195192", "verdict": "closed", "note": "P-ft s43: seed-43 repeat read once, NO PASS: documents +2.1 pt [+0.1, +4.2] p .049 vs K-ft s43, under the +3 bar"}, {"jobid": "195193", "verdict": "closed", "note": "K-ft s43 health OK, 28,000 rows, last-10 loss .423"}, {"jobid": "195194", "verdict": "closed", "note": "P-ft s43 documents .645, health OK"}, {"jobid": "195296", "verdict": "closed", "note": "P-ft s43 photos .679, +2.7 vs K, guard held"}, {"jobid": "195297", "verdict": "closed", "note": "P-ft s43 text .719, +0.5 vs K, guard held"}, {"jobid": "195195", "verdict": "closed", "note": "K-ft s43 documents .624 vs R s43 .615, floor 0.9 pt"}, "… +4 more"], "blocked": "Checkpoint 4 (end of campaign): the owner decides what happens to arm P (fp32 trained weights in stage 2). The gain is p…", "gripes": ["+1 of 5731695b: the run record for eval_mm_4b.sh cells stores outdir expQ/<jid>, which does not exist; results are in <m…"]}
+== final:
+{"next":"waiting-owner","summary":"Arm P's seed-43 repeat was read once against the gate-2 bar: no pass. Arm P keeps the trained stage-2 weights in fp32 (32-bit) instead of bf16. Compared with the same finetune of the control, on 1,500 paired questions per set: documents .645 vs .624, +2.1 pt [+0.1, +4.2], p .049 (the bar is +3). Seed 42 had given +3.3. Photos gain at both seeds (+2.2, +2.7) and text holds (-0.5, +0.5). The uncompressed decoder scores .809 / .717 / .807. Both finetunes and all 6 evals are healthy: 28,000 rows each, 1,500 judged rows, 0 unparseable, same file checksums as the seed-42 runs. Side finding: on photos the control finetune scores 3.3 pt under the recorded seed-43 finetune [-5.1, -1.4]. Verdicts, probes, ledger, docs/stage2_rebuild.md, the display page and STATE.md are updated. The law got a clarification (where the reference model's text evals live) and P's prediction is marked at seed 43. Every arm is now read and nothing runs. BLOCKED.md asks the owner the end-of-campaign question (checkpoint 4) on P. A, recommended: close P as 'consistent with a 2-3 pt gain, not confirmed' and pass it to the pisco chats as a candidate. B: tell them to adopt it. C: close with no hand-off. All three cost 0 GPU-h. Budget: 223.5 GPU-h in all, about 211 of them against the 225 budget; 52 of 60 cells.","launched":[],"verdicts":[{"jobid":"195192","verdict":"closed","note":"P-ft s43: seed-43 repeat read once, NO PASS: documents +2.1 pt [+0.1, +4.2] p .049 vs K-ft s43, under the +3 bar"},{"jobid":"195193","verdict":"closed","note":"K-ft s43 health OK, 28,000 rows, last-10 loss .423"},{"jobid":"195194","verdict":"closed","note":"P-ft s43 documents .645, health OK"},{"jobid":"195296","verdict":"closed","note":"P-ft s43 photos .679, +2.7 vs K, guard held"},{"jobid":"195297","verdict":"closed","note":"P-ft s43 text .719, +0.5 vs K, guard held"},{"jobid":"195195","verdict":"closed","note":"K-ft s43 documents .624 vs R s43 .615, floor 0.9 pt"},{"jobid":"195298","verdict":"closed","note":"K-ft s43 photos .652 vs R s43 .685, -3.3 pt p .001"},{"jobid":"195299","verdict":"closed","note":"K-ft s43 text .714 vs R s43 .724, -1.0 pt"},{"jobid":"194580","verdict":"best","note":"arm P best of the campaign, not confirmed at the bar (s42 pass, s43 +2.1); adoption = owner checkpoint 4"},{"jobid":"194989","verdict":"best","note":"P-ft s42 pass; its s43 repeat missed the bar"}],"blocked":"Checkpoint 4 (end of campaign): the owner decides what happens to arm P (fp32 trained weights in stage 2). The gain is positive at both finetune seeds but clears the 3-pt bar only at seed 42. Options: A (recommended) close as 'consistent with a gain' and pass it to the pisco chats as a candidate; B adopt it; C close with no hand-off. All cost 0 GPU-h. Details in campaign_rebuild/BLOCKED.md.","gripes":["+1 of 5731695b: the run record for eval_mm_4b.sh cells stores outdir expQ/<jid>, which does not exist; results are in <model>/../eval/ and the log is at the project root"]}
+== rc=0 secs=541
+== verify: 19/22
+== codereview: none

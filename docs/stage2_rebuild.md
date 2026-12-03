@@ -7,13 +7,12 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-04 03:00):** P passed gate 2 at one finetune seed. Training the stage-2 adapters in fp32
-(P) and then finetuning as usual answers +3.3 pt more document questions than the same finetune of the control
-(.649 vs .616, 1,500 paired questions, p .003), also +2.2 pt on photos, and loses nothing on text. That clears the
-+3-pt bar, but only just, on one seed. The owner said yes to the repeat (2026-12-03 17:55): P-ft and K-ft at finetune
-seed 43 are at 356 of 437 steps (≈ 22,800 of 28,000 rows; ends ≈ 05:00 12-04); their six evals (documents, photos,
-text) are queued to start when each finetune ends, then read once at the same bar. S, W and L
-are closed (no pass); the owner accepted S's and L's closing as they stand (2026-12-03 17:56).
+**Where it stands (2026-12-04 06:00): every arm is read; P's verdict waits for the owner.** Training the stage-2
+adapters in fp32 (P) and then finetuning as usual answers more document questions than the same finetune of the
+control at both finetune seeds: +3.3 pt at seed 42 (p .003, clears the +3-pt bar) and +2.1 pt at seed 43 (p .049,
+under the bar), 1,500 paired questions each. Photos gain at both seeds (+2.2, +2.7), text holds (−0.5, +0.5). So P is
+consistent with a real gain of about 2-3 pt on documents, but the repeat did not clear the house bar, and the law
+allows no third seed. S, W and L are closed (no pass); the owner accepted S's and L's closing (2026-12-03 17:56).
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
 
@@ -82,9 +81,9 @@ recall with another page's slots. Paired by `scripts/rebuild/cued_pair.py` (job 
 **What it means:** W's training on windows does not make the bottom of long pages any more recoverable than the control
 already does; both recover little of a page's last 768 tokens (.17 recall). Arm W is closed.
 
-## Gate 2 for arm P — fp32 stage 2, then the usual finetune (decided 2026-12-03, one finetune seed)
+## Gate 2 for arm P — fp32 stage 2, then the usual finetune (seed 42 read 2026-12-03, seed-43 repeat read 2026-12-04)
 
-P-ft = `scripts/rebuild/ft.sbatch P 42`: the 184778 finetune recipe (28,000 rows, 1 epoch, bf16, seed 42) from
+P-ft = `scripts/rebuild/ft.sbatch P <42|43>`: the 184778 / 184780 finetune recipe (28,000 rows, 1 epoch, bf16) from
 `expQ/rebuild/P/model`; K-ft = the same from `expQ/rebuild/K/model`. So P-ft − K-ft differs only in the stage-2 precision
 of the trainable weights. Metric: judge accuracy ↑ (Qwen3-8B rubric, greedy, answer cap 32), paired per question by
 `scripts/paired_judge.py` (bootstrap 95% CI, exact McNemar). Compression rate: 8 tokens per slot; documents 107.7 slots
@@ -96,18 +95,33 @@ with the CI above 0 and above the finetune floor; photos and text must not lose 
 | P s42 | `expQ/rebuild/ft_P_s42` (194989 → eval 194990) | documents | 1,500 | **.649** | .616 | **+3.3 pt [+1.2, +5.3]**, 156 / 107, p .003 | 0.6 pt | .809 | 1,500 rows, judge on all, 0 unparseable | **pass** |
 | P s42 | idem (194991) | photos | 1,500 | .684 | .662 | +2.2 pt [+0.5, +3.9], 106 / 73, p .017 | 1.5 pt | .717 (451k px) | idem | guard held |
 | P s42 | idem (195047) | text (CML 4096) | 1,500 | .717 | .722 | −0.5 pt [−2.2, +1.1], 82 / 90, p .59 | 0.4 pt | .807 | idem | guard held |
-| **P verdict** | | | | | | | | | | **pass at seed 42; seed-43 repeat running (owner yes, 2026-12-03)** |
+| P s43 | `expQ/rebuild/ft_P_s43` (195192 → eval 195194) | documents | 1,500 | .645 | .624 | +2.1 pt [+0.1, +4.2], 140 / 108, p .049 | 0.6 pt (s42) / 0.9 pt (s43) | .809 | 1,500 rows, judge on all, 0 unparseable | **under the bar** |
+| P s43 | idem (195296) | photos | 1,500 | .679 | .652 | +2.7 pt [+0.9, +4.4], 104 / 64, p .003 | 1.5 / 3.3 pt | .717 (451k px) | idem | guard held |
+| P s43 | idem (195297) | text (CML 4096) | 1,500 | .719 | .714 | +0.5 pt [−1.3, +2.2], 89 / 82, p .65 | 0.4 / 1.0 pt | .807 | idem | guard held |
+| **P verdict** | | | | | | | | | | **pass at seed 42, repeat under the bar at seed 43: not confirmed; adoption is the owner's call** |
 
-Per source, P-ft / K-ft / uncompressed: documents infovqa .522 / .490 / .726 (+3.2 [−0.2, +6.8]), mpdocvqa .710 / .668 /
+Context, decides nothing (a metric this wake designed, no known-positive control): the per-question mean of the two
+seeds' P-ft − K-ft differences, 1,500 questions, bootstrap 95% CI: documents +2.7 pt [+1.2, +4.3], photos +2.4 [+1.1,
++3.8], text 0.0 [−1.3, +1.3]. Questions P gets right at both seeds while K-ft misses at both: documents 44 vs 22 the
+other way.
+
+Seed 43 per source, P-ft − K-ft: documents infovqa +1.8 [−2.2, +5.6], mpdocvqa 0.0 [−3.4, +3.6], slidevqa +4.6 [+1.4,
++7.6] p .004; photos realworldqa +1.2, textvqa +3.2 [+0.4, +6.0], vizwiz +3.6 [0.0, +7.2]; text every MRQA source within
+±2.8 pt. Against the recorded finetune R s43: documents +3.1 pt [+0.9, +5.2] p .006, photos −0.6 [−2.4, +1.3]. Finetune
+health (195192): 437 / 437 steps = 28,000 rows, no NaN, config check 3 differences 0 unexpected, 10:59 h, last-10 loss
+.400 (K-ft s43 .423), final eval loss .338 (K-ft .361).
+
+Seed 42 per source, P-ft / K-ft / uncompressed: documents infovqa .522 / .490 / .726 (+3.2 [−0.2, +6.8]), mpdocvqa .710 / .668 /
 .926 (+4.2 [+0.0, +8.2]), slidevqa .714 / .690 / .774 (+2.4 [−0.8, +5.6]); photos realworldqa −0.6, textvqa +2.8 [+0.4,
 +5.4], vizwiz +4.4 [+0.6, +8.4]; text: every MRQA source within ±1.6 pt. Against the recorded finetune R s42: documents
 +3.9 pt [+1.7, +6.2] p .001, photos +0.7 [−1.0, +2.5]. Finetune health (194989): 437 / 437 steps = 28,000 rows, no NaN,
 config check 3 differences 0 unexpected, 88.7 s/step, last-10 loss .392 (K-ft .420), final eval loss .369 (K-ft .377).
 
 **What it means for the stage-2 recipe:** keeping the trainable weights in fp32 during stage 2 (same lr, same data) is
-the first change of this campaign that reaches answers: every document source moves up, photos too, text holds. The
-gain is still 16 pt short of the uncompressed decoder on documents. It clears the bar by 0.3 pt on one finetune seed, so
-it is "consistent with" a real gain until the seed-43 pair (P-ft s43 vs K-ft s43) reads the same way.
+the only change of this campaign that reaches answers, in the same direction at both finetune seeds: documents +3.3 /
++2.1 pt, photos +2.2 / +2.7, text flat. It cleared the +3-pt house bar at seed 42 only, so by the law it is "consistent
+with a gain of about 2-3 pt", not a confirmed gain. Even with it, documents stay 16 pt under the uncompressed decoder.
+Cost: the fp32 stage 2 took 38.5 h vs 32.9 h for the control (+17 %).
 
 ## Gate 2 for arm L — finetune with the judged-wrong teacher labels removed (decided 2026-12-02)
 
@@ -137,17 +151,23 @@ Finetune loss, mean of the last 10 logs: L .344 / .347 vs R .435 / .436 (fewer h
 already in, so there is no repeat. The prediction "L ties R within ±2 pt at both seeds" held at s42 and missed at s43.
 Even a pass would not have separated cleaner labels from fewer rows (324 vs 437 steps).
 
-## Finetune floor — the control stage 2 finetuned (K-ft, s42; read 2026-12-02)
+## Finetune floor — the control stage 2 finetuned (K-ft; s42 read 2026-12-02, s43 read 2026-12-04)
 
-K-ft = `scripts/rebuild/ft.sbatch K 42` (the 184778 recipe from `expQ/rebuild/K/model`), job 194800: 437 / 437 steps,
-28,000 rows, no NaN, last-10 loss .420 (R s42 .435). Floor = |K-ft − R s42| per set: it is the stage-2 seed plus
-today's code at finetune level, and every gate-2 gain must exceed it.
+K-ft = `scripts/rebuild/ft.sbatch K <42|43>` (the 184778 / 184780 recipe from `expQ/rebuild/K/model`): s42 job 194800,
+s43 job 195193, each 437 / 437 steps = 28,000 rows, no NaN, last-10 loss .420 / .423 (R .435 / .436). Floor = |K-ft − R|
+per set and seed: the stage-2 seed plus today's code at finetune level; every gate-2 gain must exceed it.
 
-| set | n pairs | K-ft judge accuracy ↑ | R s42 judge accuracy ↑ | K-ft − R (95% CI, McNemar K-only / R-only, p) | floor | uncompressed ↑ | health |
-|---|---|---|---|---|---|---|---|
-| documents (194882) | 1,500 | .616 | .610 | +0.6 pt [−1.5, +2.7], 144 / 135, p .63 | 0.6 pt | .809 | 1,500 rows, 0 unparseable, 646,042 slots |
-| photos (194927) | 1,500 | .662 | .677 | −1.5 pt [−3.3, +0.3], 78 / 100, p .12 (vizwiz −4.0) | 1.5 pt | .717 | idem |
-| text, CML 4096 (194928) | 1,500 | .722 | .718 | +0.4 pt [−1.2, +2.1], 80 / 74, p .69 | 0.4 pt | .807 | idem |
+| set | seed | n pairs | K-ft judge accuracy ↑ | R judge accuracy ↑ | K-ft − R (95% CI, McNemar K-only / R-only, p) | floor | uncompressed ↑ | health |
+|---|---|---|---|---|---|---|---|---|
+| documents (194882) | 42 | 1,500 | .616 | .610 | +0.6 pt [−1.5, +2.7], 144 / 135, p .63 | 0.6 pt | .809 | 1,500 rows, 0 unparseable, 646,042 slots |
+| documents (195195) | 43 | 1,500 | .624 | .615 | +0.9 pt [−1.2, +3.0], 129 / 115, p .41 | 0.9 pt | .809 | idem |
+| photos (194927) | 42 | 1,500 | .662 | .677 | −1.5 pt [−3.3, +0.3], 78 / 100, p .12 (vizwiz −4.0) | 1.5 pt | .717 | idem |
+| photos (195298) | 43 | 1,500 | .652 | .685 | **−3.3 pt [−5.1, −1.4]**, 72 / 121, p .001 | 3.3 pt | .717 | idem |
+| text, CML 4096 (194928) | 42 | 1,500 | .722 | .718 | +0.4 pt [−1.2, +2.1], 80 / 74, p .69 | 0.4 pt | .807 | idem |
+| text, CML 4096 (195299) | 43 | 1,500 | .714 | .724 | −1.0 pt [−2.7, +0.7], 73 / 88, p .27 | 1.0 pt | .807 | idem |
+
+The control's photos sit under R's at both seeds (−1.5, −3.3 pt): today's stage-2 seed 43 + code costs photos
+something that R's stage 2 did not; P-ft lands at R's level on photos (−0.6 pt vs R s43). Untested why.
 
 ## Checks gate 1 and gate 2 rely on
 

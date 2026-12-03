@@ -24,7 +24,8 @@ documents `eval_data/mm_docqa_1500_1m`, photos `eval_data/mm_naturalqa_1500`, te
 (`CML=4096`), PX=1003520. Compression rate everywhere: 8 tokens per slot, ≈ 108 slots per document page (646,042 / 1,500
 questions / 4 pages). Uncompressed decoder on the same questions: recorded files in `expQ/base_qwen35_4b/eval/`.
 Models: R2 = the recorded stage 2 `expQ/archq3/pt_mm_5M_spread/model` (seed 42, code e936195, 2026-11-04); R = its
-finetunes `expQ/ft_mm_4b_184778/model` (s42) / `expQ/ft_mm_4b_184780/model` (s43).
+finetunes `expQ/ft_mm_4b_184778/model` (s42) / `expQ/ft_mm_4b_184780/model` (s43); R's documents / photos evals sit in
+their `eval/`, R's text evals in `expQ/freeze/ref_s4{2,3}/eval/` (R s43 text .724).
 
 ## Arms — what varies, what is held constant
 Stage-2 recipe = the recorded overrides of `expQ/archq3/pt_mm_5M_spread/.hydra/overrides.yaml`, exactly: start
@@ -229,7 +230,8 @@ at both seeds (prior null).
 194826 / 194828). W — WRONG on both halves (plain recall −4.0 pt on dense100, beyond the 1.7 floor, job 194827;
 bottom-window content gain W − K −0.6 pt, job 194801). P — WRONG at gate 1 (+8.6 pt held-out dense, +5.9 dense100,
 +1.5 eval pages) and at gate 2 (marked 2026-12-03: P-ft − K-ft documents +3.3 pt [+1.2, +5.3] p .003, photos +2.2,
-text −0.5; job 194990 / 194991 / 195047, finetune seed 42 only). L — held at s42 (+0.9), missed at s43 (+2.4).
+text −0.5; job 194990 / 194991 / 195047, finetune seed 42; marked 2026-12-04, seed 43: documents +2.1 [+0.1, +4.2]
+p .049, photos +2.7, text +0.5; job 195194 / 195296 / 195297 — above the 0.9-pt floor, under the 3-pt bar). L — held at s42 (+0.9), missed at s43 (+2.4).
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp rebuild` / `expmon sweep --exp rebuild`; never raw sbatch (enforced).
