@@ -155,7 +155,9 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   passes → ≈ 225. Cells: ≤ 60. Over either: BLOCKED.md.
 - **Owner checkpoints:** (1) W or P passes gate 1 → their gate-2 finetunes (≈ 14 GPU-h each) are outside the 225:
   ONE question. **Answered for P (REQUEST 2026-12-02 21:08, "yes" to option A): P's finetune s42 + its 3 evals, ≈ 12.7
-  GPU-h, nothing more; W closed, so no other checkpoint-1 spend exists.** (2) A PROMISING gate 2 → the seed-43 repeat, ONE question. (3) P's smoke projects stage 2 over 40 GPU-h → ONE
+  GPU-h, nothing more; W closed, so no other checkpoint-1 spend exists.** (2) A PROMISING gate 2 → the seed-43 repeat, ONE question. A gate-2 PASS on one finetune seed (P, read 2026-12-03) is
+  not a conclusion (hard rule 4): its seed-43 pair (change-ft s43 vs K-ft s43 + 6 evals, ≈ 24 GPU-h) is the same ONE
+  question, and the adopt hand-off to the pisco chats waits for that answer. (3) P's smoke projects stage 2 over 40 GPU-h → ONE
   question before its full run. (4) The end: the verdicts as ONE question.
 - at most CAMP_MAX_TRAIN (6) trainings in flight; at most CAMP_MAX_SUBMIT_PER_WAKE (4) new submissions per wake.
 - Trainings: 1 A100, `-p gpu` (the owner's shared 8-GPU cap; `--requeue`, resumable), after `gpucap land a100 1`;
@@ -219,7 +221,8 @@ at both seeds (prior null).
 **Marked 2026-12-02 (gate 1 / gate 2 read):** S — WRONG (held-out dense +2.3 pt [−2.5, +6.9], eval pages +1.6; job
 194826 / 194828). W — WRONG on both halves (plain recall −4.0 pt on dense100, beyond the 1.7 floor, job 194827;
 bottom-window content gain W − K −0.6 pt, job 194801). P — WRONG at gate 1 (+8.6 pt held-out dense, +5.9 dense100,
-+1.5 eval pages; gate 2 not read). L — held at s42 (+0.9), missed at s43 (+2.4).
++1.5 eval pages) and at gate 2 (marked 2026-12-03: P-ft − K-ft documents +3.3 pt [+1.2, +5.3] p .003, photos +2.2,
+text −0.5; job 194990 / 194991 / 195047, finetune seed 42 only). L — held at s42 (+0.9), missed at s43 (+2.4).
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp rebuild` / `expmon sweep --exp rebuild`; never raw sbatch (enforced).

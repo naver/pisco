@@ -1,7 +1,7 @@
-# Campaign report — rebuild (2026-12-02 22:33)
+# Campaign report — rebuild (2026-12-03 09:33)
 Successor of campaign 'slotcheck' (report `campaign_slotcheck/REPORT.md`, brief `campaign_slotcheck/SUCCESSOR.md`, findings `docs/slot_checks.md`). **Question (owner, 2026-11-25 18:40 / 18:54 / ~19:25, hand-offs 4c0b26 + d30825):** rebuild stage 2 so the image slots keep the page's words. Owner's words: "A — a new campaign, stage 2 with a larger
-window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 340 ticks · 21 wakes (0 rc≠0) · 187.9 GPU-h over 44 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 114.6 h of its 169.5 h window (67%) — with work outstanding, that is the main operational fact.
+window 2026-11-25 → 2026-12-03 (until 2027-02-23) · 362 ticks · 22 wakes (0 rc≠0) · 199.4 GPU-h over 44 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+⚠ The campaign idled 114.6 h of its 180.5 h window (63%) — with work outstanding, that is the main operational fact.
 
 ## Where this leaves the question
 **Settled**
@@ -14,10 +14,10 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 340 ticks · 21 wakes (0 
 - … 34 more
 
 **Open, and running**
-- ft.sbatch — job 194989 RUNNING 24:30
-- PX=1003520 — job 194990 PENDING 0:00
-- PX=1003520 — job 194991 PENDING 0:00
-- CML=4096 PX=1003520 — job 195047 PENDING 0:00
+- ft.sbatch — job 194989 COMPLETED, no verdict
+- PX=1003520 — job 194990 COMPLETED, no verdict
+- kind=eval_mm mode=pisco ckpt=ft_P_s42 data=mm_naturalqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 PX=1003520 — job 194991 COMPLETED, no verdict
+- kind=eval_mm mode=pisco ckpt=ft_P_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=4096 PX=1003520 — job 195047 COMPLETED, no verdict
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -52,7 +52,7 @@ window 2026-11-25 → 2026-12-02 (until 2027-02-23) · 340 ticks · 21 wakes (0 
 - health OK: K-ft s42 documents mm_docqa_1500_1m PX 1003520, 1,500 rows, judge on all, 0 unparseable, no exceeds error, mems 646,042; judge .616 vs R s42 .610: K-ft - R +0.6 pt [-1.5, +2.7], McNemar 144 / 135 p .63 (n 1,500 paired) = finetune floor .6 pt on documents (job 194882, closed)
 
 ## What went wrong
-- The campaign idled 114.6 h of its 169.5 h window (67%) — with work outstanding, that is the main operational fact.
+- The campaign idled 114.6 h of its 180.5 h window (63%) — with work outstanding, that is the main operational fact.
 - Alert raised: expmon daemon not running (the tick resubmits it; if this pe|2026-11-27.
 - 1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 193554.
 

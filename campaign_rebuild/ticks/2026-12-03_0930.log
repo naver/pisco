@@ -1,0 +1,129 @@
+== campaign rebuild wake 2026-12-03_0930  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796257802 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=29.9 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=6 daemon=1 disk_gb=5721 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:194990,194991,195047_max_16h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/hook.log
+== wait condition met: job:194990,194991,195047 (ended)   (NEXT was: wake-when job:194990,194991,195047 max 16h)
+== session e0379107-fd94-42f6-bcba-b702ebeb6b09  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/rebuild/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/e0379107-fd94-42f6-bcba-b702ebeb6b09/tool-results/bsfbnyzs6.txt
+  ↳ 1	# Wake brief — campaign rebuild — 2026-12-03_0930   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+132 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; wc -l CAMPAIGN.md STATE.md known_issues.md; cat STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon status 2>&1 | head; sacct -j 194989,194990,194991,195047 --format=JobID,JobName%20,State,ExitCode,Elapsed,Start,End,NodeList -X
+  ↳ 270 CAMPAIGN.md (+122 lines)
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; cat CAMPAIGN.md
+  ↳ # CAMPAIGN rebuild — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+269 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; cat known_issues.md | cut -c1-400
+  ↳ # Known issues — campaign rebuild   (symptom → verdict → action; check here BEFORE diagnosing) (+61 lines)
+Status: all three of arm P's finetune evals finished overnight; I'm checking their health and then reading gate 2 (P's finetune vs the control finetune).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/rebuild/ft_P_s42/ expQ/rebuild/ft_P_s42/eval/ expQ/rebuild/ft_K_s42/eval/; ls expQ/rebuild/ft_P_s42/model | head -30
+  ↳ expQ/rebuild/ft_K_s42/eval/: (+37 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/rebuild/ft_K_s42/model; L=expQ/rebuild/ft_194989.out; ls -la $L; grep -c "'loss'" $L; grep -o "{'loss': [^}]*}" $L | tail -12; grep -iE "nan|error|Traceback|config_check|train_runtime|exceed" $…
+  ↳ chat_template.jinja (+32 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for L in expQ/rebuild/ft_194989.out expQ/rebuild/ft_194800.out; do echo "== $L"; grep -o "{'loss': '[0-9.]*'" $L | grep -o "[0-9.]*'$" | tr -d "'" | awk '{a[NR]=$1} END{n=NR; s=0; for(i=n-9;i<=n;i++) s…
+  ↳ == expQ/rebuild/ft_194989.out (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py scripts/rebuild/ft.sbatch | awk '{print…
+  ↳ b3d1cda1 eval_mm_4b.sh (+68 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ import json,glob ⏎ for d in ["expQ/rebuild/ft_P_s42/eval","expQ/rebuild/ft_K_s42/eval"]: ⏎     for f in sorted(glob.glob(d+"/*.json")): ⏎         J=json.load(open(f)); R=J["recor…
+  ↳ ft_P_s42 cml4096_text_mrqa_ood_1500.json rows 1500 judged 1500 mean judge 0.7167 px 1003520 keys ['summary', 'records'] (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -oiE ".{80}exceed.{60}" expQ/rebuild/ft_P_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json | head -3; grep -ciE "exceed" expQ/rebuild/ft_K_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m…
+  ↳ 3 (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -oiE ".{0,40}exceed.{0,40}" expQ/rebuild/ft_P_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json | head -3; P=expQ/rebuild/ft_P_s42/eval; K=expQ/rebuild/ft_K_s42/eval; for s in mm_docqa_1500_…
+  ↳ he percentage of men in 20-29 age group exceeding best weight by 20% or more?", (+29 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/base_qwen35_4b/eval/ | head -30; grep -n "base_qwen35_4b\|uncompressed" docs/stage2_rebuild.md | head -20; wc -l docs/stage2_rebuild.md
+  ↳ mm_docqa_base.json (+33 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ 1	# Stage-2 rebuild — results (campaign rebuild) (+148 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/base_qwen35_4b/eval/ | grep -E "1500_1m.json|naturalqa_1500.json|mrqa_ood_1500.json" | grep -vE "xd|lim|retr"
+  ↳ mm_docqa_base_mm_naturalqa_1500.json (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; B=expQ/base_qwen35_4b/eval; P=expQ/rebuild/ft_P_s42/eval; R=expQ/ft_mm_4b_184778/eval; ls $R 2>/dev/null | head; for pair in "mm_docqa_1500_1m:mm_docqa_base_px1003520_mm_docqa_1500_1m" "mm_naturalqa_15…
+  ↳ mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json (+22 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; P=expQ/rebuild/ft_P_s42/eval; R=expQ/ft_mm_4b_184778/eval; for s in mm_docqa_1500_1m mm_naturalqa_1500; do python3 -I scripts/paired_judge.py $P/mm_docqa_pisco_px1003520_$s.json $R/mm_docqa_pisco_px100…
+  ↳ source             n    P-ft    Rs42     diff      SE            95% CI  A-only  B-only    p McN (+6 lines)
+Gate 2 result: arm P (fp32 trainable weights in stage 2) passes — documents +3.3 pt over the control finetune. Now recording probes, verdicts and the results doc.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict --help 2>&1 | head -20; expmon probe --help 2>&1 | head -12
+  ↳ verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon probe 194989 --step 28000 loss_last10=0.392 k_ft_loss_last10=0.420 steps=437 rows=28000 eval_loss_final=0.369 k_ft_eval_loss_final=0.377 train_loss=0.412 k_ft_train_loss=0.447 s_per_step=88.9…
+  ↳ probe recorded: 194989 @28000 (loss_last10=0.392 k_ft_loss_last10=0.420 steps=437 rows=28000 eval_loss_final=0.369 k_ft_eval_loss_final=0.377 train_loss=0.412 k_ft_train_loss=0.447 s_per_step=88.9)    (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon probe 194989 --step 28000 s_per_step=88.7 2>&1 | tail -1 ⏎ expmon verdict 194989 best "provisional (one finetune seed): arm P gate 2 PASS. Health OK: COMPLETED 0:0 10:47:58 homer-009, 437/437…
+  ↳ probe recorded: 194989 @28000 (s_per_step=88.7)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "rebuild GATE 2 for P read 2026-12-03 (P-ft s42 194989 vs K-ft s42 194800, evals 194990/194991/195047 vs 194882/194927/194928, n 1,500 paired Q each, md5s equal): documents .649 vs .616 = +…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,80p scripts/rebuild/ft.sbatch | grep -nE "SEED|seed|ARM|184780|184778|case|torch_dtype|STEPS" | head -30
+  ↳ 12:# Campaign rebuild, finetunes (campaign_rebuild/CAMPAIGN.md): the recipe of R = ft_mm_4b_184778 (seed 42) / (+22 lines)
+Now updating the results doc (`docs/stage2_rebuild.md`) with the gate-2 table for arm P.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/stage2_rebuild.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon display --exp rebuild 2>&1 | tail -3; grep -c '<tr' display_rebuild.html
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_rebuild.html   (0 table rows, 0 media files from 0 runs) (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; git log --oneline -- campaign_rebuild/BLOCKED.md | head -3; h=$(git log --format=%h -1 --diff-filter=A -- campaign_rebuild/BLOCKED.md); git show $(git log --format=%h -2 -- campaign_rebuild/BLOCKED.md …
+  ↳ d423284 campaign rebuild: wake 2026-12-02_2130 (rc=0, gate,request) (+37 lines)
+Writing the owner question (`BLOCKED.md`) for the seed-43 repeat.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_rebuild; tail -c 300 known_issues.md; echo; cat >> known_issues.md <<'EOF' ⏎ | the eval health check "no `exceeds` error" greps a result JSON and finds matches (P-ft documents 194990: 3, 2026-1…
+  ↳ ts are loaded into bf16 tensors and read exactly like K; its finetune is forced to bf16 by `ft.sbatch` (`ARM == P` adds `torch_dtype=bfloat16 frozen_base_dtype=null`) | no action; a P-vs-K difference  (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40; git status --short pisco/ scripts/; git rev-parse --short HEAD
+  ↳ **Settled** (+11 lines)
+Writing the new `STATE.md`.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search paired probe 2>&1 | head -10; expmon gripe --open --search "copy by hand" 2>&1 | head -5
+  ↳ == 17 open report(s) matching 'paired probe', every machine, newest first == (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same af99bb93 "rebuild gate 2 for P (2026-12-03): 3 sets x paired_judge.py run by hand, then 14 numbers per cell (diff, CI, McNemar counts, p, base, R) retyped into expmon probe + verdic…
+  ↳ logged as a +1 of af99bb93 (entry 11d8d2b9) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "did: rebuild wake 2026-12-03 09:30: gate 2 for P read -> PASS at finetune s42 (documents +3.3 pt [+1.2, +5.3] p .003; photos +2.2, text -0.5 held); verdicts best 194989 / 194580, closed 19…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+Arm P passed the final answer test once: fp32 training in stage 2 gives +3.3 points on document questions. The campaign's rules say one seed is not enough to call it a result, so I'm asking you whether to run a second seed (about 24 GPU-hours).
+
+Arm P is the stage-2 pretraining on page images with the trainable weights kept in fp32 instead of bf16, same learning rate. Its finetune was tested against the same finetune of the control (arm K), seed 42.
+
+## Result (judge accuracy, higher is better; 1,500 paired questions per set)
+
+| set | P finetune | control finetune | P − control (95% CI, p) | uncompressed decoder | outcome |
+|---|---|---|---|---|---|
+| documents | .649 | .616 | **+3.3 pt [+1.2, +5.3]**, p .003 | .809 | passes (bar: +3 pt) |
+| photos | .684 | .662 | +2.2 pt [+0.5, +3.9], p .017 | .717 | no loss |
+| text | .717 | .722 | −0.5 pt [−2.2, +1.1], p .59 | .807 | no loss |
+
+- Compression is 8 tokens per slot, about 108 slots per document page.
+- All three document sources improved: infovqa +3.2, mpdocvqa +4.2, slidevqa +2.4.
+- The gain clears the bar by only 0.3 pt, on one seed.
+- The finetune finished all 28,000 rows (one pass over the data) with no NaN. Each eval file has 1,500 judged rows, 0 unparseable.
+- The other three arms stay closed with no pass: more page transcription, random-window targets, and dropping the judged-wrong labels.
+
+## What I did
+- Recorded the verdicts.
+- Added the gate-2 table to `docs/stage2_rebuild.md` and refreshed the results page.
+- Wrote two questions in `campaign_rebuild/BLOCKED.md`.
+- Launched nothing. Nothing is running.
+
+The campaign rule says a passing arm goes to the other pisco chats as "adopt this recipe". I held that until you decide on the repeat.
+
+Budget: 199.4 GPU-hours spent. About 12.5 of that was arm P's test, which you approved outside the 225-hour budget, so about 38 hours remain inside it. 44 of 60 job slots are used.
+
+## Your decision
+1. **Repeat arm P at seed 43?** (`expmon answer 27287b "…"`)
+   - **A (my recommendation, about 24 GPU-hours, half a day):** finetune both P and the control at seed 43, then run the 6 evals.
+   - B (about 12 GPU-hours): P alone at seed 43, compared with the older recorded seed-43 finetune. Cheaper, but it compares across two different stage-2 runs.
+   - C (0 hours): no repeat. Hand P off now as "passed at one seed".
+2. **Keep two closed arms closed, with no new runs (0 GPU-hours)?** (`expmon answer 52133e "…"`) My recommendation is yes, for both:
+   - The more-transcription arm: its stage-2 loss ended slightly below the allowed range, which the rules treat as a health miss. I think its extra transcription explains that.
+   - The cleaned-labels arm: keep the "no pass" label.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Gate 2 for arm P (fp32 trainable weights in stage 2) read: PASS at finetune seed 42. P-ft vs K-ft judge accuracy on 1,500 paired questions per set: documents .649 vs .616, +3.3 pt [+1.2, +5.3], p .003 (…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5197 turns=40 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Gate 2 for arm P (fp32 trainable weights in stage 2) read: PASS at finetune seed 42. P-ft vs K-ft judge accuracy on 1,50…", "launched": [], "verdicts": [{"jobid": "194989", "verdict": "best", "note": "provisional (one finetune seed): arm P gate 2 PASS; documents +3.3 pt [+1.2, +5.3] p .003, guards held; 28,000 rows, no …"}, {"jobid": "194580", "verdict": "best", "note": "arm P stage 2 (fp32 trainable weights): gate 2 pass at finetune s42 via 194989; provisional until the seed-43 repeat"}, {"jobid": "194990", "verdict": "closed", "note": "health OK; P-ft documents .649 vs K-ft .616, +3.3 pt [+1.2, +5.3] p .003, n 1,500"}, {"jobid": "194991", "verdict": "closed", "note": "health OK; P-ft photos .684 vs .662, +2.2 pt [+0.5, +3.9] p .017; guard held"}, {"jobid": "195047", "verdict": "closed", "note": "health OK; P-ft text .717 vs .722, -0.5 pt [-2.2, +1.1] p .59; guard held"}], "blocked": "Owner questions in BLOCKED.md. 27287b: run arm P's seed-43 repeat (P-ft s43 + K-ft s43 + 6 evals, ≈ 24 GPU-h, fits in th…", "gripes": ["+1 of af99bb93: gate-2 paired_judge results run by hand and retyped into probe / verdict / note / docs / STATE; suggest …"]}
+== final:
+{"next":"waiting-owner","summary":"Gate 2 for arm P (fp32 trainable weights in stage 2) read: PASS at finetune seed 42. P-ft vs K-ft judge accuracy on 1,500 paired questions per set: documents .649 vs .616, +3.3 pt [+1.2, +5.3], p .003 (bar +3, CI above the .6 floor). Photos +2.2 pt [+0.5, +3.9]; text −0.5 pt [−2.2, +1.1]; both guards held. Uncompressed decoder .809 / .717 / .807. Health OK: finetune 437/437 steps = 28,000 rows, no NaN, last-10 loss .392 vs .420; eval files 1,500 judged rows, 0 unparseable, md5s equal to K-ft's. Verdicts: best on 194989 and 194580, closed on 194990 / 194991 / 195047. Rewrote docs/stage2_rebuild.md with the gate-2 table and refreshed the display. CAMPAIGN.md: marked P's prediction wrong at gate 2 and clarified that a one-seed pass gets the same ONE repeat question, with the adopt hand-off held until the answer. Added one known_issues row (an 'exceeds' grep on the result JSON matches question text). Nothing launched, nothing running. 199.4 GPU-h, 44 of 60 cells. BLOCKED.md asks two questions: 27287b, seed-43 repeat (A ≈ 24 GPU-h, recommended); 52133e, accept the S and L rulings (0 GPU-h, recommended).","launched":[],"verdicts":[{"jobid":"194989","verdict":"best","note":"provisional (one finetune seed): arm P gate 2 PASS; documents +3.3 pt [+1.2, +5.3] p .003, guards held; 28,000 rows, no NaN, last-10 loss .392"},{"jobid":"194580","verdict":"best","note":"arm P stage 2 (fp32 trainable weights): gate 2 pass at finetune s42 via 194989; provisional until the seed-43 repeat"},{"jobid":"194990","verdict":"closed","note":"health OK; P-ft documents .649 vs K-ft .616, +3.3 pt [+1.2, +5.3] p .003, n 1,500"},{"jobid":"194991","verdict":"closed","note":"health OK; P-ft photos .684 vs .662, +2.2 pt [+0.5, +3.9] p .017; guard held"},{"jobid":"195047","verdict":"closed","note":"health OK; P-ft text .717 vs .722, -0.5 pt [-2.2, +1.1] p .59; guard held"}],"blocked":"Owner questions in BLOCKED.md. 27287b: run arm P's seed-43 repeat (P-ft s43 + K-ft s43 + 6 evals, ≈ 24 GPU-h, fits in the ≈ 38 left inside the 225; recommended A) before handing off the recipe. 52133e: accept S's low-side stage-2 loss and L's 'not PROMISING' label as they stand (0 GPU-h, recommended).","gripes":["+1 of af99bb93: gate-2 paired_judge results run by hand and retyped into probe / verdict / note / docs / STATE; suggest 'expmon paired A.json B.json --probe <jid>'"]}
+== rc=0 secs=461
+== verify: 10/16
+== codereview: none
