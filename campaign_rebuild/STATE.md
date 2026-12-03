@@ -1,11 +1,6 @@
 # STATE — campaign rebuild   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-03 18:00 (woken by the owner: REQUEST 17:55 / 17:56, "yes" to both BLOCKED.md questions). Executed
-both: (1) arm P's seed-43 repeat started — P-ft s43 and K-ft s43 finetunes RUNNING since 18:03, their documents evals
-chained afterok (4 of 8 cells; the per-wake cap is 4, the photos + text evals go in next wake); (2) S and L closed as
-they stand, verdicts on 194578 / 194795 / 194796 re-recorded with the ruling. REQUEST and BLOCKED.md deleted (both
-answered). CAMPAIGN.md: checkpoint (2) answered for P, checkpoint (4) S / L ruled early. `docs/stage2_rebuild.md`
-status lines rewritten; display refreshed (49 rows). No code written; HEAD 90462bb, `git status pisco/ scripts/` clean.
+Last wake: 2026-12-04 02:30 (bookkeeping, light model: nothing changed, finetunes 195192/195193 at 8:27 of ~11 h, no alert). Photos + text evals of both (4 cells) still to submit: needs the pinned model, so NEXT = wake-in 1. Previous wake: 2026-12-03 18:00 (owner REQUEST: P seed-43 repeat started; S, L closed).
 
 ## TL;DR — where this leaves the question (readable as an email)
 **Settled**
