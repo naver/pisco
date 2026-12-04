@@ -7,12 +7,14 @@ Arms: K = control (today's recipe, seed 43), S = larger share of page transcript
 of a random window of long pages, P = fp32 trainable weights (lr 3e-5 held), L = finetune with the judged-wrong teacher
 labels removed. R2 = the recorded stage 2 every arm starts from; R = its recorded finetunes (s42 / s43).
 
-**Where it stands (2026-12-04 06:00): every arm is read; P's verdict waits for the owner.** Training the stage-2
+**Final (2026-12-04, campaign closed): no arm is adopted; one is passed on as a candidate.** Training the stage-2
 adapters in fp32 (P) and then finetuning as usual answers more document questions than the same finetune of the
 control at both finetune seeds: +3.3 pt at seed 42 (p .003, clears the +3-pt bar) and +2.1 pt at seed 43 (p .049,
-under the bar), 1,500 paired questions each. Photos gain at both seeds (+2.2, +2.7), text holds (−0.5, +0.5). So P is
-consistent with a real gain of about 2-3 pt on documents, but the repeat did not clear the house bar, and the law
-allows no third seed. S, W and L are closed (no pass); the owner accepted S's and L's closing (2026-12-03 17:56).
+under the bar), 1,500 paired questions each. Text holds (−0.5, +0.5). Photos gain over the control (+2.2, +2.7), but
+against the recorded finetunes R only +0.7 / −0.6: the control itself lost photos. The owner's verdict (2026-12-04
+16:38, option A): P is "consistent with a gain of about 2-3 pt on documents and photos, not confirmed at the bar";
+it goes to the pisco chats as a candidate for the next stage-2 recipe (hand-off 227024), nothing switched on.
+S, W and L are closed with no pass (owner accepted S's and L's closing, 2026-12-03 17:56). 223.5 GPU-h, 52 runs.
 
 ## Gate 1 — do the slots keep the page's words? (read 2026-12-02)
 
@@ -98,7 +100,7 @@ with the CI above 0 and above the finetune floor; photos and text must not lose 
 | P s43 | `expQ/rebuild/ft_P_s43` (195192 → eval 195194) | documents | 1,500 | .645 | .624 | +2.1 pt [+0.1, +4.2], 140 / 108, p .049 | 0.6 pt (s42) / 0.9 pt (s43) | .809 | 1,500 rows, judge on all, 0 unparseable | **under the bar** |
 | P s43 | idem (195296) | photos | 1,500 | .679 | .652 | +2.7 pt [+0.9, +4.4], 104 / 64, p .003 | 1.5 / 3.3 pt | .717 (451k px) | idem | guard held |
 | P s43 | idem (195297) | text (CML 4096) | 1,500 | .719 | .714 | +0.5 pt [−1.3, +2.2], 89 / 82, p .65 | 0.4 / 1.0 pt | .807 | idem | guard held |
-| **P verdict** | | | | | | | | | | **pass at seed 42, repeat under the bar at seed 43: not confirmed; adoption is the owner's call** |
+| **P verdict** | | | | | | | | | | **pass at seed 42, repeat under the bar at seed 43: consistent with a gain of about 2-3 pt, not confirmed (owner, 2026-12-04); candidate hand-off, not adopted** |
 
 Context, decides nothing (a metric this wake designed, no known-positive control): the per-question mean of the two
 seeds' P-ft − K-ft differences, 1,500 questions, bootstrap 95% CI: documents +2.7 pt [+1.2, +4.3], photos +2.4 [+1.1,
@@ -119,9 +121,10 @@ config check 3 differences 0 unexpected, 88.7 s/step, last-10 loss .392 (K-ft .4
 
 **What it means for the stage-2 recipe:** keeping the trainable weights in fp32 during stage 2 (same lr, same data) is
 the only change of this campaign that reaches answers, in the same direction at both finetune seeds: documents +3.3 /
-+2.1 pt, photos +2.2 / +2.7, text flat. It cleared the +3-pt house bar at seed 42 only, so by the law it is "consistent
-with a gain of about 2-3 pt", not a confirmed gain. Even with it, documents stay 16 pt under the uncompressed decoder.
-Cost: the fp32 stage 2 took 38.5 h vs 32.9 h for the control (+17 %).
++2.1 pt, photos +2.2 / +2.7 (mostly the control's own photo drop: P-ft vs R +0.7 / −0.6), text flat. It cleared the
++3-pt house bar at seed 42 only, so the owner closed it as "consistent with a gain of about 2-3 pt", not a confirmed
+gain, and passed it to the pisco chats as a candidate (hand-off 227024, their choice to use it). Even with it, documents
+stay 16 pt under the uncompressed decoder. Cost: the fp32 stage 2 took 38.5 h vs 32.9 h for the control (+17 %).
 
 ## Gate 2 for arm L — finetune with the judged-wrong teacher labels removed (decided 2026-12-02)
 

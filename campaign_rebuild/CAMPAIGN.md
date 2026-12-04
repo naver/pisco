@@ -166,7 +166,9 @@ inside ±3 pt. Noise band 1.2 pt: below it nothing is a result. Decide each arm 
   gate-2 bar; never a third seed.** (3) P's smoke projects stage 2 over 40 GPU-h → ONE question before its full run.
   (4) The end: the verdicts as ONE question. **S and L ruled early (REQUEST 2026-12-03 17:56, "yes" to option A): S
   closed at gate 1, its low stage-2 loss (.795) accepted as its task mix, no relaunch; L closed, no pass, no repeat.**
-  What is left for (4): P's verdict after the seed-43 read.
+  **P ruled (REQUEST 2026-12-04 16:38, "yes" to option A): "consistent with a gain of about 2-3 pt on documents and
+  photos, not confirmed at the bar"; candidate hand-off to the pisco chats (227024), not adopted. Every checkpoint is
+  answered; the campaign closed (report, retro, standby) the same day.**
 - at most CAMP_MAX_TRAIN (6) trainings in flight; at most CAMP_MAX_SUBMIT_PER_WAKE (4) new submissions per wake.
 - Trainings: 1 A100, `-p gpu` (the owner's shared 8-GPU cap; `--requeue`, resumable), after `gpucap land a100 1`;
   `--time` = the smoke's s/step × steps × 1.25. Inference and CPU cells: `-p gpu-be --exclude=homer-[005-009]`,
