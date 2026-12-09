@@ -1,0 +1,137 @@
+== campaign longread wake 2026-12-10_0551  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796849462 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=2.3 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4796 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:195790_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== wait condition met: job:195790 (ended)   (NEXT was: wake-when job:195790 max 4h)
+== session 81c8077b-93fa-4d04-8b5b-d1ce00eb063a  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-10_0551   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+143 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat CAMPAIGN.md; echo ======; cat STATE.md
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/81c8077b-93fa-4d04-8b5b-d1ce00eb063a/tool-results/bcyva9pn1.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+224 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_longread/known_issues.md | head -60; echo ====; expmon ledger 40 2>&1 | tail -25
+  ↳ <persisted-output> (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,200p campaign_longread/known_issues.md | cut -c1-400 | tail -40
+  ↳ | `gpucap free <type>` prints "total: 0" for hours while squeue shows that GPU type running | the type string matches no gres — a gate failing CLOSED | fix CAMP_GPU_TYPE in campaign.conf (owner), BLOC (+39 lines)
+Reading the results of the first GPU training test (20 steps) and the long-row audit.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195788,195790 -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n; ls -la expQ/longread/ | tail -20; ls expQ/longread/*195790* expQ/longread/*195788* 2>/dev/null
+  ↳ 195788        COMPLETED      0:0   00:09:18       homer-012             (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat expQ/longread/audit_long_rows_195788.out | cut -c1-300
+  ↳ FACTORS kind=audit_long_rows arm=F1 tag=docpages_v1 dml=6144 topk=40 n_long=0 n_same=200 (+132 lines)
+F1 audit passes every bar. Now the F2 GPU smoke log.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/longread/ft_195790.out; head -30 $F | cut -c1-300; echo ...; grep -nE "config_check|ALLOWED|UNEXPECTED|LOSS|loss|OOM|out of memory|nan|NaN|Error|Traceback|EXIT|train_runtime|it/s|s/it" $F | grep…
+  ↳ FACTORS kind=ft_long arm=T seed=42 max_steps=20 data=longread_docpages_v1 topk=40 dml=6144 rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+147 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/longread/ft_195790.out; grep -niE "peak|max_memory|memory|MiB|GiB|oom|nan" $F | grep -viE "torch_dtype|in_memory|IN_MEMORY" | cut -c1-250 | head -20; sed -n 4414,4416p $F | tr '\r' '\n' | grep -…
+  ↳ total 218 (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/longread/ft_195790.out; sed -n 4414,4416p $F | tr '\r' '\n' | grep -oE "[0-9]+/20 \[[0-9:]+" ; ls expQ/longread/T_docpages_v1_s42_smoke20/checkpoint-20/; python3 -c " ⏎ import json;d=json.load(o…
+  ↳ 1/20 [05:05 (+35 lines)
+F1 audit and F2 smoke both pass. Checking the control's early loss for comparison, the launcher (for the code-review finding), and how the Δ_drop control was run before.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat -n scripts/longread/ft_long.sbatch; echo ===; ls expQ/rebuild/ft_P_s42/ | head; python3 -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('expQ/rebuild/ft_P_s42/checkpoint-*/trainer_state.json'))…
+  ↳ 1	#!/bin/bash (+46 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195790 -o JobID,TRESUsageInMax%200 -n -P | head -3; grep -n "GPU\|nvidia" expQ/longread/ft_195790.out | head -5 | cut -c1-200; ls scripts/longdoc/ | head -40
+  ↳ 195790| (+33 lines)
+Peak GPU memory 60 GB of 80 GB, GPU busy 97%. Now looking at how the Δ_drop script was run before, to prepare its known-positive check.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -40 scripts/longdoc/length_effect.py; ls expQ/longdoc/length/ | head -30; grep -h "length_effect" .expmon/runs.jsonl | tail -3 | cut -c1-600
+  ↳ """Paired contrasts of judged eval files (campaign longdoc, arms J / L / U). Stdlib only. (+69 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json ⏎ for s in (42,43): ⏎   d=json.load(open(f'expQ/longdoc/length/U_D_pages_s{s}_judge.json'));print(s,{k:(v if not isinstance(v,(list,dict)) or len(str(v))<300 else str(v)[:300…
+  ↳ 42 {'metric': 'judge', 'n': 1407, 'mean': 0.028429282160625444, 'ci95': [0.0035536602700781805, 0.053304904051172705], 'pos': 152, 'neg': 113, 'sign_p': 0.019407513019642768, 'files': "[{'sign': 1.0,  (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json ⏎ for s in (42,43): ⏎   d=json.load(open(f'expQ/longdoc/length/U_D_pages_s{s}_judge.json')) ⏎   print(s, ' '.join(('+' if f['sign']>0 else '-')+f['file'] for f in d['files'])…
+  ↳ 42 +expQ/longdoc/u_r42/eval/mm_docqa_pisco_k1000_px1003520_keep0125_attn_global_cml1024_mnt512_longdoc_pages_1500_p40.json -expQ/longdoc/e_r42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdo (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 40,100p scripts/longdoc/length_effect.py; md5sum scripts/longdoc/length_effect.py
+  ↳ ap.add_argument("--json", default=None) (+37 lines)
+Both feasibility checks pass. Next I write a small CPU job for the Δ_drop known-positive check (the law asks for it before any arm-T read), then record verdicts and write the owner checkpoint.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/longread/dctl.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/longread/dctl.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; bash -n scripts/longread/dctl.sbatch && echo BASH_N_OK; wc -l scripts/longread/dctl.sbatch; md5sum scripts/longread/dctl.sbatch scripts/longdoc/length_effect.py | cut -c1-8,33-; for s in 42 43; do for …
+  ↳ BASH_N_OK (+27 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread wake 05:51: intent: known-positive control of Delta_drop (CAMPAIGN.md gates; law: CPU, before the first arm-T read): new scripts/longread/dctl.sbatch (md5 03137206, 33 lines, bash…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp longread --stage T_ctl -p gpu-be --gres=gpu:0 --exclude='homer-[005-009]' -c 1 --mem 4G --time 0:15:00 scripts/longread/dctl.sbatch 2>&1 | tail -6
+  ↳ job id:  195791 (+5 lines)
+Now recording the two feasibility verdicts and metrics.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 195788 closed "F1 audit PASS on ALL 3,000 long rows (law asks 200) + 200 untouched rows: n_mems errors 0; slots p50 2,395 >= 1,000, max 4,843 >= 4,000 (10/20/40 pages = 1,198/2,396/4,791…
+  ↳ verdict recorded: 195788 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+Now putting the chosen long-row mix and slot histogram into the law's arms paragraph (the law asks for it before seed 42 launches).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_longread/BLOCKED.md; grep -nE "eval_steps|save_steps|logging_steps|save_total" expQ/longread/T_docpages_v1_s42_smoke20/training_config.yaml
+  ↳ In plain words: the three evals that re-measure the yardstick at a 512-token answer cap died three times on broken GPU nodes (launched 3 times each); saying yes lets the loop launch them a fourth time (+66 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"195790"' .expmon/runs.jsonl | python3 -c "import sys,json; [print({k:v for k,v in json.loads(l).items() if k in ('argv','cmd','slurm','sbatch','launch','command')}) for l in sys.stdin]" | cut -c…
+  ↳ {'argv': ['42', '20'], 'slurm': {'partition': 'gpu', 'constraint': 'gpu_a100', 'exclude': 'homer-[011-014],homer-017,homer-019', 'time': '2:00:00'}} (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; python3 - <<'EOF' ⏎ p='BLOCKED.md'; s=open(p).read() ⏎ first, rest = s.split('\n',1) ⏎ assert first.startswith('In plain words:') ⏎ first = "In plain words: two yeses are needed, both…
+  ↳ In plain words: two yeses are needed, both inside the budget: (1) a 4th try of the three evals that re-measure the yardstick at a 512-token answer cap (≈ 15 GPU-hours; the first 3 tries died on broken (+3 lines)
+Checking the Δ_drop control job, then writing the results page.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195791 -o JobID,State,ExitCode,Elapsed,NodeList -n; cat expQ/longread/dctl_195791.out 2>/dev/null | tail -20
+  ↳ 195791           FAILED      1:0   00:00:01       homer-020  (+10 lines)
+The control job crashed in 1 s inside the never-edit script: no question was common to the four files. Inspecting which file lacks the judge score.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ import json, collections ⏎ L='expQ/longdoc'; P='mm_docqa_pisco_k1000_px1003520'; T='longdoc_pages_1500' ⏎ for s in (42,): ⏎   for f in [f'{L}/u_r{s}/eval/{P}_keep0125_attn_global…
+  ↳ u_r42 p40.json 1407 judge non-None 1407 keys ['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'prediction', 'query', 'query_id', 'source (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I -c " ⏎ import json ⏎ for f in ['expQ/longdoc/e_r42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json','expQ/longdoc/e_r42/eval/mm_docqa_pisco_k1000_px1003520_cml…
+  ↳ ['extract_fig2tab_4075591_6_35_1__p40', 'free_gpt4o_4080557_81_100_17__p40'] (+3 lines)
+My launcher bug: the 10-page and 40-page files tag each question id with `__p10` / `__p40`, so the script needs its `--strip_bucket` flag to pair them. Fixing and relaunching.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's|+${E}_p10.json --json $O/ctl_U_D_s$s.json|+${E}_p10.json --strip_bucket --json $O/ctl_U_D_s$s.json|; s|-${E}_p10.json --json $O/ctl_self_s$s.json|-${E}_p10.json --strip_bucket --json $O/ctl_s…
+  ↳ 12:# within 0.1 pt at n 1,407 (p10 / p40 ids end in __p10 / __p40: --strip_bucket pairs them), and exactly 0 for a file paired with itself. Exit 0 = PASS, 1 = FAIL. CPU only, stdlib python. (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "intent: relaunch of the Delta_drop known-positive control after the launch fault of 195791: dctl.sbatch md5 a86be7dd (+ --strip_bucket on both calls; length_effect.py 2ef82f2c unchanged), …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+While that runs (about a minute), writing the first version of the results page `docs/longread.md`.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/longread.md 2>&1; grep -nE "649|645|\.664|P-ft" campaign_rebuild/STATE.md | head -8 | cut -c1-250
+  ↳ ls: cannot access 'docs/longread.md': No such file or directory (+8 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/docs/longread.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195792 -o JobID,State,ExitCode,Elapsed,NodeList -n; tail -15 expQ/longread/dctl_195792.out 2>/dev/null
+  ↳ 195792        COMPLETED      0:0   00:00:22       homer-020  (+16 lines)
+Known-positive control passes: recorded D reproduced exactly (+2.84 / +3.34 pt), self-pair exactly 0.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 195792 closed "Delta_drop known-positive control PASS (law: before the first arm-T read): length_effect.py (2ef82f2c, unedited) --strip_bucket on arm U's 4 recorded files per seed gives …
+  ↳ verdict recorded: 195792 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search display 2>&1 | head -12; ls -la display_longread.html; grep -c "<tr" display_longread.html
+  ↳ == 64 open report(s) matching 'display', every machine, newest first == (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; date; expmon gripe --same be8057a1 "longread 2026-12-10: display --exp longread again prints '0 table rows, 0 media files from 0 runs' while display_longread.html holds 18 <tr> rows of the grid; the co…
+  ↳ Thu Dec 10 05:58:42 AM KST 2026 (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/Last rewrite: 2026-12-10 06:10\./Last rewrite: 2026-12-10 05:58./' docs/longread.md; tail -c 200 campaign_longread/known_issues.md | od -c | tail -2; cat >> campaign_longread/known_issues.md …
+  ↳ 0000300   o   n       X   "       |  \n (+3 lines)
+Now rewriting STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread wake 2026-12-10 05:51 ⏎   - did: arm F feasibility gate PASS (F1 audit 195788 on all 3,000 long rows: slots p50 2,395 / max 4,843, 0 errors, 0 over 6,144, untouched 200/200, gold …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+The training half is cleared to go: every feasibility check passes, and the long-document training run now waits only for your yes. A separate yes for the answer-cap evals is still open too.
+
+## Done this wake
+- **Long rows are well-formed** (CPU audit of all 3,000 long training rows, job 195788):
+  - Compressed slots per row: median 2,395, max 4,843. Today's finetune never shows more than 488.
+  - 0 errors, and no decoder prompt is over the 6,144-token limit.
+  - The answer page sits at a uniform depth in each row.
+  - The 200 untouched rows are exactly what the control finetune saw.
+- **A full run fits on one GPU** (20-step training test, job 195790):
+  - Peak GPU memory 58.6 of 80 GB, no out-of-memory error.
+  - Loss is finite and close to the control's at the same steps (.555 → .522 vs .575 → .535).
+  - Time per step is 130.5 s, so one epoch takes about 15.8 h. The limit is 18 h.
+- **The tool that scores the final result checks out** (job 195792). It reproduces the old campaign's recorded numbers exactly (+2.84 and +3.34 pt) and gives exactly 0 when a file is compared with itself.
+  - The first try (195791) failed in 1 s because of a mistake in my own launch script: the 10-page and 40-page files label question ids differently and need the script's `--strip_bucket` flag. Fixed; the fix is noted for every later read.
+- I kept the law's starting mix of 3,000 long rows (1,000 each at 10, 20 and 40 pages), recorded it in the campaign rules, and wrote a first version of the results page, `docs/longread.md`.
+
+## Running now
+Nothing.
+
+## Two open questions in `campaign_longread/BLOCKED.md`
+| question | what a yes does | cost |
+|---|---|---|
+| 1. Run the three answer-cap evals a 4th time, on healthy nodes only | Re-measures the yardstick (the score at a 512-token answer cap) for the two control models and the uncompressed model. The first 3 tries died on GPU nodes broken by last night's reboot. | ≈ 15 GPU-h |
+| 3. Start the long-document training run (seed 42) | Trains once on rows of 10 to 40 pages, the test this campaign exists for. About 16 h. | ≈ 20 GPU-h |
+
+Question 2 in the file is a stale copy of question 1 that the tool keeps putting back. Answering question 1 answers both.
+
+- Both runs fit in the budget and can run side by side. No training result is read until the yardstick evals pass their checks.
+- The 20-step test ran on the normal shuffled mix of rows, not "40-page rows first" as the rules say, because the training code shuffles rows and the loop may not edit it. About 46 rows of 40 pages are expected in that test, so the worst-case memory was almost surely hit. That number is inferred, not counted.
+- The sibling campaign (query-dependent compression) needs the eval files from question 1 by about 18:00 today.
+
+**Your decision:** say yes to question 1 and question 3 (my recommendation for both: start now, exact launch lines are in `BLOCKED.md`), or tell me to wait.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Feasibility gate (arm F) PASSED: audit of all 3,000 long rows (195788: slots p50 2,395 / max 4,843, 0 errors, 0 prompts over 6,144, untouched rows 200/200, gold depth 9.6-10.8% per tenth) and 20-step GP…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.7469 turns=41 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Feasibility gate (arm F) PASSED: audit of all 3,000 long rows (195788: slots p50 2,395 / max 4,843, 0 errors, 0 prompts over 6,144, untouched rows 200/200, gold depth 9.6-10.8% per tenth) and 20-step GPU smoke (195790: 130.5 s/step -> 15.8 h for 437 steps <= 18 h, peak GPU 58.6 GiB, loss .555 -> .522, no NaN). Δ_drop known-positive control PASSED (195792: recorded D +.0284/+.0334 reproduced exactl…", "launched": ["195791", "195792"], "verdicts": [{"jobid": "195788", "verdict": "closed", "note": "F1 audit PASS on all 3,000 long rows"}, {"jobid": "195790", "verdict": "closed", "note": "F2 GPU smoke PASS: 15.8 h projected, 58.6 GiB peak, no NaN"}, {"jobid": "195791", "verdict": "closed", "note": "launch fault: dctl.sbatch lacked --strip_bucket"}, {"jobid": "195792", "verdict": "closed", "note": "Δ_drop known-positive control PASS, self-pair 0"}], "blocked": "BLOCKED.md q1 (=q2 stale duplicate): 4th launch of the three arm-C cap-512 evals on healthy nodes, ~15 GPU-h. q3: owner checkpoint before arm T seed 42 long-input finetune, ~20 GPU-h, exact launch line given.", "gripes": ["+1 be8057a1: display --exp longread prints '0 table rows, 0 media files from 0 runs' while the HTML holds 18 grid rows"]}
+== final:
+{"next":"waiting-owner","summary":"Feasibility gate (arm F) PASSED: audit of all 3,000 long rows (195788: slots p50 2,395 / max 4,843, 0 errors, 0 prompts over 6,144, untouched rows 200/200, gold depth 9.6-10.8% per tenth) and 20-step GPU smoke (195790: 130.5 s/step -> 15.8 h for 437 steps <= 18 h, peak GPU 58.6 GiB, loss .555 -> .522, no NaN). Δ_drop known-positive control PASSED (195792: recorded D +.0284/+.0334 reproduced exactly at n 1,407, self-pair 0); first try 195791 was a launch fault (missing --strip_bucket), fixed. Chosen long-row mix (3,000) written into CAMPAIGN.md; docs/longread.md v1 written; owner checkpoint for arm T seed 42 added to BLOCKED.md beside the open arm-C 4th-launch question. Nothing running; waiting for the owner.","launched":["195791","195792"],"verdicts":[{"jobid":"195788","verdict":"closed","note":"F1 audit PASS on all 3,000 long rows"},{"jobid":"195790","verdict":"closed","note":"F2 GPU smoke PASS: 15.8 h projected, 58.6 GiB peak, no NaN"},{"jobid":"195791","verdict":"closed","note":"launch fault: dctl.sbatch lacked --strip_bucket"},{"jobid":"195792","verdict":"closed","note":"Δ_drop known-positive control PASS, self-pair 0"}],"blocked":"BLOCKED.md q1 (=q2 stale duplicate): 4th launch of the three arm-C cap-512 evals on healthy nodes, ~15 GPU-h. q3: owner checkpoint before arm T seed 42 long-input finetune, ~20 GPU-h, exact launch line given.","gripes":["+1 be8057a1: display --exp longread prints '0 table rows, 0 media files from 0 runs' while the HTML holds 18 grid rows"]}
+== rc=0 secs=496
+== verify: 8/13
+== codereview: 0/1

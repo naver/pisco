@@ -1,0 +1,57 @@
+== verifier 2026-12-10_0551  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== session bebd2d19-a93d-49c6-b57d-97f249cffa6e  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+166 lines)
+→ Glob: {"pattern": "expQ/longread/**/*.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Glob: {"pattern": "scripts/longread/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longread/dctl.sbatch
+  ↳ 1	#!/bin/bash (+33 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195761.out (+52 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/dctl_195792.out
+  ↳ 1	FACTORS kind=dctl arm=T_ctl (+23 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/audit_long_rows_195788.out
+  ↳ 1	FACTORS kind=audit_long_rows arm=F1 tag=docpages_v1 dml=6144 topk=40 n_long=0 n_same=200 (+133 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195790.out
+  ↳ 1	FACTORS kind=ft_long arm=T seed=42 max_steps=20 data=longread_docpages_v1 topk=40 dml=6144 rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+1184 lines)
+→ Grep: {"pattern": "'loss'|10/20 \\[|20/20 \\[|eval_loss|nan|NaN|EXIT CODE|OutOfMemory|train_runtime", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195790.out", "output_mode": "content", "-o": false}
+  ↳ 4414:[Omitted long matching line] (+19 lines)
+Checking the smoke log's step times, then the control's loss curve and the row-order claim.
+→ Grep: {"pattern": "10/20 \\[2[0-9]:[0-9]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195790.out", "output_mode": "content", "-o": true}
+  ↳ 4414:10/20 [26:03 (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/T_docpages_v1_s42_smoke20/checkpoint-20/trainer_state.json
+  ↳ 1	{ (+62 lines)
+→ Grep: {"pattern": "\\.392|\\.400|\\.575|\\.535", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_rebuild/STATE.md", "output_mode": "content"}
+  ↳ 56:- P-ft health: s42 job 194989 — 437 / 437 steps = 28,000 rows, no NaN, last-10 loss .392 (K-ft .420); s43 job 195192 (+2 lines)
+→ Grep: {"pattern": "\"loss\"|\"step\": (10|20),", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model", "output_mode": "files_with_matches"}
+  ↳ Found 2 files (+2 lines)
+→ Glob: {"pattern": "checkpoint-*/trainer_state.json", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42"}
+  ↳ expQ/rebuild/ft_P_s42/checkpoint-400/trainer_state.json (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json
+  ↳ 1	{ (+39 lines)
+→ Grep: {"pattern": "seed|shuffle", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/train.py", "output_mode": "content"}
+  ↳ 189:    else:   # joint diet: several datasets with the same schema, concatenated then shuffled (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 180	        else: (+24 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ 1	In plain words: two yeses are needed, both inside the budget: (1) a 4th try of the three evals that re-measure the yardstick at a 512-token answer cap (≈ 15 GPU-hours; the first 3 tries died on brok (+99 lines)
+→ Grep: {"pattern": "\"mean\"|\"n\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/length", "glob": "U_D_pages_s4*_judge.json", "output_mode": "content"}
+  ↳ expQ/longdoc/length/U_D_pages_s43_judge.json:3: "n": 1407, (+3 lines)
+→ Grep: {"pattern": "gpumem|MaxRSS|homer-020|BootTime|51:40", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0551.log", "output_mode": "content", "head_limit": 30}
+  ↳ 17:→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195788,195790 -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n; ls -la expQ/longread/ | tail -20; ls expQ/longread/*195790* expQ/longread/* (+2 lines)
+→ Grep: {"pattern": "difference|unexpected|EXIT CODE", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195789.out", "output_mode": "content"}
+  ↳ 74:=== EXIT CODE 0 === (+2 lines)
+→ Grep: {"pattern": "rows|long|EXIT CODE", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195787.out", "output_mode": "content", "head_limit": 40}
+  ↳ 1:FACTORS kind=build_long_rows arm=F tag=docpages_v1 per_size=1000 sizes=10,20,40 rows=20000 smoke=0 keep=4 (+10 lines)
+Nearly done: confirming the node-fault logs for the yardstick evals, then writing the verdict.
+→ Grep: {"pattern": "802|homer-01[0-9]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195760.out", "output_mode": "content", "head_limit": 5}
+  ↳ 10:/beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155692/envs/default/lib/python3.13/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initialization: Unexpected error from cudaG (+1 lines)
+→ StructuredOutput: {"claims": [{"claim": "Arm F feasibility gate PASSES on both halves", "status": "provisional", "reason": "The first half, F1 (the CPU audit), is fully backed by job 195788. The second half, F2 (the 20-step GPU smoke, job 195790), did not ru…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.2396 turns=25 is_error=False denials=0
+== declared: {"claims": [{"claim": "Arm F feasibility gate PASSES on both halves", "status": "provisional", "reason": "The first half, F1 (the CPU audit), is fully backed by job 1…"}, {"claim": "F1 audit on ALL 3,000 long rows (law asks 200) + 200 untouch…", "status": "supported", "reason": "expQ/longread/audit_long_rows_195788.out has errors 0, long_…"}, {"claim": "F2 GPU smoke, 20 steps × 64 = 1,280 rows = 0.046 epoch: conf…", "status": "provisional", "reason": "These numbers check out in ft_195790.out: an A100-SXM4-80GB …"}, {"claim": "Long-row mix for the full run: the law's starting 3,000 rows…", "status": "supported", "reason": "The arms paragraph in the verifier input holds 'Chosen (arm …"}, "… +9 more"], "summary": "The F1 audit, the Δ_drop control, the build and config check…"}
+== final:
+{"claims":[{"claim":"Arm F feasibility gate PASSES on both halves","status":"provisional","reason":"The first half, F1 (the CPU audit), is fully backed by job 195788. The second half, F2 (the 20-step GPU smoke, job 195790), did not run the 40-page rows first as the law's F2 line requires. It ran the real row mix, so the no-out-of-memory result on the worst-case rows is inferred, not measured. The wake disclosed this and put it to the owner as BLOCKED.md q3 option C."},{"claim":"F1 audit on ALL 3,000 long rows (law asks 200) + 200 untouched rows through the real collator: 0 <MEM>-count errors; slots per long row p50 2,395, max 4,843, by size 1,198 / 2,396 / 4,791; longest decoder prompt 5,134, 0 over 6,144; untouched rows equal the control's input 200 / 200; gold-page depth 9.6-10.8% per tenth (3,413 gold pages); 18.5 GB built, 4,802 GB free — job 195788","status":"supported","reason":"expQ/longread/audit_long_rows_195788.out has errors 0, long_rows 3000, slots_p50 2395, slots_max 4843, slots_by_pages 1198/2396/4791, prompt_max 5134, prompt_over_dml 0, same_ids 200, same_n_mem 200, gold bins 9.6-10.8 over 3413 pages, built_bytes 18,465,949,686, free_gb 4802, EXIT CODE 0. The collator md5 is 12d80001. Every bar of the law is cleared. One small point: the depth histogram counts gold pages, not rows."},{"claim":"F2 GPU smoke, 20 steps × 64 = 1,280 rows = 0.046 epoch: config check 0 unexpected; no OOM on one A100 80 GB, peak 60,054 MiB, GPU 97%; loss .555 / .522 (control .575 / .535, other lr schedule), eval loss .481, no NaN; 130.5 s/step from step 10 to 20 → 15.8 h; MaxRSS 42.9 GiB; COMPLETED on homer-020 — job 195790","status":"provisional","reason":"These numbers check out in ft_195790.out: an A100-SXM4-80GB GPU, '4 difference(s), 0 unexpected', step stamps 10/20 [26:03 and 20/20 [47:48 (1,305 s per 10 steps), EXIT CODE 0. trainer_state.json has loss .5552 / .5221, eval_loss .4809, epoch .04582. The control's ft_P_s42 checkpoint-437 has .5754 / .5352. The GPU memory and MaxRSS figures come only from sacct, quoted in the wake's health notes; I could not read them in a file. The law's protocol (40-page rows first) was not followed, so the worst-case memory leg rests on an inferred count. The grid row shows topk 4 / max_pixels 451584, echoed by the inner ft_mm_4b.sh, while the resolved config holds 40 / 1,003,520. This display mismatch is not a confound."},{"claim":"Long-row mix for the full run: the law's starting 3,000 rows kept (written into CAMPAIGN.md's arms paragraph with the slot histogram, as the law asks before seed 42)","status":"supported","reason":"The arms paragraph in the verifier input holds 'Chosen (arm F, 2026-12-10): the starting 3,000 kept', with p50 2,395, max 4,843, 1,198/2,396/4,791, depth 9.6-10.8% (audit 195788) and 15.8 h projected (smoke 195790). The projection is 437 × 130.5 s = 15.84 h, under the 18 h bar."},{"claim":"Δ_drop known-positive control PASSES: length_effect.py --strip_bucket on arm U's recorded files gives D +.
+== rc=0

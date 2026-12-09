@@ -1,0 +1,20 @@
+== code review 2026-12-10_0551  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+== session ca8d6ce0-7c7a-4c6e-ae09-1d3d7d7bb9d8  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign longread -- 2026-12-10_0551 (+43 lines)
+→ Grep: {"pattern": "argv|argparse|add_argument|json.dump|\"mean\"|\"pos\"|\"neg\"|\"n\"|strip_bucket", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/length_effect.py", "output_mode": "content"}
+  ↳ 10:--strip_bucket pairs on the query_id before its last `__` (arm E bucket sets: `<qid>__m10` vs `<qid>__m40`). (+13 lines)
+→ Glob: {"pattern": "expQ/longdoc/length/U_D_pages_s4*_judge.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/length_effect.py
+  ↳ 1	"""Paired contrasts of judged eval files (campaign longdoc, arms J / L / U). Stdlib only. (+76 lines)
+→ Glob: {"pattern": "expQ/longread/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+Can't confirm further; the script looks sound.
+→ StructuredOutput: {"summary": "The change adds a CPU-only sbatch control. It reruns length_effect.py on arm U's recorded files and checks the result against the recorded D within 0.1 pt, and checks that a file paired with itself gives exactly 0. The argument…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1948 turns=7 is_error=False denials=0
+== declared: {"summary": "The change adds a CPU-only sbatch control. It reruns length_effect.py on arm U's recorded files and checks the result against the recorded D within 0.1 pt, and checks that a file paired with itself gives exactly 0. The argument parsing, JSON keys (mean, n, pos, neg) and exit codes all match length_effect.py, so it is safe to run, and a failure would only make the control report FAIL.", "findings": [{"file": "scripts/longread/dctl.sbatch", "line": 8, "severity": "suggestion", "problem": "The SBATCH --output directory expQ/longread is created only by the mkdir inside the script (line 13). If expQ/longread does not exist when the job is submitted, Slurm cannot open the output file and the job fails without a log. I could not list the directory (the search timed out), so this is unconfirmed.", "fix": "Run mkdir -p expQ/longread before sbatch, or confirm the directory already exists."}]}
+== final:
+{"summary":"The change adds a CPU-only sbatch control. It reruns length_effect.py on arm U's recorded files and checks the result against the recorded D within 0.1 pt, and checks that a file paired with itself gives exactly 0. The argument parsing, JSON keys (mean, n, pos, neg) and exit codes all match length_effect.py, so it is safe to run, and a failure would only make the control report FAIL.","findings":[{"file":"scripts/longread/dctl.sbatch","line":8,"severity":"suggestion","problem":"The SBATCH --output directory expQ/longread is created only by the mkdir inside the script (line 13). If expQ/longread does not exist when the job is submitted, Slurm cannot open the output file and the job fails without a log. I could not list the directory (the search timed out), so this is unconfirmed.","fix":"Run mkdir -p expQ/longread before sbatch, or confirm the directory already exists."}]}
+== rc=0
