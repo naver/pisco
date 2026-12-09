@@ -48,7 +48,10 @@ HSARG=""; [[ -n "${HS:-}" ]] && { HSARG="--head_scales $HS"; SUF="${SUF}_hs$(bas
 CHUNKARG=""; [[ "${CHUNK:-0}" == "1" ]] && { CHUNKARG="--chunk_docs"; SUF="${SUF}_chunk"; }   # env CHUNK=1: split long text documents into chunks instead of truncating
 CMLARG=""; [[ -n "${CML:-}" ]] && { CMLARG="--compressor_max_length $CML"; SUF="${SUF}_cml${CML}"; }   # env CML=N: compressor chunk length (default 256); long-chunk probes
 GOLDARG=""; [[ "${GOLD:-0}" == "1" ]] && { GOLDARG="--gold_only"; SUF="${SUF}_gold"; }   # env GOLD=1: distractor pages removed
-STYLEARG=""; MNT=32; [[ "${STYLE:-brief}" == "expand" ]] && { STYLEARG="--answer_style expand"; MNT=256; SUF="${SUF}_expand"; }   # env STYLE=expand: evidence, then answer
+QDARG=""; QDF=""; [[ "${QD:-0}" == "1" ]] && { QDARG="--query_dependent"; QDF=" query_dependent=1"; SUF="${SUF}_qd"; }   # env QD=1: the question goes into the compressor input too (OSCAR; for checkpoints finetuned with collator_kwargs.query_dependent=true)
+STYLEARG=""; MNT=${MNT:-32}; [[ "$MNT" =~ ^[1-9][0-9]*$ ]] || { echo "eval_mm_4b: MNT must be a positive integer (got '$MNT')"; exit 2; }
+MNTF=""; [[ "$MNT" != "32" ]] && { MNTF=" max_new_tokens=$MNT"; SUF="${SUF}_mnt${MNT}"; }   # env MNT=N: answer cap in tokens. 32 (default) cuts the uncompressed decoder's sentences (hand-off 8d45d0); another cap = its own file name, never a cap-32 result overwritten (same names as scripts/longdoc/eval_mnt.sbatch)
+[[ "${STYLE:-brief}" == "expand" ]] && { [[ -n "$MNTF" ]] && { echo "eval_mm_4b: STYLE=expand sets its own cap (256); unset MNT"; exit 2; }; STYLEARG="--answer_style expand"; MNT=256; SUF="${SUF}_expand"; }   # env STYLE=expand: evidence, then answer
 MERGEARG=""; [[ "${MERGE:-0}" == "1" ]] && { MERGEARG="--merge_lora"; SUF="${SUF}_merged"; }   # fold LoRA (inference speed)
 CFGARG=""; [[ -n "${CFG:-}" ]] && { for kv in $CFG; do CFGARG="$CFGARG --config_override $kv"; done; SUF="${SUF}_cfg"; }   # env CFG="mem_position_stride=8 compressor_extra_layers=[18]": PISCOConfig fields the ckpt lacks (shake-outs). Own suffix: on 2026-10-29 a 4-row CFG shake-out without one overwrote 174908's 1500-Q result files
 NSAMP=${NSAMP:-0}   # env: G sampled answers/question + greedy confidence (mmrl headroom probe); judge scores them too
@@ -57,7 +60,7 @@ CKNAME=$(basename "$CKPT"); [[ "$CKNAME" != "model" ]] && SUF="${SUF}_${CKNAME}"
 DTAG=$(basename "$DATA"); [[ "$DTAG" != "mm_docqa_500" ]] && SUF="${SUF}_${DTAG}"      # other eval sets (nav_ft_val, ...)
 OUTJ="$RUN_DIR/eval/mm_docqa_${MODE}${SUF}.json"
 LIM=""; [[ -n "$LIMIT" ]] && { LIM="--limit $LIMIT"; OUTJ="${OUTJ%.json}_lim${LIMIT}.json"; }   # a partial run gets its own file
-echo "FACTORS kind=eval_mm mode=$MODE ckpt=$(basename $RUN_DIR) data=$(basename $DATA) limit=${LIMIT:-all} image_rate=${RATE:-ckpt} topk=$TOPK max_pixels=$PX merged=${MERGE:-0} samples_per_q=$NSAMP raw_policy=${RAW:-none} answer_style=${STYLE:-brief} gold_only=${GOLD:-0} mem_quant=${MQ:-none} extra_distractors=${XD:-0} rank=$(basename ${RANK:-none} .json) drop=${DROP:-0} keep_ranked=${KEEPK:-0}${DENSE:+ dense_rate=$DENSE}"
+echo "FACTORS kind=eval_mm${MNTF} mode=$MODE ckpt=$(basename $RUN_DIR) data=$(basename $DATA) limit=${LIMIT:-all} image_rate=${RATE:-ckpt} topk=$TOPK max_pixels=$PX merged=${MERGE:-0} samples_per_q=$NSAMP raw_policy=${RAW:-none} answer_style=${STYLE:-brief} gold_only=${GOLD:-0} mem_quant=${MQ:-none} extra_distractors=${XD:-0} rank=$(basename ${RANK:-none} .json) drop=${DROP:-0} keep_ranked=${KEEPK:-0}${DENSE:+ dense_rate=$DENSE}${QDF}"
 
 # Requeue resume (gpu-be preempts): a step that THIS job already finished is not redone when SLURM requeues it.
 # Markers $RUN_DIR/eval/.done/<json name>.<SLURM_JOB_ID>.{gen,judge}, written after each step succeeds; the job id
@@ -70,7 +73,7 @@ if [[ -n "$MARK" && -f "$MARK.gen" && -f "$OUTJ" ]] && json_ok "$OUTJ"; then
 else
   rm -f "${MARK:-/nonexistent}.gen" "${MARK:-/nonexistent}.judge"
   pixi run python -u scripts/eval_mm_docqa.py --mode "$MODE" --checkpoint_path "$CKPT" \
-    --data_path "$DATA" --output_path "$OUTJ" --topk_docs $TOPK --image_max_pixels $PX $MINPXARG --max_new_tokens $MNT $LIM $RATEARG $ADAPTERARG $MERGEARG $CFGARG $SAMPARG $CSARG $RAWARG $STYLEARG $GOLDARG $MQARG $KEEPFARG $CMLARG $HSARG $CHUNKARG $XDARG $DMLARG $RANKARG $DROPARG $KEEPARG $DENSEARG
+    --data_path "$DATA" --output_path "$OUTJ" --topk_docs $TOPK --image_max_pixels $PX $MINPXARG --max_new_tokens $MNT $LIM $RATEARG $ADAPTERARG $MERGEARG $CFGARG $SAMPARG $CSARG $RAWARG $STYLEARG $GOLDARG $QDARG $MQARG $KEEPFARG $CMLARG $HSARG $CHUNKARG $XDARG $DMLARG $RANKARG $DROPARG $KEEPARG $DENSEARG
   RC=$?
   [[ $RC -eq 0 && -n "$MARK" ]] && touch "$MARK.gen"
 fi

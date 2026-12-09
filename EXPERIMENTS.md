@@ -1853,3 +1853,10 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
   - did: executed owner REQUEST (checkpoint 4 = option A): P verdicts final, hand-off 227024 to the pisco chats, note on 41c66d, docs/stage2_rebuild.md + law + display + report + retro (Lessons) + retro gripe; BLOCKED.md and REQUEST deleted
   - saw: nothing running; 223.5 GPU-h over 52 runs; 0 submissions this wake
   - next: standby; owner may disarm
+- 2026-12-09 17:13 eval_mm_4b.sh: answer cap is now env MNT (default 32 unchanged)
+  - did: MNT=N -> --max_new_tokens N, output suffix _mnt<N>, factor max_new_tokens=<N>; scripts/longdoc/eval_mnt.sbatch now a pass-through
+  - saw: stub test: default byte-identical to HEAD (5 env cases); MNT=256 = old longdoc wrapper's names exactly
+  - next: campaign longread re-measures the yardstick at a raised cap (hand-off 8d45d0)
+- 2026-12-09 17:23 eval_mm_4b.sh: env QD=1 passes --query_dependent (files _qd, factor query_dependent=1); campaigns longread + qcomp drafted
+  - saw: stub test: default byte-identical to HEAD (6 env cases); prefix counts toward MEM budget (mm_utils.py:199) = a slot-count confound for qcomp
+  - next: owner reviews both DECISIONS.md before arming

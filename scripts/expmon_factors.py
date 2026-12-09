@@ -28,7 +28,8 @@ KIND = {"pt_mm_4b.sh": "pt_mm", "ft_mm_4b.sh": "ft_mm", "eval_mm_4b.sh": "eval_m
 # Launcher knobs passed as environment variables (expmon runs this hook in the launching shell).
 ENV_FACTORS = {
     "ft_mm_4b.sh": {"FT_DATA": "ft_data"},
-    "eval_mm_4b.sh": {"TOPK": "topk", "PX": "max_pixels", "NSAMP": "samples_per_q", "MERGE": "merged"},
+    "eval_mm_4b.sh": {"TOPK": "topk", "PX": "max_pixels", "NSAMP": "samples_per_q", "MERGE": "merged",
+                      "MNT": "max_new_tokens", "QD": "query_dependent"},
 }
 
 
