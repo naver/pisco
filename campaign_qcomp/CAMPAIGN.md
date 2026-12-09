@@ -37,7 +37,7 @@ add the question the same way (both go through `MultimodalFineTuningCollator.exa
 | G0. shake-out | `scripts/qcomp/shakeout.sbatch` (to write) | `query_dependent` on / off on 20 document rows, 20 photo rows, 20 text eval rows | collator, PX 1003520, rate 8 | **feasibility gate**, ALONE, first | 0.6 |
 | C. control (already trained) | `scripts/rebuild/ft.sbatch P 42 / 43` (run, never edited); its raised-cap evals are campaign longread's arm C (read here, never launched) | nothing; re-evaluated at the raised cap only | the recipe | the baseline of every gate | 0 (longread runs them) |
 | Q. query-dependent finetune | `scripts/qcomp/ft_qd.sbatch <42\|43>` (to write: ft.sbatch's P path + the one append override, output `expQ/qcomp/ft_qd_s<seed>/`) | the question in the compressor input at finetune AND at eval | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 3 per seed = 28 |
-| X. cost | `scripts/qcomp/bench_qd.sbatch` (to write: wraps `scripts/bench_compress_cost.py` unchanged, `--data eval_data/mm_docqa_1500_1m --pixels 1003520 --rate 8`) | — | — | reported, decides nothing | 0.5 |
+| X. cost | `scripts/qcomp/bench_qd.sbatch` (to write: wraps `scripts/bench_compress_cost.py` unchanged, `--data eval_data/mm_docqa_1500_1m --pixels 1003520 --rate 8`) | — | — | reported, decides nothing: the QUERY-TIME compression per question = pages per question × measured ms per page (with the question prefix), against 0 with a stored index, for documents, photos and text (the bench times one page; a plain with-vs-without run would hide that every page is recompressed per question — question review 2026-12-09) | 0.5 |
 | Z. stage 2 with questions | needs a `pisco/mm_collator.py` change the wake may NOT write (stage-2 tasks carry no question today) → hand-off to the pisco chats | a question in stage-2 compressor rows | — | **owner checkpoint first** | ≈ 66, outside the budget |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. `ft_qd.sbatch` keeps
@@ -49,8 +49,8 @@ repeats the original command exactly.
 - Outputs under `expQ/qcomp/**` only; never write into a recorded dir. Eval files are named by `eval_mm_4b.sh`, e.g.
   `expQ/qcomp/ft_qd_s42/eval/mm_docqa_pisco_px1003520_qd_mnt<N>_mm_docqa_1500_1m.json`; the control's twin is the same
   name without `_qd` under `expQ/longread/ctl_P_s4{2,3}/eval/` (campaign longread's arm C, fixed names in its law), the
-  uncompressed twin under `expQ/base_qwen35_4b/eval/`. **This campaign never launches a control or uncompressed eval:
-  while the file is missing and longread's cell is queued or running, `wake-when job:<its id>`; when longread has none
+  uncompressed twin under `expQ/base_qwen35_4b/eval/`. **This campaign never launches a control or uncompressed eval on a
+  house set (longread's arm C runs those; the mixed guard's controls are this campaign's own, below): while the file is missing and longread's cell is queued or running, `wake-when job:<its id>`; when longread has none
   queued, `expmon handoff add --to pisco:longread` naming the file.**
 - Every intent note records the md5 of `eval_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_mm_docqa.py`,
   `scripts/paired_judge.py`, `pisco/model.py`, `pisco/mm_collator.py` and the git SHA; two cells pair only on the same
@@ -88,6 +88,14 @@ inside ±3 pt. Noise band 1.2 pt (`CAMP_NOISE_PT`): below it nothing is a result
   loses ≥ 3 pt with the CI below 0. Known-positive control the gate must recover: the uncompressed decoder on the same
   questions beats the control by ≥ +10 pt on documents (recorded +16 pt at cap 32, .809 vs .649) — if it does not, the
   judge / pairing registers nothing and this gate decides nothing.
+  - Arm Q's documents set is also read with `QD=0` at both seeds (≈ 1 GPU-h): a gain that holds without the question
+    comes from the training, not from question-specific slots, and keeps the index; QD=1 ≈ QD=0 says the compressor did
+    not learn to use the question. Both reads go beside the cost line (question review 2026-12-09).
+  - Mixed guard (owner rule: text, image and mixed): `eval_data/slotcheck_docqa_imgtext_500` (the same 500 house
+    questions, each page as its image then its transcription, 8 documents, `TOPK=8`), arm Q vs control at both seeds,
+    read like the photo / text guards. `QD=1` refuses `CHUNK=1`, so every cell of this set (both sides) runs without
+    CHUNK and with a `CML` above the longest transcription (measure it first; say so in the intent note). Its control
+    cells are this campaign's own (`expQ/qcomp/ctl_P_s4{2,3}/model` symlinks): longread does not run this set (≈ 3 GPU-h).
   - The text guard is read TWICE for arm Q, `QD=1` and `QD=0`: the finetune set holds no text document rows
     (`scripts/rebuild/ft.sbatch`:29), so text with the prefix is out of the finetune's distribution.
   - Guard confound: print the slot inflation of G0 beside each guard. A guard GAIN on a set whose slot budget grew by

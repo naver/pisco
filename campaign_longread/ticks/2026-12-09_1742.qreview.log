@@ -1,0 +1,46 @@
+== question review 2026-12-09_1742  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+== session 6d1718cd-4154-48f2-a4ce-357fdff0009d  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign longread (law sha 1a77c1f46c69bd46) (+300 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+  ↳ 302	##### Arms (+66 lines)
+→ Grep: {"pattern": "p40|p10|eighth|488|4,795|Δ|DiD|drop", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md", "output_mode": "content", "head_limit": 80}
+  ↳ 11:| 2 | extra loss with length, page images, 40 vs 10 pages | ~91 / ~75 (Δ_len −6.5 / −5.3 pt) | DECIDED (provisional) at both seeds, three of four scorers | — (split below) | (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ 1	# Long inputs: where is the bottleneck? (campaign longdoc) (+109 lines)
+→ Grep: {"pattern": "distractor|hard|same doc|doc_id|random", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/build_mm_finetune.py", "output_mode": "content", "head_limit": 60}
+  ↳ 5:    multi-page PDF renders with GPT-generated QA (MIT). Streamed shard by shard. (+11 lines)
+I'm checking how the training data picks its extra pages, to judge whether the long-input finetune can show the effect on the long-document test set.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/build_mm_finetune.py
+  ↳ 1	"""Build the multimodal RAG finetuning set: page images as retrieved documents + QA. (+129 lines)
+→ Glob: {"pattern": "scripts/longdoc/*.py"}
+→ Glob: {"pattern": "eval_data/longdoc_*"}
+→ Glob: {"pattern": "expQ/rebuild/ft_P_s4*/model/config.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*.py", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc"}
+  ↳ scripts/longdoc/audit_table.py (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model/config.json
+  ↳ 1	{ (+40 lines)
+→ Grep: {"pattern": "gradient_checkpointing|topk_docs|decoder_max_length|training_dataset|bf16|fp16", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/training_config.yaml", "output_mode": "content"}
+  ↳ 18:  bf16: true (+4 lines)
+→ Grep: {"pattern": "topk_docs|decoder_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content", "-n": true}
+  ↳ 98:        decoder_max_length=1024, (+7 lines)
+→ Grep: {"pattern": "gold|window|offset|start", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/build_long_pages.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/build_long_pages.py
+  ↳ 1	"""Arm E: build eval_data/longdoc_pages_1500 (see longdoc_build.py for the construction). Extra args pass through.""" (+7 lines)
+Still checking: I'm looking at where the answer page sits in the long test documents, compared with where the planned training rows would put it.
+→ Grep: {"pattern": "evidence|window|gold_positions|shuffle|consecutive", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/longdoc_build.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 3:Source: LongDocURL (dengchao/LongDocURL, Apache-2.0): 2,325 questions on 396 PDFs of 40-150 pages, evidence pages (+37 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/longdoc_build.py
+  ↳ 159	# ---------------------------------------------------------------- questions and windows (+24 lines)
+→ StructuredOutput: {"decision": {"text": "Decide whether to pass a finetune with long document rows (10-40 pages, 1,000-5,000 slots) to the pisco chats as the candidate finetune recipe, or drop it. The test is whether it shrinks the extra accuracy loss from 1…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.2783 turns=19 is_error=False denials=0
+== declared: {"decision": {"text": "Decide whether to pass a finetune with long document rows (10-40 pages, 1,000-5,000 slots) to the pisco chats as the can…", "evidence": "Teach the decoder to read long inputs: finetune with document rows of 10-40 pages (1,000-5,000 slots), one variable, eve…"}, "decisive": {"answer": "yes", "why": "The arms measure the quantity the decision needs: the 40-page minus 10-page change in judge accuracy for the long-row fi…", "evidence": "Δ_drop = (arm p40 − arm p10) − (control p40 − control p10), paired per question, n = 1,407 pairs per seed"}, "missing": [{"what": "After the extra pages are added, reshuffle the page order of every long training row, so the answer page lands at a unif…", "why": "As written, the extra pages are appended and the answer page stays unchanged. If the builder adds them at the end, the a…", "blocks": true, "evidence": "distractor pages drawn from OTHER rows of the same source are appended to a subset of its rows, query / label / gold pag…"}, {"what": "Score the two long-row finetunes and their two controls at the 512-token cap on the long mixed set (m10 / m40) and the l…", "why": "The law reads long mixed documents only when the result is borderline, and never reads long text. The house guards are a…", "blocks": false, "evidence": "every capability read on text, image and mixed documents"}], "summary": "Yes, this campaign can settle its decision. It compares a finetune with long document rows (10-40 pages) against the exi…"}
+== final:
+{"decision":{"text":"Decide whether to pass a finetune with long document rows (10-40 pages, 1,000-5,000 slots) to the pisco chats as the candidate finetune recipe, or drop it. The test is whether it shrinks the extra accuracy loss from 10 to 40 pages against the ordinary finetune of the same fp32 stage-2 start. Every number is read with the answer limit raised to 512 tokens, after the scoring baseline is re-measured at that limit.","evidence":"Teach the decoder to read long inputs: finetune with document rows of 10-40 pages (1,000-5,000 slots), one variable, everything else held."},"decisive":{"answer":"yes","why":"The arms measure the quantity the decision needs: the 40-page minus 10-page change in judge accuracy for the long-row finetune against its own ordinary finetune. Both models start from the same stage-2 checkpoint and are paired per question on 1,407 questions per seed. The test set is the right kind: 40 consecutive pages of one PDF, with the evidence at a random depth. The control models exist. The new metric has a known-positive check: it must recover the recorded +2.8 / +3.3 pt from the slot-dropping probe, and give 0 for a file paired with itself. There is room to move: the reference loses 7.8 / 6.7 pt from 10 to 40 pages, and dropping 7 of every 8 slots already won back about a third to a half of that. So a gain of 3 pt or more at both seeds, or a clear null, is a possible outcome. Either one would change what goes to the pisco chats.","evidence":"Δ_drop = (arm p40 − arm p10) − (control p40 − control p10), paired per question, n = 1,407 pairs per seed"},"missing":[{"what":"After the extra pages are added, reshuffle the page order of every long training row, so the answer page lands at a uniform depth across all 10-40 pages. The 200-row audit must then report a histogram of the answer page's position that covers the whole row before any GPU job.","why":"As written, the extra pages are appended and the answer page stays unchanged. If the builder adds them at the end, the answer is always in the first 4 pages, so the decoder can learn to ignore everything past ~480 slots. In the 40-page test documents the evidence sits at a random depth (page_windows in scripts/longdoc/longdoc_build.py). With that shortcut, a null or a loss would be read as 'long-input training does not help' when the rows never asked for deep reading, so the result would be wrong.","blocks":true,"evidence":"distractor pages drawn from OTHER rows of the same source are appended to a subset of its rows, query / label / gold page unchanged, so only the page count moves"},{"what":"Score the two long-row finetunes and their two controls at the 512-token cap on the long mixed set (m10 / m40) and the long text set that the earlier long-document campaign built. Report these as rows beside the gate (they decide nothing), even when the image gate passes outright.","why":"The law reads long mixed documents only when the result is borderline, and never reads long text. The hous
+== rc=0
+== question review: findings (decisive=yes, 1 missing that block, 1 advice, 0 dropped)

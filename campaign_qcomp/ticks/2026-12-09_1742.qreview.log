@@ -1,0 +1,54 @@
+== question review 2026-12-09_1742  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+== session d201abb1-1723-4ae8-8e0a-6dfadcc5ffba  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign qcomp (law sha 3889cc9a7cd41843) (+388 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+  ↳ 389	|---|---|---|---|---|---| (+94 lines)
+→ Grep: {"pattern": "query_dependent", "path": "/beegfs/scratch/user/hdejean/pisco/pisco", "output_mode": "content"}
+  ↳ pisco/collator.py:742:        query_dependent: bool = False, (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch
+  ↳ 1	#!/bin/bash (+80 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 540	        compressor_max_length=256, (+109 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py
+  ↳ 170	    image_prefix_ids: Optional[List[int]] = None, (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 320	    attention_mask: torch.Tensor, (+69 lines)
+Checking the cost benchmark script and the finetune config to confirm the cost arm and the training arm measure what the decision needs.
+→ Grep: {"pattern": "query|argparse|add_argument", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/bench_compress_cost.py", "output_mode": "content"}
+  ↳ 10:import argparse (+8 lines)
+→ Grep: {"pattern": "train_compressor|freeze_compressor|train_vision_lora|lora|query_dependent|collator_kwargs", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml", "output_mode": "content"}
+  ↳ 38:collator_kwargs: (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bench_compress_cost.py
+  ↳ 1	"""Compression cost per image, split into vision tower and language model, by compressor size. (+94 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml
+  ↳ 1	# MULTIMODAL RAG finetuning: retrieved documents are page images (and/or text passages). (+58 lines)
+→ Grep: {"pattern": "freeze_compressor", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "head_limit": 8}
+  ↳ 96:        freeze_compressor: bool = False, (+9 lines)
+→ Grep: {"pattern": "query|QD|qcomp", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp", "output_mode": "files_with_matches"}
+  ↳ Found 9 files (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/QUESTION.md
+  ↳ 1	Owner, 2026-12-09, pisco chat: "nothing about qury compression?", then "prepare a camp for the query comprssion". (+41 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/ticks/2026-12-09_1742.qreview.log
+  ↳ 1	== question review 2026-12-09_1742  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md (+32 lines)
+→ Grep: {"pattern": "query-dependent|query_dependent|OSCAR", "path": "/beegfs/scratch/user/hdejean/pisco/docs/review_2026-11-18.md", "output_mode": "content", "-C": 2}
+  ↳ 35-- Seeds vary the finetune only; each chain has one stage-1 and one stage-2 run. (+14 lines)
+→ Grep: {"pattern": "query|QD|bench|cost|index", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp/DECISIONS.md", "output_mode": "content"}
+  ↳ 10:- L127: - GPU-hours, round 1 (committed): **45**. Built from measured costs: G0 0.6 · QD smoke 0.6 · two finetunes 22 (10:48 h
+→ Glob: {"pattern": "eval_data/*imgtext*"}
+→ Grep: {"pattern": "mixed|imgtext", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 66:  (a) plumbing: `assert_consistent_n_mems` passes and one `PISCO.compress` forward runs on a mixed batch, no crash;
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+Checking whether a mixed image-plus-text eval set already exists, then I'll write the answer.
+→ Glob: {"pattern": "*imgtext*", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+  ↳ No files found
+→ Grep: {"pattern": "imgtext_500", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_slotcheck/CAMPAIGN.md", "output_mode": "content", "head_limit": 5}
+  ↳ No matches found
+→ StructuredOutput: {"decision": {"text": "Adopt query-dependent compression (feeding the question to the compressor at finetune and at question time) as the recommended recipe, giving up the reusable compress-once index, or keep question-free slots.", "eviden…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.1723 turns=23 is_error=False denials=0
+== declared: {"decision": {"text": "Adopt query-dependent compression (feeding the question to t…", "evidence": "gain worth losing the reusable index (every new question mea…", "file": ""}, "decisive": {"answer": "yes", "why": "The test arm changes one thing: the question goes into the c…", "evidence": "The ONE change of arm Q is the Hydra append form", "file": ""}, "missing": [{"what": "Also read the query-dependent finetunes on the documents set…", "why": "The price of this method is losing the reusable index, and o…", "blocks": false, "evidence": "The text guard is read TWICE for arm Q, `QD=1` and `QD=0`", "file": ""}, {"what": "Add one mixed-document guard (questions whose retrieved docu…", "why": "The owner's binding rule asks for text, image and mixed docu…", "blocks": false, "evidence": "every capability tested on text, image and mixed documents", "file": ""}, {"what": "Report the cost as query-time compression per question: page…", "why": "The benchmark script the cost arm wraps unchanged times one …", "blocks": false, "evidence": "Input = one real eval page at each pixel budget", "file": "scripts/bench_compress_cost.py"}], "summary": "Yes, this campaign can settle whether to adopt question-awar…"}
+== final:
+{"decision":{"text":"Adopt query-dependent compression (feeding the question to the compressor at finetune and at question time) as the recommended recipe, giving up the reusable compress-once index, or keep question-free slots.","evidence":"gain worth losing the reusable index (every new question means compressing its pages again)?","file":""},"decisive":{"answer":"yes","why":"The test arm changes one thing: the question goes into the compressor at finetune and at eval. It starts from the same fixed stage-2 checkpoint as the two ordinary finetunes that already exist, with the same recipe, checked field by field. The compressor is trained during this finetune (freeze_compressor defaults to False), so the model can learn to use the question. The documents set has a 16-point gap to the uncompressed decoder (.649 vs .809), so there is room for a gain to show. The decision reads documents judge accuracy, paired over 1,500 questions at two seeds. That comes with a check that the judge can register a known gap, and a check that slot counts grow by 5% or less. A gain of at least 3 points at both seeds would send an adopt-it hand-off to the owner with the cost beside it. A tie or a loss keeps question-free slots and the index. So some outcome changes the decision, and each arm measures the quantity the decision uses.","evidence":"The ONE change of arm Q is the Hydra append form","file":""},"missing":[{"what":"Also read the query-dependent finetunes on the documents set with the question removed from the compressor (QD=0), at both seeds, next to the QD=1 read.","why":"The price of this method is losing the reusable index, and only the question at question time costs that. If the query-dependent model scores just as well without the question, a gain would come from the training, not from question-specific slots, and the owner could keep the index. A tie at QD=1 and QD=0 would also show the compressor never learned to use the question. Today the law reads QD=0 for text only.","blocks":false,"evidence":"The text guard is read TWICE for arm Q, `QD=1` and `QD=0`","file":""},{"what":"Add one mixed-document guard (questions whose retrieved documents mix page images and text passages), read paired against the control at both seeds like the photos and text guards.","why":"The owner's binding rule asks for text, image and mixed documents. In the law, mixed batches appear only in the shake-out crash check, never in a judged read. Mixing is also where the question prefix behaves differently: it is prepended to image spans but added before chunking on text.","blocks":false,"evidence":"every capability tested on text, image and mixed documents","file":""},{"what":"Report the cost as query-time compression per question: pages per question times measured milliseconds per page for the query-dependent model, against no query-time compression with a stored index. Give it for documents, photos and text.","why":"The benchmark script the cost arm wraps unchanged times one imag
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)

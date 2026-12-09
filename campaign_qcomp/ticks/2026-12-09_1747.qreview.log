@@ -1,0 +1,42 @@
+== question review 2026-12-09_1747  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+== session 8da2166e-776f-4a84-9014-d1e0afbce5cb  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign qcomp (law sha 538704625ad72f92) (+387 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/QREVIEW_INPUT.md
+  ↳ 389	- plumbing passed, decides nothing: COMPLETED 0:0 8:54 homer-014, one attempt; 30/30 rows in each of img / text / imgtext, empty predictions 0/30 each, no 'exceeds' error; mems_used 11,404 / 2,412 (+102 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py
+  ↳ 150	        self.image_grid_thw.extend(other.image_grid_thw) (+89 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch
+  ↳ 1	#!/bin/bash (+80 lines)
+→ Grep: {"pattern": "query_dependent|image_prefix_ids|preprend_query", "path": "/beegfs/scratch/user/hdejean/pisco/pisco", "output_mode": "content"}
+  ↳ pisco/mm_utils.py:170:    image_prefix_ids: Optional[List[int]] = None, (+25 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 520	    Decoder prompt is the parent's: "Document j:" + <MEM>*n_j per doc inside the RAG chat (+182 lines)
+Still reading the code. I'm checking how the question reaches the compressor's slots on images and on text, which decides whether the finetune arm can show an effect.
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 300	    is_mem = (input_ids == mem_token_id).long() * mask (+109 lines)
+→ Grep: {"pattern": "freeze_compressor|lora_compressor|train_compressor|compressor_lora|collator_class|query_dependent", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml", "output_mode": "content"}
+  ↳ 27:collator_class: pisco.mm_collator.MultimodalFineTuningCollator
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml
+  ↳ 1	output_dir: ./outputs/run (+38 lines)
+→ Grep: {"pattern": "add_argument|query|prefix", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/bench_compress_cost.py", "output_mode": "content"}
+  ↳ 38:    ap.add_argument("--models", default="Qwen/Qwen3.5-0.8B-Base,Qwen/Qwen3.5-2B,Qwen/Qwen3.5-4B") (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bench_compress_cost.py
+  ↳ 1	"""Compression cost per image, split into vision tower and language model, by compressor size. (+94 lines)
+→ Grep: {"pattern": "QD|query_dependent|MNT", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 51:QDARG=""; QDF=""; [[ "${QD:-0}" == "1" ]] && { QDARG="--query_dependent"; QDF=" query_dependent=1"; SUF="${SUF}_qd"; }   # env QD=1: the question goes into the compressor input too (OSCAR; for chec (+5 lines)
+→ Grep: {"pattern": "query_dependent", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 17:--compressor_max_length, clean_text, the OSCAR query prefix with --query_dependent). A prompt longer than (+6 lines)
+Almost done. I'm checking that the sibling campaign really produces the control files at the raised answer cap, since this campaign depends on them.
+→ Grep: {"pattern": "ctl_P_s4|arm C|MNT=512", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md", "output_mode": "content", "head_limit": 15}
+  ↳ 11:[Omitted long matching line] (+9 lines)
+→ StructuredOutput: {"__unparsedToolInput": {"raw": "{\"decision\": \n<parameter name=\"text\">Should the model feed the question to the compressor (at finetune and when serving),,0}", "len": 124}}
+  ↳ <tool_use_error>InputValidationError: StructuredOutput was called with input that could not be parsed as JSON. (+3 lines)
+→ StructuredOutput: {"decision": {"text": "Switch to query-dependent compression (the question also goes into the compressor at finetune and at serving, so each new question means compressing its pages again), or keep today's question-free compression with its…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.9630 turns=17 is_error=False denials=0
+== declared: {"decision": {"text": "Switch to query-dependent compression (the question also goes into the compressor at finetune and at serving, so each ne…", "evidence": "gain worth losing the reusable index (every new question means compressing its pages again)?", "file": ""}, "decisive": {"answer": "yes", "why": "The question-fed finetune starts from the same checkpoint as the existing ordinary finetunes and uses the same recipe. T…", "evidence": "**PASS = documents ≥ +3 pt with the CI above 0 and above the seed floor at BOTH seeds**, and neither photos nor text", "file": ""}, "missing": [{"what": "The cost cell should time compression with the question prefix added, and should also time text passages. The compressio…", "why": "The owner weighs the score against the cost of compressing pages again for every question. The law asks for a cost per q…", "blocks": false, "evidence": "Input = one real eval page at each pixel budget: <|vision_start|> <|image_pad|>*N <|vision_end|> followed", "file": "scripts/bench_compress_cost.py"}], "summary": "Yes: the planned comparison can settle the question. Two finetunes with the question also fed to the compressor are comp…"}
+== final:
+{"decision":{"text":"Switch to query-dependent compression (the question also goes into the compressor at finetune and at serving, so each new question means compressing its pages again), or keep today's question-free compression with its reusable index.","evidence":"gain worth losing the reusable index (every new question means compressing its pages again)?","file":""},"decisive":{"answer":"yes","why":"The question-fed finetune starts from the same checkpoint as the existing ordinary finetunes and uses the same recipe. The only change is the question in the compressor input, and the config check kills a run on any other difference. Both are judged on the same 1,500 document questions at both seeds, with photo, text and mixed guards. A gain of 3 points or more at both seeds would send a candidate to the owner. A tie or a loss keeps question-free compression and closes the costlier stage-2 step. The code confirms the question reaches the slots: the slots sit at the end of the compressor input, so with causal attention they see the question prefix. Training and eval add the question the same way, through the same collator method. A feasibility check runs first and bounds the extra-slot confound to 5% or less on documents. A second read of the question-fed model without the question separates the effect of the training from question-specific slots.","evidence":"**PASS = documents ≥ +3 pt with the CI above 0 and above the seed floor at BOTH seeds**, and neither photos nor text","file":""},"missing":[{"what":"The cost cell should time compression with the question prefix added, and should also time text passages. The compression benchmark, run unchanged as the law asks, times one image page with no question and cannot time text. So the wrapper under scripts/qcomp must do those two timings itself, or the cost line should say they were not measured.","why":"The owner weighs the score against the cost of compressing pages again for every question. The law asks for a cost per question with the question prefix, for documents, photos and text. The benchmark as written gives only a question-free image-page time. The decision can still be taken from a near-equal per-page time times pages per question, so this does not block.","blocks":false,"evidence":"Input = one real eval page at each pixel budget: <|vision_start|> <|image_pad|>*N <|vision_end|> followed","file":"scripts/bench_compress_cost.py"}],"summary":"Yes: the planned comparison can settle the question. Two finetunes with the question also fed to the compressor are compared with the two existing ordinary finetunes from the same start, on the same 1,500 document questions per seed, at both seeds, with photo, text and mixed guards and a check that the question does not quietly add slots. One small gap: the timing script, run unchanged, measures one image page with no question and cannot time text, so the cost per question must be timed in the campaign's own wrapper or reported as not measured."}
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 1 advice, 0 dropped)

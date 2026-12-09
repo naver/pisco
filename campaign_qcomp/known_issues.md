@@ -4,6 +4,7 @@ The LLM wake adds one row per NEW symptom it resolved. Seeded from the splare, r
 
 | symptom | verdict | action |
 |---|---|---|
+| arm X: `scripts/bench_compress_cost.py` times ONE image page with no question prefix and cannot time text (question review 2026-12-09) | the unchanged bench cannot give the cost line the law asks for (with the prefix; documents, photos and text) | `scripts/qcomp/` does those timings itself (its own script, the same model load and `PISCO.compress` call as the bench), or the cost line says "not measured" for what it lacks; never report the question-free image time as the query-dependent cost |
 | gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action |
 | many probe/eval jobs FAILED within seconds, `OSError: Repo id must be in the form` | snapshot self-clean race, benign | ignore; re-run later only if the metric is needed |
 | RUNNING, log empty for >10 min, `↳ hint` from expmon check | block-buffered stdout in the launcher (python \| grep/tee) | `expmon occupancy J`; if GPUs are busy, no action; fix the launcher (`python -u`) at the next relaunch |

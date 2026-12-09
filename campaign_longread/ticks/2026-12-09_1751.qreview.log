@@ -1,0 +1,54 @@
+== question review 2026-12-09_1751  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+== session 4ff3c03c-3d50-461c-bd1d-8d3c500b82b9  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign longread (law sha 03c9a3a8c7e50f39) (+293 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/QREVIEW_INPUT.md
+  ↳ 295	- healthy: COMPLETED 0:0 2:23 homer-019, one attempt; 4 copies x 1,500 rows, project prompt on all, unparseable 0 (4/4); copies' judge_rubric reproduce the rubric pairs exactly (+.084 / +.098). MR (+75 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/QUESTION_REVIEW.md
+  ↳ 1	# QUESTION REVIEW -- 2026-12-09_1747   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake) (+22 lines)
+→ Glob: {"pattern": "scripts/{rebuild,longdoc,longread}/*"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 600	        query_dependent); `doc_images` aligns with `docs` (None = text). The eval (+102 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": ".", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch", "output_mode": "content"}
+  ↳ 1:#!/bin/bash (+79 lines)
+→ Grep: {"pattern": "topk|max_length|teacher|kd|collator", "path": "/beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh", "output_mode": "content", "-i": true}
+  ↳ 25:shift $(( $# < 4 ? $# : 4 )); EXTRA="$@"   # further args = Hydra overrides (e.g. collator_kwargs.topk_docs=8) (+2 lines)
+→ Grep: {"pattern": "topk|max_length|teacher|kd_|collator", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml", "output_mode": "content"}
+  ↳ 36:collator_class: pisco.mm_collator.MultimodalFineTuningCollator (+5 lines)
+Checking whether raising the decoder prompt limit could also change the untouched training rows, then answering.
+→ Grep: {"pattern": "decoder_max_length|truncat", "path": "/beegfs/scratch/user/hdejean/pisco/docs/slot_checks.md", "output_mode": "content"}
+  ↳ No matches found
+→ Grep: {"pattern": "decoder_max_length|DML|teacher_inputs", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md", "output_mode": "content"}
+  ↳ No matches found
+→ Grep: {"pattern": "1,024|1024|prompt max|longest prompt", "path": "/beegfs/scratch/user/hdejean/pisco/docs/slot_checks.md", "output_mode": "content"}
+  ↳ 150:1,024-token cap. Read 2 ran on `pisco/model.py` f8ae6efe (another chat's guard for one-row padded batches; the eval pads (+1 lines)
+→ Grep: {"pattern": "teacher_inputs|teacher_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/configs", "output_mode": "content"}
+  ↳ pisco/configs/finetune_mm_kd.yaml:18:  teacher_inputs: True (+1 lines)
+→ Grep: {"pattern": "config-name|train.py", "path": "/beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh", "output_mode": "content"}
+  ↳ 32:pixi run python -u pisco/train.py --config-name=finetune_mm \
+→ Grep: {"pattern": "decoder_max_length|topk_docs|training_dataset", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/training_config.yaml", "output_mode": "content"}
+  ↳ 25:  training_dataset: /beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher:20000,/beegfs/scratch/user/hdejean/pisco/data/mm_ft_natural_8k_teacher:8000 (+2 lines)
+→ Grep: {"pattern": "DML|TOPK|CML|MNT|PX", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch", "output_mode": "content"}
+  ↳ 14:#   expmon launch --exp longdoc --stage U --env MNT=512 --env PX=1003520 … scripts/longdoc/eval_seq.sbatch \ (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch
+  ↳ 1	#!/bin/bash (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ 275	Training rows: 2,000 sampled per stage. Eval rows: every question of the set. "Span" = the decoder position span of (+29 lines)
+Checking whether the training code changed since the control finetunes ran, then answering.
+→ Grep: {"pattern": "pisco/model.py|pisco/mm_collator.py|pisco/mm_utils.py|pisco/train.py|ft_mm_4b.sh|^[0-9a-f]{7,8}$", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194989.out", "output_mode": "content", "head_limit": 20}
+  ↳ 3:d423284 (+6 lines)
+→ Grep: {"pattern": "TOPK|DML|topk", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 27:TOPK=${TOPK:-4}  # docs/frames per question (env); nav_ft_* windows carry 8 frames -> TOPK=8 (+6 lines)
+→ Grep: {"pattern": "extra_distractors", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true}
+  ↳ 594:    ap.add_argument("--extra_distractors", type=int, default=0, (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 590	                    help="with --mem_keep_frac: keep the first slots of each chunk, or every k-th slot (k = 1/frac); attn / " (+7 lines)
+→ StructuredOutput: {"decision": {"text": "The owner will decide whether to hand the finetune that shows the decoder long document rows (10-40 pages, 1,000-5,000 compressed slots) to the pisco chats as the candidate finetune recipe, or drop it. The test is whe…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0432 turns=23 is_error=False denials=0
+== declared: {"decision": {"text": "The owner will decide whether to hand the finetune that shows the decoder long document rows (10-40 pages, 1,000-5,000 c…", "evidence": "the winner reaches the pisco chats as a candidate finetune recipe (as arm P did, hand-off 227024) and the owner as ONE q…", "file": ""}, "decisive": {"answer": "yes", "why": "The number that gates the campaign is the one the decision needs: the change in the 10-to-40-page drop, long-row finetun…", "evidence": "Δ_drop = (arm p40 − arm p10) − (control p40 − control p10), paired per question, n = 1,407 pairs per seed", "file": ""}, "missing": [{"what": "For the reported row on held-out long rows, use the house documents set with the eval's existing extra-pages switch (XD=…", "why": "The law says to skip this row if no rows outside both finetunes exist. Both finetunes use all 20,000 rows of the documen…", "blocks": false, "evidence": "add N pages of other documents of the same source, then shuffle (with_distractors)", "file": "scripts/eval_mm_docqa.py"}], "summary": "Yes, this campaign can settle its question. It compares a finetune that shows the decoder 10-40-page document rows again…"}
+== final:
+{"decision":{"text":"The owner will decide whether to hand the finetune that shows the decoder long document rows (10-40 pages, 1,000-5,000 compressed slots) to the pisco chats as the candidate finetune recipe, or drop it. The test is whether it shrinks the extra accuracy loss from 10 to 40 pages against the ordinary finetune from the same fp32 stage-2 start, with every number first re-measured at a 512-token answer cap.","evidence":"the winner reaches the pisco chats as a candidate finetune recipe (as arm P did, hand-off 227024) and the owner as ONE question","file":""},"decisive":{"answer":"yes","why":"The number that gates the campaign is the one the decision needs: the change in the 10-to-40-page drop, long-row finetune minus ordinary finetune. It is paired per question on 1,407 real 40-page PDF questions per seed. Both finetunes start from the same checkpoint, and the ordinary finetunes already exist as the control. The control and the uncompressed decoder are re-scored at the 512-token cap before any training arm is read. The new metric must first reproduce a recorded inference result that moved this same drop by about 3 pt, so the metric is known to move. Both gaps from the last review are now fixed in the law. The untouched rows are stored cut to 4 documents, and an audit checks their slot counts row by row. A reported row on held-out long rows was also added. Raising the decoder prompt limit from 1,024 does not change the untouched rows, because the ordinary finetune's prompts top out at 630 tokens (docs/longdoc_diagnosis.md, finetune row). A pass at both seeds would hand over a recipe, and a miss would drop it. Either result changes what the owner does.","evidence":"Δ_drop = (arm p40 − arm p10) − (control p40 − control p10), paired per question, n = 1,407 pairs per seed","file":""},"missing":[{"what":"For the reported row on held-out long rows, use the house documents set with the eval's existing extra-pages switch (XD=36, TOPK=40, a decoder prompt limit of at least 6,144). Run it on the long-row finetune at seed 42 and on its control, so that the row is never skipped for lack of unused training rows.","why":"The law says to skip this row if no rows outside both finetunes exist. Both finetunes use all 20,000 rows of the document training source. The eval already has a switch that pads each question with pages from other documents of the same source and shuffles them. That is exactly how the training long rows are built, and it runs on the house documents set, which neither finetune saw. Without this row, a missed gate cannot be split into 'the decoder did not learn long rows' versus 'it learned them, but that did not carry over to same-PDF pages'. The gate does not need this row to decide, so it does not block.","blocks":false,"evidence":"add N pages of other documents of the same source, then shuffle (with_distractors)","file":"scripts/eval_mm_docqa.py"}],"summary":"Yes, this campaign can settle its question. It compares a finetune tha
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 1 advice, 0 dropped)

@@ -7,22 +7,22 @@ deleting the `GUESS:` marker; `expmon campaign preflight` refuses while one is l
 - none
 
 ## Always yours: budget
-- L127: - GPU-hours, round 1 (committed): **45**. Built from measured costs: G0 0.6 · QD smoke 0.6 · two finetunes 22 (10:48 h
-- L132: - **Owner checkpoint:** before arm Z (a stage 2 whose rows carry a question — ≈ 66 GPU-h and a `pisco/mm_collator.py`
+- L135: - GPU-hours, round 1 (committed): **45**. Built from measured costs: G0 0.6 · QD smoke 0.6 · two finetunes 22 (10:48 h
+- L140: - **Owner checkpoint:** before arm Z (a stage 2 whose rows carry a question — ≈ 66 GPU-h and a `pisco/mm_collator.py`
 
 ## Always yours: which score this campaign moves
 - L24: **Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.649 / .645**, target **≥ .679 / .675** (seeds 42 / 43).
 
 ## Always yours: where your go-ahead is needed
 - L41: | Z. stage 2 with questions | needs a `pisco/mm_collator.py` change the wake may NOT write (stage-2 tasks carry no question today) → hand-off to the pisco chats | a question in stage-2 compressor rows | — | **owner checkpoint first** | ≈ 66, outside the budg …
-- L132: - **Owner checkpoint:** before arm Z (a stage 2 whose rows carry a question — ≈ 66 GPU-h and a `pisco/mm_collator.py`
-- L221: 7. Settled by campaign 'rebuild' (hold constant what won, do not retry what closed): P-ft s42, FINAL (owner checkpoint (4), option A, 2026-12-04 16:38): gate-2 pass at seed 42 (documents +3.3 pt [+1.2, +5.3] p .003, 194990); its seed-43 repeat 195192 under t …
+- L140: - **Owner checkpoint:** before arm Z (a stage 2 whose rows carry a question — ≈ 66 GPU-h and a `pisco/mm_collator.py`
+- L229: 7. Settled by campaign 'rebuild' (hold constant what won, do not retry what closed): P-ft s42, FINAL (owner checkpoint (4), option A, 2026-12-04 16:38): gate-2 pass at seed 42 (documents +3.3 pt [+1.2, +5.3] p .003, 194990); its seed-43 repeat 195192 under t …
 
 ## Always yours: what an accepted result becomes (default-on needs a proper judge)
-- L117: - **On acceptance:** nothing is switched on by the wake. Default-on is refused because the judge is not proper here:
+- L125: - **On acceptance:** nothing is switched on by the wake. Default-on is refused because the judge is not proper here:
 
 ## Always yours: what live campaigns already use
 - longread: 52.9 per photo, 53.3 per text question (docs/stage2_rebuild.md:91-92). Answer cap: the raised cap campaign longread / **≥ +3 pt with the 95% CI above 0 at both seeds** at the raised cap (the control's raised-cap value, from longread's / | C. control (already …
 
 ## Checker findings
-- ⚠ length: 259 lines: every wake re-reads the law; move reasoning out (the templates are ~100 lines, the owner's laws 130-230)
+- ⚠ length: 267 lines: every wake re-reads the law; move reasoning out (the templates are ~100 lines, the owner's laws 130-230)

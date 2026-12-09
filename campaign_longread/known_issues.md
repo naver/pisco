@@ -4,6 +4,7 @@ The LLM wake adds one row per NEW symptom it resolved. Seeded from the splare, r
 
 | symptom | verdict | action |
 |---|---|---|
+| the held-out long-row reported row: both finetunes use all 20,000 document rows, so no unused training row exists (question review 2026-12-09) | not a reason to skip the row | build it from the house documents set with the eval's own distractor switch: `XD=36 TOPK=40 DML>=6144` on `eval_data/mm_docqa_1500_1m` (`scripts/eval_mm_docqa.py --extra_distractors`: pages of other documents of the same source, then shuffled = how the training long rows are built), arm T s42 and its control s42 |
 | gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action |
 | many probe/eval jobs FAILED within seconds, `OSError: Repo id must be in the form` | snapshot self-clean race, benign | ignore; re-run later only if the metric is needed |
 | RUNNING, log empty for >10 min, `↳ hint` from expmon check | block-buffered stdout in the launcher (python \| grep/tee) | `expmon occupancy J`; if GPUs are busy, no action; fix the launcher (`python -u`) at the next relaunch |
