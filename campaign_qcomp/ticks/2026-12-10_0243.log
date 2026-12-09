@@ -1,0 +1,113 @@
+== campaign qcomp wake 2026-12-10_0243  reasons=alert  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796838182 live=195755:RUNNING running=1 pending=0 problems=0 problems_other=1 new=0 gpuh24=0.5 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=8 daemon=1 disk_gb=4887 sig=5c155270 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:195755,195756_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== session c18226fc-67c4-4f86-b55f-c10a87fa1976  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ # Wake brief — campaign qcomp — 2026-12-10_0243   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+91 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp && cat CAMPAIGN.md && echo ======= && cat STATE.md && echo ====== && cat known_issues.md; ls -la
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/c18226fc-67c4-4f86-b55f-c10a87fa1976/tool-results/bx5yqf2ja.txt
+  ↳ 1	# CAMPAIGN qcomp — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+418 lines)
+→ Bash: cat ALERT; echo ====; cat VERIFY.md; echo ====; ls ticks/; cat NEXT; echo; tail -30 ticks/2026-12-10_0213.codereview.log 2>/dev/null
+  ↳ code review 2026-12-10_0213 did NOT run — claude-sonnet-5-5: usage-limit (its Claude login is out of quota until 2026-12-10 02:40; not called): 5 changed file(s) are UNREVIEWED; the review retries aft (+37 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/qcomp/ 2>/dev/null; find expQ/qcomp -maxdepth 2 -newer campaign_qcomp/STATE.md 2>/dev/null | head -30; sacct -j 195756,195755 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End
+  ↳ total 217 (+19 lines)
+Woken by the alert that the automatic code review was skipped (its login was out of quota). The cost bench finished; the smoke training is still running. Reading the bench result now.
+→ Bash: cat expQ/qcomp/bench_195756.out | tail -40; echo ====; python3 -c " ⏎ import json;d=json.load(open('expQ/qcomp/bench_195756/bench_qd.json'));print(json.dumps({k:v for k,v in d.items() if k!='rows'},indent=1)[:3000])"
+  ↳ | Qwen3.5-4B | 4.54 | 0.33 | 1003520 | 768 | 8 | 65.3 | 26.2 | 39.0 | 15.3 | (+200 lines)
+→ Bash: grep -nE "'loss'|\"loss\"|loss':|grad_norm|query-dependent collator|nan|NaN|Error|error" expQ/qcomp/ft_qd_195755.out | grep -v "Loading weights" | tail -20; echo; tail -c 1500 expQ/qcomp/ft_qd_195755.out
+  ↳ 55:  max_grad_norm: 1.0 (+21 lines)
+→ Bash: ls -la scripts/qcomp/ scripts/longread/ 2>/dev/null; echo ====; cat scripts/longread/eval_seq.sbatch 2>/dev/null; echo ====; cat eval_mm_4b.sh
+  ↳ scripts/longread/: (+112 lines)
+→ Bash: grep '"195760"' .expmon/runs.jsonl | python3 -c "import sys,json; [print(json.dumps(json.loads(l),indent=0)[:1500]) for l in sys.stdin]"; ls scripts/longdoc/ | head -30
+  ↳ { (+60 lines)
+→ Bash: cat scripts/longdoc/eval_seq.sbatch; echo; md5sum scripts/longdoc/eval_seq.sbatch; tail -5 eval_mm_4b_195760.out 2>/dev/null; grep -n "wrote\|EXIT CODE\|judge acc\|unparseable" eval_mm_4b_19576[0-2].out 2>/dev/null | tail
+  ↳ #!/bin/bash (+33 lines)
+→ Bash: cat scripts/longdoc/eval_mnt.sbatch; echo ====; cat scripts/qcomp/ft_qd.sbatch; echo ====; cat scripts/qcomp/bench_qd.sbatch | head -30
+  ↳ #!/bin/bash (+123 lines)
+→ Bash: ls -la eval_data/slotcheck_docqa_imgtext_500/ ; cat eval_data/slotcheck_docqa_imgtext_500/stats.json 2>/dev/null | head -60; cat eval_data/slotcheck_docqa_imgtext_500/dml.txt 2>/dev/null
+  ↳ total 3 (+14 lines)
+→ Bash: grep 'slotcheck_docqa_imgtext_500' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d['jobid'],d.get('exp'),d.get('stage'),d['launcher'],' '.join(a.split('/')[-1] if '/' in a else a for …
+  ↳ campaign_slotcheck/known_issues.md:45:| `build_text_sets.sbatch` exits 4, `FAIL text: a text chunk of 289 tokens > CML 256 (+1 <MEM>)` / `FAIL imgtext: … 903 tokens …` (192214, 2026-11-19) | a bug in  (+18 lines)
+→ Bash: sed -n 125,160p docs/slot_checks.md; grep -rln "imgtext_500" scripts/slotcheck/ 2>/dev/null | head; grep -n "imgtext" scripts/slotcheck/*.sbatch 2>/dev/null | head
+  ↳ ## Check 3 — do text slots of the page's own words keep what image slots lose? (decided 2026-11-20: image + text slots beat image slots) (+42 lines)
+→ Bash: sed -n 1,40p scripts/slotcheck/build_text_sets.sbatch; ls expQ/slotcheck/ | head -40
+  ↳ #!/bin/bash (+69 lines)
+→ Bash: ls -la expQ/slotcheck/transcribe/ expQ/slotcheck/textsets_192221/ | head -20; python3 -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('expQ/slotcheck/transcribe/shard*.json')): ⏎     d=json.load(open(f));  ⏎     print(f,type(d).__name__…
+  ↳ expQ/slotcheck/textsets_192221/: (+17 lines)
+→ Bash: python3 -c " ⏎ import json,glob ⏎ mx=[];caps=0 ⏎ for f in sorted(glob.glob('expQ/slotcheck/transcribe/shard?of4.json')): ⏎     d=json.load(open(f)); ks=list(d.keys());  ⏎     p=d[ks[1]] ⏎     if f.endswith('0of4.json'): print(ks, type(p).__…
+  ↳ ['args', 'records'] list 317 (+3 lines)
+→ Bash: python3 -c " ⏎ import json,glob ⏎ nt=[] ⏎ for f in sorted(glob.glob('expQ/slotcheck/transcribe/shard?of4.json')): ⏎     for x in json.load(open(f))['records']: nt.append(int(x['new_tokens'])) ⏎ nt.sort(); print('pages',len(nt),'max new_toke…
+  ↳ pages 1268 max new_tokens 1038 n at 1024 88 p99 1024 (+98 lines)
+Longest stored page transcription is 1,038 tokens, so the mixed set can run unchunked at a 2,048-token compressor chunk length. Checking measured eval times to size the job time limits.
+→ Bash: grep -naE "^=== |set .*:|FACTORS|wrote|judge accuracy|elapsed|took|EXIT" expQ/slotcheck/eval_x_192239.out | head -30; sacct -j 192239 -X -o JobID,Elapsed,MaxRSS,NodeList,State; ls -la --time-style=+%H:%M:%S expQ/slotcheck/x_s42*/eval/ 2>/de…
+  ↳ 2:FACTORS kind=eval_x arm=X cell=x_s42 sets=img,text,imgtext limit=all tag=_r2 judge=1 model=/beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/model px=1003520 mnt=32 (+40 lines)
+→ Bash: for j in 195760 195762; do f=expQ/longdoc/eval_seq_$j.out; echo "== $j"; grep -naE "=== eval_seq set|wrote|EXIT CODE|judge acc" $f | tail -5; tail -c 400 $f | tr '\r' '\n' | tail -2; done; date
+  ↳ == 195760 (+6 lines)
+→ Bash: ls -t expQ/longread/ 2>/dev/null | head; scontrol show job 195760 | grep -E "StdOut|StartTime"; 
+  ↳ eval_seq_195761.out (+6 lines)
+→ Bash: for j in 195760 195761 195762; do f=expQ/longread/eval_seq_$j.out; echo "== $j"; grep -naE "=== eval_seq set|wrote|EXIT CODE|it/s\]$" $f | tail -3; tail -c 300 $f | tr '\r' '\n' | tail -1; echo; done
+  ↳ == 195760 (+32 lines)
+→ Bash: grep -nE "decoder_max_length|compressor_max_length|query_dependent|chunk_docs" scripts/eval_mm_docqa.py | head -20; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_coll…
+  ↳ 17:--compressor_max_length, clean_text, the OSCAR query prefix with --query_dependent). A prompt longer than (+26 lines)
+→ Bash: for f in shakeout.py shakeout.sbatch ft_qd.sbatch bench_qd.py bench_qd.sbatch; do echo "$f $(git show HEAD:scripts/qcomp/$f | md5sum | cut -c1-8)"; done; git log --oneline -3 -- scripts/qcomp/; git log -1 --format=%h -- docs/query_compressi…
+  ↳ Exit code 2 (+7 lines)
+→ Bash: ls -la expQ/longread/ctl_P_s42/ expQ/rebuild/ft_P_s42/model | head; expmon verdict --help 2>&1 | head -5
+  ↳ expQ/longread/ctl_P_s42/: (+12 lines)
+Recording the cost result and creating the two control-model links for the mixed-set guard.
+→ Bash: expmon verdict 195756 closed "arm X cost (decides nothing), COMPLETED 0:0 7:42 homer-010 A100, 30 questions per set, ft_P_s42 weights: compress time per question without / with the question: documents 426 / 429 ms (4.0 pages per question, 1…
+  ↳ verdict recorded: 195756 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+18 lines)
+→ Bash: grep '"launcher": "eval_mm_4b.sh"' .expmon/runs.jsonl | tail -2 | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d['jobid'],d.get('exp'),d.get('stage'),d.get('parent'),json.dumps(d['argv']),d.get('env'),d.…
+  ↳ 195298 rebuild K_ft_eval 195193 ["/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_K_s43/model", "pisco", "", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_naturalqa_1500"] {'PX': '1003520'} {'pa (+2 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp qcomp --stage M_ctl --parent 195754 -p gpu-be --exclude='homer-[005-009],homer-011' -c 4 --mem 16G --time 1:40:00 --env MNT=512 --env PX=1003520 --env TOPK=8 --env CML=2048 --dry-r…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-011 -c 4 --mem 16G --time 1:40:00 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s42/model pisco  /beegfs/scratch/user (+4 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp qcomp --stage M_ctl --parent 195754 -p gpu-be --exclude='homer-[005-009],homer-011' -c 4 --mem 16G --time 1:40:00 --env MNT=512 --env PX=1003520 --env TOPK=8 --env CML=2048 eval_mm…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/eval_mm_4b_195763.out (+9 lines)
+→ Bash: MD="md5 eval_mm_4b.sh 3bc52a92 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 (= the control finetunes' and G0's); git b0d0c61, scripts/qcomp committed in 3bae0c1 (md5…
+  ↳ expmon note: 159 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: sacct -j 192220 -X -o JobID,Elapsed,MaxRSS,State,NodeList; grep -n "query_dependent" expQ/qcomp/ft_qd_s42_smoke20/training_config.yaml; ls expQ/qcomp/ft_qd_s42_smoke20/; grep -n "export\|--env" $(which expmon) 2>/dev/null | grep -i "export=…
+  ↳ JobID           Elapsed     MaxRSS      State        NodeList  (+9 lines)
+Writing the arm-Q eval launcher (all six reads of one model in one job), so it gets the automatic code review and a 20-row smoke before any full run.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/eval_q.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/eval_q.sbatch (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/eval_q.sbatch
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/eval_q.sbatch has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: mkdir -p /tmp/qcomp_stub && cd /tmp/qcomp_stub && R=/beegfs/scratch/user/hdejean/pisco && { echo '#!/bin/bash'; sed -n '/^CKPT=/,/^LIM=/p' $R/eval_mm_4b.sh | grep -v '^mkdir'; echo 'echo "STUB QD=${QD:-} TOPK=$TOPK CML=${CML:-} CHUNK=${CHUN…
+  ↳ Exit code 2 (+31 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp qcomp --stage Q_eval_smoke --parent 195755 -p gpu-be --exclude='homer-[005-009],homer-011' -c 4 --mem 16G --time 1:30:00 --dependency afterok:195755 --env MNT=512 --env PX=1003520 …
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-011 -c 4 --mem 16G --time 1:30:00 --dependency afterok:195755 scripts/qcomp/eval_q.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/f (+4 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp qcomp --stage Q_eval_smoke --parent 195755 -p gpu-be --exclude='homer-[005-009],homer-011' -c 4 --mem 16G --time 1:30:00 --dependency afterok:195755 --env MNT=512 --env PX=1003520 …
+  ↳ Submitted batch job 195765 (+12 lines)
+→ Bash: expmon note -j 195765 "intent: qcomp plumbing smoke of the NEW launcher scripts/qcomp/eval_q.sbatch (md5 6f581582, uncommitted at launch; stub-tested on the frontend with eval_mm_4b.sh's own naming lines: the 6 output names pair with the co…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+Updating the results document with the cost line.
+→ Bash: cat docs/query_compression.md
+  ↳ # Query-dependent compression on today's model (campaign qcomp) (+44 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/qcomp/bench_195756/bench_qd.json')) ⏎ for s,v in d['sets'].items(): ⏎     c,q=v['ctl'],v['qd'] ⏎     print(s, 'ctl ms/q', round(c['ms_per_question_median']), 'qd', round(q['ms_per_que…
+  ↳ documents ctl ms/q 426 qd 429 pages 4 ms/page 106.6 107.1 slots/q 433.6333333333333 443.6 tok/q 3881.633333333333 3974.266666666667 n 30 (+3 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='docs/query_compression.md' ⏎ s=open(p).read() ⏎ old_status=s[s.index('## Status'):s.index('## G0')] ⏎ new_status='''## Status (2026-12-10 02:55) ⏎  ⏎ | step | what it answers | job | state | ⏎ |---|---|---|---| ⏎ | G0…
+  ↳ 50
+→ Bash: sacct -j 195763,195764 -X -o JobID,State,Elapsed,NodeList; for j in 195763 195764; do tail -c 300 eval_mm_4b_$j.out | tr '\r' '\n' | tail -2; grep -a FACTORS eval_mm_4b_$j.out; done; tail -c 200 expQ/qcomp/ft_qd_195755.out | tr '\r' '\n' | …
+  ↳ JobID             State    Elapsed        NodeList  (+10 lines)
+→ Bash: grep -a -m3 -E "Compressor max length|compressor_max_length|chunk" eval_mm_4b_195763.out
+  ↳ Compressor max length in collator 2048
+→ Bash: timeout 100 expmon display --exp qcomp 2>&1 | tail -3; timeout 60 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qcomp.html   (0 table rows, 0 media files from 0 runs) (+9 lines)
+→ Bash: grep -c '<tr' display_qcomp.html; expmon gripe --open --search "0 table rows" 2>&1 | head -5
+  ↳ 7 (+5 lines)
+Writing the campaign state file for the next wake.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp && python3 - <<'EOF' ⏎ p='known_issues.md' ⏎ s=open(p).read() ⏎ anchor='| `expmon grid longchunk` lists 16' ⏎ row='| ALERT "code review <stamp> did NOT run — <model>: usage-limit (its Cla…
+  ↳ 1
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note "qcomp wake 2026-12-10 02:43" --did "arm X read + closed (195756); mixed-guard control evals 195763/195764 launched (unchunked, CML 2048 = 2x the longest transcription 1,038 tokens); new …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:195765 max 3h (full)", "summary": "I was woken by an alert that the automatic code review of the 02:13 launchers was skipped: the reviewer's login was out of quota. I cleared the alert. The tick runs …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.2773 turns=49 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:195765 max 3h (full)", "summary": "I was woken by an alert that the automatic code review of the 02:13 launchers was skipped: the reviewer's login was out of quota. I cleared the alert. The tick runs the review after this wake, on those files plus the new eval launcher.\n\nCost bench (arm X, which decides nothing) is done and closed. Asking the question does not slow compression. Documents take 426 ms per 4-page question without it a…", "launched": ["195763 mixed guard control P-ft s42 (eval_mm_4b.sh, imgtext 500, TOPK 8, CML 2048, MNT 512)", "195764 mixed guard control P-ft s43 (same)", "195765 eval_q.sbatch 20-row smoke on the gate-1 smoke model, afterok 195755"], "verdicts": [{"jobid": "195756", "verdict": "closed", "note": "arm X cost: documents 426 / 429 ms per 4-page question (no question / with question), photos 100 / 100, text 74 / 74; 0 ms with a stored index; index not reusable with the question"}], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:195765 max 3h (full)","summary":"I was woken by an alert that the automatic code review of the 02:13 launchers was skipped: the reviewer's login was out of quota. I cleared the alert. The tick runs the review after this wake, on those files plus the new eval launcher.\n\nCost bench (arm X, which decides nothing) is done and closed. Asking the question does not slow compression. Documents take 426 ms per 4-page question without it and 429 ms with it; photos 100 / 100 ms; text 74 / 74 ms. The real cost is the index. Without the question, pages are compressed once and stored, so compression costs 0 ms when a question comes. With it, every question compresses its pages again. The table is now in docs/query_compression.md.\n\nThe mixed-guard control evals are running for both seeds (jobs 195763 / 195764). The set is 500 questions, each page given as its image then its transcription. The longest stored transcription is 1,038 tokens, so both sides run unchunked with a 2,048-token compressor chunk.\n\nI wrote scripts/qcomp/eval_q.sbatch: one job that runs all six reads of one model with the question in the compressor (arm Q). A stub test showed the six output names pair with the control files, and wrong settings are refused. Its 20-row smoke (job 195765) starts after the 20-step training smoke (job 195755, step 14 of 20 at 02:50).\n\nNext wake: read the training smoke, the eval-launcher smoke and the code review. If all are clean, launch the two 11-h finetunes (seeds 42 / 43) and seed 42's eval chain. Nothing needed from the owner.","launched":["195763 mixed guard control P-ft s42 (eval_mm_4b.sh, imgtext 500, TOPK 8, CML 2048, MNT 512)","195764 mixed guard control P-ft s43 (same)","195765 eval_q.sbatch 20-row smoke on the gate-1 smoke model, afterok 195755"],"verdicts":[{"jobid":"195756","verdict":"closed","note":"arm X cost: documents 426 / 429 ms per 4-page question (no question / with question), photos 100 / 100, text 74 / 74; 0 ms with a stored index; index not reusable with the question"}],"gripes":[]}
+== rc=0 secs=591
+== verify: 5/8
+== codereview: 0/0

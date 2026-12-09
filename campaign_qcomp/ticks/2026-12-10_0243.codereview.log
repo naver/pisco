@@ -1,0 +1,19 @@
+== code review 2026-12-10_0243  model=claude-sonnet-5-5  files=6 (the wake's own: 6)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/CODEREVIEW_INPUT.md
+== session 5f2f745e-aaba-498a-85ff-51d4c1accc91  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qcomp -- 2026-12-10_0243 (+545 lines)
+→ Grep: {"pattern": "CML|QD|CHUNK|TOPK|LIMIT|\\$1|\\$2|\\$3|\\$4|MNT|PX", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+18 lines)
+→ Grep: {"pattern": "def make_collator", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-A": 25}
+  ↳ 83:def make_collator(model: PISCO, *, topk: int, compressor_max_length: int, image_compr_rate, query_dependent: bool, chunk_docs: bool = False, (+25 lines)
+→ Grep: {"pattern": "doc_images|_as_pil|example_chunks", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 3:Data: a datasets dir (build_mm_eval.py / build_mm_finetune.py schema): docs, doc_images, (+14 lines)
+→ Grep: {"pattern": "def example_chunks|def _as_pil|def clean_text", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content", "-A": 14}
+  ↳ 45:def _as_pil(x): (+41 lines)
+→ StructuredOutput: {"summary": "The change adds six new qcomp scripts: a bench, a feasibility gate, a query-dependent finetune launcher and a six-set eval chain. I read them against the eval path in `eval_mm_docqa.py`, `eval_mm_4b.sh` and the collator's `exam…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.2719 turns=7 is_error=False denials=0
+== declared: {"summary": "The change adds six new qcomp scripts: a bench, a feasibility gate, a query-dependent finetune launcher and a six-set eval chain. I read them against the eval path in `eval_mm_docqa.py`, `eval_mm_4b.sh` and the collator's `example_chunks` and found no bug that would crash a run or corrupt a result.", "findings": []}
+== final:
+{"summary":"The change adds six new qcomp scripts: a bench, a feasibility gate, a query-dependent finetune launcher and a six-set eval chain. I read them against the eval path in `eval_mm_docqa.py`, `eval_mm_4b.sh` and the collator's `example_chunks` and found no bug that would crash a run or corrupt a result.","findings":[]}
+== rc=0

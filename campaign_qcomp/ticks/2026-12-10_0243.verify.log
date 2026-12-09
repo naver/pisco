@@ -1,0 +1,81 @@
+== verifier 2026-12-10_0243  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/VERIFY_INPUT.md
+== session 1e209e54-7bf1-406e-831e-4d03174b7340  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qcomp (+219 lines)
+→ Glob: {"pattern": "expQ/qcomp/**/*.json"}
+→ Glob: {"pattern": "campaign_qcomp/**"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp"}
+  ↳ campaign_qcomp/ticks/.keep (+23 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp"}
+  ↳ expQ/qcomp/g0_195754/g0.json (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/g0_195754/g0.json
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/g0_195754.out
+  ↳ 1	{ (+1766 lines)
+  ↳ 1	FACTORS kind=probe arm=G0 n_per_set=20 px=1003520 rate=8 model=rebuild_P sets=docpages_ft,natural_ft,text_mrqa_ood,mm_docqa_1500_1m (+72 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/bench_195756.out
+  ↳ 1	FACTORS kind=bench arm=X n_per_set=30 px=1003520 rate=8 model=ft_P_s42 sets=mm_docqa_1500_1m,mm_naturalqa_1500,text_mrqa_ood_1500 (+66 lines)
+Checking the cost benchmark file, then the running jobs' logs.
+→ Grep: {"pattern": "\"(n|n_questions|reps|warmup|warm_up|pages_per_q|ms_per_q_ctl|ms_per_q_qd)\"\\s*:", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/bench_195756/bench_qd.json", "output_mode": "content", "head_limit": 40}
+  ↳ 5: "reps": 3, (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_195755.out
+  ↳ 1	FACTORS kind=ft arm=Q query_dependent=1 seed=42 max_steps=20 start=rebuild_P rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+1193 lines)
+→ Grep: {"pattern": "query-dependent collator|'loss'|nan|Traceback|Error|\\d+/20 \\[", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_195755.out", "output_mode": "content", "offset": 0, "head_limit": 40}
+  ↳ 4404:You are using a query-dependent collator. (+11 lines)
+→ Grep: {"pattern": "\\{'loss[^}]*\\}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_195755.out", "output_mode": "content", "-o": true}
+  ↳ 4419:{'loss': '0.5176', 'grad_norm': '0.2617', 'learning_rate': '1.158e-05', 'epoch': '0.02291'}
+→ Grep: {"pattern": "max_steps|ALLOW|allow", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qcomp/ft_qd.sbatch", "output_mode": "content"}
+  ↳ 19:# law's allow-list (scripts/rebuild/config_check.py, run, never edited); any other difference kills the run (exit 3). (+4 lines)
+→ Glob: {"pattern": "**/*19576[345]*", "path": "/beegfs/scratch/user/hdejean/pisco/logs"}
+  ↳ No files found
+→ Grep: {"pattern": "19576[0-5]", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp/ticks/2026-12-10_0243.log", "output_mode": "content", "head_limit": 60}
+  ↳ 22:→ Bash: grep '"195760"' .expmon/runs.jsonl | python3 -c "import sys,json; [print(json.dumps(json.loads(l),indent=0)[:1500]) for l in sys.stdin]"; ls scripts/longdoc/ | head -30 (+16 lines)
+Reading the mixed-guard control logs (jobs 195763/195764) to check their settings.
+→ Grep: {"pattern": "FACTORS|Compressor max length|query_dependent|chunk|EXIT|exceeds|Traceback", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b_195763.out", "output_mode": "content", "head_limit": 30}
+  ↳ 2:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=slotcheck_docqa_imgtext_500 limit=all image_rate=ckpt topk=8 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer (+1 lines)
+→ Grep: {"pattern": "FACTORS|Compressor max length|query_dependent|EXIT|exceeds|Traceback|node", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b_195764.out", "output_mode": "content", "head_limit": 30}
+  ↳ 2:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=slotcheck_docqa_imgtext_500 limit=all image_rate=ckpt topk=8 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer (+1 lines)
+→ Grep: {"pattern": "query_dependent|seed|model_name_or_path", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s43/model/training_config.yaml", "output_mode": "content"}
+  ↳ Path does not exist: /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s43/model/training_config.yaml. Note: your current working directory is /beegfs/scratch/user/hdejean/pisco.
+→ Grep: {"pattern": "FACTORS|=== eval_seq set|wrote|EXIT CODE", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195760.out", "output_mode": "content", "head_limit": 20}
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+1 lines)
+→ Glob: {"pattern": "ctl_P_s4*/model/*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp"}
+  ↳ No files found
+→ Glob: {"pattern": "ft_P_s43/model/*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild"}
+  ↳ expQ/rebuild/ft_P_s43/model/decoder_state.pt (+5 lines)
+→ Grep: {"pattern": "compr_rate|query|connector_out_norm\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s43/model/config.json", "output_mode": "content"}
+  ↳ 4:  "compr_rate": 8, (+1 lines)
+→ Grep: {"pattern": "loaded trainable state|ckpt|model_path|checkpoint", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b_195764.out", "output_mode": "content", "head_limit": 10}
+  ↳ 2:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=slotcheck_docqa_imgtext_500 limit=all image_rate=ckpt topk=8 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/eval_q.sbatch
+  ↳ 1	#!/bin/bash (+61 lines)
+→ Grep: {"pattern": "TOPK|CML|_qd|QD", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 27:TOPK=${TOPK:-4}  # docs/frames per question (env); nav_ft_* windows carry 8 frames -> TOPK=8 (+6 lines)
+Checking that the control's text read uses the same chunk length (4096) as the arm-Q text read.
+→ Grep: {"pattern": "text_mrqa|CML|naturalqa|docqa", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch", "output_mode": "content", "head_limit": 20}
+  ↳ 26:  echo "=== eval_seq set $n: $a  (TOPK=${TOPK:-} CML=${CML:-} DML=${DML:-} KEEPF=${KEEPF:-} KEEPM=${KEEPM:-} MNT=${MNT:-})"
+→ Grep: {"pattern": "eval_seq|text_mrqa|CML=4096", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md", "output_mode": "content", "head_limit": 15}
+  ↳ 11:[Omitted long matching line] (+4 lines)
+→ Grep: {"pattern": "512", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md", "output_mode": "count"}
+  ↳ campaign_longread/CAMPAIGN.md:10 (+2 lines)
+→ Grep: {"pattern": "FACTORS|=== eval_seq set", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195762.out", "output_mode": "content", "head_limit": 6}
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+1 lines)
+→ Grep: {"pattern": "FACTORS|=== eval_seq set", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195761.out", "output_mode": "content", "head_limit": 6}
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+1 lines)
+Checking one oddity: the smoke log prints `max_pixels=451584` in a FACTORS line, while its config says 1,003,520. Comparing with the control's log.
+→ Grep: {"pattern": "FACTORS kind=ft_mm", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild", "glob": "*.out", "output_mode": "content", "head_limit": 10}
+  ↳ expQ/rebuild/ft_194794.out:12:FACTORS kind=ft_mm init=pt_mm_5M_spread samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=rebuild_ft_clean_natural (+8 lines)
+→ Grep: {"pattern": "\\{'loss[^}]*\\}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194988.out", "output_mode": "content", "-o": true, "head_limit": 4}
+  ↳ 4414:{'loss': '0.515', 'grad_norm': '0.6211', 'learning_rate': '1.158e-05', 'epoch': '0.02291'} (+3 lines)
+→ Grep: {"pattern": "MNT=512|cap 512|512 tokens", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md", "output_mode": "content", "-o": true, "head_limit": 10}
+  ↳ 8:cap 512 (+11 lines)
+→ Grep: {"pattern": "10/20 \\[[^\\]]*\\]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_194988.out", "output_mode": "content", "-o": true, "head_limit": 2}
+  ↳ 4414:10/20 [17:20<15:00, 90.08s/it] (+1 lines)
+→ StructuredOutput: {"claims": [{"claim": "provisional: Feasibility gate G0 PASS: documents finetune rows 120.0 / 122.3 = +1.7% median per page (80 pages, bar 5%); documents eval set 108.5 / 110.7 = +1.9% (80). Counter check: question ×20 = +25.6% (bar 20%). A…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.5824 turns=36 is_error=False denials=0
+== declared: {"claims": [{"claim": "provisional: Feasibility gate G0 PASS: documents finetune ro…", "status": "provisional", "reason": "Every number checks out in expQ/qcomp/g0_195754/g0.json and …"}, {"claim": "provisional: reported, not a stop: photos 42.1 / 44.9 slots …", "status": "provisional", "reason": "Checked in g0.json. Photos: median 0.0526 (n=20), total 44.8…"}, {"claim": "provisional: arm X cost (decides nothing): documents 426 / 4…", "status": "provisional", "reason": "Checked in bench_195756.out:44/50/56/57 (n_per_set=30, A100-…"}, {"claim": "Gate-1 smoke of the query-dependent finetune, seed 42, 20 st…", "status": "supported", "reason": "Running-status claim, and it checks out. ft_qd_195755.out:44…"}, "… +4 more"], "summary": "All 8 claims match their backing files: the 3 'Settled' numb…"}
+== final:
+{"claims":[{"claim":"provisional: Feasibility gate G0 PASS: documents finetune rows 120.0 / 122.3 = +1.7% median per page (80 pages, bar 5%); documents eval set 108.5 / 110.7 = +1.9% (80). Counter check: question ×20 = +25.6% (bar 20%). All 19,532 image slots sit inside their image grid; 4.0% of text slots (47 / 1,177) sit on the question prefix. Job 195754, verdict closed (PASS).","status":"provisional","reason":"Every number checks out in expQ/qcomp/g0_195754/g0.json and g0_195754.out:33-54. Documents: median inflation 0.0168 with n=80, slots 120.01 / 122.29. Eval set: median 0.0189 with n=80. The question-x20 control gives 0.256 (≥20% bar). Image slots: 9,783+897+8,852 = 19,532, all inside the grid. Text: 47 / 1,177 slots on the prefix. torch_call errors 0 and mixed compress finite. Both law bars are met (≤5% on documents, ≥20% for the control). The status stays provisional only because the wake labelled it so; it cannot be upgraded."},{"claim":"provisional: reported, not a stop: photos 42.1 / 44.9 slots per page = +5.3% median (+6.4% total, 20 pages); text 56.8 / 58.9 = +4.6% median (+3.7% total, 20 rows of one passage each). Job 195754.","status":"provisional","reason":"Checked in g0.json. Photos: median 0.0526 (n=20), total 44.85/42.15 = +6.41%. Text: median 0.0455 (n=20, 20 pages), total 58.85/56.75 = +3.70%. Per the law these are report-only. On 20 rows they straddle the 5% guard-confound line, and the law already sends that question to the 1,500-row total slot counts. So these numbers are not a budget verdict for the guards."},{"claim":"provisional: arm X cost (decides nothing): documents 426 / 429 ms (4 pages per question, 107 ms per page), photos 100 / 100 ms, text 74 / 74 ms, 30 questions per set, one A100, ft_P_s42; with a stored index query-time compression is 0 ms, with the question every question recompresses its pages and the index is not reusable. Job 195756, verdict closed.","status":"provisional","reason":"Checked in bench_195756.out:44/50/56/57 (n_per_set=30, A100-SXM4-80GB, ft_P_s42 loaded with all connector keys matched) and bench_qd.json (reps 3, warm-up 2). The 107 ms per page comes from the wake's own bench_qd.py. The unchanged bench_compress_cost.py gave 112.6 ms on the base Qwen3.5-4B weights. The 3 ms gap on documents is timing noise and is rightly not claimed as a difference. The status stays provisional because the wake labelled it so."},{"claim":"Gate-1 smoke of the query-dependent finetune, seed 42, 20 steps = 1,280 rows — job 195755 on homer-010, step 14 of 20 at 02:50 (90 s per step, the control's rate); config check OK (5 differences, all allowed: the law's allow-list + hf_training.max_steps, which ft_qd.sbatch adds in smoke mode only).","status":"supported","reason":"Running-status claim, and it checks out. ft_qd_195755.out:4420 shows 14/20 at 23:13 elapsed and 90.0 s/it, against 90.08 s/it for control smoke 194988. Line 99 reads '5 difference(s), 0 unexpected -> OK'. ft_qd.sbatch:40 appends max_steps only whe
+== rc=0
