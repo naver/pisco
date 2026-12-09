@@ -1,0 +1,94 @@
+== campaign qcomp wake 2026-12-10_0643  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796852582 live=195783:RUNNING,195782:RUNNING running=2 pending=0 problems=0 problems_other=0 new=0 gpuh24=8.4 idle_h=0.0 min_util=70 alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4775 sig=37e8eae1 same=5 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== wait condition met: file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json (exists)   (NEXT was: wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json max 4h)
+== session 1e1279f0-9629-45b0-abe2-66ebb1da97cb  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ # Wake brief — campaign qcomp — 2026-12-10_0643   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+108 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat CAMPAIGN.md; echo ======; cat STATE.md; echo =====; cat known_issues.md; ls -la
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/1e1279f0-9629-45b0-abe2-66ebb1da97cb/tool-results/b075kxw9n.txt
+  ↳ 1	# CAMPAIGN qcomp — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+317 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/1e1279f0-9629-45b0-abe2-66ebb1da97cb/tool-results/b075kxw9n.txt
+  ↳ 319	- Bad-node pattern (from longread, checked here with `scontrol … BootTime`): nodes rebooted 2026-12-09 23:49 to (+138 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat VERIFY.md; echo ====; cat CODEREVIEW.md; echo ===; ls ticks | tail; expmon ledger 40 2>&1 | grep -iE "qcomp|1957(5|6|7|8)" | tail -30
+  ↳ # VERIFY — campaign qcomp — 2026-12-10_0343   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+68 lines)
+Checking the training progress and the finished mixed-guard eval, then copying the step-100 checkpoints before they rotate.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/qcomp/ expQ/qcomp/ft_qd_s42 expQ/qcomp/ft_qd_s43 2>&1; sacct -j 195784,195782,195783 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1; sacct -j 195784 -o JobID,State,ExitCo…
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls ft_qd_19578*.out eval_mm_4b_195784.out 2>&1; find expQ/qcomp -maxdepth 1 -name '*1957*'; grep -hE "'loss'|\{'loss" expQ/qcomp/ft_qd_19578*.out ft_qd_19578*.out 2>/dev/null | tail -20
+  ↳ expQ/qcomp/: (+50 lines)
+  ↳ (eval):1: no matches found: ft_qd_19578*.out (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195782 195783; do echo "== $j"; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+'[^}]*\}" expQ/qcomp/ft_qd_$j.out | tail -12; grep -oE "\{'eval_loss'[^}]*\}" expQ/qcomp/ft_qd_$j.out | tail…
+  ↳ == 195782 (+63 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qcomp/eval_q.sbatch; echo ====; ls -la expQ/rebuild/ft_P_s42/ expQ/rebuild/ft_P_s42/model; ls -la expQ/qcomp/ctl_P_s42 expQ/qcomp/ctl_P_s42/eval expQ/qcomp/ctl_P_s43/eval
+  ↳ #!/bin/bash (+106 lines)
+Copying both step-100 checkpoints (model files only) so they survive the trainer's rotation at step 300.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qcomp; for s in 42 43; do src=ft_qd_s$s/checkpoint-100; dst=ft_qd_s${s}_step100/checkpoint-100; [[ -e $dst ]] && { echo "exists $dst"; continue; }; mkdir -p $dst && cp -a $src/chat_template.jinja $…
+  ↳ Exit code 1 (+10 lines)
+Copies match the originals except the 4 optimizer/trainer files, as intended. Now comparing the losses with the control finetunes on the same seeds and rows.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 194989 195192; do f=$(ls ft_${j}.out expQ/rebuild/ft_${j}.out expQ/rebuild/*_${j}.out 2>/dev/null | head -1); echo "== $j $f"; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.]+'" $f | head …
+  ↳ == 194989 expQ/rebuild/ft_194989.out (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; f=expQ/qcomp/ctl_P_s43/eval/mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json; python3 - "$f" expQ/qcomp/ctl_P_s42/eval/mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_do…
+  ↳ ctl_P_s43 dict ['summary', 'records'] (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ import json ⏎ for s in (42,43): ⏎     p=f"expQ/qcomp/ctl_P_s{s}/eval/mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json" ⏎     d=json.load(open(p)); r=d['re…
+  ↳ 42 {'n': 500, 'image_max_pixels': 1003520, 'query_dependent': False, 'judge': 0.664, 'judge/slidevqa': 0.6807228915662651, 'judge/infovqa': 0.5688622754491018, 'judge/mpdocvqa': 0.7425149700598802, 'j (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 195784 closed "health OK: mixed-guard control P-ft s43 (relaunch 1 of 2 of node-fault 195764), 500 / 500 rows judged, 0 unparseable, 0 exceeds, 0 Error 802, COMPLETED 0:0 16:14 homer-016…
+  ↳ verdict recorded: 195784 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; find expQ -name '*mnt512*.json' 2>/dev/null | grep -v -e kept -e lim20 -e qcomp | head -30; grep -n -iE "mnt ?512|cap 512|MNT=512" EXPERIMENTS.md | grep -iE "min|wall|[0-9]+:[0-9]{2}" | head -15
+  ↳ expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_needle_mixed.json (+44 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -E '"(195765|195784|195763)"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print({k:d.get(k) for k in ('jobid','argv','env','slurm','sbatch_args…
+  ↳ {'jobid': '195763', 'argv': ['/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s42/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/slotcheck_docqa_imgtext_500'], 'env': {'CML': ' (+79 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ import json,collections ⏎ p="expQ/rebuild/ft_P_s42/eval" ⏎ import os ⏎ fs=[f for f in os.listdir(p) if f.endswith('.json')] ⏎ print(fs) ⏎ for f in fs: ⏎     if 'mm_docqa_1500_1m' in…
+  ↳ ['mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json', 'mm_docqa_pisco_px1003520_mm_naturalqa_1500.json', 'mm_docqa_pisco_px1003520_cml4096_text_mrqa_ood_1500.json'] (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/qcomp/eval_q.sbatch | cut -c1-8,33-; git rev-parse --short HE…
+  ↳ 3bc52a92  eval_mm_4b.sh (+12 lines)
+All shared code is unchanged since the control and smoke runs (same md5s, clean git). Dry-running the three submissions.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; X='homer-[005-009],homer-[011-014],homer-017,homer-019'; for s in 42 43; do j=$([[ $s == 42 ]] && echo 195782 || echo 195783); expmon launch --exp qcomp --stage Q_eval --parent $j --dry-run -p gpu-be -…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 -c 4 --mem 40G --time 11:30:00 --dependency afterok:195782 scripts/qcomp/eval_q.sbatch /beegfs/scratch/user (+16 lines)
+Dry-runs look right. Preview `--time` re-derived: 300 / 1,500 of the 3.8 h read + load overhead ≈ 65 min × 3 → 3:20:00. Submitting the three jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; X='homer-[005-009],homer-[011-014],homer-017,homer-019'; expmon launch --exp qcomp --stage Q_eval --parent 195782 -p gpu-be --exclude "$X" -c 4 --mem 40G --time 11:30:00 --dependency afterok:195782 --e…
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/195793/   (unless the script sets a named run dir) (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 195793,195794,195795 -o "%.8i %.10T %.20r %.25E %.12l %.8m %N"; M="md5 eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, judge_mm_docqa.py 02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc0…
+  ↳ JOBID      STATE               REASON                DEPENDENCY   TIME_LIMIT MIN_MEMO NODELIST (+6 lines)
+The queue shows 16G memory, not the 40G asked. Checking what SLURM actually received.
+→ Bash: scontrol show job 195795 | grep -E "MinMemory|TRES|Command|NumCPUs"; scontrol show job 195784 2>/dev/null | grep -E "MinMemory" ; sacct -j 195784,195763 -X -o JobID,ReqMem,AllocTRES%60
+  ↳ NumNodes=1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:* (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -20 expQ/qcomp/eval_q_195795.out; grep -ac "Error 802" expQ/qcomp/eval_q_195795.out; expmon occupancy 195795 2>&1 | tail -4
+  ↳ FACTORS kind=eval_q arm=Q model=ft_qd_s42_step100 limit=300 mnt=512 px=1003520 sets=6 (+14 lines)
+Preview job is loading the model (A100, no CUDA fault line). Meanwhile, recording the in-flight training numbers as probes.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 195782 --step 7040 loss_s110=.3534 loss_mean_s10_110=.4388 ctl_loss_mean_s10_110=.4528 eval_loss_s100=.3445 ctl_eval_loss_s100=.3650 nan=0 s_per_step=90.5 2>&1 | tail -1; expmon probe 1957…
+  ↳ probe recorded: 195782 @7040 (loss_s110=.3534 loss_mean_s10_110=.4388 ctl_loss_mean_s10_110=.4528 eval_loss_s100=.3445 ctl_eval_loss_s100=.3650 nan=0 s_per_step=90.5)   (-> /beegfs/scratch/user/hdejea (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff show 183140 2>&1 | tail -15; echo ===; ls -la campaign_longread/ | grep -E "REQUEST|BLOCKED|NEXT|STAND"; cat campaign_longread/NEXT 2>/dev/null; grep -n -A6 "^## " campaign_longread/BLOC…
+  ↳ hand-off 183140 · pisco:qcomp -> pisco:longread · filed 3h ago (2026-12-10 03:50) (+43 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon occupancy 195795 2>&1 | tail -2; grep -aE "\[[0-9]+/300\]" expQ/qcomp/eval_q_195795.out | tail -2; expmon gripe --open --search dependency runs 2>&1 | head -8
+  ↳ 195795     eval_q.sbatch        gpu0 4/81920MiB 0%   (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same fa3c0b6d "qcomp 195793/195794 (2026-12-10): --dependency afterok and --mem 40G again missing from the runs.jsonl slurm dict; squeue also shows MIN_MEMORY 16G (header) while ReqTRES …
+  ↳ logged as a +1 of fa3c0b6d (entry bc18125c) -> /home/hdejean/.claude/feedback/ncp.log (+86 lines)
+Updating the deliverable doc: new status table, the in-flight training comparison, and the finished mixed-guard controls.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/query_compression.md' ⏎ s=open(p).read() ⏎ a=s.index('## Status (2026-12-10 03:55)') ⏎ b=s.index('## Gate 1 — plumbing') ⏎ new='''## Status (2026-12-10 07:05) ⏎  ⏎ | step | …
+  ↳ ok (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -c 1500 expQ/qcomp/eval_q_195795.out; echo; squeue -j 195795 -o "%M %N"; date
+  ↳ FACTORS kind=eval_q arm=Q model=ft_qd_s42_step100 limit=300 mnt=512 px=1003520 sets=6 (+22 lines)
+Preview is loading normally (1.5 min in). Adding two new symptoms to known_issues, then rewriting STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat >> campaign_qcomp/known_issues.md <<'EOF' ⏎ | a row-limited read (`eval_q.sbatch MODEL 300`, `LIMIT=N`) gives a score far from the full set's (preview 195795, 2026-12-10) | the house sets are SORTE…
+  ↳ **Settled** (+14 lines)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+STATE.md rewritten. Refreshing the display page, writing the wake's ledger entry, and confirming the code paths are still clean.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon display --exp qcomp 2>&1 | tail -2; git status --short pisco/ eval_mm_4b.sh scripts/; expmon note --did "qcomp wake 06:43: step-100 checkpoints of both arm-Q finetunes copied (expQ/qcomp/ft_qd_s…
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qcomp.html   (0 table rows, 0 media files from 0 runs) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -c '<tr' display_qcomp.html; grep -aE "\[[0-9]+/300\]" expQ/qcomp/eval_q_195795.out | tail -1
+  ↳ 13
+Preview is on the GPU (20.5 GB in use); display page has 13 table rows (its "0 rows" message is a known cosmetic fault). Writing NEXT.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; printf 'wake-when job:195795 max 4h\nfull\n' > campaign_qcomp/NEXT; cat campaign_qcomp/NEXT
+  ↳ wake-when job:195795 max 4h (+1 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:195795 max 4h (full)", "summary": "Both query-dependent finetunes are healthy at about 7,300 of 28,000 rows (0.26 epoch). Steps take about 90 s, so both should end around 14:50, with no NaN. On the sa…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5666 turns=36 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:195795 max 4h (full)", "summary": "Both query-dependent finetunes are healthy at about 7,300 of 28,000 rows (0.26 epoch). Steps take about 90 s, so both should end around 14:50, with no NaN. On the same rows their answer loss is slightly below the control's: s42 .439 vs .453, s43 .442 vs .462. Held-out loss at step 100 is .345 vs .365 (s42) and .327 vs .415 (s43). This is a training signal only and decides nothing.\n\nBoth step-100 checkpoints are copied to expQ/qcomp/ft_qd_s4X_step100, so the trainer's rotation at step 300 will not delete them.\n\nThe seed-43 mixed-guard control (195784) passed its health checks: judge accuracy .646 on 500 questions, every row judged, 0 unparseable. The seed-42 control scored .664, so the seed gap on that set is 1.8 pt.\n\nLaunched 3 jobs, the cap:\n- 195793 and 195794: the gate-2 reads (6 sets each). Each starts when its finetune ends (afterok); files expected around 18:40.\n- 195795: the step-100 preview of s42 (first 300 questions per set), now running on homer-010. The eval sets are sorted…", "launched": ["195793", "195794", "195795"], "verdicts": [{"jobid": "195784", "verdict": "closed", "note": "health OK: mixed-guard control s43, 500/500 judged, 0 unparseable, 0 exceeds, judge .646; seed gap vs s42 .664 = 1.8 pt"}], "gripes": ["+1 fa3c0b6d: runs.jsonl drops --dependency and --mem (195793/195794); squeue shows the header's 16G while ReqTRES has 40G"]}
+== final:
+{"next":"wake-when","wake_when":"job:195795 max 4h (full)","summary":"Both query-dependent finetunes are healthy at about 7,300 of 28,000 rows (0.26 epoch). Steps take about 90 s, so both should end around 14:50, with no NaN. On the same rows their answer loss is slightly below the control's: s42 .439 vs .453, s43 .442 vs .462. Held-out loss at step 100 is .345 vs .365 (s42) and .327 vs .415 (s43). This is a training signal only and decides nothing.\n\nBoth step-100 checkpoints are copied to expQ/qcomp/ft_qd_s4X_step100, so the trainer's rotation at step 300 will not delete them.\n\nThe seed-43 mixed-guard control (195784) passed its health checks: judge accuracy .646 on 500 questions, every row judged, 0 unparseable. The seed-42 control scored .664, so the seed gap on that set is 1.8 pt.\n\nLaunched 3 jobs, the cap:\n- 195793 and 195794: the gate-2 reads (6 sets each). Each starts when its finetune ends (afterok); files expected around 18:40.\n- 195795: the step-100 preview of s42 (first 300 questions per set), now running on homer-010. The eval sets are sorted by source, so the preview is read only within the model (question on vs off on the same rows), never against the control.\n\nGate 2 still needs the control's cap-512 reads. Those belong to campaign longread, which waits for the owner's yes on its own question file; hand-off 183140 is open and claimed. I updated docs/query_compression.md and STATE.md, added two rows to known_issues.md, and added a +1 to gripe fa3c0b6d.","launched":["195793","195794","195795"],"verdicts":[{"jobid":"195784","verdict":"closed","note":"health OK: mixed-guard control s43, 500/500 judged, 0 unparseable, 0 exceeds, judge .646; seed gap vs s42 .664 = 1.8 pt"}],"gripes":["+1 fa3c0b6d: runs.jsonl drops --dependency and --mem (195793/195794); squeue shows the header's 16G while ReqTRES has 40G"]}
+== rc=0 secs=617
+== verify: 6/12
+== codereview: none

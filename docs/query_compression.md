@@ -14,17 +14,51 @@ question in the compressor input (`+collator_kwargs.query_dependent=true`), read
 **Regime.** Judge accuracy (Qwen3-8B rubric judge, higher is better), paired per question, n 1,500 per set, answer cap
 512 tokens (`MNT=512`, campaign longread's cap). Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 03:55)
+## Status (2026-12-10 07:05)
 
 | step | what it answers | job | state |
 |---|---|---|---|
 | G0 feasibility | does the question add slots (unfair budget)? do image slots stay on the image? | 195754 | **PASS** |
 | X cost | compression time per question, with vs without the question | 195756 | **done** (table below) |
 | gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** (table below) |
-| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running since 03:48, ~11 h |
-| gate 2 reads of arm Q | documents, photos, text, mixed (with the question), documents and text without | — | chained to each finetune at the next wake |
-| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: its 3 jobs died on broken GPU nodes; waits for its owner (hand-off 183140) |
-| mixed guard, control side | control on the image + transcription set (500 questions), unchunked | 195763 (s42), 195784 (s43) | s42 done: judge .664; s43 relaunched (node fault) |
+| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running: 7,040 rows (0.25 epoch) at 06:43, ≈ 90 s per step, end ≈ 14:50 |
+| gate 2 reads of arm Q | documents, photos, text, mixed (with the question), documents and text without | 195793 (s42), 195794 (s43) | queued, each starts when its finetune ends; ≈ 3.8 h each, files ≈ 18:40 |
+| step-100 preview (s42) | does the half-trained model already use the question? (first 300 questions per set) | 195795 | running |
+| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: its jobs died on broken GPU nodes; a 4th launch waits for the owner's yes in `campaign_longread/BLOCKED.md` (hand-off 183140) |
+| mixed guard, control side | control on the image + transcription set (500 questions), unchunked | 195763 (s42), 195784 (s43) | **done**: judge .664 / .646 |
+
+Gate 2 (the decision) needs both the arm-Q reads and the control's cap-512 reads. Without the control's files only two
+reads can be made: arm Q with vs without the question (same model), and the mixed guard (its controls are this
+campaign's own).
+
+## Training so far (in flight, decides nothing)
+
+Same start model, same seed, same rows in the same order: arm Q differs from the control only by the question in the
+compressor input. Training loss = the decoder's answer loss (lower is better); held-out loss = the trainer's own 64
+held-out rows at step 100 (6,400 rows seen), read with the question for arm Q.
+
+| seed | arm Q training loss ↓, mean of logged steps 10-110 | control training loss ↓, same steps | arm Q held-out loss ↓, step 100 | control held-out loss ↓, step 100 | NaN |
+|---|---|---|---|---|---|
+| 42 (195782 vs 194989) | .439 | .453 | .345 | .365 | 0 |
+| 43 (195783 vs 195192) | .442 | .462 | .327 | .415 | 0 |
+
+**What it means:** with the question in the compressor the answer loss is a little lower at both seeds. A lower loss is
+expected when the slots can be written for the question; it does not say the judged answers are better. Only gate 2
+decides.
+
+## Mixed guard, control side (jobs 195763 / 195784, 2026-12-10)
+
+`eval_data/slotcheck_docqa_imgtext_500`: the 500 house questions, each page given as its image then its transcription
+(8 items per question), run without chunking, compressor chunk length 2,048 (2 × the longest transcription, 1,038
+tokens), answer cap 512.
+
+| model | n | judge accuracy ↑ | slidevqa ↑ | infovqa ↑ | mpdocvqa ↑ | slots per question (8 tokens per slot) | unparseable |
+|---|---|---|---|---|---|---|---|
+| control s42 (195763) | 500 | .664 | .681 | .569 | .743 | 649 | 0 |
+| control s43 (195784) | 500 | .646 | .717 | .521 | .701 | 649 | 0 |
+
+**What it means:** the seed-to-seed gap on this set is 1.8 pt (s42 − s43, unpaired); arm Q's mixed read is compared with
+the control of the same seed only.
 
 ## Gate 1 — plumbing: PASS (jobs 195755 and 195765, 2026-12-10, decides nothing)
 
