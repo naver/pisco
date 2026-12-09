@@ -99,7 +99,10 @@ inside ±3 pt. Noise band 1.2 pt (`CAMP_NOISE_PT`): below it nothing is a result
   - The text guard is read TWICE for arm Q, `QD=1` and `QD=0`: the finetune set holds no text document rows
     (`scripts/rebuild/ft.sbatch`:29), so text with the prefix is out of the finetune's distribution.
   - Guard confound: print the slot inflation of G0 beside each guard. A guard GAIN on a set whose slot budget grew by
-    more than 5% is never a result (more slots alone); a guard LOSS always counts against the arm.
+    more than 5% is never a result (more slots alone); a guard LOSS always counts against the arm. "Budget grew" =
+    total `<MEM>`s of the QD eval file / total of its control twin − 1 on that set's own 1,500 rows (per-row slot
+    counts of the two eval files), not G0's 20-row median (tightened 2026-12-10: G0 195754 gave photos median +5.3% /
+    total +6.4% and text median +4.6% / mean +9.2% on 20 rows — the two readings straddle the 5% line).
   - Per-source rows (infovqa / mpdocvqa / slidevqa), the share of answers at the cap (bar 5%) and the compression-rate
     column go in the table with every read.
 - **Promising, then ONE repeat (owner 12 Nov).** A documents gain with McNemar p < .05, positive at both seeds, no
@@ -214,7 +217,9 @@ this law when the evidence refutes it — a wrong prediction is kept and marked,
 **Prediction, written before any cell, kept and marked if wrong:** arm Q ties the control on documents within ±2 pt
 (the only prior read was −2.0 pt, EXPERIMENTS.md:187-189; KVzip and CMC argue for generic slots,
 docs/literature_scan_2026-11.md:33, 284-285), gains more on text than on documents, and G0 measures the slot inflation
-near +2% documents / +4% photos / +16% text.
+near +2% documents / +4% photos / +16% text. **Marked 2026-12-10 (G0 195754, 20 rows per set, median per page):**
+documents +1.7% (right), photos +5.3% (close), text +4.6% (WRONG: the text eval rows hold one passage of 4-110
+slots, not short ones; total +3.7%).
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp qcomp` / `expmon sweep --exp qcomp`; never raw sbatch (enforced).
