@@ -47,7 +47,8 @@ def _init(built, topk, dml):
         return MultimodalFineTuningCollator(compressor_tokenizer=ctok, decoder_tokenizer=dtok, compr_rate=cfg.compr_rate,
                                             image_processor=ip, **{**kw, **over})
     G.update(ctl=coll(), arm=coll(topk_docs=topk, decoder_max_length=dml), wide=coll(topk_docs=topk, decoder_max_length=1 << 17),
-             mem=dtok.mem_token_id, built=_load(built), src=_load(SRC), dml=dml)
+             mem=dtok.mem_token_id, built=_load(built), src=_load(SRC), dml=dml,
+             step=json.load(open(os.path.join(built, "long_rows.json"))).get("step", 1))   # built row i = source row i*step
 
 
 def _call(c, row, i):
@@ -67,8 +68,9 @@ def task(t):
             g = [int(x) / len(row["docs"]) for x in (row["gold_positions"] or [])]
             return dict(kind=kind, i=i, pages=len(row["docs"]), n_mem=n, prompt=len(ids), over=len(ids) > G["dml"], gold=g)
         a_ids, a_n = _call(G["arm"], row, i)
-        c_ids, c_n = _call(G["ctl"], G["src"][i], i)
-        return dict(kind=kind, i=i, n_mem=a_n, ctl_n_mem=c_n, same_ids=a_ids == c_ids)
+        c_ids, c_n = _call(G["ctl"], G["src"][i * G["step"]], i)
+        return dict(kind=kind, i=i, n_mem=a_n, ctl_n_mem=c_n, same_ids=a_ids == c_ids,
+                    ctl_at_cap=len(c_ids) >= G["ctl"].decoder_max_length)   # control truncated: not a build error
     except Exception as e:
         return dict(kind=kind, i=i, err=repr(e)[:300])
 
@@ -113,6 +115,7 @@ def main():
         "gold_bins_pct": {b: round(100 * bins[b] / max(1, len(gold)), 1) for b in range(10)}, "gold_pages": len(gold),
         "same_rows": len(S), "same_ids": sum(r["same_ids"] for r in S),
         "same_n_mem": sum(r["n_mem"] == r["ctl_n_mem"] for r in S),
+        "same_mismatch_ctl_at_cap": sum(1 for r in S if not r["same_ids"] and r["ctl_at_cap"]),
         "natural_docs_per_row": dict(sorted(nat.items())), "built_bytes": int(size),
         "free_gb": shutil.disk_usage(ROOT).free // 2 ** 30,
     }

@@ -1,0 +1,85 @@
+== verifier 2026-12-10_0351  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== session ef4be580-6b86-4236-b361-84b6af7c6b20  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+148 lines)
+→ Glob: {"pattern": "data/longread_smoke_v2/*"}
+→ Glob: {"pattern": "campaign_longread/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread"}
+  ↳ campaign_longread/ticks/.keep (+30 lines)
+→ Glob: {"pattern": "*.json", "path": "/beegfs/scratch/user/hdejean/pisco/data/longread_smoke_v2"}
+  ↳ data/longread_smoke_v2/dataset_dict.json (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/data/longread_smoke_v2/audit.json
+  ↳ 1	{ (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/data/longread_smoke_v2/long_rows.json
+  ↳ 1	{ (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/data/longread_smoke_v2/long_rows.json
+  ↳ 60	  "906": 40, (+48 lines)
+Checking the smoke build and audit claims against their output files and logs. Next come the job logs, known_issues.md, BLOCKED.md and the cited code lines.
+→ Grep: {"pattern": "195785|195786|195787", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0351.log", "output_mode": "content", "head_limit": 80}
+  ↳ 47:  ↳ Submitted batch job 195785 (+6 lines) (+22 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0351.log
+  ↳ 1	== campaign longread wake 2026-12-10_0351  reasons=handoff,scheduled  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+99 lines)
+→ Grep: {"pattern": "EXIT CODE|GB|bytes|long rows|saving|Saving|rows", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195785.out", "output_mode": "content", "head_limit": 40}
+  ↳ 1:FACTORS kind=build_long_rows arm=F tag=smoke_v2 per_size=20 sizes=10,20,40 rows=20000 smoke=2000 keep=4 (+13 lines)
+→ Grep: {"pattern": "EXIT CODE|Error|Traceback|saving|Saving|done|wrote", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195787.out", "output_mode": "content", "head_limit": 40}
+  ↳ 6: (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195785.out
+  ↳ 7	{ (+49 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195787.out
+  ↳ 1	FACTORS kind=build_long_rows arm=F tag=docpages_v1 per_size=1000 sizes=10,20,40 rows=20000 smoke=0 keep=4 (+208 lines)
+→ Grep: {"pattern": "EXIT CODE|FACTORS|md5|[0-9a-f]{32}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/audit_long_rows_195786.out", "output_mode": "content"}
+  ↳ 1:FACTORS kind=audit_long_rows arm=F1 tag=smoke_v2 dml=6144 topk=40 n_long=0 n_same=200 (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/build_mm_finetune.py
+  ↳ 125	                gold = [j for j, i in enumerate(order) if i < len(pages)] (+14 lines)
+→ Grep: {"pattern": "rsplit|\\[:12\\]", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longread/build_long_rows.py", "output_mode": "content"}
+  ↳ 53:    doc = [q.rsplit("-", 1)[0] for q in qid]   # "<source>-<document>-<qa>" -> "<source>-<document>"
+→ Grep: {"pattern": "12", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md", "output_mode": "content"}
+  ↳ 7:| the held-out long-row reported row: both finetunes use all 20,000 document rows, so no unused training row exists (question review 2026-12-09) | not a reason to skip the row | build it from the ho (+12 lines)
+Still verifying. The smoke build, the smoke audit and the full-build progress all match their files. Now checking the known-issues row, the node-fault claims and the training-script line numbers.
+→ Grep: {"pattern": "\\[:12\\]|rsplit", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md", "output_mode": "content"}
+  ↳ 22:[Omitted long matching line]
+→ Grep: {"pattern": "\\[:12\\]", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 139:    p, key = idx.index(i), str(row.get("query_id"))[:12] (+1 lines)
+→ Grep: {"pattern": "train_test_split|np.random.seed|set_seed", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/train.py", "output_mode": "content"}
+  ↳ 197:    ds = ds.train_test_split(test_size=min(64, len(ds) // 10)) (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ 22	| a script decides "same document" by `str(query_id)[:12]` (the eval's `with_distractors` rule, `scripts/eval_mm_docqa.py:139`) on the finetune sets (2026-12-10, found reading `build_long_rows.py` 
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longread/build_long_rows.py
+  ↳ 1	#!/usr/bin/env python (+107 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/build_mm_finetune.py
+  ↳ 85	 (+132 lines)
+→ Glob: {"pattern": "*1957[56]*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195761.out (+2 lines)
+→ Grep: {"pattern": "802|homer|EXIT CODE", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread", "glob": "eval_seq_1957*.out", "output_mode": "content", "head_limit": 30}
+  ↳ expQ/longread/eval_seq_195761.out:10:/beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155692/envs/default/lib/python3.13/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initializ (+5 lines)
+Still checking. The homer-012 GPU fault (CUDA Error 802) is confirmed in three eval logs. Next: the homer-013 logs, BLOCKED.md and the occupancy claim.
+→ Grep: {"pattern": "19576[789]", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0251.log", "output_mode": "content", "head_limit": 20}
+  ↳ 48:  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/195767/   (unless the script sets a named run dir) (+8 lines) (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ 1	In plain words: the three evals that re-measure the yardstick at a 512-token answer cap died three times on broken GPU nodes (launched 3 times each); saying yes lets the loop launch them a fourth ti (+61 lines)
+→ Grep: {"pattern": "195782.*MiB|31[0-9]{3}/81920", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "campaign_*/ticks/2026-12-10_0*.log", "output_mode": "content", "head_limit": 10}
+  ↳ campaign_longread/ticks/2026-12-10_0351.verify.log:62:→ Grep: {"pattern": "195782.*MiB|31[0-9]{3}/81920", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "campaign_*/ticks/2026-12-10_0*.log", "o
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 145	 (+119 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 256	if __name__ == "__main__": (+10 lines)
+→ Grep: {"pattern": "training_dataset|compressor_max_length|decoder_max_length|topk_docs|teacher|samples|max_steps", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/training_config.yaml", "output_mode": "content"}
+  ↳ 25:  training_dataset: /beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher:20000,/beegfs/scratch/user/hdejean/pisco/data/mm_ft_natural_8k_teacher:8000 (+4 lines)
+→ Grep: {"pattern": "Error 802|homer-01[0-9]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc", "glob": "eval_seq_19576[789].out", "output_mode": "count"}
+  ↳ expQ/longdoc/eval_seq_195767.out:2 (+4 lines)
+→ Grep: {"pattern": "Error 802|homer-01[0-9]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_195767.out", "output_mode": "content", "-o": true}
+  ↳ 10:Error 802 (+1 lines)
+Still checking. Most claims match their files. One flagged hypothesis, about the seeding order in `pisco/train.py`, is contradicted by the code. Last check: the GPU job on homer-018.
+→ Grep: {"pattern": "195782", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md", "output_mode": "content"}
+  ↳ 28:- Arm Q finetunes, 437 steps = 28,000 rows (1 epoch) each, on homer-018 since 03:48: seed 42 job 195782, seed 43 job (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ 26	 (+5 lines)
+→ StructuredOutput: {"claims": [{"claim": "Arm F smoke build passes: 2,000 rows (every 10th of the 20,000 document rows) → 60 long rows at 10 / 20 / 40 pages over all 4 sources (docmatix 29, docvqa 22, chartqa 6, infographic_vqa 3), 1.2 GB, COMPLETED 0:0 in 46…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.4437 turns=38 is_error=False denials=0
+== declared: {"claims": [{"claim": "Arm F smoke build passes: 2,000 rows (every 10th of the 20,0…", "status": "supported", "reason": "`data/longread_smoke_v2/long_rows.json` has rows 2000, step …"}, {"claim": "Arm F smoke audit passes (60 long rows, too few to read the …", "status": "supported", "reason": "`data/longread_smoke_v2/audit.json` matches every number: er…"}, {"claim": "The same-document rule had to change before the first run: i…", "status": "supported", "reason": "`build_mm_finetune.py:134` writes `f\"{source}-{seen}-{qas.in…"}, {"claim": "Nodes homer-011 (instant kill, 3 cells 195757-195759), homer…", "status": "supported", "reason": "The grid and verdicts show 9 C cells closed as node fault. 1…"}, "… +7 more"], "summary": "The arm F CPU results match their files: the smoke build (19…"}
+== final:
+{"claims":[{"claim":"Arm F smoke build passes: 2,000 rows (every 10th of the 20,000 document rows) → 60 long rows at 10 / 20 / 40 pages over all 4 sources (docmatix 29, docvqa 22, chartqa 6, infographic_vqa 3), 1.2 GB, COMPLETED 0:0 in 46 s — job 195785, closed.","status":"supported","reason":"`data/longread_smoke_v2/long_rows.json` has rows 2000, step 10 and long_by_source 29/22/6/3. The log `expQ/longread/build_long_rows_195785.out` shows `1.2G` and `EXIT CODE 0`. sacct in tick 0351 line 67 shows COMPLETED 0:0 00:00:46 on homer-012, and the verdict is closed. This is plumbing only, as the claim says."},{"claim":"Arm F smoke audit passes (60 long rows, too few to read the gold-position bar): 0 collator errors, `<MEM>` slots 1,200 / 2,396 / 4,794 at 10 / 20 / 40 pages (max 4,816), longest decoder prompt 5,106 tokens ≤ 6,144 (0 over), 200 / 200 untouched rows give the control's exact decoder input, natural set 8,000 / 8,000 rows hold 1 document — job 195786, closed.","status":"supported","reason":"`data/longread_smoke_v2/audit.json` matches every number: errors 0, slots_by_pages 1200/2396/4794, slots_max 4816, prompt_max 5106, prompt_over_dml 0, same_ids 200 and same_n_mem 200, natural_docs_per_row {1: 8000}. The log ends `EXIT CODE 0` and the verdict is closed. It is plumbing on n = 60, and the claim does not read the gold bins (66 pages)."},{"claim":"The same-document rule had to change before the first run: ids are `<source>-<doc>-<qa>` (`scripts/build_mm_finetune.py:134`), so the eval's 12-character rule rejects every `infographic_vqa-…` row (assert crash) and lets another question of the same `docvqa-21` document through. Now `query_id.rsplit(\"-\", 1)[0]`; questions per document in the smoke: docmatix 1,000 / 730, docvqa 700 / 456, infographic 200 / 127, chartqa 100 / 50 — job 195785. known_issues.md row added.","status":"supported","reason":"`build_mm_finetune.py:134` writes `f\"{source}-{seen}-{qas.index(t)}\"` and `eval_mm_docqa.py:139,146` use `[:12]`. 'infographic_vqa'[:12] is 'infographic_' on every row, and 'docvqa-21-0' is only 11 characters long. `build_long_rows.py:53` now uses rsplit, the counts match long_rows.json docs_by_source / rows_by_source, and the row is at known_issues.md:22. The assert crash was deduced from the code (the assert is at line 82), not observed."},{"claim":"Nodes homer-011 (instant kill, 3 cells 195757-195759), homer-012 and homer-013 (CUDA Error 802, eval on CPU, 6 cells 195760-195762 / 195767-195769) broke arm C's GPU evals; all 9 closed \"node fault\". CPU jobs run fine on homer-012 (195785 / 195786 / 195787).","status":"supported","reason":"The grid and verdicts show 9 C cells closed as node fault. 195757-9 is RaisedSignal:53 in 1 s on homer-011. `expQ/longread/eval_seq_19576{0,1,2}.out:10` shows `Error 802` on homer-012, and `expQ/longdoc/eval_seq_195767.out` shows `Error 802` on homer-013. 195785 and 195786 completed on homer-012, and 195787 is running there."},{"claim":"homer-016 and homer-018 run GP
+== rc=0
