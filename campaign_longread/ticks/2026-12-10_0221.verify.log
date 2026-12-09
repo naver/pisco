@@ -1,0 +1,78 @@
+== verifier 2026-12-10_0221  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== backup: claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-10 02:40 -> trying claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude-51
+== session c18b22ea-57f5-454f-8db3-3677bddf6870  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+130 lines)
+→ Glob: {"pattern": "expQ/longread/**"}
+→ Glob: {"pattern": "campaign_longread/**"}
+→ Glob: {"pattern": "scripts/longread/**"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longread"}
+  ↳ scripts/longread/build_long_rows.py (+3 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195762.out (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195760.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+40 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195761.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+36 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195762.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+21 lines)
+→ Grep: {"pattern": "Error 802", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild", "output_mode": "files_with_matches"}
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread"}
+  ↳ campaign_longread/ticks/.keep (+20 lines)
+  ↳ No files found
+Checking the wake's claims against its tick log and the job logs. All three running cells show a CUDA warning (Error 802) that I need to look into.
+→ Grep: {"pattern": "homer-011|RaisedSignal|802|homer-012", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log", "output_mode": "content", "head_limit": 60}
+  ↳ 65:→ Bash: sacct -a -X -N homer-011 -S now-12hours -o JobID,User,State,ExitCode,Elapsed,Start 2>&1 | tail -15; sinfo -n homer-011 -o "%n %T %C %e %G" ; expmon check 2>&1 | grep -iE "homer-011|fast dea (+9 lines)
+→ Grep: {"pattern": "Error 802", "path": "/beegfs/scratch/user/hdejean/pisco/expQ", "glob": "*.out", "output_mode": "files_with_matches", "head_limit": 30}
+  ↳ No files found
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log
+  ↳ 40	  ↳ expQ/rebuild/ft_P_s42/model Qwen/Qwen3.5-4B Qwen/Qwen3.5-4B 1003520 (+13 lines) (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log
+  ↳ 100	→ Bash: sed -n 530,560p pisco/mm_collator.py; sed -n 590,625p pisco/mm_collator.py; sed -n 655,690p pisco/mm_collator.py (+94 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.verify.log
+  ↳ 1	== verifier 2026-12-10_0221  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md (+35 lines)
+→ Grep: {"pattern": "cuda|device", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "head_limit": 30}
+  ↳ 183:    if torch.cuda.is_available(): (+31 lines)
+→ Grep: {"pattern": "802|homer-012|homer-011|fabric|cudaGetDeviceCount", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md", "output_mode": "content"}
+  ↳ 20:[Omitted long matching line]
+→ Grep: {"pattern": "Error 802", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc", "output_mode": "files_with_matches", "head_limit": 10}
+  ↳ No files found
+Still checking: looking at whether the three running cells can actually use their GPU, since torch reported a CUDA start-up error.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ 18	| a comparison between arms differs in something not listed in CAMPAIGN.md Arms | confounded — not a result | list the difference, re-run one arm with it held constant, or downgrade the claim to "c (+3 lines)
+→ Grep: {"pattern": "Error 802", "path": "/beegfs/scratch/user/hdejean/pisco/expQ", "glob": "*.log", "output_mode": "files_with_matches", "head_limit": 10}
+  ↳ No files found
+→ Grep: {"pattern": "homer-012", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "head_limit": 10}
+  ↳ 698:- 2026-11-11 06:47 [job 188522] verdict: best — arm E s43: keep the most-attended half of all slots, 184780 docs 1,500 Q: judge .615 = plain .615 (184784), +.000 [-.009,+.009], 25/25, p=1.0; 1,306 (+11 lines)
+→ Grep: {"pattern": "image_max_pixels=1003520 \\(checkpoint: False\\)", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild", "output_mode": "files_with_matches", "head_limit": 5}
+  ↳ No files found
+→ Grep: {"pattern": "FACTORS kind=eval_mm max_new_tokens=512", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc", "output_mode": "files_with_matches", "head_limit": 5}
+  ↳ No files found
+→ Grep: {"pattern": "\\[eval\\] image_max_pixels", "path": "/beegfs/scratch/user/hdejean/pisco/logs", "output_mode": "files_with_matches", "head_limit": 5}
+  ↳ Found 2 files (+2 lines)
+→ Grep: {"pattern": "Error 802|cudaGetDeviceCount", "path": "/beegfs/scratch/user/hdejean/pisco/logs", "output_mode": "files_with_matches", "head_limit": 5}
+  ↳ No files found
+Nearly done: re-reading one running cell's log to see if it has moved since my first read, then I'll write up the verdicts.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195760.out
+  ↳ 28	[pisco] loaded trainable state from /beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model (decoder=True, compressor=lora, connector=<All keys matched successfully>) (+4 lines)
+→ Grep: {"pattern": "print\\(f?\"\\[eval\\]", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 655:    print(f"[eval] {len(ds)} rows from {args.data_path}; mode={args.mode}") (+1 lines)
+→ Grep: {"pattern": "print\\(|tqdm|flush", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "offset": 0, "head_limit": 40}
+  ↳ 642:            if isinstance(old["summary"][k], float): print(f"  {k:28s} {old['summary'][k]:.4f}") (+10 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 754	            agg["pass@G_anls50"].append(hit); agg[f"pass@G_anls50/{row.get('source', '?')}"].append(hit) (+7 lines)
+→ Glob: {"pattern": "*mnt512*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval"}
+  ↳ expQ/base_qwen35_4b/eval/.done/mm_docqa_base_k0_px1003520_mnt512_longdoc_closedbook.json.191776.gen (+41 lines)
+→ Grep: {"pattern": "\\[job 19576[012]\\] intent", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content"}
+  ↳ 1875:- 2026-12-10 02:28 [job 195760] intent: arm C, control P-ft s42 (expQ/longread/ctl_P_s42/model -> expQ/rebuild/ft_P_s42/model) at answer cap 512, PX 1003520: house docs, photos, text (CML 4096),  (+2 lines)
+→ StructuredOutput: {"claims": [{"claim": "Settled: node homer-011 kills every job in 1 s before it writes a log (FAILED 0:53, RaisedSignal:53; 3 of 3 of our cells 195757-195759 + another user's job). Our cells now exclude it.", "status": "supported", "reason"…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0865 turns=34 is_error=False denials=0
+== declared: {"claims": [{"claim": "Settled: node homer-011 kills every job in 1 s before it wri…", "status": "supported", "reason": "The grid shows rows 195757/195758/195759 as ended with verdi…"}, {"claim": "Settled: The same command runs on homer-012 (195760).", "status": "provisional", "reason": "The job is RUNNING per the grid, but the node's health is in…"}, {"claim": "Open: Control P-ft seed 42, one job, five sets in order: hou…", "status": "provisional", "reason": "Grid row 195760 is RUNNING, MNT 512, PX 1003520. The log's F…"}, {"claim": "Open: Control P-ft seed 43, same five sets — job 195761, RUN…", "status": "provisional", "reason": "Grid row 195761 is RUNNING. The FACTORS line has ckpt=ctl_P_…"}, "… +5 more"], "summary": "Nothing about the science is settled yet. The plumbing facts…"}
+== final:
+{"claims":[{"claim":"Settled: node homer-011 kills every job in 1 s before it writes a log (FAILED 0:53, RaisedSignal:53; 3 of 3 of our cells 195757-195759 + another user's job). Our cells now exclude it.","status":"supported","reason":"The grid shows rows 195757/195758/195759 as ended with verdict closed. The three verdicts at 02:28 record FAILED 0:53 RaisedSignal:53 in 1 s. expQ/longread/ holds only eval_seq_195760/1/2.out and no log for 195757-9. known_issues.md:20 adds the exclude rule. This is plumbing only, n = 3 own cells. Two parts cannot be checked: the 'another user's job' part, because the sacct -a output is cut from ticks/2026-12-10_0221.log:66, and 'every job', which generalises from 4 jobs."},{"claim":"Settled: The same command runs on homer-012 (195760).","status":"provisional","reason":"The job is RUNNING per the grid, but the node's health is in doubt. All three logs (eval_seq_195760.out:10, 195761.out:10, 195762.out:10) show torch 'CUDA initialization: Unexpected error from cudaGetDeviceCount() ... Error 802: system not yet initialized'. This warning appears in no earlier log under expQ/ or logs/, even though homer-012 ran many evals before (EXPERIMENTS.md:698-900). The eval then quietly picks device = 'cpu' if CUDA is unavailable (scripts/eval_mm_docqa.py:648). None of the three logs has the '[10/1500]' progress line, which is printed and flushed every 10 rows (:759-761). So the cells start there but are likely running on CPU."},{"claim":"Open: Control P-ft seed 42, one job, five sets in order: house documents, photos, text, then 10-page and 40-page PDFs — job 195760, RUNNING on homer-012 since 02:27.","status":"provisional","reason":"Grid row 195760 is RUNNING, MNT 512, PX 1003520. The log's FACTORS line matches: max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=mm_docqa_1500_1m topk=4 max_pixels=1003520. The md5s in log lines 1-7 match the intent note (EXPERIMENTS.md:1875). But log line 10 shows CUDA Error 802, so the eval probably fell back to CPU, and no row-progress line has been written yet. No result exists."},{"claim":"Open: Control P-ft seed 43, same five sets — job 195761, RUNNING since 02:28.","status":"provisional","reason":"Grid row 195761 is RUNNING. The FACTORS line has ckpt=ctl_P_s43, mnt 512, px 1003520, topk 4, and the md5s match EXPERIMENTS.md:1876. The same CUDA Error 802 is at log line 10 and there is no '[10/1500]' line, so the job is likely on CPU. No result."},{"claim":"Open: Uncompressed decoder (base mode) on the three house sets — job 195762, RUNNING since 02:28.","status":"provisional","reason":"Grid row 195762 is RUNNING. FACTORS: mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m max_new_tokens=512 max_pixels=1003520. Generation has started (the 'Setting pad_token_id' line), but CUDA Error 802 is at log line 10 and there is no 10-row progress line. No result."},{"claim":"Owned-jobs ETA: 195760/195761 ~6.2 h → ~08:40 (house ~1.1 h, p10 ~1.2 h, p40 ~3.9 h, from 194990/194991/195047 and 192326/192324
+== backup: claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-10 02:40 => ran on claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0
