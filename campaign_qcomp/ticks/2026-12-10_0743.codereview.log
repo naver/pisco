@@ -1,0 +1,15 @@
+== code review 2026-12-10_0743  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/CODEREVIEW_INPUT.md
+== session f906e827-2bfd-41df-a832-27543afdd1ea  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qcomp -- 2026-12-10_0743 (+42 lines)
+→ Grep: {"pattern": "argparse|add_argument|sys.argv|def main", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/cell_health.py", "output_mode": "content"}
+  ↳ 10:import argparse (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/cell_health.py
+  ↳ 1	#!/usr/bin/env python3 (+55 lines)
+→ StructuredOutput: {"summary": "The change adds a CPU-only SLURM script that runs the existing `cell_health.py` on every `*.json` in the given eval directories. I found nothing that would crash it or corrupt a number, apart from one fragile spot: a non-result…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1763 turns=5 is_error=False denials=0
+== declared: {"summary": "The change adds a CPU-only SLURM script that runs the existing `cell_health.py` on every `*.json` in the given eval directories. I found nothing that would crash it or corrupt a number, apart from one fragile spot: a non-result JSON file in an eval directory would abort the whole run.", "findings": [{"file": "scripts/qcomp/health_q.sbatch", "line": 24, "severity": "suggestion", "problem": "The loop takes every `*.json` in each eval dir, but `cell_health.py` reads `d[\"records\"]` and `d[\"summary\"]` from each file. If a dir holds any other JSON (a previous health_*.json, a config, a partial or rescore file), it raises KeyError. The run exits non-zero before the `--json` output is written, so no health numbers come out for any file.", "fix": "Filter the glob to result files (for example skip `health_*`), or make cell_health skip files without `records` instead of crashing."}]}
+== final:
+{"summary":"The change adds a CPU-only SLURM script that runs the existing `cell_health.py` on every `*.json` in the given eval directories. I found nothing that would crash it or corrupt a number, apart from one fragile spot: a non-result JSON file in an eval directory would abort the whole run.","findings":[{"file":"scripts/qcomp/health_q.sbatch","line":24,"severity":"suggestion","problem":"The loop takes every `*.json` in each eval dir, but `cell_health.py` reads `d[\"records\"]` and `d[\"summary\"]` from each file. If a dir holds any other JSON (a previous health_*.json, a config, a partial or rescore file), it raises KeyError. The run exits non-zero before the `--json` output is written, so no health numbers come out for any file.","fix":"Filter the glob to result files (for example skip `health_*`), or make cell_health skip files without `records` instead of crashing."}]}
+== rc=0

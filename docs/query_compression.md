@@ -14,16 +14,17 @@ question in the compressor input (`+collator_kwargs.query_dependent=true`), read
 **Regime.** Judge accuracy (Qwen3-8B rubric judge, higher is better), paired per question, n 1,500 per set, answer cap
 512 tokens (`MNT=512`, campaign longread's cap). Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 07:05)
+## Status (2026-12-10 07:50)
 
 | step | what it answers | job | state |
 |---|---|---|---|
 | G0 feasibility | does the question add slots (unfair budget)? do image slots stay on the image? | 195754 | **PASS** |
 | X cost | compression time per question, with vs without the question | 195756 | **done** (table below) |
 | gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** (table below) |
-| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running: 7,040 rows (0.25 epoch) at 06:43, ≈ 90 s per step, end ≈ 14:50 |
+| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running: 10,048 rows (0.36 epoch) at 07:45, ≈ 89 s per step, end ≈ 14:45 |
 | gate 2 reads of arm Q | documents, photos, text, mixed (with the question), documents and text without | 195793 (s42), 195794 (s43) | queued, each starts when its finetune ends; ≈ 3.8 h each, files ≈ 18:40 |
-| step-100 preview (s42) | does the half-trained model already use the question? (first 300 questions per set) | 195795 | running |
+| health of the gate 2 reads | rows, judge on every row, answers at the 512-token cap (tokenizer count) | 195797 (s42), 195798 (s43) | queued after each read (seconds) |
+| step-100 preview (s42) | does the half-trained model already use the question? (first 300 questions per set) | 195795 | **done** (table below) |
 | control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: its jobs died on broken GPU nodes; a 4th launch waits for the owner's yes in `campaign_longread/BLOCKED.md` (hand-off 183140) |
 | mixed guard, control side | control on the image + transcription set (500 questions), unchunked | 195763 (s42), 195784 (s43) | **done**: judge .664 / .646 |
 
@@ -31,16 +32,40 @@ Gate 2 (the decision) needs both the arm-Q reads and the control's cap-512 reads
 reads can be made: arm Q with vs without the question (same model), and the mixed guard (its controls are this
 campaign's own).
 
+## Step-100 preview, seed 42 (job 195795, 2026-12-10, decides nothing)
+
+Arm Q's seed-42 checkpoint after 6,400 rows (0.23 epoch), read on the first 300 questions of each set, answer cap 512.
+The house sets are sorted by source, so these 300 rows are NOT a sample of the set: documents = slidevqa 200 + infovqa
+100 (no mpdocvqa), text = BioASQ 250 + DROP 50, photos = vizwiz only. So the preview is read ONLY inside the model:
+the same checkpoint with the question in the compressor (`QD=1`) vs without it (`QD=0`), same 300 questions, paired
+(`scripts/paired_judge.py`, 10,000 bootstrap draws). Health (195796, tokenizer count): every row judged, 0 unparseable,
+0 `exceeds`, answers at the cap 0-1 of 300 per file (bar 5%).
+
+| set (first 300 rows) | n pairs | judge accuracy ↑, with question | judge accuracy ↑, without question | difference (95% CI) | McNemar with-only / without-only, p | slots per question with / without (8 tokens per slot) | slot growth |
+|---|---|---|---|---|---|---|---|
+| documents (4 pages) | 300 | .670 | .617 | **+5.3 pt** [+1.3, +9.7] | 29 / 13, p .020 | 405.2 / 393.8 | +2.9% |
+| · slidevqa | 200 | .735 | .675 | +6.0 pt [+1.5, +10.5] | 17 / 5, p .017 | | |
+| · infovqa | 100 | .540 | .500 | +4.0 pt [−5.0, +13.0] | 12 / 8, p .50 | | |
+| text (one passage, CML 4096) | 300 | .847 | .817 | +3.0 pt [−0.3, +6.3] | 18 / 9, p .12 | 42.2 / 39.9 | +5.8% |
+| · BioASQ | 250 | .912 | .904 | +0.8 pt | 9 / 7, p .80 | | |
+| · DROP | 50 | .520 | .380 | +14.0 pt [+2.0, +26.0] | 9 / 2, p .065 | | |
+| photos (vizwiz only) | 300 | .583 | — | no twin read | — | 53.8 / — | — |
+| mixed (image + transcription, slidevqa 166 + infovqa 134) | 300 | .603 | — | no twin read | — | 618.9 / — | — |
+
+**What it means:** after a quarter of its finetune, arm Q already answers documents better when it gets the question
+than when it does not (+5.3 pt on these 300 questions, slot budget +2.9%), so the compressor is learning to use the
+question. This says nothing yet about arm Q vs the control: that is gate 2, on all 1,500 questions, at both seeds.
+
 ## Training so far (in flight, decides nothing)
 
 Same start model, same seed, same rows in the same order: arm Q differs from the control only by the question in the
 compressor input. Training loss = the decoder's answer loss (lower is better); held-out loss = the trainer's own 64
-held-out rows at step 100 (6,400 rows seen), read with the question for arm Q.
+held-out rows at step 100 (6,400 rows seen), read with the question for arm Q. Steps 10-150 = 9,600 rows (0.34 epoch).
 
-| seed | arm Q training loss ↓, mean of logged steps 10-110 | control training loss ↓, same steps | arm Q held-out loss ↓, step 100 | control held-out loss ↓, step 100 | NaN |
+| seed | arm Q training loss ↓, mean of logged steps 10-150 | control training loss ↓, same steps | arm Q held-out loss ↓, step 100 | control held-out loss ↓, step 100 | NaN |
 |---|---|---|---|---|---|
-| 42 (195782 vs 194989) | .439 | .453 | .345 | .365 | 0 |
-| 43 (195783 vs 195192) | .442 | .462 | .327 | .415 | 0 |
+| 42 (195782 vs 194989) | .417 | .441 | .345 | .365 | 0 |
+| 43 (195783 vs 195192) | .429 | .450 | .327 | .415 | 0 |
 
 **What it means:** with the question in the compressor the answer loss is a little lower at both seeds. A lower loss is
 expected when the slots can be written for the question; it does not say the judged answers are better. Only gate 2
