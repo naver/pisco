@@ -14,16 +14,36 @@ question in the compressor input (`+collator_kwargs.query_dependent=true`), read
 **Regime.** Judge accuracy (Qwen3-8B rubric judge, higher is better), paired per question, n 1,500 per set, answer cap
 512 tokens (`MNT=512`, campaign longread's cap). Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 02:55)
+## Status (2026-12-10 03:55)
 
 | step | what it answers | job | state |
 |---|---|---|---|
 | G0 feasibility | does the question add slots (unfair budget)? do image slots stay on the image? | 195754 | **PASS** |
 | X cost | compression time per question, with vs without the question | 195756 | **done** (table below) |
-| gate 1 smoke | does the query-dependent finetune run (20 steps = 1,280 rows)? | 195755 | running, step 9 of 20 at 02:44 |
-| eval launcher smoke | do all 6 reads of an arm-Q model run (20 rows each)? | 195765 | waits for the gate-1 smoke |
-| mixed guard, control side | control on the image + transcription set (500 Q), unchunked, at cap 512 | 195763 (s42), 195764 (s43) | running |
-| gate 2 | judge accuracy, arm Q − control, both seeds | — | after the smoke: two finetunes (~11 h each) + evals |
+| gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** (table below) |
+| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running since 03:48, ~11 h |
+| gate 2 reads of arm Q | documents, photos, text, mixed (with the question), documents and text without | — | chained to each finetune at the next wake |
+| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: its 3 jobs died on broken GPU nodes; waits for its owner (hand-off 183140) |
+| mixed guard, control side | control on the image + transcription set (500 questions), unchunked | 195763 (s42), 195784 (s43) | s42 done: judge .664; s43 relaunched (node fault) |
+
+## Gate 1 — plumbing: PASS (jobs 195755 and 195765, 2026-12-10, decides nothing)
+
+Training smoke = 20 steps = 1,280 rows of the arm-Q finetune, seed 42; its control is the same smoke of the control
+finetune (job 194988: same seed, same rows, no question). Read smoke = the 6 reads of `scripts/qcomp/eval_q.sbatch` on
+the smoke model, 20 questions each.
+
+| check | arm Q smoke | control smoke (194988) | verdict |
+|---|---|---|---|
+| config differences vs the recorded finetune | 5, all on the allow-list (question flag, start model, 2 dtype fields, smoke step count) | — | OK |
+| "You are using a query-dependent collator." in the log | 1 | 0 | OK |
+| training loss ↓ at step 10 / step 20 | .518 / .487 | .515 / .519 | OK (at or below) |
+| gradient norm, step 10 / 20 | .26 / .17, no NaN | .62 / .40 | OK |
+| seconds per step (steady) | 87.4 | 87.9 | same |
+| 6 reads: exit code, rows, judge on every row, unparseable | 6 × 0, 20 each, yes, 0 | — | OK |
+| slots per question, with / without the question (same 20 questions) | documents 390.8 / 379.8 (+2.9%), text 44.1 / 42.0 (+5.0%) | — | as G0 measured |
+
+**What it means:** the finetune and its reads run end to end with the question in the compressor. Nothing here measures
+quality: 20 steps and 20 questions are only a plumbing check.
 
 ## G0 — slot budget and placement: PASS (job 195754, 2026-12-10, start model, A100)
 

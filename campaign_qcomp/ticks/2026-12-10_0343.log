@@ -1,0 +1,173 @@
+== campaign qcomp wake 2026-12-10_0343  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796841782 live=195764:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=2.3 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4873 sig=cb9f4f80 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:195765_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== wait condition met: job:195765 (ended)   (NEXT was: wake-when job:195765 max 3h)
+== session a37ae2e2-21a4-4005-9201-a4154053a63d  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ # Wake brief — campaign qcomp — 2026-12-10_0343   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+94 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat CAMPAIGN.md; echo ======; cat STATE.md; echo =====; cat known_issues.md; ls -la
+  ↳ <persisted-output> (+25 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qcomp — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+271 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat STATE.md; echo =====; cat known_issues.md | head -100; ls -la
+  ↳ <persisted-output> (+28 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ 1	# STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append) (+88 lines)
+Checking the campaign: the smoke jobs just ended, and one of our mixed-guard evals sits on a node reported broken (homer-012). Reading the logs now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat known_issues.md; ls -la; cat CODEREVIEW.md 2>/dev/null | head -80
+  ↳ # Known issues — campaign qcomp   (symptom → verdict → action; check here BEFORE diagnosing) (+90 lines)
+Code review is clean (0 findings). Now the four jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195755,195763,195764,195765 -X -o JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End,MaxRSS; expmon ledger 40 2>&1 | tail -60
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList               Start                 End     MaxRSS  (+65 lines)
+Three of four jobs completed. The fourth (mixed guard, control seed 43) has run 55 min on homer-012, the node with the GPU init fault. Checking its log.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la eval_mm_4b_195764.out eval_mm_4b_195763.out 2>&1; grep -n -i "802\|cuda\|device\|\[[0-9]*/500\]" eval_mm_4b_195764.out | head -20; tail -5 eval_mm_4b_195764.out; expmon occupancy 195764 2>&1 | t…
+  ↳ -rw-r--r-- 1 hdejean hdejean 44067 Dec 10 03:04 eval_mm_4b_195763.out (+9 lines)
+→ Bash: sinfo -p gpu-be -N -o "%n %t %C %e %f" | sort -u | head -40; for n in homer-010 homer-011 homer-012 homer-013 homer-014 homer-015 homer-016 homer-017 homer-018 homer-019 homer-020; do echo "$n $(scontrol show node $n 2>/dev/null | grep -o '…
+  ↳ homer-005 mix 24/4/0/28 1179911 gpu_12g+,gpu_16g+,gpu_22g+,gpu_32g,gpu_32g+,gpu_40g,gpu_40g+,gpu_80g,gpu_80g+,gpu_a100,gpu_nvlink,DS_500G,DS_475G,DS_450G,DS_425G,DS_400G,DS_375G,DS_350G,DS_325G,DS_300 (+26 lines)
+Safe nodes are the four booted on 2026-12-07: homer-010, 016, 018, 020. Killing the stuck job and getting its exact launch command.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"195764"' .expmon/runs.jsonl | python3 -c "import sys,json; [print(json.dumps(json.loads(l),indent=1)) for l in sys.stdin]" | head -60
+  ↳ { (+26 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195763,195764 -X -o JobID,ReqCPUS,ReqMem,ReqTRES%50,TimeLimit; sacct -j 195763 -o JobID,MaxRSS,Elapsed; grep -c exceeds eval_mm_4b_195763.out; grep -n "wrote\|unparseable\|judge acc\|accuracy"…
+  ↳ JobID         ReqCPUS     ReqMem                                            ReqTRES  Timelimit  (+11 lines)
+Seed-42 mixed eval is healthy (judge on all rows, 0 unparseable, 0 "exceeds"; peak memory 17.2 GiB, above its 16G request). Killing the seed-43 job on the broken node.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 195764 "intent: kill — node fault homer-012: torch CUDA Error 802 (system not yet initialized) at init (eval_mm_4b_195764.out:3), eval fell back to CPU: expmon occupancy 0/81920 MiB 0% a…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+6 lines)
+Now the two smoke results: the 20-step training smoke and the six-set eval smoke.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; L=$(ls expQ/qcomp/*195755* 2>/dev/null; find expQ/qcomp -maxdepth 2 -name "*195755*" 2>/dev/null; ls *195755* 2>/dev/null); echo "$L"; 
+  ↳ (eval):1: no matches found: *195755* (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/qcomp/ft_qd_195755.out; wc -l $F; grep -n -i "query-dependent collator\|config check\|difference\|unexpected\|nan\|Traceback\|error" $F | head -30; grep -o "{'loss[^}]*}" $F | head -30; tail -15…
+  ↳ 4481 expQ/qcomp/ft_qd_195755.out (+33 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; f=$(find expQ/rebuild -maxdepth 2 -name "*194988*" | head -3); echo "$f"; for x in $f; do grep -o "{'loss[^}]*}" $x | sort -u; done; ls expQ/qcomp/ft_qd_s42_smoke20/eval/; ls expQ/qcomp/*195765* 2>/dev…
+  ↳ expQ/rebuild/ft_194988.out (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -o "{'loss[^}]*}" expQ/rebuild/ft_194988.out | sort -u; F=expQ/qcomp/eval_q_195765.out; wc -l $F; grep -n "rc=\|exit\|EXIT\|wrote\|unparseable\|Traceback\|Error\|=== " $F | grep -v "802" | head -4…
+  ↳ {'loss': '0.515', 'grad_norm': '0.6211', 'learning_rate': '1.158e-05', 'epoch': '0.02291'} (+44 lines)
+Eval smoke: all 6 sets rc 0, files written, 0 unparseable judge answers, no CUDA error. One "exceeds" line in the log — checking it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n exceeds expQ/qcomp/eval_q_195765.out | cut -c1-300; sed -n 440,443p expQ/qcomp/eval_q_195765.out
+  ↳ 441:=== HEALTH (exceeds lines in this log; must be 0) === (+4 lines)
+The only "exceeds" hit is the health header itself; the count is 0. Now per-file checks: 20 rows, a judge score on each, the query-dependent flag, and slot counts.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42_smoke20/eval; python3 -I -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('*_lim20.json')): ⏎     d=json.load(open(f)) ⏎     if isinstance(d,dict): ⏎         keys=list(d.keys());…
+  ↳ mm_docqa_pisco_k8_px1003520_cml2048_qd_mnt512_slotcheck_docqa_imgtext_500_lim20.json dict ['summary', 'records'] (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42_smoke20/eval; python3 -I -c " ⏎ import json,glob ⏎ d=json.load(open('mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m_lim20.json')) ⏎ print(json.dumps(d['summary'],indent=0)[:150…
+  ↳ { (+38 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42_smoke20/eval; python3 -I -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('*_lim20.json')): ⏎     d=json.load(open(f)); s=d['summary']; r=d['records'] ⏎     nj=sum(1 for x in r i…
+  ↳ isco_k8_px1003520_cml2048_qd_mnt512_slotcheck_docqa_imgtext_   n=20 judged=20 unp=0 qd=True judge=0.90 mems=9432 imgs=80 maxprompt=635 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qcomp/ft_qd.sbatch; git log --oneline -3 -- scripts/qcomp/; for f in ft_qd.sbatch eval_q.sbatch; do echo "$f HEAD $(git show HEAD:scripts/qcomp/$f 2>/dev/null | md5sum | cut -c1-8) disk $(m…
+  ↳ #!/bin/bash (+72 lines)
+Launcher md5s match the committed versions, shared code is clean. Checking whether a requeued finetune resumes from its checkpoint, and the training partition's nodes.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "resume\|checkpoint" ft_mm_4b.sh | head; sinfo -p gpu -N -o "%n %t %G %f" | awk '{print $1,$2,$3}' | sort -u; gpucap land a100 1 2>&1 | tail -15
+  ↳ 13:# pretrain checkpoint.  Usage: (+17 lines)
+The training partition lists the broken nodes homer-012, 013 and 019 as idle, so the finetunes must exclude them too. Checking whether training resumes after a requeue.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "resume\|get_last_checkpoint" pisco/train.py | head; grep -n "save_steps\|eval_steps\|save_total_limit\|logging_steps" expQ/rebuild/ft_P_s42/training_config.yaml 2>/dev/null | head; ls expQ/…
+  ↳ 23:from transformers.trainer_utils import get_last_checkpoint (+20 lines)
+Training resumes from its last checkpoint on requeue (saved every 100 steps). Checking the smoke's peak memory to size the request.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195755 -o JobID,MaxRSS,ReqMem,ReqCPUS,Elapsed,TimeLimit; grep '"195755"' .expmon/runs.jsonl | python3 -c "import sys,json; r=json.loads(sys.stdin.readline()); print(r['argv'], r['slurm'], r.ge…
+  ↳ JobID            MaxRSS     ReqMem  ReqCPUS    Elapsed  Timelimit  (+5 lines)
+Peak 20.7 GiB, under the 36G planned from the largest finetune peak (23.1 GiB × 1.5). Dry-run of the seed-42 finetune.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp qcomp --stage Q --parent 195755 --dry-run -p gpu -C gpu_a100 --requeue -c 8 --mem 36G --time 13:40:00 --exclude 'homer-[011-014],homer-017,homer-019' scripts/qcomp/ft_qd.sbatch 42 2…
+  ↳ launch: '--requeue' is not an expmon flag, and a flag cannot be the script path. (+18 lines)
+`--requeue` is already in the launcher's header; dropping it from the line.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp qcomp --stage Q --parent 195755 --dry-run -p gpu -C gpu_a100 -c 8 --mem 36G --time 13:40:00 --exclude 'homer-[011-014],homer-017,homer-019' scripts/qcomp/ft_qd.sbatch 42 2>&1 | tail…
+  ↳ would submit: sbatch -p gpu -C gpu_a100 -c 8 --mem 36G --time 13:40:00 --exclude homer-[011-014],homer-017,homer-019 scripts/qcomp/ft_qd.sbatch 42 (+3 lines)
+Dry-run is right. Recording md5s of the shared code, then submitting both finetunes.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for f in eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/qcomp/ft_qd.sbatch scripts/qcomp/eval_q.sbatch; do echo "$f…
+  ↳ eval_mm_4b.sh 3bc52a92 (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; M="md5 eval_mm_4b.sh 3bc52a92 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 ft_qd.sbatch 13347db0 (= the smoke's, committed 3ba…
+  ↳ expmon note: REFUSED — 190 words, and the ledger's limit is 80 (hard stop at 160). (+9 lines)
+The seed-42 finetune is submitted (job 195782); the intent note was refused as too long. Writing short notes and submitting seed 43.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 195782 "intent: arm Q full finetune s42 (ft_qd.sbatch 42, 437 steps = 28,000 rows, 1 epoch) after gate 1 passed (smoke 195755 loss .518/.487 vs control .515/.519, config 0 unexpected, ev…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+Now the relaunch of the seed-43 mixed-guard control (same command, safe nodes only, memory re-sized from the 17.2 GiB peak).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 195783 "intent: arm Q full finetune s43 (ft_qd.sbatch 43, +hf_training.seed=43, 437 steps = 28,000 rows), same flags as s42 195782; pairs with control ft_P_s43" >/dev/null; expmon launch…
+  ↳ launch: REFUSED — this cell (exp='qcomp', same factors) was closed as a dead arm by run 195764. (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "dead arm" 2>&1 | head -12; expmon gripe --open --search "node fault" 2>&1 | head -8
+  ↳ == 29 open report(s) matching 'dead arm', every machine, newest first == (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same bcedcbaf "pisco/qcomp 2026-12-10: relaunch of mixed-guard control 195764 (node fault: CUDA Error 802, CPU fallback on homer-012) refused as dead arm after verdict closed; needed --f…
+  ↳ logged as a +1 of bcedcbaf (entry 0bbe5f4c) -> /home/hdejean/.claude/feedback/ncp.log (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 782a5c7f "qcomp 195764 sat 55 min on homer-012 with the same Error 802 + 0/81920 MiB; the brief's check listed it 'RUNNING OK' and the sensors problems=0, so nothing flagged it — th…
+  ↳ logged as a +1 of 782a5c7f (entry a336d48b) -> /home/hdejean/.claude/feedback/ncp.log (+5 lines)
+Argv matches the original exactly. That is 3 of 3 submissions for this wake. Checking where the jobs landed.
+→ Bash: squeue -u hdejean -o "%.8i %.14j %.9T %.10M %.8P %R" 
+  ↳ JOBID           NAME     STATE       TIME PARTITIO NODELIST(REASON) (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls campaign_longread/; head -30 campaign_longread/BLOCKED.md 2>/dev/null; cat campaign_longread/NEXT 2>/dev/null; expmon handoff list 2>&1 | head -20
+  ↳ BLOCKED.md (+63 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43/eval/ 2>&1 | head; ls expQ/base_qwen35_4b/eval/ 2>/dev/null | grep mnt512
+  ↳ expQ/longread/ctl_P_s42/eval/: (+16 lines)
+None of the nine cap-512 house-set files exist yet. Sending the hand-off with the deadline.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff add --to pisco:longread "qcomp gate 2 needs arm C's cap-512 house-set files: expQ/longread/ctl_P_s4{2,3}/eval/mm_docqa_pisco_px1003520_mnt512_{mm_docqa_1500_1m,mm_naturalqa_1500}.json + …
+  ↳ hand-off 183140 filed: pisco:qcomp -> pisco:longread: qcomp gate 2 needs arm C's cap-512 house-set files: expQ/longread/ctl_P_s4{2,3}/eval/mm_docqa_pisco_px1003520_mnt512_{mm_docqa_1500_1m,mm_naturalq (+1 lines)
+Checking that the three new jobs actually see their GPU.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for f in expQ/qcomp/ft_qd_195782.out expQ/qcomp/ft_qd_195783.out eval_mm_4b_195784.out; do echo "== $f $(wc -l < $f)"; grep -c "Error 802" $f; grep -a -n "node \|CONFIG CHECK\|difference\|Resuming\|Tra…
+  ↳ == expQ/qcomp/ft_qd_195782.out 129 (+14 lines)
+Both finetunes pass the config check (seed 42: 4 differences, seed 43: 5, none unexpected) and have the GPU (501 MiB at load). Getting the exact difference lists for the record.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 82,91p expQ/qcomp/ft_qd_195782.out; sed -n 88,98p expQ/qcomp/ft_qd_195783.out | grep -v "^===" 
+  ↳ === CONFIG CHECK vs /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml === (+19 lines)
+Config differences are exactly the allowed ones (question flag, seed, dtype fields, start model). Now the seed-42 mixed-guard control result.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s42/eval; python3 -I -c " ⏎ import json ⏎ d=json.load(open('mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json')); s=d['summary']; r=d['records'] ⏎ print({k:v f…
+  ↳ {'n': 500, 'mode': 'pisco', 'checkpoint': '/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s42/model', 'topk_docs': 8, 'image_compr_rate': None, 'image_max_pixels': 1003520, 'image_min_pixels': No (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "DML\|decoder_max_length" eval_mm_4b.sh | head; grep -n "decoder_max_length" scripts/eval_mm_docqa.py | head -12; grep -n -i "decoder max\|trunc\|dml" eval_mm_4b_195763.out | head
+  ↳ 37:RAWARG=""; [[ -n "${RAW:-}" ]] && { RAWARG="--raw_policy $RAW"; DML=${DML:-6144}; SUF="${SUF}_raw${RAW}"; }   # env RAW=gold|route1|route2|all: pages fed raw (selective expansion) (+15 lines)
+The eval's real limit is 2,048 tokens and it raises an error above it, so nothing was cut. Recording the verdicts for the three finished jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 195755 closed "gate 1 PASS (plumbing, decides nothing): COMPLETED 0:0 35:03 homer-010, 20 steps = 1,280 rows; config check 5 diffs 0 unexpected; 'query-dependent collator' line 1; no NaN…
+  ↳ verdict recorded: 195755 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+Now the deliverable page. Reading the current version before rewriting it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat docs/query_compression.md; sed -n 1,40p scripts/qcomp/eval_q.sbatch
+  ↳ # Query-dependent compression on today's model (campaign qcomp) (+106 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/query_compression.md' ⏎ s=open(p).read() ⏎ a=s.index('## Status (2026-12-10 02:55)') ⏎ b=s.index('## G0 — slot budget') ⏎ new='''## Status (2026-12-10 04:00) ⏎  ⏎ | step | w…
+  ↳ 17:## Status (2026-12-10 04:00) (+3 lines)
+Checking the control smoke's seconds per step so the page states it exactly.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tr '\r' '\n' < expQ/rebuild/ft_194988.out | grep -a "20/20 \[" | tail -2; sacct -j 194988 -X -o Elapsed -n
+  ↳ 100%|██████████| 20/20 [33:06<00:00, 87.88s/it] (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/| seconds per step | 87.4 | ≈ 89 | same |/| seconds per step (steady) | 87.4 | 87.9 | same |/' docs/query_compression.md; grep -n "seconds per step" docs/query_compression.md; expmon display …
+  ↳ 41:| seconds per step (steady) | 87.4 | 87.9 | same | (+1 lines)
+Adding the node-fault symptom to this campaign's known issues.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat >> known_issues.md <<'EOF' ⏎ | a GPU job RUNNING for many minutes with no progress; its log line 3 says `CUDA initialization: Unexpected error from cudaGetDeviceCount() … Error 802: …
+  ↳ | a GPU job RUNNING for many minutes with no progress; its log line 3 says `CUDA initialization: Unexpected error from c (+12 lines)
+Checking the relaunched seed-43 mixed eval is on the GPU this time.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon occupancy 195782 195783 195784 2>&1 | tail -4; grep -c "Error 802" eval_mm_4b_195784.out; tail -c 300 eval_mm_4b_195784.out; tr '\r' '\n' < expQ/qcomp/ft_qd_195782.out | grep -a "it\]" | tail -1
+  ↳ 195783     ft_qd.sbatch         gpu0 24181/81920MiB 0%   (+7 lines)
+All three are on their GPUs (20-24 GB in use). Writing STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Verifying the start times written in STATE.md.
+→ Bash: sacct -j 195782,195783,195784 -X -o JobID,Start,NodeList -n; date '+%H:%M'
+  ↳ 195782       2026-12-10T03:48:25       homer-018  (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; sed -i 's/| RUNNING | since 03:58 | 500 questions | ≈ 04:15 |/| RUNNING | since 03:49 | 500 questions | ≈ 04:05 |/; s/## Done this wake (2026-12-10 03:43-04:05)/## Done this wake (2026-1…
+  ↳ 28:- Arm Q finetunes, 437 steps = 28,000 rows (1 epoch) each, on homer-018 since 03:48: seed 42 job 195782, seed 43 job (+4 lines)
+Ledger summary of this wake, then the NEXT contract.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note --did "qcomp wake 03:43: gate 1 read PASS (195755 loss .518/.487 vs control .515/.519; 195765 6/6 reads OK); both arm-Q finetunes launched (195782 s42, 195783 s43, homer-018); mixed control…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; printf 'wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json max 4h\nfull\n' > NEXT; cat NEXT; ls BLOCKED.md REQUEST 2>&1 | head -2
+  ↳ wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json max 4h (+3 lines)
+The plumbing check (gate 1) passed, and both query-dependent finetunes are now training on a working GPU node. They should finish around 14:40 today.
+
+**Done this wake**
+- **Training smoke** (20 steps = 1,280 rows, seed 42): config check found only the allowed differences, no NaN. Loss was .518 / .487 at steps 10 / 20. The control smoke on the same rows had .515 / .519, so loss is at or below the control.
+- **Eval smoke** (all 6 reads of one model, 20 questions each): every read finished with every row judged and 0 unparseable judge answers. Slot growth from the question is +2.9% on documents and +5.0% on text, in line with the earlier feasibility gate. Neither smoke measures quality.
+- **Automatic code review** of the new launchers: 0 findings.
+- **Mixed image + transcription set, control seed 42:** judge accuracy .664 on 500 questions. This is only the baseline for a later paired comparison.
+- **Broken node:** the seed-43 run of that mixed-set eval spent 55 minutes on homer-012 running on the CPU (CUDA "Error 802", 0 MiB of GPU memory used). The monitor reported it as healthy. I killed it and relaunched the same command on a working node; that uses 1 of its 2 allowed relaunches. All nodes rebooted overnight (homer-011 to 014, 017, 019) are now excluded.
+
+**Running now**
+
+| what | state | expected end |
+|---|---|---|
+| Query-dependent finetune, seed 42 (437 steps = 28,000 rows, 1 epoch) | on GPU, homer-018 | ≈ 14:40 |
+| Same finetune, seed 43 | on GPU, homer-018 | ≈ 14:40 |
+| Mixed-set eval, control seed 43 (relaunch) | on GPU, homer-016 | ≈ 04:05 |
+
+**Gate 2 is blocked until the sister campaign `longread` runs its evals.** Gate 2 compares the new finetunes against the control model's scores at the 512-token answer cap, and those scores come from `longread`. All its launches of those evals died on the broken nodes, and it is waiting for you to approve a third launch. Nothing is queued. My law forbids launching a duplicate here, so I sent `longread` a hand-off saying the files are needed by about 18:00 today.
+
+**Next wake:** it triggers when the seed-42 finetune saves its step-100 checkpoint, around 06:15. It will copy both step-100 checkpoints before they are auto-deleted, chain the six evals after each finetune, and preview seed 42 at step 100.
+
+I filed 2 reports against the expmon tool (both +1 on existing ones): its health check did not flag the CPU-fallback job, and its launch command refused the node-fault relaunch until forced.
+
+Your decision: answer the sister campaign's open question (in `campaign_longread/BLOCKED.md`, option A: a third launch of the control evals on the nodes booted 2026-12-07, about 15 GPU-hours). Without it, this campaign's decision cannot be read.
+→ StructuredOutput: {"next": "wake-when", "summary": "Gate 1 PASS (training smoke 195755: loss .518/.487 vs control .515/.519, config 0 unexpected; eval launcher smoke 195765: 6/6 reads OK). Launched both arm-Q finetunes (195782 s42, 195783 s43, 437 steps = 28…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.1796 turns=55 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Gate 1 PASS (training smoke 195755: loss .518/.487 vs control .515/.519, config 0 unexpected; eval launcher smoke 195765: 6/6 reads OK). Launched both arm-Q finetunes (195782 s42, 195783 s43, 437 steps = 28,000 rows, homer-018, ETA ~14:40). Mixed-guard control s42 done: judge .664 (n 500). Killed 195764 (55 min on CPU, CUDA Error 802 on homer-012) and relaunched it as 195784 on homer-016 (relaunch…", "launched": ["195782", "195783", "195784"], "verdicts": [{"jobid": "195755", "verdict": "closed", "note": "gate 1 PASS: config 5 diffs 0 unexpected, QD collator line, no NaN, loss .518/.487 vs control smoke .515/.519"}, {"jobid": "195765", "verdict": "closed", "note": "eval launcher smoke PASS: 6/6 sets rc 0, 20 rows judged each, 0 unparseable, 0 exceeds"}, {"jobid": "195763", "verdict": "closed", "note": "health OK: mixed-guard control s42 judge .664, n 500, 0 unparseable"}, {"jobid": "195764", "verdict": "closed", "note": "node fault homer-012: CUDA Error 802, CPU fallback 55 min; relaunched as 195784"}], "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json max 4h", "gripes": ["+1 bcedcbaf: launch refused node-fault relaunch of 195764 as dead arm, needed --force", "+1 782a5c7f: check/sensors called 195764 OK while it ran 55 min on CPU after CUDA Error 802"]}
+== final:
+{"next":"wake-when","summary":"Gate 1 PASS (training smoke 195755: loss .518/.487 vs control .515/.519, config 0 unexpected; eval launcher smoke 195765: 6/6 reads OK). Launched both arm-Q finetunes (195782 s42, 195783 s43, 437 steps = 28,000 rows, homer-018, ETA ~14:40). Mixed-guard control s42 done: judge .664 (n 500). Killed 195764 (55 min on CPU, CUDA Error 802 on homer-012) and relaunched it as 195784 on homer-016 (relaunch 1 of 2), excluding nodes rebooted 2026-12-09/10. Gate 2 also needs longread's cap-512 control files, which are not queued (longread is waiting on its owner); sent hand-off 183140. Deliverable doc, STATE, known_issues updated.","launched":["195782","195783","195784"],"verdicts":[{"jobid":"195755","verdict":"closed","note":"gate 1 PASS: config 5 diffs 0 unexpected, QD collator line, no NaN, loss .518/.487 vs control smoke .515/.519"},{"jobid":"195765","verdict":"closed","note":"eval launcher smoke PASS: 6/6 sets rc 0, 20 rows judged each, 0 unparseable, 0 exceeds"},{"jobid":"195763","verdict":"closed","note":"health OK: mixed-guard control s42 judge .664, n 500, 0 unparseable"},{"jobid":"195764","verdict":"closed","note":"node fault homer-012: CUDA Error 802, CPU fallback 55 min; relaunched as 195784"}],"wake_when":"file:/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/checkpoint-100/trainer_state.json max 4h","gripes":["+1 bcedcbaf: launch refused node-fault relaunch of 195764 as dead arm, needed --force","+1 782a5c7f: check/sensors called 195764 OK while it ran 55 min on CPU after CUDA Error 802"]}
+== rc=0 secs=589
+== verify: 4/9
+== codereview: none
