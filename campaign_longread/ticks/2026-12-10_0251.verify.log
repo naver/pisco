@@ -1,0 +1,76 @@
+== verifier 2026-12-10_0251  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== session 4ed95d33-5145-4ab0-88a2-70f351e7f1f6  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+143 lines)
+→ Glob: {"pattern": "campaign_longread/**"}
+→ Glob: {"pattern": "scripts/longread/**"}
+→ Glob: {"pattern": "expQ/longdoc/eval_seq_1957*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread"}
+  ↳ campaign_longread/ticks/.keep (+25 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longread"}
+  ↳ scripts/longread/build_long_rows.py (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ 1	In plain words: the three evals that re-measure the yardstick at a 512-token answer cap died twice on broken GPU nodes; saying yes lets the loop launch them a third time on nodes known to work (abou (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0251.log
+  ↳ 1	== campaign longread wake 2026-12-10_0251  reasons=alert  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+100 lines)
+→ Grep: {"pattern": "802|GPU 0|homer", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread", "glob": "eval_seq_1957*.out", "output_mode": "content"}
+  ↳ expQ/longread/eval_seq_195762.out:8:GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-79ebca4c-60c0-eb68-63ab-43434e5ae2c6) (+8 lines)
+Checking the second and third launch logs and job records; 195760-195762 confirmed Error 802 on homer-012 so far.
+→ Grep: {"pattern": "802|GPU 0|CANCELLED|homer", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc", "glob": "eval_seq_19576*.out", "output_mode": "content"}
+  ↳ expQ/longdoc/eval_seq_195768.out:8:GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-43659416-e51b-9111-3007-cc4409b1efc6) (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_195760.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+42 lines)
+→ Glob: {"pattern": "eval_seq_*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195761.out (+2 lines)
+→ Glob: {"pattern": "*1957*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195761.out (+2 lines)
+→ Grep: {"pattern": "homer-011|0:53|RaisedSignal|another user|other user", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log", "output_mode": "content"}
+  ↳ 61:→ WebSearch: {"query": "slurm job FAILED ExitCode \"0:53\" output file", "mode": "standard"} (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log
+  ↳ 40	  ↳ expQ/rebuild/ft_P_s42/model Qwen/Qwen3.5-4B Qwen/Qwen3.5-4B 1003520 (+13 lines) (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.log
+  ↳ 150	  ↳ 13:- Arm F (feasibility of long rows): builder and audit written, never run: `scripts/longread/build_long_rows.{py,sbatc (+1 lines) (+48 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/VERIFY.md
+  ↳ 1	# VERIFY — campaign longread — 2026-12-10_0221   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) — FALLBACK: claude-opus-5-5 via /mnt/ncp/hom (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ 1	# Known issues — campaign longread   (symptom → verdict → action; check here BEFORE diagnosing) (+52 lines)
+The homer-012 and homer-013 logs check out. Now checking the reboot-window claim, the "nothing running" claim and arm F's state.
+→ Grep: {"pattern": "BootTime|23:49|00:57", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content"}
+  ↳ 1899:[Omitted long matching line] (+3 lines)
+→ Grep: {"pattern": "195755|195763|195764|195765", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/runs.jsonl", "output_mode": "content"}
+  ↳ 1248:{"ts": "2026-12-10 02:21", "jobid": "195755", "launcher": "scripts/qcomp/ft_qd.sbatch", "argv": ["42", "20"], "git": "86b60b8+dirty", "outdir": "/beegfs/scratch/user/hdejean/pisco/expQ/195755", " (+3 lines)
+→ Grep: {"pattern": "\"jobid\": \"19576[34]\".{0,40}|\"exp\": \"[a-z]+\"", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/runs.jsonl", "output_mode": "content", "-o": true, "offset": 0, "head_limit": 0}
+  ↳ <persisted-output> (+106 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/4ed95d33-5145-4ab0-88a2-70f351e7f1f6/tool-results/toolu_015ZKiJQ5abxSEqYucX2q1V6.txt
+  ↳ 590	798:"exp": "probes" (+461 lines)
+→ Grep: {"pattern": "\"jobid\": \"1957(5[789]|6[012789])\", \"launcher\": \"[^\"]+\", \"argv\": \\[[^\\]]*\\], \"git\": \"[^\"]+\"", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/runs.jsonl", "output_mode": "content", "-o": true}
+  ↳ 1250:[Omitted long matching line] (+8 lines)
+→ Grep: {"pattern": "relaunch|5 GPU-h|max 2|at most 2|twice", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md", "output_mode": "content", "-i": true}
+  ↳ 32:an unlisted difference is not a result (splare lost both headline claims this way). A relaunch repeats the (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ 84	- Set by the owner in campaign.conf before arming (the wake may not edit it, hard rule 3): `CAMP_PATCH_LINES=40` (at 0 the wake cannot write the three `scripts/longread/` files this campaign needs) (+59 lines)
+Arm C claims check out against the law (max 2 relaunches per cell, then BLOCKED.md). Last checks: arm F's state, the code review, and whether arm F really may run before arm C.
+→ Grep: {"pattern": "arm C|yardstick|before any training|first", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/DECISIONS.md", "output_mode": "content", "-i": true}
+  ↳ 10:- L81: - GPU-hours for the whole campaign: **90** — arm C 15 (house cells 3 × 1.1 h from jobs 194990 / 194991 / 195047 = 28:37 / 19:14 / 17:18; long cells 4 × 4.4 h from p10 1:11 + p40 3:13, jobs 1 (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-10_0221.codereview.log
+  ↳ 1	== code review 2026-12-10_0221  model=claude-sonnet-5-5  files=4 (the wake's own: 4)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md (+3 lines)
+→ Glob: {"pattern": "longread_*", "path": "/beegfs/scratch/user/hdejean/pisco/data"}
+→ Grep: {"pattern": "arm C|before any training|ordered", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/QUESTION.md", "output_mode": "content", "-i": true}
+  ↳ 13:   photos, text_mrqa_ood_1500 text) and on the long-document sets it gates on, before any training arm is judged.
+  ↳ No files found
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 642	            if isinstance(old["summary"][k], float): print(f"  {k:28s} {old['summary'][k]:.4f}") (+9 lines)
+→ Grep: {"pattern": "MiB|32 GB|23 GB|23,073|occupancy", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "offset": 0, "head_limit": 20, "-n": true, "multiline": false}
+  ↳ 1890:- 2026-12-10 02:54 [job 195760] intent: kill — node fault homer-012: torch CUDA init fails (Error 802 system not yet initialized = NVSwitch fabric manager down on A100 SXM), eval falls back to CP (+10 lines)
+→ Grep: {"pattern": "homer-0(0[0-4]|15|2[1-9])", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread", "output_mode": "content", "head_limit": 10}
+  ↳ No matches found
+→ StructuredOutput: {"claims": [{"claim": "Node homer-011 kills a job in 1 s before it writes a log: FAILED 0:53, 3 of 3 cells (195757-195759, verdict closed) plus another user's job.", "status": "supported", "reason": "Grid rows 195757/8/9 are ended and close…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.3761 turns=34 is_error=False denials=0
+== declared: {"claims": [{"claim": "Node homer-011 kills a job in 1 s before it writes a log: FA…", "status": "supported", "reason": "Grid rows 195757/8/9 are ended and closed. The 02:28 verdict…"}, {"claim": "Nodes homer-012 and homer-013 cannot start CUDA: torch `Erro…", "status": "supported", "reason": "All six logs carry 'Error 802: system not yet initialized' a…"}, {"claim": "provisional: every gpu-be node rebooted 2026-12-09 23:49 to …", "status": "provisional", "reason": "The wake marked it provisional, so it stays at most that. On…"}, {"claim": "Nothing of this campaign is running.", "status": "supported", "reason": "All 9 longread grid rows (195757-62, 195767-69) are ended an…"}, "… +2 more"], "summary": "The plumbing facts check out against the logs, the verdicts …"}
+== final:
+{"claims":[{"claim":"Node homer-011 kills a job in 1 s before it writes a log: FAILED 0:53, 3 of 3 cells (195757-195759, verdict closed) plus another user's job.","status":"supported","reason":"Grid rows 195757/8/9 are ended and closed. The 02:28 verdicts say 'FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log'. expQ/longread/ holds only eval_seq_195760/1/2.out, so those three jobs wrote no log. n = 3 own cells; plumbing only. The other user's job rests on the 02:21 wake's sacct (ticks/2026-12-10_0221.log:65), whose output was cut and cannot be re-read here."},{"claim":"Nodes homer-012 and homer-013 cannot start CUDA: torch `Error 802: system not yet initialized`, the eval falls back to the CPU. Evidence: 195760 `expmon occupancy` 0/81920 MiB, 0% after 25 min, no row done; 6 of 6 cells hit it (195760-195762 on homer-012, 195767-195769 on homer-013, all verdict closed, killed by the wake, no result file).","status":"supported","reason":"All six logs carry 'Error 802: system not yet initialized' at line 10: expQ/longread/eval_seq_19576{0,1,2}.out (cancelled 'ON homer-012' at 02:54:05) and expQ/longdoc/eval_seq_19576{7,8,9}.out (cancelled 'ON homer-013' at 02:57:43). eval_mm_docqa.py:648 falls back to the CPU when CUDA is missing. 195760's log has no [10/1500] row. The occupancy '0/81920MiB 0%' is at ticks/2026-12-10_0251.log:17 and EXPERIMENTS.md:1890. All six grid rows are closed. n = 6 of 6; plumbing only."},{"claim":"provisional: every gpu-be node rebooted 2026-12-09 23:49 to 2026-12-10 00:57 is broken or suspect (homer-011, 012, 013, 014, 017, 019; `scontrol` BootTime); 3 of them shown broken, 014 / 017 / 019 untested. Nodes booted 2026-12-07 (homer-010, 016, 018, 020) were not rebooted; homer-010 is shown working by qcomp's 195763 / 195755 (23 / 32 GB GPU memory in use).","status":"provisional","reason":"The wake marked it provisional, so it stays at most that. Only 3 of the 6 rebooted nodes were tested. homer-011 failed in another way (signal 53, no log) than Error 802, so a shared reboot cause is a hypothesis. The BootTime output is cut in ticks/2026-12-10_0251.log:69-70; only homer-010 2026-12-07T18:18:01 is visible. homer-010's 23 GB is in EXPERIMENTS.md:1907; the 32 GB for 195755 is in no file. 195755 is qcomp's and runs on -p gpu (runs.jsonl:1248), not gpu-be."},{"claim":"Nothing of this campaign is running.","status":"supported","reason":"All 9 longread grid rows (195757-62, 195767-69) are ended and closed. The current queue holds 195755, 195763, 195764 and 195765, which are all exp 'qcomp' in .expmon/runs.jsonl:1248, 1256-1258. It also holds 195708, the expmon daemon."},{"claim":"Arm C (the yardstick at answer cap 512): the three cells need a third launch; the law's 2 relaunches per cell are used → BLOCKED.md, recommendation A (≈ 15 GPU-h, only on the nodes booted 2026-12-07).","status":"provisional","reason":"The cap is right: CAMPAIGN.md:101 allows 'max 2 relaunches per cell, then BLOCKED.md', both are used, and
+== rc=0

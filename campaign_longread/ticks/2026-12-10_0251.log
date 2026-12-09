@@ -1,0 +1,102 @@
+== campaign longread wake 2026-12-10_0251  reasons=alert  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796838662 live=195762:RUNNING,195761:RUNNING,195760:RUNNING running=3 pending=0 problems=0 problems_other=1 new=0 gpuh24=1.1 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=8 daemon=1 disk_gb=4882 sig=06acedf6 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-in_30
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session 6f3b9196-2ab4-46f9-af4b-c8d2b82895cd  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-10_0251   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+108 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat CAMPAIGN.md; echo ======; cat STATE.md; echo =====; cat known_issues.md; ls -la
+  ↳ <persisted-output> (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+155 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat STATE.md; echo =====; cat known_issues.md; echo ====; ls -la; cat NEXT
+  ↳ # STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append) (+124 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195760 195761 195762; do echo "=== $j"; ls -la expQ/longread/eval_seq_$j.out; tail -c 3000 expQ/longread/eval_seq_$j.out; echo; done
+  ↳ === 195760 (+104 lines)
+Checking whether the three yardstick evals on node homer-012 are actually using their GPUs (the logs show a CUDA start-up error).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon occupancy 195760 2>&1 | tail -20; expmon occupancy 195762 2>&1 | tail -8; grep -n "eval_mm_docqa.py" -n scripts/eval_mm_docqa.py | head -0; sed -n 640,655p scripts/eval_mm_docqa.py
+  ↳ 195760     eval_seq.sbatch      gpu0 0/81920MiB 0%   (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195763 195764; do f=$(ls expQ/$j/*.out expQ/qcomp/*$j* 2>/dev/null | head -3); echo "== $j $f"; done; grep -l "195764\|195763" -r expQ/qcomp --include=*.out 2>/dev/null | head; ls expQ/qcomp/ …
+→ ToolSearch: {"query": "select:WebSearch", "max_results": 1}
+  ↳ (eval):1: no matches found: expQ/195763/*.out (+12 lines)
+→ WebSearch: {"query": "\"Error 802: system not yet initialized\" cudaGetDeviceCount A100 SXM fabric manager", "mode": "standard"}
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon logs 195764 40 2>&1 | grep -n "802\|GPU 0\|\[eval\]\|/500\]" | head; expmon logs 195763 40 2>&1 | grep -n "802\|GPU 0\|\[eval\]\|/500\]" | head; expmon occupancy 195763 2>&1 | tail -3; expmon oc…
+  ↳ Web search results for query: ""Error 802: system not yet initialized" cudaGetDeviceCount A100 SXM fabric manager" (+13 lines)
+  ↳ 2:GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-cf109b63-0953-b7d9-449a-ce0067a84e51) (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I -c ' ⏎ import json ⏎ for l in open(".expmon/runs.jsonl"): ⏎     try: r=json.loads(l) ⏎     except: continue ⏎     if str(r.get("jobid")) in ("195760","195761","195762"): ⏎         print(json…
+  ↳ {"jobid": "195760", "launcher": "scripts/longdoc/eval_seq.sbatch", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model", "pisco", "/beegfs/scratch/user/hdejean/pisco/eval_data/m (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon lineage 195760 2>&1 | head -30; expmon help 2>&1 | grep -i -E "relaunch|launch|kill|lineage" | head; sacct -j 195760 -X -o JobID,ReqCPUS,ReqMem,ReqTRES%60,NodeList -n
+  ↳ lineage of 195760: (+12 lines)
+Killing the three CPU-bound cells and relaunching them with homer-012 excluded.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195760 195761 195762; do expmon note -j $j "intent: kill — node fault homer-012: torch CUDA init fails (Error 802 system not yet initialized = NVSwitch fabric manager down on A100 SXM), eval f…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195760 195761 195762; do expmon verdict $j closed "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min);…
+  ↳ verdict recorded: 195760 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+19 lines)
+→ Bash: sinfo -p gpu-be -N -o "%n %t %f" 2>/dev/null | sort -u; sacct -N homer-019 -S now-3days -X -o JobID,User,State,Elapsed,Start -n 2>/dev/null | tail -8
+  ↳ homer-005 alloc gpu_12g+,gpu_16g+,gpu_22g+,gpu_32g,gpu_32g+,gpu_40g,gpu_40g+,gpu_80g,gpu_80g+,gpu_a100,gpu_nvlink,DS_500G,DS_475G,DS_450G,DS_425G,DS_400G,DS_375G,DS_350G,DS_325G,DS_300G,DS_275G,DS_250 (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; expmon launch --dry-run --exp longread --stage C -p gpu-be --exclude='homer-[005-009],homer-011,homer-012,homer-019' -c 4 --mem 16G --time 18:30:00 --env…
+  ↳ launch: REFUSED — this cell (exp='longread', same factors) was closed as a dead arm by run 195757. (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "dead arm" 2>&1 | head -12; expmon gripe --open --search "node fault" 2>&1 | head -8
+  ↳ == 29 open report(s) matching 'dead arm', every machine, newest first == (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "cpu fallback" 2>&1 | head -6; expmon gripe --open --search "0 MiB" 2>&1 | head -6; expmon gripe --open --search "cudadriver" 2>&1 | head -6
+  ↳ == 0 open report(s) matching 'cpu fallback', every machine, newest first == (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same bcedcbaf "pisco/longread 2026-12-10: relaunch of arm-C eval cells closed as node fault (195757 on homer-011, 195760-2 on homer-012) refused as 'closed as a dead arm'; needed --force…
+  ↳ logged as a +1 of bcedcbaf (entry 9b6d4487) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; expmon launch --dry-run --force --exp longread --stage C -p gpu-be --exclude='homer-[005-009],homer-011,homer-012,homer-019' -c 4 --mem 16G --time 18:30:…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-011,homer-012,homer-019 -c 4 --mem 16G --time 18:30:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/longread/c (+4 lines)
+Dry run matches the original command except for the exclude list. Launching the three cells.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread; X='homer-[005-009],homer-011,homer-012,homer-019' ⏎ expmon launch --force --exp longread --stage C -p…
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/195767/   (unless the script sets a named run dir) (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I -c ' ⏎ import json ⏎ rows=[json.loads(l) for l in open(".expmon/runs.jsonl") if l.strip()] ⏎ for r in rows[-3:]: print(r["jobid"], len(r["argv"]), r["argv"][1], r["env"], r["slurm"])'; squeu…
+  ↳ 195767 11 pisco {'MNT': '512', 'PX': '1003520'} {'partition': 'gpu-be', 'exclude': 'homer-[005-009],homer-011,homer-012,homer-019', 'time': '18:30:00'} (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; MD="md5 eval_mm_4b.sh $(md5sum eval_mm_4b.sh|cut -c1-8) eval_mm_docqa.py $(md5sum scripts/eval_mm_docqa.py|cut -c1-8) judge_mm_docqa.py $(md5sum scripts/judge_mm_docqa.py|cut -c1-8) paired_judge.py $(m…
+  ↳ md5 eval_mm_4b.sh 3bc52a92 eval_mm_docqa.py dfe32aa0 judge_mm_docqa.py 02bc8748 paired_judge.py a3cc13b2 model.py 2a1cc007 mm_collator.py 12d80001 eval_seq a0a2a212 eval_mnt 900ddc3e; git b0d0c615 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff tell "node homer-012 (and idle homer-019) cannot start CUDA: torch 'Error 802: system not yet initialized', evals fall back to CPU (0 MiB GPU). qcomp's 195764 sits on homer-012 with that…
+  ↳ news nccb5b2 posted by pisco:longread: node homer-012 (and idle homer-019) cannot start CUDA: torch 'Error 802: system not yet initialized', evals fall back to CPU (0 MiB GPU). qcomp's 195764 sits on  (+53 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la scripts/longread/; wc -l scripts/longread/* scripts/rebuild/ft.sbatch scripts/rebuild/config_check.py; git status --short scripts/longread | head
+  ↳ total 16 (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longread/build_long_rows.py scripts/longread/build_long_rows.sbatch
+  ↳ #!/usr/bin/env python (+117 lines)
+Relaunched cells are running on homer-013; checking their logs show a working GPU before I write the state file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195767 195768 195769; do echo "== $j"; grep -c "802" expQ/longread/eval_seq_$j.out; grep -E "GPU 0|FACTORS|\[eval\]|/1500\]" expQ/longread/eval_seq_$j.out | cut -c1-160; done; expmon occupancy…
+  ↳ == 195767 (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -lt expQ/longread/ | head; grep -n "output\|error" scripts/longdoc/eval_seq.sbatch | head -4; squeue -j 195767,195768,195769 -o "%i %T %M %N"
+  ↳ total 11 (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -o "expmon launch[^\"]*eval_seq.sbatch" campaign_longread/ticks/2026-12-10_0221.log 2>/dev/null | head -3 | cut -c1-300; for j in 195767 195768 195769; do grep -E "GPU 0|802|\[eval\]" expQ/longdoc…
+  ↳ GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-54dd4267-271a-93ef-dd2f-f2294d13bf36) (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -h "UserWarning" expQ/longdoc/eval_seq_19576[789].out | cut -c150-400; sacct -N homer-013,homer-014,homer-010,homer-016,homer-017,homer-018,homer-020 -S 2026-12-09T20:00 -X -o JobID,User,State,Nod…
+  ↳ CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 802: system not yet initial (+8 lines)
+homer-013 shows the same Error 802, so the bad-node set is larger than the SLURM features suggested. Checking node boot times and which nodes recently ran our jobs with a working GPU.
+→ Bash: for n in 010 011 012 013 014 016 017 018 019 020; do scontrol show node homer-$n 2>/dev/null | grep -oE "NodeName=\S+|BootTime=\S+|State=\S+|Reason=.*" | tr '\n' ' '; echo; done
+  ↳ NodeName=homer-010 State=MIXED BootTime=2026-12-07T18:18:01  (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195767 195768 195769; do expmon note -j $j "intent: kill — landed on homer-013, same torch CUDA Error 802 at init (log expQ/longdoc/eval_seq_$j.out:~10) => CPU fallback. Pattern: every gpu-be …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195767 195768 195769; do expmon verdict $j closed "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file…
+  ↳ ⚠ the note states no n (cells / pairs / queries, e.g. n=12, 12/12, 12 of 12, 12 clips), p or control — a closing number without its denominator is not a result (law: Decision gates; VOID / superseded  (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "Error 802" 2>&1 | head -4
+  ↳ == 1 open report(s) matching 'error 802', every machine, newest first == (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 782a5c7f "correction: the empty-feature hint is not enough — homer-013 has cudadriver_595,cuda_13.2 and still gives Error 802. The discriminator on ncp 2026-12-10 is scontrol BootTi…
+  ↳ logged as a +1 of 782a5c7f (entry d95e6afd) -> /home/hdejean/.claude/feedback/ncp.log
+Writing the owner question (a third launch of the three yardstick cells needs the owner under the law), then the known-issues row and the state file.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; python3 -I - <<'EOF' ⏎ p="known_issues.md"; s=open(p).read() ⏎ row="| a GPU eval RUNNING for many minutes with no `[10/N]` row; its log line ~10 says `UserWarning: CUDA initialization…
+  ↳ 1 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -30; expmon grid longread 2>&1 | tail -12
+  ↳ **Settled** (+16 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; rm ALERT; printf 'wake-in 30\nfull\n' > NEXT; cat NEXT; ls
+  ↳ wake-in 30 (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread wake 2026-12-10 02:51 ⏎   - did: killed arm C's three cap-512 evals twice (homer-012, then homer-013): torch CUDA Error 802, eval on CPU (0 MiB GPU, 0 rows in 25 min); relaunch ca…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ StructuredOutput: {"next": "wake-in", "wake_in_min": 30, "summary": "The three evals that re-measure the yardstick at a 512-token answer cap had no working GPU, so none is running now and a third launch needs the owner (BLOCKED.md). Two control finetunes and…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.4855 turns=44 is_error=False denials=0
+== declared: {"next": "wake-in", "wake_in_min": 30, "summary": "The three evals that re-measure the yardstick at a 512-token answer cap had no working GPU, so none is running now and a…", "launched": ["195767", "195768", "195769"], "verdicts": [{"jobid": "195760", "verdict": "closed", "note": "node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"}, {"jobid": "195761", "verdict": "closed", "note": "node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"}, {"jobid": "195762", "verdict": "closed", "note": "node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"}, {"jobid": "195767", "verdict": "closed", "note": "node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"}, {"jobid": "195768", "verdict": "closed", "note": "node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"}, {"jobid": "195769", "verdict": "closed", "note": "node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"}], "blocked": "Arm C (yardstick at answer cap 512): the three eval cells used their 2 relaunches on broken nodes. A third launch, only …", "gripes": ["+1 bcedcbaf: relaunch of a cell closed as a node fault was refused as 'closed as a dead arm'; needed --force", "782a5c7f (new gap) + correction: expmon check said OK for GPU evals silently on CPU after CUDA Error 802; suggest flaggi…"]}
+== final:
+{"next":"wake-in","wake_in_min":30,"summary":"The three evals that re-measure the yardstick at a 512-token answer cap had no working GPU, so none is running now and a third launch needs the owner (BLOCKED.md). Two control finetunes and the uncompressed decoder were run on house documents, photos, text and 10/40-page PDFs. On homer-012, and again on homer-013, torch failed to start CUDA (Error 802: system not yet initialized) and the eval silently ran on the CPU (0 MiB GPU, no row done in 25 min). I killed both launches (195760-2 and 195767-9) and recorded them as closed node faults. The pattern: every gpu-be node rebooted between 2026-12-09 23:49 and 00:57 (homer-011, 012, 013, 014, 017, 019) is broken or suspect. The nodes booted on Dec 7 are not suspect, and homer-010 is confirmed working by qcomp jobs. On 8-GPU A100 SXM nodes this error usually means the NVSwitch fabric manager is down, which only an admin can fix. The law allows 2 relaunches per cell and both are used, so BLOCKED.md asks for a third launch on the Dec-7 nodes only (about 15 GPU-hours, inside this step's budget). I told qcomp about the bad nodes (its eval 195764 is on CPU on homer-012), added a known-issues row and filed 2 gripes. I also rewrote STATE.md, which fixes the verifier's points, and cleared ALERT. The next wake starts the arm F smoke build and audit (CPU) after reading the code review that is still pending.","launched":["195767","195768","195769"],"verdicts":[{"jobid":"195760","verdict":"closed","note":"node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"},{"jobid":"195761","verdict":"closed","note":"node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"},{"jobid":"195762","verdict":"closed","note":"node fault homer-012: CUDA Error 802, CPU fallback, killed, no result"},{"jobid":"195767","verdict":"closed","note":"node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"},{"jobid":"195768","verdict":"closed","note":"node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"},{"jobid":"195769","verdict":"closed","note":"node fault homer-013: CUDA Error 802, CPU fallback, killed at 2 min, no result"}],"blocked":"Arm C (yardstick at answer cap 512): the three eval cells used their 2 relaunches on broken nodes. A third launch, only on nodes booted 2026-12-07 (about 15 GPU-hours), needs the owner; see campaign_longread/BLOCKED.md. Arm F is not blocked.","gripes":["+1 bcedcbaf: relaunch of a cell closed as a node fault was refused as 'closed as a dead arm'; needed --force","782a5c7f (new gap) + correction: expmon check said OK for GPU evals silently on CPU after CUDA Error 802; suggest flagging 0 MiB GPU after 10 min and a per-node 'CUDA init failed' list in gpucap/check; the discriminator here was node boot time, not the SLURM feature"]}
+== rc=0 secs=516
+== verify: 4/6
+== codereview: 0/1

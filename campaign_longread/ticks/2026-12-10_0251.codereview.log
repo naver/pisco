@@ -1,0 +1,23 @@
+== code review 2026-12-10_0251  model=claude-sonnet-5-5  files=4 (the wake's own: 4)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+== session e99b2884-45a3-4757-8679-5db1228defcc  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign longread -- 2026-12-10_0251 (+288 lines)
+→ Grep: {"pattern": "topk_docs|gold_positions|decoder_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content"}
+  ↳ 98:        decoder_max_length=1024, (+7 lines)
+→ Grep: {"pattern": "collator_kwargs|topk|decoder_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/training_config.yaml", "output_mode": "content", "-A": 8}
+  ↳ 28:collator_kwargs: (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 590	            # via preprend_query_to_docs in the parent). (+99 lines)
+→ Grep: {"pattern": "def load_image_processor|def create_compressor_tokenizer|def create_decoder_tokenizer|mem_token_id", "path": "/beegfs/scratch/user/hdejean/pisco/pisco", "output_mode": "content"}
+  ↳ pisco/collator.py:46:            decoder_inputs["input_ids"] == self.decoder_tokenizer.mem_token_id (+27 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 744	        return decoder (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 882	 (+21 lines)
+→ StructuredOutput: {"summary": "The change adds a CPU-only builder that pads a seeded subset of finetune rows with distractor pages (10, 20 or 40 pages), and an auditor that runs the real finetune collator over the result. I read both against the collator, th…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1927 turns=9 is_error=False denials=0
+== declared: {"summary": "The change adds a CPU-only builder that pads a seeded subset of finetune rows with distractor pages (10, 20 or 40 pages), and an auditor that runs the real finetune collator over the result. I read both against the collator, the tokenizer factories, the image-processor loader and the control config; I found no crash or result-corrupting bug, so it looks safe to run.", "findings": [{"file": "scripts/longread/audit_long_rows.py", "severity": "suggestion", "line": 70, "problem": "The same-row check compares the arm collator (decoder_max_length 6144) on the built row with the control collator (decoder_max_length 1024, from training_config.yaml) on the source row. A source row whose prompt is over 1024 tokens is truncated by the control but not by the arm, so same_ids will report a mismatch that comes from the length cap rather than from a build error. A low same_ids count could therefore be read as a build bug when it is not.", "fix": "Report how many of the same-row mismatches have a control prompt of at least 1024 tokens, or compare with the control's decoder_max_length raised to match."}]}
+== final:
+{"summary":"The change adds a CPU-only builder that pads a seeded subset of finetune rows with distractor pages (10, 20 or 40 pages), and an auditor that runs the real finetune collator over the result. I read both against the collator, the tokenizer factories, the image-processor loader and the control config; I found no crash or result-corrupting bug, so it looks safe to run.","findings":[{"file":"scripts/longread/audit_long_rows.py","severity":"suggestion","line":70,"problem":"The same-row check compares the arm collator (decoder_max_length 6144) on the built row with the control collator (decoder_max_length 1024, from training_config.yaml) on the source row. A source row whose prompt is over 1024 tokens is truncated by the control but not by the arm, so same_ids will report a mismatch that comes from the length cap rather than from a build error. A low same_ids count could therefore be read as a build bug when it is not.","fix":"Report how many of the same-row mismatches have a control prompt of at least 1024 tokens, or compare with the control's decoder_max_length raised to match."}]}
+== rc=0
