@@ -1,0 +1,144 @@
+== campaign longread wake 2026-12-10_0421  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796844078 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=1.4 idle_h=0.3 min_util=- alert=1 unpushed=0 cron=8 daemon=1 disk_gb=4808 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:195787_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== wait condition met: job:195787 (ended)   (NEXT was: wake-when job:195787 max 2h)
+== session 64cdfa3b-c6ec-4cfb-86c9-0db539135e0e  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-10_0421   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+146 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat CAMPAIGN.md && echo ======STATE && cat STATE.md
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/64cdfa3b-c6ec-4cfb-86c9-0db539135e0e/tool-results/bezi0fncu.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+215 lines)
+→ Bash: cat known_issues.md && echo ====BLOCKED && cat BLOCKED.md && echo ===VERIFY && cat VERIFY.md 2>/dev/null | head -60; ls -la
+  ↳ <persisted-output> (+18 lines)
+→ Bash: sed -n 1,400p known_issues.md | cut -c1-400 | tail -n +12
+  ↳ | TIMEOUT at step S of N | `--time` sized from a different grad-accum or a guess | relaunch with `--time` = measured s/step × remaining × 1.25; TimeLimit can only be lowered in place | (+41 lines)
+Reading the wake's inputs: the full build job (195787) has ended, so next I check its result, then the long-row audit and the finetune launcher.
+→ Bash: sed -n 30,80p BLOCKED.md; echo ===; ls -la; expmon ledger 40 2>&1 | tail -25 | cut -c1-300
+  ↳ ``` (+73 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 195787 -o JobID,State,ExitCode,Elapsed,MaxRSS,NodeList -P; ls -la data/ | grep longread; ls -la data/longread_docpages_v1 2>/dev/null; expmon logs 195787 40 2>&1 | tail -40
+  ↳ JobID|State|ExitCode|Elapsed|MaxRSS|NodeList (+52 lines)
+→ Bash: python3 -c " ⏎ import json;d=json.load(open('data/longread_docpages_v1/long_rows.json')) ⏎ for k,v in d.items(): ⏎   s=json.dumps(v); print(k, s[:300]) ⏎ "; ls -la data/longread_docpages_v1/train | head; du -sh data/longread_docpages_v1.tmp…
+  ↳ source "/beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher" (+25 lines)
+→ Bash: python3 -c " ⏎ import json,collections;d=json.load(open('data/longread_docpages_v1/long_rows.json')) ⏎ print(collections.Counter(d['long_rows'].values()))"; du -sh data/mm_ft_docpages_20k_1m_teacher; cat scripts/longread/audit_long_rows.sba…
+  ↳ Counter({10: 1000, 40: 1000, 20: 1000}) (+43 lines)
+→ Bash: ls data/mm_ft_docpages_20k_1m_teacher/ data/mm_ft_docpages_20k_1m_teacher/* | head; python3 -c " ⏎ import json ⏎ for p in ['data/mm_ft_docpages_20k_1m_teacher/train/dataset_info.json','data/longread_docpages_v1/train/dataset_info.json','dat…
+  ↳ data/mm_ft_docpages_20k_1m_teacher/dataset_dict.json (+15 lines)
+→ Bash: du -sh data/mm_ft_docpages_20k_1m_teacher/train data/mm_ft_docpages_20k_1m_teacher/shard_00; du -sh data/mm_ft_natural_8k_teacher; sed -n 1,200p scripts/rebuild/ft.sbatch
+  ↳ 30G	data/mm_ft_docpages_20k_1m_teacher/train (+82 lines)
+→ Bash: wc -l scripts/longread/*.py && cat scripts/longread/build_long_rows.py
+  ↳ 127 scripts/longread/audit_long_rows.py (+109 lines)
+→ Bash: cat data/mm_ft_docpages_20k_1m_teacher/train/state.json | head -30; python3 -c " ⏎ import json;d=json.load(open('data/mm_ft_docpages_20k_1m_teacher/train/dataset_info.json')); print(d.get('splits'), d.get('dataset_size'))"; ls data/mm_ft_do…
+  ↳ { (+59 lines)
+→ Bash: du -ch data/mm_ft_docpages_20k_1m_teacher/train/data-*.arrow | tail -1; du -ch data/mm_ft_docpages_20k_1m_teacher/train/cache-*.arrow | tail -1
+  ↳ 11G	total (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat QUESTION_REVIEW.md DECISIONS.md | cut -c1-1500; grep -n "40-page rows first\|longest rows first" QUESTION.md prompt.md CAMPAIGN.md
+  ↳ # QUESTION REVIEW -- 2026-12-09_1751   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake) (+43 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat scripts/longread/audit_long_rows.py; sacct -j 195786,195785 -o JobID,Elapsed,MaxRSS,ReqMem,AllocCPUS -P
+  ↳ #!/usr/bin/env python (+131 lines)
+→ Bash: cat ft_mm_4b.sh | head -60; echo ====; sed -n 1,40p scripts/rebuild/config_check.py
+  ↳ #!/bin/bash (+79 lines)
+Writing the finetune launcher for the long-row training next; first checking how the control's config was resolved so the new launcher differs only in the three allowed keys.
+→ Bash: sed -n 40,70p scripts/rebuild/config_check.py; ls expQ/rebuild/ft_P_s42/ expQ/rebuild/ft_P_s43/ | head -30; grep -n "output_dir\|seed\|max_steps\|logging_steps\|save_steps" expQ/rebuild/ft_P_s4{2,3}/training_config.yaml
+  ↳ ok = any(k == p or k.startswith(p + ".") for p in allowed) (+32 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/longread/ft_long.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/longread/ft_long.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: sed -i 's|\[\[ \$STEPS == cfg \]\] && { wait \$PID; awk|[[ $STEPS == cfg ]] \&\& { wait $PID; sleep 3; awk|' scripts/longread/ft_long.sbatch && grep -n "sleep 3" scripts/longread/ft_long.sbatch; bash -n scripts/longread/ft_long.sbatch && ec…
+  ↳ 33:[[ $STEPS == cfg ]] && { wait $PID; sleep 3; awk '/^output_dir:/{p=1} /^=== EXIT CODE/{p=0} p' $OUT/stdout.txt > $OUT/training_config.yaml; } (+3 lines)
+→ Bash: grep -E '"jobid": ?"?19578[67]' .expmon/runs.jsonl | head -2 | cut -c1-900; echo; sinfo -p gpu-be -o "%n %C %e %T" | sort | head -20; gpucap land a100 1 2>&1 | tail -8
+  ↳ {"ts": "2026-12-10 03:57", "jobid": "195786", "launcher": "scripts/longread/audit_long_rows.sbatch", "argv": ["smoke_v2", "6144", "0", "200"], "git": "d73b348+dirty", "outdir": "/beegfs/scratch/user/h (+23 lines)
+→ Bash: expmon launch --help 2>&1 | grep -iE "depend|after|--gres|-C|constraint|force|dry" | head -15
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+7 lines)
+Launching the long-row audit (all 3,000 long rows) and the launcher's CPU config check first, dry-run before each.
+→ Bash: expmon launch --dry-run --exp longread --stage F1 -p gpu-be --gres=gpu:0 --exclude='homer-[005-009],homer-011' -c 8 --mem 48G --time 1:30:00 scripts/longread/audit_long_rows.sbatch docpages_v1 6144 0 200 2>&1 | tail -12; echo =====; expmon …
+  ↳ would submit: sbatch -p gpu-be --gres=gpu:0 --exclude=homer-[005-009],homer-011 -c 8 --mem 48G --time 1:30:00 scripts/longread/audit_long_rows.sbatch docpages_v1 6144 0 200 (+8 lines)
+→ Bash: grep '"cfg"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎   d=json.loads(l); print(d['jobid'], d['launcher'], d['argv'], d['slurm'].get('time'))" | tail -4
+→ Bash: sacct -j 194986,195751 -o JobID,State,Elapsed,MaxRSS -P 2>/dev/null | grep -v '\.ext'
+  ↳ (Bash completed with no output)
+  ↳ JobID|State|Elapsed|MaxRSS (+4 lines)
+→ Bash: grep -E 'ft.sbatch|ft_qd' .expmon/runs.jsonl | grep -E 'cfg' | cut -c1-260 | tail -3; ls -d expQ/rebuild/*_cfg expQ/qcomp/*cfg* 2>/dev/null
+  ↳ Exit code 1 (+1 lines)
+→ Bash: ls -d expQ/rebuild/*cfg* 2>/dev/null; ls expQ/qcomp 2>/dev/null | head; grep -l "CONFIG CHECK" expQ/qcomp/*.out 2>/dev/null | head -3
+  ↳ expQ/rebuild/ft_K_s42_cfg (+21 lines)
+→ Bash: ls -la --time-style=+%H:%M:%S expQ/rebuild/ft_P_s42_cfg/; tail -5 expQ/rebuild/ft_P_s42_cfg/cfg_stdout.txt; grep -n "CONFIG CHECK" -A8 expQ/qcomp/ft_qd_195755.out | head -12
+  ↳ total 5 (+18 lines)
+→ Bash: grep -l "ft_P_s42_cfg" expQ/rebuild/ft_*.out 2>/dev/null | head -2 | while read f; do j=$(basename $f .out); j=${j#ft_}; sacct -j $j -o JobID,State,Elapsed -P -n | head -1; done
+  ↳ (Bash completed with no output)
+Submitting the audit and the config check now (both CPU-only).
+→ Bash: md5sum scripts/longread/*.py scripts/longread/*.sbatch pisco/mm_collator.py pisco/model.py | cut -c1-8,33-; git rev-parse --short HEAD; expmon launch --exp longread --stage F1 -p gpu-be --gres=gpu:0 --exclude='homer-[005-009],homer-011' -c …
+  ↳ f8a9fb9a  scripts/longread/audit_long_rows.py (+13 lines)
+→ Bash: expmon launch --dry-run --exp longread --stage F2 -p gpu -C gpu_a100 --gres=gpu:1 --exclude='homer-[011-014],homer-017,homer-019' -c 8 --mem 48G --time 2:00:00 --dependency afterok:195788:195789 scripts/longread/ft_long.sbatch 42 20 2>&1 | …
+  ↳ would submit: sbatch -p gpu -C gpu_a100 --gres=gpu:1 --exclude=homer-[011-014],homer-017,homer-019 -c 8 --mem 48G --time 2:00:00 --dependency afterok:195788:195789 scripts/longread/ft_long.sbatch 42 2 (+3 lines)
+→ Bash: expmon launch --exp longread --stage F2 -p gpu -C gpu_a100 --gres=gpu:1 --exclude='homer-[011-014],homer-017,homer-019' -c 8 --mem 48G --time 2:00:00 --dependency afterok:195788:195789 scripts/longread/ft_long.sbatch 42 20 2>&1 | tail -3; s…
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/195790/   (unless the script sets a named run dir) (+9 lines)
+Three jobs submitted (audit, config check, GPU smoke waiting on both). Recording verdicts and intents in the ledger.
+→ Bash: expmon verdict 195787 closed "full build PASS (plumbing, decides nothing): COMPLETED 0:0 6:08 homer-012 (CPU), MaxRSS 59.5 GB (over --mem 48G; gpu-be does not enforce it); data/longread_docpages_v1 = 20,000 rows in source order, 3,000 long …
+  ↳ verdict recorded: 195787 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: expmon gripe --open --search "question restored" 2>&1 | head -10; expmon gripe --open --search "BLOCKED heading" 2>&1 | head -10; expmon gripe --open --search "40-line" 2>&1 | head -5; expmon gripe --open --search "patch lines" 2>&1 | head …
+  ↳ == 1 open report(s) matching 'question restored', every machine, newest first == (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && sed -n 1,12p BLOCKED.md | cut -c1-250; grep -n "^## \|^In plain" BLOCKED.md
+  ↳ In plain words: the three evals that re-measure the yardstick at a 512-token answer cap died three times on broken GPU nodes (launched 3 times each); saying yes lets the loop launch them a fourth time (+16 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md has been updated successfully.
+→ Bash: sed -n 40,70p BLOCKED.md | grep -n "third launch\|A. third" 
+  ↳ 13:| A. third launch, only on the nodes booted 2026-12-07 (recommended) | the yardstick is measured; results expected about 6 h after start | ≈ 15 GPU-h (house sets ~1.1 h per model; 10-page and 40-pa
+→ Bash: sed -i 's/^| A\. third launch, only on the nodes booted 2026-12-07 (recommended)/| A. fourth launch, only on the nodes booted 2026-12-07 (recommended)/' BLOCKED.md && grep -c "third" BLOCKED.md; grep -n "third" BLOCKED.md | cut -c1-120
+  ↳ 1 (+2 lines)
+→ Bash: expmon gripe -c defect "tick restores an owner question whose heading a wake CORRECTED (longread 2026-12-10: '…a third time' renamed '…a fourth time' after the count was found wrong), so BLOCKED.md shows the stale and the corrected question…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+Next verifier finding: the previous wake claimed the training data's held-out split might not be seeded. Checking the code directly.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "seed\|train_test_split\|shuffle\|__main__\|def main" pisco/train.py | sed -n 1,30p
+  ↳ 148:def main(config: DictConfig): (+9 lines)
+→ Bash: grep -n "def compress\b\|def compress(\|chunk_size\|compress_batch\|micro\|gradient_checkpointing" pisco/model.py | head -15; grep -n "gradient_checkpointing" pisco/configs/finetune_mm.yaml pisco/configs/defaults.yaml expQ/rebuild/ft_P_s42/…
+  ↳ 57:    # decoder_gradient_checkpointing: bool = False (+15 lines)
+Writing the known-issues row and rewriting STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat >> known_issues.md <<'EOF' ⏎ | BLOCKED.md holds two copies of one owner question (an old heading with a wrong count, put back by the tick, next to the corrected one); the verifi…
+  ↳ | BLOCKED.md holds two copies of one owner question (an old heading with a wrong
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign report --section leaves 2>&1 | head -40; squeue -u hdejean -o "%.8i %.20j %.9T %.10M %.12R" | grep -E "19578[89]|195790"
+  ↳ **Settled** (+13 lines)
+The config check already finished; reading its output so it can go into STATE.md this wake, as the law requires.
+→ Bash: sacct -j 195789 -o JobID,State,ExitCode,Elapsed,NodeList -P | head -2; f=expQ/longread/ft_195789.out; grep -aE "FACTORS|config_check|ALLOWED|UNEXPECTED|EXIT CODE|rror" $f | grep -v nvidia | cut -c1-300; ls expQ/longread/T_docpages_v1_s42_cf…
+  ↳ JobID|State|ExitCode|Elapsed|NodeList (+13 lines)
+Config check passes: exactly the 3 allowed differences, 0 unexpected. Recording that, then writing STATE.md.
+→ Bash: expmon verdict 195789 closed "launcher invariant PASS: ft_long.sbatch 42 cfg (md5 f8f766d0, bash -n OK) resolved the full-run config; config_check.py vs expQ/rebuild/ft_P_s42/training_config.yaml: 3 differences, 0 unexpected = collator_kwar…
+  ↳ ⚠ the note states no n (cells / pairs / queries, e.g. n=12, 12/12, 12 of 12, 12 clips), p or control — a closing number without its denominator is not a result (law: Decision gates; VOID / superseded  (+10 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note "longread wake 2026-12-10 04:21 ⏎   - did: full long-row build 195787 PASS (3,000 long rows = 1,000 each at 10/20/40 pages, 18 GB); wrote scripts/longread/ft_long.sbatch (38 lines), its config check 195789 PASS (3 allowed diffs,…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: printf 'wake-when job:195790 max 4h\nfull\n' > campaign_longread/NEXT && cat campaign_longread/NEXT; squeue -u hdejean -o "%.8i %.20j %.9T %.10M %.12R" | grep -E "19578[89]|195790"
+  ↳ wake-when job:195790 max 4h (+3 lines)
+The long-document training set is built, and a short trial training run is queued to measure how long the full run would take. The answer-cap re-measurement is still waiting for your yes on the open question.
+
+## Done this wake
+- **Training set built.** It holds the same 20,000 document questions as the control finetune, in the same order. 3,000 of them now come with extra pages from other documents: 1,000 rows each at 10, 20 and 40 pages. Size is 18 GB. Page images were copied as-is, never re-encoded.
+- **New finetune launcher written** (`scripts/longread/ft_long.sbatch`, 38 lines, under the 40-line patch limit). Before training starts, it compares its full settings with the control finetune's. That check passed: exactly the 3 allowed differences (the training set, max 40 pages per row, a 6,144-token prompt limit) and nothing else.
+- **Fixed what the read-only checker flagged:**
+  - I dropped a GPU-memory reading that no file backs.
+  - I withdrew the earlier claim that the held-out training rows might change between runs. The code seeds the random generator before the split, so they don't.
+  - Your question file shows the same question twice: the tool keeps restoring an old copy whose launch count is wrong. I marked the old copy as "same question as the one above". The tool problem is reported to expmon.
+
+## Running now
+| job | what it does | expected |
+|---|---|---|
+| 195788 | checks all 3,000 long rows (each row's page placeholders line up, prompts fit the limit, the answer page sits at a random depth) and 200 unchanged rows (must equal the control's input exactly). CPU only. | ~30 min |
+| 195790 | 20-step GPU trial on 1,280 rows. It checks for out-of-memory and measures the speed, to see whether the full run fits in 18 h. It starts only if the row check passes. | ~1–1.5 h after it starts |
+
+My rough guess before the trial is about 17–18 h for the full run, right at the 18 h limit. If it comes out over, the lever the campaign's rules allow is fewer 40-page rows.
+
+## What comes to you next
+- **Still open:** a 4th launch of the three answer-cap evals on nodes that work (≈ 15 GPU-hours). The sibling campaign (query-dependent compression) needs their files by about 18:00 today.
+- **After the trial**, you'll get the checkpoint the rules require before the full training run. It will also ask you to choose how the trial is read. The rules say "40-page rows first", but the training code shuffles rows and may not be edited, so the trial uses the real mix of rows. That mix contains about 46 rows of 40 pages, so the worst-case memory still gets tested. The read-only checker thinks this weakens the rule, so the choice is yours, not mine.
+
+Your decision: yes or no on the 4th launch of the three answer-cap evals (the open question in `campaign_longread/BLOCKED.md`).
+→ StructuredOutput: {"next": "wake-when", "summary": "Arm F: full long-row build 195787 PASS (20,000 rows, 3,000 long = 1,000 each at 10/20/40 pages, 18 GB). Wrote scripts/longread/ft_long.sbatch (38 lines); its config check 195789 PASS (3 allowed diffs, 0 une…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.3622 turns=51 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Arm F: full long-row build 195787 PASS (20,000 rows, 3,000 long = 1,000 each at 10/20/40 pages, 18 GB). Wrote scripts/longread/ft_long.sbatch (38 lines); its config check 195789 PASS (3 allowed diffs, 0 unexpected vs ft_P_s42). Launched F1 audit on all 3,000 long rows (195788, CPU) and the F2 20-step GPU smoke (195790, afterok). Verifier items fixed (unbacked homer-018 reading dropped, train_test_split claim withdrawn, stale restored owner question marked same-as). Arm C still waits for the owner (4th launch, ~15 GPU-h).", "launched": ["195788", "195789", "195790"], "verdicts": [{"jobid": "195787", "verdict": "closed", "note": "full build PASS: 3,000 long rows 1,000 each at 10/20/40 pages, 18 GB, COMPLETED 0:0 6:08"}, {"jobid": "195789", "verdict": "closed", "note": "launcher invariant PASS: 3 differences, 0 unexpected vs ft_P_s42"}], "blocked": "BLOCKED.md: owner yes needed for a 4th launch of the three arm-C cap-512 evals (~15 GPU-h, nodes booted 2026-12-07 only); qcomp hand-off 183140 waits on it.", "gripes": ["defect: tick restores an owner question whose heading a wake corrected, so BLOCKED.md shows stale + corrected copies; suggest 'expmon question supersede' or stable question ids"], "wake_when": "job:195790 max 4h"}
+== final:
+{"next":"wake-when","summary":"Arm F: full long-row build 195787 PASS (20,000 rows, 3,000 long = 1,000 each at 10/20/40 pages, 18 GB). Wrote scripts/longread/ft_long.sbatch (38 lines); its config check 195789 PASS (3 allowed diffs, 0 unexpected vs ft_P_s42). Launched F1 audit on all 3,000 long rows (195788, CPU) and the F2 20-step GPU smoke (195790, afterok). Verifier items fixed (unbacked homer-018 reading dropped, train_test_split claim withdrawn, stale restored owner question marked same-as). Arm C still waits for the owner (4th launch, ~15 GPU-h).","launched":["195788","195789","195790"],"verdicts":[{"jobid":"195787","verdict":"closed","note":"full build PASS: 3,000 long rows 1,000 each at 10/20/40 pages, 18 GB, COMPLETED 0:0 6:08"},{"jobid":"195789","verdict":"closed","note":"launcher invariant PASS: 3 differences, 0 unexpected vs ft_P_s42"}],"blocked":"BLOCKED.md: owner yes needed for a 4th launch of the three arm-C cap-512 evals (~15 GPU-h, nodes booted 2026-12-07 only); qcomp hand-off 183140 waits on it.","gripes":["defect: tick restores an owner question whose heading a wake corrected, so BLOCKED.md shows stale + corrected copies; suggest 'expmon question supersede' or stable question ids"],"wake_when":"job:195790 max 4h"}
+== rc=0 secs=613
+== verify: 8/11
+== codereview: 0/1

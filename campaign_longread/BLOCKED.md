@@ -33,7 +33,9 @@ Guard that comes with it: within 15 minutes of start, each log must show no `Err
 ## May the loop launch the three cap-512 yardstick evals a third time, only on nodes not rebooted last night?
 In plain words: yes = the two control finetunes and the uncompressed decoder get re-measured at a 512-token answer cap (needed before any training arm is judged); cost ≈ 15 GPU-hours, inside arm C's budget of 15.
 
-**What happened (2026-12-10).** Each of the three evals was launched three times. All six failed attempts were node faults; none was caused by the code:
+**This is the SAME question as the one above, kept only because the tool restores it; its heading's count is stale.** It would be the 4th launch (3 launches × 3 evals = 9 failed attempts). A yes to either question is a yes to recommendation A of the question above, nothing more.
+
+**What happened (2026-12-10).** Each of the three evals was launched three times. All nine failed attempts were node faults; none was caused by the code:
 | launch | node | what the node did |
 |---|---|---|
 | 1st (02:26) | homer-011 | killed the job in 1 s before it wrote a log (also killed another user's job) |
@@ -47,7 +49,7 @@ In plain words: yes = the two control finetunes and the uncompressed decoder get
 **Options**
 | option | what happens | cost |
 |---|---|---|
-| A. third launch, only on the nodes booted 2026-12-07 (recommended) | the yardstick is measured; results expected about 6 h after start | ≈ 15 GPU-h (house sets ~1.1 h per model; 10-page and 40-page sets ~5 h per control) |
+| A. fourth launch, only on the nodes booted 2026-12-07 (recommended) | the yardstick is measured; results expected about 6 h after start | ≈ 15 GPU-h (house sets ~1.1 h per model; 10-page and 40-page sets ~5 h per control) |
 | B. wait until an admin fixes the rebooted nodes, then launch A | same result, later; no risk of a 4th node fault | same, plus an unknown delay |
 | C. leave the yardstick for now | the training half (arm F) still goes on; no training arm can be judged until the yardstick exists | 0 now |
 

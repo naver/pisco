@@ -1,0 +1,54 @@
+== verifier 2026-12-10_0421  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== session 57d9f352-e388-4d07-9dde-bc838a558efb  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+162 lines)
+→ Glob: {"pattern": "expQ/longread/**/*.out"}
+→ Glob: {"pattern": "data/longread_*/*.json"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 180	        else: (+86 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/eval_seq_195761.out (+10 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread"}
+  ↳ campaign_longread/ticks/.keep (+33 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195787.out
+  ↳ 1	FACTORS kind=build_long_rows arm=F tag=docpages_v1 per_size=1000 sizes=10,20,40 rows=20000 smoke=0 keep=4 (+286 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195789.out
+  ↳ 1	FACTORS kind=ft_long arm=T seed=42 max_steps=cfg data=longread_docpages_v1 topk=40 dml=6144 rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+82 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/audit_long_rows_195786.out
+  ↳ 1	FACTORS kind=audit_long_rows arm=F1 tag=smoke_v2 dml=6144 topk=40 n_long=0 n_same=200 (+133 lines)
+→ Grep: {"pattern": "rows|long_by_source|EXIT|wrote|G\\s", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/build_long_rows_195785.out", "output_mode": "content", "head_limit": 60}
+  ↳ 1:FACTORS kind=build_long_rows arm=F tag=smoke_v2 per_size=20 sizes=10,20,40 rows=20000 smoke=2000 keep=4 (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/BLOCKED.md
+  ↳ 1	In plain words: the three evals that re-measure the yardstick at a 512-token answer cap died three times on broken GPU nodes (launched 3 times each); saying yes lets the loop launch them a fourth ti (+63 lines)
+Checking the campaign's claims against the job logs. So far the build, launcher config check and smoke audit match their logs. Next I'm checking the node-fault cells and the running jobs.
+→ Grep: {"pattern": "802|No devices|CUDA|cpu", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread", "glob": "eval_seq_1957*.out", "output_mode": "content", "head_limit": 20}
+  ↳ expQ/longread/eval_seq_195760.out:10:/beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155692/envs/default/lib/python3.13/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initializ (+2 lines)
+→ Glob: {"pattern": "eval_seq_1957*.out", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc"}
+  ↳ expQ/longdoc/eval_seq_195768.out (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/audit_long_rows_195788.out
+  ↳ 1	FACTORS kind=audit_long_rows arm=F1 tag=docpages_v1 dml=6144 topk=40 n_long=0 n_same=200 (+5 lines)
+→ Grep: {"pattern": "802|homer", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc", "glob": "eval_seq_1957*.out", "output_mode": "content", "head_limit": 20}
+  ↳ expQ/longdoc/eval_seq_195768.out:10:/beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155692/envs/default/lib/python3.13/site-packages/torch/cuda/__init__.py:184: UserWarning: CUDA initializa (+5 lines)
+→ Grep: {"pattern": "homer|node", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread", "glob": "eval_seq_1957*.out", "output_mode": "content", "head_limit": 10}
+  ↳ expQ/longread/eval_seq_195761.out:33:[2026-12-10T02:54:05.107] error: *** JOB 195761 ON homer-012 CANCELLED AT 2026-12-10T02:54:05 DUE to SIGNAL Terminated *** (+2 lines)
+→ Grep: {"pattern": "\"long_rows\"|errors|slots|prompt|gold|same_|free_gb|EXIT", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/audit_long_rows_195788.out", "output_mode": "content", "head_limit": 30}
+  ↳ 14:Compressor Pad token <|endoftext|>You are using a model of type `PISCO` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architect (+7 lines)
+→ Grep: {"pattern": "195790|195788", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/runs.jsonl", "output_mode": "content"}
+  ↳ 1268:{"ts": "2026-12-10 04:28", "jobid": "195788", "launcher": "scripts/longread/audit_long_rows.sbatch", "argv": ["docpages_v1", "6144", "0", "200"], "git": "be72dc7+dirty", "outdir": "/beegfs/scratc (+1 lines)
+→ Grep: {"pattern": "shuffle|keep|bytes|encode|order|select|sort", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longread/build_long_rows.py", "output_mode": "content", "head_limit": 60}
+  ↳ 5:Out: data/longread_<tag>/ (DatasetDict "train": the same 20,000 rows in the same order, same columns) and (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longread/build_long_rows.py
+  ↳ 40	    assert not os.path.exists(out), f"refusing to overwrite {out}" (+68 lines)
+→ Glob: {"pattern": "ft_*.out", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild"}
+  ↳ expQ/rebuild/ft_194794.out (+8 lines)
+→ Grep: {"pattern": "^[0-9a-f]{8}  |FACTORS|ft_P_s4", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild", "glob": "ft_19*.out", "output_mode": "content", "head_limit": 80}
+  ↳ expQ/rebuild/ft_195193.out:1:FACTORS kind=ft arm=K seed=43 max_steps=full start=K rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+81 lines)
+→ StructuredOutput: {"claims": [{"claim": "Arm F full build passes: data/longread_docpages_v1 = the control's 20,000 document rows in their order, 3,000 of them long = 1,000 each at 10/20/40 pages (docmatix 1,476, docvqa 1,060, infographic_vqa 317, chartqa 147…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0186 turns=24 is_error=False denials=0
+== declared: {"claims": [{"claim": "Arm F full build passes: data/longread_docpages_v1 = the con…", "status": "supported", "reason": "Plumbing claim, and every number matches. expQ/longread/buil…"}, {"claim": "The new finetune launcher scripts/longread/ft_long.sbatch re…", "status": "supported", "reason": "expQ/longread/ft_195789.out:76-80 shows 3 ALLOWED difference…"}, {"claim": "Arm F smoke build and smoke audit pass (60 long rows; <MEM> …", "status": "supported", "reason": "Plumbing only. audit_long_rows_195786.out shows long_rows 60…"}, {"claim": "Arm C's three cap-512 cells were each launched 3 times and e…", "status": "supported", "reason": "The grid shows all 9 rows ended/closed. eval_seq_19576{0,1,2…"}, "… +7 more"], "summary": "The Settled bullets are plumbing claims, and their numbers m…"}
+== final:
+{"claims":[{"claim":"Arm F full build passes: data/longread_docpages_v1 = the control's 20,000 document rows in their order, 3,000 of them long = 1,000 each at 10/20/40 pages (docmatix 1,476, docvqa 1,060, infographic_vqa 317, chartqa 147); 4,745 source rows held 5 documents, all cut to 4; 18 GB; COMPLETED 0:0 in 6:08 — job 195787, closed.","status":"supported","reason":"Plumbing claim, and every number matches. expQ/longread/build_long_rows_195787.out shows rows 20000, long_by_source docvqa 1060 / docmatix 1476 / chartqa 147 / infographic_vqa 317 (sum 3,000), source_docs_per_row {4: 15255, 5: 4745}, '18G data/longread_docpages_v1' and EXIT CODE 0. build_long_rows.py:65 cuts to KEEP=4, :82 asserts every long row reaches its size, :47 keeps image bytes undecoded, and d.map keeps the row order. The 6:08 run time is only in the 195787 verdict. The 11 GB source size was not checked, but 18 GB fits the page ratio of 146k/88k pages."},{"claim":"The new finetune launcher scripts/longread/ft_long.sbatch resolves a config that differs from the control's (expQ/rebuild/ft_P_s42/training_config.yaml) in exactly the 3 allowed keys, 0 unexpected — job 195789, closed.","status":"supported","reason":"expQ/longread/ft_195789.out:76-80 shows 3 ALLOWED differences (decoder_max_length 1024->6144, topk_docs 4->40, training_dataset docpages_20k -> longread_docpages_v1, natural 8k unchanged) and '0 unexpected -> OK'. The code md5s are also the same as the control's run 194989 (ft_mm_4b.sh 4522a9fc, train.py c208fd69, model.py 2a1cc007, mm_collator.py 12d80001, mm_utils.py c3ddfd97), so no code difference goes unlisted."},{"claim":"Arm F smoke build and smoke audit pass (60 long rows; <MEM> slots 1,200 / 2,396 / 4,794 at 10/20/40 pages, longest decoder prompt 5,106 ≤ 6,144; 200/200 untouched rows give the control's exact decoder input) — jobs 195785 / 195786, closed.","status":"supported","reason":"Plumbing only. audit_long_rows_195786.out shows long_rows 60, errors 0, slots_by_pages 1200/2396/4794, prompt_max 5106 with prompt_over_dml 0, same_ids 200, same_n_mem 200 and same_mismatch_ctl_at_cap 0. build_long_rows_195785.out shows 2,000 rows written, 1.2G, exit 0. The smoke's gold-position bins (3.0-15.2% on 66 pages) do not meet the law's 5-15% bar, but that bar is correctly left to the full audit."},{"claim":"Arm C's three cap-512 cells were each launched 3 times and every attempt died of a node fault: homer-011 (instant kill, 195757-195759), homer-012 and homer-013 (CUDA Error 802, eval on CPU, 195760-195762 / 195767-195769); all 9 closed 'node fault'.","status":"supported","reason":"The grid shows all 9 rows ended/closed. eval_seq_19576{0,1,2}.out:10 shows 'Error 802: system not yet initialized' and :33/:21 'ON homer-012 CANCELLED'. expQ/longdoc/eval_seq_19576{7,8,9}.out shows the same Error 802 on homer-013. 195757-195759 wrote no log, so that part rests only on the verdicts ('FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011')."},{"claim":"The finetune's held-out 
+== rc=0
