@@ -92,6 +92,11 @@ redirect, not to finish.
   under-states the arm). Seed 43 is launched at that wake only if seed 42 has 0 NaN and its held-out loss at step 100
   sits less than .137 above the control's (.365 s42, `expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json`) — .137
   is the smoke's held-out gap (196096: .565 vs .428), so the bar asks only that the gap keep shrinking; else BLOCKED.md.
+  **Outcome (seed 42):** gap .148 at step 100 (196239), bar missed; the owner chose to WAIT (REQUEST 2026-12-11 03:32,
+  0 GPU-h). Seed 43 (`scripts/qmem/ft_qc.sbatch 43`, flags of 196239, reads chained like 196240) is launched at the
+  seed-42 gate-2 wake ONLY if seed 42 passes on its own (documents CI lower bound > −3 pt, no guard < −3 pt); a
+  documents lower bound in [−4, −3] pt → the "promising" owner question first; below −4 pt → arm Q closed on seed 42
+  alone, seed 43 never trained.
 - **Feasibility gate G0 — can "the question as slots" be compared with the plain-text question, the documents' slots
   untouched, on today's code?** ALONE, before any other GPU cell, ≈ 0.5 GPU-h, `-p gpu-be`. On 20 rows each of
   `data/mm_ft_docpages_20k_1m_teacher`, `eval_data/mm_docqa_1500_1m`, `eval_data/mm_naturalqa_1500` and
