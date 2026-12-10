@@ -8,6 +8,14 @@ Successor of campaign 'rebuild' (its report: /beegfs/scratch/user/hdejean/pisco/
 question is fed to the compressor too, so a page's `<MEM>` slots are written for that question) make the slots better
 on today's model, measured fairly, and is the gain worth losing the reusable index (every new question re-compresses
 its pages)?
+**Owner direction (REQUEST 2026-12-10 17:24, binding, tightens everything below):** the owner wants document
+compression INDEPENDENT of the question; question-aware (OSCAR-style) compression is not the direction. So: launch
+NOTHING new (no arm Z, no extra reads, no relaunch of a read). Gate 2 is read ONCE, with no GPU
+(`scripts/qcomp/gate2_read.py`), when campaign longread's 9 cap-512 house files (control s42 / s43 + uncompressed,
+documents / photos / text) are judged and pass its health job; the final table in `docs/query_compression.md` is framed
+as "the gap question-free slots leave"; then report, retro, standby. If those files never come (longread's cells end
+without them and nothing of its arm C is queued), close with the worst-case bound already measured (job 195809). No
+opt-in hand-off and no owner question follow a pass: the owner already chose the direction.
 **The number that decides it:** judge accuracy on documents, QD-ft − control, paired per question, at BOTH finetune
 seeds. The cost (compression time per question; index reusable yes / no) is reported beside every score and is never
 traded against it by the wake — the owner weighs it.
@@ -38,7 +46,7 @@ add the question the same way (both go through `MultimodalFineTuningCollator.exa
 | C. control (already trained) | `scripts/rebuild/ft.sbatch P 42 / 43` (run, never edited); its raised-cap evals are campaign longread's arm C (read here, never launched) | nothing; re-evaluated at the raised cap only | the recipe | the baseline of every gate | 0 (longread runs them) |
 | Q. query-dependent finetune | `scripts/qcomp/ft_qd.sbatch <42\|43>` (to write: ft.sbatch's P path + the one append override, output `expQ/qcomp/ft_qd_s<seed>/`) | the question in the compressor input at finetune AND at eval | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 3 per seed = 28 |
 | X. cost | `scripts/qcomp/bench_qd.sbatch` (to write: wraps `scripts/bench_compress_cost.py` unchanged, `--data eval_data/mm_docqa_1500_1m --pixels 1003520 --rate 8`) | — | — | reported, decides nothing: the QUERY-TIME compression per question = pages per question × measured ms per page (with the question prefix), against 0 with a stored index, for documents, photos and text (the bench times one page; a plain with-vs-without run would hide that every page is recompressed per question — question review 2026-12-09) | 0.5 |
-| Z. stage 2 with questions | needs a `pisco/mm_collator.py` change the wake may NOT write (stage-2 tasks carry no question today) → hand-off to the pisco chats | a question in stage-2 compressor rows | — | **owner checkpoint first** | ≈ 66, outside the budget |
+| Z. stage 2 with questions | — | — | — | **dropped by the owner 2026-12-10 17:24** (not the direction) | 0 |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. `ft_qd.sbatch` keeps
 `scripts/rebuild/config_check.py` (run, never edited) against `expQ/ft_mm_4b_184778/training_config.yaml` with the
@@ -130,20 +138,17 @@ inside ±3 pt. Noise band 1.2 pt (`CAMP_NOISE_PT`): below it nothing is a result
   tool enforces it) · controls partial (`scripts/judge_study.py` / `judge_agreement.py` exist; no tool refuses a no-op
   or accepts a planted gain) · no second program tests it on planted cases · paired on every item yes
   (`scripts/paired_judge.py`), but all three sets have been used by past campaigns — none is untouched · no automatic
-  revert on a worse yardstick. So: **opt-in** — a passing arm reaches the pisco chats as a hand-off (the finetune
-  recipe gains `+collator_kwargs.query_dependent=true`, serving loses the reusable index) and the owner as ONE
-  question, with the cost line next to the gain. It is never left switched off in silence.
+  revert on a worse yardstick. So: **opt-in**, and the owner has already declined it (Mission, 2026-12-10 17:24): a
+  passing arm is reported in `docs/query_compression.md` and the report as the gap question-free slots leave, with the
+  cost line next to it; no hand-off, no owner question.
 
 ## Budget and caps
 - GPU-hours, round 1 (committed): **45**. Built from measured costs: G0 0.6 · QD smoke 0.6 · two finetunes 22 (10:48 h
   and 10:59 h measured, jobs 194989 / 195192) · arm Q evals 4 per seed ≈ 6 (cap 32: documents 28 min, photos 19, text
   17 — ×2 at the raised cap, estimated) · control evals at the raised cap ≈ 5 (0 if longread ran them) · uncompressed
-  decoder at the raised cap ≈ 3 (0 if longread ran it) · cost cell 0.5 · ≈ 7 slack. Arm Z ≈ 66 is OUTSIDE it.
+  decoder at the raised cap ≈ 3 (0 if longread ran it) · cost cell 0.5 · ≈ 7 slack. Arm Z is dropped (owner 2026-12-10).
   Cells ≤ 40, wakes ≈ 30 (`CAMP_MAX_CELLS` is 0 = not stated in campaign.conf). Over either: BLOCKED.md.
-- **Owner checkpoint:** before arm Z (a stage 2 whose rows carry a question — ≈ 66 GPU-h and a `pisco/mm_collator.py`
-  change this wake may not write): the wake writes round 1's table plus the cost line in BLOCKED.md, sets NEXT
-  `waiting-owner`, and continues only on a REQUEST; nothing else in this law needs the owner's go-ahead (QUESTION.md:28-30
-  puts the checkpoint exactly between the two tiers).
+- **Owner checkpoint:** passed 2026-12-10 17:24 — arm Z dropped, the campaign closes after the gate-2 read (Mission).
 - Set by the owner in campaign.conf before arming —
   `CAMP_PATCH_LINES=40` (at 0 the wake may not write the three launchers this law needs),
   `CAMP_MAX_SUBMIT_PER_WAKE=3` (evals come in threes), `CAMP_COMMIT_PATHS='scripts/qcomp docs/query_compression.md'`,

@@ -16,7 +16,11 @@ question in the compressor input (`+collator_kwargs.query_dependent=true`), read
 bootstrap 95% CI, exact McNemar), n 1,500 per set, answer cap 512 tokens (`MNT=512`, campaign longread's cap).
 Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 17:25)
+**Owner direction (2026-12-10 17:24).** The owner wants document compression independent of the question:
+question-aware compression is not the direction. This campaign launches nothing more; it reads gate 2 once, when the
+control's cap-512 files exist, and closes. The final table will be framed as the gap that question-free slots leave.
+
+## Status (2026-12-10 17:45)
 
 | step | what it answers | job | state |
 |---|---|---|---|
@@ -25,8 +29,9 @@ Compression rate 8 tokens per slot everywhere.
 | gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** |
 | arm Q finetunes | 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | **done**, health OK |
 | arm Q reads | documents, photos, text, mixed (with the question), documents and text without | 195793, 195794 | **done**, health OK (195797, 195798) |
-| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing, coming**: longread's jobs died 3 times on broken GPU nodes; the owner said yes to its 4th launch (2026-12-10 17:11) and to qcomp waiting for it (17:12). Hand-off 183140 |
-| gate 2 (the decision) | arm Q − control, same seed, cap 512, both seeds | — | **open**: waits only on the control's cap-512 files; readout ready: `python3 scripts/qcomp/gate2_read.py` (applies the gate as the law writes it) |
+| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | 195853, 195854, 195855 (longread) | **running** on homer-016 since 17:2x (4th launch, owner yes 17:11): documents at 1,180-1,400 of 1,500 questions at 17:45; photos and text follow; longread's health check of the 9 files (195859) runs when the uncompressed cell ends |
+| gate 2 (the decision) | arm Q − control, same seed, cap 512, both seeds | — | **open**: read once, no GPU, when the 9 files pass health: `python3 scripts/qcomp/gate2_read.py` (applies the gate as the law writes it) |
+| arm Z (stage 2 with questions) | would question-aware stage 2 add more? | — | **dropped** by the owner (2026-12-10 17:24) |
 
 ## Gate 2 — arm Q reads (2026-12-10; the decision waits on the control's cap-512 reads)
 

@@ -1,0 +1,104 @@
+== campaign qcomp wake 2026-12-10_1743  reasons=gate  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796892182 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=29.1 idle_h=0.9 min_util=- alert=0 unpushed=1 cron=8 daemon=1 disk_gb=4726 sig=ba6a75f0 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_handoff:183140_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== session 44f9c436-084a-421b-a2e2-3cebe43c65d9  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ <persisted-output> (+13 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/44f9c436-084a-421b-a2e2-3cebe43c65d9/tool-results/bweh1n13d.txt
+  ↳ 1	# Wake brief — campaign qcomp — 2026-12-10_1743   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+131 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp && ls -la && cat CAMPAIGN.md
+  ↳ <persisted-output> (+34 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/44f9c436-084a-421b-a2e2-3cebe43c65d9/tool-results/bbi89mszc.txt
+  ↳ 1	total 145 (+289 lines)
+→ Bash: cat STATE.md && echo ---- && cat REQUEST && echo ---- && cat CODEREVIEW.md && echo ---- && cat VERIFY.md && echo ---- && cat NEXT && ls ticks
+  ↳ # STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append) (+164 lines)
+Owner request in hand: launch nothing, wait for the sibling campaign's control files, then read the decision once and close. Checking whether those files exist yet.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43/eval/ 2>&1 | head -40; ls -la expQ/base_qwen35_4b/eval/ | grep mnt512; expmon handoff show 183140 2>&1 | tail -30
+  ↳ expQ/longread/ctl_P_s42/eval/: (+47 lines)
+Files not there yet (the three sibling-campaign cells started ~20 min ago). Looking at how those cells order their work, to pick the right thing to wait on.
+→ Bash: cat scripts/longread/eval_seq.sbatch; echo ----; cat scripts/longread/health.sbatch; echo ----; scontrol show job 195859 2>/dev/null | grep -E "Dependency|Command|TimeLimit|JobState"; for j in 195853 195854 195855; do echo "== $j"; tail -5 …
+  ↳ cat: scripts/longread/eval_seq.sbatch: No such file or directory (+67 lines)
+→ Bash: ls expQ/longread/ | grep -E "1958(53|54|55)"; L=$(ls expQ/longread/eval_seq_195855.out 2>/dev/null); for j in 195853 195854 195855; do f=expQ/longread/eval_seq_$j.out; [ -f $f ] && { echo "== $j"; grep -E "^(FACTORS|SETS|=== set|set )|judge…
+  ↳ eval_seq_195853.out (+33 lines)
+→ Bash: sed -n 1,60p scripts/longdoc/eval_seq.sbatch; head -30 expQ/longread/eval_seq_195855.out | grep -vE "pad_token"
+  ↳ #!/bin/bash (+48 lines)
+→ Bash: for j in 195853 195854 195855; do echo "== $j"; sacct -j $j -o SubmitLine%400 -n | head -1 | tr -s ' '; grep -aE "^=== eval_seq|^\[[0-9]+/1500\]" expQ/longread/eval_seq_$j.out | tail -3; done; date
+  ↳ == 195853 (+15 lines)
+→ Bash: for j in 195853 195855; do sacct -j $j -X -o SubmitLine%3000 -n -P | sed 's/.*eval_seq.sbatch//'; done
+  ↳ /beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model pisco /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m /beegfs/scratch/user/hdejean/pisco/eval_data/mm_naturalqa_1500 CML= (+1 lines)
+→ Bash: cat docs/query_compression.md; echo ----; sed -n 1,40p scripts/qcomp/gate2_read.py
+  ↳ # Query-dependent compression on today's model (campaign qcomp) (+196 lines)
+→ Bash: grep -nE "base|fmt|path|join" scripts/qcomp/gate2_read.py | sed -n 1,30p; grep -aE "\[eval\] wrote|wrote|json" expQ/longread/eval_seq_195855.out | grep -v pad_token | tail -5
+  ↳ 11:  python3 scripts/qcomp/gate2_read.py --cap 32 --ctl_fmt expQ/rebuild/ft_P_s{seed}/eval   # smoke on cap-32 files (+14 lines)
+Readout script paths match what the sibling cells write. Quick check of the control's cap-32 seed gap the verifier flagged (0.3 vs 0.4 pt), stdlib on small JSON:
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ def load(p): ⏎     d=json.load(open(p)); rows=d["results"] if isinstance(d,dict) and "results" in d else d ⏎     return {str(r["query_id"]):float(r["judge"]) for r in rows if "judge" in r} ⏎ a=load("expQ…
+  ↳ Exit code 1 (+3 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ p="expQ/rebuild/ft_P_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json" ⏎ d=json.load(open(p)); print(type(d), list(d)[:5] if isinstance(d,dict) else d[0].keys()) ⏎ EOF
+  ↳ <class 'dict'> ['summary', 'records']
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ def load(p): ⏎     d=json.load(open(p)); return {str(r["query_id"]):float(r["judge"]) for r in d["records"] if "judge" in r} ⏎ a=load("expQ/rebuild/ft_P_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m…
+  ↳ 1500 0.6487 0.6453 0.33
+Gap is +0.33 pt (.6487 vs .6453, n 1,500); the rounded values .649 / .645 make it look like 0.4. Both readings agree. Now recording the owner's request in the ledger.
+→ Bash: expmon note "qcomp wake 17:43: owner REQUEST 17:24 executed ('1. A' + 'close it after the free final read'; owner wants document compression INDEPENDENT of the question, OSCAR-style is not the direction). Done: launch nothing new (arm Z dro…
+  ↳ expmon note: 122 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Now tightening the law with the owner's direction (arm Z dropped, close after the one free read).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/CAMPAIGN.md has been updated successfully.
+→ Bash: grep -n "arm Z\|Arm Z" campaign_qcomp/CAMPAIGN.md
+  ↳ 13:NOTHING new (no arm Z, no extra reads, no relaunch of a read). Gate 2 is read ONCE, with no GPU (+2 lines)
+→ Bash: sed -i 's/ · cost cell 0.5 · ≈ 7 slack. Arm Z ≈ 66 is OUTSIDE it./ · cost cell 0.5 · ≈ 7 slack. Arm Z is dropped (owner 2026-12-10)./' campaign_qcomp/CAMPAIGN.md && sed -n 147,151p campaign_qcomp/CAMPAIGN.md
+  ↳ and 10:59 h measured, jobs 194989 / 195192) · arm Q evals 4 per seed ≈ 6 (cap 32: documents 28 min, photos 19, text (+5 lines)
+Law updated. Now the status rows on the deliverable page.
+→ Bash: python3 -I - <<'EOF' ⏎ p="docs/query_compression.md" ⏎ s=open(p).read() ⏎ old_hdr="## Status (2026-12-10 17:25)" ⏎ new_hdr="""**Owner direction (2026-12-10 17:24).** The owner wants document compression independent of the question: ⏎ questi…
+  ↳ ok
+→ Bash: expmon campaign report qcomp --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Deleting the executed REQUEST and writing NEXT.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp && rm REQUEST && printf 'wake-when job:195859 handoff:183140 max 5h\nfull\n' > NEXT && cat NEXT && ls
+  ↳ wake-when job:195859 handoff:183140 max 5h (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "launcher args" 2>&1 | head -8; expmon gripe --open --search "SubmitLine" 2>&1 | head -5
+  ↳ == 21 open report(s) matching 'launcher args', every machine, newest first == (+12 lines)
+→ Bash: expmon gripe --same 98903ef4 "qcomp 2026-12-10 17:4x: same gap in 'expmon runs --running' and the brief: an eval_seq cell shows only its env (MNT=512 PX=1003520), not its positional args (the ordered list of eval sets), and plain sacct Subm…
+  ↳ logged as a +1 of 98903ef4 (entry c88f5b39) -> /home/hdejean/.claude/feedback/ncp.log
+I carried out the owner's 17:24 request to wind this campaign down: nothing new is launched, and the final decision will be read once, with no GPU, when the sibling campaign's control files arrive. Nothing ran this wake.
+
+**What I did**
+- **Recorded the direction.** The owner wants pages compressed without seeing the question. Feeding the question to the compressor (OSCAR style) is not the way to go. It's noted in the ledger, and the request file is deleted.
+- **Tightened the campaign rules.** No new launches. The planned stage-2 run with questions is dropped. A pass will lead to no hand-off and no question to the owner. The decision is read once, then the campaign closes.
+- **Updated the results page** (`docs/query_compression.md`). It now states the owner's direction, shows the control reads as running, and marks the stage-2 run as dropped.
+- **Checked the sibling cells.** Campaign "longread" runs the control reads at the 512-token answer cap. Its three cells (two control seeds plus the uncompressed model) run documents, then photos, then text. At 17:45 the documents set was at 1,180–1,400 of 1,500 questions. They run the same scripts as this campaign's reads, so the two sides can be paired question by question.
+- **Settled a small point the read-only checker raised.** The control's own gap between its two training seeds, on documents at the old 32-token cap, is +0.33 points (.6487 vs .6453 on 1,500 questions). Rounded, it shows as 0.4. Both readings are the same number.
+
+**Where the result stands (provisional)**
+The question-aware model beats the question-free control on documents. These numbers compare against the control's old 32-token-cap answers, so they decide nothing yet:
+
+| training seed | gain on documents (judge accuracy, 95% interval) | gain if the longer cap helped the control as much as it possibly could |
+|---|---|---|
+| 42 | +12.1 pt [+9.9, +14.3] | +10.8 pt |
+| 43 | +5.7 pt [+3.6, +7.7] | +4.5 pt |
+
+The bar to count as a gain is +3 points at both seeds.
+
+**Next**
+- The next wake starts when longread's health check on all 9 control files ends, or when longread closes its hand-off, at most 5 hours from now. Results are expected around 19:00–19:30.
+- That wake reads the decision and rewrites the final table as "the gap question-free slots leave". Then it writes the report and retrospective and stands the campaign down.
+- If the files never arrive, it closes with the worst-case bound above.
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Executed owner REQUEST 17:24 (document compression must be question-independent): launch nothing new, arm Z dropped, law tightened (Mission owner direction, arm Z row, owner checkpoint passed, no hand-off/q…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.7488 turns=31 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Executed owner REQUEST 17:24 (document compression must be question-independent): launch nothing new, arm Z dropped, law tightened (Mission owner direction, arm Z row, owner checkpoint passed, no hand-off/question after a pass), deliverable status rows updated, REQUEST deleted. Gate 2 will be read once, no GPU, via scripts/qcomp/gate2_read.py when campaign longread's 9 cap-512 house files are judged and pass its health job 195859 (cells 195853/195854/195855 on homer-016, documents at 1,180-1,400/1,500 at 17:45); then final table framed as 'the gap question-free slots leave', report, retro, standby. Fallback: close with worst-case bound (195809). Recomputed control seed gap at cap 32: +0.33 pt paired. Launched 0.", "launched": [], "verdicts": [], "gripes": ["+1 98903ef4: runs/brief show an eval_seq cell's env only, not its positional set list; sacct SubmitLine cut, needed -o SubmitLine%3000 -P"], "wake_when": "job:195859 handoff:183140 max 5h"}
+== final:
+{"next":"wake-when","summary":"Executed owner REQUEST 17:24 (document compression must be question-independent): launch nothing new, arm Z dropped, law tightened (Mission owner direction, arm Z row, owner checkpoint passed, no hand-off/question after a pass), deliverable status rows updated, REQUEST deleted. Gate 2 will be read once, no GPU, via scripts/qcomp/gate2_read.py when campaign longread's 9 cap-512 house files are judged and pass its health job 195859 (cells 195853/195854/195855 on homer-016, documents at 1,180-1,400/1,500 at 17:45); then final table framed as 'the gap question-free slots leave', report, retro, standby. Fallback: close with worst-case bound (195809). Recomputed control seed gap at cap 32: +0.33 pt paired. Launched 0.","launched":[],"verdicts":[],"gripes":["+1 98903ef4: runs/brief show an eval_seq cell's env only, not its positional set list; sacct SubmitLine cut, needed -o SubmitLine%3000 -P"],"wake_when":"job:195859 handoff:183140 max 5h"}
+== rc=0 secs=283
+== verify: 1/11
+== codereview: none

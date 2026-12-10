@@ -1,6 +1,11 @@
 # STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append)
 
 ## TL;DR — where this leaves the question (readable as an email)
+**Owner direction (REQUEST 2026-12-10 17:24, executed this wake):** the owner wants document compression independent
+of the question; question-aware compression is not the direction. Launch nothing more (arm Z dropped). Read gate 2
+once, no GPU, from campaign longread's cap-512 control files; write the final table as "the gap question-free slots
+leave"; then report, retro, standby. If the files never come: close with the worst-case bound (job 195809).
+
 **Settled**
 - provisional: Feasibility gate G0 PASS: documents slots per page without / with the question 120.0 / 122.3 = +1.7%
   median (80 pages, bar 5%); eval set 108.5 / 110.7 = +1.9% (80); counter check question ×20 = +25.6% (bar 20%); all
@@ -10,8 +15,8 @@
   per set, one A100: documents 426 / 429 ms (4 pages), photos 100 / 100, text 74 / 74 (no spread measured). With a
   stored index the query-time cost is 0; with the question it is the full time and the index is not reusable. Job 195756.
 - provisional: Gate 1 (plumbing only): 20-step smoke (1,280 rows) config check 0 unexpected, collator line once, no
-  NaN; loss .518 / .487 vs control smoke .515 / .519 (step 10 is .003 above; 2 logged points: the code runs, nothing
-  more) (job 195755); read smoke 6 / 6 sets (job 195765). Both closed.
+  NaN; loss .518 / .487 vs control smoke .515 / .519 (step 10 is .003 above the control: the law's "at or below" holds
+  at step 20 only; 2 logged points: the code runs, nothing more) (job 195755); read smoke 6 / 6 sets (job 195765).
 - provisional: arm Q finetunes healthy: 437 / 437 steps = 28,000 rows (1 epoch) each, COMPLETED 0:0 (10:54 / 10:55 h,
   homer-018), no NaN, config check 0 unexpected; last-10 training loss .310 (s42) / .353 (s43) vs the control's .392 /
   .400; final held-out loss .252 / .348 vs .369 / .338. Jobs 195782 / 195783, verdicts closed.
@@ -26,37 +31,32 @@
   [+4.4, +11.6] p < .001 (.744 vs .664, s42), +4.0 pt [−0.2, +8.0] p .07 (.686 vs .646, s43); slots +3.3% (< 5%):
   guard held at both seeds. Jobs 195793 / 195794 vs 195763 / 195784.
 - provisional: seed dependence: arm Q with the question s42 − s43 = +6.8 pt on documents (.770 − .702); without the
-  question −0.4 pt (.619 − .623); the control's seed gap +0.3 pt is at the OLD cap 32 (195809). The direction
-  replicates, the size does not.
+  question −0.4 pt (.619 − .623). The control's own documents seed gap at the OLD cap 32: +0.33 pt paired (.6487 −
+  .6453, n 1,500, recomputed this wake from expQ/rebuild/ft_P_s4{2,3}/eval; .649 / .645 rounded reads as 0.4). The
+  direction replicates, the size does not.
 
 **Open, and running**
-- Nothing of this campaign runs. Gate 2 (the decision) waits only on the control's cap-512 reads + the uncompressed
-  decoder's (campaign longread's arm C; hand-off 183140). **The owner said yes (2026-12-10 17:11 / 17:12) to longread's
-  4th launch AND to qcomp waiting for it (option A)**; longread's next wake launches the three cells.
-- provisional, decides nothing (the law pairs at cap 512): arm Q (cap 512) vs the control's recorded cap-32 files
-  (re-derived this wake by `scripts/qcomp/gate2_read.py --cap 32`): documents +12.1 pt [+9.9, +14.3] (s42), +5.7
-  [+3.6, +7.7] (s43); uncompressed − control +16.0 / +16.3 (known positive recovered at cap 32); worst case of the cap
-  change (job 195809) +10.8 / +4.5. Text +5.1 / +2.7 (worst +2.2 / +0.1). Photos +3.4 / +2.8, worst −3.9 / −4.4, and a
-  photo gain never counts here (slots +5.8% > 5%): the photo guard needs the real read.
+- Gate 2 (the decision): waits only on campaign longread's 9 cap-512 house files (control s42 / s43 + uncompressed;
+  documents, photos, text). Longread's cells run on homer-016 since 17:2x (195853 control s42, 195854 control s43,
+  195855 uncompressed); at 17:45 documents stood at 1,200 / 1,180 / 1,400 of 1,500 questions; photos then text follow.
+  Longread's health job 195859 (all 9 files: rows, judged, unparseable, answers at the cap) starts when 195855 ends.
+- provisional, decides nothing (the law pairs at cap 512): arm Q (cap 512) vs the control's recorded cap-32 files:
+  documents +12.1 pt [+9.9, +14.3] (s42), +5.7 [+3.6, +7.7] (s43); uncompressed − control +16.0 / +16.3; worst case of
+  the cap change (job 195809) +10.8 / +4.5. Text +5.1 / +2.7 (worst +2.2 / +0.1). Photos +3.4 / +2.8, worst −3.9 /
+  −4.4; a photo gain never counts here (slots +5.8% > 5%).
 - Answer cap for every eval: 512 tokens (`MNT=512`, campaign_longread/CAMPAIGN.md:11).
 
-## Done this wake (2026-12-10 17:13-17:30)
-- Woken by REQUEST + GATE (owner) and the escalation check. REQUEST 17:12 executed: owner answer "yes to all!!" =
-  option A (wait for longread's cap-512 control reads). Recorded (ledger note), REQUEST deleted, the answered question
-  removed: BLOCKED.md deleted (it held only that question). The escalation check's advice (hand off to longread) is
-  already in place: hand-off 183140, note added this wake asking longread to close it only once all 9 house files are
-  judged (6 control + 3 uncompressed), not at launch.
-- VERIFY.md: 0 unsupported; its caveats folded in (control seed gap is at cap 32; gate-1 loss .003 above at step 10).
-  CODEREVIEW (suggestion): already fixed last wake (`health_q.sbatch` skips `health_*`).
-- New readout `scripts/qcomp/gate2_read.py` (md5 c117a7f3, 120 lines, stdlib, imports `scripts/paired_judge.py`
-  unedited; freely patchable path): pairs arm Q with the control and the uncompressed decoder per question, both seeds,
-  three sets; prints the deliverable's columns (diff with CI, McNemar, seed floor, uncompressed − control, slot growth,
-  per source) and the gate verdict as the law writes it (PASS / PROMISING / FAIL / NO-DECISION / INCOMPLETE); flags a
-  file whose judge has not finished. Smoke on the control's cap-32 files reproduces last wake's numbers exactly; on the
-  real cap-512 paths it prints INCOMPLETE (6 control files missing). Ran on the login node (stdlib, small JSON, 10 s:
-  hard rule 11 allows it).
-- `docs/query_compression.md` status rows updated (control coming, readout ready).
-- Launched 0. Gripe (gap): wake-when cannot wait on "all of these files exist".
+## Done this wake (2026-12-10 17:43-17:50)
+- Woken by GATE + REQUEST (owner, 17:24). REQUEST executed: ledger note; law tightened (CAMPAIGN.md Mission: owner
+  direction, launch nothing, read gate 2 once, close; arm Z row dropped; owner checkpoint passed; "On acceptance": no
+  hand-off, no owner question after a pass); `docs/query_compression.md` status rows updated (owner direction, control
+  cells running, arm Z dropped). REQUEST deleted.
+- VERIFY.md (0 unsupported): caveats folded in (gate-1 step-10 loss; control seed gap 0.33 paired vs 0.4 rounded).
+  CODEREVIEW.md: 0 findings.
+- Checked the 3 longread cells' set order from `sacct SubmitLine`: controls run documents, photos, text (CML 4096),
+  then two long-document sets qcomp does not need; the uncompressed cell runs only the 3 house sets. Readout paths in
+  `scripts/qcomp/gate2_read.py` match the files those cells write.
+- Launched 0.
 
 ## Owned jobs (jobid | arm | state | elapsed | rows | eta | note)
 | 195754 | G0 feasibility | COMPLETED 0:0 | 4:44 | 20 rows × 4 sets | — | PASS, closed |
@@ -77,23 +77,22 @@
 | 195809 | cap-32 count (control cap-32 + arm Q files) | COMPLETED 0:0 | 0:03 | 18 files | — | closed |
 
 ## Adopted jobs
-(none)
+(none — 195853 / 195854 / 195855 / 195859 are campaign longread's; read their files, never touch them)
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
 | G0, X, gate 1 | done | — |
-| C control | trained; cap-512 house reads = longread's arm C, owner-approved 4th launch, not yet queued at 17:30 | when the 6 files `expQ/longread/ctl_P_s4{2,3}/eval/mm_docqa_pisco_px1003520{,_cml4096}_mnt512_{set}.json` + 3 `expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520{,_cml4096}_mnt512_{set}.json` are judged: health (`scripts/qcomp/health_q.sbatch`, CAP 512, CPU job) on the control dirs, then gate 2 |
-| Q gate 2 | arm Q side complete (12 files, healthy) | `python3 scripts/qcomp/gate2_read.py --json expQ/qcomp/gate2.json`: documents bar +3 pt, CI > 0, above the seed floor at both seeds; guards; known positive ≥ +10 pt. Then verdict, deliverable rewrite, one note; if PASS: hand-off to the pisco chats + ONE owner question (opt-in, cost line), then the owner checkpoint before arm Z |
-| Z stage 2 with questions | not started | owner checkpoint first |
+| C control | cap-512 house reads running under longread (195853 / 195854 / 195855), health 195859 queued | when 195859 ends (or hand-off 183140 closes): read its output `expQ/longread/health_195859.{out,json}` for the 9 files: 1,500 rows, all judged, 0 unparseable, < 5% at the cap. Also grep each eval log for `exceeds` (the law's eval health) |
+| Q gate 2 | arm Q side complete (12 files, healthy) | `python3 -I scripts/qcomp/gate2_read.py --json expQ/qcomp/gate2.json` (stdlib, login node OK). Then `expmon verdict` on 195793 / 195794 (gate-2 result), `expmon probe`, ONE note with the headline; rewrite `docs/query_compression.md` wholesale (gate-2 table at cap 512 framed as "the gap question-free slots leave": control = question-free slots, arm Q = with the question, uncompressed = the ceiling; drop the cap-32 table to a one-line "superseded"); `expmon display --exp qcomp`; then close-out: `expmon campaign report`, `expmon campaign retro` + Lessons in RETRO.md, `expmon gripe -c retro …`, `expmon handoff tell` the result, `expmon campaign standby`, NEXT `done` |
+| fallback | — | if 195859 shows files missing and longread has nothing of arm C queued: close with the worst-case bound (195809: documents +10.8 / +4.5 pt; photos open) via the same close-out |
+| Z stage 2 with questions | dropped by the owner 2026-12-10 17:24 | — |
 
 ## Health evidence this wake
-- No job ran. Readout smoke: `python3 -I scripts/qcomp/gate2_read.py --cap 32 --ctl_fmt 'expQ/rebuild/ft_P_s{seed}/eval'
-  --boot 10000` → documents +12.1 [+9.9, +14.3] (242 / 60) / +5.7 [+3.6, +7.7] (169 / 84), uncompressed .809 (+16.0 /
-  +16.3), photos +3.4 / +2.8 (slots +5.8%: "not a result"), text +5.1 / +2.7; the base photos cap-32 file does not exist.
-- md5: gate2_read.py c117a7f3; the other scripts as last wake (eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0,
-  judge_mm_docqa.py 02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc007, mm_collator.py 12d80001, health_q.sbatch
-  e12e9adf). git d281947.
+- No job of this campaign ran. Longread cells (read-only look): logs `expQ/longread/eval_seq_1958{53,54,55}.out`, set 1
+  (documents) at 1,200 / 1,180 / 1,400 of 1,500 at 17:45, md5s in each log = qcomp's (eval_mm_4b.sh 3bc52a92,
+  eval_mm_docqa.py dfe32aa0, judge_mm_docqa.py 02bc8748, model.py 2a1cc007) → the two sides pair.
+- md5: gate2_read.py c117a7f3; paired_judge.py a3cc13b2, mm_collator.py 12d80001, health_q.sbatch e12e9adf. git 251acd8.
 
 ## Blockers / needs the owner
-- None. The owner's answer arrived this wake; the wait is on campaign longread (hand-off 183140).
+- None. The wait is on campaign longread (hand-off 183140, its health job 195859).
