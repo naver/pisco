@@ -20,7 +20,9 @@ compressed at 8 tokens per slot = 107.7 slots per page, 430.7 per question; phot
 **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/model` (fp32 stage 2 of campaign
 rebuild); control = its ordinary finetunes `expQ/rebuild/ft_P_s42/model` / `ft_P_s43/model`
 (`scripts/rebuild/ft.sbatch P <42|43>`: 28,000 rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, ≈ 11 h on one A100).
-**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646**, target **≥ .620 / .616** (lower CI bound; seeds 42 / 43).
+**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646** (seeds 42 / 43).
+The bar is on the PAIRED DIFFERENCE, not on the arm's mean: QC-ft − control with its 95% CI lower bound above −3 pt
+(.620 / .616 are only the control minus 3 pt, written for scale; an arm mean above them does not pass by itself).
 Now = the control at the 512 answer cap (campaign longread arm C, health job 195859, 2026-12-10; at cap 32 it was
 .649 / .645, `docs/stage2_rebuild.md:97, 100`); uncompressed decoder .824 on the same questions at cap 512. This campaign aims to HOLD that
 score while the question stops being plain text: **target = QC-ft − control with the 95% CI's lower bound above
@@ -47,7 +49,7 @@ fails: job 171696, EXPERIMENTS.md:152) and `QC=1` at eval (`eval_mm_4b.sh`:52-53
 | R. readback probe, no training | `scripts/qmem/probe_question_ae.py` (to write; the `ae` arm of `scripts/probe_mem_recall.py` as its model) | question rate 4 / 8 / 16 / 32 | start `expQ/rebuild/P/model`, 100 documents questions | decides nothing: ranks the rates BEFORE training (owner rule "probe before training") | 0.5 |
 | A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it | everything else | decides nothing; the owner checkpoint's main evidence (QUESTION.md:37-39) | 2 |
 | C. control (trained; never launched here) | `scripts/rebuild/ft.sbatch P 42 / 43` (run, never edited). Its cap-512 house reads are campaign longread's arm C; its mixed-set reads are campaign qcomp's `expQ/qcomp/ctl_P_s4{2,3}` (195763 / 195784) | nothing | the recipe | the baseline of every gate | 0 |
-| Q. compress-query finetune, rate 8, seed 42 then 43 | `scripts/qmem/ft_qc.sbatch <42\|43> [rate] [steps]` (to write: `ft.sbatch`'s P path + the one append override, output `expQ/qmem/ft_qc_s<seed>/`) | the question as `<MEM>` slots at finetune AND at eval | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, topk 4, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 2 per seed = 26 |
+| Q. compress-query finetune, rate 8, seed 42 then 43 | `scripts/qmem/ft_qc.sbatch <42\|43> [rate] [steps]` (to write: `ft.sbatch`'s P path + the one append override, output `expQ/qmem/ft_qc_s<seed>/`) | the question as `<MEM>` slots at finetune AND at eval; listed side effect: each one-image photo row becomes a two-row compressor batch, so photo rows leave the one-row padding path the control trained on (G0 195934: 100/100 → 0/100) — a photo GAIN never counts, a photo loss does | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, topk 4, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 2 per seed = 26 |
 | Q2. a second question rate | same launcher with `+collator_kwargs.query_compr_rate=<R>` | the question's rate ONLY (one variable) | everything of arm Q | **owner checkpoint first**; gate 3 | 13 per seed, OUTSIDE the budget |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. Before launching two arms

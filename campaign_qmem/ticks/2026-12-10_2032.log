@@ -1,0 +1,86 @@
+== campaign qmem wake 2026-12-10_2032  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796902322 live=196055:PENDING,196054:PENDING running=0 pending=2 problems=0 problems_other=0 new=0 gpuh24=0.4 idle_h=0.3 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4711 sig=2405b00a same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196053_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:196053 (ended)   (NEXT was: wake-when job:196053 max 3h)
+== session 97c2c786-2bb2-4d35-a09d-9759aa24b3d4  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-10_2032   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+100 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat CAMPAIGN.md && echo ======== && cat STATE.md && echo ====== && cat known_issues.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/97c2c786-2bb2-4d35-a09d-9759aa24b3d4/tool-results/bj1ky2mfl.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+303 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/97c2c786-2bb2-4d35-a09d-9759aa24b3d4/tool-results/bj1ky2mfl.txt
+  ↳ 305	    daemon except through `expmon daemon`. (+165 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 196053 -D -X -o JobID,State,ExitCode,Elapsed,NodeList,Start,End 2>&1 | head; echo ---; ls -la expQ/qmem/ expQ/qmem/zs_P_s42/eval/ 2>&1 | head -40; echo ---; tail -60 expQ/qmem/eval_qc_196053…
+  ↳ JobID             State ExitCode    Elapsed        NodeList               Start                 End  (+87 lines)
+Checking arm A's 20-row trial (zero-shot: question as slots on the untrained control): it finished OK; now reading its three files.
+→ Bash: grep -E "eval_qc set|rc=|judge\]|  judge  |unparseable|wrote" expQ/qmem/eval_qc_196053.out; echo; python3 - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob('expQ/qmem/zs_P_s42/eval/*_qc_*lim20.json')): ⏎     d=json.load(open(f)) ⏎   …
+  ↳ === eval_qc set 1: QC=1 TOPK=4 CML= /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m (+42 lines)
+→ Bash: grep -n "print" scripts/judge_mm_docqa.py | grep -n "\[judge\]" | head; ls expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43/eval/ 2>&1
+  ↳ 1:49:    print(f"[judge] loading {args.judge_model}") (+11 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ pairs=[('mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m_lim20.json','mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'), ⏎ ('mm_docqa_pisco_px1003520_qc_mnt512_mm_naturalqa_1500_lim20.json','mm_do…
+  ↳ mnt512_mm_docqa_1500_1m_lim20.json n 20 judge QC 14 ctl 17 QC-only 0 ctl-only 3 same pred 13 mem delta [1, 2, 3, 4, 5, 6] prompt-tok delta min/max -35 -5 max pred chars 443 judged 20 (+12 lines)
+→ Bash: ls -la campaign_qmem/ .expmon/campaign/qmem/ 2>&1; git log --oneline -3 -- scripts/qmem; git status --short scripts/qmem docs/question_compression.md
+  ↳ campaign_qmem/: (+68 lines)
+→ Bash: cat campaign_qmem/CODEREVIEW.md; echo ====; cat campaign_qmem/VERIFY.md; echo ===; cat .expmon/campaign/qmem/codereview.files; python3 -c "import json;d=json.load(open('.expmon/campaign/qmem/codereview.result.json'));print(json.dumps(d,inde…
+  ↳ # CODE REVIEW — campaign qmem — 2026-12-10_1902   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file) (+126 lines)
+→ Bash: ls -la scripts/qmem/ && cat scripts/qmem/probe_question_ae.sbatch && echo ===== && cat scripts/qmem/ft_qc.sbatch && md5sum scripts/qmem/* | cut -c1-8,33-
+  ↳ total 48 (+134 lines)
+Arm A's 20-row trial passed its plumbing checks. Now reviewing the readback-probe script before launching it and the 20-step finetune smoke.
+→ Bash: cat scripts/qmem/probe_question_ae.py
+  ↳ """Campaign qmem, probe R (no training; decides nothing, ranks the question rates BEFORE training — owner rule "probe (+154 lines)
+→ Bash: grep -n "ae_token\|mem_token\b" pisco/model.py | head -5; grep -n "def decoder_eos_ids\|def replace_embeddings\|def compress(" pisco/model.py; grep -n "def make_collator\|def _pos_kwargs" scripts/eval_mm_docqa.py; sed -n "$(grep -n 'def mak…
+  ↳ 752:        decoder_tokenizer.mem_token = "<MEM>" (+27 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py pisco/mm_utils.py pisco/train.py ft_mm_4b.sh scripts/rebuild/config_check.py | cut -c1-8,33-; git rev-parse …
+  ↳ 09ae66f9  eval_mm_4b.sh (+15 lines)
+→ Bash: gpucap free a100 2>&1 | head -30
+  ↳ NODE        TYPE                    FREE PARTITIONS                 CUDA (+8 lines)
+→ Bash: expmon launch --exp qmem --stage R_smoke --parent 196053 --dry-run -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --ok-exit 3 --time 0:20:00 scripts/qmem/probe_question_ae.sbatch 5 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 0:20:00 scripts/qmem/probe_question_ae.sbatch 5 (+3 lines)
+→ Bash: expmon launch --exp qmem --stage R_smoke --parent 195934 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --ok-exit 3 --time 0:20:00 scripts/qmem/probe_question_ae.sbatch 5 2>&1 | tail -8
+  ↳ Submitted batch job 196094 (+6 lines)
+Probe R trial is queued (job 196094). Chaining the 100-question probe after it, then the 20-step finetune smoke.
+→ Bash: expmon launch --exp qmem --stage R --parent 196094 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --ok-exit 3 --time 1:00:00 --dependency afterany:196094 scripts/qmem/probe_question_ae.sbatch 100 2>&1 | tail -6; e…
+  ↳ job id:  196095 (+10 lines)
+→ Bash: expmon launch --exp qmem --stage Q_smoke -p gpu --constraint gpu_a100 --exclude 'homer-[011-014],homer-017,homer-019' --time 0:45:00 scripts/qmem/ft_qc.sbatch 42 8 20 2>&1 | tail -6; squeue -u hdejean -o "%.8i %.20j %.9T %.10M %.10l %.12P %…
+  ↳ job id:  196096 (+15 lines)
+→ Bash: expmon verdict 196053 closed "arm A trial PASS (plumbing, 20 rows per house set, seed-42 control read with the question as slots, decides nothing): 3/3 sets rc 0, COMPLETED 0:0 10:34 homer-010; files carry compress_query true; judge on 20/2…
+  ↳ verdict recorded: 196053 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: for f in ft_qc.sbatch probe_question_ae.sbatch probe_question_ae.py eval_qc.sbatch; do echo "$f $(git show HEAD:scripts/qmem/$f | md5sum | cut -c1-8)"; done; git status --short scripts/qmem docs/question_compression.md
+  ↳ ft_qc.sbatch fdd5863d (+3 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Bash: wc -l docs/question_compression.md && grep -n "196053\|arm A\|zero-shot\|pending\|PENDING\|probe R\|smoke" docs/question_compression.md | head -20
+  ↳ 55 docs/question_compression.md (+3 lines)
+→ Bash: sed -n 1,20p docs/question_compression.md; sed -n 45,55p docs/question_compression.md
+  ↳ # The question as `<MEM>` slots — campaign qmem (+30 lines)
+→ Bash: grep -n "cap\b\|capped\|256" docs/question_compression.md | head; python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/qmem/g0_195934/g0.json')) ⏎ def walk(o,p=''): ⏎     if isinstance(o,dict): ⏎         for k,v in o.items(): walk(v,p+'…
+  ↳ 22:| photos (`mm_naturalqa_1500`) | 20 | 20/20 | 20/20 | 14.5 | 4 / 2.5 / 1.5 / 1 | 49.7 | **+7.1%** | 10.5 (the 256-token compressor cap cuts 20 × 14.5 tokens) | (+7 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Bash: sed -i 's/^| 4 | 4 (3.5 on the eval set) | not run |/| 4 | 4 (3.5 on the eval set) | queued |/; s/^| 16 | 1 | not run |/| 16 | 1 | queued |/; s/^| 32 | 1 | not run |/| 32 | 1 | queued |/' docs/question_compression.md && sed -n 50,56p docs/q…
+  ↳ | question rate (tokens per slot) | question slots, documents (median) | readback, probe R ↑ | zero-shot documents ↑ | trained documents ↑ | verdict | (+20 lines)
+→ Bash: squeue -j 196096 -o "%.8i %.9T %.10M %R" ; head -20 expQ/qmem/ft_qc_196096.out 2>/dev/null; grep -c "Error 802" expQ/qmem/ft_qc_196096.out 2>/dev/null
+  ↳ JOBID     STATE       TIME NODELIST(REASON) (+22 lines)
+→ Bash: expmon gripe --open --search "ok-exit afterok" 2>&1 | head; expmon gripe --open --search "ok-exit dependency" 2>&1 | head
+  ↳ == 0 open report(s) matching 'ok-exit afterok', every machine, newest first == (+3 lines)
+→ Bash: expmon gripe -c gap "launch --dependency afterok:<J> silently never fires when J was launched with --ok-exit N (N!=0) and exits N: SLURM treats N as failure, so a smoke->full chain through a health-gate launcher (exit 3 = health FAIL by des…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+Writing the state file now, then the wait condition.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: printf 'wake-when job:196054,196055,196095,196096 max 8h\nfull\n' > campaign_qmem/NEXT && cat campaign_qmem/NEXT && git status --short campaign_qmem docs/question_compression.md scripts/qmem
+  ↳ wake-when job:196054,196055,196095,196096 max 8h (+6 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196054,196055,196095,196096 max 8h (full)", "summary": "Arm A trial (zero-shot: question as slots on the untrained control, 20 rows per set) passed its plumbing checks: 3/3 sets OK, compress_query on,…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.1550 turns=36 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196054,196055,196095,196096 max 8h (full)", "summary": "Arm A trial (zero-shot: question as slots on the untrained control, 20 rows per set) passed its plumbing checks: 3/3 sets OK, compress_query on, every row judged, 0 unparseable, slots = control + question slots. It was closed as plumbing and decides nothing. Launched three jobs: the readback-probe trial (5 questions per set) and its full run (100 per set, chained with afterany because the probe's …", "launched": ["196094 probe R trial (5 q/set, gpu-be)", "196095 probe R full (100 q/set, afterany 196094)", "196096 gate-1 smoke arm Q s42 (20 steps, gpu A100)"], "verdicts": [{"jobid": "196053", "verdict": "closed", "note": "arm A trial PASS (plumbing, 20 rows x 3 sets, decides nothing)"}], "gripes": ["gap: --dependency afterok never fires after a parent launched with --ok-exit N that exits N; suggest a warning or an afterok-or dependency"]}
+== final:
+{"next":"wake-when","wake_when":"job:196054,196055,196095,196096 max 8h (full)","summary":"Arm A trial (zero-shot: question as slots on the untrained control, 20 rows per set) passed its plumbing checks: 3/3 sets OK, compress_query on, every row judged, 0 unparseable, slots = control + question slots. It was closed as plumbing and decides nothing. Launched three jobs: the readback-probe trial (5 questions per set) and its full run (100 per set, chained with afterany because the probe's health exit 3 would block afterok), plus the gate-1 finetune smoke (20 steps = 1,280 rows), now running on homer-008. The full zero-shot reads for both seeds are still queued. Applied the verifier's caveats: the 20x check is partly capped, the identity check covered slidevqa only, the photo padding side effect is now listed in the arm-Q row, and the target is a paired-CI bar (CAMPAIGN.md clarified). Updated STATE.md and docs/question_compression.md. Next wake: health checks plus paired reads of arm A against the longread controls, the probe R rate ranking, the gate-1 verdict, then BLOCKED.md for the owner checkpoint before the first full finetune.","launched":["196094 probe R trial (5 q/set, gpu-be)","196095 probe R full (100 q/set, afterany 196094)","196096 gate-1 smoke arm Q s42 (20 steps, gpu A100)"],"verdicts":[{"jobid":"196053","verdict":"closed","note":"arm A trial PASS (plumbing, 20 rows x 3 sets, decides nothing)"}],"gripes":["gap: --dependency afterok never fires after a parent launched with --ok-exit N that exits N; suggest a warning or an afterok-or dependency"]}
+== rc=0 secs=297
+== verify: 9/9
+== codereview: none

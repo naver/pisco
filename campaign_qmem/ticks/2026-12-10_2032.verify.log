@@ -1,0 +1,64 @@
+== verifier 2026-12-10_2032  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session c71ef91c-2a51-49cd-abf9-3955ed50f814  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+242 lines)
+→ Glob: {"pattern": "expQ/qmem/**/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ 1	# STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+82 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/g0_195934/g0.json
+  ↳ 1	{ (+1973 lines)
+→ Grep: {"pattern": "lim100|lim20", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem", "output_mode": "content", "head_limit": 40}
+  ↳ campaign_qmem/VERIFY.md:12:[Omitted long matching line] (+10 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2032.log
+  ↳ 1	== campaign qmem wake 2026-12-10_2032  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+84 lines)
+Checking each claim against the job files. The unit-test and G0 numbers match `g0.json`. Next I'm checking the arm A trial log and the control scores.
+→ Grep: {"pattern": "eval_qc set|rc=|judge\\]|unparseable|wrote|exceeds|Error 802|n_judged|accuracy", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196053.out", "output_mode": "content", "head_limit": 60}
+  ↳ 12:=== eval_qc set 1: QC=1 TOPK=4 CML= /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196053.out
+  ↳ 60	  em/slidevqa                  0.6000 (+33 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196053.out
+  ↳ 200	  anls/mrqa_BioASQ             0.3822 (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196053.out
+  ↳ 140	wrote /beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_naturalqa_1500_lim20.json (+15 lines)
+→ Grep: {"pattern": "print\\(f?\"\\[judge\\]", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py", "output_mode": "content", "-B": 4}
+  ↳ 45-        args.max_new_tokens = 8 if args.prompt == "project" else 48 (+16 lines)
+→ Grep: {"pattern": "195859", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread", "output_mode": "content", "head_limit": 30}
+  ↳ campaign_longread/STATE.md:3:Last wake: 2026-12-10 18:51-19:15. Woken by: the end of the re-run check (195857) and the house-file health (195859). Outcome: arm C's house half is done and healthy; re-r (+29 lines)
+→ Grep: {"pattern": "195859", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl", "output_mode": "content"}
+  ↳ 583:[Omitted long matching line] (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/health_195859.out
+  ↳ 1	FACTORS kind=health arm=C files=9 cap=512 (+25 lines)
+The control scores match job 195859's health log. Now confirming that job's verdict and the identity-check file.
+→ Grep: {"pattern": "\"jobid\": \"195859\", \"verdict\": \"[a-z_]+\"", "path": "/beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl", "output_mode": "content", "-o": true}
+  ↳ 584:"jobid": "195859", "verdict": "closed"
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_1902.log
+  ↳ 14	→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat expQ/qmem/g0_195934.out; ls expQ/qmem/g0_195934;  (+11 lines)
+→ Grep: {"pattern": "\"source\": \"(slidevqa|infovqa|mpdocvqa)\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json", "output_mode": "count"}
+  ↳ expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json:100 (+2 lines)
+→ Grep: {"pattern": "\"source\": \"(infovqa|mpdocvqa)\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json", "output_mode": "count"}
+  ↳ No matches found (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/VERIFY.md
+  ↳ 1	# VERIFY — campaign qmem — 2026-12-10_1902   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+15 lines)
+→ Grep: {"pattern": "\"judge\": [0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json", "output_mode": "content", "-o": true, "head_limit": 22}
+  ↳ 42:"judge": 0.686 (+23 lines)
+→ Grep: {"pattern": "\"judge\": [0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_naturalqa_1500_lim20.json", "output_mode": "content", "-o": true, "head_limit": 22}
+  ↳ 36:"judge": 0.5 (+20 lines)
+→ Grep: {"pattern": "\"judge\": [0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json", "output_mode": "content", "-o": true, "head_limit": 21}
+  ↳ 54:"judge": 0.718 (+22 lines)
+→ Grep: {"pattern": "\"judge\": [0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_cml4096_qc_mnt512_text_mrqa_ood_1500_lim20.json", "output_mode": "content", "-o": true, "head_limit": 21}
+  ↳ 36:"judge": 0.7 (+20 lines)
+→ Grep: {"pattern": "\"judge\": [0-9.]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json", "output_mode": "content", "-o": true, "head_limit": 21}
+  ↳ 42:"judge": 0.65 (+22 lines)
+→ Grep: {"pattern": "\"compress_query\": (true|false)", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval", "output_mode": "count"}
+  ↳ expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_naturalqa_1500_lim20.json:1 (+4 lines)
+→ Grep: {"pattern": "\"compress_query\": true", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval", "output_mode": "count"}
+  ↳ expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m_lim20.json:1 (+4 lines)
+I checked all nine claims against the job files, and all nine hold up. Nothing is downgraded.
+→ StructuredOutput: {"claims": [{"claim": "Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again 67/67 inside G0 trial 195933 and G0 full 195934.", "status": "supported", "reason": "The recorded verdi…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.3489 turns=28 is_error=False denials=0
+== declared: {"claims": [{"claim": "Arm U (unit tests): 67/67 CPU tests pass on the `compress_qu…", "status": "supported", "reason": "The recorded verdict for 195861 reads 'unit tests 67/67 pass…"}, {"claim": "G0 feasibility gate PASS on 20 rows per set (80 rows) — job …", "status": "supported", "reason": "Every number matches expQ/qmem/g0_195934/g0.json. It shows a…"}, {"claim": "Identity check of the law's md5 rule PASS — job 195935, clos…", "status": "supported", "reason": "The 195935 verdict records 100/100 predictions, 100/100 mems…"}, {"claim": "Arm A trial PASS (plumbing, 20 rows per house set, decides n…", "status": "supported", "reason": "In eval_qc_196053.out, the three sets end rc=0 with 'unparse…"}, "… +5 more"], "summary": "All 9 claims hold up against the files: the unit tests (67/6…"}
+== final:
+{"claims":[{"claim":"Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again 67/67 inside G0 trial 195933 and G0 full 195934.","status":"supported","reason":"The recorded verdict for 195861 reads 'unit tests 67/67 pass incl. 5 compress_query tests; code committed 251acd8'. The verdicts for 195933 ('arm U 12+45+10 = 67/67') and 195934 ('arm U 67/67') agree. This meets the law's bar of 67/67 green."},{"claim":"G0 feasibility gate PASS on 20 rows per set (80 rows) — job 195934, closed (COMPLETED 0:0, 4:57, homer-016): (a) document slots unchanged 80/80; (b) train prompt = eval prompt and `assert_consistent_n_mems` 80/80, mixed compress finite (444 / 437 vectors), longest prompt 583 < 1,024; (c) question tokens median documents 11.5 (ft 12.0), photos 14.5, text 11.0; documents question slots median r4/8/16/32 = 4/2/1/1 (40 rows pooled); (d) 20× question gives 14.0× slots, about a third of documents rows hit the 256-token cap; slot growth documents +0.50%, text +3.5%, photos +7.1%; photo finetune rows on the one-row padding path 100/100 without, 0/100 with.","status":"supported","reason":"Every number matches expQ/qmem/g0_195934/g0.json. It shows a_rows_ok 80/80, b_rows_ok 80/80, fails [] and verdict PASS. The mixed compress gives 444 and 437 slots, both finite. max_ft_prompt_len_qc is 583. Median question tokens are 11.5 / 12.0 / 14.5 / 11.0. Slots by rate are {4:4, 8:2, 16:1, 32:1}, and doc_x20_ratio_median is 14.0. The 20× copy was cut at the cap on 15 of 40 document rows (8 finetune + 7 eval, 37.5%). Slot growth reads 0.495 / 3.524 / 7.143. The padding path reads 100 without and 0 with. The gate is the law's G0 (a) and (b) at 80/80."},{"claim":"Identity check of the law's md5 rule PASS — job 195935, closed (COMPLETED 0:0, 4:53, homer-016): seed-42 control on the new code, question plain, first 100 documents rows at cap 512 = 100/100 identical predictions, slot counts and prompt lengths to longread's control file (job 195853, old code). The first 100 rows are slidevqa only, so the check covers that source's path. Files on either side of commit 251acd8 pair.","status":"supported","reason":"The 195935 verdict records 100/100 predictions, 100/100 mems_used and 100/100 prompt tokens, with 0 Error 802 and 0 exceeds. I grepped the _lim100.json file: 100 rows have source slidevqa and 0 have infovqa or mpdocvqa, so the stated scope is correct. This is exactly the PASS the law defines (100/100 on the first 100 rows)."},{"claim":"Arm A trial PASS (plumbing, 20 rows per house set, decides nothing) — job 196053, closed (COMPLETED 0:0, 10:34, homer-010): 3/3 sets rc 0, `compress_query` true in every file, judge on 20/20 rows, 0 unparseable, 0 exceeds, 0 Error 802; slots = control + 1-6 / 1-4 / 2-3; longest answer 443 characters. Same 20 rows paired with the control: documents 14 vs 17, photos 10 vs 9, text 14 vs 17 of 20.","status":"supported","reason":"In eval_qc_196053.out, the three sets end rc=0 with
+== rc=0

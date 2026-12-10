@@ -6,9 +6,10 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-10 19:xx).** The feasibility gate passed: the question's slots can be added without moving
-a single document slot, and training and evaluation build the same prompt. Nothing about accuracy is known yet; the
-zero-shot read (no training) is running.
+**Where it stands (2026-12-10 20:4x).** The feasibility gate passed: the question's slots can be added without moving
+a single document slot, and training and evaluation build the same prompt. Nothing about accuracy is known yet. The
+zero-shot read (no training) passed its 20-row plumbing trial; its full reads (n 1,500 per set, both seeds), the
+readback probe and the 20-step finetune smoke are queued.
 
 ## Gate G0 — feasibility (job 195934, PASS; decides nothing about accuracy)
 
@@ -49,7 +50,7 @@ photos .686, text .718; seed 43 .646 / .679 / .719; uncompressed decoder .824 / 
 
 | question rate (tokens per slot) | question slots, documents (median) | readback, probe R ↑ | zero-shot documents ↑ | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
-| 4 | 4 (3.5 on the eval set) | not run | — | — | — |
-| 8 | 2 | not run | running (arm A) | — | — |
-| 16 | 1 | not run | — | — | — |
-| 32 | 1 | not run | — | — | — |
+| 4 | 4 (3.5 on the eval set) | queued | — | — | — |
+| 8 | 2 | queued | queued (arm A, n 1,500 per seed) | — | — |
+| 16 | 1 | queued | — | — | — |
+| 32 | 1 | queued | — | — | — |
