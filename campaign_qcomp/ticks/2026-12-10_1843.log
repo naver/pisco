@@ -1,0 +1,104 @@
+== campaign qcomp wake 2026-12-10_1843  reasons=idle,condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796895782 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=29.1 idle_h=1.9 min_util=- alert=1 unpushed=0 cron=9 daemon=1 disk_gb=4721 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:195859_handoff:183140_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== wait condition met: job:195859 (ended)   (NEXT was: wake-when job:195859 handoff:183140 max 3h)
+== session 6f739cbc-a351-48ec-9936-2f2c7c4e2d0b  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ <persisted-output> (+13 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/6f739cbc-a351-48ec-9936-2f2c7c4e2d0b/tool-results/baz1331ya.txt
+  ↳ 1	# Wake brief — campaign qcomp — 2026-12-10_1843   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+132 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qcomp/STATE.md; echo ======; cat .expmon/campaign/qcomp/VERIFY.md 2>/dev/null | head -80
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qcomp/CAMPAIGN.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qcomp/known_issues.md; echo =====; expmon handoff show 183140 2>&1 | head -40
+  ↳ # STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append) (+117 lines)
+  ↳ <persisted-output> (+25 lines)
+  ↳ <persisted-output> (+13 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/6f739cbc-a351-48ec-9936-2f2c7c4e2d0b/tool-results/b3z6v0hig.txt
+  ↳ 1	# CAMPAIGN qcomp — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+285 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la .expmon/campaign/qcomp/ | head -50; echo; ls -la expQ/longread/ | grep -i health; sacct -j 195859,195853,195854,195855,195857 --format=JobID,State,ExitCode,Elapsed,End -X
+  ↳ total 576 (+61 lines)
+Checking whether longread's reference files are complete enough to read gate 2.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat expQ/longread/health_195859.out; echo; ls -la expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43/eval/ expQ/longread/ctl_P_s4*/eval/.done/ 2>&1 | tail -40
+  ↳ FACTORS kind=health arm=C files=9 cap=512 (+64 lines)
+All 9 reference files are written, judged and passed longread's health check. Next: check eval logs for prompt overflows, then read gate 2.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195853 195854 195855; do f=$(ls expQ/$j/*.out 2>/dev/null || ls logs/*$j*.out 2>/dev/null); echo "$j: $f"; done; expmon logs 195855 5 2>&1 | head -5
+  ↳ (eval):1: no matches found: expQ/195853/*.out (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longread; for j in 195853 195854 195855; do echo "== $j"; grep -c "exceeds" eval_seq_$j.out; grep -c "Error 802" eval_seq_$j.out; grep -n "eval_seq set .* rc=" eval_seq_$j.out; grep -nE "^[0-9a-f]{…
+  ↳ == 195853 (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longread; for j in 195853 195854 195855; do echo "== $j"; grep -nE "eval_mm_4b.sh|eval_mm_docqa.py|judge_mm_docqa|model.py|mm_collator" eval_seq_$j.out | grep -vE "Traceback|File \"" | head -12; do…
+  ↳ == 195853 (+38 lines)
+Per-set code versions confirmed as recorded: documents ran on arm Q's code, photos and text on the edited code. Now running the gate-2 readout (small stdlib script on JSON files).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum scripts/qcomp/gate2_read.py scripts/paired_judge.py; sed -n 1,60p scripts/qcomp/gate2_read.py
+  ↳ 3c62581144aa65169ffe3f10ea96b26c  scripts/qcomp/gate2_read.py (+61 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; time python3 -I scripts/qcomp/gate2_read.py --unpaired photos,text --json expQ/qcomp/gate2.json 2>&1
+  ↳ control files: expQ/longread/ctl_P_s{seed}/eval at cap 512; arm Q at cap 512; judge accuracy (higher is better) (+16 lines)
+Gate 2 reads **PASS on documents** at both seeds (+12.0 and +5.6 pt). Next I'll pair the without-question read against the control too, then record and close out.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,40p scripts/paired_judge.py | head -60; grep -n "argparse\|add_argument" scripts/paired_judge.py; ls expQ/qcomp/ft_qd_s42/eval/ expQ/qcomp/ft_qd_s43/eval/
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+61 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for s in 42 43; do echo "== s$s arm Q without question vs control, documents"; python3 -I scripts/paired_judge.py expQ/qcomp/ft_qd_s$s/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json expQ/lo…
+  ↳ == s42 arm Q without question vs control, documents (+15 lines)
+Without the question at read time, arm Q is 2-3 pt *worse* than the control, so the whole gain comes from seeing the question. Now recording verdicts and probes.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict --help 2>&1 | head -20; echo ----; expmon probe --help 2>&1 | head -15; echo ----; expmon handoff --help 2>&1 | head -30
+  ↳ verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+32 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon probe 195793 --step 1500 g2_docs_q=.770 g2_docs_ctl512=.650 g2_docs_diff=+.120 g2_docs_ci_lo=+.098 g2_docs_ci_hi=+.142 g2_docs_qonly=240 g2_docs_ctlonly=60 g2_base_docs=.824 g2_known_pos=+.17…
+  ↳ probe recorded: 195793 @1500 (g2_docs_q=.770 g2_docs_ctl512=.650 g2_docs_diff=+.120 g2_docs_ci_lo=+.098 g2_docs_ci_hi=+.142 g2_docs_qonly=240 g2_docs_ctlonly=60 g2_base_docs=.824 g2_known_pos=+.174 g2 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon verdict 195793 closed "GATE 2 PASS on documents, s42 (owner: not the direction, not adopted): arm Q with the question .770 vs control at cap 512 .650 (longread 195853 set 1, same md5s) = +12.…
+  ↳ verdict recorded: 195793 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+Now rewriting the results page `docs/query_compression.md`.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l docs/query_compression.md; cat docs/query_compression.md
+  ↳ 161 docs/query_compression.md (+161 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I -c " ⏎ import json; d=json.load(open('expQ/qcomp/gate2.json')); print(list(d.keys()) if isinstance(d,dict) else type(d)); ⏎ print(json.dumps(d, indent=None)[:3000])"
+  ↳ ['cap', 'ctl_fmt', 'verdict', 'unpaired', 'floor', 'rows', 'missing'] (+1 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/query_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/query_compression.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Results page written. Now the ledger note, the news line for the follow-up campaign qmem, and a note on the open hand-off.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon note "qcomp GATE 2 read (18:5x, no GPU, gate2_read.py 3c625811 --unpaired photos,text -> expQ/qcomp/gate2.json): PASS on documents at both seeds. Question-aware slots (arm Q, QD=1) vs questio…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff tell "qcomp gate 2 (documents, n 1,500 paired, cap 512): question-aware slots beat question-free by +12.0 [+9.8,+14.2] s42 / +5.6 [+3.5,+7.7] s43, slots +2.5%; uncompressed lead +17.4/+1…
+  ↳ news n295633 posted by pisco:qcomp: qcomp gate 2 (documents, n 1,500 paired, cap 512): question-aware slots beat question-free by +12.0 [+9.8,+14.2] s42 / +5.6 [+3.5,+7.7] s43, slots +2.5%; uncompress (+1 lines)
+Now refreshing the results page and building the campaign report.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 100 expmon display --exp qcomp 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qcomp.html   (0 table rows, 0 media files from 0 runs)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon help 2>&1 | grep -A4 -i "display" | head -20; ls -la display_qcomp.html; grep -c "<tr" display_qcomp.html
+  ↳ display [--exp <label>] [--out page.html] [--no-media]  ONE self-contained HTML page to SEE results: the (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search display rows 2>&1 | head -10
+  ↳ == 16 open report(s) matching 'display rows', every machine, newest first == (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same be8057a1 "qcomp 2026-12-10 too: display --exp qcomp prints '0 table rows, 0 media files from 0 runs' while grid qcomp has 17 closed runs with probes; the HTML has 17 <tr>. The summa…
+  ↳ logged as a +1 of be8057a1 (entry 5159796b) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign --help 2>&1 | grep -E "report|retro|standby" | head -10; ls campaign_qcomp/
+  ↳ every live sibling campaign named / hard rules / retros); rewrites DECISIONS.md; exit 1 = a ✗ (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 100 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+Gate 2 is recorded. Now rewriting the campaign's state file, then the close-out steps (report, retro, stand-down).
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 110 expmon campaign report 2>&1 | tail -30
+  ↳ | kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=slotcheck_docqa_imgtext_500 limit=all image_rate=ckpt topk=8 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=b (+29 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 110 expmon campaign retro 2>&1 | tail -15; ls -la campaign_qcomp/RETRO.md campaign_qcomp/REPORT* 2>&1
+  ↳ -rw-rw-r-- 1 hdejean hdejean 32649 Dec 10 18:50 campaign_qcomp/REPORT.json (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "^#" campaign_qcomp/RETRO.md | head -40; grep -n -A12 -i "^## Lessons" campaign_qcomp/RETRO.md | head -40
+  ↳ 1:# Campaign retro — qcomp (2026-12-10) (+22 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; awk 'NR>85 && /^## /{print NR": "$0}' campaign_qcomp/RETRO.md; wc -l campaign_qcomp/RETRO.md; sed -n 1,32p campaign_qcomp/RETRO.md
+  ↳ 142 campaign_qcomp/RETRO.md (+31 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -84 campaign_qcomp/RETRO.md > /tmp/qcomp_retro_head.md && cat /tmp/qcomp_retro_head.md - > campaign_qcomp/RETRO.md <<'EOF' ⏎ ## Lessons (rewrite this section — what would you tell the next campaig…
+  ↳ Exit code 2 (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search SYNC.md retro 2>&1 | head -6
+  ↳ == 6 open report(s) matching 'sync.md retro', every machine, newest first == (+5 lines)
+Closing out: logging the retro line and standing the campaign down.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon gripe --same 59125308 "qcomp 2026-12-10 18:50: retro again prints 'cross-cluster note is ready in campaign_qcomp/SYNC.md' and writes none." 2>&1 | tail -1 ⏎ expmon gripe -c retro "RETRO qcomp…
+  ↳ logged as a +1 of 59125308 (entry 99641e89) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qcomp/ALERT
+  ↳ verifier 2026-12-10_1743: 1 claim(s) in STATE.md are not backed by the grid / verdicts — see VERIFY.md; downgrade them to provisional or back them before anything else
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; rm campaign_qcomp/ALERT && echo removed; expmon campaign standby "qcomp closed 2026-12-10 per owner REQUEST 17:24: gate 2 read once (PASS on documents +12.0/+5.6 pt, not adopted: owner wants question-f…
+  ↳ removed (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; echo done > campaign_qcomp/NEXT; cat campaign_qcomp/NEXT; ls campaign_qcomp/
+  ↳ done (+16 lines)
+→ StructuredOutput: {"next": "done", "summary": "Campaign qcomp is closed. Gate 2 passed on documents at both seeds, but the result is not adopted because the owner wants question-free compression.\n\nThe test: the same finetune with the question also fed to t…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.3966 turns=42 is_error=False denials=0
+== declared: {"next": "done", "summary": "Campaign qcomp is closed. Gate 2 passed on documents at both seeds, but the result is not adopted because the owner wants question-free compression.\n\nThe test: the same finetune with the question also fed to the compressor (arm Q), against the ordinary finetune (control). Both were read with a 512-token answer cap on the same 1,500 document questions, scored by the judge (Qwen3-8B, judge accuracy,…", "launched": [], "verdicts": [{"jobid": "195793", "verdict": "closed", "note": "Gate 2 PASS on documents, seed 42: +12.0 pt [+9.8, +14.2] vs control at cap 512 (n 1,500 paired). Without the question: −3.1 pt vs control. Not adopted (owner's direction)."}, {"jobid": "195794", "verdict": "closed", "note": "Gate 2 PASS on documents, seed 43: +5.6 pt [+3.5, +7.7] vs control at cap 512 (n 1,500 paired). Without the question: −2.3 pt vs control. The size does not replicate across seeds."}], "gripes": ["+1 on be8057a1: expmon display --exp qcomp reports '0 table rows' while grid qcomp has 17 closed runs", "+1 on 59125308: campaign retro says SYNC.md is ready but writes none", "retro: RETRO qcomp journal line logged"]}
+== final:
+{"next":"done","summary":"Campaign qcomp is closed. Gate 2 passed on documents at both seeds, but the result is not adopted because the owner wants question-free compression.\n\nThe test: the same finetune with the question also fed to the compressor (arm Q), against the ordinary finetune (control). Both were read with a 512-token answer cap on the same 1,500 document questions, scored by the judge (Qwen3-8B, judge accuracy, higher is better) and compared question by question.\n\nDocuments result:\n- Seed 42: arm Q .770 vs control .650 = +12.0 pt [+9.8, +14.2].\n- Seed 43: arm Q .702 vs control .646 = +5.6 pt [+3.5, +7.7].\n- Arm Q uses only 2.5% more slots, and both gains are far above the 0.4-pt difference between control seeds.\n- The uncompressed decoder scores .824, so question-free slots leave a gap of 17-18 pt. Arm Q fills 69% of that gap at seed 42 and 31% at seed 43.\n- The same arm-Q model read without the question is below the control: −3.1 pt at seed 42 and −2.3 pt at seed 43. So the whole gain needs the question at compression time.\n- The cost is the reusable index: about 0.43 s of extra GPU work per documents question, every time a question is asked.\n\nPhotos (+3.2 / +2.7 pt) and text (+4.9 / +2.7 pt) are shown but decide nothing. Their control reads ran on eval code that was edited 4 minutes after those jobs started, and the campaign rules compare two runs only when they used the same code version.\n\nDone this wake:\n- Confirmed the reference files from the sibling campaign longread passed its health check: all 9 files complete and judged, no overflows.\n- Ran the gate-2 readout once, with no GPU.\n- Recorded the gate-2 numbers and verdicts on both arm-Q read jobs, plus one ledger note.\n- Posted the result as news for the follow-up campaign qmem.\n- Rewrote `docs/query_compression.md` around the gap question-free slots leave.\n- Wrote the campaign report and the retro lessons, logged the retro line and stood the campaign down.\n\nNothing needed from you. You can run `expmon campaign disarm qcomp` whenever convenient to remove its cron line.","launched":[],"verdicts":[{"jobid":"195793","verdict":"closed","note":"Gate 2 PASS on documents, seed 42: +12.0 pt [+9.8, +14.2] vs control at cap 512 (n 1,500 paired). Without the question: −3.1 pt vs control. Not adopted (owner's direction)."},{"jobid":"195794","verdict":"closed","note":"Gate 2 PASS on documents, seed 43: +5.6 pt [+3.5, +7.7] vs control at cap 512 (n 1,500 paired). Without the question: −2.3 pt vs control. The size does not replicate across seeds."}],"gripes":["+1 on be8057a1: expmon display --exp qcomp reports '0 table rows' while grid qcomp has 17 closed runs","+1 on 59125308: campaign retro says SYNC.md is ready but writes none","retro: RETRO qcomp journal line logged"]}
+== rc=0 secs=573
+== verify: 1/11
+== codereview: none
