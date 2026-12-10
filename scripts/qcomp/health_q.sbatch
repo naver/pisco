@@ -21,12 +21,13 @@ cd $R
 F=()
 for d in "$@"; do
   [[ -d "$d" ]] || { echo "health_q: missing dir $d"; exit 2; }
-  for f in "$d"/*.json; do [[ -f "$f" ]] && F+=("$f"); done
+  for f in "$d"/*.json; do [[ -f "$f" && "$(basename "$f")" != health_* && "$f" != *.kept_* ]] && F+=("$f"); done
 done
 [[ ${#F[@]} -gt 0 ]] || { echo "health_q: no result files under $*"; exit 2; }
-echo "FACTORS kind=health arm=Q files=${#F[@]} cap=512"
+CAP=${CAP:-512}   # answers with >= CAP-2 tokens count as "at the cap" (env CAP, default 512)
+echo "FACTORS kind=health arm=Q files=${#F[@]} cap=$CAP"
 echo "node $(hostname) restart ${SLURM_RESTART_COUNT:-0}"; git rev-parse --short HEAD
 md5sum scripts/longdoc/cell_health.py scripts/qcomp/health_q.sbatch | cut -c1-8,33-
 OUT=$R/expQ/qcomp/health_${SLURM_JOB_ID}.json
-.pixi/envs/default/bin/python -I scripts/longdoc/cell_health.py --cap 512 --json "$OUT" "${F[@]}"; rc=$?
+.pixi/envs/default/bin/python -I scripts/longdoc/cell_health.py --cap "$CAP" --json "$OUT" "${F[@]}"; rc=$?
 echo "wrote $OUT"; echo "=== EXIT CODE $rc ==="; exit $rc

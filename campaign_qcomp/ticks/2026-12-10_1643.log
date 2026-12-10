@@ -1,0 +1,136 @@
+== campaign qcomp wake 2026-12-10_1643  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796888581 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=29.1 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4726 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:195797,195798_max_13h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== wait condition met: job:195797,195798 (ended)   (NEXT was: wake-when job:195797,195798 max 13h)
+== session 672f3f71-7b3e-4390-8c52-8708927a4c9c  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ # Wake brief — campaign qcomp — 2026-12-10_1643   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+101 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ <persisted-output> (+28 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/672f3f71-7b3e-4390-8c52-8708927a4c9c/tool-results/bcrd3cmsg.txt
+  ↳ 1	  271 CAMPAIGN.md (+275 lines)
+→ Bash: cat STATE.md && echo ------ && cat known_issues.md
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/672f3f71-7b3e-4390-8c52-8708927a4c9c/tool-results/bzqenzti9.txt
+  ↳ 1	# STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append) (+190 lines)
+Checking the finished arm-Q finetunes and their gate-2 reads now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 195782,195783,195793,195794,195797,195798 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1 | head -20; ls -la expQ/qcomp/ | head -40; ls -la expQ/qcomp/ft_qd_s42/eval expQ/q…
+  ↳ JobID             State ExitCode    Elapsed        NodeList     MaxRSS               Start                 End  (+57 lines)
+→ Bash: cat expQ/qcomp/health_195797.out; echo ----; cat expQ/qcomp/health_195798.out; echo; ls -la expQ/longread/ctl_P_s42/eval expQ/longread/ctl_P_s43/eval 2>&1 | head; ls expQ/base_qwen35_4b/eval/ | grep mnt512
+  ↳ FACTORS kind=health arm=Q files=6 cap=512 (+51 lines)
+→ Bash: find expQ -name "*mnt512*mm_docqa_1500_1m*.json" -newer expQ/rebuild/P 2>/dev/null | grep -v qcomp | head; find expQ -name "*mnt512*_mm_naturalqa_1500.json" 2>/dev/null | grep -v qcomp | head; find expQ -name "*mnt512*text_mrqa_ood_1500.jso…
+  ↳ --- (+54 lines)
+→ Bash: for j in 195782 195783; do f=expQ/qcomp/ft_qd_$j.out; echo "== $j"; grep -c -i nan $f; grep -oE "'loss': '?[0-9.]+'?|\"loss\": [0-9.]+|'eval_loss': '?[0-9.]+" $f | tail -14 | tr '\n' ' '; echo; grep -E "437/437|train_runtime|global_step" $f…
+  ↳ == 195782 (+29 lines)
+→ Bash: python3 - <<'EOF' ⏎ import re ⏎ for j,c in [(195782,"expQ/rebuild/ft_194989.out"),(195783,"expQ/rebuild/ft_195192.out")]: ⏎     for f in (f"expQ/qcomp/ft_qd_{j}.out", c): ⏎         try: t=open(f,errors="ignore").read() ⏎         except Exce…
+  ↳ expQ/qcomp/ft_qd_195782.out n_logged 63 last10 mean 0.3098 all mean 0.3408 eval [0.3445, 0.2753, 0.2545, 0.2555, 0.2524] (+3 lines)
+→ Bash: for j in 195793 195794; do f=expQ/qcomp/eval_q_$j.out; echo "== $j"; grep -E "=== eval_q set|HEALTH" $f | head -20; echo "exceeds: $(grep -c exceeds $f)  err802: $(grep -c 'Error 802' $f)  Traceback: $(grep -c Traceback $f)"; grep -E "^wrot…
+  ↳ == 195793 (+55 lines)
+Both finetunes and all 12 reads finished cleanly; now checking the one "exceeds" hit and running the paired comparisons.
+→ Bash: grep -n -A2 "HEALTH" expQ/qcomp/eval_q_195793.out | head; grep -n exceeds expQ/qcomp/eval_q_195794.out; python3 scripts/paired_judge.py -h 2>&1 | head -20
+  ↳ 9247:=== HEALTH (exceeds lines in this log; must be 0) === (+16 lines)
+→ Bash: ls expQ/qcomp/ctl_P_s42/eval expQ/qcomp/ctl_P_s43/eval; python3 - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob("expQ/qcomp/ft_qd_s4*/eval/*.json"))+sorted(glob.glob("expQ/qcomp/ctl_P_s4*/eval/*.json")): ⏎     d=json.load(open(f));…
+  ↳ expQ/qcomp/ctl_P_s42/eval: (+30 lines)
+→ Bash: Q=expQ/qcomp; for s in 42 43; do E=$Q/ft_qd_s$s/eval; echo "######## seed $s: docs QD1 vs QD0"; python3 scripts/paired_judge.py --boot 10000 --names qd1 qd0 $E/mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json $E/mm_docqa_pisco_px100…
+  ↳ ######## seed 42: docs QD1 vs QD0 (+53 lines)
+→ Bash: ls expQ/rebuild/ft_P_s42/eval/ expQ/rebuild/ft_P_s43/eval/ 2>&1; cat scripts/qcomp/health_q.sbatch | head -30; grep -n "argparse\|add_argument" scripts/longdoc/cell_health.py | head
+  ↳ expQ/rebuild/ft_P_s42/eval/: (+43 lines)
+→ Bash: sed -n 30,60p scripts/qcomp/health_q.sbatch; sed -n 1,80p scripts/longdoc/cell_health.py
+  ↳ OUT=$R/expQ/qcomp/health_${SLURM_JOB_ID}.json (+57 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,random ⏎ def load(f): ⏎     d=json.load(open(f)); return {r["query_id"]:r for r in d["records"]}, d["summary"] ⏎ sets=[("docs","mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json","mm_docqa_pisco_px1003…
+  ↳ s42 docs   n=1500 qd512=0.770 ctl32=0.649 diff=+0.121 [+0.099,+0.141] | ctl rows >=30 bytes 140 (9.3%), of them wrong 55 | worst-case ctl 0.685 diff +0.085 [+0.061,+0.109] | slots qd/ctl 662293/646042 (+5 lines)
+Arm Q results are in; now checking whether the eval records already store answer token counts (to bound the answer-cap confound without a new job).
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/rebuild/ft_P_s42/eval/mm_docqa_pisco_px1003520_mm_docqa_1500_1m.json')) ⏎ print(list(d['records'][0].keys())); print({k:v for k,v in d['summary'].items() if not isinstance(v,(list,dict))})…
+  ↳ ['query_id', 'source', 'query', 'answers', 'prediction', 'em', 'f1', 'anls', 'match', 'mems_used', 'n_images', 'decoder_prompt_tokens', 'judge', 'judge_raw'] (+1 lines)
+→ Bash: python3 - <<'EOF' ⏎ p="scripts/qcomp/health_q.sbatch" ⏎ s=open(p).read() ⏎ s=s.replace('  for f in "$d"/*.json; do [[ -f "$f" ]] && F+=("$f"); done', ⏎             '  for f in "$d"/*.json; do [[ -f "$f" && "$(basename "$f")" != health_* && …
+  ↳ BASH_N_OK (+12 lines)
+→ Bash: expmon launch --dry-run --exp qcomp --stage H_cap32 -p gpu-be --gres=gpu:0 -c 1 --mem 4G --time 0:15:00 --exclude 'homer-[005-009]' --env CAP=32 scripts/qcomp/health_q.sbatch expQ/rebuild/ft_P_s42/eval expQ/rebuild/ft_P_s43/eval expQ/qcomp/…
+  ↳ would submit: sbatch -p gpu-be --gres=gpu:0 -c 1 --mem 4G --time 0:15:00 --exclude homer-[005-009] scripts/qcomp/health_q.sbatch expQ/rebuild/ft_P_s42/eval expQ/rebuild/ft_P_s43/eval expQ/qcomp/ft_qd_ (+4 lines)
+→ Bash: expmon note "intent: cap-32 sensitivity count (provisional, decides nothing): scripts/qcomp/health_q.sbatch (md5 e12e9adf, CAP env + skip health_* files, bash -n OK; uncommitted at launch) with CAP=32 runs scripts/longdoc/cell_health.py (98…
+  ↳ expmon note: 95 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+6 lines)
+→ Bash: sacct -j 195809 -X -o JobID,State,ExitCode,Elapsed,NodeList; cat expQ/qcomp/health_195809.out 2>/dev/null | cut -c1-400
+  ↳ JobID             State ExitCode    Elapsed        NodeList  (+27 lines)
+The count is tight: only 20 / 17 of the control's 1,500 document answers were long enough to be cut at the old 32-token cap. Computing the exact worst case now.
+→ Bash: python3 - <<'EOF' ⏎ import json,random ⏎ from math import comb ⏎ def load(f): return {r["query_id"]:r for r in json.load(open(f))["records"]} ⏎ def mcn(b,c): ⏎     n=b+c; k=min(b,c); p=sum(comb(n,i) for i in range(k+1))/2**n*2; return min(p…
+  ↳ s42 docs cross-cap  qd=0.770 ctl=0.649 diff=+0.1213 [+0.099,+0.143] McN 242/60 p=4.6e-27 (+3 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,random ⏎ from math import comb ⏎ def load(f): return {r["query_id"]:r for r in json.load(open(f))["records"]} ⏎ def mcn(b,c): ⏎     n=b+c; k=min(b,c); return min(1,sum(comb(n,i) for i in range(k+1))/2**n*2) ⏎…
+  ↳ s42 photos cross-cap  qd=0.718 ctl=0.684 diff=+0.0340 [+0.016,+0.052] McN 121/70 p=0.00028 (+7 lines)
+→ Bash: cat scripts/qcomp/eval_q.sbatch; ls -la expQ/qcomp/ctl_P_s42/; grep -n "mode\|MODE\|base" eval_mm_4b.sh | head -20
+  ↳ #!/bin/bash (+85 lines)
+→ Bash: for f in mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; do python3 scripts/paired_judge.py --boot 10000 --names s42 s43 expQ/qcomp/ft_qd_s42/eval/$f expQ/qcomp/ft_qd_s43/eval/…
+  ↳ source             n     s42     s43     diff      SE            95% CI  A-only  B-only    p McN (+6 lines)
+→ Bash: expmon probe 195782 --step 28000 rows=28000 epochs=1.0 nan=0 last10_loss=.310 ctl_last10_loss=.392 eval_loss_final=.252 ctl_eval_loss_final=.369 train_loss=.352 2>&1 | tail -1; expmon probe 195783 --step 28000 rows=28000 epochs=1.0 nan=0 la…
+  ↳ probe recorded: 195782 @28000 (rows=28000 epochs=1.0 nan=0 last10_loss=.310 ctl_last10_loss=.392 eval_loss_final=.252 ctl_eval_loss_final=.369 train_loss=.352)   (-> /beegfs/scratch/user/hdejean/pisco (+3 lines)
+→ Bash: expmon verdict 195782 closed "health OK: arm Q finetune s42, 437/437 steps = 28,000 rows (1 epoch), COMPLETED 0:0 10:54:32 homer-018, no NaN, config check 4 diffs 0 unexpected, query-dependent collator line once; last-10 loss .310 vs contro…
+  ↳ verdict recorded: 195782 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: expmon verdict 195797 closed "health cell PASS (s42 eval dir): 6 files, 0 unparseable, at the 512 cap 0 on every file, slots docs 662,293 (QD) / 646,042 (no question), text 83,114 / 80,003, mixed 335,036; COMPLETED 0:0 2 s homer-020" 2>&1|t…
+  ↳ verdict recorded: 195797 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+3 lines)
+→ Bash: expmon handoff show 183140 2>&1 | head -30; expmon handoff --help 2>&1 | head -30
+  ↳ hand-off 183140 · pisco:qcomp -> pisco:longread · filed 13h ago (2026-12-10 03:50) (+41 lines)
+→ Bash: expmon handoff note 183140 "qcomp 2026-12-10 16:55: arm Q's 12 reads are done (both seeds, 1,500 questions per set). Gate 2 now waits ONLY on these control files at the 512 cap (documents, photos, text, both seeds) + the uncompressed twins.…
+  ↳ note added to hand-off 183140; both sides see it in show and in their next brief (+2 lines)
+Recording is done; now rewriting the results page (docs/query_compression.md) with the new tables.
+→ Bash: wc -l docs/query_compression.md && cat docs/query_compression.md
+  ↳ 146 docs/query_compression.md (+145 lines)
+→ Bash: sed -n 88,106p docs/stage2_rebuild.md; ls expQ/base_qwen35_4b/eval/ | grep -E "mm_docqa_1500_1m|naturalqa_1500|text_mrqa_ood_1500" | head
+  ↳ P-ft = `scripts/rebuild/ft.sbatch P <42|43>`: the 184778 / 184780 finetune recipe (28,000 rows, 1 epoch, bf16) from (+28 lines)
+→ Bash: for s in 42 43; do echo "## s$s docs"; python3 scripts/paired_judge.py --boot 10000 --names qd ctl32 expQ/qcomp/ft_qd_s$s/eval/mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json expQ/rebuild/ft_P_s$s/eval/mm_docqa_pisco_px1003520_mm_d…
+  ↳ ## s42 docs (+21 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/query_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/query_compression.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ def load(f): return {r["query_id"]:r["judge"] for r in json.load(open(f))["records"]} ⏎ P=load("expQ/qcomp/ft_qd_s42_step100/eval/mm_docqa_pisco_px1003520_qd_mnt512_checkpoint-100_mm_docqa_1500_1m_lim300.js…
+  ↳ 300 full model on preview rows: qd1 0.740 qd0 0.653 diff +0.087
+→ Bash: python3 - <<'EOF' ⏎ p="docs/query_compression.md"; s=open(p).read() ⏎ s=s.replace("""Seed 42's arm Q ⏎ (.770) gets about half-way from the control (.649) to the uncompressed decoder (.809).""","""Seed 42's arm Q ⏎ (.770) closes about three …
+  ↳ 62:(.770) closes about three quarters of the gap between the control (.649) and the uncompressed decoder (.809, cap 32). Not yet the decision: the law (+1 lines)
+Results page rewritten. Next: refresh the display page, write the owner question, and rewrite STATE.md.
+→ Bash: expmon display --exp qcomp 2>&1 | tail -3; grep -c '<tr' display_qcomp.html; expmon campaign report --section leaves 2>&1 | head -60
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qcomp.html   (0 table rows, 0 media files from 0 runs) (+12 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Bash: cat >> campaign_qcomp/known_issues.md <<'EOF' ⏎ | a gate pairs both sides at the 512 answer cap but the control exists only at cap 32 (qcomp gate 2, 2026-12-10: longread's cap-512 control reads never ran) | confounded by the cap, but bounde…
+  ↳ | the law asks the share of answers at the 512 cap for every read, but the result JSON stores no output-token count and  (+16 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note --did "qcomp wake 16:43: arm Q finetunes + 12 reads healthy; same model with vs without the question documents +15.1 / +7.9 pt; mixed guard vs control +8.0 / +4.0; provisional vs control at cap 32 +12.1 / +5.7 (worst case of the…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: printf 'wake-when handoff:183140\nfull\n' > campaign_qcomp/NEXT && cat campaign_qcomp/NEXT
+  ↳ wake-when handoff:183140 (+1 lines)
+The question-aware finetune (arm Q: the question is also fed to the compressor) is ahead of the usual finetune by about +12 points (seed 42) and +6 points (seed 43) on documents. The official decision still needs the usual finetune (the control) re-scored at the 512-token answer cap. Campaign longread does that re-score, and it waits for your yes.
+
+## Done
+- **Training:** both arm Q finetunes ran a full pass of 28,000 rows. No errors; training loss ended below the control's at both seeds.
+- **Scoring:** all 12 scoring runs finished cleanly. Every answer was graded, none was unreadable, and almost none hit the 512-token cap.
+- **Arm Q vs the control, documents.** The control so far has only been scored with answers cut at 32 tokens. Only 20 of its 1,500 document answers were long enough to be cut. If every one of them turned correct at 512, arm Q would still lead by +10.8 points (seed 42) and +4.5 points (seed 43). Both are above the +3-point bar, with the 95% confidence interval above zero.
+
+| set | arm Q, seed 42 / 43 (accuracy) | control, seed 42 / 43 (answers cut at 32 tokens) | worst-case lead for arm Q |
+|---|---|---|---|
+| documents (decides) | .770 / .702 | .649 / .645 | +10.8 / +4.5 points |
+| photos (must not drop) | .718 / .707 | .684 / .679 | −3.9 / −4.4 points: needs the real score at 512 |
+| text (must not drop) | .767 / .745 | .717 / .719 | +2.2 / +0.1 points: no drop |
+
+- **The gain needs the question at compression time.** Without it, the same arm Q model scores .619 / .623 on documents, no better than the control. So pages can no longer be compressed once and stored: each question costs about 0.43 s of GPU for its 4 pages.
+- **Pages given as image plus transcription** (500 questions, both sides scored at the 512 cap): arm Q leads by +8.0 points (seed 42) and +4.0 points (seed 43). It loses at neither seed.
+- **The size of the gain depends on the seed.** With the question, seed 42 beats seed 43 by 6.8 points; the control's two seeds differ by 0.3. The gain points the same way at both seeds; only its size changes.
+- I made a 7-line change to the campaign's health-check script (the answer cap is now a setting) and ran one 3-second CPU job to count the control's cut answers.
+- Results are in `docs/query_compression.md`.
+
+## Running now
+Nothing. The campaign wakes again when campaign longread delivers the control scores at the 512 cap, or when you answer.
+
+## Your decision
+One question, in `campaign_qcomp/BLOCKED.md`:
+
+| option | cost |
+|---|---|
+| **A (recommended):** say yes to the first question in `campaign_longread/BLOCKED.md`. It re-scores both controls and the uncompressed model at the 512 cap. | ≈15 GPU-hours, which longread needs anyway; 0 extra here |
+| B: let this campaign re-score the two controls itself. | ≈2.2 GPU-hours; repeats work if A happens later |
+| C: accept the worst-case numbers as the documents result now. The photo check stays open. | 0 |
+→ StructuredOutput: {"next": "wake-when", "wake_when": "handoff:183140", "summary": "Arm Q (query-dependent finetune, 28,000 rows, seeds 42/43) and its 12 reads finished healthy. Same model with vs without the question: documents +15.1 / +7.9 pt, text +6.3 / +…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.8883 turns=45 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "handoff:183140", "summary": "Arm Q (query-dependent finetune, 28,000 rows, seeds 42/43) and its 12 reads finished healthy. Same model with vs without…", "launched": ["195809"], "verdicts": [{"jobid": "195782", "verdict": "closed", "note": "finetune s42 health OK, 28,000 rows, last-10 loss .310 vs control .392"}, {"jobid": "195783", "verdict": "closed", "note": "finetune s43 health OK, 28,000 rows, last-10 loss .353 vs control .400"}, {"jobid": "195793", "verdict": "closed", "note": "s42 reads health OK; documents with vs without question +15.1 pt; mixed guard +8.0 pt"}, {"jobid": "195794", "verdict": "closed", "note": "s43 reads health OK; documents with vs without question +7.9 pt; mixed guard +4.0 pt"}, {"jobid": "195797", "verdict": "closed", "note": "health cell PASS s42"}, {"jobid": "195798", "verdict": "closed", "note": "health cell PASS s43"}, {"jobid": "195809", "verdict": "closed", "note": "cap-32 count: control documents answers cut 1.3%/1.1%; worst-case documents +10.8/+4.5 pt"}], "blocked": "Gate 2 needs the control at the 512 answer cap (campaign longread's arm C, waiting on the owner's yes to its first BLOCK…", "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"handoff:183140","summary":"Arm Q (query-dependent finetune, 28,000 rows, seeds 42/43) and its 12 reads finished healthy. Same model with vs without the question: documents +15.1 / +7.9 pt, text +6.3 / +3.4. Mixed guard vs control (both cap 512) +8.0 [+4.4,+11.6] / +4.0 [-0.2,+8.0]. Provisional vs the control's cap-32 files: documents +12.1 / +5.7 pt; worst case of the cap change (195809: 20/17 control answers cut) +10.8 / +4.5, above the bar at both seeds. Photo guard needs the real cap-512 control (7% of control photo answers cut). Gate 2 waits only on longread's cap-512 control reads (hand-off 183140, owner's yes pending there); BLOCKED.md asks the owner, recommending yes to longread's first question. health_q.sbatch patched (CAP env + file filter). Deliverable docs/query_compression.md rewritten, display refreshed.","launched":["195809"],"verdicts":[{"jobid":"195782","verdict":"closed","note":"finetune s42 health OK, 28,000 rows, last-10 loss .310 vs control .392"},{"jobid":"195783","verdict":"closed","note":"finetune s43 health OK, 28,000 rows, last-10 loss .353 vs control .400"},{"jobid":"195793","verdict":"closed","note":"s42 reads health OK; documents with vs without question +15.1 pt; mixed guard +8.0 pt"},{"jobid":"195794","verdict":"closed","note":"s43 reads health OK; documents with vs without question +7.9 pt; mixed guard +4.0 pt"},{"jobid":"195797","verdict":"closed","note":"health cell PASS s42"},{"jobid":"195798","verdict":"closed","note":"health cell PASS s43"},{"jobid":"195809","verdict":"closed","note":"cap-32 count: control documents answers cut 1.3%/1.1%; worst-case documents +10.8/+4.5 pt"}],"blocked":"Gate 2 needs the control at the 512 answer cap (campaign longread's arm C, waiting on the owner's yes to its first BLOCKED question). campaign_qcomp/BLOCKED.md: A yes to longread q1 (recommended, ~15 GPU-h in longread) / B qcomp reads the controls itself (~2.2 GPU-h) / C accept the worst-case bound.","gripes":[]}
+== rc=0 secs=851
+== verify: 2/11
+== codereview: none

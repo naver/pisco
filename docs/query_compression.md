@@ -9,138 +9,148 @@ question compresses all its pages again.
 
 **Models.** Start, held fixed: `expQ/rebuild/P/model` (fp32 stage 2 of campaign rebuild). Control: its ordinary
 finetunes `expQ/rebuild/ft_P_s42/model` and `ft_P_s43/model` (28,000 rows, 1 epoch). Arm Q: the same finetune with the
-question in the compressor input (`+collator_kwargs.query_dependent=true`), read with `QD=1`.
+question in the compressor input (`+collator_kwargs.query_dependent=true`), read with `QD=1`. Arm Q models:
+`expQ/qcomp/ft_qd_s42/model`, `expQ/qcomp/ft_qd_s43/model`.
 
-**Regime.** Judge accuracy (Qwen3-8B rubric judge, higher is better), paired per question, n 1,500 per set, answer cap
-512 tokens (`MNT=512`, campaign longread's cap). Compression rate 8 tokens per slot everywhere.
+**Regime.** Judge accuracy (Qwen3-8B rubric judge, higher is better), paired per question (`scripts/paired_judge.py`,
+bootstrap 95% CI, exact McNemar), n 1,500 per set, answer cap 512 tokens (`MNT=512`, campaign longread's cap).
+Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 07:50)
+## Status (2026-12-10 17:00)
 
 | step | what it answers | job | state |
 |---|---|---|---|
 | G0 feasibility | does the question add slots (unfair budget)? do image slots stay on the image? | 195754 | **PASS** |
-| X cost | compression time per question, with vs without the question | 195756 | **done** (table below) |
-| gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** (table below) |
-| gate 2 finetunes | arm Q, 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | running: 10,048 rows (0.36 epoch) at 07:45, ≈ 89 s per step, end ≈ 14:45 |
-| gate 2 reads of arm Q | documents, photos, text, mixed (with the question), documents and text without | 195793 (s42), 195794 (s43) | queued, each starts when its finetune ends; ≈ 3.8 h each, files ≈ 18:40 |
-| health of the gate 2 reads | rows, judge on every row, answers at the 512-token cap (tokenizer count) | 195797 (s42), 195798 (s43) | queued after each read (seconds) |
-| step-100 preview (s42) | does the half-trained model already use the question? (first 300 questions per set) | 195795 | **done** (table below) |
-| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: its jobs died on broken GPU nodes; a 4th launch waits for the owner's yes in `campaign_longread/BLOCKED.md` (hand-off 183140) |
-| mixed guard, control side | control on the image + transcription set (500 questions), unchunked | 195763 (s42), 195784 (s43) | **done**: judge .664 / .646 |
+| X cost | compression time per question, with vs without the question | 195756 | **done** |
+| gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** |
+| arm Q finetunes | 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | **done**, health OK |
+| arm Q reads | documents, photos, text, mixed (with the question), documents and text without | 195793, 195794 | **done**, health OK (195797, 195798) |
+| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: longread's jobs died on broken GPU nodes; its 4th launch waits for the owner's yes in `campaign_longread/BLOCKED.md` (hand-off 183140) |
+| gate 2 (the decision) | arm Q − control, same seed, cap 512, both seeds | — | **open**: waits only on the control's cap-512 files |
 
-Gate 2 (the decision) needs both the arm-Q reads and the control's cap-512 reads. Without the control's files only two
-reads can be made: arm Q with vs without the question (same model), and the mixed guard (its controls are this
-campaign's own).
+## Gate 2 — arm Q reads (2026-12-10; the decision waits on the control's cap-512 reads)
 
-## Step-100 preview, seed 42 (job 195795, 2026-12-10, decides nothing)
+### 1. Arm Q vs the control — provisional: the control was read at the OLD answer cap (32 tokens)
 
-Arm Q's seed-42 checkpoint after 6,400 rows (0.23 epoch), read on the first 300 questions of each set, answer cap 512.
-The house sets are sorted by source, so these 300 rows are NOT a sample of the set: documents = slidevqa 200 + infovqa
-100 (no mpdocvqa), text = BioASQ 250 + DROP 50, photos = vizwiz only. So the preview is read ONLY inside the model:
-the same checkpoint with the question in the compressor (`QD=1`) vs without it (`QD=0`), same 300 questions, paired
-(`scripts/paired_judge.py`, 10,000 bootstrap draws). Health (195796, tokenizer count): every row judged, 0 unparseable,
-0 `exceeds`, answers at the cap 0-1 of 300 per file (bar 5%).
+The law compares both sides at cap 512. The control's cap-512 files do not exist yet, so this table pairs arm Q (cap
+512) with the control's recorded cap-32 files (jobs 194990 / 195194 and their photo / text twins). Greedy decoding gives
+the same first 32 tokens at both caps, so only control answers that reached 30+ tokens at cap 32 can change at cap 512
+(counted with the Qwen3.5 tokenizer, job 195809). **Worst case** = every such answer becomes correct at cap 512, and
+they are all questions arm Q got right.
 
-| set (first 300 rows) | n pairs | judge accuracy ↑, with question | judge accuracy ↑, without question | difference (95% CI) | McNemar with-only / without-only, p | slots per question with / without (8 tokens per slot) | slot growth |
+| seed | set | n pairs | arm Q judge accuracy ↑ (cap 512) | control judge accuracy ↑ (cap 32) | difference (95% CI), McNemar Q-only / control-only, p | control answers cut at cap 32 | worst-case difference (95% CI) | seed floor (cap 32) | uncompressed ↑ (cap 32) | slots per question, arm Q / control (growth) | compression time per question ↓, arm Q / control (index reusable) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 42 | **documents** | 1,500 | **.770** | .649 | **+12.1 pt** [+9.9, +14.3], 242 / 60, p < .001 | 20 (1.3%) | **+10.8** [+8.7, +12.9] | 0.4 pt | .809 | 441.5 / 430.7 (+2.5%) | 429 / 426 ms (no / yes) | provisional: above the bar even in the worst case |
+| 42 | · infovqa | 500 | .636 | .522 | +11.4 pt [+7.4, +15.6], 86 / 29 | | | | | | | |
+| 42 | · mpdocvqa | 500 | .862 | .710 | +15.2 pt [+11.2, +19.2], 95 / 19 | | | | | | | |
+| 42 | · slidevqa | 500 | .812 | .714 | +9.8 pt [+6.6, +13.2], 61 / 12 | | | | | | | |
+| 43 | **documents** | 1,500 | **.702** | .645 | **+5.7 pt** [+3.6, +7.7], 169 / 84, p < .001 | 17 (1.1%) | **+4.5** [+2.5, +6.5] | 0.4 pt | .809 | 441.5 / 430.7 (+2.5%) | 429 / 426 ms (no / yes) | provisional: above the bar even in the worst case |
+| 43 | · infovqa | 500 | .572 | .502 | +7.0 pt [+3.4, +10.6], 62 / 27 | | | | | | | |
+| 43 | · mpdocvqa | 500 | .788 | .696 | +9.2 pt [+5.2, +13.2], 77 / 31 | | | | | | | |
+| 43 | · slidevqa | 500 | .746 | .738 | +0.8 pt [−2.2, +3.8], 30 / 26 | | | | | | | |
+| 42 | photos | 1,500 | .718 | .684 | +3.4 pt [+1.6, +5.3], 121 / 70 | 109 (7.3%) | −3.9 [−5.1, −2.7] | 0.5 pt | .717 (451k px) | 55.9 / 52.9 (+5.8%) | 100 / 100 ms (no / yes) | open: the cap change can flip it; a gain would not count anyway (slots +5.8% > 5%) |
+| 43 | photos | 1,500 | .707 | .679 | +2.8 pt [+1.1, +4.5], 110 / 68 | 108 (7.2%) | −4.4 [−5.5, −3.3] | 0.5 pt | .717 (451k px) | 55.9 / 52.9 (+5.8%) | 100 / 100 ms | open |
+| 42 | text (CML 4096) | 1,500 | .767 | .717 | +5.1 pt [+3.0, +7.1], 164 / 88 | 43 (2.9%) | +2.2 [+0.3, +4.1] | 0.2 pt | .807 | 55.4 / 53.3 (+3.9%) | 74 / 74 ms | provisional: guard holds even in the worst case |
+| 43 | text (CML 4096) | 1,500 | .745 | .719 | +2.7 pt [+0.6, +4.7], 140 / 100 | 39 (2.6%) | +0.1 [−1.8, +1.9] | 0.2 pt | .807 | 55.4 / 53.3 (+3.9%) | 74 / 74 ms | provisional: guard holds even in the worst case |
+
+Health of every arm-Q file: 1,500 rows, a judge on every row, 0 unparseable, 0 `exceeds` in the log, answers at the
+512 cap 0-2 of 1,500 (bar 5%), `query_dependent` as launched. The uncompressed column is at cap 32 (its own answers are
+cut there); at cap 512 longread re-measures it.
+
+**What it means:** on documents, arm Q beats the control by +12 pt (seed 42) and +6 pt (seed 43), and stays above the
++3-pt bar with its CI above 0 at both seeds even if the old cap hid every possible control gain. Seed 42's arm Q
+(.770) closes about three quarters of the gap between the control (.649) and the uncompressed decoder (.809, cap 32). Not yet the decision: the law
+reads both sides at cap 512, and the photo guard depends on that read.
+
+### 2. The same arm-Q model with vs without the question (both at cap 512)
+
+The without-question read keeps a reusable index. Equal → the compressor ignores the question; a gain that holds without
+the question → it comes from the training, not from question-specific slots.
+
+| seed | set | n pairs | with question ↑ | without question ↑ | difference (95% CI), McNemar with-only / without-only | slots per question, with / without (growth) |
+|---|---|---|---|---|---|---|
+| 42 | documents | 1,500 | .770 | .619 | **+15.1 pt** [+12.9, +17.3], 272 / 46 | 441.5 / 430.7 (+2.5%) |
+| 42 | · infovqa / mpdocvqa / slidevqa | 500 each | .636 / .862 / .812 | .470 / .690 / .698 | +16.6 / +17.2 / +11.4 pt | |
+| 43 | documents | 1,500 | .702 | .623 | **+7.9 pt** [+5.9, +9.8], 173 / 55 | 441.5 / 430.7 (+2.5%) |
+| 43 | · infovqa / mpdocvqa / slidevqa | 500 each | .572 / .788 / .746 | .476 / .704 / .690 | +9.6 / +8.4 / +5.6 pt | |
+| 42 | text | 1,500 | .767 | .704 | +6.3 pt [+4.4, +8.3], 161 / 66 | 55.4 / 53.3 (+3.9%) |
+| 43 | text | 1,500 | .745 | .711 | +3.4 pt [+1.4, +5.3], 135 / 84 | 55.4 / 53.3 (+3.9%) |
+
+Seed gap (paired, same questions): with the question s42 − s43 = **+6.8 pt** [+5.0, +8.6] (150 / 48); without the
+question −0.4 pt [−2.4, +1.7]; the control's own seed gap is +0.3 pt [−1.7, +2.4].
+
+**What it means:** the gain comes from slots written for the question, not from the training alone: read without the
+question, arm Q scores .619 / .623, at or a little below the control's .649 / .645 (cap 32). So the index cannot be
+kept: the gain needs the question at compression time. How much the compressor learns to use the question depends on
+the seed (+15 vs +8 pt): the direction replicates, the size does not.
+
+### 3. Mixed guard: image + transcription set (both sides at cap 512, this campaign's own controls)
+
+`eval_data/slotcheck_docqa_imgtext_500`: the 500 house questions, each page as its image then its transcription (8 items
+per question), unchunked, compressor chunk length 2,048 (above the longest transcription, 1,038 tokens), `TOPK=8`.
+
+| seed | n pairs | arm Q ↑ | control ↑ | difference (95% CI), McNemar Q-only / control-only, p | infovqa / mpdocvqa / slidevqa difference | slots per question, arm Q / control (growth) | verdict |
 |---|---|---|---|---|---|---|---|
-| documents (4 pages) | 300 | .670 | .617 | **+5.3 pt** [+1.3, +9.7] | 29 / 13, p .020 | 405.2 / 393.8 | +2.9% |
-| · slidevqa | 200 | .735 | .675 | +6.0 pt [+1.5, +10.5] | 17 / 5, p .017 | | |
-| · infovqa | 100 | .540 | .500 | +4.0 pt [−5.0, +13.0] | 12 / 8, p .50 | | |
-| text (one passage, CML 4096) | 300 | .847 | .817 | +3.0 pt [−0.3, +6.3] | 18 / 9, p .12 | 42.2 / 39.9 | +5.8% |
-| · BioASQ | 250 | .912 | .904 | +0.8 pt | 9 / 7, p .80 | | |
-| · DROP | 50 | .520 | .380 | +14.0 pt [+2.0, +26.0] | 9 / 2, p .065 | | |
-| photos (vizwiz only) | 300 | .583 | — | no twin read | — | 53.8 / — | — |
-| mixed (image + transcription, slidevqa 166 + infovqa 134) | 300 | .603 | — | no twin read | — | 618.9 / — | — |
+| 42 (195793 vs 195763) | 500 | .744 | .664 | **+8.0 pt** [+4.4, +11.6], 66 / 26, p < .001 | +5.4 / +13.2 / +5.4 pt | 670.1 / 648.6 (+3.3%) | guard held (gain, budget < 5%) |
+| 43 (195794 vs 195784) | 500 | .686 | .646 | +4.0 pt [−0.2, +8.0], 65 / 45, p .07 | +1.8 / +11.4 / −1.2 pt | 670.1 / 648.6 (+3.3%) | guard held |
 
-**What it means:** after a quarter of its finetune, arm Q already answers documents better when it gets the question
-than when it does not (+5.3 pt on these 300 questions, slot budget +2.9%), so the compressor is learning to use the
-question. This says nothing yet about arm Q vs the control: that is gate 2, on all 1,500 questions, at both seeds.
+**What it means:** with images and their text together, arm Q never loses; it gains at seed 42 and is positive but not
+significant at seed 43, the same seed pattern as documents.
 
-## Training so far (in flight, decides nothing)
+## Training (finished; health)
 
 Same start model, same seed, same rows in the same order: arm Q differs from the control only by the question in the
-compressor input. Training loss = the decoder's answer loss (lower is better); held-out loss = the trainer's own 64
-held-out rows at step 100 (6,400 rows seen), read with the question for arm Q. Steps 10-150 = 9,600 rows (0.34 epoch).
+compressor input. Training loss = the decoder's answer loss (lower is better), mean of the last 10 logged values;
+held-out loss = the trainer's own 64 held-out rows at the end (random rows per run, so only a rough check).
 
-| seed | arm Q training loss ↓, mean of logged steps 10-150 | control training loss ↓, same steps | arm Q held-out loss ↓, step 100 | control held-out loss ↓, step 100 | NaN |
-|---|---|---|---|---|---|
-| 42 (195782 vs 194989) | .417 | .441 | .345 | .365 | 0 |
-| 43 (195783 vs 195192) | .429 | .450 | .327 | .415 | 0 |
-
-**What it means:** with the question in the compressor the answer loss is a little lower at both seeds. A lower loss is
-expected when the slots can be written for the question; it does not say the judged answers are better. Only gate 2
-decides.
-
-## Mixed guard, control side (jobs 195763 / 195784, 2026-12-10)
-
-`eval_data/slotcheck_docqa_imgtext_500`: the 500 house questions, each page given as its image then its transcription
-(8 items per question), run without chunking, compressor chunk length 2,048 (2 × the longest transcription, 1,038
-tokens), answer cap 512.
-
-| model | n | judge accuracy ↑ | slidevqa ↑ | infovqa ↑ | mpdocvqa ↑ | slots per question (8 tokens per slot) | unparseable |
+| seed | rows (epochs) | arm Q training loss ↓, last 10 | control ↓, last 10 | arm Q held-out loss ↓, final | control held-out ↓, final | NaN | wall |
 |---|---|---|---|---|---|---|---|
-| control s42 (195763) | 500 | .664 | .681 | .569 | .743 | 649 | 0 |
-| control s43 (195784) | 500 | .646 | .717 | .521 | .701 | 649 | 0 |
+| 42 (195782 vs 194989) | 28,000 (1.0) | .310 | .392 | .252 | .369 | 0 | 10:54 h |
+| 43 (195783 vs 195192) | 28,000 (1.0) | .353 | .400 | .348 | .338 | 0 | 10:55 h |
 
-**What it means:** the seed-to-seed gap on this set is 1.8 pt (s42 − s43, unpaired); arm Q's mixed read is compared with
-the control of the same seed only.
+**What it means:** both runs are healthy. Seed 42's lower losses match its larger gain from the question.
 
-## Gate 1 — plumbing: PASS (jobs 195755 and 195765, 2026-12-10, decides nothing)
+## Step-100 preview, seed 42 (job 195795, decides nothing)
 
-Training smoke = 20 steps = 1,280 rows of the arm-Q finetune, seed 42; its control is the same smoke of the control
-finetune (job 194988: same seed, same rows, no question). Read smoke = the 6 reads of `scripts/qcomp/eval_q.sbatch` on
-the smoke model, 20 questions each.
+After 6,400 rows (0.23 epoch), on the first 300 questions per set (source-sorted, not a sample): documents with vs
+without the question +5.3 pt [+1.3, +9.7] (29 / 13, p .020), text +3.0 pt [−0.3, +6.3]. The finished model on the same 300 documents
+questions: .740 vs .653 = +8.7 pt, so the compressor kept learning to use the question after the first quarter.
 
-| check | arm Q smoke | control smoke (194988) | verdict |
-|---|---|---|---|
-| config differences vs the recorded finetune | 5, all on the allow-list (question flag, start model, 2 dtype fields, smoke step count) | — | OK |
-| "You are using a query-dependent collator." in the log | 1 | 0 | OK |
-| training loss ↓ at step 10 / step 20 | .518 / .487 | .515 / .519 | OK (at or below) |
-| gradient norm, step 10 / 20 | .26 / .17, no NaN | .62 / .40 | OK |
-| seconds per step (steady) | 87.4 | 87.9 | same |
-| 6 reads: exit code, rows, judge on every row, unparseable | 6 × 0, 20 each, yes, 0 | — | OK |
-| slots per question, with / without the question (same 20 questions) | documents 390.8 / 379.8 (+2.9%), text 44.1 / 42.0 (+5.0%) | — | as G0 measured |
+## Gate 1 — plumbing: PASS (jobs 195755 and 195765, decides nothing)
 
-**What it means:** the finetune and its reads run end to end with the question in the compressor. Nothing here measures
-quality: 20 steps and 20 questions are only a plumbing check.
+20-step training smoke (1,280 rows, seed 42) vs the control's smoke 194988 on the same rows: config check 5 allowed
+differences, the query-dependent collator line once, loss .518 / .487 (steps 10 / 20) vs .515 / .519, no NaN, 87.4 vs
+87.9 s per step. The 6 reads of `scripts/qcomp/eval_q.sbatch` ran on 20 questions each (exit 0, every row judged,
+0 unparseable). Nothing here measures quality.
 
-## G0 — slot budget and placement: PASS (job 195754, 2026-12-10, start model, A100)
+## G0 — slot budget and placement: PASS (job 195754, start model, A100)
 
 Pages built through the finetune / eval path (`MultimodalFineTuningCollator.example_chunks`), PX 1,003,520, 8 tokens
-per slot. "Slots per page" = `<MEM>` vectors per page (lower = stronger compression). Inflation = extra slots the
-question prefix `"Query: <q>\n Document: "` adds to a page.
+per slot. Inflation = extra slots the question prefix `"Query: <q>\n Document: "` adds to a page.
 
-| set (rows) | pages | slots per page, no question | slots per page, with question | inflation, median per page (total) | question ×20 inflation (counter check, ≥ 20%) | image slots inside the image grid | text slots sitting on the question | verdict |
+| set (rows) | pages | slots per page, no question | slots per page, with question | inflation, median per page (total) | question ×20 inflation (counter check, ≥ 20%) | image slots inside the image grid | text slots on the question | verdict |
 |---|---|---|---|---|---|---|---|---|
 | documents, finetune rows (20) | 80 | 120.0 | 122.3 | **+1.7%** (+1.9%) | +25.6% | 9,783 / 9,783 | — | PASS (bar 5%) |
 | documents, eval set (20) | 80 | 108.5 | 110.7 | +1.9% (+2.0%) | +25.7% | 8,852 / 8,852 | — | reported |
 | photos, finetune rows (20) | 20 | 42.1 | 44.9 | +5.3% (+6.4%) | +55.3% | 897 / 897 | — | reported, never a stop |
 | text, eval set (20) | 20 | 56.8 | 58.9 | +4.6% (+3.7%) | +67.1% | — | 47 / 1,177 (4.0%) | reported, never a stop |
 
-Plumbing: `torch_call` (with `assert_consistent_n_mems`) passed on all 80 rows; the longest finetune decoder prompt
-with the question is 622 of 1,024 tokens; one compress call on a mixed batch (documents + photo + text row) returned
-577 finite vectors with the question, 560 without.
+On the full 1,500-question eval files the growth is documents +2.5%, photos +5.8%, text +3.9%, mixed +3.3% (total
+slots, arm Q file vs its no-question twin).
 
-**What it means:** on documents the question costs about 2 more slots per page (+2%), so a documents score difference
-cannot come from a bigger slot budget. Image slots never sit on the question; on text, 4% of slots do. Photo budgets grow
-about 5-6%, so a photo GAIN will be checked against the slot growth measured on the full eval files (law, guard rule).
+**What it means:** on documents the question costs about 2 more slots per page, so a documents gain cannot come from a
+bigger slot budget. Image slots never sit on the question; on text, 4% of slots do.
 
-## X — what the question costs at question time (job 195756, 2026-12-10, one A100, decides nothing)
+## X — what the question costs at question time (job 195756, one A100, decides nothing)
 
 30 questions per set, all of a question's pages in one compress call, control weights (`ft_P_s42`), median of 3 runs.
-With question-free compression the pages are compressed once and stored, so at question time the compression cost is 0.
-With the question, every question compresses all its pages again.
 
-| set | pages per question | slots per question, no question / with question | compression time per question, no question ↓ (ms) | compression time per question, with question ↓ (ms) | query-time compression ↓ with a stored index / with the question (ms) | index reusable |
-|---|---|---|---|---|---|---|
-| documents (4 pages) | 4 | 433.6 / 443.6 | 426 | 429 | 0 / 429 | no question: yes · with question: **no** |
-| photos | 1 | 52.4 / 56.3 | 100 | 100 | 0 / 100 | yes · **no** |
-| text (one passage, CML 4096) | 1 | 52.5 / 54.7 | 74 | 74 | 0 / 74 | yes · **no** |
+| set | pages per question | compression time per question, no question ↓ (ms) | with question ↓ (ms) | query-time compression ↓, stored index / with the question (ms) | index reusable |
+|---|---|---|---|---|---|
+| documents (4 pages) | 4 | 426 | 429 | 0 / 429 | no question: yes · with question: **no** |
+| photos | 1 | 100 | 100 | 0 / 100 | yes · **no** |
+| text (one passage, CML 4096) | 1 | 74 | 74 | 0 / 74 | yes · **no** |
 
-The unchanged `scripts/bench_compress_cost.py` gives 112.6 ms per documents page at batch 1 (65.3 ms per page at batch
-8), the same scale as 107 ms per page above.
-
-**What it means:** the question itself makes compression no slower (+0.6% on documents). The whole cost is that the
-pages can no longer be compressed ahead of time: about 0.43 s of extra GPU work per documents question (4 pages), 0.1 s
-per photo question, 0.07 s per text question, every time a question is asked.
-
+**What it means:** the question makes compression no slower. The whole cost is that pages can no longer be compressed
+ahead of time: about 0.43 s of extra GPU work per documents question (4 pages), 0.1 s per photo, 0.07 s per text
+question, every time a question is asked.
