@@ -1,0 +1,53 @@
+== question review 2026-12-10_1801  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 7fcecc53-fcfd-4053-99d8-f0f9ada17127  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign qmem (law sha ff4c2dafa05f1b97) (+387 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/QREVIEW_INPUT.md
+  ↳ 389	**Open, and running** (+160 lines)
+→ Grep: {"pattern": "compress_query|query_chunks|query_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content"}
+  ↳ 548:        compress_query: bool = False, (+13 lines)
+→ Glob: {"pattern": "expQ/longread/ctl_P_s4*/eval/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Glob: {"pattern": "expQ/qcomp/ctl_P_s4*/eval/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 540	        compressor_max_length=256, (+179 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/eval"}
+  ↳ expQ/longread/ctl_P_s42/eval/.done/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json.195853.gen (+2 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ctl_P_s42/eval"}
+  ↳ expQ/qcomp/ctl_P_s42/eval/.done/mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json.195763.gen (+2 lines)
+→ Glob: {"pattern": "scripts/rebuild/ft*.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Grep: {"pattern": "def compute_prompt_and_prefix_length", "path": "/beegfs/scratch/user/hdejean/pisco/pisco", "output_mode": "content", "-A": 40}
+  ↳ pisco/collator.py:798:    def compute_prompt_and_prefix_length( (+124 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+Checking the eval side and the finetune launcher next, then I'll answer.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 255	        _reset_rope_deltas(model.decoder) (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch
+  ↳ 1	#!/bin/bash (+80 lines)
+→ Grep: {"pattern": "teacher|kd|collator_kwargs", "path": "/beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh", "output_mode": "content"}
+  ↳ 25:shift $(( $# < 4 ? $# : 4 )); EXTRA="$@"   # further args = Hydra overrides (e.g. collator_kwargs.topk_docs=8) (+1 lines)
+→ Grep: {"pattern": "teacher|kd_|collator_kwargs|system_prompt|user_prompt", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml", "output_mode": "content"}
+  ↳ 38:collator_kwargs: (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml
+  ↳ 1	# MULTIMODAL RAG finetuning: retrieved documents are page images (and/or text passages). (+58 lines)
+→ Grep: {"pattern": "def compress_sliced", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-A": 30}
+  ↳ 98:def compress_sliced(model: PISCO, comp: dict, is_image, slice_n: int = None) -> torch.Tensor: (+30 lines)
+→ Grep: {"pattern": "pad|padding_side", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py", "output_mode": "content", "head_limit": 40}
+  ↳ 7:(`<|vision_start|> <|image_pad|>*N <|vision_end|>`) that get trailing `<MEM>` tokens (+31 lines)
+→ Grep: {"pattern": "(?i)pad.{0,40}(inert|leak)", "path": "/beegfs/scratch/user/hdejean/pisco/docs", "output_mode": "content", "head_limit": 30}
+  ↳ docs/slot_checks.md:11:| 2a | does left padding change the `<MEM>` vectors? | **decided: not inert, split** (120 + 40 pages): a one-row padded batch leaks the pads (latent: no training or eval run tak (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/slot_checks.md
+  ↳ 70	compressor batch to a multiple of 64; the eval does not. Metric: cosine between the padded and the unpadded `<MEM>` (+29 lines)
+I found one hidden difference in the photo training rows; writing the structured answer now.
+→ StructuredOutput: {"__unparsedToolInput": {"raw": "{\"decision\": \n<parameter name=\"text\">Whether to add \"the question given to the decoder as compressed slots\" to the finetune recipe as the one uniform design,,0}", "len": 160}}
+  ↳ <tool_use_error>InputValidationError: StructuredOutput was called with input that could not be parsed as JSON. (+3 lines)
+→ StructuredOutput: {"decision": {"text": "Whether to add the question-as-slots switch to the finetune recipe as the one uniform design, at question rate 8 (or a finer rate if 8 loses), or to keep the question in plain text.", "evidence": "at no loss of accura…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0443 turns=22 is_error=False denials=0
+== declared: {"decision": {"text": "Whether to add the question-as-slots switch to the finetune recipe as the one uniform design, at question rate 8 (or a f…", "evidence": "at no loss of accuracy against today's plain-text question — and at what tokens-per-slot rate for the", "file": ""}, "decisive": {"answer": "yes", "why": "The deciding arm trains a model for the task: the same finetune as the control, with the question as slots during traini…", "evidence": "QC-ft read with `QC=1` minus `ft_P_s<same seed>` read plain.", "file": ""}, "missing": [{"what": "List a second difference of the trained arm on photo rows: with the question compressed, each one-image photo training r…", "why": "The law says a comparison with an unlisted difference is not a result. The config check cannot see this difference, beca…", "blocks": false, "evidence": "the finetune (bs 1, one image per photo row, padded to 64) takes that path, so turning it on changes training", "file": "CLAUDE.md"}], "summary": "Yes, this campaign can settle your decision. It trains the same finetune with the question turned into compressed slots,…"}
+== final:
+{"decision":{"text":"Whether to add the question-as-slots switch to the finetune recipe as the one uniform design, at question rate 8 (or a finer rate if 8 loses), or to keep the question in plain text.","evidence":"at no loss of accuracy against today's plain-text question — and at what tokens-per-slot rate for the","file":""},"decisive":{"answer":"yes","why":"The deciding arm trains a model for the task: the same finetune as the control, with the question as slots during training and at eval, at both seeds. It is read paired, question by question, against the control of the same seed. It uses the judge metric the decision depends on, on the documents set, with photos, text and mixed sets as guards. A lower confidence bound below -3 pt at either seed means keeping the plain-text question. A pass means handing the switch off as a candidate. The ±2-pt confidence width at n 1,500 makes a 3-pt loss visible. A known-positive check is required: the uncompressed decoder must beat the control by at least 10 pt. A no-training read is predicted to lose at least 10 pt, which shows the metric can move in the losing direction. I checked the code: training and eval build the question's slots through the same helper (scripts/eval_mm_docqa.py:275-280 and pisco/mm_collator.py:674-678). The documents' chunks are built without the question. The cap-512 mixed-set control file already exists.","evidence":"QC-ft read with `QC=1` minus `ft_P_s<same seed>` read plain.","file":""},"missing":[{"what":"List a second difference of the trained arm on photo rows: with the question compressed, each one-image photo training row (8,000 of 28,000) becomes a two-row compressor batch (image plus question). That moves the image's slots off the one-row padding path, where pads leak into the slots and which the control trained on. G0 should count those rows, and the photos guard should be read with this confound named, not as a pure effect of the question slots.","why":"The law says a comparison with an unlisted difference is not a result. The config check cannot see this difference, because it comes from batch shape, not from a config key. The documents rows already hold four pages, so the headline read is unaffected. On photos, though, removing the pad leak could hide a loss caused by the question slots, or add to it. This change on its own was never measured on photo answers.","blocks":false,"evidence":"the finetune (bs 1, one image per photo row, padded to 64) takes that path, so turning it on changes training","file":"CLAUDE.md"}],"summary":"Yes, this campaign can settle your decision. It trains the same finetune with the question turned into compressed slots, at two seeds. It then compares that model with the normal finetune, question by question, on the documents set (photos, text and mixed sets as guards), with a check that the scoring can show a gap. The one thing to add: on photo rows, compressing the question also changes how the image is padded during training, so the pho
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 1 advice, 0 dropped)
