@@ -16,7 +16,7 @@ question in the compressor input (`+collator_kwargs.query_dependent=true`), read
 bootstrap 95% CI, exact McNemar), n 1,500 per set, answer cap 512 tokens (`MNT=512`, campaign longread's cap).
 Compression rate 8 tokens per slot everywhere.
 
-## Status (2026-12-10 17:00)
+## Status (2026-12-10 17:25)
 
 | step | what it answers | job | state |
 |---|---|---|---|
@@ -25,8 +25,8 @@ Compression rate 8 tokens per slot everywhere.
 | gate 1 | do the query-dependent finetune and its 6 reads run? | 195755, 195765 | **PASS** |
 | arm Q finetunes | 437 steps = 28,000 rows (1 epoch), seeds 42 / 43 | 195782, 195783 | **done**, health OK |
 | arm Q reads | documents, photos, text, mixed (with the question), documents and text without | 195793, 195794 | **done**, health OK (195797, 195798) |
-| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing**: longread's jobs died on broken GPU nodes; its 4th launch waits for the owner's yes in `campaign_longread/BLOCKED.md` (hand-off 183140) |
-| gate 2 (the decision) | arm Q − control, same seed, cap 512, both seeds | — | **open**: waits only on the control's cap-512 files |
+| control at answer cap 512 | documents, photos, text, uncompressed decoder: campaign longread runs them | — | **missing, coming**: longread's jobs died 3 times on broken GPU nodes; the owner said yes to its 4th launch (2026-12-10 17:11) and to qcomp waiting for it (17:12). Hand-off 183140 |
+| gate 2 (the decision) | arm Q − control, same seed, cap 512, both seeds | — | **open**: waits only on the control's cap-512 files; readout ready: `python3 scripts/qcomp/gate2_read.py` (applies the gate as the law writes it) |
 
 ## Gate 2 — arm Q reads (2026-12-10; the decision waits on the control's cap-512 reads)
 

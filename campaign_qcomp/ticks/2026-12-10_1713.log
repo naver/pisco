@@ -1,0 +1,87 @@
+== campaign qcomp wake 2026-12-10_1713  reasons=gate,returned,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796890405 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=29.1 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4726 sig=3f0317b9 same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_handoff:183140
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/hook.log
+== session 4ae83979-a9da-4ca6-ae8b-37c3ba3f9e4f  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qcomp/BRIEF.md
+  ↳ <persisted-output> (+18 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/4ae83979-a9da-4ca6-ae8b-37c3ba3f9e4f/tool-results/bx40abj1n.txt
+  ↳ 1	# Wake brief — campaign qcomp — 2026-12-10_1713   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+154 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; ls -la; echo ---GATE; cat GATE; echo ---REQUEST; cat REQUEST; echo ---NEXT; cat NEXT; echo; echo ---BLOCKED; cat BLOCKED.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat CAMPAIGN.md
+  ↳ total 117 (+61 lines)
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/4ae83979-a9da-4ca6-ae8b-37c3ba3f9e4f/tool-results/bb969751h.txt
+  ↳ 1	# CAMPAIGN qcomp — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+271 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; cat STATE.md; echo ----VERIFY; cat VERIFY.md | head -50; echo ---CODEREVIEW; cat CODEREVIEW.md
+  ↳ # STATE — campaign qcomp   (rewritten WHOLESALE by every LLM wake; never append) (+135 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la campaign_longread/ | head -40; echo ---REQ; cat campaign_longread/REQUEST 2>/dev/null; echo ---NEXT; cat campaign_longread/NEXT 2>/dev/null; echo ---BLOCKED; head -30 campaign_longread/BLOCKED.m…
+  ↳ total 117 (+60 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la scripts/qcomp/; ls expQ/longread/ 2>/dev/null; ls expQ/longread/ctl_P_s42/eval 2>/dev/null | head; ls expQ/base_qwen35_4b/eval 2>/dev/null | grep -i mnt | head; grep -n "out\|OUT\|eval_dir\|EVDI…
+  ↳ total 35 (+39 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,80p scripts/longdoc/eval_seq.sbatch; grep -n "OUT=\|EVAL_DIR\|out_dir\|/eval" eval_mm_4b.sh | head -20
+  ↳ #!/bin/bash (+40 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 40,110p eval_mm_4b.sh; echo ----; grep -n "done\|OUTJ\|SUF" scripts/longdoc/eval_mnt.sbatch | head -30
+  ↳ DENSEARG=""; [[ -n "${DENSE:-}" ]] && { DENSEARG="--dense_rate $DENSE"; SUF="${SUF}_dense${DENSE}"; }   # env DENSE=R (with RAW=route1): the picked page re-compressed at rate R, not raw (arm G) (+53 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "output_path" scripts/eval_mm_docqa.py | head; grep -n "json.dump\|output_path" scripts/judge_mm_docqa.py | head; expmon help 2>&1 | grep -i -A3 "wake-when" | head -30
+  ↳ 12:      --data_path eval_data/mm_docqa_500 --output_path expQ/<run>/eval/mm_docqa_pisco.json [--limit 50] (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 630,645p scripts/eval_mm_docqa.py; expmon campaign --help 2>&1 | grep -i -B2 -A6 "wake-when" | head -40
+  ↳ agg = defaultdict(list) (+24 lines)
+Recording the owner's answer and picking the right wait condition for longread's control files; checking expmon's `wake-when` syntax first.
+→ Bash: f=$(which expmon); echo $f; grep -rn "wake-when" $(dirname $(readlink -f $f))/ 2>/dev/null | grep -i "file:\|split\|parse" | head -15
+  ↳ /home/hdejean/.local/bin/expmon (+7 lines)
+→ Bash: sed -n 2500,2545p /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh | grep -n "file:" 
+  ↳ 43:    [ -n "$waitbad" ] && echo "== NEXT not understood: '$waitbad' -- wake-when takes job:<ids> unit:<name> file:<path> handoff:<ids> and max <N>m|h; nothing was snoozed"
+→ Bash: grep -n 'file:\*\|file:)' /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh | head; grep -n 'wfile\|_file_met\|file:)' /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh | head -10
+  ↳ 1121:      file:*)
+→ Bash: sed -n 1105,1135p /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh
+  ↳ [ "${#conds[@]}" -gt 0 ] || [ -n "$max" ] || { echo bad; return 0; } (+30 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff show 183140 2>&1 | head -40
+  ↳ hand-off 183140 · pisco:qcomp -> pisco:longread · filed 13h ago (2026-12-10 03:50) (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 20,39p eval_mm_4b.sh | cut -c1-220; ls expQ/base_qwen35_4b/eval/ | grep -E "mnt512_(mm_docqa_1500_1m|mm_naturalqa_1500|text_mrqa)" ; ls expQ/longread/ctl_P_s4*/eval/ 2>/dev/null
+  ↳ CKPT=${1:?model dir} (+22 lines)
+Owner answer recorded as option A. Now: clearing the request, noting the hand-off, and preparing a gate-2 readout so the decision is quick once longread's control files land.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,40p scripts/paired_judge.py; grep -n "def \|add_argument" scripts/paired_judge.py | head -30; wc -l scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+50 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/qcomp/ft_qd_s42/eval/ expQ/qcomp/ctl_P_s42/eval/ 2>&1; python3 -c " ⏎ import json;d=json.load(open('expQ/qcomp/ft_qd_s42/eval/mm_docqa_pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json'));r=d['re…
+  ↳ expQ/qcomp/ctl_P_s42/eval/: (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/base_qwen35_4b/eval/ | grep -E "^mm_docqa_base_px1003520_(cml4096_)?(mm_docqa_1500_1m|mm_naturalqa_1500|text_mrqa_ood_1500)\.json"; sed -n 36,78p scripts/paired_judge.py
+  ↳ mm_docqa_base_px1003520_mm_docqa_1500_1m.json (+44 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/gate2_read.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qcomp/gate2_read.py (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; time timeout 120 python3 -I scripts/qcomp/gate2_read.py --cap 32 --ctl_fmt 'expQ/rebuild/ft_P_s{seed}/eval' --boot 2000 --json /tmp/g2_cap32.json; echo; timeout 60 python3 -I scripts/qcomp/gate2_read.p…
+  ↳ control files: expQ/rebuild/ft_P_s{seed}/eval at cap 32; arm Q at cap 512; judge accuracy (higher is better) (+33 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='scripts/qcomp/gate2_read.py'; s=open(p).read() ⏎ s=s.replace("""            ids, pr = pair(Q, C) ⏎             mq, mc_, d, se, n = stats(pr)""","""            ids, pr = pair(Q, C…
+  ↳ | documents | 42 | 1500 | 0.770 | 0.649 | +12.1 [+9.9, +14.3] | 242 / 60, 4.6e-27 | 0.3 | 0.809 (+16.0 [+13.6, +18.4]) | +2.5% | (+10 lines)
+→ Bash: expmon handoff --help 2>&1 | head -30
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+27 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff note 183140 "qcomp 2026-12-10 17:2x: the owner said yes to option A in BOTH campaigns (qcomp REQUEST 17:12 = wait for your cap-512 control reads; your REQUEST 17:11 = 4th launch of arm C…
+  ↳ note added to hand-off 183140; both sides see it in show and in their next brief
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "qcomp wake 17:13: owner REQUEST 17:12 executed: option A ('yes to all!!', pisco chat) = gate 2 waits for campaign longread's cap-512 control + uncompressed reads (longread got its own yes …
+  ↳ expmon note: 127 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; rm campaign_qcomp/REQUEST campaign_qcomp/BLOCKED.md && ls campaign_qcomp/; grep -n "" docs/query_compression.md | sed -n 1,30p
+  ↳ campaign.conf (+42 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/query_compression.md'; s=open(p).read() ⏎ s=s.replace("## Status (2026-12-10 17:00)","## Status (2026-12-10 17:25)") ⏎ s=s.replace("| **missing**: longread's jobs died on br…
+  ↳ ## Status (2026-12-10 17:25) (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "file: all" 2>&1 | head -8; expmon gripe --open --search "wake-when file" 2>&1 | head -8; expmon gripe --open --search "glob" 2>&1 | head -5
+  ↳ == 1 open report(s) matching 'file: all', every machine, newest first == (+17 lines)
+Filing one tooling gap (can't wait on "all of these files exist"), then rewriting STATE.md and NEXT.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe -c gap "wake-when file:<path> is one exact path and conditions are OR'd: qcomp needs 9 judged files from ANOTHER campaign's not-yet-launched jobs (longread arm C) and cannot say 'all of th…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+Now the STATE.md rewrite.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40; git status --short | head -20
+  ↳ **Settled** (+30 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: squeue -u $USER -o '%i %j %T %M %R' 2>&1 | head; ls -t /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks | head -3
+  ↳ JOBID NAME STATE TIME NODELIST(REASON) (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qcomp; printf 'wake-when handoff:183140 max 4h\nfull\n' > NEXT; cat NEXT; git -C .. status --short scripts/qcomp docs/query_compression.md campaign_qcomp
+  ↳ wake-when handoff:183140 max 4h (+9 lines)
+→ StructuredOutput: {"next": "wake-when", "summary": "Owner REQUEST executed: option A, so qcomp waits for campaign longread's 512-cap control and uncompressed reads (longread got its own yes at 17:11 and has not launched yet). REQUEST deleted; BLOCKED.md dele…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2824 turns=37 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Owner REQUEST executed: option A, so qcomp waits for campaign longread's 512-cap control and uncompressed reads (longread got its own yes at 17:11 and has not launched yet). REQUEST deleted; BLOCKED.md deleted (it held only the answered question). Hand-off 183140 note: close it only once the 9 house files are judged. New stdlib readout scripts/qcomp/gate2_read.py (md5 c117a7f3) applies gate 2 as the law writes it. Its smoke on the cap-32 control files reproduces last wake's numbers (documents +12.1 / +5.7 pt, uncompressed +16.0 / +16.3). Deliverable status rows updated. 0 launches.", "launched": [], "verdicts": [], "gripes": ["gap: wake-when file: takes one exact path and conditions are OR'd; it cannot wait for 'all of these files exist' or glob the job-id-suffixed judge markers"], "wake_when": "handoff:183140 max 4h"}
+== final:
+{"next":"wake-when","summary":"Owner REQUEST executed: option A, so qcomp waits for campaign longread's 512-cap control and uncompressed reads (longread got its own yes at 17:11 and has not launched yet). REQUEST deleted; BLOCKED.md deleted (it held only the answered question). Hand-off 183140 note: close it only once the 9 house files are judged. New stdlib readout scripts/qcomp/gate2_read.py (md5 c117a7f3) applies gate 2 as the law writes it. Its smoke on the cap-32 control files reproduces last wake's numbers (documents +12.1 / +5.7 pt, uncompressed +16.0 / +16.3). Deliverable status rows updated. 0 launches.","launched":[],"verdicts":[],"gripes":["gap: wake-when file: takes one exact path and conditions are OR'd; it cannot wait for 'all of these files exist' or glob the job-id-suffixed judge markers"],"wake_when":"handoff:183140 max 4h"}
+== rc=0 secs=436
+== verify: 2/11
+== codereview: 0/0
