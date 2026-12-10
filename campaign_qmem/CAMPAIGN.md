@@ -20,9 +20,9 @@ compressed at 8 tokens per slot = 107.7 slots per page, 430.7 per question; phot
 **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/model` (fp32 stage 2 of campaign
 rebuild); control = its ordinary finetunes `expQ/rebuild/ft_P_s42/model` / `ft_P_s43/model`
 (`scripts/rebuild/ft.sbatch P <42|43>`: 28,000 rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, ≈ 11 h on one A100).
-**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.649 / .645**, target **≥ .619 / .615** (lower CI bound; seeds 42 / 43).
-Now = the control at the old cap 32 (`docs/stage2_rebuild.md:97, 100`; its cap-512 value is campaign longread's
-arm C and replaces this once read); uncompressed decoder .809 on the same questions. This campaign aims to HOLD that
+**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646**, target **≥ .620 / .616** (lower CI bound; seeds 42 / 43).
+Now = the control at the 512 answer cap (campaign longread arm C, health job 195859, 2026-12-10; at cap 32 it was
+.649 / .645, `docs/stage2_rebuild.md:97, 100`); uncompressed decoder .824 on the same questions at cap 512. This campaign aims to HOLD that
 score while the question stops being plain text: **target = QC-ft − control with the 95% CI's lower bound above
 −3 pt at both seeds** (the owner's "at no loss of accuracy against today's plain-text question", QUESTION.md:12-13);
 a gain ≥ +3 pt with the CI above 0 is reported as a bonus, never the aim.

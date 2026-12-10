@@ -1,0 +1,116 @@
+== campaign qmem wake 2026-12-10_1902  reasons=news,condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796896921 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.2 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4720 sig=3f0317b9 same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:195934,195935_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:195934,195935 (ended)   (NEXT was: wake-when job:195934,195935 max 2h)
+== session 39409d2b-755d-4dfe-91bc-6be8a999b52b  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-10_1902   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+93 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qmem/CAMPAIGN.md; echo ======; cat campaign_qmem/STATE.md; echo =====; cat campaign_qmem/known_issues.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/39409d2b-755d-4dfe-91bc-6be8a999b52b/tool-results/bqaf7awjy.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+450 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>&1 | tail -60; ls -la expQ/qmem/ expQ/qmem/zs_P_s42/eval 2>&1; sacct -j 195934,195935 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End 2>&1
+  ↳ == experiment ledger: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md == (+75 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat expQ/qmem/g0_195934.out; ls expQ/qmem/g0_195934; 
+  ↳ FACTORS kind=probe arm=G0 n_per_set=20 n_pad=100 px=1003520 rate=8 qrates=4,8,16,32 model=ft_P_s42 compress_query=0,1 (+123 lines)
+G0 full gate passed; now reading the identity check (seed-42 control on the new code vs longread's file).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -40 scripts/qmem/identity_read.py; python3 -I scripts/qmem/identity_read.py expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json expQ/longread/ctl_P_s42/eval/mm_doc…
+  ↳ """Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a (+42 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -30 eval_mm_4b_195935.out; grep -c "Error 802" eval_mm_4b_195935.out; grep -c exceeds eval_mm_4b_195935.out; python3 -I -c " ⏎ import json;d=json.load(open('expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_…
+  ↳ GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-947b1b3a-8cfb-4441-2957-64546f26d7a3) (+37 lines)
+Identity check passed 100/100, so files on both sides of the code change pair. Next: inspect the zero-shot eval launcher before chaining it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qmem/eval_qc.sbatch; echo ====; cat scripts/qmem/probe_question_ae.sbatch; echo; git status --short scripts/qmem; git log --oneline -3 -- scripts/qmem
+  ↳ #!/bin/bash (+107 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/qcomp/ | grep -i 195793; f=$(ls expQ/qcomp/*195793* 2>/dev/null | head -1); echo $f; grep -naE "=== .*set [0-9]|wrote|^\[judge\].*done|elapsed|Elapsed|real" $f | head -40; sacct -j 195793 -X -o…
+  ↳ eval_q_195793.out (+27 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la --time-style=+%H:%M:%S expQ/qcomp/ft_qd_s42/eval/*mnt512*.json | awk '{print $6, $7}'; sacct -j 195793 -o JobID,MaxRSS,Elapsed | head; ls --time-style=+%H:%M:%S -la expQ/qcomp/ft_qd_s42/eval/.do…
+  ↳ 16:00:03 expQ/qcomp/ft_qd_s42/eval/mm_docqa_pisco_k8_px1003520_cml2048_qd_mnt512_slotcheck_docqa_imgtext_500.json (+26 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "JUDGE|QC|QCR|MNT|LIMIT|lim|EXCL|exclude|batch" eval_mm_4b.sh | head -40; grep -nE "batch_size|bs" scripts/eval_mm_docqa.py | head -10
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "docs_q_slots|docs_q_tokens|x20_ratio_med|rate_axis" scripts/qmem/g0_qslots.py | head; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/mod…
+  ↳ 305:    rate_axis = len(set(doc_meds)) >= 3 (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 290,310p scripts/qmem/g0_qslots.py; expmon runs 2>&1 | grep -E "qmem" | tail -8
+  ↳ if not mixed[mode]["ok"]: (+25 lines)
+Recording the two passes, then launching the zero-shot chain (20-row trial, then full seed 42 and seed 43).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 195934 closed "G0 FEASIBILITY GATE PASS (20 rows/set): (a) documents' slots unmoved 80/80 rows, (b) train == eval prompt + assert_consistent_n_mems 80/80, mixed compress finite 444/437 v…
+  ↳ verdict recorded: 195934 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; X='homer-[005-009],homer-[011-014],homer-017,homer-019'; expmon launch --exp qmem --stage A_smoke --parent 195935 --dry-run -p gpu-be -c 4 --mem 16G --time 0:45:00 --exclude "$X" --env MNT=512 --env PX…
+  ↳ would submit: sbatch -p gpu-be -c 4 --mem 16G --time 0:45:00 --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/qmem/eval_qc.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "qmem wake 19:02 intent: arm A (zero-shot cost, decides nothing) chain of 3 under --exp qmem, scripts/qmem/eval_qc.sbatch 65e107a7 (bash -n OK, first run) on the house sets documents / phot…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; X='homer-[005-009],homer-[011-014],homer-017,homer-019' ⏎ expmon launch --exp qmem --stage A --parent 196053 -p gpu-be -c 4 --mem 16G --time 3:15:00 --exclude "$X" --dependency afterok:196053 --env MNT…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196054.out (+13 lines)
+Chain queued (trial pending for a GPU; full cells wait on it). While it runs, I'll write the finetune launcher for the later plumbing smoke so it gets code-reviewed before any use.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls scripts/qcomp/; echo ===; cat scripts/qcomp/ft_qd.sbatch 2>/dev/null || ls scripts/qcomp/*ft*
+  ↳ bench_qd.py (+78 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "compress_query|query_compr_rate|print\(" pisco/mm_collator.py | head -40; grep -nE "compress_query|query_dependent" expQ/qcomp/ft_qd_s42/training_config.yaml pisco/configs/finetune_mm.yaml
+  ↳ 164:        print(f"[mm-pretrain] task mix {self.task_probs}, image_compr_rate={image_compr_rate}") (+17 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qc.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qc.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; bash -n scripts/qmem/ft_qc.sbatch && echo bash-n OK; md5sum scripts/qmem/ft_qc.sbatch | cut -c1-8; diff <(sed 's/qcomp/X/g' scripts/qcomp/ft_qd.sbatch) <(sed 's/qmem/X/g' scripts/qmem/ft_qc.sbatch) | h…
+  ↳ bash-n OK (+75 lines)
+Launcher diff vs qcomp's is exactly the one intended change. Now the deliverable page and the campaign state.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/question_compression.md 2>&1; python3 -I -c " ⏎ import json;d=json.load(open('expQ/qmem/g0_195934/g0.json')) ⏎ for k,s in d['sets'].items(): ⏎     print(k, {kk:v for kk,v in s.items() if kk…
+  ↳ ls: cannot access 'docs/question_compression.md': No such file or directory (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "one_row_pad_guard" -A12 pisco/model.py | sed -n 1,60p | grep -v "^\s*$" | head -50; grep -n "one_row" scripts/qmem/g0_qslots.py | head
+  ↳ 98:        one_row_pad_guard: bool = False, (+51 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon display --exp qmem 2>&1 | tail -3; expmon campaign report --section leaves 2>&1 | head -40; squeue -u hdejean -o "%i %T %R" | grep -E "19605"
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs) (+14 lines)
+→ Bash: sinfo -p gpu-be -N -o "%n %C %e %G %t" 2>/dev/null | grep -vE "homer-00[5-9]|homer-01[1-4]|homer-017|homer-019" | head -20; squeue -p gpu-be -t PD -o "%i %u %Q %r" | head -8
+  ↳ HOSTNAMES CPUS(A/I/O/T) FREE_MEM GRES STATE (+11 lines)
+→ Bash: for n in homer-011 homer-012 homer-013 homer-014 homer-017 homer-019 homer-010; do echo "$n $(scontrol show node $n | grep -oE 'BootTime=[^ ]+|State=[^ ]+|CPUAlloc=[^ ]+|AllocTRES=[^ ]*' | tr '\n' ' ')"; done; squeue -w homer-010 -o "%i %u …
+  ↳ homer-011 CPUAlloc=0 State=IDLE+DRAIN BootTime=2026-12-09T23:49:53 AllocTRES=  (+13 lines)
+→ Bash: for n in homer-012 homer-013 homer-014 homer-019; do echo "== $n"; squeue -w $n -h -o "%i %u %M %j %b" | head -4; done; sacct -N homer-017,homer-013 -S 2026-12-10T12:00 -X -o JobID,User,State,ExitCode,Elapsed -n 2>/dev/null | tail -8
+  ↳ == homer-012 (+23 lines)
+The trial waits for a GPU: only 4 nodes are allowed (the rebooted ones are excluded for the CUDA fault) and all their GPUs are busy. It has top priority in the queue. Writing state now.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_qmem/known_issues.md' ⏎ s=open(p).read() ⏎ row="| an arm-A / eval cell sits PENDING (Resources) right after submit while the brief shows 40+ free GPUs (196053, 2026-12-1…
+  ↳ 1
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "free GPUs" 2>&1 | head -8; expmon gripe --open --search "exclude" 2>&1 | head -8
+  ↳ == 12 open report(s) matching 'free gpus', every machine, newest first == (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 61513da4 "pisco qmem 2026-12-10 19:1x: brief said '43 free in gpu gpu-be' while the campaign's node rule (exclude homer-[005-009],[011-014],017,019 for CUDA Error 802) leaves 4 node…
+  ↳ logged as a +1 of 61513da4 (entry 6b93b303) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "qmem wake 2026-12-10 19:02 ⏎   - did: G0 full 195934 PASS (closed): documents' slots unmoved 80/80, train prompt = eval prompt 80/80, question = 2 slots at rate 8 (+0.5% documents, +3.5% t…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+9 lines)
+The feasibility gate and the pairing check both passed. The zero-shot read is queued but waiting for a GPU. No accuracy number exists yet.
+
+## Done this wake
+- **Feasibility gate (20 rows on each of 4 sets): passed.**
+  - Adding the question as slots did not change any document's slot count (80 of 80 rows).
+  - Training and evaluation build the same prompt (80 of 80 rows).
+  - At 8 tokens per slot, a question becomes about 2 slots. That grows the slot count by 0.5% on documents, 3.5% on text and 7.1% on photos.
+  - Photos are above the 5% line, so a photo gain can never count for the question's form. A photo loss still counts against it.
+  - At question rates of 4, 8, 16 and 32 tokens per slot, a typical documents question gets 4, 2, 1 and 1 slots. So 16 and 32 give the same result, and the useful rates to compare are 4, 8 and 16.
+- **Pairing check: passed.** I re-read the seed-42 control on the new code with the question in plain text. On the first 100 documents questions, all 100 answers, slot counts and prompt lengths match the sister campaign's control file. So old-code and new-code results can be compared directly.
+- **Launched:** the zero-shot read: the existing control models read with the question as slots and no extra training. It is a 20-row trial first, then full reads of both seeds, which start only if the trial succeeds.
+- **Written, not yet run:**
+  - The launcher for the training plumbing test. Its only change from the sister campaign's launcher is the question-as-slots switch.
+  - The results page `docs/question_compression.md`.
+- **Law updated:** the target now uses the control's score at the 512-token answer cap: .650 / .646, so the lowest allowed score is .620 / .616.
+
+## Running now
+| What | State |
+|---|---|
+| Zero-shot trial, 20 rows per set | Waiting for a GPU: only 4 nodes are allowed and all their GPUs are busy. It is first in line. |
+| Zero-shot full read, seed 42 and seed 43 | Each starts when the trial succeeds, about 1 hour per read. |
+
+## Next
+- When the trial ends (or after 3 hours at most), I check it. Then I launch the readback probe (does the model recover the question from its slots, at each rate?) and the training plumbing test.
+- After that comes your checkpoint, before the first 11-hour training run.
+- If the trial still has no GPU after 3 hours, I will run a one-minute CUDA test on one rebooted node before allowing those nodes. The excluded nodes stay excluded until that test passes.
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Feasibility gate G0 PASS on 80 rows (document slots unchanged, train prompt = eval prompt, question = 2 slots at rate 8: +0.5% documents, +3.5% text, +7.1% photos; useful question rates 4/8/16). Identity ch…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5353 turns=36 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Feasibility gate G0 PASS on 80 rows (document slots unchanged, train prompt = eval prompt, question = 2 slots at rate 8: +0.5% documents, +3.5% text, +7.1% photos; useful question rates 4/8/16). Identity check PASS 100/100, so files on both sides of commit 251acd8 pair. Launched the arm-A zero-shot chain (trial 196053, then seed 42 196054 and seed 43 196055 afterok); the trial pends for Resources (only 4 allowed nodes, all GPUs busy). Wrote scripts/qmem/ft_qc.sbatch (gate-1 launcher, not run) and docs/question_compression.md. Law headline updated to the cap-512 control .650/.646.", "launched": ["196053", "196054", "196055"], "verdicts": [{"jobid": "195934", "verdict": "closed", "note": "G0 feasibility PASS: (a) 80/80, (b) 80/80, rate axis 4/2/1/1 slots, x20 ratio 14.0, slot growth docs +0.50% text +3.5% photos +7.1%"}, {"jobid": "195935", "verdict": "closed", "note": "Identity PASS: 100/100 identical predictions, slots and prompt lengths vs longread 195853 documents file"}], "gripes": ["+1 of 61513da4: brief Capacity counted 43 free GPUs on nodes the campaign excludes; arm-A trial pended at once"], "wake_when": "job:196053 max 3h"}
+== final:
+{"next":"wake-when","summary":"Feasibility gate G0 PASS on 80 rows (document slots unchanged, train prompt = eval prompt, question = 2 slots at rate 8: +0.5% documents, +3.5% text, +7.1% photos; useful question rates 4/8/16). Identity check PASS 100/100, so files on both sides of commit 251acd8 pair. Launched the arm-A zero-shot chain (trial 196053, then seed 42 196054 and seed 43 196055 afterok); the trial pends for Resources (only 4 allowed nodes, all GPUs busy). Wrote scripts/qmem/ft_qc.sbatch (gate-1 launcher, not run) and docs/question_compression.md. Law headline updated to the cap-512 control .650/.646.","launched":["196053","196054","196055"],"verdicts":[{"jobid":"195934","verdict":"closed","note":"G0 feasibility PASS: (a) 80/80, (b) 80/80, rate axis 4/2/1/1 slots, x20 ratio 14.0, slot growth docs +0.50% text +3.5% photos +7.1%"},{"jobid":"195935","verdict":"closed","note":"Identity PASS: 100/100 identical predictions, slots and prompt lengths vs longread 195853 documents file"}],"gripes":["+1 of 61513da4: brief Capacity counted 43 free GPUs on nodes the campaign excludes; arm-A trial pended at once"],"wake_when":"job:196053 max 3h"}
+== rc=0 secs=434
+== verify: 7/7
+== codereview: 0/0

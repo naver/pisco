@@ -1,11 +1,10 @@
-# CODE REVIEW — campaign qmem — 2026-12-10_1832   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
+# CODE REVIEW — campaign qmem — 2026-12-10_1902   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
 
-Files reviewed (6): scripts/qmem/eval_qc.sbatch, scripts/qmem/g0_qslots.py, scripts/qmem/g0_qslots.sbatch, scripts/qmem/identity_read.py, scripts/qmem/probe_question_ae.py, scripts/qmem/probe_question_ae.sbatch
+Files reviewed (1): scripts/qmem/ft_qc.sbatch
 
-The change adds the qmem gate (G0), a question read-back probe, an eval launcher that runs all sets in one job, and an identity check; all call the current collator and eval APIs correctly. I found no crash or wrong-number risk; one gate threshold may fail spuriously, which is a suggestion only.
+The change adds one launcher, scripts/qmem/ft_qc.sbatch. It copies scripts/rebuild/ft.sbatch for start model P and adds `+collator_kwargs.compress_query=true`, with an optional `query_compr_rate`. I found no crash or silent-corruption risk, but I only compared it against that launcher and ft_mm_4b.sh; I did not run it or check that the `+` append keys resolve.
 
-1 finding(s): 0 critical · 1 suggestion(s)
+0 finding(s): 0 critical · 0 suggestion(s)
 
 | severity | file:line | problem | fix |
 |---|---|---|---|
-| suggestion | scripts/qmem/g0_qslots.py:215 | The known-positive check (d) repeats the question 20 times, but query_chunks cuts the chunk at compressor_max_length (256 for the documents sets). At rate 8 the repeated question is capped near 33 slots, so a question of about 30 or more tokens (4+ slots) gives under 10x. If the median document question is that long, the gate exits 4 (instrument FAIL) although the counter is fine. | Compare against min(20x, the cap-limited expected slots), or repeat the question only up to compressor_max_length before computing the ratio. |
