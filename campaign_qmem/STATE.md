@@ -1,82 +1,71 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-10 20:32 (the third). Question: can the question itself reach the decoder as `<MEM>` slots
+Last wake: 2026-12-10 22:32 (the fourth). Question: can the question itself reach the decoder as `<MEM>` slots
 (compressed on its own; documents still compressed without it) at no loss of judge accuracy, and at what question rate?
 
 ## TL;DR — where this leaves the question
+Everything before training is in; the owner checkpoint is written (BLOCKED.md). The question survives compression at
+8 tokens per slot (the start model rebuilds it from 2 slots, documents word recall .988), but untrained decoders lose
+about 20 pt on documents when the question comes as slots. Only the trained arm Q can answer the owner's question.
+
 **Settled**
-- Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again 67/67 inside G0 trial 195933 and G0 full 195934.
-- G0 feasibility gate PASS on 20 rows per set (80 rows) — job 195934, closed (COMPLETED 0:0, 4:57, homer-016):
-  (a) document slots unchanged 80/80; (b) train prompt = eval prompt and `assert_consistent_n_mems` 80/80, mixed
-  compress finite (444 / 437 vectors with / without the question as slots), longest prompt 583 < 1,024;
-  (c) question tokens median documents 11.5 (finetune rows 12.0), photos 14.5, text 11.0; documents question slots
-  median at rates 4 / 8 / 16 / 32 = 4 / 2 / 1 / 1 (40 rows pooled) = 3 distinct, so the rate axis exists, but 16 and 32
-  give the same 1 slot; (d) 20× question gives 14.0× slots (documents, bar 10; about a third of documents rows hit the
-  256-token compressor cap in this repeat test, so the ratio is capped there too, and still clears the bar).
-  Slot growth at rate 8: documents +0.50%, text +3.5%, photos +7.1% (above the 5% line: a photo GAIN never counts, a
-  loss does). Photo finetune rows on the one-row padding path: 100/100 without the question as slots, 0/100 with it
-  (now listed in CAMPAIGN.md's arm-Q row as a side effect of the arm).
-- Identity check of the law's md5 rule PASS — job 195935, closed (COMPLETED 0:0, 4:53, homer-016): seed-42 control
-  on the new code, question plain, first 100 documents rows at cap 512 = 100/100 identical predictions, slot counts and
-  prompt lengths to longread's control file (job 195853, old code). The first 100 rows are slidevqa only (the set is
-  sorted by source), so the check covers that source's path. Files on either side of commit 251acd8 pair.
-- Arm A trial PASS (plumbing, 20 rows per house set, decides nothing) — job 196053, closed (COMPLETED 0:0, 10:34,
-  homer-010): 3/3 sets rc 0, `compress_query` true in every file, judge on 20/20 rows, 0 unparseable, 0 exceeds,
-  0 Error 802; slots = control + 1-6 per question (documents), 1-4 (photos), 2-3 (text); longest answer 443 characters.
-  Same 20 rows paired with the control (not a set score): documents 14 vs 17, photos 10 vs 9, text 14 vs 17 of 20.
-- G0 trial (plumbing, 2 rows per set, decides nothing) PASS — job 195933, closed.
+- Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again 67/67 inside G0 195933 and 195934.
+- G0 feasibility PASS, 20 rows per set (80 rows) — job 195934, closed: document slots unchanged 80/80; train prompt =
+  eval prompt 80/80; mixed compress finite (444 / 437 vectors); longest prompt 583 < 1,024; question tokens median
+  documents 11.5, photos 14.5, text 11.0; documents question slots median at rates 4 / 8 / 16 / 32 = 4 / 2 / 1 / 1;
+  20× question → 14.0× slots (bar 10); slot growth at rate 8 documents +0.50%, text +3.5%, photos +7.1%; photo
+  finetune rows on the one-row padding path 100/100 → 0/100 with the question as slots.
+- Identity check PASS — job 195935, closed: first 100 documents rows (slidevqa only), 100/100 identical predictions,
+  slot counts and prompt lengths across commit 251acd8.
+- Arm A zero-shot, seed 42 — job 196054, closed (COMPLETED 0:0, 1:10:23, homer-010), n 1,500 per set paired with
+  longread's ctl_P_s42 cap-512 files: documents .455 vs .650 = −19.5 pt [−21.9, −17.1] (48 / 341, p < .001); photos
+  .562 vs .686 = −12.4 [−15.0, −9.7]; text .563 vs .718 = −15.5 [−17.8, −13.1].
+- Arm A zero-shot, seed 43 — job 196055, closed (COMPLETED 0:0, 1:11:09, homer-018), n 1,500 per set: documents
+  .439 vs .646 = −20.7 pt [−23.1, −18.5] (37 / 348, p < .001); photos .555 vs .679 = −12.5 [−15.0, −9.9]; text
+  .549 vs .719 = −17.0 [−19.3, −14.7].
+  Health both seeds: 1,500 judged per file, 0 unparseable, 0 `exceeds` and 0 Error 802 in the log, 0 empty answers,
+  `compress_query` true, slots = control + question (documents +0.61%, photos +5.64%, text +3.83%), ≤ 6 / 1,500
+  answers ≥ 400 characters (so ≤ 0.4% at the 512 cap). Realworldqa answers stay 1-2 characters: the format line in
+  the question is still obeyed from slots. Prediction (≥ 10 pt documents loss) held.
+- Probe R full, readback of the question compressed alone by `expQ/rebuild/P/model` — job 196095, closed (exit 3 by
+  design, 25:47, homer-010), 100 questions per set: documents word recall at rates 4 / 8 / 16 / 32 = .993 / .988 /
+  .869 / .740, numbers 1.00 / 1.00 / .93 / .58 (35 rows), exact .92 / .89 / .40 / .31; photos word recall .987 /
+  .989 / .900 / .734; text 1.000 / .979 / .842 / .788; 0 empty of 1,500. Health bar missed by the CONTROL prompt only
+  (plain copy photos 65/100: realworldqa 0/33 obeys its own answer line; documents and text 100/100) — known_issues.
+  Prediction (verbatim at 4 and 8, words lost at 16-32) held. Trial 196094 closed (plumbing, same limit on 5 rows).
+- Gate 1 smoke of arm Q (plumbing) — job 196096, closed (COMPLETED 0:0, 39:31, homer-008, 0 Error 802): 20 steps =
+  1,280 rows (0.046 epoch); config check 5 differences, 0 unexpected; `compress_query: true` resolved; 0 NaN;
+  96.5 s/step. Loss .809 / .724 at steps 10 / 20 vs control smoke 194988 .515 / .519 (held-out .565 vs .428): starts
+  higher, gap shrinking .294 → .205 — read as the zero-shot gap, not a fault (known_issues).
+- Arm A trial 196053 and G0 trial 195933: plumbing PASS, closed.
 
 **Open, and running**
-- Arm A full, zero-shot cost (the controls read with the question as slots, no training; decides nothing; feeds the
-  owner checkpoint): seed 42 — job 196054, seed 43 — job 196055, both PENDING on gpu-be (Priority / Resources), n 1,500
-  × 3 house sets each, ≈ 1 h once started.
-- Probe R, readback of the question from its own slots at rates 4 / 8 / 16 / 32 (start model, no training; decides
-  nothing, ranks the rates): trial on 5 questions per set — job 196094 PENDING; full on 100 per set — job 196095
-  PENDING afterany 196094.
-- Gate 1, 20-step smoke of arm Q (1,280 rows = 0.046 epoch, plumbing) — job 196096 RUNNING on homer-008 since 20:4x.
-- Control at the 512 answer cap (campaign longread, health job 195859, n 1,500 each, closed there): seed 42 documents
-  .650 / photos .686 / text .718; seed 43 .646 / .679 / .719; uncompressed .824 / .707 / .807. The gate is on the
-  paired difference (lower CI bound above −3 pt), not on the arm's mean (wording fixed in CAMPAIGN.md this wake).
+- Nothing running. Arm Q seed 42 (the full compress-query finetune) waits on the owner checkpoint in BLOCKED.md.
 
 ## Owned jobs (jobid | arm | state | rows | eta | note)
-| 195933 | G0 trial + arm U | COMPLETED 0:0, closed PASS | 2 rows × 4 sets | — | `expQ/qmem/g0_195933.out` |
-| 195934 | G0 full + arm U | COMPLETED 0:0, closed PASS | 20 rows × 4 sets + 100 photo rows | — | `expQ/qmem/g0_195934/g0.json` |
-| 195935 | identity cell | COMPLETED 0:0, closed PASS | first 100 documents rows | — | `expQ/qmem/zs_P_s42/eval/…_mnt512_mm_docqa_1500_1m_lim100.json` |
-| 196053 | arm A trial | COMPLETED 0:0, closed PASS | 20 rows × 3 house sets | — | `expQ/qmem/zs_P_s42/eval/*_qc_mnt512_*_lim20.json`, log `expQ/qmem/eval_qc_196053.out` |
-| 196054 | arm A seed 42 | PENDING (afterok met) | 1,500 × 3 house sets | ~1 h once started | `--time 3:15:00`, log `expQ/qmem/eval_qc_196054.out` |
-| 196055 | arm A seed 43 | PENDING (afterok met) | 1,500 × 3 house sets | ~1 h once started | same, `zs_P_s43/model` |
-| 196094 | probe R trial | PENDING | 5 questions × 3 sets × (4 rates + plain) | ~5 min | `--time 0:20:00`, `--ok-exit 3`, out `expQ/qmem/probeR_196094/`, log `expQ/qmem/probeR_196094.out` |
-| 196095 | probe R full | PENDING afterany 196094 | 100 × 3 sets × 5 | ~20 min | `--time 1:00:00`, `--ok-exit 3`; afterany, not afterok, because exit 3 = health FAIL on 5 rows would block an afterok chain |
-| 196096 | gate-1 smoke Q s42 | RUNNING homer-008 | 20 steps × 64 = 1,280 rows | ~35 min | `--time 0:45:00` (qcomp smoke 35:03 × 1.25), `-p gpu --constraint gpu_a100`, out `expQ/qmem/ft_qc_s42_smoke20/`, log `expQ/qmem/ft_qc_196096.out` |
-Evals and probe: `-p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019`. Smoke: `-p gpu --exclude homer-[011-014],homer-017,homer-019` after `gpucap land a100 1` (yes, 7 nodes).
+All 11 cells ended and carry a verdict: 195860, 195861 (unit tests), 195933, 195934 (G0), 195935 (identity), 196053
+(arm A trial), 196054, 196055 (arm A), 196094, 196095 (probe R), 196096 (gate 1). Files: `expQ/qmem/zs_P_s4{2,3}/eval/`,
+`expQ/qmem/probeR_196095/probeR.json`, `expQ/qmem/ft_qc_s42_smoke20/`, logs `expQ/qmem/*_<jid>.out`.
 
 ## Adopted jobs
-(none — longread's 195853 / 195854 / 195856 / 195988, reason's 196093 and the daemon are others', never touched)
+(none — longread's 195853 / 195854 / 195856 / 195988 and the daemon 195708 are others', never touched)
 
 ## Open arms and the next decision for each
 | arm | status | next |
 |---|---|---|
-| U unit tests | done | — |
-| G0 feasibility | PASS (195934) | — |
-| identity (md5 rule) | PASS (195935) | — |
-| A zero-shot | trial PASS (196053); full 196054 / 196055 queued | health (n 1,500, judge on all, 0 unparseable, 0 exceeds in the LOG, answers at the cap by tokenizer, slots = control + question slots), then `scripts/paired_judge.py` vs `expQ/longread/ctl_P_s4{2,3}/eval/*_mnt512_*.json`; prediction: ≥ 10 pt loss on documents |
-| R readback probe | 196094 → 196095 queued | health (no empty generation; plain control exact ≥ 95%), rate ranking by word / number recall |
-| gate 1 smoke of Q | 196096 running | config check only the allow-list + max_steps, `compress_query: true` resolved, no NaN, loss beside control smoke 194988 (.515 / .519 at steps 10 / 20) |
-| Q compress-query finetune | waits on the owner checkpoint | when A, R and gate 1 are in: BLOCKED.md with G0 + R + A + gate 1, NEXT `waiting-owner` |
-| Q2 second rate | owner checkpoint, outside the budget; useful rates 4 and 16 (32 = 16 in slots for a median question) | — |
+| U, G0, identity | PASS | — |
+| A zero-shot | closed both seeds | — |
+| R readback | closed: rate 8 = rate 4 in readback, 16 / 32 lose words | — |
+| gate 1 smoke | closed (plumbing OK, loss above control as expected) | — |
+| Q compress-query finetune | **waits on the owner** (BLOCKED.md) | on REQUEST: `expmon launch --exp qmem --stage Q -p gpu --constraint gpu_a100 --exclude 'homer-[011-014],homer-017,homer-019' --requeue --time 14:40:00` (96.5 s/step × 437 × 1.25) after `gpucap land a100 1`, `scripts/qmem/ft_qc.sbatch 42`; reads chained afterok: `scripts/qmem/eval_qc.sbatch <expQ/qmem/ft_qc_s42/model> Q` with `--env MNT=512 --env PX=1003520`, `-p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019'`, `--time` from 196054 (1:10 for 3 sets → 6 sets incl. mixed ≈ 2:20, × 3 = 7:00), `--mem 16G`. Then seed 43 (pre-authorised once 42 is released). Mid-run: loss vs `expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json` (step 10 .575, 20 .535, end ≈ .39); copy checkpoint-100 before step 300 |
+| Q2 second rate | second owner checkpoint, outside the budget; rate 4 adds nothing in readback, rate 16 loses 13% of words | — |
 
 ## Health evidence this wake
-- Code review of `scripts/qmem/ft_qc.sbatch` (19:14): 0 findings; it did not run the launcher — the smoke does.
-- Verifier (19:13): 7/7 claims supported. Its four caveats handled: the 20× check is partly capped on documents
-  (fixed above); identity covered slidevqa rows only (written above); photo padding-path side effect now listed in the
-  arm-Q row of CAMPAIGN.md; the target is on the paired CI lower bound (headline wording fixed in CAMPAIGN.md).
-- md5 at these launches: `eval_mm_4b.sh` 09ae66f9, `scripts/eval_mm_docqa.py` ef3c2b35, `scripts/judge_mm_docqa.py`
-  02bc8748, `scripts/paired_judge.py` a3cc13b2, `pisco/model.py` 2a1cc007, `pisco/mm_collator.py` 8ca0cd51,
-  `pisco/mm_utils.py` c3ddfd97, `pisco/train.py` c208fd69, `ft_mm_4b.sh` 4522a9fc, `scripts/rebuild/config_check.py`
-  29ad1852; `scripts/qmem/` ft_qc.sbatch fdd5863d, probe_question_ae.sbatch 59c4b9f6 / .py 17b1acb8, eval_qc.sbatch
-  65e107a7 — all equal to HEAD 2a654d9 (checked with `git show HEAD:…`), no uncommitted edit in `scripts/qmem/`.
-- Gripe filed: `--dependency afterok` never fires after a job launched with `--ok-exit 3` that exits 3.
-- Cells used: 11 of 30 (195860, 195861, 195933-195935, 196053-196055, 196094-196096). GPU-h used: ≈ 0.4.
+- md5 unchanged from the 20:32 launches (no shared file edited; `git status` shows only campaign_qmem and docs edits).
+- Verifier (20:32): 9/9 claims supported, no caveat to fix. CODEREVIEW.md (19:02): 0 findings on `ft_qc.sbatch`.
+- Cells used: 11 of 30. GPU-h used: ≈ 3.9 of 40 (sacct elapsed of the 9 GPU cells).
+- `expmon handoff tell` posted the zero-shot result to longread (news n63b657).
 
 ## Blockers / needs the owner
-(none yet — the owner checkpoint comes after G0, probe R, arm A and gate 1)
+- BLOCKED.md "Owner checkpoint: train the question-as-slots model (seed 42)?" — recommendation A, ≈ 13 GPU-h now
+  (≈ 26 with seed 43, inside the 40).

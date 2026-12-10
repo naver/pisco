@@ -1,0 +1,130 @@
+== campaign qmem wake 2026-12-10_2232  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796909522 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=3.9 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4674 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196054,196055,196095,196096_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:196054,196055,196095,196096 (ended)   (NEXT was: wake-when job:196054,196055,196095,196096 max 8h)
+== session 5cc4ddae-f3ec-499f-b5ea-f8c5acc2ef98  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-10_2232   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+98 lines)
+→ Bash: cat campaign_qmem/CAMPAIGN.md
+→ Bash: cat campaign_qmem/STATE.md; echo ----; cat campaign_qmem/known_issues.md
+  ↳ <persisted-output> (+24 lines)
+  ↳ <persisted-output> (+26 lines)
+→ Bash: cat /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/5cc4ddae-f3ec-499f-b5ea-f8c5acc2ef98/tool-results/bn7ugdvx1.txt
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/5cc4ddae-f3ec-499f-b5ea-f8c5acc2ef98/tool-results/b6y4xdz7w.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+323 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/5cc4ddae-f3ec-499f-b5ea-f8c5acc2ef98/tool-results/byo6ikmvx.txt
+  ↳ 1	# STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+159 lines)
+Checking the four finished jobs (zero-shot reads at both seeds, the question readback probe, and the 20-step training smoke) before writing the owner checkpoint.
+→ Bash: sacct -j 196054,196055,196094,196095,196096 -X -o JobID,State,ExitCode,Elapsed,NodeList,Start,End -P; ls -la expQ/qmem/ expQ/qmem/zs_P_s42/eval expQ/qmem/zs_P_s43/eval 2>&1 | head -60
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|Start|End (+46 lines)
+→ Bash: for j in 196054 196055; do echo "== $j"; grep -c "Error 802" expQ/qmem/eval_qc_$j.out; grep -c "exceeds" expQ/qmem/eval_qc_$j.out; grep -iE "unparseable|wrote |judge acc|accuracy|rc=|exit" expQ/qmem/eval_qc_$j.out | tail -30; done
+  ↳ == 196054 (+31 lines)
+→ Bash: for j in 196054 196055; do echo "== $j"; grep -n "Error 802\|exceeds" expQ/qmem/eval_qc_$j.out | cut -c1-300; done
+  ↳ == 196054 (+5 lines)
+→ Bash: ls expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43/eval/ expQ/base_qwen35_4b/eval/ | grep mnt512; python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json')) ⏎ pri…
+  ↳ mm_docqa_base_k0_px1003520_cml1024_mnt512_longdoc_closedbook.json (+28 lines)
+→ Bash: ls -la expQ/qmem/zs_P_s42/ expQ/qmem/zs_P_s43/ expQ/longread/ctl_P_s42/ ; head -60 scripts/paired_judge.py | grep -nE "argparse|add_argument|def main|usage" 
+  ↳ expQ/longread/ctl_P_s42/: (+27 lines)
+→ Bash: Q=expQ/qmem; L=expQ/longread; B=expQ/base_qwen35_4b/eval; for s in 42 43; do for pair in "mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json" "mm_docqa_pisco_px1003520_qc_mnt512_mm…
+  ↳ == s42 mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json (+53 lines)
+Zero-shot reads are healthy and show a large loss (about −20 pt on documents). Now reading the readback probe and the training smoke.
+→ Bash: ls expQ/qmem/probeR_196095/ expQ/qmem/probeR_196094/; tail -50 expQ/qmem/probeR_196095.out
+  ↳ expQ/qmem/probeR_196094/: (+54 lines)
+→ Bash: grep "^\[probeR\]" expQ/qmem/probeR_196095.out | grep -v "/100 " ; python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/qmem/probeR_196095/probeR.json')) ⏎ print(type(d), list(d.keys()) if isinstance(d,dict) else len(d)) ⏎ " 
+  ↳ [probeR] loaded /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model in 47s; compr_rate=8 (+16 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/qmem/probeR_196095/probeR.json')) ⏎ r=d['records']; print(type(r), len(r));  ⏎ x=r[0] if isinstance(r,list) else None ⏎ print(json.dumps(x)[:800]) ⏎ " 
+  ↳ <class 'list'> 300 (+1 lines)
+→ Bash: python3 -c " ⏎ import json,collections ⏎ d=json.load(open('expQ/qmem/probeR_196095/probeR.json')) ⏎ r=[x for x in d['records'] if x['set']=='photos'] ⏎ c=collections.Counter();  ⏎ for x in r: ⏎   p=x['plain']; c[(x['source'],p['exact'])]+=1…
+  ↳ Counter({('realworldqa', 0.0): 33, ('textvqa', 1.0): 33, ('vizwiz', 1.0): 32, ('vizwiz', 0.0): 2}) (+24 lines)
+Readback probe "failed" its health bar only because of the plain-text control on one photo source; diagnosing that, then the smoke.
+→ Bash: python3 -c " ⏎ import json,collections ⏎ d=json.load(open('expQ/qmem/probeR_196095/probeR.json')) ⏎ for s in ['documents','photos','text']: ⏎   r=[x for x in d['records'] if x['set']==s] ⏎   srcs=sorted(set(x['source'] for x in r)) ⏎   for …
+  ↳ Traceback (most recent call last): (+12 lines)
+→ Bash: L=expQ/qmem/ft_qc_196096.out; grep -c "Error 802" $L; grep -nE "config_check|unexpected|allow|DIFF|diff|compress_query|NaN|nan" $L | grep -v "^.*Setting" | head -30; grep -oE "\{'loss': [^}]*\}" $L | head -30; ls expQ/qmem/ft_qc_s42_smoke20
+  ↳ 0 (+18 lines)
+→ Bash: L=expQ/qmem/ft_qc_196096.out; sed -n 4470,4520p $L | cut -c1-300; grep -nE "query|qslots|question" $L | head -10; grep -n "194988" EXPERIMENTS.md | head -5
+  ↳ [A{'eval_loss': '0.5645', 'eval_Rouge-1': '0.4865', 'eval_Rouge-2': '0.2951', 'eval_Rouge-L': '0.485', 'eval_precision': '0.4941', 'eval_recall': '0.3944', 'eval_M': '0', 'eval_runtime': '62.89', 'ev (+34 lines)
+Smoke trained cleanly (config check OK, no NaN) but its loss sits well above the control's on the same rows. Now computing the slot totals and an upper bound on answers hitting the 512-token cap.
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ Q='expQ/qmem'; L='expQ/longread' ⏎ sets=[('documents','mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json','mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'), ⏎ ('photos','mm_docqa_pisco_px10035…
+  ↳ s42 documents n=1500 judged=1500 sameIDs=True qc_flag=True mems 649978 vs 646042 = +3936 (0.61%) per q +2.62 | prompt tok diff -12.8 | pred>=400ch 5 >=512ch 2 maxch 600 empty 0 | judge 0.455 (+5 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,statistics as st ⏎ for s in (42,43): ⏎   A={r['query_id']:r for r in json.load(open(f'expQ/qmem/zs_P_s{s}/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_naturalqa_1500.json'))['records']} ⏎   B={r['query_id']:r f…
+  ↳ s42 realworldqa  n=500 with format-instruction 500: judge QC 0.420 vs ctl 0.642; median answer chars QC 2.0 vs ctl 1.0 (+11 lines)
+The format instruction is still obeyed from slots (answers stay one or two characters), so the zero-shot loss is in understanding, not format. Recording verdicts now.
+→ Bash: expmon verdict 196054 closed "arm A seed 42 (zero-shot, decides nothing): control ft_P_s42 read with the question as slots (QC=1, MNT=512, PX=1003520), COMPLETED 0:0 1:10:23 homer-010; health OK: 3/3 sets n 1,500, judge on all, 0 unparseabl…
+  ↳ verdict recorded: 196054 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon verdict 196094 closed "probe R trial (plumbing, 5 questions per house set, decides nothing): ran end to end, FAILED 3:0 3:46 homer-010 = exit 3 by design (health bar); 0 empty generations; plain-text control exact documents 1.0, text…
+  ↳ verdict recorded: 196094 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon verdict 196096 closed "gate 1 smoke of arm Q (plumbing, decides nothing): ft_qc.sbatch 42 8 20 = 20 steps x 64 = 1,280 rows (0.046 epoch), COMPLETED 0:0 39:31 homer-008, 0 Error 802; config check 5 differences 0 unexpected (allow-lis…
+  ↳ verdict recorded: 196096 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon probe 196054 docs_qc=0.455 docs_ctl=0.650 docs_diff=-0.195 docs_lo=-0.219 docs_hi=-0.171 photos_qc=0.562 photos_diff=-0.124 text_qc=0.563 text_diff=-0.155 slot_growth_docs_pct=0.61 n=1500 && expmon probe 196055 docs_qc=0.439 docs_ctl…
+  ↳ probe recorded: 196054 (docs_qc=0.455 docs_ctl=0.650 docs_diff=-0.195 docs_lo=-0.219 docs_hi=-0.171 photos_qc=0.562 photos_diff=-0.124 text_qc=0.563 text_diff=-0.155 slot_growth_docs_pct=0.61 n=1500)  (+2 lines)
+Verdicts and grid metrics recorded. Now the owner checkpoint: checking budget used before writing the question.
+→ Bash: timeout 100 expmon campaign report --section leaves 2>&1 | head -60; sacct -j 195860,195861,195933,195934,195935,196053,196054,196055,196094,196095,196096 -X -o JobID,Elapsed,AllocTRES%60 -P | awk -F'|' 'NR>1{print}'
+  ↳ **Settled** (+21 lines)
+Budget used so far: about 3.9 of 40 GPU-hours. Reading the deliverable doc before rewriting it.
+→ Bash: cat docs/question_compression.md; ls campaign_qmem/
+  ↳ # The question as `<MEM>` slots — campaign qmem (+66 lines)
+→ Bash: cat campaign_qmem/VERIFY.md | head -40; echo ----; head -30 campaign_qmem/CODEREVIEW.md; echo ----; cat campaign_qmem/DECISIONS.md | head -30
+  ↳ # VERIFY — campaign qmem — 2026-12-10_2032   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+57 lines)
+→ Bash: ls expQ/qcomp/ctl_P_s42/eval/ expQ/qcomp/ctl_P_s43/eval/ 2>&1 | grep -i slotcheck; ls expQ/rebuild/ft_P_s42/; f=$(ls -d expQ/rebuild/ft_P_s42/checkpoint-*/trainer_state.json 2>/dev/null | tail -1); echo $f; python3 -c " ⏎ import json,sys ⏎ …
+  ↳ mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json (+10 lines)
+→ Bash: cat scripts/qmem/eval_qc.sbatch; grep -n "TOPK\|CML\|CHUNK" eval_mm_4b.sh | head -20
+  ↳ #!/bin/bash (+82 lines)
+The zero-shot launcher reads the three house sets only, as the law's arm-A row defines; the mixed set is read at the decision gate. Writing the owner checkpoint now.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md (file state is current in your context — no need to Read it back)
+Now rewriting the deliverable doc with the zero-shot, readback and smoke tables.
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon handoff tell "qmem zero-shot: the cap-512 controls ft_P_s42/s43 read with the question as <MEM> slots (QC=1, no training) lose 19.5 / 20.7 pt on documents (.455/.439 vs .650/.646, n 1,500 paired), photos -12.4/-12.5, text -15.5/-17.0…
+  ↳ news n63b657 posted by pisco:qmem: qmem zero-shot: the cap-512 controls ft_P_s42/s43 read with the question as <MEM> slots (QC=1, no training) lose 19.5 / 20.7 pt on documents (.455/.439 vs .650/.646, (+1 lines)
+Posted for the sibling campaign. Adding the two new symptoms to the known-issues table.
+→ Bash: cat >> campaign_qmem/known_issues.md <<'EOF' ⏎ | probe R exits 3 (health FAIL) because the plain-text control copies only 65/100 photo questions (196095, 2026-12-10; trial 196094 3/5) | a limit of the CONTROL prompt, not of the slots: every…
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs)
+→ Bash: grep -c '<tr' display_qmem.html; git status --short campaign_qmem scripts/qmem docs/question_compression.md
+  ↳ 12 (+5 lines)
+Display page has its 12 rows. Rewriting STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note "qmem wake 2026-12-10 22:32 ⏎   - did: verdicts on arm A s42/s43 (196054/196055), probe R (196094/196095), gate-1 smoke (196096); rewrote docs/question_compression.md; owner checkpoint BLOCKED.md written (arm Q seed 42, rec. A, …
+  ↳ expmon note: 107 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+Nothing is running now. The campaign is waiting for your go-ahead to train.
+
+## What the finished jobs showed
+- **Zero-shot cost (today's models, no training):** I re-read the two existing control models with the question turned into slots (compressed `<MEM>` vectors) instead of plain text. Judge accuracy on documents dropped by about 20 points. All three sets have 1,500 questions, each compared with the same question read the normal way.
+
+  | seed | set | question as slots ↑ | plain question ↑ | difference (95% interval) |
+  |---|---|---|---|---|
+  | 42 | documents | .455 | .650 | −19.5 pt (−21.9 to −17.1) |
+  | 43 | documents | .439 | .646 | −20.7 pt (−23.1 to −18.5) |
+  | 42 / 43 | photos | .562 / .555 | .686 / .679 | −12.4 / −12.5 pt |
+  | 42 / 43 | text | .563 / .549 | .718 / .719 | −15.5 / −17.0 pt |
+
+- **Readback test (can the model rewrite its question from its own slots?):** at 8 tokens per slot, a question becomes 2 slots and 98.8% of its words come back. Every number comes back too. 4 tokens per slot does no better (99.3%). At 16 and 32 tokens per slot, words and numbers are lost (87% and 74% of words). So the question does survive at 8 tokens per slot. An untrained model just doesn't use it to answer.
+  - This job reported a health failure, but the problem is in my comparison prompt, not in the slots. For one photo source (realworldqa), every question ends with "answer with one word". Shown in plain text, the model answered instead of repeating the question. On documents and text the comparison prompt copied 100% of questions.
+- **20-step training test (1,280 rows):** it ran cleanly: no errors, no NaN, and the config check found nothing unexpected. Its loss started well above the control's on the same rows (.81 vs .52). The gap shrank to .21 within those few steps. That fits a model learning to read question slots.
+
+## What I recorded
+- Verdicts on all five jobs.
+- The results tables in `docs/question_compression.md`.
+- Two new entries in `campaign_qmem/known_issues.md`.
+- A refreshed results page, a ledger note, and the zero-shot result posted for the sibling long-document campaign.
+- 3.9 of the 40 budgeted GPU-hours used; 11 of the 30 allowed jobs.
+
+## Your decision
+`campaign_qmem/BLOCKED.md` asks whether to train the question-as-slots model, seed 42, at 8 tokens per slot. This full finetune is the only way to answer your question. My recommendation is yes:
+- About 13 GPU-hours now, including its evaluations.
+- Seed 43 then follows under the campaign rules, about 26 GPU-hours for both seeds, within the 40 budgeted.
+
+Answer it through the campaign's question queue.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "All pre-training evidence is in; owner checkpoint written. Zero-shot (controls read with the question as slots, no training): documents -19.5 pt [-21.9,-17.1] (s42) and -20.7 pt [-23.1,-18.5] (s43), n 1…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.7037 turns=40 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "All pre-training evidence is in; owner checkpoint written. Zero-shot (controls read with the question as slots, no training): documents -19.5 pt [-21.9,-17.1] (s42) and -20.7 pt [-23.1,-18.5] (s43), n 1,500 paired; photos -12.4/-12.5, text -15.5/-17.0; health OK. Probe R: start model rebuilds the question from 2 slots at rate 8 (documents word recall .988, numbers 1.00; rate 4 .993; 16 .869; 32 .7…", "launched": [], "verdicts": [{"jobid": "196054", "verdict": "closed", "note": "arm A s42 zero-shot: documents .455 vs .650 = -19.5 pt [-21.9,-17.1], health OK"}, {"jobid": "196055", "verdict": "closed", "note": "arm A s43 zero-shot: documents .439 vs .646 = -20.7 pt [-23.1,-18.5], health OK"}, {"jobid": "196094", "verdict": "closed", "note": "probe R trial, plumbing; plain-control limit on photos"}, {"jobid": "196095", "verdict": "closed", "note": "probe R: word recall .993/.988/.869/.740 at rates 4/8/16/32; health bar missed by the control prompt on realworldqa only"}, {"jobid": "196096", "verdict": "closed", "note": "gate-1 smoke plumbing OK; loss above control (.809/.724 vs .515/.519), gap shrinking"}], "blocked": "Owner checkpoint (law): release arm Q seed 42 full compress-query finetune at rate 8, ~13 GPU-h now (~26 with seed 43, inside the 40). Recommendation A (yes).", "gripes": []}
+== final:
+{"next":"waiting-owner","summary":"All pre-training evidence is in; owner checkpoint written. Zero-shot (controls read with the question as slots, no training): documents -19.5 pt [-21.9,-17.1] (s42) and -20.7 pt [-23.1,-18.5] (s43), n 1,500 paired; photos -12.4/-12.5, text -15.5/-17.0; health OK. Probe R: start model rebuilds the question from 2 slots at rate 8 (documents word recall .988, numbers 1.00; rate 4 .993; 16 .869; 32 .740); health bar missed only by the plain-text control on realworldqa (the question's own answer line is obeyed). Gate-1 smoke: clean (config 0 unexpected, no NaN, compress_query true), loss .809/.724 vs control .515/.519, gap shrinking. Verdicts recorded on 196054/196055/196094/196095/196096; docs/question_compression.md rewritten; known_issues +2 rows; display refreshed; longread told. BLOCKED.md asks to release arm Q seed 42 (rec. A, ~13 GPU-h now, ~26 both seeds; 3.9 of 40 used).","launched":[],"verdicts":[{"jobid":"196054","verdict":"closed","note":"arm A s42 zero-shot: documents .455 vs .650 = -19.5 pt [-21.9,-17.1], health OK"},{"jobid":"196055","verdict":"closed","note":"arm A s43 zero-shot: documents .439 vs .646 = -20.7 pt [-23.1,-18.5], health OK"},{"jobid":"196094","verdict":"closed","note":"probe R trial, plumbing; plain-control limit on photos"},{"jobid":"196095","verdict":"closed","note":"probe R: word recall .993/.988/.869/.740 at rates 4/8/16/32; health bar missed by the control prompt on realworldqa only"},{"jobid":"196096","verdict":"closed","note":"gate-1 smoke plumbing OK; loss above control (.809/.724 vs .515/.519), gap shrinking"}],"blocked":"Owner checkpoint (law): release arm Q seed 42 full compress-query finetune at rate 8, ~13 GPU-h now (~26 with seed 43, inside the 40). Recommendation A (yes).","gripes":[]}
+== rc=0 secs=420
+== verify: 7/10
+== codereview: none
