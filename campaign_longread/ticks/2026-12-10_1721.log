@@ -1,0 +1,113 @@
+== campaign longread wake 2026-12-10_1721  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796890862 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=2.3 idle_h=11.4 min_util=- alert=0 unpushed=0 cron=8 daemon=1 disk_gb=4726 sig=3f0317b9 same=23 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session d42fd9dd-fa25-402d-b680-3cfce8eb1b67  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-10_1721   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+141 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; ls -la; echo ----; cat CAMPAIGN.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat STATE.md; echo ------; cat known_issues.md; echo -----; cat BLOCKED.md; echo ----GATE; cat GATE; echo ---REQUEST; cat REQUEST
+  ↳ <persisted-output> (+31 lines)
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/d42fd9dd-fa25-402d-b680-3cfce8eb1b67/tool-results/bxvhxqp26.txt
+  ↳ 1	total 117 (+174 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/d42fd9dd-fa25-402d-b680-3cfce8eb1b67/tool-results/bi3sg21rh.txt
+  ↳ 1	# STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append) (+232 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>&1 | tail -60
+  ↳ == experiment ledger: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md == (+53 lines)
+Executing the owner's yes: relaunching the three answer-cap-512 evals and starting the first long-input finetune. Checking node health first.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for n in 010 011 012 013 014 015 016 017 018 019 020; do printf "homer-$n "; scontrol show node homer-$n 2>/dev/null | grep -oE "(BootTime|State)=[^ ]+" | tr '\n' ' '; echo; done; sinfo -p gpu-be -o "%…
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -E '"(195767|195768|195769|195760|195790)"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d.get('jobid'), json.dumps({k:d[k] for k in d if …
+  ↳ homer-010 State=MIXED BootTime=2026-12-07T18:18:01  (+26 lines)
+  ↳ 195760 {"launcher": "scripts/longdoc/eval_seq.sbatch", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model", "pisco", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500 (+31 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -30 scripts/longdoc/eval_seq.sbatch; echo ----; head -40 scripts/longread/ft_long.sbatch; echo ----; ls -la expQ/longread/ctl_P_s42/ expQ/longread/ctl_P_s42/* | head; ls expQ/base_qwen35_4b/eval/ …
+  ↳ #!/bin/bash (+89 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/longread/ctl_P_s42/eval expQ/longread/ctl_P_s43/eval 2>&1 | head; ls -la expQ/base_qwen35_4b/eval | grep -E "mnt512" | grep -vE "longdoc_(mixed|needle|closed)" ; sed -n 1,60p scripts/longdo…
+  ↳ expQ/longread/ctl_P_s42/eval: (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_mnt.sbatch ft_mm…
+  ↳ 3bc52a92  eval_mm_4b.sh (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread ⏎ expmon launch --dry-run --force --exp longread --stage C -p gpu-be --exclude='homer-[005-009],homer-…
+  ↳ launch: '--output=/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_%j.out' is not an expmon flag, and a flag cannot be the script path. (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread ⏎ expmon launch --dry-run --force --exp longread --stage C -p gpu-be --exclude='homer-[005-009],homer-…
+  ↳ launch: WARNING — '--env' after the script path went to eval_seq.sbatch, NOT to expmon. (+5 lines)
+Dry-running the launch lines (fixed a flag-order slip); the real submissions come next.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread ⏎ for S in 42 43; do expmon launch --dry-run --force --exp longread --stage C -p gpu-be --exclude='hom…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 -c 4 --mem 16G --time 18:30:00 --output=/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_seq_%j.out -- (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread wake 17:21 intent: owner REQUEST 17:11 ('yes to all!!' = option A of BLOCKED.md q1/q2/q3): (1) arm C 4th launch of the 3 cap-512 cells exactly as 195767/195768/195769 (eval_seq.sb…
+  ↳ expmon note: 153 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread ⏎ squeue -u hdejean -h -o "%i %j %T" ;  ⏎ for S in 42 43; do expmon launch --force --exp longread --st…
+  ↳ 195708 expmon-pisco RUNNING (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -u hdejean -h -o "%i %j %T %N %R"; expmon launch --exp longread --stage T -p gpu -C gpu_a100 --exclude='homer-[011-014],homer-017,homer-019' -c 8 --mem 66G --time 20:00:00 scripts/longread/ft_lo…
+  ↳ 195708 expmon-pisco RUNNING homer-020 homer-020 (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195853 195854 195855; do echo "== $j"; grep -nE "802|CUDA|cuda|Error|error|set 1|\[[0-9]+/" expQ/longread/eval_seq_$j.out | head -8; wc -l < expQ/longread/eval_seq_$j.out; done; squeue -j 1958…
+  ↳ == 195853 (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longdoc/eval_mnt.sbatch | head -60; grep -n "194768" EXPERIMENTS.md | head -5
+  ↳ #!/bin/bash (+27 lines)
+All four approved jobs are running (three evals on one node, the finetune on another). Now checking where the uncompressed-decoder re-run check would write, so it can't overwrite a recorded file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "OUT|base_qwen35|outdir|EVAL_DIR|eval/|overwrite|exist" eval_mm_4b.sh | head -30
+  ↳ 13:# Results -> <ckpt parent>/eval/mm_docqa_<MODE>[_r<RATE>].json  (base mode: expQ/base_qwen35_4b/eval/); judge-scored (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 20,35p eval_mm_4b.sh
+  ↳ CKPT=${1:?model dir} (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon lineage 192287 2>&1 | head -30; grep '"192287"' .expmon/runs.jsonl | head -2; sacct -j 192287 -X -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n; grep -n "limit" scripts/eval_mm_docqa.py | he…
+  ↳ lineage of 192287: (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/longdoc/e_r42/model | head -3; ls expQ/base_qwen35_4b/eval/ | grep -E "pages_1500_p10" ; python3 -c " ⏎ import json;d=json.load(open('expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px1003520_…
+  ↳ lrwxrwxrwx 1 hdejean hdejean 61 Nov 18 16:35 expQ/longdoc/e_r42/model -> /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/model (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --dry-run --exp longread --stage C_rerun -p gpu-be --exclude='homer-[005-009],homer-[011-014],homer-017,homer-019' -c 4 --mem 16G --time 4:10:00 --env MNT=512 --env PX=1003520 --env TOPK=…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 -c 4 --mem 16G --time 4:10:00 --output=/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_mnt_%j.out --e (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json;d=json.load(open('expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json'));print(len(d['records']), d['summary'].get('n'), {k:d['s…
+  ↳ 1407 1407 {'em': 0.19047619047619047, 'em/longdocurl_p10': 0.19047619047619047, 'f1': 0.35327574724123406, 'f1/longdocurl_p10': 0.35327574724123406, 'anls': 0.22554582098299178, 'anls/longdocurl_p10': (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread intent: arm C re-run check (law: base on longdoc_pages_1500_p10 at MNT=512 must reproduce recorded 192287 on >= 99.5% of answers, i.e. >= 1,400 of 1,407). Copied from expmon linea…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+Now checking the eval logs for the GPU fault seen on the broken nodes.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -u hdejean -h -o "%i %j %T %M %N"; for j in 195853 195854 195855; do echo "== $j"; grep -cE "Error 802|cudaGetDeviceCount" expQ/longread/eval_seq_$j.out; grep -aoE "\[[0-9]+/[0-9]+\][^\r]{0,60}"…
+  ↳ 195856 ft_long.sbatch RUNNING 1:46 homer-018 (+28 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff show 183140 2>&1 | tail -15; expmon handoff help 2>&1 | head -25
+  ↳ detail: (+38 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff claim 183140 2>&1 | tail -1; expmon handoff wait 183140 --until job:195855 "arm C cap-512 cells running since 17:2x on homer-016 (no Error 802): controls 195853 (s42) / 195854 (s43), unc…
+  ↳ hand-off 183140 claimed by pisco:longread (for 6 h; close it with done, or give it back with release) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qcomp/health_q.sbatch; sed -n 1,40p scripts/longdoc/cell_health.py
+  ↳ #!/bin/bash (+72 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 36,62p eval_mm_4b.sh | grep -n "SUF" | head -30; ls expQ/rebuild/ft_P_s42/eval/ | head; ls expQ/qcomp/ft_qd_s42/eval/ | head -20
+  ↳ 2:RAWARG=""; [[ -n "${RAW:-}" ]] && { RAWARG="--raw_policy $RAW"; DML=${DML:-6144}; SUF="${SUF}_raw${RAW}"; }   # env RAW=gold|route1|route2|all: pages fed raw (selective expansion) (+30 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/longread/health.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/longread/health.sbatch (file state is current in your context — no need to Read it back)
+Writing a small health-check wrapper so the nine house-set result files get checked automatically once judged; smoke-testing it first on a finished file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; bash -n scripts/longread/health.sbatch && echo BASH_N_OK; wc -l scripts/longread/health.sbatch; md5sum scripts/longread/health.sbatch | cut -c1-8; ls expQ/qcomp/ft_qd_s42/eval/.done/ | grep "qd_mnt512_…
+  ↳ BASH_N_OK (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread intent: new scripts/longread/health.sbatch (26 lines, md5 2f565900, bash -n OK) = arm C health: waits (WAIT_MIN, default 120) for each file's judge marker <dir>/.done/<file>.<JID>…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=expQ/longread; B=/beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval; P=/beegfs/scratch/user/hdejean/pisco/expQ/longread ⏎ F=(); for S in 42 43; do J=$([[ $S == 42 ]] && echo 195853 || echo 1…
+  ↳ PreToolUse:Bash hook error: campaign guard: the guard cannot see which command `$J:$D/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json` runs: write the command name plainly. Do not look for anoth
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --dry-run --exp longread --stage C_health -p gpu-be --gres=gpu:0 --exclude='homer-[005-009]' -c 1 --mem 4G --time 2:30:00 --dependency afterok:195858,afterany:195855 scripts/longread/heal…
+  ↳ would submit: sbatch -p gpu-be --gres=gpu:0 --exclude=homer-[005-009] -c 1 --mem 4G --time 2:30:00 --dependency afterok:195858,afterany:195855 scripts/longread/health.sbatch 195853:/beegfs/scratch/use (+12 lines)
+Smoke passed (matches the sibling campaign's own numbers exactly). Launching the real health check on the nine house-set files.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp longread --stage C_health -p gpu-be --gres=gpu:0 --exclude='homer-[005-009]' -c 1 --mem 4G --time 2:30:00 --dependency afterok:195858,afterany:195855 scripts/longread/health.sbatch …
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/195859/   (unless the script sets a named run dir) (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -aE "CONFIG CHECK|ALLOWED|UNEXPECTED|unexpected|node |FACTORS|Error|error" expQ/longread/ft_195856.out | head -15; grep -aoE "[0-9]+/437 \[[0-9:]+" expQ/longread/ft_195856.out | tail -1; for j in …
+  ↳ Exit code 1 (+15 lines)
+Finetune started cleanly (config check: only the 3 allowed differences). All evals use the GPU, no node fault. Now the bookkeeping.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "output flag" 2>&1 | head -8; echo ---; expmon gripe --open --search "guard array" 2>&1 | head -8; echo ---; expmon gripe --open --search "cannot see" 2>&1 | head -8; echo …
+  ↳ == 13 open report(s) matching 'output flag', every machine, newest first == (+25 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 9057ce33 "longread 2026-12-10 17:2x: same for '--output=' / '--error=' (needed because a reused launcher's #SBATCH --output points into a stood-down campaign's dir): refused as 'not…
+  ↳ logged as a +1 of 9057ce33 (entry f933c205) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for j in 195853 195854 195855; do expmon note -j $j "started 17:2x on homer-016 (booted 12-07): 4th launch per owner REQUEST 17:11; model loaded, 0 'Error 802' lines, GPU in use (20-22 GB s42/s43, 11 G…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat >> known_issues.md <<'EOF' ⏎ | a re-run check of the UNCOMPRESSED decoder (`base` mode) would write the same file name as the recorded file it must be compared with (`eval_mm_4b.s…
+  ↳ | a re-run check of the UNCOMPRESSED decoder (`base` mode) would write the same  (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40; cat campaign_longread/CODEREVIEW.md | head -20
+  ↳ **Settled** (+26 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Wrapping up: state file rewritten; now removing the answered request/question files and setting the next wake.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; rm REQUEST BLOCKED.md && printf 'wake-when job:195857,195859 max 4h\nfull\n' > NEXT; cat NEXT; ls; cd ..; expmon note --did "owner REQUEST 17:11 executed (yes to all three BLOCKED.md …
+  ↳ wake-when job:195857,195859 max 4h (+15 lines)
+→ Bash: squeue -u hdejean -h -o "%i %j %T %M %N %R"
+  ↳ 195856 ft_long.sbatch RUNNING 5:47 homer-018 homer-018 (+7 lines)
+→ StructuredOutput: {"next": "wake-when", "summary": "Owner REQUEST 17:11 (\"yes to all!!\") executed. The three answer-cap-512 evals (two control finetunes and the uncompressed decoder, house sets first, then 10-page and 40-page sets for the controls) were re…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.1902 turns=48 is_error=False denials=1
+== declared: {"next": "wake-when", "summary": "Owner REQUEST 17:11 (\"yes to all!!\") executed. The three answer-cap-512 evals (two control finetunes and the uncompressed decoder, house sets first, then 10-page and 40-page sets for the controls) were relaunched a 4th time: 195853 / 195854 / 195855, all on homer-016, a node booted 2026-12-07. CUDA came up and the GPUs are in use (no Error 802). The first long-input finetune (arm T, seed 42) start…", "launched": ["195853 arm C control s42 cap-512 evals (owner REQUEST)", "195854 arm C control s43 cap-512 evals (owner REQUEST)", "195855 arm C uncompressed house evals cap 512 (owner REQUEST)", "195856 arm T seed 42 long-input finetune (owner REQUEST)", "195857 arm C uncompressed re-run check on p10, LIMIT 1407", "195858 health wrapper smoke (closed, PASS)", "195859 health of the 9 house files (pending on 195855)"], "verdicts": [{"jobid": "195858", "verdict": "closed", "note": "health wrapper smoke PASS: 1,500 rows judged, 0 unparseable, 0 at cap, slots 662,293 = qcomp health_195797"}], "gripes": ["+1 on 9057ce33: expmon launch refuses --output/--error unless they come after a literal '--'", "+1 on 82fcf942: the guard refused launcher args built in a zsh array, calling them 'which command runs'"], "wake_when": "job:195857,195859 max 4h"}
+== final:
+{"next":"wake-when","summary":"Owner REQUEST 17:11 (\"yes to all!!\") executed. The three answer-cap-512 evals (two control finetunes and the uncompressed decoder, house sets first, then 10-page and 40-page sets for the controls) were relaunched a 4th time: 195853 / 195854 / 195855, all on homer-016, a node booted 2026-12-07. CUDA came up and the GPUs are in use (no Error 802). The first long-input finetune (arm T, seed 42) started as 195856 on homer-018. Its in-job config check found the 3 allowed differences and 0 unexpected. 437 steps = 28,000 rows = 1 epoch, ending around 2026-12-11 09:30. Also launched, inside the law: the uncompressed re-run check 195857 on all 1,407 rows of the 10-page set. It uses LIMIT 1407 so it writes its own file and never overwrites the recorded file 192287. New scripts/longread/health.sbatch (26 lines): its smoke 195858 passed, and 195859 runs it on the 9 house-set files once they are judged. REQUEST and BLOCKED.md deleted. Hand-off 183140 from the sibling campaign qcomp (it needs those 9 house files at cap 512) is claimed and held; I close it after health passes. Cells used: 24 of 30, which is tight for seed 43 plus the reported rows. STATE.md, known_issues.md (3 new rows) and the ledger are updated.","launched":["195853 arm C control s42 cap-512 evals (owner REQUEST)","195854 arm C control s43 cap-512 evals (owner REQUEST)","195855 arm C uncompressed house evals cap 512 (owner REQUEST)","195856 arm T seed 42 long-input finetune (owner REQUEST)","195857 arm C uncompressed re-run check on p10, LIMIT 1407","195858 health wrapper smoke (closed, PASS)","195859 health of the 9 house files (pending on 195855)"],"verdicts":[{"jobid":"195858","verdict":"closed","note":"health wrapper smoke PASS: 1,500 rows judged, 0 unparseable, 0 at cap, slots 662,293 = qcomp health_195797"}],"gripes":["+1 on 9057ce33: expmon launch refuses --output/--error unless they come after a literal '--'","+1 on 82fcf942: the guard refused launcher args built in a zsh array, calling them 'which command runs'"],"wake_when":"job:195857,195859 max 4h"}
+== rc=0 secs=538
+== verify: 13/16
+== codereview: 0/0

@@ -1,0 +1,25 @@
+== code review 2026-12-10_1721  model=claude-sonnet-5-5  files=6 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+== session b2b87b0d-4c83-470e-ac97-c18f238b4d32  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign longread -- 2026-12-10_1721 (+293 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 595	            clean_text=None,   # the callers pass clean_text(query) already; vision tokens are escaped inside (+139 lines)
+→ Grep: {"pattern": "QDARG|QDF|QCR|\\$\\{SUF\\}|SUF=", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 33:SUF=""; RATEARG=""; [[ -n "$RATE" ]] && { SUF="_r${RATE}"; RATEARG="--image_compr_rate $RATE"; } (+27 lines)
+→ Grep: {"pattern": "\"--raw_policy\"|\"--dense_rate\"|\"--answer_style\"|\"--num_samples\"|\"--mem_keep_frac\"", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-A": 2}
+  ↳ 596:    ap.add_argument("--mem_keep_frac", type=float, default=None, (+17 lines)
+→ Grep: {"pattern": "def segments_to_chunks", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py", "output_mode": "content", "-A": 60}
+  ↳ 160:def segments_to_chunks( (+60 lines)
+→ Glob: {"pattern": "scripts/longdoc/cell_health.py", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "\\.done|\\.judge", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 68:# Markers $RUN_DIR/eval/.done/<json name>.<SLURM_JOB_ID>.{gen,judge}, written after each step succeeds; the job id (+4 lines)
+→ Grep: {"pattern": "add_argument|def main|sys.exit|rc|--cap", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/cell_health.py", "output_mode": "content"}
+  ↳ 6:judge per source bucket. Compare `mems_used` with the audit (expQ/longdoc/audit_191516/rows.jsonl) by hand. (+6 lines)
+→ StructuredOutput: {"summary": "The wake added a CPU-only health-check launcher (`health.sbatch`). Separately, someone else added a `compress_query` option that turns the question into its own `<MEM>` slots, in the collator, the eval script, the eval launcher…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1985 turns=10 is_error=False denials=0
+== declared: {"summary": "The wake added a CPU-only health-check launcher (`health.sbatch`). Separately, someone else added a `compress_query` option that turns the question into its own `<MEM>` slots, in the collator, the eval script, the eval launcher and the factors map. I traced the option through training and eval and found no bug.", "findings": []}
+== final:
+{"summary":"The wake added a CPU-only health-check launcher (`health.sbatch`). Separately, someone else added a `compress_query` option that turns the question into its own `<MEM>` slots, in the collator, the eval script, the eval launcher and the factors map. I traced the option through training and eval and found no bug.","findings":[]}
+== rc=0
