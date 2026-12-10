@@ -545,6 +545,8 @@ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator):
         pad_to_multiple_of: Optional[int] = 64,
         teacher_inputs: bool = False,
         teacher_max_length: int = 4096,
+        compress_query: bool = False,
+        query_compr_rate: Optional[int] = None,
         **kwargs,
     ):
         super().__init__(
@@ -557,6 +559,15 @@ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator):
         )
         if image_processor is None:
             raise ValueError("MultimodalFineTuningCollator needs image_processor= (model.image_processor)")
+        # compress_query (owner 2026-12-10): the question becomes <MEM> slots of its own, compressed WITHOUT the
+        # documents (and the documents without the question, unlike query_dependent / OSCAR); the template and the
+        # system prompt (the answer instruction) stay plain text. Off = the old batches, token for token.
+        if compress_query and self.query_dependent:
+            raise ValueError("compress_query keeps the documents' slots question-free: not with query_dependent")
+        if query_compr_rate is not None and not compress_query:
+            raise ValueError("query_compr_rate is only read with compress_query=True")
+        self.compress_query = compress_query
+        self.query_compr_rate = query_compr_rate
         self.image_processor = image_processor
         self.vision_ids = get_vision_token_ids(compressor_tokenizer)
         self.image_compr_rate = image_compr_rate
@@ -567,6 +578,23 @@ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator):
             # the decoder tokenizer must know the vision tokens (it does for a VLM backbone)
             self.decoder_vision_ids = get_vision_token_ids(decoder_tokenizer)
             print("Teacher (uncompressed) inputs enabled; teacher max length", teacher_max_length)
+
+    def query_chunks(self, query: str):
+        """compress_query: the (already cleaned) question as ONE text chunk of its own, at query_compr_rate or
+        compr_rate (n = len // rate + 1, the usual rule), cut at compressor_max_length. Returns (MMChunkBatch, the
+        "<MEM>" * n string that replaces the question in the decoder prompt). Callers append it AFTER the documents'
+        chunks: the prompt names the documents ("Background:") before the question, and chunk order == <MEM> order.
+        Training (torch_call) and the eval (scripts/eval_mm_docqa.py) both call this, so they build the same prompt."""
+        b = segments_to_chunks(
+            [("text", query)],
+            compressor_tokenizer=self.compressor_tokenizer,
+            image_processor=self.image_processor,
+            compr_rate=self.query_compr_rate or self.compr_rate,
+            text_chunker=lambda ids: [ids[: self.compressor_max_length]],
+            vision_ids=self.vision_ids,
+            clean_text=None,   # the callers pass clean_text(query) already; vision tokens are escaped inside
+        )
+        return b, self.decoder_tokenizer.mem_token * b.total_mems
 
     def _text_chunker(self, ids: List[int]) -> List[List[int]]:
         if self.chunk_docs:
@@ -644,10 +672,14 @@ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator):
 
         for i, docs in enumerate(documents):
             example_batch, doc_text, teacher_text = self.example_chunks(docs, doc_images[i], queries[i])
+            question = queries[i]
+            if self.compress_query:   # question slots after the documents' (prompt order); the teacher keeps it raw
+                q_batch, question = self.query_chunks(queries[i])
+                example_batch.extend(q_batch)
             batches.append(example_batch)
 
             prompt, prefix_length = self.compute_prompt_and_prefix_length(
-                doc_text, queries[i], labels_txt[i], system_prompt=sys_prompts[i]
+                doc_text, question, labels_txt[i], system_prompt=sys_prompts[i]
             )
             decoder_texts.append(prompt)
             prefix_lengths.append(prefix_length)

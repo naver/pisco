@@ -29,7 +29,8 @@ KIND = {"pt_mm_4b.sh": "pt_mm", "ft_mm_4b.sh": "ft_mm", "eval_mm_4b.sh": "eval_m
 ENV_FACTORS = {
     "ft_mm_4b.sh": {"FT_DATA": "ft_data"},
     "eval_mm_4b.sh": {"TOPK": "topk", "PX": "max_pixels", "NSAMP": "samples_per_q", "MERGE": "merged",
-                      "MNT": "max_new_tokens", "QD": "query_dependent"},
+                      "MNT": "max_new_tokens", "QD": "query_dependent", "QC": "compress_query",
+                      "QCR": "query_compr_rate"},
 }
 
 

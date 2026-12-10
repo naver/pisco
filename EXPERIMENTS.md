@@ -1983,3 +1983,7 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
   - did: owner REQUEST 17:11 executed (yes to all three BLOCKED.md questions): arm C cap-512 cells relaunched (195853 s42 / 195854 s43 controls, 195855 uncompressed) on homer-016, CUDA up, GPU in use; arm T seed 42 full long-input finetune 195856 on homer-018, config check 3 allowed diffs / 0 unexpected; re-run check 195857 (LIMIT 1407 so recorded 192287 is never overwritten); new health.sbatch, smoke 195858 PASS, health of the 9 house files 195859 chained; REQUEST + BLOCKED.md deleted
   - saw: rebooted nodes 011/013/014/017/019 still idle; cells 24 of 30 used (tight for s43 + reported rows)
   - next: wake-when job:195857,195859: health of 9 house files, close qcomp hand-off 183140, re-run check vs 192287; checkpoint-100 copy of arm T before step 300 (~04:20)
+- 2026-12-10 17:35 code: MultimodalFineTuningCollator(compress_query=True[, query_compr_rate=N]) — the question as <MEM>s of its own, compressed without the documents (owner 2026-12-10: question-independent document slots)
+  - did: query_chunks shared by torch_call and scripts/eval_mm_docqa.py --compress_query; eval_mm_4b.sh env QC=1 [QCR=N]
+  - saw: 67/67 CPU tests pass (job 195861) incl. off = old batch tensor for tensor; launcher stub test byte-identical by default
+  - next: campaign qmem (drafting)

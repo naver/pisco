@@ -81,13 +81,14 @@ def _build_chat_prompt(tokenizer, *, background: str, question: str, system: str
 
 
 def make_collator(model: PISCO, *, topk: int, compressor_max_length: int, image_compr_rate, query_dependent: bool, chunk_docs: bool = False,
-                  compr_rate=None):
+                  compr_rate=None, compress_query: bool = False, query_compr_rate=None):
     """The finetuning collator, used here only for example_chunks (chunking / truncation / cleaning)."""
     return MultimodalFineTuningCollator(
         compressor_tokenizer=model.compressor_tokenizer, decoder_tokenizer=model.decoder_tokenizer,
         compr_rate=compr_rate or model.compr_rate, compressor_max_length=compressor_max_length,
         image_processor=model.image_processor, image_compr_rate=image_compr_rate,
         topk_docs=topk, query_dependent=query_dependent, pad_to_multiple_of=None, chunk_docs=chunk_docs,
+        compress_query=compress_query, query_compr_rate=query_compr_rate,
     )
 
 TIMINGS = defaultdict(list)
@@ -272,7 +273,11 @@ def gen_pisco(model: PISCO, coll: MultimodalFineTuningCollator, row, *, device, 
     imgs = [] if text_only else list(row.get("doc_images") or [])
     query = coll.clean_text(row["query"])
     batch, background, _ = coll.example_chunks(docs, imgs, query)
-    prompt = _build_chat_prompt(dtok, background=background, question=query, system=system)
+    question = query
+    if coll.compress_query:   # the question as <MEM>s of its own, after the documents' (as in training)
+        q_batch, question = coll.query_chunks(query)
+        batch.extend(q_batch)
+    prompt = _build_chat_prompt(dtok, background=background, question=question, system=system)
     dec = dtok(prompt, return_tensors="pt", add_special_tokens=False, padding=False)
     total = batch.total_mems
     got = _count_mem_tokens(dec["input_ids"], dtok.mem_token_id)
@@ -575,6 +580,10 @@ def main():
     ap.add_argument("--image_max_pixels", type=int, default=None,
                     help="pixel budget per page; default: the checkpoint's own (base mode: Qwen3.5 default)")
     ap.add_argument("--query_dependent", action="store_true", help="OSCAR checkpoint: query prefix on the compressor side")
+    ap.add_argument("--compress_query", action="store_true",
+                    help="pisco mode: the question becomes <MEM>s of its own, compressed without the documents (checkpoints "
+                         "finetuned with collator_kwargs.compress_query=true); the template / system prompt stay plain")
+    ap.add_argument("--query_compr_rate", type=int, default=None, help="with --compress_query: tokens per question slot (default: compr_rate)")
     ap.add_argument("--image_min_pixels", type=int, default=None,
                     help="lower bound of the pixel budget (default: the checkpoint's / processor's, 65536); needed when "
                          "--image_max_pixels is set below it, e.g. the equal-token low-resolution baseline")
@@ -621,6 +630,12 @@ def main():
     ap.add_argument("--cut_at_user", action="store_true",
                     help="rescore: truncate predictions at a hallucinated next turn ('\\nuser\\n'), for files generated before <|im_end|> was a stop token")
     args = ap.parse_args()
+    if args.compress_query and (args.mode not in ("pisco", "pisco_text") or args.query_dependent or args.raw_policy != "none" or args.dense_rate
+                                or args.mem_keep_frac is not None or args.answer_style != "brief" or args.num_samples):
+        ap.error("--compress_query: pisco / pisco_text modes only, without --query_dependent / --raw_policy / --dense_rate / "
+                 "--mem_keep_frac / --answer_style expand / --num_samples (those paths build the question raw)")
+    if args.query_compr_rate is not None and not args.compress_query:
+        ap.error("--query_compr_rate is only read with --compress_query")
     global COMPRESS_SLICE
     COMPRESS_SLICE = args.compress_slice
 
@@ -674,7 +689,8 @@ def main():
         assert model.image_processor is not None, "checkpoint has no image processor"
         args.image_max_pixels = int(model.config.image_max_pixels)
         coll = make_collator(model, topk=args.topk_docs, compressor_max_length=args.compressor_max_length,
-                             image_compr_rate=args.image_compr_rate, query_dependent=args.query_dependent, chunk_docs=args.chunk_docs)
+                             image_compr_rate=args.image_compr_rate, query_dependent=args.query_dependent, chunk_docs=args.chunk_docs,
+                             compress_query=args.compress_query, query_compr_rate=args.query_compr_rate)
         dense_coll = make_collator(model, topk=args.topk_docs, compressor_max_length=args.compressor_max_length, compr_rate=args.dense_rate,
                                    image_compr_rate=args.dense_rate, query_dependent=args.query_dependent, chunk_docs=args.chunk_docs) if args.dense_rate else None
         print(f"[eval] image_max_pixels={args.image_max_pixels} (checkpoint: {not overrides})")
@@ -765,6 +781,7 @@ def main():
                     "topk_docs": args.topk_docs, "image_compr_rate": args.image_compr_rate,
                     "image_max_pixels": args.image_max_pixels, "image_min_pixels": args.image_min_pixels,
                     "query_dependent": args.query_dependent, "raw_policy": args.raw_policy,
+                    **({"compress_query": True, "query_compr_rate": args.query_compr_rate} if args.compress_query else {}),
                     "answer_style": args.answer_style, "gold_only": args.gold_only, "mem_quant": args.mem_quant,
                     "mem_keep_frac": args.mem_keep_frac,
                     "extra_distractors": args.extra_distractors, "rank_scores": args.rank_scores,

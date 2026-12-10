@@ -556,6 +556,62 @@ class TestMultimodalFineTuningCollator(unittest.TestCase):
         with self.assertRaises(AssertionError):
             coll.torch_call([self._row()])
 
+    # compress_query (owner 2026-12-10): the question as slots of its own, documents compressed without it
+    def test_compress_query_off_is_the_old_batch(self):
+        rows = [self._row(), {**self._row(with_images=False), "query": "which one is alpha"}]
+        a = make_ft_collator(topk_docs=3).torch_call(rows)
+        b = make_ft_collator(topk_docs=3, compress_query=False).torch_call(rows)
+        self.assertEqual(set(a), set(b))
+        for k in a:
+            self.assertTrue(torch.equal(a[k], b[k]), k)
+
+    def test_compress_query_slots(self):
+        for rate, n_q in ((None, 3 // 4 + 1), (1, 3 // 1 + 1)):
+            coll = make_ft_collator(topk_docs=3, compress_query=True, query_compr_rate=rate)
+            b = coll.torch_call([self._row()])
+            q_ids = coll.compressor_tokenizer("what is it")["input_ids"]   # the mock numbers words in order of first use
+            n_docs = (6 // 4 + 1) + (6 // 4 + 1) + (8 // 4 + 1)           # as test_mixed_docs
+            self.assertEqual(int((b["decoder_input_ids"] == MEM).sum()), n_docs + n_q)
+            self.assertEqual(int((b["compressor_input_ids"] == MEM).sum()), n_docs + n_q)
+            # the LAST compressor row is the question alone (prompt order: documents, then question)
+            last = b["compressor_input_ids"][-1]
+            last = last[last != PAD].tolist()
+            self.assertEqual(last, q_ids + [MEM] * n_q)
+            # the decoder sees the template ("Question:") but not the question's words
+            dec = coll.decoder_tokenizer.decode(b["decoder_input_ids"][0][b["decoder_input_ids"][0] != PAD])
+            self.assertIn("Question:", dec)
+            self.assertNotIn("what is it", dec)
+            # documents' rows carry no question token (question-free slots)
+            for row in b["compressor_input_ids"][:-1]:
+                self.assertFalse(set(q_ids) & set(row.tolist()))
+            # labels still cover the answer only, at the end
+            lab = b["labels"][0]
+            self.assertTrue(all(lab[i] >= FIRST_WORD for i in (lab != -100).nonzero().flatten().tolist()))
+
+    def test_compress_query_eval_path_matches_training(self):
+        coll = make_ft_collator(topk_docs=3, compress_query=True)
+        row = self._row()
+        batch, doc_text, _ = coll.example_chunks(row["docs"], row["doc_images"], coll.clean_text(row["query"]))
+        q_batch, q_text = coll.query_chunks(coll.clean_text(row["query"]))
+        batch.extend(q_batch)
+        b = coll.torch_call([row])
+        self.assertEqual(batch.total_mems, int((b["decoder_input_ids"] == MEM).sum()))
+        self.assertEqual(q_text, "<MEM>" * q_batch.total_mems)
+
+    def test_compress_query_teacher_keeps_the_question_raw(self):
+        coll = make_ft_collator(topk_docs=3, compress_query=True, teacher_inputs=True)
+        b = coll.torch_call([self._row()])
+        t = b["teacher_input_ids"][0]
+        self.assertIn("what is it", coll.decoder_tokenizer.decode(t[t != PAD]))
+        n = int((b["labels"][0] != -100).sum())
+        self.assertEqual(t[-n:].tolist(), b["labels"][0, -n:].tolist())
+
+    def test_compress_query_bad_options_refused(self):
+        with self.assertRaises(ValueError):
+            make_ft_collator(topk_docs=2, compress_query=True, query_dependent=True)
+        with self.assertRaises(ValueError):
+            make_ft_collator(topk_docs=2, query_compr_rate=2)
+
 
 class TestKDLoss(unittest.TestCase):
     """pisco.model.kd_loss_on_tails: pure-torch distillation term on right-aligned tails."""
