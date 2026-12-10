@@ -1,6 +1,6 @@
 # STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-10 18:51-19:15. Woken by: the end of the re-run check (195857) and the house-file health (195859). Outcome: arm C's house half is done and healthy; re-run check passes; hand-off 183140 to qcomp closed; health of the long-document files chained (195988); new launcher `scripts/longread/eval_multi.sbatch` written for tomorrow's arm-T eval (saves cells). NEXT `wake-when job:195988 max 7h` + `full`.
+Last wake: 2026-12-11 02:21-02:45. Woken by: upstream commits + schedule (nothing failed). Outcome: arm T seed 42's checkpoint-100 saved before the trainer deletes it; arm T seed 42's evaluation chained to start when the training ends (196288, held until the tick commits); `scripts/longread/eval_multi.sbatch` patched per the code review. NEXT `wake-when job:195988,195856 max 10h` + `full`.
 
 ## TL;DR — where this leaves the question
 **Settled**
@@ -8,58 +8,61 @@ Last wake: 2026-12-10 18:51-19:15. Woken by: the end of the re-run check (195857
   - control finetune s42 documents / photos / text .650 / .686 / .718 — job 195853 (sets 1-3);
   - control finetune s43 .646 / .679 / .719 — job 195854 (sets 1-3);
   - uncompressed decoder .824 / .707 / .807 — job 195855, closed.
-  - Cap 32 → 512 moves the controls by ≤ 0.2 pt (documents .649 → .650, .645 → .646; recorded cap-32 files `expQ/rebuild/ft_P_s4{2,3}/eval/`) and the uncompressed decoder's documents by +1.5 pt (.809 → .824). Uncompressed lead on documents: +17.4 / +17.8 pt.
+  - Cap 32 → 512 moves the controls by ≤ 0.2 pt (documents .649 → .650, .645 → .646; recorded cap-32 files `expQ/rebuild/ft_P_s4{2,3}/eval/`) and the uncompressed decoder's documents by +1.5 pt (.809 → .824). Uncompressed lead on documents: +17.4 / +17.8 pt. Descriptive only, no paired test.
 - Re-run check PASS: uncompressed decoder on the 10-page set at cap 512 reproduces recorded 192287 on 1,407 / 1,407 answers (bar ≥ 1,400), judge .6724 both — job 195857, closed. So the recorded uncompressed long files (p10 .672 192287, p40 .659 192267) are the gate's reference.
 - Arm F feasibility: F1 (CPU audit) PASSES on all 3,000 long rows + 200 untouched rows: 0 `<MEM>`-count errors; slots per long row p50 2,395, max 4,843 (1,198 / 2,396 / 4,791 at 10 / 20 / 40 pages); longest decoder prompt 5,134, 0 over 6,144; untouched rows equal 200 / 200; gold-page depth 9.6-10.8% per tenth — job 195788, closed.
 - Δ_drop known-positive control PASSES: arm U's D +.0284 (s42) / +.0334 (s43) recovered, n 1,407; self-pair exactly 0 — job 195792, closed.
-- Health wrapper `scripts/longread/health.sbatch` (2f565900): smoke PASS (195858); its wait-for-marker branch ran for real in 195859 (started 18:22:31, waited for the controls' text markers 18:30:00 / 18:30:31, ended 18:30:34).
+- Health wrapper `scripts/longread/health.sbatch` (2f565900): smoke PASS (195858); wait-for-marker branch ran for real in 195859.
 - Earlier plumbing: long-row build `data/longread_docpages_v1` (195787), launcher config check 3 allowed differences / 0 unexpected (195789), smoke build / audit (195785 / 195786); arm C's first three launches died of node faults (195757-195762, 195767-195769).
-- provisional: F2 (20-step smoke = 1,280 rows = 0.046 epoch) on the real row mix: config check 0 unexpected, peak 60,054 MiB on one A100 80 GB, loss .555 / .522, eval loss .481, no NaN, 130.5 s/step — job 195790. Provisional because the law's "40-page rows first" was not run (owner accepted, REQUEST 2026-12-10 17:11). The full run sees all 1,000 forty-page rows and will settle the memory question.
-- provisional: whether arm T sees the same 64 held-out rows as the control is not shown (split at `pisco/train.py:197` takes no seed). Decides nothing.
+- provisional: F2 (20-step smoke = 1,280 rows = 0.046 epoch) on the real row mix: config check 0 unexpected, peak 60,054 MiB on one A100 80 GB, loss .555 / .522, eval loss .481, no NaN, 130.5 s/step — job 195790. Provisional because the law's "40-page rows first" was not run (owner accepted, REQUEST 2026-12-10 17:11). The full run has now trained 0.55 epoch on the shuffled mix (≈ 550 of the 1,000 forty-page rows) with no OOM.
+- provisional: whether arm T sees the same 64 held-out rows as the control is not shown (split at `pisco/train.py:197` takes no seed). Decides nothing; it also means the held-out eval-loss comparison below is not paired.
 
 **Open, and running**
-- Arm C long-document sets, control s42 — 195853 on homer-016: 10-page set at row 430 / 1,407 at 18:5x (3.1 s per row), then 40 pages. Ends ≈ 23:30-01:00.
-- Arm C long-document sets, control s43 — 195854 on homer-016: row 410 / 1,407, same pace.
-- Arm C health of the 6 long files — 195988 PENDING (afterany 195853, 195854): the 4 control files + uncompressed p10 (192287) and p40 (192267).
-- Arm T seed 42 full finetune — 195856 on homer-018: step 36 / 437 at 18:5x = 2,300 of 28,000 rows (0.08 epoch). Measured 144 s per step (smoke: 130.5) → 437 steps = 17.5 h, ends ≈ 2026-12-11 11:00, under its 20 h limit (margin 2.5 h). Loss .620 / .531 / .429 at 0.023 / 0.046 / 0.069 epoch vs the control .575 / .535 / .431: on track with the control.
+- provisional: arm C long-document files, preview health on the frontend (`cell_health.py`, unedited; the official health is 195988): control s43 10 / 40 pages .514 / .444, at the cap 1.1% / 2.5%; control s42 10 pages .505, at the cap 1.1%; uncompressed 10 / 40 pages .672 / .659, at the cap 0.6% / 1.0%. All 1,407 / 1,407 judged, 0 unparseable, `mems_used` = the audit's prediction (1,689,350 / 6,757,206). So no set moves to cap 1,024 (law: it moves only if the uncompressed file caps on ≥ 5%).
+- Arm C control s42, 40-page set — 195853 on homer-010: preempted twice on gpu-be (19:15 on homer-016, 00:07 on homer-010), requeued; sets 1-4 were reused by `eval_mm_4b.sh`'s per-set resume, the 40-page set restarted 02:05 at 8.2 s per row → ends ≈ 05:40.
+- Arm C health of the 6 long files — 195988 PENDING (afterany 195853, 195854).
+- provisional: arm T seed 42 full finetune — 195856 on homer-018: step 241 / 437 at 02:22 = 15,400 of 28,000 rows (0.55 epoch), 134 s per step on average → ends ≈ 09:20 (limit 20 h, margin ≈ 2 h). 0 NaN. Train loss at step 200 .412 vs the control's .410; held-out eval loss .383 / .345 at 0.23 / 0.46 epoch vs the control's .365 / .360. Not comparable as a gate: the arm trains on a different row mix (10.7% long rows) and possibly other held-out rows; loss is not the gate metric. It only shows the run is not diverging.
+- Arm T seed 42 evaluation — 196288, held until the tick commits this wake's patch, then waits on 195856 (afterok). One cell, two groups: (1) control s42 house documents re-read at today's code md5s in the fresh dir `expQ/longread/ctl_P_s42_m2/model` (symlink to `expQ/rebuild/ft_P_s42/model`), because the recorded documents file ran the pre-251acd8 code; (2) arm T s42 on 195853's exact 5 sets (documents, photos, `CML=4096` text, `CML=1024 DML=5612 TOPK=1000` 10 and 40 pages). `MNT=512 PX=1003520`, `-p gpu-be -c 4 --mem 16G`, exclude `homer-[005-009],homer-[011-014],homer-017,homer-019`, `--time 19:45:00` = 3 × (6:02 measured: 195854's per-set walls 26 + 22 + 16 min, 1:13 + 3:17, + control documents 26 min, + 0:30). Health runs inside the cell. Ends ≈ 09:20 + queue + 6 h.
 
 ## Owned jobs (jobid | arm | state | what | eta | note)
 | job | arm | state | what | eta | note |
 |---|---|---|---|---|---|
-| 195853 | C | RUNNING | control s42, sets 4-5 (10 / 40 pages), cap 512 | ≈ 23:30-01:00 | sets 1-3 done and healthy |
-| 195854 | C | RUNNING | control s43, sets 4-5 | same | sets 1-3 done and healthy |
-| 195988 | C_health | PENDING | health of the 6 long files | minutes after 195853 + 195854 | afterany; WAIT_MIN 5, `--time 0:30:00` |
-| 195856 | T | RUNNING | `ft_long.sbatch 42` full run | ≈ 2026-12-11 11:00 | `-p gpu -C gpu_a100 -c 8 --mem 66G --time 20:00:00` |
-| 195855, 195857, 195859 | C | COMPLETED, closed | uncompressed house sets; re-run check; house health | — | verdicts this wake |
+| 195853 | C | RUNNING (3rd attempt) | control s42, 40-page set | ≈ 05:40 | sets 1-4 done |
+| 195854 | C | COMPLETED 0:0 (1 requeue) | control s43, all 5 sets | ended 00:40 | verdict after 195988 |
+| 195988 | C_health | PENDING | health of the 6 long files | minutes after 195853 | afterany; WAIT_MIN 5 |
+| 195856 | T | RUNNING | `ft_long.sbatch 42` full run | ≈ 09:20 | checkpoint-100 copied |
+| 196288 | T_eval | PENDING (held, then afterok 195856) | eval_multi: control s42 documents re-read + arm T s42 on 5 sets | ≈ 16:00+ | new this wake |
+| 195855, 195857, 195859 | C | closed | uncompressed house sets; re-run check; house health | — | — |
 | 195785-195792, 195858 | F, T_ctl, C_health | closed | builds, audits, config check, smoke, Δ_drop control, health smoke | — | — |
 | 195757-195762, 195767-195769 | C | closed | first 3 launches of arm C | — | node faults |
 
 ## Code versions: pair PER SET (law: same md5s)
-- The `compress_query` edit (commit 251acd8, pisco chat) landed 17:28 while arm C ran. `eval_seq` loads the code at each set's start, so: set 1 (house documents) of 195853 / 195854 / 195855 ran eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, mm_collator.py 12d80001; sets 2-5 (photos, text, 10 and 40 pages) ran 09ae66f9 / ef3c2b35 / 8ca0cd51. judge 02bc8748, paired_judge a3cc13b2, model.py 2a1cc007 unchanged.
-- Code now (19:05, git 59be306): 09ae66f9 / ef3c2b35 / 8ca0cd51. So arm T's documents guard does NOT pair with the control's recorded documents file. Fix (known_issues.md row 1, rewritten this wake): tomorrow's eval cell also re-reads the control's documents set at the arm's md5s, in a fresh cell dir `expQ/longread/ctl_P_s42_m2/model` (symlink to `expQ/rebuild/ft_P_s42/model`), never over the recorded file. ≈ 30 GPU-min. If the code changes again before the arm-T eval, every control set whose md5s differ goes into that cell too.
+- Arm C set 1 (house documents) of 195853 / 195854 / 195855 ran eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, mm_collator.py 12d80001; sets 2-5 ran 09ae66f9 / ef3c2b35 / 8ca0cd51. judge 02bc8748, paired_judge a3cc13b2, model.py 2a1cc007 unchanged.
+- Code now (02:30, git c7337ac): 09ae66f9 / ef3c2b35 / 8ca0cd51, mm_utils c3ddfd97, train c208fd69 — unchanged since 2026-12-10 17:45. So in 196288 arm T's documents pair with group 1 (control documents re-read), and its other 4 sets pair with the recorded control files. Re-check the md5 lines at each set's start in the 196288 log before pairing.
 
 ## Open arms and the next decision for each
 | arm | status | next |
 |---|---|---|
-| C. yardstick at cap 512 | house half done; long half running | when 195988 ends: each of the 6 long files all rows judged, 0 unparseable, answers at the cap < 5%, `mems_used` = p10 1,689,350 / p40 6,757,206 for the 4 control files; verdicts 195853 / 195854 / 195988; long rows of the yardstick table in `docs/longread.md`. A long file ≥ 5% at the cap → that set moves to `MNT=1024` for every cell before arm T is read (law) |
+| C. yardstick at cap 512 | house half done; long half: 5 of 6 files ready | when 195988 ends: verdicts 195853 / 195854 / 195988 (each long file all rows judged, 0 unparseable, at the cap < 5%, `mems_used` = p10 1,689,350 / p40 6,757,206); long rows of the yardstick table in `docs/longread.md`; `expmon handoff tell` the long-document yardstick to qmem |
 | F. feasibility | PASSED | nothing |
-| T. seed 42 | training | (1) at the 195988 wake (≈ 01:00), and in any case before step 300 (≈ 05:25; `save_total_limit 2` deletes checkpoint-100 then): copy `expQ/longread/T_docpages_v1_s42/checkpoint-100` without `optimizer.pt`, `scheduler.pt`, `training_args.bin` to `expQ/longread/T_docpages_v1_s42_step100/checkpoint-100` (`diff -rq` shows only those 3); loss probe beside the control's curve. (2) at the end (≈ 11:00): health (437 / 437, no NaN, last-10 loss vs control .392, config check, slot histogram = audit 195788), then ONE eval cell `scripts/longread/eval_multi.sbatch`: group `expQ/longread/ctl_P_s42_m2/model pisco <documents>` :: group `expQ/longread/T_docpages_v1_s42/model pisco` + the 5 sets with 195853's exact argv (documents, photos, `CML=4096` text, `CML=1024 DML=5612 TOPK=1000` p10, p40), env `MNT=512 PX=1003520`, `-p gpu-be -c 4 --mem 16G`, exclude `homer-[005-009],homer-[011-014],homer-017,homer-019`, `--time` = 3 × (195853's measured wall + 30 min). (3) the read on the frontend (stdlib, seconds): `length_effect.py --strip_bucket` for Δ_drop, `paired_judge.py` for the 3 guards |
-| T. seed 43 | waits for seed 42's Δ_drop | pre-authorised only if s42 Δ_drop ≥ +1.2 pt; same eval_multi shape with `ctl_P_s43_m2` |
+| T. seed 42 | training; eval chained | (1) when 195856 ends: health (437 / 437 steps = 28,000 rows = 1 epoch, no NaN, last-10 loss vs control .392, config check 0 unexpected, slot histogram = audit 195788), verdict; check 196288 left the hold and, once it starts, its log has no `Error 802` and the GPU is used. (2) when 196288 ends: read on the frontend (stdlib, seconds): `scripts/longdoc/length_effect.py --strip_bucket` for Δ_drop (arm T p10/p40 vs control s42 p10/p40), `scripts/paired_judge.py` for the 3 guards (documents vs `ctl_P_s42_m2`, photos and text vs the recorded control files); docs/longread.md table 2 |
+| T. seed 43 | waits for seed 42's Δ_drop | pre-authorised only if s42 Δ_drop ≥ +1.2 pt: `ft_long.sbatch 43` + chained eval_multi with `ctl_P_s43_m2` |
 | reported rows | after the gate is read | one eval_multi cell: arm T s42 and control s42 on `longdoc_text_1500` and on the held-out long rows (`XD=36 TOPK=40 DML>=6144` on house documents, known_issues row 2) |
 
 ## Budget
-- GPU-hours: ≈ 2.3 before 17:21 + arm C 4th launch (3 cells ≈ 1.0 h each on house sets so far + long sets running) + re-run 1.3 + arm T s42 ≈ 1.6 so far. Planned: arm C long sets ≈ 2 × 4.5 h, arm T s42 17.5 h. Inside 90.
-- **Cells: 25 of 30 used** (195988 this wake). Plan: 26 arm-T s42 eval_multi (with control documents re-read + health inside), 27 arm-T s43 finetune, 28 s43 eval_multi, 29 reported rows (both models, one eval_multi), 30 spare for a node-fault relaunch. Reads run on the frontend (stdlib python on small JSON). Any further cell → BLOCKED.md (law).
+- GPU-hours: 18.6 on ended runs (`expmon campaign report`) + running ≈ 9.1 (arm T s42) + ≈ 6.3 (195853's two preempted attempts and current one, not yet counted) ≈ 34. Arm C alone ≈ 19 against its 15 line (two gpu-be preemptions of 195853 cost ≈ 3.5 h); the slack (22) absorbs it. Projected: arm T s42 +8.5 → eval +6.5 → s43 17.5 + 6.5 → reported rows ≈ 3 → ≈ 76 of 90.
+- **Cells: 26 of 30 used** (196288 this wake). Plan: 27 arm-T s43 finetune, 28 s43 eval_multi, 29 reported rows, 30 spare for one node-fault relaunch. Any further cell → BLOCKED.md (law).
+- Efficiency line "11.3 h (48%) waiting for the owner": that was the owner checkpoint before arm T (released 2026-12-10 17:11); no owner question is open now.
 
-## Patch this wake (scripts/longread/, 28 new lines ≤ CAMP_PATCH_LINES 40)
-- New `scripts/longread/eval_multi.sbatch` (md5 28a36f69, `bash -n` OK): groups split by `::`, each runs `scripts/longdoc/eval_seq.sbatch` unchanged in its own bash, then `cell_health.py` (unedited) on every file the job judged (its `.done/<file>.<JID>.judge` markers, eval dirs deduplicated). Stub test on the frontend (`EVAL_SEQ=` a stub that echoes): 3 groups split right, `KEY=VAL` passed only to its group, env `MNT` reaches every group, a failing group's code and a malformed group (code 2) are returned. Not yet exercised: the marker collection and health step (the first real cell exercises them; health.sbatch already runs the same `cell_health.py` call).
+## Patch this wake (scripts/longread/eval_multi.sbatch, 5 lines changed ≤ CAMP_PATCH_LINES 40; md5 28a36f69 → edab1109)
+- From CODEREVIEW.md (2026-12-10 18:51), both suggestions: (1) the job exits 1 when fewer files were judged by this job than sets were asked (a failed judge used to leave health silently short); (2) MNT must be set for the job and a group's `MNT=` token is refused, so health reads every file at the cap it ran with.
+- Invariant: `bash -n` OK. Stub test on the frontend (`EVAL_SEQ=` stub copying a real judged file and writing the `.done/<file>.local.judge` markers): A) 2 groups / 3 sets all judged → 3 files to `cell_health.py`, exit 0 (first time the marker collection + health step ran); B) 1 of 2 sets judged → "only 1 of 2 sets judged by this job", exit 1; C) MNT unset → refused before any group; D) `MNT=1024` in a group → that group refused, exit 2. The test's `expQ/longread/health_multi_local.json` was deleted; `/tmp/emt` left (the safety check refused `rm -r` of the shell's cwd).
 
 ## Submissions this wake (1 of 3)
-- 195988: `scripts/longread/health.sbatch` on the 6 long files, `-p gpu-be --exclude='homer-[005-009]' --time 0:30:00 --dependency afterany:195853:195854 --env WAIT_MIN=5`.
+- 196288: `scripts/longread/eval_multi.sbatch`, stage T_eval, parent 195856, `--dependency afterok:195856 --after-commit` (line above).
 
 ## Hand-offs / news
-- 183140 (qcomp needed the 9 house files): closed with the numbers.
-- News posted (qmem depends on this campaign): the house-set yardstick at cap 512 and the re-run check.
+- No hand-off open. Nothing settled this wake, so no news posted to qmem (it depends on this campaign); the long-document yardstick goes out after 195988.
 
 ## Blockers / needs the owner
 - None open. Still worth telling the cluster admin: homer-011 to 014, 017, 019 gave CUDA Error 802 after the 2026-12-09/10 reboot; they stay excluded from this campaign's GPU cells.

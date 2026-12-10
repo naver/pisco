@@ -1,0 +1,104 @@
+== campaign longread wake 2026-12-11_0221  reasons=upstream,scheduled  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796923262 live=195856:RUNNING,195988:PENDING,195853:RUNNING running=2 pending=1 problems=0 problems_other=0 new=0 gpuh24=18.3 idle_h=0.0 min_util=54 alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4635 sig=f68ecfad same=0 behind=0 upstream=1 upfiles=5 upmine=0 upsib=4 uplaw=0 push_rc=0 next=wake-when_job:195988_max_7h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session 071a8e96-36cf-4902-9180-aa9a61b49898  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-11_0221   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+130 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat CAMPAIGN.md; echo ======; cat STATE.md
+  ↳ <persisted-output> (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+155 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; cat STATE.md; echo ====; ls -la; cat known_issues.md | head -80
+  ↳ <persisted-output> (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ 1	# STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append) (+65 lines)
+Checking the campaign: the control evaluation job seems to have restarted on a new node, so I'm looking into why.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195853,195854,195988,195856 --format=JobID,JobName%18,State,ExitCode,Elapsed,Start,End,NodeList%14,Restarts -X 2>&1 | head; echo; cat campaign_longread/known_issues.md | head -40
+  ↳ JobID                   JobName      State ExitCode    Elapsed               Start                 End       NodeList Restarts  (+46 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 195853,195854 -D -X --format=JobID,State,ExitCode,Elapsed,Start,End,NodeList%14 2>&1; ls -la expQ/195853/ 2>&1 | head; expmon logs 195853 60 2>&1 | tail -70
+  ↳ JobID             State ExitCode    Elapsed               Start                 End       NodeList  (+68 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -v "pad_token_id" expQ/longread/eval_seq_195853.out | grep -v "^\[.*/1[45]0[07]\] em" | tail -60
+  ↳ 02bc874887bce216c7da14dfab5b74f5  scripts/judge_mm_docqa.py (+63 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longread; ls -la; ls -la T_docpages_v1_s42/ ; ls -la T_docpages_v1_s42/checkpoint-*/ 2>&1 | head -50
+  ↳ total 1225 (+72 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longread; mkdir -p T_docpages_v1_s42_step100 && rsync -a --exclude optimizer.pt --exclude scheduler.pt --exclude training_args.bin T_docpages_v1_s42/checkpoint-100 T_docpages_v1_s42_step100/ && dif…
+  ↳ Only in T_docpages_v1_s42/checkpoint-100: optimizer.pt (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ import json ⏎ a=json.load(open('expQ/longread/T_docpages_v1_s42/checkpoint-200/trainer_state.json')) ⏎ c=json.load(open('expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json')) ⏎…
+  ↳ 10 0.023 T 0.6196 gn 0.385 C 0.5754 (+65 lines)
+Copied the arm T step-100 checkpoint before the trainer deletes it; the training is at 55% of one epoch and tracks the control. Now checking whether I can safely chain its evaluation.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/longread/eval_multi.sbatch; echo =====; cat scripts/longread/health.sbatch; echo ====; ls scripts/longread/; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/…
+  ↳ #!/bin/bash (+85 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -40 scripts/longdoc/cell_health.py; wc -l scripts/longdoc/cell_health.py; grep -n "import" scripts/longdoc/cell_health.py; ls expQ/longread/ctl_P_s4*/eval/ expQ/base_qwen35_4b/eval/ | grep -E "lon…
+  ↳ #!/usr/bin/env python3 (+81 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 120 .pixi/envs/default/bin/python -I scripts/longdoc/cell_health.py --cap 512 expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json expQ/longrea…
+  ↳ mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json {"n": 1407, "judged": 1407, "unparseable": 0, "judge": 0.5053, "at_cap": 16, "at_cap_pct": 1.14, "prompt_max": 1576, "mems_use (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep '"195853"' .expmon/runs.jsonl | head -2 | cut -c1-1500; echo; expmon lineage 195853 2>&1 | head -30; grep -nE "model|OUT|save|output_dir" scripts/longread/ft_long.sbatch | head -20
+  ↳ {"ts": "2026-12-10 17:24", "jobid": "195853", "launcher": "scripts/longdoc/eval_seq.sbatch", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model", "pisco", "/beegfs/scratch/user (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la --time-style=full-iso expQ/longread/ctl_P_s43/eval/ expQ/longread/ctl_P_s43/eval/.done/ | cut -c40-; grep -nE "=== eval_seq set|requeue|s$|\[1400/|1407/1407|1500/1500" expQ/longread/eval_seq_195…
+  ↳ 26-12-11 00:37:13.000000000 +0900 . (+52 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 1,40p scripts/longdoc/eval_seq.sbatch; sinfo -p gpu-be -h -o "%P %l"; sinfo -p gpu-be -h -N -o "%n %t %G %C" | sort -u | head -30
+  ↳ #!/bin/bash (+46 lines)
+Now patching the multi-model eval launcher so it fails loudly when a set goes unjudged, then I'll chain the arm T evaluation after the training ends.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cp scripts/longread/eval_multi.sbatch /tmp/eval_multi.orig; python3 - <<'EOF' ⏎ p='scripts/longread/eval_multi.sbatch' ⏎ s=open(p).read() ⏎ old1='RC=0; G=(); D=()\nrun() { (( ${#G[@]} >= 3 )) || { echo…
+  ↳ BASH_N_OK (+11 lines)
+→ Bash: mkdir -p /tmp/emt && cd /tmp/emt && rm -rf a b && cat > stub.sh <<'EOF' ⏎ #!/bin/bash ⏎ M=$1; shift 2; d=$(dirname $M)/eval; mkdir -p $d/.done; n=0 ⏎ for a in "$@"; do [[ $a != /* && $a == [A-Z]*=* ]] && continue; n=$((n+1)); cp $SRC $d/f$n…
+  ↳ PreToolUse:Bash hook error: campaign guard: hard rule 2: never `rm -r` an output dir — rename it VOID_<name> (a recursive delete must be the whole command: run `rm -r /tmp/<folder>` alone, nothing bef
+→ Bash: mkdir -p /tmp/emt && cd /tmp/emt && cat > stub.sh <<'EOF' ⏎ #!/bin/bash ⏎ M=$1; shift 2; d=$(dirname $M)/eval; mkdir -p $d/.done; n=0 ⏎ for a in "$@"; do [[ $a != /* && $a == [A-Z]*=* ]] && continue; n=$((n+1)); cp $SRC $d/f$n.json; (( n <=…
+  ↳ --- A: 2 groups, 3 sets, all judged (+32 lines)
+→ Bash: rm /beegfs/scratch/user/hdejean/pisco/expQ/longread/health_multi_local.json
+→ Bash: rm -r /tmp/emt
+  ↳ (Bash completed with no output)
+  ✋ denied: "Permission for this command was denied by a built-in Claude Code safety check, not by the user. The check stops removals that can delete far more than intended: a system, home or workspace directory,
+  ↳ Permission for this command was denied by a built-in Claude Code safety check, not by the user. The check stops removals that can delete far more than intended: a system, home or workspace directory,  (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/longread/ctl_P_s42/ expQ/longread/ctl_P_s43/; mkdir -p expQ/longread/ctl_P_s42_m2 && ln -sfn $(readlink -f expQ/longread/ctl_P_s42/model) expQ/longread/ctl_P_s42_m2/model && ls -la expQ/lon…
+  ↳ expQ/longread/ctl_P_s42/: (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --help 2>&1 | head -50
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+Patch tested (4 stub cases pass). Now dry-running the chained arm T evaluation launch.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; R=/beegfs/scratch/user/hdejean/pisco; E=$R/eval_data; expmon launch --dry-run --exp longread --stage T_eval --parent 195856 --env MNT=512 --env PX=1003520 -p gpu-be -c 4 --mem 16G --exclude 'homer-[005…
+  ↳ would submit: sbatch -p gpu-be -c 4 --mem 16G --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 19:45:00 --dependency afterok:195856 --hold scripts/longread/eval_multi.sbatch /beegf (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "DML|decoder_max_length|TOPK|topk" eval_mm_4b.sh | head; grep -nE "decoder_max_length|topk_docs" scripts/eval_mm_docqa.py | head -20
+  ↳ 27:TOPK=${TOPK:-4}  # docs/frames per question (env); nav_ft_* windows carry 8 frames -> TOPK=8 (+26 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; R=/beegfs/scratch/user/hdejean/pisco; E=$R/eval_data; expmon note "intent: chain arm T seed 42 eval (one eval_multi cell, afterok 195856, --after-commit): group 1 control s42 documents re-read at curre…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 195856 --step 0.55 loss200=.412 ctl_loss200=.410 eval_loss100=.383 ctl_eval_loss100=.365 eval_loss200=.345 ctl_eval_loss200=.360 s_step=134 nan=0 2>&1 | tail -2; expmon note -j 195856 "res…
+  ↳ probe recorded: 195856 @0.55 (loss200=.412 ctl_loss200=.410 eval_loss100=.383 ctl_eval_loss100=.365 eval_loss200=.345 ctl_eval_loss200=.360 s_step=134 nan=0)   (-> /beegfs/scratch/user/hdejean/pisco/. (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat .expmon/campaign/longread/VERIFY.md 2>/dev/null | tail -20 | cut -c1-1500; ls .expmon/campaign/longread/
+  ↳ alerted (+56 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json;d=json.load(open('.expmon/campaign/longread/verify.result.json')) ⏎ print(json.dumps(d,indent=1)[:4000])"
+  ↳ { (+90 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -c " ⏎ import json;d=json.load(open('.expmon/campaign/longread/verify.result.json')) ⏎ r=json.loads(d['result']) ⏎ for c in r['claims']: ⏎   if c['status']!='supported': print(c['status'],'|',c…
+  ↳ provisional | provisional: F2 (20-step smoke = 1,280 rows = 0.046 epoch) on the real row mix: config check 0 unexpected, peak 60,054 MiB on one A100 80 GB, loss .555 / .522, eval loss .481, no NaN, 13 (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search max_pixels 2>&1 | head -8; expmon gripe --open --search "FACTORS line" 2>&1 | head -5; grep -n "FACTORS" ft_mm_4b.sh | head -3
+  ↳ == 0 open report(s) matching 'max_pixels', every machine, newest first == (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same b8bd94d5 "longread 195790/195856: grid shows max_pixels=451584 topk=4 for long-row finetunes because ft_mm_4b.sh:29 hard-codes them in its FACTORS line, while the launch argv carrie…
+  ↳ logged as a +1 of b8bd94d5 (entry 4a5ef738) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; grep -n "benign preemption + requeue; \`eval_mm_4b.sh\` has no resume" known_issues.md | cut -c1-80
+  ↳ 26:| gpu-be job shows CANCELLED / PREEMPTED then PENDING or RUNNING again (`scon
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; python3 - <<'EOF' ⏎ p='known_issues.md' ⏎ L=open(p).read().split('\n') ⏎ i=25 ⏎ assert L[i].startswith('| gpu-be job shows CANCELLED / PREEMPTED then PENDING') ⏎ L[i]=("| gpu-be job s…
+  ↳ 59 (+1 lines)
+Updating the campaign notes now (known issues, state file), then I'll set the wake condition.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread; sed -n 9p known_issues.md | cut -c1-200; sed -i '9{/^| gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing/d}' known_issues.md; grep -c "" known_issu…
+  ↳ | gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action | (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la docs/longread.md 2>&1; head -30 docs/longread.md 2>/dev/null
+  ↳ -rw-r--r-- 1 hdejean hdejean 4609 Dec 10 18:59 docs/longread.md (+30 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longread.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon display --exp longread 2>&1 | tail -2; squeue -j 196288 -h -o "%i %T %r" 2>&1
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_longread.html   (0 table rows, 0 media files from 0 runs) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -40; expmon campaign report 2>&1 | grep -iE "gpu-?h|budget" | head -5
+  ↳ **Settled** (+17 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "longread wake 2026-12-11 02:21: did: arm T s42 checkpoint-100 copied to expQ/longread/T_docpages_v1_s42_step100 (before step 300 rotates it); eval_multi.sbatch patched (edab1109: exit 1 if…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:195988,195856 max 10h", "summary": "Nothing failed. The arm T seed 42 checkpoint at step 100 is now copied to expQ/longread/T_docpages_v1_s42_step100; the trainer would have deleted it at step 300. Th…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.8206 turns=44 is_error=False denials=2
+== declared: {"next": "wake-when", "wake_when": "job:195988,195856 max 10h", "summary": "Nothing failed. The arm T seed 42 checkpoint at step 100 is now copied to expQ/longread/T_docpages_v1_s42_step100; the trainer would have deleted it at step 300. The training is at 0.55 epoch (15,400 of 28,000 rows). It has 0 NaN and its train loss sits beside the control's; it should end around 09:20. Its evaluation is chained as job 196288 and starts when the training ends: it re-reads the control's documents set at today's code versions, then runs arm T on all 5 sets at answer cap 512. I patched scripts/longread/eval_multi.sbatch as the code review suggested: the job now fails when a set is left unjudged, and the answer cap can only be set for the whole job. bash -n passes and 4 stub tests pass. The control seed 42 eval was preempted twice; its 40-page set ends around 05:40, then the long-file health job 195988 runs. A preview of the 5 finished long files: every one has all rows judged, at most 2.5% of answers at the cap, and the expected slot counts. So no set needs a higher answer cap. Cells used: 26 of 30. About 34 of 90 GPU-hours used.", "launched": ["196288"], "verdicts": [], "gripes": ["+1 on b8bd94d5: the grid shows max_pixels 451584 / topk 4 for the long-row finetunes. ft_mm_4b.sh:29 hard-codes them in its FACTORS line, while the launch overrides them (1003520 / 40)."]}
+== final:
+{"next":"wake-when","wake_when":"job:195988,195856 max 10h","summary":"Nothing failed. The arm T seed 42 checkpoint at step 100 is now copied to expQ/longread/T_docpages_v1_s42_step100; the trainer would have deleted it at step 300. The training is at 0.55 epoch (15,400 of 28,000 rows). It has 0 NaN and its train loss sits beside the control's; it should end around 09:20. Its evaluation is chained as job 196288 and starts when the training ends: it re-reads the control's documents set at today's code versions, then runs arm T on all 5 sets at answer cap 512. I patched scripts/longread/eval_multi.sbatch as the code review suggested: the job now fails when a set is left unjudged, and the answer cap can only be set for the whole job. bash -n passes and 4 stub tests pass. The control seed 42 eval was preempted twice; its 40-page set ends around 05:40, then the long-file health job 195988 runs. A preview of the 5 finished long files: every one has all rows judged, at most 2.5% of answers at the cap, and the expected slot counts. So no set needs a higher answer cap. Cells used: 26 of 30. About 34 of 90 GPU-hours used.","launched":["196288"],"verdicts":[],"gripes":["+1 on b8bd94d5: the grid shows max_pixels 451584 / topk 4 for the long-row finetunes. ft_mm_4b.sh:29 hard-codes them in its FACTORS line, while the launch overrides them (1003520 / 40)."]}
+== rc=0 secs=559
+== verify: 12/17
+== news nd5b94f posted for pisco:longread by its tick: Health wrapper scripts/longread/health.sbatch (2f565900): smoke PASS (195858); wait-for-marker branch ran for real in 195859.
+== codereview: none

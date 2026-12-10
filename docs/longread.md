@@ -2,9 +2,10 @@
 
 Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-12-10 19:10. Law: `campaign_longread/CAMPAIGN.md`.
 
-**Where it stands.** The yardstick at answer cap 512 is measured on the three house sets; the 10- and 40-page
-sets of the two control finetunes are running (end ≈ 2026-12-11 00:00). The long-input finetune, seed 42, is
-training (ends ≈ 2026-12-11 11:00). Nothing about the long-input question is measured yet.
+**Where it stands (2026-12-11 02:40).** The yardstick at answer cap 512 is measured on the three house sets. On the
+10- and 40-page sets, control s43 and control s42's 10-page set are done; control s42's 40-page set restarted after
+two preemptions (ends ≈ 05:40); their health check follows. The long-input finetune, seed 42, is at 0.55 epoch
+(ends ≈ 09:20); its evaluation is queued to start when it ends. Nothing about the long-input question is measured yet.
 
 Regime of every number below: Qwen3-8B rubric judge accuracy in [0, 1] (↑ better), pt = .01, greedy, answer cap
 512 tokens unless a column says 32, compression 8 tokens per `<MEM>` slot ≈ 120 slots per page, paired per question.

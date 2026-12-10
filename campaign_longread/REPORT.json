@@ -1,0 +1,435 @@
+{
+ "label": "longread",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_longread",
+ "generated": "2026-12-11 02:30",
+ "mission": "Successor of campaign 'longdoc' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner 2026-12-09, QUESTION.md, \"both as recommended\"), two parts, in this order:** (1) **Answer cap.** The shared eval cuts every answer at 32 tokens, which cuts the uncompressed decoder's sentences (LongDocURL judge .340 at cap 32 \u2192 .717 at cap 256, jobs 191634 \u2192 191669). Re-measure the yardstick at cap 512 for the uncompressed decoder and for the models this campaign compares, on the house sets and on the long-document sets it gates on, before any training arm is judged. Old cap-32 numbers stay as recorded; nothing is overwritten.",
+ "window": [
+  "2026-12-09",
+  "2026-12-11"
+ ],
+ "until": "2027-03-09",
+ "over": false,
+ "ticks": 64,
+ "wakes": 12,
+ "wakes_bad": 5,
+ "gpu_h": 18.6,
+ "card_h": 0,
+ "idle_max_h": 11.4,
+ "idle_flag": true,
+ "settled": [
+  {
+   "jobid": "195859",
+   "verdict": "closed",
+   "arm": "kind=health arm=C files=9 cap=512",
+   "note": "health PASS on the 9 house files at cap 512 (CPU, COMPLETED 0:0 8:03 homer-020, cell_health.py 981c0764 unedited): every file 1,500 rows, 1,500 judged, 0 unparseable; answers at the cap <= 2 / 1,500 (0.13%, bar 5%); slots documents 646,042, photos 79,322, text 80,003 (same for both controls). Judge: control s42 documents .650 / photos .686 / text .718; s43 .646 / .679 / .719; uncompressed .824 / .707 / .807. Wait-for-marker branch exercised (job started before 195855 had judged)",
+   "text": "health PASS on the 9 house files at cap 512 (CPU, COMPLETED 0:0 8:03 homer-020, cell_health.py 981c0764 unedited): every file 1,500 rows, 1,500 judged, 0 unparseable; answers at the cap <= 2 / 1,500 (0.13%, bar 5%); slots documents 646,042, photos 79,322, text 80,003 (same for both controls). Judge: control s42 documents .650 / photos .686 / text .718; s43 .646 / .679 / .719; uncompressed .824 / .707 / .807. Wait-for-marker branch exercised (job started before 195855 had judged) \u2014 job 195859, closed",
+   "jobs": [
+    "195859"
+   ]
+  },
+  {
+   "jobid": "195857",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p10 limit=1407 image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 PX=1003520 TOPK=1000",
+   "note": "re-run check PASS: uncompressed decoder on longdoc_pages_1500_p10 at cap 512, all 1,407 rows (LIMIT 1407 = same rows, same order) reproduces recorded 192287 on 1,407 / 1,407 predictions (100%, bar >= 99.5%), judge .6724 = .6724, prompt tokens equal on all rows; COMPLETED 0:0 1:19:22 homer-016; md5 eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, judge 02bc8748, model.py 2a1cc007 (192287 ran eval_mm_4b.sh b3d1cda1, model.py f8ae6efe: outputs identical). Recorded uncompressed long-document files at cap 512 (p10/p20/p40, mixed m10/m20/m40) are pairable",
+   "text": "re-run check PASS: uncompressed decoder on longdoc_pages_1500_p10 at cap 512, all 1,407 rows (LIMIT 1407 = same rows, same order) reproduces recorded 192287 on 1,407 / 1,407 predictions (100%, bar >= 99.5%), judge .6724 = .6724, prompt tokens equal on all rows; COMPLETED 0:0 1:19:22 homer-016; md5 eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, judge 02bc8748, model.py 2a1cc007 (192287 ran eval_mm_4b.sh b3d1cda1, model.py f8ae6efe: outputs identical). Recorded uncompressed long-document files at cap 512 (p10/p20/p40, mixed m10/m20/m40) are pairable \u2014 job 195857, closed",
+   "jobs": [
+    "195857"
+   ]
+  },
+  {
+   "jobid": "195855",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "health OK (195859): uncompressed decoder, house sets at cap 512, COMPLETED 0:0 57:53 homer-016: documents .824 (cap 32: .809), photos .707 (cap-32 file ran at 451,584 px, not comparable), text .807 (cap 32 .807); 1,500/1,500 judged each, 0 unparseable, answers at the cap 1 / 2 / 0 of 1,500 (<= 0.13%, bar 5%). Per-set md5: documents eval_mm_4b.sh 3bc52a92 / eval_mm_docqa.py dfe32aa0; photos + text 09ae66f9 / ef3c2b35 (compress_query edit 251acd8 landed 17:28)",
+   "text": "health OK (195859): uncompressed decoder, house sets at cap 512, COMPLETED 0:0 57:53 homer-016: documents .824 (cap 32: .809), photos .707 (cap-32 file ran at 451,584 px, not comparable), text .807 (cap 32 .807); 1,500/1,500 judged each, 0 unparseable, answers at the cap 1 / 2 / 0 of 1,500 (<= 0.13%, bar 5%). Per-set md5: documents eval_mm_4b.sh 3bc52a92 / eval_mm_docqa.py dfe32aa0; photos + text 09ae66f9 / ef3c2b35 (compress_query edit 251acd8 landed 17:28) \u2014 job 195855, closed",
+   "jobs": [
+    "195855"
+   ]
+  },
+  {
+   "jobid": "195858",
+   "verdict": "closed",
+   "arm": "kind=health arm=C files=1 cap=512 WAIT_MIN=1",
+   "note": "health wrapper smoke PASS: scripts/longread/health.sbatch 2f565900 ran cell_health.py 981c0764 (unedited) on qcomp's judged file of 195793 (read-only): marker found, 1,500 rows, 1,500 judged, 0 unparseable, judge .770, 0 at the 512 cap, slots 662,293 = qcomp health_195797; COMPLETED in seconds on homer-020 (CPU). Wait-for-marker branch not exercised (all markers present)",
+   "text": "health wrapper smoke PASS: scripts/longread/health.sbatch 2f565900 ran cell_health.py 981c0764 (unedited) on qcomp's judged file of 195793 (read-only): marker found, 1,500 rows, 1,500 judged, 0 unparseable, judge .770, 0 at the 512 cap, slots 662,293 = qcomp health_195797; COMPLETED in seconds on homer-020 (CPU). Wait-for-marker branch not exercised (all markers present) \u2014 job 195858, closed",
+   "jobs": [
+    "195858"
+   ]
+  },
+  {
+   "jobid": "195792",
+   "verdict": "closed",
+   "arm": "kind=dctl arm=T_ctl",
+   "note": "Delta_drop known-positive control PASS (law: before the first arm-T read): length_effect.py (2ef82f2c, unedited) --strip_bucket on arm U's 4 recorded files per seed gives D +.0284 [+.0036,+.0533] s42 / +.0334 [+.0078,+.0597] s43 = recorded within 0.0000 at n 1,407; a file paired with itself gives exactly 0 (n 1,407, 0 non-zero) at both seeds; COMPLETED 0:0 0:22 homer-020 (CPU); dctl.sbatch a86be7dd; outputs expQ/longread/length/ctl_*.json",
+   "text": "Delta_drop known-positive control PASS (law: before the first arm-T read): length_effect.py (2ef82f2c, unedited) --strip_bucket on arm U's 4 recorded files per seed gives D +.0284 [+.0036,+.0533] s42 / +.0334 [+.0078,+.0597] s43 = recorded within 0.0000 at n 1,407; a file paired with itself gives exactly 0 (n 1,407, 0 non-zero) at both seeds; COMPLETED 0:0 0:22 homer-020 (CPU); dctl.sbatch a86be7dd; outputs expQ/longread/length/ctl_*.json \u2014 job 195792, closed",
+   "jobs": [
+    "195792"
+   ]
+  },
+  {
+   "jobid": "195791",
+   "verdict": "closed",
+   "arm": "kind=dctl arm=T_ctl",
+   "note": "launch fault (my launcher, not the script): length_effect.py found 0 common questions because p10 / p40 query_ids end in __p10 / __p40 and dctl.sbatch omitted --strip_bucket; FAILED 1:0 in 1 s homer-020. Fixed in dctl.sbatch, relaunched",
+   "text": "launch fault (my launcher, not the script): length_effect.py found 0 common questions because p10 / p40 query_ids end in __p10 / __p40 and dctl.sbatch omitted --strip_bucket; FAILED 1:0 in 1 s homer-020. Fixed in dctl.sbatch, relaunched \u2014 job 195791, closed",
+   "jobs": [
+    "195791"
+   ]
+  },
+  {
+   "jobid": "195790",
+   "verdict": "closed",
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
+   "note": "F2 GPU smoke PASS (plumbing + wall projection, decides no science): 20 steps x 64 = 1,280 rows (0.046 epoch) on the real mix; in-job config check 4 diffs, 0 unexpected (3 allowed + max_steps); no OOM on one A100-80GB, peak GPU memory 60,054 MiB (sacct gres/gpumem), util 97%; loss finite, no NaN: .555 (step 10) / .522 (step 20), eval_loss .481 (control at the same steps .575 / .535, other lr schedule); s/step from step 10 to 20 = 1,305 s / 10 = 130.5 -> 437 steps = 15.8 h <= 18 h bar; MaxRSS 42.9 GiB; COMPLETED 0:0 51:40 homer-020. Read on the real mix (trainer shuffles rows; '40-page rows first' not imposed: owner reading at the checkpoint)",
+   "text": "F2 GPU smoke PASS (plumbing + wall projection, decides no science): 20 steps x 64 = 1,280 rows (0.046 epoch) on the real mix; in-job config check 4 diffs, 0 unexpected (3 allowed + max_steps); no OOM on one A100-80GB, peak GPU memory 60,054 MiB (sacct gres/gpumem), util 97%; loss finite, no NaN: .555 (step 10) / .522 (step 20), eval_loss .481 (control at the same steps .575 / .535, other lr schedule); s/step from step 10 to 20 = 1,305 s / 10 = 130.5 -> 437 steps = 15.8 h <= 18 h bar; MaxRSS 42.9 GiB; COMPLETED 0:0 51:40 homer-020. Read on the real mix (trainer shuffles rows; '40-page rows first' not imposed: owner reading at the checkpoint) \u2014 job 195790, closed",
+   "jobs": [
+    "195790"
+   ]
+  },
+  {
+   "jobid": "195788",
+   "verdict": "closed",
+   "arm": "kind=audit_long_rows arm=F1 tag=docpages_v1 dml=6144 topk=40 n_long=0 n_same=200",
+   "note": "F1 audit PASS on ALL 3,000 long rows (law asks 200) + 200 untouched rows: n_mems errors 0; slots p50 2,395 >= 1,000, max 4,843 >= 4,000 (10/20/40 pages = 1,198/2,396/4,791); prompt max 5,134, over DML 6,144 = 0; untouched rows same decoder ids 200/200 and same <MEM> count 200/200 vs control collator (topk 4); gold-page depth bins 9.6-10.8% each (bar 5-15%, 3,413 gold pages); built 18.5 GB, 4,802 GB free (floor 200); COMPLETED 0:0 9:18 homer-012 (CPU), MaxRSS 25.9 GiB",
+   "text": "F1 audit PASS on ALL 3,000 long rows (law asks 200) + 200 untouched rows: n_mems errors 0; slots p50 2,395 >= 1,000, max 4,843 >= 4,000 (10/20/40 pages = 1,198/2,396/4,791); prompt max 5,134, over DML 6,144 = 0; untouched rows same decoder ids 200/200 and same <MEM> count 200/200 vs control collator (topk 4); gold-page depth bins 9.6-10.8% each (bar 5-15%, 3,413 gold pages); built 18.5 GB, 4,802 GB free (floor 200); COMPLETED 0:0 9:18 homer-012 (CPU), MaxRSS 25.9 GiB \u2014 job 195788, closed",
+   "jobs": [
+    "195788"
+   ]
+  },
+  {
+   "jobid": "195789",
+   "verdict": "closed",
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
+   "note": "launcher invariant PASS: ft_long.sbatch 42 cfg (md5 f8f766d0, bash -n OK) resolved the full-run config; config_check.py vs expQ/rebuild/ft_P_s42/training_config.yaml: 3 differences, 0 unexpected = collator_kwargs.decoder_max_length 1024->6144, collator_kwargs.topk_docs 4->40, data.training_dataset docpages_20k_1m_teacher:20000 -> longread_docpages_v1:20000 (+ natural 8k unchanged); COMPLETED 0:0 1:00 homer-010 (CPU)",
+   "text": "launcher invariant PASS: ft_long.sbatch 42 cfg (md5 f8f766d0, bash -n OK) resolved the full-run config; config_check.py vs expQ/rebuild/ft_P_s42/training_config.yaml: 3 differences, 0 unexpected = collator_kwargs.decoder_max_length 1024->6144, collator_kwargs.topk_docs 4->40, data.training_dataset docpages_20k_1m_teacher:20000 -> longread_docpages_v1:20000 (+ natural 8k unchanged); COMPLETED 0:0 1:00 homer-010 (CPU) \u2014 job 195789, closed",
+   "jobs": [
+    "195789"
+   ]
+  },
+  {
+   "jobid": "195787",
+   "verdict": "closed",
+   "arm": "kind=build_long_rows arm=F tag=docpages_v1 per_size=1000 sizes=10,20,40 rows=20000 smoke=0 keep=4",
+   "note": "full build PASS (plumbing, decides nothing): COMPLETED 0:0 6:08 homer-012 (CPU), MaxRSS 59.5 GB (over --mem 48G; gpu-be does not enforce it); data/longread_docpages_v1 = 20,000 rows in source order, 3,000 long rows = 1,000 each at 10/20/40 pages (docmatix 1,476, docvqa 1,060, infographic_vqa 317, chartqa 147), 4,745 source rows held 5 docs (cut to 4); 18 GB (source data shards 11 GB; images copied as bytes, never re-encoded)",
+   "text": "full build PASS (plumbing, decides nothing): COMPLETED 0:0 6:08 homer-012 (CPU), MaxRSS 59.5 GB (over --mem 48G; gpu-be does not enforce it); data/longread_docpages_v1 = 20,000 rows in source order, 3,000 long rows = 1,000 each at 10/20/40 pages (docmatix 1,476, docvqa 1,060, infographic_vqa 317, chartqa 147), 4,745 source rows held 5 docs (cut to 4); 18 GB (source data shards 11 GB; images copied as bytes, never re-encoded) \u2014 job 195787, closed",
+   "jobs": [
+    "195787"
+   ]
+  },
+  {
+   "jobid": "195786",
+   "verdict": "closed",
+   "arm": "kind=audit_long_rows arm=F1 tag=smoke_v2 dml=6144 topk=40 n_long=0 n_same=200",
+   "note": "smoke audit PASS (plumbing, 60 long rows; decides nothing): COMPLETED 0:0 1:13 homer-012, MaxRSS 16 GB; errors 0 (n_mems assert 60/60); slots p50 2,394, max 4,816, by size 10/20/40 pages = 1,200/2,396/4,794; prompt max 5,106 <= DML 6,144 (0 over); untouched rows same decoder ids 200/200, same <MEM> count 200/200, control at its 1,024 cap 0; natural set 8,000/8,000 rows hold 1 doc (topk 40 un-cuts nothing); gold-position bins 3.0-15.2% on 66 gold pages (too few to read the 5-15% bar)",
+   "text": "smoke audit PASS (plumbing, 60 long rows; decides nothing): COMPLETED 0:0 1:13 homer-012, MaxRSS 16 GB; errors 0 (n_mems assert 60/60); slots p50 2,394, max 4,816, by size 10/20/40 pages = 1,200/2,396/4,794; prompt max 5,106 <= DML 6,144 (0 over); untouched rows same decoder ids 200/200, same <MEM> count 200/200, control at its 1,024 cap 0; natural set 8,000/8,000 rows hold 1 doc (topk 40 un-cuts nothing); gold-position bins 3.0-15.2% on 66 gold pages (too few to read the 5-15% bar) \u2014 job 195786, closed",
+   "jobs": [
+    "195786"
+   ]
+  },
+  {
+   "jobid": "195785",
+   "verdict": "closed",
+   "arm": "kind=build_long_rows arm=F tag=smoke_v2 per_size=20 sizes=10,20,40 rows=20000 smoke=2000 keep=4",
+   "note": "smoke build PASS (plumbing, decides nothing): COMPLETED 0:0 on homer-012 (CPU), 2,000 rows (every 10th of 20,000) -> 60 long rows (docmatix 29, docvqa 22, chartqa 6, infographic_vqa 3) at 10/20/40 pages, 1.2 GB; doc key 'source-document' groups questions (docmatix 1,000 rows / 730 docs, docvqa 700/456, infographic 200/127, chartqa 100/50); 479 / 2,000 source rows hold 5 docs (cut to 4)",
+   "text": "smoke build PASS (plumbing, decides nothing): COMPLETED 0:0 on homer-012 (CPU), 2,000 rows (every 10th of 20,000) -> 60 long rows (docmatix 29, docvqa 22, chartqa 6, infographic_vqa 3) at 10/20/40 pages, 1.2 GB; doc key 'source-document' groups questions (docmatix 1,000 rows / 730 docs, docvqa 700/456, infographic 200/127, chartqa 100/50); 479 / 2,000 source rows hold 5 docs (cut to 4) \u2014 job 195785, closed",
+   "jobs": [
+    "195785"
+   ]
+  },
+  {
+   "jobid": "195769",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file. 3rd launch of this cell needs the owner (relaunch cap 2 used)",
+   "text": "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file. 3rd launch of this cell needs the owner (relaunch cap 2 used) \u2014 jobs 195767-195769 (3 cells), closed",
+   "jobs": [
+    "195769",
+    "195768",
+    "195767"
+   ]
+  },
+  {
+   "jobid": "195762",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min); killed by the wake, no result file written; relaunched once more with homer-012 excluded (relaunch 2 of 2)",
+   "text": "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min); killed by the wake, no result file written; relaunched once more with homer-012 excluded (relaunch 2 of 2) \u2014 jobs 195760-195762 (3 cells), closed",
+   "jobs": [
+    "195762",
+    "195761",
+    "195760"
+   ]
+  },
+  {
+   "jobid": "195759",
+   "verdict": "closed",
+   "arm": "MNT=512 PX=1003520",
+   "note": "node fault: FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log, 3 of 3 cells there + another user's job; same command ran on homer-012 (195760). Relaunched once with --exclude=homer-011",
+   "text": "node fault: FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log, 3 of 3 cells there + another user's job; same command ran on homer-012 (195760). Relaunched once with --exclude=homer-011 \u2014 jobs 195757-195759 (3 cells), closed",
+   "jobs": [
+    "195759",
+    "195758",
+    "195757"
+   ]
+  }
+ ],
+ "open": [
+  {
+   "jobid": "195853",
+   "state": "RUNNING",
+   "arm": "MNT=512 PX=1003520",
+   "text": "MNT=512 PX=1003520 \u2014 job 195853 RUNNING 26:05"
+  },
+  {
+   "jobid": "195856",
+   "state": "RUNNING",
+   "arm": "ft_long.sbatch",
+   "text": "ft_long.sbatch \u2014 job 195856 RUNNING 9:05:30"
+  },
+  {
+   "jobid": "195988",
+   "state": "PENDING",
+   "arm": "WAIT_MIN=5",
+   "text": "WAIT_MIN=5 \u2014 job 195988 PENDING 0:00"
+  },
+  {
+   "jobid": "196288",
+   "state": "PENDING",
+   "arm": "MNT=512 PX=1003520",
+   "text": "MNT=512 PX=1003520 \u2014 job 196288 PENDING 0:00"
+  },
+  {
+   "jobid": "195854",
+   "state": "COMPLETED",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "text": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 \u2014 job 195854 COMPLETED, no verdict"
+  }
+ ],
+ "findings": [
+  "health PASS on the 9 house files at cap 512 (CPU, COMPLETED 0:0 8:03 homer-020, cell_health.py 981c0764 unedited): every file 1,500 rows, 1,500 judged, 0 unparseable; answers at the cap <= 2 / 1,500 (0.13%, bar 5%); slots documents 646,042, photos 79,322, text 80,003 (same for both controls). Judge: control s42 documents .650 / photos .686 / text .718; s43 .646 / .679 / .719; uncompressed .824 / .707 / .807. Wait-for-marker branch exercised (job started before 195855 had judged) (job 195859, closed)",
+  "re-run check PASS: uncompressed decoder on longdoc_pages_1500_p10 at cap 512, all 1,407 rows (LIMIT 1407 = same rows, same order) reproduces recorded 192287 on 1,407 / 1,407 predictions (100%, bar >= 99.5%), judge .6724 = .6724, prompt tokens equal on all rows; COMPLETED 0:0 1:19:22 homer-016; md5 eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, judge 02bc8748, model.py 2a1cc007 (192287 ran eval_mm_4b.sh b3d1cda1, model.py f8ae6efe: outputs identical). Recorded uncompressed long-document files at cap 512 (p10/p20/p40, mixed m10/m20/m40) are pairable (job 195857, closed)",
+  "health OK (195859): uncompressed decoder, house sets at cap 512, COMPLETED 0:0 57:53 homer-016: documents .824 (cap 32: .809), photos .707 (cap-32 file ran at 451,584 px, not comparable), text .807 (cap 32 .807); 1,500/1,500 judged each, 0 unparseable, answers at the cap 1 / 2 / 0 of 1,500 (<= 0.13%, bar 5%). Per-set md5: documents eval_mm_4b.sh 3bc52a92 / eval_mm_docqa.py dfe32aa0; photos + text 09ae66f9 / ef3c2b35 (compress_query edit 251acd8 landed 17:28) (job 195855, closed)",
+  "health wrapper smoke PASS: scripts/longread/health.sbatch 2f565900 ran cell_health.py 981c0764 (unedited) on qcomp's judged file of 195793 (read-only): marker found, 1,500 rows, 1,500 judged, 0 unparseable, judge .770, 0 at the 512 cap, slots 662,293 = qcomp health_195797; COMPLETED in seconds on homer-020 (CPU). Wait-for-marker branch not exercised (all markers present) (job 195858, closed)",
+  "Delta_drop known-positive control PASS (law: before the first arm-T read): length_effect.py (2ef82f2c, unedited) --strip_bucket on arm U's 4 recorded files per seed gives D +.0284 [+.0036,+.0533] s42 / +.0334 [+.0078,+.0597] s43 = recorded within 0.0000 at n 1,407; a file paired with itself gives exactly 0 (n 1,407, 0 non-zero) at both seeds; COMPLETED 0:0 0:22 homer-020 (CPU); dctl.sbatch a86be7dd; outputs expQ/longread/length/ctl_*.json (job 195792, closed)"
+ ],
+ "wrong": [
+  "The campaign idled 11.4 h of its 31.5 h window (36%) \u2014 with work outstanding, that is the main operational fact.",
+  "5 of 12 LLM wakes returned rc\u22600.",
+  "Alert raised: the last two LLM wakes failed fast (rc!= in <s) \u2014 unknown: r|2026-12-09.",
+  "Alert raised: the last two LLM wakes failed fast (rc!= in <s) \u2014 unknown: r|2026-12-10.",
+  "4 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 195757 195758 195759 195791."
+ ],
+ "arms": [
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "195757",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault: FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log, 3 of 3 cells there + another user's job; same command ran on homer-012 (195760). Relaunched once with --exclude=homer-011"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "195758",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault: FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log, 3 of 3 cells there + another user's job; same command ran on homer-012 (195760). Relaunched once with --exclude=homer-011"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "195759",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault: FAILED 0:53 (RaisedSignal:53) in 1 s on homer-011 before writing its log, 3 of 3 cells there + another user's job; same command ran on homer-012 (195760). Relaunched once with --exclude=homer-011"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195760",
+   "state": "CANCELLED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min); killed by the wake, no result file written; relaunched once more with homer-012 excluded (relaunch 2 of 2)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195761",
+   "state": "CANCELLED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min); killed by the wake, no result file written; relaunched once more with homer-012 excluded (relaunch 2 of 2)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195762",
+   "state": "CANCELLED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "node fault homer-012: CUDA Error 802 (system not yet initialized) at torch init, eval ran on CPU (0 MiB GPU, 0% util, no row done in 25 min); killed by the wake, no result file written; relaunched once more with homer-012 excluded (relaunch 2 of 2)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195767",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file. 3rd launch of this cell needs the owner (relaunch cap 2 used)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195768",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file. 3rd launch of this cell needs the owner (relaunch cap 2 used)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195769",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "node fault homer-013: CUDA Error 802 (system not yet initialized) at torch init, CPU fallback; killed by the wake after 2 min, no result file. 3rd launch of this cell needs the owner (relaunch cap 2 used)"
+  },
+  {
+   "arm": "kind=build_long_rows arm=F tag=smoke_v2 per_size=20 sizes=10,20,40 rows=20000 smoke=2000 keep=4",
+   "jobid": "195785",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "smoke build PASS (plumbing, decides nothing): COMPLETED 0:0 on homer-012 (CPU), 2,000 rows (every 10th of 20,000) -> 60 long rows (docmatix 29, docvqa 22, chartqa 6, infographic_vqa 3) at 10/20/40 pages, 1.2 GB; doc key 'source-document' groups questions (docmatix 1,000 rows / 730 docs, docvqa 700/456, infographic 200/127, chartqa 100/50); 479 / 2,000 source rows hold 5 docs (cut to 4)"
+  },
+  {
+   "arm": "kind=audit_long_rows arm=F1 tag=smoke_v2 dml=6144 topk=40 n_long=0 n_same=200",
+   "jobid": "195786",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "smoke audit PASS (plumbing, 60 long rows; decides nothing): COMPLETED 0:0 1:13 homer-012, MaxRSS 16 GB; errors 0 (n_mems assert 60/60); slots p50 2,394, max 4,816, by size 10/20/40 pages = 1,200/2,396/4,794; prompt max 5,106 <= DML 6,144 (0 over); untouched rows same decoder ids 200/200, same <MEM> count 200/200, control at its 1,024 cap 0; natural set 8,000/8,000 rows hold 1 doc (topk 40 un-cuts nothing); gold-position bins 3.0-15.2% on 66 gold pages (too few to read the 5-15% bar)"
+  },
+  {
+   "arm": "kind=build_long_rows arm=F tag=docpages_v1 per_size=1000 sizes=10,20,40 rows=20000 smoke=0 keep=4",
+   "jobid": "195787",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "full build PASS (plumbing, decides nothing): COMPLETED 0:0 6:08 homer-012 (CPU), MaxRSS 59.5 GB (over --mem 48G; gpu-be does not enforce it); data/longread_docpages_v1 = 20,000 rows in source order, 3,000 long rows = 1,000 each at 10/20/40 pages (docmatix 1,476, docvqa 1,060, infographic_vqa 317, chartqa 147), 4,745 source rows held 5 docs (cut to 4); 18 GB (source data shards 11 GB; images copied as bytes, never re-encoded)"
+  },
+  {
+   "arm": "kind=audit_long_rows arm=F1 tag=docpages_v1 dml=6144 topk=40 n_long=0 n_same=200",
+   "jobid": "195788",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "F1 audit PASS on ALL 3,000 long rows (law asks 200) + 200 untouched rows: n_mems errors 0; slots p50 2,395 >= 1,000, max 4,843 >= 4,000 (10/20/40 pages = 1,198/2,396/4,791); prompt max 5,134, over DML 6,144 = 0; untouched rows same decoder ids 200/200 and same <MEM> count 200/200 vs control collator (topk 4); gold-page depth bins 9.6-10.8% each (bar 5-15%, 3,413 gold pages); built 18.5 GB, 4,802 GB free (floor 200); COMPLETED 0:0 9:18 homer-012 (CPU), MaxRSS 25.9 GiB"
+  },
+  {
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
+   "jobid": "195789",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "launcher invariant PASS: ft_long.sbatch 42 cfg (md5 f8f766d0, bash -n OK) resolved the full-run config; config_check.py vs expQ/rebuild/ft_P_s42/training_config.yaml: 3 differences, 0 unexpected = collator_kwargs.decoder_max_length 1024->6144, collator_kwargs.topk_docs 4->40, data.training_dataset docpages_20k_1m_teacher:20000 -> longread_docpages_v1:20000 (+ natural 8k unchanged); COMPLETED 0:0 1:00 homer-010 (CPU)"
+  },
+  {
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
+   "jobid": "195790",
+   "state": "COMPLETED",
+   "gpu_h": 0.9,
+   "verdict": "closed",
+   "headline": "F2 GPU smoke PASS (plumbing + wall projection, decides no science): 20 steps x 64 = 1,280 rows (0.046 epoch) on the real mix; in-job config check 4 diffs, 0 unexpected (3 allowed + max_steps); no OOM on one A100-80GB, peak GPU memory 60,054 MiB (sacct gres/gpumem), util 97%; loss finite, no NaN: .555 (step 10) / .522 (step 20), eval_loss .481 (control at the same steps .575 / .535, other lr schedule); s/step from step 10 to 20 = 1,305 s / 10 = 130.5 -> 437 steps = 15.8 h <= 18 h bar; MaxRSS 42.9 GiB; COMPLETED 0:0 51:40 homer-020. Read on the real mix (trainer shuffles rows; '40-page rows first' not imposed: owner reading at the checkpoint)"
+  },
+  {
+   "arm": "kind=dctl arm=T_ctl",
+   "jobid": "195791",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "launch fault (my launcher, not the script): length_effect.py found 0 common questions because p10 / p40 query_ids end in __p10 / __p40 and dctl.sbatch omitted --strip_bucket; FAILED 1:0 in 1 s homer-020. Fixed in dctl.sbatch, relaunched"
+  },
+  {
+   "arm": "kind=dctl arm=T_ctl",
+   "jobid": "195792",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "Delta_drop known-positive control PASS (law: before the first arm-T read): length_effect.py (2ef82f2c, unedited) --strip_bucket on arm U's 4 recorded files per seed gives D +.0284 [+.0036,+.0533] s42 / +.0334 [+.0078,+.0597] s43 = recorded within 0.0000 at n 1,407; a file paired with itself gives exactly 0 (n 1,407, 0 non-zero) at both seeds; COMPLETED 0:0 0:22 homer-020 (CPU); dctl.sbatch a86be7dd; outputs expQ/longread/length/ctl_*.json"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "195853",
+   "state": "RUNNING",
+   "gpu_h": 0.4,
+   "verdict": "-",
+   "headline": "-"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195854",
+   "state": "COMPLETED",
+   "gpu_h": 4.5,
+   "verdict": "-",
+   "headline": "-"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "195855",
+   "state": "COMPLETED",
+   "gpu_h": 1.0,
+   "verdict": "closed",
+   "headline": "health OK (195859): uncompressed decoder, house sets at cap 512, COMPLETED 0:0 57:53 homer-016: documents .824 (cap 32: .809), photos .707 (cap-32 file ran at 451,584 px, not comparable), text .807 (cap 32 .807); 1,500/1,500 judged each, 0 unparseable, answers at the cap 1 / 2 / 0 of 1,500 (<= 0.13%, bar 5%). Per-set md5: documents eval_mm_4b.sh 3bc52a92 / eval_mm_docqa.py dfe32aa0; photos + text 09ae66f9 / ef3c2b35 (compress_query edit 251acd8 landed 17:28)"
+  },
+  {
+   "arm": "ft_long.sbatch",
+   "jobid": "195856",
+   "state": "RUNNING",
+   "gpu_h": 9.1,
+   "verdict": "-",
+   "headline": "probe @0.55 loss200=.412 ctl_loss200=.410 eval_loss100=.383 ctl_eval_loss100=.365 eval_loss200=.345 ctl_eval_loss200=.360 s_step=134 nan=0"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p10 limit=1407 image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 PX=1003520 TOPK=1000",
+   "jobid": "195857",
+   "state": "COMPLETED",
+   "gpu_h": 1.3,
+   "verdict": "closed",
+   "headline": "re-run check PASS: uncompressed decoder on longdoc_pages_1500_p10 at cap 512, all 1,407 rows (LIMIT 1407 = same rows, same order) reproduces recorded 192287 on 1,407 / 1,407 predictions (100%, bar >= 99.5%), judge .6724 = .6724, prompt tokens equal on all rows; COMPLETED 0:0 1:19:22 homer-016; md5 eval_mm_4b.sh 3bc52a92, eval_mm_docqa.py dfe32aa0, judge 02bc8748, model.py 2a1cc007 (192287 ran eval_mm_4b.sh b3d1cda1, model.py f8ae6efe: outputs identical). Recorded uncompressed long-document files at cap 512 (p10/p20/p40, mixed m10/m20/m40) are pairable"
+  },
+  {
+   "arm": "kind=health arm=C files=1 cap=512 WAIT_MIN=1",
+   "jobid": "195858",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "health wrapper smoke PASS: scripts/longread/health.sbatch 2f565900 ran cell_health.py 981c0764 (unedited) on qcomp's judged file of 195793 (read-only): marker found, 1,500 rows, 1,500 judged, 0 unparseable, judge .770, 0 at the 512 cap, slots 662,293 = qcomp health_195797; COMPLETED in seconds on homer-020 (CPU). Wait-for-marker branch not exercised (all markers present)"
+  },
+  {
+   "arm": "kind=health arm=C files=9 cap=512",
+   "jobid": "195859",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "health PASS on the 9 house files at cap 512 (CPU, COMPLETED 0:0 8:03 homer-020, cell_health.py 981c0764 unedited): every file 1,500 rows, 1,500 judged, 0 unparseable; answers at the cap <= 2 / 1,500 (0.13%, bar 5%); slots documents 646,042, photos 79,322, text 80,003 (same for both controls). Judge: control s42 documents .650 / photos .686 / text .718; s43 .646 / .679 / .719; uncompressed .824 / .707 / .807. Wait-for-marker branch exercised (job started before 195855 had judged)"
+  },
+  {
+   "arm": "WAIT_MIN=5",
+   "jobid": "195988",
+   "state": "PENDING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "196288",
+   "state": "PENDING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
+  }
+ ],
+ "artifacts": [],
+ "ledger_entries": 47
+}
