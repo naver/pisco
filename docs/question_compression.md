@@ -6,14 +6,15 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-11 03:35).** Everything before training is in, and the owner released the trained arm
+**Where it stands (2026-12-11 04:10).** Everything before training is in, and the owner released the trained arm
 (2026-12-10 23:59: "yes, train seed 42 at 8 tokens per slot"). At 8 tokens per slot the start model writes the
 question back from its 2 slots with word recall .988 (provisional: the readback's plain-text control missed its own
 bar on photos, below). A decoder never trained on question slots loses about 20 pt on documents when the question
 arrives that way. The seed-42 finetune with the question as slots is training (job 196239, 28,000 rows = 1 epoch,
-ends ≈ 11:50); its six reads follow it automatically (job 196240). At 6,400 rows its held-out loss is still .148
-above the control's, just over the .137 the law allowed for starting seed 43 now. The owner chose to wait (2026-12-11
-03:32): seed 43 starts only if seed 42 passes gate 2 on its own (below, "Mid-run check").
+ends ≈ 12:05); its six reads follow it automatically (job 196240, ≈ 14:30). After 6,400 rows (0.23 epoch) it has
+won back about 8 of those 20 pt on documents, but still sits 11 pt under the finished control (preview, decides
+nothing), and its train-loss gap to the control has stayed at ≈ .10-.11 since then. The owner chose to wait
+(2026-12-11 03:32): seed 43 starts only if seed 42 passes gate 2 on its own (below, "Mid-run check").
 
 Judge accuracy everywhere = Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`), in [0, 1], ↑ better, pt = .01;
 answer cap 512 tokens; differences paired per question by `scripts/paired_judge.py` (bootstrap 95% CI, McNemar).
@@ -101,26 +102,40 @@ What it means: the plumbing works (4 of the gate's 5 bars); the 5th bar, "loss b
 The run starts where the zero-shot read says it should (higher loss) and the gap shrinks within 1,280 rows; the owner
 saw these numbers and released the full run.
 
-## Mid-run check — seed 42 at 6,400 rows (job 196239; decides nothing, gates the seed-43 start)
+## Mid-run check — seed 42 (job 196239; decides nothing, gates the seed-43 start)
 
 Same start model, same rows in the same order, same 64 held-out rows (split drawn before training from numpy seed 42
 in `pisco/train.py`; not checked row by row). Control = `expQ/rebuild/ft_P_s42` (question in plain text).
 
-| step (rows seen, epoch) | train loss, question as slots ↓ | train loss, control ↓ | gap |
+| step (rows seen, epoch) | train loss, question as slots ↓ | train loss, control ↓ | gap ↓ |
 |---|---|---|---|
 | 10 (640, 0.02) | .881 | .575 | +.306 |
 | 20 (1,280, 0.05) | .727 | .535 | +.192 |
 | 50 (3,200, 0.11) | .566 | .428 | +.138 |
 | 100 (6,400, 0.23) | .525 | .421 | +.104 |
+| 110 / 120 / 130 / 140 (7,040-8,960, 0.25-0.32) | .507 / .534 / .534 / .486 | .394 / .432 / .430 / .373 | +.113 / +.102 / +.104 / +.113 |
 | held-out loss at step 100 | .513 | .365 | **+.148** |
 
-What it means: the decoder is learning to read the question from slots (train gap .306 → .104), but it closes
-slowly after 3,200 rows, and on the held-out rows it still sits .148 above the plain-text question. The law's bar for
-starting seed 43 at this point was a gap under .137 (the smoke's); it MISSED by .011. The owner's answer
+**Documents preview of the step-100 model** (job 196289, question as slots, n 1,500 paired; decides nothing — a
+quarter-trained arm against FINISHED models, so it under-states the arm). Documents 8 tokens per slot (107.7 slots per
+page), question 8 tokens per slot (median 2 slots); slot growth +0.61%.
+
+| model read with the question as slots | documents judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar this-only / other-only | answers ≥ 400 chars ↓ | health |
+|---|---|---|---|---|---|---|---|
+| seed 42 after 6,400 rows | .538 | control `ft_P_s42`, finished, plain question | .650 | **−11.2 pt** [−13.4, −8.9] | 80 / 248, p < .001 | 2 / 1,500 | OK |
+| seed 42 after 6,400 rows | .538 | the control itself read with the question as slots (zero-shot, 196054) | .455 | **+8.3 pt** [+5.9, +10.7] | 228 / 103, p < .001 | 2 / 1,500 | OK |
+
+Per source vs the control: infovqa .414 vs .522 (−10.8), mpdocvqa .604 vs .710 (−10.6), slidevqa .596 vs .718
+(−12.2). Uncompressed decoder on the same questions .824. Health: 1,500 judged, 0 unparseable, 0 prompt-length
+errors, 0 empty answers, `compress_query` true, slots = control + question.
+
+What it means: the decoder is learning to read the question from slots — 0.23 epoch won back about 8 of the 19.5 pt
+the zero-shot read lost — but the train-loss gap has stayed at ≈ .10-.11 from 6,400 to 8,960 rows instead of closing.
+For gate 2 the remaining 0.77 epoch must take the documents gap from about −11 pt to above −3 pt (CI lower bound).
+The law's bar for starting seed 43 at step 100 was a held-out gap under .137; it MISSED by .011. The owner's answer
 (2026-12-11 03:32, 0 GPU-h): seed 43 is trained only if seed 42 passes gate 2 on its own; a documents lower bound
 between −4 and −3 pt goes to the owner as the law's "promising" question first; below −4 pt the arm closes on seed 42
-alone. A documents read of this step-100 model with the question as slots is running (job
-196289; paired with the control's FINAL model, so it under-states the arm).
+alone.
 
 ## Gate 2 — accuracy (not read yet: seed 42 training, job 196239; reads chained, job 196240)
 
@@ -133,6 +148,6 @@ health | verdict. PASS = documents CI lower bound above −3 pt at both seeds an
 | question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
 | 4 | 4 | .993 | — | — | not needed unless rate 8 fails |
-| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | training (seed 42) | first rate to train |
+| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42 training; preview after 6,400 rows .538 (decides nothing) | first rate to train |
 | 16 | 1 | .869 | — | — | loses words |
 | 32 | 1 | .740 | — | — | loses words and numbers |

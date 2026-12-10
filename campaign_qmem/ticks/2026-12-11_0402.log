@@ -1,0 +1,68 @@
+== campaign qmem wake 2026-12-11_0402  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796929322 live=196239:RUNNING,196240:PENDING running=1 pending=1 problems=0 problems_other=0 new=0 gpuh24=8.3 idle_h=0.0 min_util=99 alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4620 sig=7fdfb9cc same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196289_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:196289 (ended)   (NEXT was: wake-when job:196289 max 3h)
+== session 73e18931-a98c-4286-945b-d7635f95f149  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-11_0402   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+115 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem; cat CAMPAIGN.md; echo ======; cat STATE.md; echo =====; cat known_issues.md; ls -la
+  ↳ <persisted-output> (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem; wc -l CAMPAIGN.md STATE.md known_issues.md; ls -la
+  ↳ 334 CAMPAIGN.md (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+334 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem; cat STATE.md; echo =====VERIFY; cat VERIFY.md; echo ====CODEREVIEW; cat CODEREVIEW.md
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+142 lines)
+Checking the step-100 preview read that just finished, then pairing it with the control.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -30 eval_mm_4b_196289.out; echo; grep -ci 'exceeds' eval_mm_4b_196289.out; grep -c 'Error 802' eval_mm_4b_196289.out; sacct -j 196289 --format=JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n | hea…
+  ↳ match/mpdocvqa               0.5860 (+41 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -60 scripts/paired_judge.py | grep -n -E 'argparse|add_argument|def main|usage' ; ls expQ/longread/ctl_P_s42/eval/ | grep docqa; ls expQ/qmem/zs_P_s42/eval/ 2>/dev/null | head; ls expQ/base_qwen35…
+  ↳ 8:import argparse (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; P=expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_checkpoint-100_mm_docqa_1500_1m.json; C=expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; Z=expQ/…
+  ↳ judge: QC_step100 = expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_checkpoint-100_mm_docqa_1500_1m.json (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls expQ/rebuild/ft_P_s42/ ; python3 - <<'EOF' ⏎ import json ⏎ P='expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_checkpoint-100_mm_docqa_1500_1m.json' ⏎ C='expQ/longread/ctl_P_s42/e…
+  ↳ checkpoint-400 (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ import json ⏎ P='expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_checkpoint-100_mm_docqa_1500_1m.json' ⏎ C='expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520…
+  ↳ P {'n': 1500, 'image_max_pixels': 1003520, 'query_dependent': False, 'compress_query': True, 'query_compr_rate': None, 'judge': 0.538} (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; f=expQ/qmem/ft_qc_196239.out; tail -c 3000 $f | tr '\r' '\n' | grep -E '[0-9]+/437' | tail -2; grep -E "'loss'|'eval_loss'" $f | tail -8; grep -ci nan $f; grep -c 'Error 802' $f; ls expQ/qmem/ft_qc_s42…
+  ↳ 32%|███▏      | 141/437 [3:52:37<8:11:26, 99.62s/it]  (+108 lines)
+Preview read done: the step-100 model scores .538 on documents vs .650 for the finished control. Now comparing the training curve with the control's, then recording.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ import json ⏎ for s in (42,43): ⏎     d=json.load(open(f'expQ/rebuild/ft_P_s{s}/checkpoint-437/trainer_state.json')) ⏎     L={e['step']:e for e in d['log_history']} ⏎     print(s, […
+  ↳ 42 [(100, None), (110, 0.3935579776763916), (120, 0.43172531127929686), (130, 0.42969117164611814), (140, 0.37264606952667234)] (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l docs/question_compression.md; cat docs/question_compression.md
+  ↳ 138 docs/question_compression.md (+138 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 196289 closed "preview, decides nothing (law 'Arm Q mid-run'): seed-42 step-100 model (6,400 rows, 0.23 epoch) read with the question as slots (QC=1, MNT=512, PX=1003520), documents n 1,…
+  ↳ verdict recorded: 196289 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 196239 "result: 142/437 steps (9,100 rows, 0.32 epoch) at 04:01 on homer-009, ~98 s/step -> ends ~12:05; 0 NaN, 0 Error 802. Train-loss gap to control s42 on the same rows: step 100 .104…
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Now rewriting the mid-run section of the results doc with the preview table.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon display --exp qmem 2>&1 | tail -2; expmon campaign report --section leaves 2>&1 | head -40
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs) (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search display table 2>&1 | head -12
+  ↳ == 16 open report(s) matching 'display table', every machine, newest first == (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -o '<tr' display_qmem.html | wc -l; grep -c '196289' display_qmem.html
+  ↳ 15 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same be8057a1 "qmem 2026-12-11 04:10: display --exp qmem again prints '0 table rows, 0 media files from 0 runs' while display_qmem.html has 15 <tr> rows incl. the new 196289 verdict; the…
+  ↳ logged as a +1 of be8057a1 (entry a158bb2d) -> /home/hdejean/.claude/feedback/ncp.log
+Writing the state file and the wait condition.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/^The 13 earlier cells (195860/The 12 earlier cells (195860/' campaign_qmem/STATE.md; grep -n 'earlier cells' campaign_qmem/STATE.md ⏎ expmon note "qmem wake 2026-12-11 04:02 (step-100 preview…
+  ↳ 73:The 12 earlier cells (195860, 195861, 195933, 195934, 195935, 196053-196055, 196094-196096, 196289) all ended with a (+4 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196240 max 12h (full)", "summary": "Nothing needed from the owner. The early check read on documents (the model after 6,400 of 28,000 training rows, with the question given as slots) finished cleanly.…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.5401 turns=26 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196240 max 12h (full)", "summary": "Nothing needed from the owner. The early check read on documents (the model after 6,400 of 28,000 training rows, with the question given as slots) finished cleanly. It does not decide the campaign. It scores .538 against .650 for the fully trained control: −11.2 pt, 95% confidence interval [−13.4, −8.9], 1,500 questions paired. That is +8.3 pt [+5.9, +10.7] over the model that was never trained to read question slots. On the same training rows, the training-loss gap to the control has stayed flat at about .10-.11 from step 100 to step 140. Before that it had been closing. Training is healthy: 142 of 437 steps (0.32 epoch), no NaN, ending about 12:05. The six evaluation reads that decide the campaign are queued to start automatically when training ends, about 14:30. Recorded: verdict on the early check (job 196289), a loss probe on the training job (196239), the early-check table and loss curve in docs/question_compression.md, STATE.md rewritten, a ledger note, and the display page refr…", "launched": [], "verdicts": [{"jobid": "196289", "verdict": "closed", "note": "early check, decides nothing: model after 6,400 rows, documents .538 vs finished control .650 = -11.2 pt [-13.4,-8.9]; vs never-trained read .455 = +8.3 pt; health OK"}], "gripes": ["+1 on open report be8057a1: 'expmon display --exp qmem' prints '0 table rows … 0 runs', but the page it writes has 15 rows"]}
+== final:
+{"next":"wake-when","wake_when":"job:196240 max 12h (full)","summary":"Nothing needed from the owner. The early check read on documents (the model after 6,400 of 28,000 training rows, with the question given as slots) finished cleanly. It does not decide the campaign. It scores .538 against .650 for the fully trained control: −11.2 pt, 95% confidence interval [−13.4, −8.9], 1,500 questions paired. That is +8.3 pt [+5.9, +10.7] over the model that was never trained to read question slots. On the same training rows, the training-loss gap to the control has stayed flat at about .10-.11 from step 100 to step 140. Before that it had been closing. Training is healthy: 142 of 437 steps (0.32 epoch), no NaN, ending about 12:05. The six evaluation reads that decide the campaign are queued to start automatically when training ends, about 14:30. Recorded: verdict on the early check (job 196289), a loss probe on the training job (196239), the early-check table and loss curve in docs/question_compression.md, STATE.md rewritten, a ledger note, and the display page refreshed. Next wake: when the reads (job 196240) end. Then: training health, the gate-2 table for seed 42, and seed 43 under the owner's rule (only if seed 42 passes on its own). Campaign usage: 14 of 30 jobs, about 8.4 of 40 GPU-hours.","launched":[],"verdicts":[{"jobid":"196289","verdict":"closed","note":"early check, decides nothing: model after 6,400 rows, documents .538 vs finished control .650 = -11.2 pt [-13.4,-8.9]; vs never-trained read .455 = +8.3 pt; health OK"}],"gripes":["+1 on open report be8057a1: 'expmon display --exp qmem' prints '0 table rows … 0 runs', but the page it writes has 15 rows"]}
+== rc=0 secs=258
+== verify: 14/19
+== news nd28755 posted for pisco:qmem by its tick: TL;DR: seed 43 waits for seed 42's gate-2 read (owner, 2026-12-11 03:32)
+== news n52c613 posted for pisco:qmem by its tick: Step-100 documents preview of arm Q seed 42 (decides nothing) — job 196289, closed: .538 vs finished control .650 = −11.2 pt [−13.4, −8.9] (80/248), per source −10.8/−10.6/−12.2; vs zero-shot +8.3 [+5.9, +10.7] (228/103); health OK, slots 649,978 = 646,042 + question (+0.61%)
+== codereview: none
