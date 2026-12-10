@@ -1,0 +1,31 @@
+== code review 2026-12-10_1832  model=claude-sonnet-5-5  files=6 (the wake's own: 6)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+== session f51eb5e5-c3dd-4227-a040-6b82c743cace  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qmem -- 2026-12-10_1832 (+719 lines)
+→ Grep: {"pattern": "def make_collator|def gen_pisco|def compress_sliced|def _build_chat_prompt|def _pos_kwargs|compress_sliced\\(|_build_chat_prompt\\(", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "conten…
+  ↳ 73:def _build_chat_prompt(tokenizer, *, background: str, question: str, system: str = None) -> str: (+11 lines)
+→ Grep: {"pattern": "def query_chunks|def example_chunks|query_compr_rate|def clean_text|total_mems", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content"}
+  ↳ 56:    def clean_text(self, text: str) -> str: (+14 lines)
+→ Grep: {"pattern": "QC|TOPK|CML|QCR|PX|MNT|done|LIMIT|\\$3|\\$4", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+23 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 70	    return text[i + len("Answer:"):].strip() if i >= 0 else text.strip() (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 266	 (+49 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 535	    def __init__( (+124 lines)
+→ Glob: {"pattern": "{data/mm_ft_docpages_20k_1m_teacher,data/mm_ft_natural_8k_teacher,eval_data/mm_docqa_1500_1m,eval_data/text_mrqa_ood_1500,expQ/rebuild/ft_P_s42/model/config.json,expQ/rebuild/P/model/config.json,expQ/qmem/zs_P_s4*/model/config.…
+→ Grep: {"pattern": "def compress\\(|def decoder_eos_ids|ae_token\\b|def replace_embeddings", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "-A": 3}
+  ↳ 761:        decoder_tokenizer.ae_token = "<AE>"  # token for autoencoding on decoder side (+20 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "ae_token", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/probe_mem_recall.py", "output_mode": "content", "-C": 3}
+  ↳ 97-        emb = model.compress(comp["compressor_input_ids"], comp["compressor_attention_mask"], (+6 lines)
+→ Bash: ls -d /beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher /beegfs/scratch/user/hdejean/pisco/data/mm_ft_natural_8k_teacher /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model /beegfs/scratch/user/hdejean/pisco/expQ/reb…
+  ↳ <tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>
+→ StructuredOutput: {"summary": "The change adds the qmem gate (G0), a question read-back probe, an eval launcher that runs all sets in one job, and an identity check; all call the current collator and eval APIs correctly. I found no crash or wrong-number risk…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.2939 turns=13 is_error=False denials=0
+== declared: {"summary": "The change adds the qmem gate (G0), a question read-back probe, an eval launcher that runs all sets in one job, and an identity check; all call the current collator and eval APIs correctly. I found no crash or wrong-number risk; one gate threshold may fail spuriously, which is a suggestion only.", "findings": [{"file": "scripts/qmem/g0_qslots.py", "line": 215, "severity": "suggestion", "problem": "The known-positive check (d) repeats the question 20 times, but query_chunks cuts the chunk at compressor_max_length (256 for the documents sets). At rate 8 the repeated question is capped near 33 slots, so a question of about 30 or more tokens (4+ slots) gives under 10x. If the median document question is that long, the gate exits 4 (instrument FAIL) although the counter is fine.", "fix": "Compare against min(20x, the cap-limited expected slots), or repeat the question only up to compressor_max_length before computing the ratio."}]}
+== final:
+{"summary":"The change adds the qmem gate (G0), a question read-back probe, an eval launcher that runs all sets in one job, and an identity check; all call the current collator and eval APIs correctly. I found no crash or wrong-number risk; one gate threshold may fail spuriously, which is a suggestion only.","findings":[{"file":"scripts/qmem/g0_qslots.py","line":215,"severity":"suggestion","problem":"The known-positive check (d) repeats the question 20 times, but query_chunks cuts the chunk at compressor_max_length (256 for the documents sets). At rate 8 the repeated question is capped near 33 slots, so a question of about 30 or more tokens (4+ slots) gives under 10x. If the median document question is that long, the gate exits 4 (instrument FAIL) although the counter is fine.","fix":"Compare against min(20x, the cap-limited expected slots), or repeat the question only up to compressor_max_length before computing the ratio."}]}
+== rc=0

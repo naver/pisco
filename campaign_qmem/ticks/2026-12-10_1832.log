@@ -1,0 +1,153 @@
+== campaign qmem wake 2026-12-10_1832  reasons=news,first  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796895122 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4721 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 8e5f04cc-9d2f-40f4-9b87-a408977d4502  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-10_1832   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+88 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && ls -la && cat CAMPAIGN.md
+  ↳ <persisted-output> (+30 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+321 lines)
+→ Bash: cat STATE.md && echo ---- && cat DECISIONS.md && echo ---- && cat QUESTION.md && echo ---- && cat QUESTION_REVIEW.md && echo ---- && cat campaign.conf | grep -v '^#' | grep -v '^$'
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+181 lines)
+→ Bash: cat known_issues.md | head -150
+  ↳ <persisted-output> (+16 lines)
+Starting the first wake of campaign qmem: reading the known-issues table and the ledger, then writing the feasibility check (G0) script.
+→ Bash: awk -F'|' 'NR>5 {print NR": "substr($2,1,160)}' known_issues.md | head -80
+  ↳ 6: --- (+69 lines)
+→ Bash: sed -n '71,75p' known_issues.md; sed -n '20p;44p;67p;68p;69p' known_issues.md
+  ↳ | a GPU job RUNNING for many minutes with no progress; its log line 3 says `CUDA initialization: Unexpected error from cudaGetDeviceCount() … Error 802: system not yet initialized`; `expmon occupancy` (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls scripts/qcomp/ scripts/qmem/ 2>&1; git log --oneline -8 -- pisco/ scripts/eval_mm_docqa.py eval_mm_4b.sh; git status --short pisco/ scripts/eval_mm_docqa.py eval_mm_4b.sh test_mm_collators.py; md5…
+  ↳ ls: cannot access 'scripts/qmem/': No such file or directory (+24 lines)
+→ Bash: cat scripts/qcomp/shakeout.sbatch && wc -l scripts/qcomp/shakeout.py && sed -n 1,80p scripts/qcomp/shakeout.py
+  ↳ #!/bin/bash (+110 lines)
+→ Bash: sed -n 80,211p scripts/qcomp/shakeout.py
+  ↳ docs = [d if d else " " for d in row["docs"]]   # as scripts/eval_mm_docqa.py gen_pisco (+131 lines)
+Now reading the new question-as-slots code in the collator and the eval, so the G0 check builds prompts the same way.
+→ Bash: grep -n "compress_query\|query_compr_rate\|def query_chunks\|def example_chunks\|def torch_call\|def _prompt\|def build_prompt\|one_row_pad_guard" pisco/mm_collator.py | head -50
+  ↳ 385:    def torch_call(self, examples: List[Dict[str, Any]]) -> Dict[str, Any]: (+15 lines)
+→ Bash: sed -n 530,760p pisco/mm_collator.py
+  ↳ last columns of both; the collator asserts those tails coincide token for token. (+203 lines)
+→ Bash: sed -n 240,330p scripts/eval_mm_docqa.py; grep -n "compute_prompt_and_prefix_length\|def compute_prompt" scripts/eval_mm_docqa.py pisco/collator.py | head
+  ↳ def mem_attention(model: PISCO, emb, dec, device) -> torch.Tensor: (+93 lines)
+→ Bash: grep -n "def _build_chat_prompt" -A 25 scripts/eval_mm_docqa.py; sed -n 790,840p pisco/collator.py; grep -n "^class " pisco/collator.py pisco/mm_collator.py
+  ↳ 73:def _build_chat_prompt(tokenizer, *, background: str, question: str, system: str = None) -> str: (+87 lines)
+→ Bash: grep -n "def collate_compressor" -A 60 pisco/mm_utils.py | head -90; grep -n "one_row_pad_guard" pisco/model.py | head
+  ↳ 214:def collate_compressor(batches: Sequence[MMChunkBatch], collator, vision_ids: Tuple[int, int, int]) -> dict: (+64 lines)
+→ Bash: sed -n 915,975p pisco/model.py
+  ↳ ) -> torch.Tensor: (+60 lines)
+Writing the G0 feasibility check now; first checking the control finetune's exact collator settings so the check uses the same ones.
+→ Bash: cat scripts/rebuild/ft.sbatch | head -80; grep -n "collator_kwargs" -A 25 expQ/rebuild/ft_P_s42/training_config.yaml 2>/dev/null | head -40; ls expQ/rebuild/ft_P_s42/
+  ↳ #!/bin/bash (+99 lines)
+→ Bash: sed -n 1,60p expQ/rebuild/ft_P_s42/training_config.yaml; grep -n "collator" -A 12 pisco/configs/finetune_mm.yaml | head -30
+  ↳ output_dir: ./outputs/run (+54 lines)
+→ Bash: sed -n 1,80p eval_mm_4b.sh
+  ↳ #!/bin/bash (+79 lines)
+→ Bash: grep -n "image_max_pixels\|decoder_max_length\", \|--decoder_max_length\|--compressor_max_length\|^import\|^from\|^sys.path\|def main\|__main__" scripts/eval_mm_docqa.py | head -40
+  ↳ 17:--compressor_max_length, clean_text, the OSCAR query prefix with --query_dependent). A prompt longer than (+37 lines)
+→ Bash: sed -n 666,700p scripts/eval_mm_docqa.py; sed -n 720,760p scripts/eval_mm_docqa.py
+  ↳ except KeyError: (+75 lines)
+→ Bash: ls run_tests_cpu.sh 2>/dev/null && cat run_tests_cpu.sh; sacct -j 195754,195861 -o JobID,Elapsed,MaxRSS,ReqMem,NodeList,State -P | head; git log -1 --format='%h %cd' -- test_mm_collators.py; git status --short test_mm_collators.py
+  ↳ run_tests_cpu.sh (+29 lines)
+Still on the first wake: writing the G0 feasibility-check script; checking dataset column names from their metadata files (no data loading on the login node).
+→ Bash: for d in data/mm_ft_docpages_20k_1m_teacher data/mm_ft_natural_8k_teacher eval_data/mm_docqa_1500_1m eval_data/mm_naturalqa_1500 eval_data/text_mrqa_ood_1500; do f=$(find $d -maxdepth 2 -name dataset_info.json | head -1); echo "$d: $(python…
+  ↳ data/mm_ft_docpages_20k_1m_teacher: ['docs', 'doc_images', 'query', 'answers', 'gold_positions', 'source', 'query_id', 'gold_label', 'mistral_label'] (+35 lines)
+→ Bash: tail -5 run_tests_cpu_195861.out; grep -n "teacher_inputs" pisco/configs/finetune_mm.yaml; grep -n "mem_token_id\b" pisco/model.py | head -3; grep -n "^def main\|^if __name__\|sys.exit\|passed" test_mm_collators.py | tail -5
+  ↳ ---------------------------------------------------------------------- (+8 lines)
+→ Bash: grep -n "=== test_mm_collators\|passed\|failed\|^Ran\|67" run_tests_cpu_195861.out | head; sed -n 835,850p test_mm_collators.py; grep -n "mem_token_id *=" pisco/model.py | head -3; grep -n "decoder_max_length" pisco/collator.py | head -5
+  ↳ 6:Ran 12 tests in 0.094s (+17 lines)
+Writing the two G0 files under `scripts/qmem/` (the law lets the wake write there freely).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/g0_qslots.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/g0_qslots.py (file state is current in your context — no need to Read it back)
+Tightening three spots in the script: diagnosis text on a prompt mismatch, the rate-8 check counted as an instrument check, and a row with a failed build counted as a fail on both checks.
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/g0_qslots.py' ⏎ s=open(p).read() ⏎ old='''                    if not ok: ⏎                         bf.append(f"{tag}: eval prompt ({n} tok) != finetune prefix (first diff at " ⏎                           …
+  ↳ compiled
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/g0_qslots.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/g0_qslots.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: ls -la expQ/longread/ctl_P_s42/eval/ 2>&1 | head; ls -la expQ/longread/ctl_P_s42 2>&1 | head -5; grep -n "JUDGE" eval_mm_4b.sh | head -5; ls expQ/qmem 2>&1
+  ↳ Exit code 2 (+15 lines)
+→ Bash: mkdir -p expQ/qmem/zs_P_s42 expQ/qmem/zs_P_s43 && ln -s /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model expQ/qmem/zs_P_s42/model && ln -s /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model expQ/qmem/zs_P_s43/model…
+  ↳ expQ/qmem/zs_P_s42/: (+18 lines)
+Script compiles and the launcher passes `bash -n`. Dry-running the launch to see the effective SLURM settings.
+→ Bash: expmon launch --help 2>&1 | head -40
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+16 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage G0 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 0:20:00 --mem 24G -c 4 --ok-exit 3,4,5,6 scripts/qmem/g0_qslots.sbatch 2 5 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 0:20:00 --mem 24G -c 4 scripts/qmem/g0_qslots.sbatch 2 5 (+3 lines)
+Dry run is right. Recording the intent in the ledger, then submitting the chain: small G0 trial → full G0 → the 100-row identity check.
+→ Bash: git rev-parse --short HEAD && md5sum scripts/qmem/g0_qslots.py scripts/qmem/g0_qslots.sbatch | cut -c1-8,33- && expmon note --exp qmem "wake 18:32 (first) intent: chain of 3 under --exp qmem. (1) G0 smoke scripts/qmem/g0_qslots.sbatch 2 5 (…
+  ↳ 6225056 (+4 lines)
+→ Bash: expmon note "qmem wake 18:32 (first) intent: chain of 3 under --exp qmem. (1) G0 smoke scripts/qmem/g0_qslots.sbatch 2 5 (new, py fccd499d / sbatch 07a45fc5; = arm U unit tests as run_tests_cpu.sh + G0 checks (a)(b)(c)(d) + one-row-pad coun…
+  ↳ expmon note: 144 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp qmem --stage G0 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 0:20:00 --mem 24G -c 4 --ok-exit 3,4,5,6 scripts/qmem/g0_qslots.sbatch 2 5 2>&1 | tail -5
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 time=0:20:00 (+4 lines)
+→ Bash: expmon launch --exp qmem --stage G0 --parent 195933 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 0:45:00 --mem 24G -c 4 --ok-exit 3,4,5,6 --dependency afterok:195933 scripts/qmem/g0_qslots.sbatch 20 100 2…
+  ↳ Submitted batch job 195934 (+1 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage identity --parent 195934 --env MNT=512 --env PX=1003520 --env JUDGE=0 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 0:20:00 --mem 16G -c 4 --dependency afterok:19…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 0:20:00 --mem 16G -c 4 --dependency afterok:195934 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/ (+4 lines)
+→ Bash: expmon launch --exp qmem --stage identity --parent 195934 --env MNT=512 --env PX=1003520 --env JUDGE=0 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 0:20:00 --mem 16G -c 4 --dependency afterok:195934 eval_…
+  ↳ Submitted batch job 195935 (+10 lines)
+The small G0 trial is running on homer-016; the full G0 and the identity check wait on it. Meanwhile, writing the readout for the identity check and the zero-shot eval launcher.
+→ Bash: cat scripts/qcomp/eval_q.sbatch; python3 -c " ⏎ import json; d=json.load(open('expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json')) ⏎ print(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d)) ⏎ r…
+  ↳ #!/bin/bash (+63 lines)
+Control seed 42 at the 512-token answer cap scores judge .650 on documents (longread's file). Now reading the existing readback probe to model the question-readback probe on it.
+→ Bash: sed -n 1,40p scripts/probe_mem_recall.py; grep -n "ae\b\|\"ae\"\|'ae'\|AE\|ae_token\|def " scripts/probe_mem_recall.py | head -40; wc -l scripts/probe_mem_recall.py
+  ↳ """Is the answer still in the <MEM>s? Transcription probe of the doc eval pages (compression capacity vs. its use). (+55 lines)
+→ Bash: sed -n 80,144p scripts/probe_mem_recall.py; grep -n "text_ae\|def _text_ae\|ae_token" pisco/mm_collator.py | head -20
+  ↳ def run_ae(args, rows, device): (+66 lines)
+→ Bash: sed -n 240,290p pisco/mm_collator.py
+  ↳ compr_rate=self.compr_rate, (+50 lines)
+→ Bash: date +%H:%M; tail -25 expQ/qmem/g0_195933.out
+  ↳ 18:42 (+21 lines)
+Unit tests pass so far in the trial (12 + 45). Writing the identity readout.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/identity_read.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/identity_read.py (file state is current in your context — no need to Read it back)
+→ Bash: F=expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; timeout 30 python3 -I scripts/qmem/identity_read.py $F $F; echo rc=$?; G=expQ/longread/ctl_P_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.jso…
+  ↳ RESULT identity verdict=PASS same_pred=1500/1500 same_mems=1500/1500 same_prompt_tokens=1500/1500 (+7 lines)
+The readout passes a file against itself (1,500/1,500) and catches a different seed (969/1,500 identical), so it can both pass and fail. Writing the zero-shot / arm-Q eval launcher next.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/eval_qc.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/eval_qc.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: bash -n scripts/qmem/eval_qc.sbatch && echo bash-n-ok; date +%H:%M; tail -20 expQ/qmem/g0_195933.out
+  ↳ bash-n-ok (+21 lines)
+Unit tests: 67 of 67 pass in the trial job (12 + 45 + 10). Writing STATE.md now; first the leaves block expmon prints.
+→ Bash: timeout 60 expmon campaign report --section leaves 2>&1 | head -30
+  ↳ **Settled** (+7 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: date +%H:%M; sed -n '/=== G0 ===/,$p' expQ/qmem/g0_195933.out | grep -v "Decoder max length" | tail -30; squeue -j 195933,195934,195935 -o "%.8i %.10T %.10M %R" 2>&1
+  ↳ 18:44 (+17 lines)
+→ Bash: sed -n '38p' campaign_qmem/known_issues.md | cut -c1-900
+  ↳ | a probe log on a PISCO checkpoint prints "Creating fresh decoder LoRA adapter" / "Creating fresh compressor LoRA adapter" (ae_nll 191172, 2026-11-17) | benign: `PISCO.from_pretrained` builds the ada
+The "fresh LoRA adapter" line in the trial log is a known benign message (the trained weights load right after). Writing the question-readback probe (probe R) while G0 runs.
+→ Bash: grep -n "def _pos_kwargs" -A 14 scripts/eval_mm_docqa.py | head -20; grep -n "def decoder_eos_ids" pisco/model.py
+  ↳ 362:def _pos_kwargs(model: PISCO, ids: torch.Tensor, attn: torch.Tensor, mm: Optional[dict] = None) -> dict: (+15 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/probe_question_ae.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/probe_question_ae.py (file state is current in your context — no need to Read it back)
+→ Bash: cat > scripts/qmem/probe_question_ae.sbatch <<'EOF' ⏎ #!/bin/bash ⏎ #SBATCH -n 1 ⏎ #SBATCH -p gpu-be ⏎ #SBATCH --gres=gpu:1 ⏎ #SBATCH --cpus-per-task=4 ⏎ #SBATCH --mem=24G ⏎ #SBATCH --time=1:00:00 ⏎ #SBATCH --requeue ⏎ #SBATCH --open-mode=a…
+  ↳ ok (+7 lines)
+→ Bash: sed -n '/=== G0 ===/,$p' expQ/qmem/g0_195933.out | grep -E "^\[g0\] mixed|RESULT|FAIL|Error|Traceback|EXIT|wrote" | tail -12; squeue -j 195933,195934,195935 -o "%.8i %.10T %.10M %R" 2>&1
+  ↳ [g0] mixed compress qc: {'mems': 444, 'out': [444, 2560], 'finite': True, 'chunks': 9, 'peak_gb': 20.24, 'ok': True} (+4 lines)
+→ Bash: sleep 20; sed -n '/=== G0 ===/,$p' expQ/qmem/g0_195933.out | grep -E "^\[g0\] mixed|RESULT|FAIL|Error|Traceback|EXIT|wrote" | tail -12; squeue -j 195933,195934,195935 -o "%.8i %.10T %.10M %R" 2>&1
+  ↳ [g0] mixed compress qc: {'mems': 444, 'out': [444, 2560], 'finite': True, 'chunks': 9, 'peak_gb': 20.24, 'ok': True} (+7 lines)
+The G0 trial passed on 8 of 8 rows (exit 0); the full G0 has started. Recording the trial result in the ledger.
+→ Bash: sacct -j 195933 -o Elapsed,MaxRSS,State,ExitCode -P | head -3; expmon verdict 195933 closed "G0 trial PASS (plumbing, 2 rows/set, decides nothing): arm U 12+45+10 = 67/67 tests OK; (a) 8/8, (b) 8/8 (eval prompt == finetune prefix token for …
+  ↳ Elapsed|MaxRSS|State|ExitCode (+3 lines)
+→ Bash: expmon gripe --open --search "note exp" 2>&1 | head -8
+  ↳ == 100 open report(s) matching 'note exp', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe --same b5c822d3 "pisco/qmem 2026-12-10: same refusal on a campaign's first-wake launch-intent note (no job id yet); had to prefix the text 'qmem' by hand" 2>&1 | tail -1
+  ↳ logged as a +1 of b5c822d3 (entry 4ccfd469) -> /home/hdejean/.claude/feedback/ncp.log
+Updating STATE.md with the trial result, then writing NEXT.
+→ Bash: python3 - <<'EOF' ⏎ p='campaign_qmem/STATE.md' ⏎ s=open(p).read() ⏎ old_s='''- Arm U again, inside the G0 trial job on today's tree (git 6225056, `pisco/mm_collator.py` 8ca0cd51): 12 + 45 + 10 = 67/67 pass — provisional: job 195933 still ru…
+  ↳ wake-when job:195934,195935 max 2h (+1 lines)
+→ Bash: expmon note "qmem wake 2026-12-10 18:32 (first)" --did "wrote scripts/qmem/ g0_qslots.{py,sbatch}, identity_read.py, eval_qc.sbatch, probe_question_ae.{py,sbatch}; launched G0 trial 195933 (PASS 8/8, closed) -> G0 full 195934 -> identity ce…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: grep -E "^\[g0\]|Traceback|Error|EXIT" expQ/qmem/g0_195934.out | tail -5; date +%H:%M
+  ↳ 18:46
+→ StructuredOutput: {"next": "wake-when", "summary": "First wake of qmem. Arm U (unit tests) passes 67/67 again on today's code, inside the G0 trial job 195933. Wrote the campaign scripts under scripts/qmem/: the G0 feasibility check (g0_qslots.py/.sbatch, whi…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.8383 turns=64 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "First wake of qmem. Arm U (unit tests) passes 67/67 again on today's code, inside the G0 trial job 195933. Wrote the campaign scripts under scripts/qmem/: the G0 feasibility check (g0_qslots.py/.sbatch, which checks both the finetune path and the eval's own gen_pisco path), identity_read.py (tested: it passes a file against itself and fails on a different seed), the arm A/Q eval launcher eval_qc.sbatch, and the question-readback probe probe_question_ae.py/.sbatch (not run yet). Submitted a chain of 3 jobs. 195933 is the G0 trial on 2 rows per set: PASS, (a) 8/8 and (b) 8/8, mixed compress finite, closed. A documents question is 11.5-13 tokens = 2 slots at rate 8 (+0.5% slots). The full G0 (195934) is running. The identity cell (195935: seed-42 control, question plain, today's code, first 100 documents rows, cap 512) is queued behind it. Context, not ours: the seed-42 control's documents score at the 512 cap is judge .650 (longread's job 195853). On 2 rows the question adds about 13% sl…", "launched": ["195933", "195934", "195935"], "verdicts": [{"jobid": "195933", "verdict": "closed", "note": "G0 trial PASS (plumbing, 2 rows/set): arm U 67/67, (a) 8/8, (b) 8/8, mixed compress finite; COMPLETED 0:0 4:36 homer-016"}], "gripes": ["+1 of b5c822d3: expmon note refuses --exp, so a campaign intent note with no job id carries no campaign label"], "wake_when": "job:195934,195935 max 2h"}
+== final:
+{"next":"wake-when","summary":"First wake of qmem. Arm U (unit tests) passes 67/67 again on today's code, inside the G0 trial job 195933. Wrote the campaign scripts under scripts/qmem/: the G0 feasibility check (g0_qslots.py/.sbatch, which checks both the finetune path and the eval's own gen_pisco path), identity_read.py (tested: it passes a file against itself and fails on a different seed), the arm A/Q eval launcher eval_qc.sbatch, and the question-readback probe probe_question_ae.py/.sbatch (not run yet). Submitted a chain of 3 jobs. 195933 is the G0 trial on 2 rows per set: PASS, (a) 8/8 and (b) 8/8, mixed compress finite, closed. A documents question is 11.5-13 tokens = 2 slots at rate 8 (+0.5% slots). The full G0 (195934) is running. The identity cell (195935: seed-42 control, question plain, today's code, first 100 documents rows, cap 512) is queued behind it. Context, not ours: the seed-42 control's documents score at the 512 cap is judge .650 (longread's job 195853). On 2 rows the question adds about 13% slots on photos and 7% on text, above the law's 5% line, so a gain on those sets could not count. Created the symlinks expQ/qmem/zs_P_s4{2,3}/model pointing to the controls. Next wake: read G0 and the identity result, then launch the arm A trial followed by both seeds.","launched":["195933","195934","195935"],"verdicts":[{"jobid":"195933","verdict":"closed","note":"G0 trial PASS (plumbing, 2 rows/set): arm U 67/67, (a) 8/8, (b) 8/8, mixed compress finite; COMPLETED 0:0 4:36 homer-016"}],"gripes":["+1 of b5c822d3: expmon note refuses --exp, so a campaign intent note with no job id carries no campaign label"],"wake_when":"job:195934,195935 max 2h"}
+== rc=0 secs=855
+== verify: 5/7
+== codereview: 0/1
