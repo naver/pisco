@@ -86,6 +86,12 @@ House bars (campaign_rebuild, quoted campaign_qcomp/CAMPAIGN.md:60-61): a gain n
 nothing is a result; a tie triggers a seed replicate; above it once still needs a replicate to be "adopted".
 Mid-run gate: compare each probe with the incumbent's curve at the same epoch — "on track to tie" is a reason to
 redirect, not to finish.
+- **Arm Q mid-run (written 2026-12-11, before step 100 of seed 42 job 196239):** at step 100 (6,400 rows, 0.23 epoch)
+  the wake copies checkpoint-100's model files to `expQ/qmem/ft_qc_s<seed>_step100/` (known_issues: rotation deletes it
+  at step 300) and reads documents with `QC=1` (preview, decides nothing; paired with the control's FINAL file, so it
+  under-states the arm). Seed 43 is launched at that wake only if seed 42 has 0 NaN and its held-out loss at step 100
+  sits less than .137 above the control's (.365 s42, `expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json`) — .137
+  is the smoke's held-out gap (196096: .565 vs .428), so the bar asks only that the gap keep shrinking; else BLOCKED.md.
 - **Feasibility gate G0 — can "the question as slots" be compared with the plain-text question, the documents' slots
   untouched, on today's code?** ALONE, before any other GPU cell, ≈ 0.5 GPU-h, `-p gpu-be`. On 20 rows each of
   `data/mm_ft_docpages_20k_1m_teacher`, `eval_data/mm_docqa_1500_1m`, `eval_data/mm_naturalqa_1500` and

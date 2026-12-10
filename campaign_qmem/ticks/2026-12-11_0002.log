@@ -1,0 +1,87 @@
+== campaign qmem wake 2026-12-11_0002  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796914921 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=3.9 idle_h=1.7 min_util=- alert=0 unpushed=1 cron=9 daemon=1 disk_gb=4698 sig=ba6a75f0 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session d3ccbe58-24f1-443e-b521-4fe4a3903899  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-11_0002   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+154 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && ls -la && cat CAMPAIGN.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat STATE.md && echo ---- && cat known_issues.md && echo ---- && cat GATE REQUEST; cat ../.expmon/campaign/qmem/VERIFY.md 2>/dev/null | head -80
+  ↳ <persisted-output> (+33 lines)
+  ↳ <persisted-output> (+27 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+323 lines)
+→ Bash: cat STATE.md && echo ---- && cat VERIFY.md && echo ---- && cat CODEREVIEW.md && echo ---; cat NEXT; cat DECISIONS.md
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+131 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls scripts/qmem/ && cat scripts/qmem/ft_qc.sbatch && echo ---- && cat scripts/qmem/eval_qc.sbatch && ls expQ/qmem/
+  ↳ eval_qc.sbatch (+185 lines)
+Owner said yes to training the question-as-slots model (seed 42). Checking GPU capacity and the launcher settings before submitting.
+→ Bash: gpucap land a100 1 2>&1 | tail -15; echo ----; grep -nE 'save_steps|save_total|save_strategy|eval_steps|logging_steps' ft_mm_4b.sh pisco/configs/finetune_mm.yaml pisco/configs/defaults.yaml 2>/dev/null | head; ls expQ/rebuild/ft_P_s42/ | he…
+  ↳ Exit code 2 (+19 lines)
+→ Bash: grep -niE 'checkpoint-[0-9]+|preview' campaign_qmem/known_issues.md | head -12; ls expQ/rebuild/ft_P_s42/checkpoint-437/ | head -20; gpucap free 2>&1 | grep -iE 'a100|homer' | head -12
+  ↳ 33:| a finetune's `checkpoint-100` (the law's preview point) vanishes at step 300: `save_total_limit: 2` in the finetune's `training_config.yaml` keeps only the 2 newest checkpoints (campaign freeze l (+17 lines)
+→ Bash: expmon help 2>&1 | grep -iE 'GATE' | head -8; grep -rn "GATE" campaign_qmem/prompt.md | head -5; cat campaign_qmem/ticks/2026-12-11_0002.log | tail -5
+  ↳ Companion to gpucap (capacity). Job plumbing is generic; results/monitoring are delegated to (+10 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py pisco/mm_utils.py pisco/train.py ft_mm_4b.sh scripts/qmem/ft_qc.sbatch scripts/qmem/eval_qc.sbatch scripts/r…
+  ↳ 09ae66f9  eval_mm_4b.sh (+20 lines)
+→ Bash: sed -n 1,20p expQ/qmem/eval_qc_196054.out | grep -E '^[0-9a-f]{8} '; expmon launch --help 2>&1 | grep -iE 'dependency|--env|--stage|--parent|dry' | head -10
+  ↳ 09ae66f9  eval_mm_4b.sh (+12 lines)
+→ Bash: expmon note "intent: OWNER REQUEST 2026-12-10 23:59 executed: arm Q seed 42 released at 8 tokens per slot (owner: 'yes, train seed 42 at 8 tokens per slot, as recommended'). Launching scripts/qmem/ft_qc.sbatch 42 (full: 437 steps = 28,000 r…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --did "owner REQUEST 2026-12-10 23:59 executed: arm Q seed 42 released at 8 tokens per slot; launching scripts/qmem/ft_qc.sbatch 42 (437 steps = 28,000 rows = 1 epoch, + compress_query) -p gpu A100 --time 14:40:00 (96.5 s/step x…
+  ↳ expmon note: 126 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+5 lines)
+Submitting the seed-42 training now, then chaining its six evaluation reads behind it.
+→ Bash: expmon launch --exp qmem --stage Q -p gpu --constraint gpu_a100 --exclude 'homer-[011-014],homer-017,homer-019' --requeue --time 14:40:00 scripts/qmem/ft_qc.sbatch 42 2>&1 | tail -6
+  ↳ job id:  196239 (+5 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage Q --parent 196239 --env MNT=512 --env PX=1003520 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 7:00:00 --mem 16G --dependency afterok:196239 scripts/qmem/eval_qc.…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 7:00:00 --mem 16G --dependency afterok:196239 scripts/qmem/eval_qc.sbatch /beegfs/scratch/user/hdeje (+6 lines)
+→ Bash: expmon launch --exp qmem --stage Q --parent 196239 --env MNT=512 --env PX=1003520 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 7:00:00 --mem 16G --dependency afterok:196239 scripts/qmem/eval_qc.sbatch /be…
+  ↳ env:     MNT=512 PX=1003520   (recorded in the run row) (+6 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for s in (42,43): ⏎     t=json.load(open(f'expQ/rebuild/ft_P_s{s}/checkpoint-437/trainer_state.json')) ⏎     L={h['step']:h['loss'] for h in t['log_history'] if 'loss' in h} ⏎     E={h['step']:h['eval_loss'] for…
+  ↳ 42 loss [(10, 0.575), (20, 0.535), (50, 0.428), (100, 0.421), (150, 0.405), (200, 0.41), (300, 0.426), (400, 0.447), (430, 0.4)] (+6 lines)
+→ Bash: date; squeue -j 196239 -o '%i %T %N %r %S' 2>&1 | tail -1 ⏎ expmon verdict 196095 closed "health (law wording): probe R full missed its health bar on the PLAIN-TEXT control only (photos 65/100 vs >= 95%; documents and text 100/100); sourced…
+  ↳ Fri Dec 11 12:07:21 AM KST 2026 (+3 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: tail -c 3000 expQ/qmem/ft_qc_196239.out | tr '\r' '\n' | tail -25
+  ↳ 29ad1852  scripts/rebuild/config_check.py (+24 lines)
+Seed-42 training is running on an A100; now checking its config check and rewriting the campaign state file.
+→ Bash: grep -nE 'surviv|health|Gate 1|gate 1|loss beside|owner checkpoint|BLOCKED|waits on the owner' docs/question_compression.md | head -20; wc -l docs/question_compression.md
+  ↳ 9:**Where it stands (2026-12-10 22:4x).** Everything before training is in. The question survives compression at 8 (+7 lines)
+→ Bash: sed -n 1,20p docs/question_compression.md; echo ....; sed -n 55,110p docs/question_compression.md
+  ↳ # The question as `<MEM>` slots — campaign qmem (+76 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ rep=[ ⏎ ("""**Where it stands (2026-12-10 22:4x).** Everything before training is in. The question survives compression at 8 ⏎ tokens per slot (the start model rebuil…
+  ↳ 2 (+3 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+Now rewriting the state file for the next wake.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: rm campaign_qmem/REQUEST campaign_qmem/BLOCKED.md && ls campaign_qmem/; tail -c 4000 expQ/qmem/ft_qc_196239.out | tr '\r' '\n' | grep -aE 'CONFIG|config_check|differ|unexpected|compress_query|Error|Traceback|OK' | tail -8
+  ↳ campaign.conf (+20 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='campaign_qmem/STATE.md' ⏎ s=open(p).read() ⏎ a="log `expQ/qmem/ft_qc_196239.out`; config check prints when `training_config.yaml` appears (not yet at wake end)" ⏎ b="log `expQ/qmem/ft_qc_196239.out`; config check at 0…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: expmon help 2>&1 | grep -iE -A3 'wake-when' | head -20; grep -rhoE 'wake-when [^"]{0,120}' /beegfs/scratch/user/hdejean/pisco/campaign_*/NEXT 2>/dev/null | head -5
+  ↳ wake-when job:195988 max 7h (+1 lines)
+→ Bash: f=$(command -v expmon); grep -rnE 'wake.when|wake_when' $(dirname $(readlink -f $f))/../lib 2>/dev/null | grep -iE 'split|file:|job:' | head -10; grep -rlE 'wake-when' $(dirname $(readlink -f $f)) 2>/dev/null | head -5
+  ↳ /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh (+4 lines)
+→ Bash: grep -nE 'wake-when|file:|job:' /mnt/ncp/home/hdejean/.claude/expmon/campaign.lib.sh | grep -iE 'case|for |split|tr |IFS|read' | head -15
+  ↳ 77:  arm --when-ready [--after job:<ids>] [--why "<text>"]   the go-ahead for later: checked every 10 min (jobs ended well, (+14 lines)
+Fixing the wait line so the tick parses both conditions (space-separated, not comma-joined).
+→ Bash: printf 'wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/checkpoint-100/trainer_state.json job:196239 max 4h\nfull\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT; sed -n 1080,1125p /mnt/ncp/home/hdejean/.claude/expmon/…
+  ↳ wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/checkpoint-100/trainer_state.json job:196239 max 4h (+11 lines)
+→ Bash: expmon gripe --open --search wake-when comma 2>&1 | tail -5
+  ↳ == 0 open report(s) matching 'wake-when comma', every machine, newest first == (+1 lines)
+→ Bash: expmon gripe -c gap "wake-when with several conditions: the harness text shows 'job:<id>[,<id>] | file:<path>' and never says conditions are SPACE-separated; I first wrote 'file:<path>,job:<id>' (comma, like job ids), which camp_wait_check …
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: squeue -j 196239,196240 -o '%i %T %N %r %M' 2>&1; cd /beegfs/scratch/user/hdejean/pisco && git status --short campaign_qmem docs/question_compression.md scripts/qmem | head
+  ↳ JOBID STATE NODELIST REASON TIME (+10 lines)
+→ StructuredOutput: {"next": "wake-when", "summary": "Carried out the owner's go-ahead (REQUEST 2026-12-10 23:59: \"yes, train seed 42 at 8 tokens per slot\"). The seed-42 finetune with the question given as slots (job 196239) started 00:07 on homer-009, an A1…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2873 turns=36 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Carried out the owner's go-ahead (REQUEST 2026-12-10 23:59: \"yes, train seed 42 at 8 tokens per slot\"). The seed-42 finetune with the question given as slots (job 196239) started 00:07 on homer-009, an A100. Its config check passed: 4 differences, 0 unexpected, compress_query true. The run should take about 11.7 h for 28,000 rows (1 epoch). Its six evaluation reads (job 196240) are chained to star…", "launched": ["196239 arm Q seed 42 finetune (scripts/qmem/ft_qc.sbatch 42, gpu A100, --time 14:40:00)", "196240 arm Q seed 42 six reads (scripts/qmem/eval_qc.sbatch expQ/qmem/ft_qc_s42/model Q, MNT=512 PX=1003520, gpu-be, afterok:196239)"], "verdicts": [{"jobid": "196095", "verdict": "closed", "note": "re-recorded as 'health': the plain-text control missed its bar on photos (65/100, realworldqa 0/33 obeys its own answer line); a fault of the check; readbacks provisional"}, {"jobid": "196096", "verdict": "closed", "note": "re-recorded: 4 of 5 gate-1 bars PASS; loss beside control MISSED (.809/.724 vs .515/.519); owner released the full run having seen it"}], "gripes": ["gap: wake-when with several conditions is space-separated, but the harness text does not say so; a comma-joined 'file:...,job:...' is silently read as one file path that never exists"], "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/checkpoint-100/trainer_state.json job:196239 max 4h"}
+== final:
+{"next":"wake-when","summary":"Carried out the owner's go-ahead (REQUEST 2026-12-10 23:59: \"yes, train seed 42 at 8 tokens per slot\"). The seed-42 finetune with the question given as slots (job 196239) started 00:07 on homer-009, an A100. Its config check passed: 4 differences, 0 unexpected, compress_query true. The run should take about 11.7 h for 28,000 rows (1 epoch). Its six evaluation reads (job 196240) are chained to start automatically when it finishes. Every md5 matches the smoke run and the zero-shot reads. Deleted REQUEST and BLOCKED.md. Fixed the verifier's three provisional findings. Probe R and gate 1 were re-verdicted in the law's own words. Their claims are now marked provisional in STATE.md and docs/question_compression.md: probe R missed its plain-control health bar on photos, and gate 1 missed its \"loss beside the control\" bar. The summary line was reworded. Tightened the law with a mid-run bar at step 100. At that point checkpoint-100 is copied and given a documents preview read. Seed 43 is launched only if seed 42's held-out loss is less than .137 above the control's .365. Seed 43 is deliberately not started yet: a fail at either seed closes the arm. Next wake: when checkpoint-100 exists (about 02:50) or the job leaves the queue, max 4 h.","launched":["196239 arm Q seed 42 finetune (scripts/qmem/ft_qc.sbatch 42, gpu A100, --time 14:40:00)","196240 arm Q seed 42 six reads (scripts/qmem/eval_qc.sbatch expQ/qmem/ft_qc_s42/model Q, MNT=512 PX=1003520, gpu-be, afterok:196239)"],"verdicts":[{"jobid":"196095","verdict":"closed","note":"re-recorded as 'health': the plain-text control missed its bar on photos (65/100, realworldqa 0/33 obeys its own answer line); a fault of the check; readbacks provisional"},{"jobid":"196096","verdict":"closed","note":"re-recorded: 4 of 5 gate-1 bars PASS; loss beside control MISSED (.809/.724 vs .515/.519); owner released the full run having seen it"}],"gripes":["gap: wake-when with several conditions is space-separated, but the harness text does not say so; a comma-joined 'file:...,job:...' is silently read as one file path that never exists"],"wake_when":"file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/checkpoint-100/trainer_state.json job:196239 max 4h"}
+== rc=0 secs=389
+== verify: 9/12
+== news nf9bba9 posted for pisco:qmem by its tick: Arm A zero-shot, seed 43 — job 196055: documents .439 vs .646 = −20.7 pt [−23.1, −18.5] (37/348); photos .555 vs .679 = −12.5; text .549 vs .719 = −17.0; health both seeds OK (1,500 judged, 0 unparseable, 0 exceeds, 0 empty, slots = control + question +0.61% / +5.64% / +3.83%, ≤ 6/1,500 answers ≥ 400 chars); prediction (≥ 10 pt documents loss) held
+== codereview: none

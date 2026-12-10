@@ -6,10 +6,12 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-10 22:4x).** Everything before training is in. The question survives compression at 8
-tokens per slot (the start model rebuilds it word for word from 2 slots), but a decoder never trained on question
-slots loses about 20 pt on documents when the question arrives that way. Whether training closes that gap is the
-open question; the seed-42 finetune waits on the owner (`campaign_qmem/BLOCKED.md`).
+**Where it stands (2026-12-11 00:10).** Everything before training is in, and the owner released the trained arm
+(2026-12-10 23:59: "yes, train seed 42 at 8 tokens per slot"). At 8 tokens per slot the start model writes the
+question back from its 2 slots with word recall .988 (provisional: the readback's plain-text control missed its own
+bar on photos, below). A decoder never trained on question slots loses about 20 pt on documents when the question
+arrives that way. The seed-42 finetune with the question as slots is training now (job 196239, 28,000 rows = 1 epoch,
+≈ 11.7 h); its six reads follow it automatically (job 196240).
 
 Judge accuracy everywhere = Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`), in [0, 1], ↑ better, pt = .01;
 answer cap 512 tokens; differences paired per question by `scripts/paired_judge.py` (bootstrap 95% CI, McNemar).
@@ -71,10 +73,12 @@ numbers; exact = output equals the question.
 | 16 | 1 | .869 | .93 | .40 | .900 | .842 |
 | 32 | 1 | .740 | .58 | .31 | .734 | .788 |
 
-Health: 0 empty of 1,500 outputs. The plain-text control (the question given in clear, "repeat it") copies 100/100
+Health: **missed the law's bar** (plain-text control ≥ 95% on every set), so every number here is provisional and
+decides nothing. 0 empty of 1,500 outputs. The plain-text control (the question given in clear, "repeat it") copies 100/100
 documents and 100/100 text questions, but only 65/100 photos: every realworldqa question carries "Please answer
 directly…" or answer options, and in clear text the model OBEYS that line instead of repeating. That is a limit of
-the control prompt, not of the slots (on the other photo sources 65/67). The law's prediction (verbatim at 4 and 8,
+the control prompt, not of the slots (on the other photo sources 65/67); a greedy relaunch would repeat it, so it was
+not relaunched. The law's prediction (verbatim at 4 and 8,
 words lost at 16-32) held.
 
 What it means: rate 8 keeps the question's wording and numbers as well as rate 4, at half the slots; rates 16 and 32
@@ -91,10 +95,12 @@ lose words and numbers. Rate 8 is the right first rate to train.
 | 20 (1,280) | .724 | .519 | +.205 |
 | held-out loss at the end | .565 | .428 | +.137 |
 
-What it means: the run is healthy; it starts where the zero-shot read says it should (higher loss) and the gap shrinks
-within 1,280 rows. The full run's curve against the control's (step 10 .575, step 20 .535, end ≈ .39) is the real check.
+What it means: the plumbing works (4 of the gate's 5 bars); the 5th bar, "loss beside the control smoke", was MISSED.
+The run starts where the zero-shot read says it should (higher loss) and the gap shrinks within 1,280 rows; the owner
+saw these numbers and released the full run. Its curve against the control's (held-out loss at step 100: control .365;
+the seed-43 launch needs seed 42 within .137 of it) is the real check.
 
-## Gate 2 — accuracy (not read yet: waits on the owner checkpoint)
+## Gate 2 — accuracy (not read yet: seed 42 training, job 196239; reads chained, job 196240)
 
 One table per seed when the trained reads exist: set | n pairs | judge accuracy with the question as slots ↑ |
 control ↑ | difference (95% CI; McNemar; p) | seed floor | uncompressed ↑ | compression rate | answers at the cap ↓ |
@@ -105,6 +111,6 @@ health | verdict. PASS = documents CI lower bound above −3 pt at both seeds an
 | question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
 | 4 | 4 | .993 | — | — | not needed unless rate 8 fails |
-| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | waits on owner | first rate to train |
+| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | training (seed 42) | first rate to train |
 | 16 | 1 | .869 | — | — | loses words |
 | 32 | 1 | .740 | — | — | loses words and numbers |

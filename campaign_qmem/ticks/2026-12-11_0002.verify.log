@@ -1,0 +1,64 @@
+== verifier 2026-12-11_0002  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session 6bbb0aab-6cc9-4361-898f-a551759e9019  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+272 lines)
+→ Glob: {"pattern": "campaign_qmem/*"}
+→ Glob: {"pattern": "expQ/qmem/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem"}
+  ↳ campaign_qmem/ticks/.keep (+27 lines)
+→ Glob: {"pattern": "*.out", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem"}
+  ↳ expQ/qmem/g0_195933.out (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_196239.out
+  ↳ 1	FACTORS kind=ft arm=Q compress_query=1 query_rate=8 seed=42 max_steps=full start=rebuild_P rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+79 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/g0_195934.out
+  ↳ 1	FACTORS kind=probe arm=G0 n_per_set=20 n_pad=100 px=1003520 rate=8 qrates=4,8,16,32 model=ft_P_s42 compress_query=0,1 (+123 lines)
+→ Grep: {"pattern": "config|differ|unexpected|NaN|nan|loss|Error|step", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_196239.out", "output_mode": "content", "offset": 0, "head_limit": 60}
+  ↳ 1:FACTORS kind=ft arm=Q compress_query=1 query_rate=8 seed=42 max_steps=full start=rebuild_P rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+46 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_196239.out
+  ↳ 90	[2026-12-11 00:08:05,423][httpx][INFO] - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-4B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found (+14 lines)
+Checking the seed-42 finetune's launcher and the identity-check output next.
+→ Grep: {"pattern": "--time|SBATCH", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qc.sbatch", "output_mode": "content"}
+  ↳ 2:#SBATCH -n 1 (+11 lines)
+→ Grep: {"pattern": "196239|196240|14:40", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-11_0002.log", "output_mode": "content", "head_limit": 30}
+  ↳ 30:→ Bash: expmon note --did "owner REQUEST 2026-12-10 23:59 executed: arm Q seed 42 released at 8 tokens per slot; launching scripts/qmem/ft_qc.sbatch 42 (437 steps = 28,000 rows = 1 epoch, + compres (+15 lines)
+→ Grep: {"pattern": "identical|slidevqa|source", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_1902.log", "output_mode": "content", "head_limit": 20}
+  ↳ 72:→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_qmem/known_issues.md' ⏎ s=open(p).read() ⏎ row="| an arm-A / eval cell sits PENDING (Resources) right after submit whi (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/QUESTION.md
+  ↳ 1	Owner, 2026-12-10, pisco chat. Earlier "prepare a camp for the query comprssion" (2026-12-09) was read as OSCAR (+44 lines)
+→ Grep: {"pattern": "slidevqa|identical", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md", "output_mode": "content"}
+  ↳ 21:- Identity check PASS — job 195935, closed: first 100 documents rows (slidevqa only), 100/100 identical predictions,
+→ Glob: {"pattern": "*identity*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem"}
+  ↳ No files found
+→ Grep: {"pattern": "slidevqa", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks", "output_mode": "content", "head_limit": 15}
+  ↳ campaign_qmem/ticks/2026-12-11_0002.verify.log:26:→ Grep: {"pattern": "identical|slidevqa|source", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_1902.log", "output_mode":  (+8 lines)
+→ Grep: {"pattern": "\"source\": \"(slidevqa|infovqa|mpdocvqa)\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json", "output_mode": "count"}
+  ↳ expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json:100 (+2 lines)
+→ Grep: {"pattern": "\"source\": \"slidevqa\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json", "output_mode": "count"}
+  ↳ expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json:100 (+2 lines)
+→ Grep: {"pattern": "RESULT|diff|CI|mcnemar|McNemar|only|exceeds|unparse", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196054.out", "output_mode": "content", "head_limit": 40}
+  ↳ 14:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=zs_P_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brie (+6 lines)
+→ Grep: {"pattern": "RESULT|diff|CI|mcnemar|McNemar|only|exceeds|unparse", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/eval_qc_196055.out", "output_mode": "content", "head_limit": 40}
+  ↳ 14:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=zs_P_s43 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brie (+6 lines)
+Verifying the zero-shot paired numbers in the wake's log, then I'll answer.
+→ Grep: {"pattern": "-19\\.5|-20\\.7|48 / 341|48/341|37/348|\\[-21\\.9|\\[-23\\.1", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2232.log", "output_mode": "content", "head_limit": 10}
+  ↳ 122:→ StructuredOutput: {"next": "waiting-owner", "summary": "All pre-training evidence is in; owner checkpoint written. Zero-shot (controls read with the question as slots, no training): documents -1 (+2 lines)
+→ Grep: {"pattern": "paired_judge|0\\.455|0\\.650|0\\.439|0\\.646", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2232.log", "output_mode": "content", "head_limit": 20}
+  ↳ 27:→ Bash: ls -la expQ/qmem/zs_P_s42/ expQ/qmem/zs_P_s43/ expQ/longread/ctl_P_s42/ ; head -60 scripts/paired_judge.py | grep -nE "argparse|add_argument|def main|usage"  (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2232.log
+  ↳ 40	Readback probe "failed" its health bar only because of the plain-text control on one photo source; diagnosing that, then the smoke. (+19 lines)
+→ Grep: {"pattern": "seed 43|both seeds|s43", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2302.escalate.log", "output_mode": "content", "head_limit": 10}
+  ↳ 8:[Omitted long matching line] (+1 lines)
+→ Grep: {"pattern": ".{0,300}seed 43.{0,300}", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-10_2302.escalate.log", "output_mode": "content", "-o": true, "head_limit": 6}
+  ↳ 8:[Omitted long matching line] (+1 lines)
+→ Grep: {"pattern": ".{0,200}seed 43.{0,200}", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/DECISIONS.md", "output_mode": "content", "-o": true, "head_limit": 6}
+  ↳ No matches found
+I've checked every claim. The structured verdict follows.
+→ StructuredOutput: {"claims": [{"claim": "TL;DR: an untrained decoder loses about 20 pt on documents when the question arrives as slots (two seeds, n 1,500 paired)", "status": "supported", "reason": "Probes 196054 docs_diff −.195 [−.219, −.171] and 196055 doc…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0855 turns=28 is_error=False denials=0
+== declared: {"claims": [{"claim": "TL;DR: an untrained decoder loses about 20 pt on documents w…", "status": "supported", "reason": "Probes 196054 docs_diff −.195 [−.219, −.171] and 196055 docs…"}, {"claim": "TL;DR: the start model writes the question back from 2 slots…", "status": "provisional", "reason": "Probe 196095: docs_wrec_r8 .9884, docs_exact_r8 .89, n 100 q…"}, {"claim": "Arm U (unit tests): 67/67 CPU tests pass on the compress_que…", "status": "supported", "reason": "Verdict for 195861 says '67/67 pass incl. 5 compress_query t…"}, {"claim": "G0 feasibility PASS, 20 rows per set (80 rows) — job 195934:…", "status": "supported", "reason": "g0_195934.out:117 RESULT: a_rows=80/80, b_rows=80/80, x20_ra…"}, "… +8 more"], "summary": "9 of 12 claims are supported by the grid, the recorded verdi…"}
+== final:
+{"claims":[{"claim":"TL;DR: an untrained decoder loses about 20 pt on documents when the question arrives as slots (two seeds, n 1,500 paired)","status":"supported","reason":"Probes 196054 docs_diff −.195 [−.219, −.171] and 196055 docs_diff −.207 [−.231, −.185], n=1500 paired against longread's ctl_P_s42/s43 cap-512 files. The identity check (195935) allows pairing across commit 251acd8. Arm A decides nothing by law, and the claim does not use it as a gate."},{"claim":"TL;DR: the start model writes the question back from 2 slots at rate 8 (provisional, see probe R)","status":"provisional","reason":"Probe 196095: docs_wrec_r8 .9884, docs_exact_r8 .89, n 100 questions. The cell closed 'health' because the plain-text control's photos score was .65, under the ≥ .95 bar, and it was not relaunched. The wake already marked this provisional."},{"claim":"Arm U (unit tests): 67/67 CPU tests pass on the compress_query code, commit 251acd8 — job 195861, closed; again 67/67 inside G0 195933 and 195934","status":"supported","reason":"Verdict for 195861 says '67/67 pass incl. 5 compress_query tests; code committed 251acd8'. Log g0_195934.out:16-24 shows 12 + 45 + 10 tests OK and ARM U EXIT 0. The 195933 verdict also says 67/67."},{"claim":"G0 feasibility PASS, 20 rows per set (80 rows) — job 195934: document slots unchanged 80/80; train prompt = eval prompt 80/80; mixed compress finite (444/437); longest prompt 583 < 1,024; question tokens median 11.5/14.5/11.0; documents question slots r4/8/16/32 = 4/2/1/1; 20× → 14.0× (bar 10); slot growth +0.50% / +3.5% / +7.1%; photo one-row padding 100/100 → 0/100","status":"supported","reason":"g0_195934.out:117 RESULT: a_rows=80/80, b_rows=80/80, x20_ratio_med=14.0, growth .495 / 3.524 / 7.143. Lines 58-114 confirm: ft prompt max 583 with decoder max 1024; photos 14.5, text 11.0; mixed 444 / 437 vectors, both finite; photo rows 100/100 → 0/100. The r4 value of 4 is pooled over ft + eval (documents eval alone is 3.5), as the verdict says. Three distinct medians clear law (c)."},{"claim":"Identity check PASS — job 195935: first 100 documents rows (slidevqa only), 100/100 identical predictions, slot counts and prompt lengths across commit 251acd8","status":"supported","reason":"The 195935 verdict records 100/100 predictions, 100/100 mems_used and 100/100 prompt tokens against longread 195853. The _lim100 file in expQ/qmem/zs_P_s42/eval has 100 of 100 rows with source slidevqa (grep count), so 'slidevqa only' is correct. This meets the law's 100/100 PASS bar."},{"claim":"Arm A zero-shot, seed 42 — job 196054: documents .455 vs .650 = −19.5 pt [−21.9, −17.1] (48/341, p<.001); photos .562 vs .686 = −12.4 [−15.0, −9.7]; text .563 vs .718 = −15.5 [−17.8, −13.1]","status":"supported","reason":"The probe for 196054 matches: docs_qc .455, docs_ctl .650, lo −.219, hi −.171, photos_diff −.124, text_diff −.155, n 1500. The verdict carries the CIs and McNemar counts. eval_qc_196054.out shows compress_query=1, unparseable 0 on all 3 set
+== rc=0
