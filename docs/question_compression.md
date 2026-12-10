@@ -6,12 +6,14 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-11 00:10).** Everything before training is in, and the owner released the trained arm
+**Where it stands (2026-12-11 03:30).** Everything before training is in, and the owner released the trained arm
 (2026-12-10 23:59: "yes, train seed 42 at 8 tokens per slot"). At 8 tokens per slot the start model writes the
 question back from its 2 slots with word recall .988 (provisional: the readback's plain-text control missed its own
 bar on photos, below). A decoder never trained on question slots loses about 20 pt on documents when the question
-arrives that way. The seed-42 finetune with the question as slots is training now (job 196239, 28,000 rows = 1 epoch,
-≈ 11.7 h); its six reads follow it automatically (job 196240).
+arrives that way. The seed-42 finetune with the question as slots is training (job 196239, 28,000 rows = 1 epoch,
+ends ≈ 11:50); its six reads follow it automatically (job 196240). At 6,400 rows its held-out loss is still .148
+above the control's, just over the .137 the law allowed for starting seed 43 now, so seed 43 waits for the owner
+(below, "Mid-run check").
 
 Judge accuracy everywhere = Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`), in [0, 1], ↑ better, pt = .01;
 answer cap 512 tokens; differences paired per question by `scripts/paired_judge.py` (bootstrap 95% CI, McNemar).
@@ -97,8 +99,26 @@ lose words and numbers. Rate 8 is the right first rate to train.
 
 What it means: the plumbing works (4 of the gate's 5 bars); the 5th bar, "loss beside the control smoke", was MISSED.
 The run starts where the zero-shot read says it should (higher loss) and the gap shrinks within 1,280 rows; the owner
-saw these numbers and released the full run. Its curve against the control's (held-out loss at step 100: control .365;
-the seed-43 launch needs seed 42 within .137 of it) is the real check.
+saw these numbers and released the full run.
+
+## Mid-run check — seed 42 at 6,400 rows (job 196239; decides nothing, gates the seed-43 start)
+
+Same start model, same rows in the same order, same 64 held-out rows (split drawn before training from numpy seed 42
+in `pisco/train.py`; not checked row by row). Control = `expQ/rebuild/ft_P_s42` (question in plain text).
+
+| step (rows seen, epoch) | train loss, question as slots ↓ | train loss, control ↓ | gap |
+|---|---|---|---|
+| 10 (640, 0.02) | .881 | .575 | +.306 |
+| 20 (1,280, 0.05) | .727 | .535 | +.192 |
+| 50 (3,200, 0.11) | .566 | .428 | +.138 |
+| 100 (6,400, 0.23) | .525 | .421 | +.104 |
+| held-out loss at step 100 | .513 | .365 | **+.148** |
+
+What it means: the decoder is learning to read the question from slots (train gap .306 → .104), but it closes
+slowly after 3,200 rows, and on the held-out rows it still sits .148 above the plain-text question. The law's bar for
+starting seed 43 at this point was a gap under .137 (the smoke's); it MISSED by .011. Seed 43 waits for the owner
+(`campaign_qmem/BLOCKED.md`). A documents read of this step-100 model with the question as slots is running (job
+196289; paired with the control's FINAL model, so it under-states the arm).
 
 ## Gate 2 — accuracy (not read yet: seed 42 training, job 196239; reads chained, job 196240)
 

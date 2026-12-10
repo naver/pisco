@@ -1,14 +1,16 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-11 00:02 (the fifth). Question: can the question itself reach the decoder as `<MEM>` slots
-(compressed on its own; documents still compressed without it) at no loss of judge accuracy, and at what question rate?
+Last wake: 2026-12-11 03:02 (the sixth; woken by checkpoint-100 of seed 42). Question: can the question itself reach
+the decoder as `<MEM>` slots (compressed on its own; documents still compressed without it) at no loss of judge
+accuracy, and at what question rate?
 
 ## TL;DR — where this leaves the question
-The owner released the trained arm (REQUEST 2026-12-10 23:59: "yes, train seed 42 at 8 tokens per slot, as
-recommended"). The seed-42 finetune with the question as slots is training (job 196239, started 00:07 on homer-009,
-≈ 11.7 h for 28,000 rows = 1 epoch); its six reads are chained behind it (job 196240). Before training: an untrained
-decoder loses about 20 pt on documents when the question arrives as slots (two seeds, n 1,500 paired); the start model
-writes the question back from 2 slots at rate 8 (provisional, see probe R).
+The seed-42 finetune with the question as slots (rate 8 tokens per slot) is a quarter through (6,400 of 28,000 rows,
+0 NaN, ends ≈ 11:50); its six reads are chained behind it. At 6,400 rows its held-out loss is still .148 above the
+plain-question control's (.513 vs .365), just over the .137 the law set for starting seed 43 now — so seed 43 waits
+for the owner (BLOCKED.md, recommendation: wait for seed 42's own gate-2 read, 0 GPU-h). A documents preview read of
+the step-100 model is running (decides nothing). Before training: an untrained decoder loses about 20 pt on documents
+when the question arrives as slots (two seeds, n 1,500 paired).
 
 **Settled**
 - Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again
@@ -31,62 +33,69 @@ writes the question back from 2 slots at rate 8 (provisional, see probe R).
   answers ≥ 400 characters. Prediction (≥ 10 pt documents loss) held.
 - Arm A trial 196053 and G0 trial 195933: plumbing PASS, closed.
 - provisional: Probe R full, readback of the question compressed alone by `expQ/rebuild/P/model` — job 196095,
-  closed "health" (verdict re-recorded this wake in the law's wording): 100 questions per set, documents word recall at
-  rates 4 / 8 / 16 / 32 = .993 / .988 / .869 / .740, numbers 1.00 / 1.00 / .93 / .58 (35 rows), exact .92 / .89 /
-  .40 / .31; 0 empty of 1,500. The law's health bar (plain-text control copies ≥ 95% on every set) was MISSED on
-  photos (65/100; documents and text 100/100), sourced to the check: realworldqa 0/33 obeys its own answer line in
-  clear text. Not relaunched — a greedy relaunch repeats it, and the law calls a check failing on every item of a
-  source a fault of the check. It decides nothing; the owner chose rate 8 with this caveat in front of him.
-- provisional: Gate 1 smoke of arm Q (plumbing) — job 196096, closed (verdict re-recorded this wake): 4 of 5 bars
-  PASS (config check 5 differences, 0 unexpected; `compress_query: true`; 0 NaN; question slots as G0); 96.5 s/step.
-  The 5th bar, loss beside control smoke 194988, MISSED: .809 / .724 vs .515 / .519 at steps 10 / 20 (640 / 1,280
-  rows), held-out .565 vs .428, gap shrinking .294 → .205. The owner saw these numbers and released the full run.
+  closed "health": 100 questions per set, documents word recall at rates 4 / 8 / 16 / 32 = .993 / .988 / .869 / .740,
+  numbers 1.00 / 1.00 / .93 / .58 (35 rows), exact .92 / .89 / .40 / .31; 0 empty of 1,500. The law's health bar
+  (plain-text control copies ≥ 95% on every set) was MISSED on photos (65/100; documents and text 100/100), sourced to
+  the check: realworldqa 0/33 obeys its own answer line in clear text. Not relaunched (a greedy relaunch repeats it;
+  the verifier keeps it provisional because the law says "relaunched once"). It decides nothing.
+- provisional: Gate 1 smoke of arm Q (plumbing) — job 196096, closed: 4 of 5 bars PASS (config check 5 differences,
+  0 unexpected; `compress_query: true`; 0 NaN); 96.5 s/step. The 5th bar, loss beside control smoke 194988, MISSED:
+  .809 / .724 vs .515 / .519 at steps 10 / 20 (640 / 1,280 rows), held-out .565 vs .428. The owner saw these numbers
+  and released the full run.
 
 **Open, and running**
-- Arm Q seed 42 finetune — job 196239, RUNNING since 00:07 on homer-009 (A100), `--time 14:40:00`.
+- Arm Q seed 42 finetune — job 196239, RUNNING since 00:07 on homer-009 (A100), 104 of 437 steps at 03:02.
+  provisional: mid-run probe at step 100 (6,400 rows, 0.23 epoch) — held-out .513 vs control .365 = +.148, law bar
+  < .137 MISSED by .011; train loss .525 vs .421 (+.104); 0 NaN, 0 Error 802 (probe recorded on 196239 @6400).
+- Arm Q seed 42 step-100 documents preview — job 196289, RUNNING since 03:07 on homer-010 (QC=1, MNT=512, PX=1003520,
+  model `expQ/qmem/ft_qc_s42_step100/checkpoint-100`); decides nothing.
 - Arm Q seed 42 reads (6 sets) — job 196240, PENDING on `afterok:196239`.
+- Arm Q seed 43 — NOT launched: the owner decides (BLOCKED.md).
 
 ## Owned jobs (jobid | arm | state | rows | eta | note)
 | job | arm | state | rows | eta | note |
 |---|---|---|---|---|---|
-| 196239 | Q seed 42 finetune, `scripts/qmem/ft_qc.sbatch 42` → `expQ/qmem/ft_qc_s42/` | RUNNING homer-009 | 0 of 28,000 at launch | ≈ 11:50 (96.5 s/step × 437) | log `expQ/qmem/ft_qc_196239.out`; config check at 00:08: 4 differences, 0 unexpected → OK (the smoke's 5 minus `max_steps`); `compress_query` ALLOWED absent → True |
-| 196240 | Q seed 42 reads, `scripts/qmem/eval_qc.sbatch expQ/qmem/ft_qc_s42/model Q`, MNT=512 PX=1003520 | PENDING afterok | 6 sets (documents / photos / text / mixed QC=1; documents / text QC=0) | ≈ 2:20 after 196239 | `-p gpu-be`, excludes homer-[005-009] and the Error-802 nodes, `--time 7:00:00`, `--mem 16G` |
-The 11 earlier cells (195860, 195861, 195933, 195934, 195935, 196053-196055, 196094-196096) all ended with a verdict.
+| 196239 | Q seed 42 finetune, `scripts/qmem/ft_qc.sbatch 42` → `expQ/qmem/ft_qc_s42/` | RUNNING homer-009 | 6,400 of 28,000 (0.23 epoch) at 02:55 | ≈ 11:50 (96.3 s/step) | log `expQ/qmem/ft_qc_196239.out`; checkpoint-100 copied to `expQ/qmem/ft_qc_s42_step100/checkpoint-100` (diff -rq: only optimizer.pt, scheduler.pt, training_args.bin missing) + `training_config.yaml` |
+| 196289 | Q seed 42 step-100 preview, `eval_mm_4b.sh <step100 ckpt> pisco "" mm_docqa_1500_1m`, QC=1 MNT=512 PX=1003520 | RUNNING homer-010 | 1,500 questions | ≈ 03:40 (documents set took 31 min in 196054) | `-p gpu-be`, exclude homer-[005-009],[011-014],017,019, `--time 1:35:00`, `--requeue`; log `eval_mm_4b_196289.out` (0 Error 802 at start); argv 4 elements (empty LIMIT kept); result → `expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json`; pair with `expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json` |
+| 196240 | Q seed 42 reads, `scripts/qmem/eval_qc.sbatch expQ/qmem/ft_qc_s42/model Q`, MNT=512 PX=1003520 | PENDING afterok | 6 sets (documents / photos / text / mixed QC=1; documents / text QC=0) | ≈ 2:20 after 196239 (≈ 14:10) | `-p gpu-be`, same exclude, `--time 7:00:00`, `--mem 16G` |
+The 12 earlier cells (195860, 195861, 195933, 195934, 195935, 196053-196055, 196094-196096) all ended with a verdict.
 
 ## Adopted jobs
-(none — longread's 195853 / 195854 / 195856 / 195988, dedup 196235, firstshot 196236 and the daemon 195708 are others', never touched)
+(none — longread's 195853 / 195856 / 195988 / 196288 and the daemon 195708 are others', never touched)
 
 ## Open arms and the next decision for each
 | arm | status | next |
 |---|---|---|
 | U, G0, identity, A, R, gate 1 | closed | — |
-| Q seed 42 | training (196239), reads chained (196240) | **checkpoint-100 wake** (≈ 02:50, file `expQ/qmem/ft_qc_s42/checkpoint-100/trainer_state.json`): (1) copy the model files of checkpoint-100 (all but `optimizer.pt`, `scheduler.pt`, `training_args.bin`, plus `training_config.yaml`) to `expQ/qmem/ft_qc_s42_step100/`; (2) held-out loss at step 100 vs control .365 (law bar: < .137 above, i.e. < .502) and 0 NaN; (3) preview read of documents with `QC=1` on that checkpoint (`eval_mm_4b.sh` with `--env QC=1 --env MNT=512 --env PX=1003520`, gpu-be, exclude as 196240, `--time` ≈ 0:25 × 3 = 1:15), paired with `expQ/longread/ctl_P_s42/eval/` documents file — decides nothing, under-states the arm; (4) if (2) holds, launch seed 43: `scripts/qmem/ft_qc.sbatch 43`, same flags as 196239 after `gpucap land a100 1`, and its reads chained afterok like 196240 with the model `expQ/qmem/ft_qc_s43/model` |
-| Q seed 43 | not launched | at the checkpoint-100 wake (pre-authorised once seed 42 was released; gated by the law's new mid-run bar) |
+| Q seed 42 | training (196239), preview (196289), reads chained (196240) | (1) preview wake: pair 196289's file with the control's final documents file (`scripts/paired_judge.py`), health (1,500 judged, 0 unparseable, 0 `exceeds` in the log), `expmon verdict 196289 closed "preview, decides nothing …"`; (2) gate-2 wake on 196240: the law's gate-2 table for seed 42, health cell on the six files, verdict |
+| Q seed 43 | waiting for the owner (BLOCKED.md) | on a REQUEST "B" (recommended): launch at the seed-42 gate-2 wake only if seed 42 passes on its own (documents CI lower bound > −3 pt, no guard < −3 pt); lower bound in (−4, −3] → the law's "promising" owner question first; below −4 → arm closed. On "A": `gpucap land a100 1`, `expmon launch --exp qmem --stage Q -p gpu -C gpu_a100 --exclude 'homer-[011-014],homer-017,homer-019' --time 14:40:00 --requeue scripts/qmem/ft_qc.sbatch 43`, then `eval_qc.sbatch expQ/qmem/ft_qc_s43/model Q` chained afterok as 196240 |
 | Q2 second rate | second owner checkpoint, outside the budget | only after gate 2; rate 4 adds nothing in readback, rate 16 loses 13% of words |
 
-Control's curve for the mid-run check (`expQ/rebuild/ft_P_s4{2,3}/checkpoint-437/trainer_state.json`):
-| step (rows seen) | s42 train loss ↓ | s42 held-out ↓ | s43 train loss ↓ | s43 held-out ↓ |
+Seed-42 curve vs control (`expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json`), same rows in the same order:
+| step (rows seen, epoch) | QC train loss ↓ | control train loss ↓ | QC held-out ↓ | control held-out ↓ |
 |---|---|---|---|---|
-| 10 (640) | .575 | — | .592 | — |
-| 100 (6,400) | .421 | .365 | .419 | .415 |
-| 200 (12,800) | .410 | .360 | .387 | .337 |
-| 300 (19,200) | .426 | .374 | .409 | .358 |
-| 437 (27,968) | .400 (step 430) | .369 | .396 (step 430) | .338 |
+| 10 (640, 0.02) | .881 | .575 | — | — |
+| 20 (1,280, 0.05) | .727 | .535 | — | — |
+| 50 (3,200, 0.11) | .566 | .428 | — | — |
+| 100 (6,400, 0.23) | .525 | .421 | .513 | .365 |
+| 200 / 300 / 437 | — | .410 / .426 / .400 (step 430) | — | .360 / .374 / .369 |
+Control seed 43 for reference: held-out .415 / .337 / .358 / .338 at steps 100 / 200 / 300 / 437.
 
 ## Health evidence this wake
-- OWNER REQUEST executed: launch recorded in the ledger (intent note with every md5), REQUEST and BLOCKED.md deleted.
-- md5 at launch = the smoke's and arm A's: eval_mm_4b.sh 09ae66f9, eval_mm_docqa.py ef3c2b35, judge_mm_docqa.py
-  02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc007, mm_collator.py 8ca0cd51, mm_utils.py c3ddfd97, train.py
-  c208fd69, ft_mm_4b.sh 4522a9fc, ft_qc.sbatch fdd5863d, eval_qc.sbatch 65e107a7, config_check.py 29ad1852; git 79ef735.
-- `gpucap land a100 1`: yes (homer-018 / homer-020 free); the job landed on homer-009 a minute later. Training on
-  homer-[005-009] is allowed (the exclude is for image EVALS; smoke 196096 ran on homer-008).
-- Verifier (22:32): 7/10 supported, 3 provisional. Fixed this wake: probe R and gate 1 re-verdicted in the law's
-  wording and prefixed `provisional:` here and in `docs/question_compression.md`; TL;DR reworded ("writes the
-  question back", not "survives").
-- Law tightened (CAMPAIGN.md "Decision gates"): arm Q mid-run bar at step 100 and the seed-43 launch condition.
-- Efficiency lines: queue wait — took the partition gpucap gave (job started in 1 min). Owner wait — the checkpoint is
-  one the law reserves for the owner (22 GPU-h step); nothing cheaper to ask.
-- Cells used: 13 of 30. GPU-h used: ≈ 3.9 of 40 + seed 42 running (≈ 13 with its reads).
+- 196239 at step 100: 0 NaN lines, 0 Error 802 in the log, grad norm .40 at step 100 (max 2.11 at step 70), lr
+  1.63e-5 (linear decay from 2e-5 after 22 warmup steps, the control's schedule).
+- md5 at the preview launch = the finetune's and arm A's: eval_mm_4b.sh 09ae66f9, eval_mm_docqa.py ef3c2b35,
+  judge_mm_docqa.py 02bc8748, paired_judge.py a3cc13b2, model.py 2a1cc007, mm_collator.py 8ca0cd51, mm_utils.py
+  c3ddfd97; git 13488d8 (HEAD; the tick's commits since 79ef735 touched no code the cell runs).
+- Held-out rows: `pisco/train.py:197` draws the 64-row split from numpy's global RNG, seeded 42 at `__main__` before
+  any load, so the control and this run very probably hold out the same 64 rows (not checked row by row).
+- Verifier (00:02): 9/12 supported, 3 provisional (probe R, gate 1, the readback line of the old TL;DR) — kept
+  `provisional:` above. Its note "confirm the owner's release covers seed 43": the law's budget section pre-authorises
+  seed 43 once seed 42 is released, but the mid-run bar now sends it to the owner anyway (BLOCKED.md).
+- CODEREVIEW.md (19:02, ft_qc.sbatch): 0 findings.
+- Efficiency lines: queue wait — preview started in 1 min on homer-010. Owner wait — the seed-43 start is the law's
+  owner question since the bar missed; the recommendation costs 0 GPU-h.
+- Cells used: 14 of 30. GPU-h used: ≈ 3.9 + seed 42 so far ≈ 3.0 + preview ≈ 0.5.
 
 ## Blockers / needs the owner
-- none
+- BLOCKED.md: start seed 43 now (≈ 13 GPU-h) or after seed 42's gate-2 read (0 GPU-h, +11 h); recommendation: wait.
