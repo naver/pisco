@@ -62,7 +62,16 @@ repeats the original command exactly.
   queued, `expmon handoff add --to pisco:longread` naming the file.**
 - Every intent note records the md5 of `eval_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_mm_docqa.py`,
   `scripts/paired_judge.py`, `pisco/model.py`, `pisco/mm_collator.py` and the git SHA; two cells pair only on the same
-  md5s. Image answers move on homer-[005-009] — exclude them for evals.
+  md5s. Image answers move on homer-[005-009] — exclude them for evals. The md5s that count are the ones each SET
+  loaded (an `eval_seq` cell prints them per set), not the launch-time ones.
+  - Applied 2026-12-10 (verifier 17:43): longread's cells 195853 / 195854 / 195855 started 17:24; the compress_query
+    edit (commit 251acd8, off by default) landed 17:28:24-17:29:05. Their documents set loaded arm Q's md5s (eval_mm_4b.sh
+    3bc52a92, eval_mm_docqa.py dfe32aa0; mm_collator.py 12d80001 recorded 17:24, not printed by the cell) → it pairs.
+    Their photos and text sets loaded 09ae66f9 / ef3c2b35 (/ 8ca0cd51) → they do NOT pair with arm Q. Gate 2 is read
+    with `gate2_read.py --unpaired photos,text`: documents + known positive decide; photos / text are printed,
+    labelled "not paired", and decide nothing; the verdict names the guards unread. No relaunch (owner direction).
+    known_issues.md row 1 (added by the pisco chat with that commit, committed 089084c) says cells across this edit
+    pair; the wake cannot relax this line, so the verdict takes the strict reading and the report shows both.
 
 ## Decision gates
 House bars (campaign_rebuild/CAMPAIGN.md:75): a gain needs ≥ 3 pt with the 95% CI above 0; "no effect" needs the CI

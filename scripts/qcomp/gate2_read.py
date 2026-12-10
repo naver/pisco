@@ -34,7 +34,11 @@ def main():
     ap.add_argument("--ctl_fmt", default="expQ/longread/ctl_P_s{seed}/eval")
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--json", default="")
+    ap.add_argument("--unpaired", default="", help="guard sets (photos,text) whose two sides loaded different md5s of the "
+                    "law's files: they do not pair (CAMPAIGN.md); printed, labelled, never used by the verdict")
     a = ap.parse_args()
+    unp = {x for x in a.unpaired.split(",") if x}
+    assert unp <= {"photos", "text"}, "only a guard set can be unpaired: documents decides the gate"
     cs = "" if a.cap == 32 else f"_mnt{a.cap}"
     out, missing, rows = {}, [], []
     ctl_mean = {}
@@ -83,25 +87,29 @@ def main():
         fl = floor.get(r["set"])
         b = f"{r['base']:.3f} ({100 * r['base_minus_ctl']:+.1f} [{100 * r['base_lo']:+.1f}, {100 * r['base_hi']:+.1f}])" if "base" in r else "missing"
         mc = f"{r['q_only']} / {r['ctl_only']}, {r['p']:.2g}" if r["p"] is not None else "-"
-        print(f"| {r['set']} | {r['seed']} | {r['n']} | {r['q']:.3f} | {r['ctl']:.3f} | {100 * r['diff']:+.1f} "
+        print(f"| {r['set']}{' (NOT PAIRED: md5 differs)' if r['set'] in unp else ''} | {r['seed']} | {r['n']} | {r['q']:.3f} | {r['ctl']:.3f} | {100 * r['diff']:+.1f} "
               f"[{100 * r['lo']:+.1f}, {100 * r['hi']:+.1f}] | {mc} | {'-' if fl is None else f'{100 * fl:.1f}'} | {b} | "
               f"{r['slot_growth_pct']:+.1f}% |")
         print("|  | per source |  |  |  | " + ", ".join(f"{k} {100 * v['diff']:+.1f} (n {v['n']})" for k, v in r["per_source"].items()) + " |  |  |  |  |")
     R = {(r["set"], r["seed"]): r for r in rows}
-    need = [(nm, s) for nm, _, _ in SETS for s in SEEDS]
+    need = [(nm, s) for nm, _, _ in SETS for s in SEEDS if nm not in unp]
     if any(k not in R for k in need) or any("base" not in R[("documents", s)] for s in SEEDS if ("documents", s) in R):
         verdict = "INCOMPLETE"
     else:
         docs = [R[("documents", s)] for s in SEEDS]
         known = all(d["base_minus_ctl"] >= .10 for d in docs)
         dpass = all(d["diff"] >= .03 and d["lo"] > 0 and d["diff"] > floor["documents"] for d in docs)
-        gloss = [f"{nm} s{s}" for nm in ("photos", "text") for s in SEEDS
+        gloss = [f"{nm} s{s}" for nm in ("photos", "text") if nm not in unp for s in SEEDS
                  if R[(nm, s)]["diff"] <= -.03 and R[(nm, s)]["hi"] < 0]
         prom = all(d["diff"] > 0 and d["p"] is not None and d["p"] < .05 for d in docs) and not gloss
         verdict = ("NO-DECISION (known positive missed)" if not known else
                    "PASS" if dpass and not gloss else "PROMISING" if prom else "FAIL")
+        if unp and verdict in ("PASS", "PROMISING"):
+            verdict += f" on documents (guards unread: {', '.join(sorted(unp))} md5 differs)"
         for nm in ("photos", "text"):
             for s in SEEDS:
+                if nm in unp or (nm, s) not in R:
+                    continue
                 g = R[(nm, s)]
                 if g["diff"] > 0 and g["slot_growth_pct"] > 5:
                     print(f"note: {nm} s{s} gain {100 * g['diff']:+.1f} pt is not a result (slots {g['slot_growth_pct']:+.1f}% > 5%)")
@@ -112,7 +120,7 @@ def main():
     for f in missing:
         print("  missing:", f)
     if a.json:
-        json.dump(dict(cap=a.cap, ctl_fmt=a.ctl_fmt, verdict=verdict, floor=floor, rows=rows, missing=missing),
+        json.dump(dict(cap=a.cap, ctl_fmt=a.ctl_fmt, verdict=verdict, unpaired=sorted(unp), floor=floor, rows=rows, missing=missing),
                   open(a.json, "w"), indent=1)
 
 
