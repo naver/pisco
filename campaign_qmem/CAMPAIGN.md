@@ -295,8 +295,14 @@ deliberately unfinished names the properties the wake may not weaken while fixin
 prompt growth on documents; arm A (no training) loses ≥ 10 pt on documents (the decoder has never read a question from
 slots); the trained arm Q ties the control within ±1.5 pt on documents and loses most on text, where exact numbers and
 entities matter; probe R reproduces the question verbatim at rates 4 and 8 and starts dropping content words at 16-32.
-**Marked 2026-12-11 (gate 2, seed 42, job 196240):** G0, arm A and probe R held. The arm-Q prediction was WRONG: −6.7 pt
-[−9.0, −4.5] on documents, and text lost the same −6.7 (not "most"); photos −5.3, mixed −4.2.
+**Marked 2026-12-11 (gate 2, seed 42, job 196240):** G0 and arm A held. The arm-Q prediction was WRONG: −6.7 pt
+[−9.0, −4.5] on documents, and text lost the same −6.7 (not "most"); photos −5.3, mixed −4.2. Probe R: provisional, not
+"held" (its cell 196095 failed health on the photo plain-text control, 65 / 100); on documents the shape was as predicted
+but not verbatim: exact copy .92 / .89 at rates 4 / 8, word recall .87 / .74 at 16 / 32 (n 100).
+**Health bar for a question-as-slots finetune (tightened 2026-12-11 after the verifier):** the loss bar ("last-10 loss
+beside the control's") stands. Seed 42 missed it (.480 vs .392, job 196239) and was not relaunched; that miss is reported
+as MISSED, never written PASS and never waived by a known_issues row. Any further question-as-slots finetune (arm Q2)
+needs the owner's word on how that bar is read BEFORE it is launched.
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp qmem` / `expmon sweep --exp qmem`; never raw sbatch (enforced).

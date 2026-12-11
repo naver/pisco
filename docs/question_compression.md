@@ -81,7 +81,7 @@ documents and 100/100 text questions, but only 65/100 photos: every realworldqa 
 directly…" or answer options, and in clear text the model OBEYS that line instead of repeating. That is a limit of
 the control prompt, not of the slots (on the other photo sources 65/67); a greedy relaunch would repeat it, so it was
 not relaunched. The law's prediction (verbatim at 4 and 8,
-words lost at 16-32) held.
+words lost at 16-32): the shape held but not "verbatim" (exact copy .92 / .89), and it stays provisional with the cell.
 
 What it means: rate 8 keeps the question's wording and numbers as well as rate 4, at half the slots; rates 16 and 32
 lose words and numbers. Rate 8 is the right first rate to train.
@@ -157,8 +157,10 @@ RelationExtraction −2.0, RACE +0.4. Mixed: infovqa −10.2, mpdocvqa −3.6, s
 Known-positive (blocking): the uncompressed decoder beats the control on documents by +17.4 pt [+15.1, +19.7]
 (309 / 48), above the +10 bar, so the judge and pairing register a real difference. Health: every row judged,
 0 unparseable, 0 prompt-length errors, 0 empty answers, `compress_query` true on the four files, slots = control +
-question; no answer is near the 512-token cap. Training health: 437/437 steps, 0 NaN; last-10 train loss .480 vs
-control .392.
+question; no answer is near the 512-token cap (bounded by characters, longest 938; the tokenizer count was not run). Training
+health (job 196239): 437/437 steps, 0 NaN, config check clean; the law's loss bar MISSED (last-10 train loss .480 vs
+control .392). Not relaunched: the excess is the arm's own effect (the `QC=0` read below ties the control), so the
+training-health part of this gate is provisional.
 
 Beside the gate, deciding nothing:
 
@@ -170,7 +172,8 @@ Beside the gate, deciding nothing:
 | finished model vs its step-100 copy (6,400 rows), documents, both as slots | 1,500 | .583 | step 100 | .538 | +4.5 [+2.5, +6.5] | 157 / 89, p < .001 |
 | finished model vs the untrained control read as slots (zero-shot), documents | 1,500 | .583 | zero-shot | .455 | +12.9 [+10.5, +15.1] | 269 / 76, p < .001 |
 
-Where the loss sits (descriptive; a new cut with no known-positive, decides nothing). Documents, by the question's own
+Where the loss sits (descriptive; a cut made after the result, no CI, no known-positive, decides nothing; the 4+ slots
+and photo figures were counted in the gate-2 wake and are not recorded in the grid). Documents, by the question's own
 slots: 1 slot (73 questions) −15.1 pt, 2 slots (764) −4.3, 3 slots (432) −8.1, 4+ slots (231) −8.9. Photos: questions
 over 25 words (301, mostly realworldqa with answer options) −15.0, shorter ones −2.7 to −8.9. The loss is spread over
 every length; no single question shape explains it.
@@ -181,7 +184,7 @@ narrowing seen at step 300 did not hold; the gap ends at about the train-loss ga
 
 What it means for "the question as slots": at rate 8 and one finetune epoch, the decoder reads a question from slots
 markedly worse than from text (−7 pt), on documents, photos, text and mixed alike. The question's words are in the
-slots (readback .988 at rate 8, probe R), so the loss is in how the decoder uses them, not in what the compressor kept.
+slots (provisional: readback .988 at rate 8, probe R, whose health check failed on photos), so the loss is in how the decoder uses them, not in what the compressor kept.
 The law's prediction for the trained arm ("ties within ±1.5 pt on documents, loses most on text") was wrong on
 documents; text lost as much as documents.
 

@@ -1,0 +1,66 @@
+== campaign qmem wake 2026-12-11_1532  reasons=news  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796970721 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=18.4 idle_h=1.4 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4522 sig=3f0317b9 same=2 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 51feaf57-91f5-4900-bb5a-c89ce6a99d96  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-11_1532   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+139 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat .expmon/campaign/qmem/VERIFY.md 2>/dev/null || ls .expmon/campaign/qmem/; echo ----; cat campaign_qmem/STATE.md
+  ↳ armed_at (+136 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem; python3 -c " ⏎ import json;d=json.load(open('verify.result.json'));print(json.dumps(d,indent=1)[:8000])"
+  ↳ { (+90 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem; python3 -c " ⏎ import json;d=json.load(open('verify.result.json'));r=json.loads(d['result']) ⏎ for c in r['claims'][8:]: print(c['status'],'|',c['claim'][:200],'\n   ->',c['reason…
+  ↳ supported | G0 feasibility PASS — job 195934 (80/80 rows; documents question slots median 4/2/1/1 at rates 4/8/16/32); identity check PASS — job 195935 (100/100 across 251acd8); unit tests 67/67 — job (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat .expmon/campaign/qmem/question_review.json | head -50; echo; cat .expmon/campaign/qmem/owner_open.json | head -40; echo; wc -l campaign_qmem/CAMPAIGN.md campaign_qmem/known_issues.md campaign_qmem/…
+  ↳ { (+35 lines)
+Woken by a news post from the longread campaign; nothing to launch. I'm fixing the verifier's flagged lines in the state file and checking the open owner question stays accurate.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i -E "beside|health|last-10|probe R|predict" campaign_qmem/CAMPAIGN.md | head -60; echo ----; sed -n 70,81p campaign_qmem/known_issues.md
+  ↳ 26:Now = the control at the 512 answer cap (campaign longread arm C, health job 195859, 2026-12-10; at cap 32 it was (+32 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 115,150p campaign_qmem/CAMPAIGN.md; echo ......; sed -n 270,300p campaign_qmem/CAMPAIGN.md
+  ↳ fewer than three distinct medians on documents stops the RATE half (arm Q2) only, never the campaign. (+66 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict --help 2>&1 | head -30; cat campaign_qmem/BLOCKED.md | head -5; ls -la campaign_qmem/
+  ↳ verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+23 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qmem/VERIFY.md | head -20; echo ----; cat campaign_qmem/CODEREVIEW.md; echo ----; expmon verdict qmem 2>&1 | grep -E "196239|196240" | cut -c1-300
+  ↳ # VERIFY — campaign qmem — 2026-12-11_1432   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+33 lines)
+Re-recording the training-cell verdict so the record no longer says "health PASS" where one health bar missed.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 196239 closed "training health: 3 of 4 bars PASS, loss bar MISSED (arm Q seed 42, question as slots at rate 8). PASS: 437/437 steps = 28,000 rows = 1 epoch, COMPLETED 0:0 11:59:18 homer-…
+  ↳ verdict recorded: 196239 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+Now the law's prediction line (probe R part) and the known-issues row that read as a waiver.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 296,302p campaign_qmem/CAMPAIGN.md; grep -n "compress-query finetune's loss sits far ABOVE" campaign_qmem/known_issues.md
+  ↳ slots); the trained arm Q ties the control within ±1.5 pt on documents and loses most on text, where exact numbers and (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_qmem/CAMPAIGN.md'; s=open(p).read() ⏎ old='**Marked 2026-12-11 (gate 2, seed 42, job 196240):** G0, arm A and probe R held. The arm-Q prediction was WRONG: −6.7 pt\n[−9.…
+  ↳ campaign_qmem/known_issues.md:1 (+1 lines)
+Now the open owner question: same heading, same options and recommendation, but its evidence now says which parts are provisional, and option B names the health-bar issue.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_qmem/BLOCKED.md'; s=open(p).read() ⏎ old_start=s.index('**Why a finer rate probably does not fix it.**'); old_end=s.index('**Options.**') ⏎ new='''**Why a finer rate pro…
+  ↳ ## Try a finer question rate (4 tokens per slot), or close the question here? (+41 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report qmem --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+Rewriting the state file with the verifier's fixes applied.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i -E "health|probe R|held|4\+|25 words" docs/question_compression.md | head -30
+  ↳ 47:| seed | set | n pairs | question as slots ↑ | plain question (control) ↑ | difference (95% CI) | McNemar slots-only / plain-only | slot growth | health | (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 80,86p docs/question_compression.md; echo ....; sed -n 156,186p docs/question_compression.md
+  ↳ documents and 100/100 text questions, but only 65/100 photos: every realworldqa question carries "Please answer (+38 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/question_compression.md'; s=open(p).read() ⏎ reps=[ ⏎ ("not relaunched. The law's prediction (verbatim at 4 and 8,\nwords lost at 16-32) held.", ⏎  "not relaunched. The law'…
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 100 expmon display --exp qmem 2>&1 | tail -3
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search display rows 2>&1 | head -10; expmon gripe --open --search display empty 2>&1 | head -6
+  ↳ == 15 open report(s) matching 'display rows', every machine, newest first == (+15 lines)
+Checking whether the results page actually holds the grid (a known misleading "0 rows" message), then recording the wake.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -o "<tr" display_qmem.html | wc -l; grep -c "196240" display_qmem.html
+  ↳ 15 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same be8057a1 "qmem 2026-12-11 15:4x: display --exp qmem prints '0 table rows … from 0 runs' while display_qmem.html holds 15 <tr> (14 grid cells + header)" 2>&1 | tail -1 ⏎ expmon note …
+  ↳ logged as a +1 of be8057a1 (entry 040bc901) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Nothing was launched. This wake came from a news post by the longread campaign; that news does not change anything here, because our comparison model's result files are unchanged. I fixed the five lines…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.5738 turns=25 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Nothing was launched. This wake came from a news post by the longread campaign; that news does not change anything here, because our comparison model's result files are unchanged. I fixed the five lines the checking pass marked as provisional. (1) The training run of the question-as-slots model (job 196239) is now recorded as passing 3 of its 4 health checks. Its training loss stayed above the com…", "launched": [], "verdicts": [{"jobid": "196239", "verdict": "closed", "note": "re-recorded: training health 3 of 4 checks pass; the loss check missed (.480 vs .392); not re-run, because the same model with the question in plain text ties the comparison model; the training-health part of the deciding test is provisional"}], "blocked": "BLOCKED.md: the owner chooses A (close the question, recommended, 0 GPU-hours), B (try 4 tokens per slot, about 14 GPU-hours, outside the budget, and the owner must also say how the training loss check is read) or C (a 100-step test at 4 tokens per slot, about 3 GPU-hours).", "gripes": ["+1 on be8057a1: 'expmon display --exp qmem' says '0 table rows from 0 runs', but the page it writes holds all 14 runs"]}
+== final:
+{"next":"waiting-owner","summary":"Nothing was launched. This wake came from a news post by the longread campaign; that news does not change anything here, because our comparison model's result files are unchanged. I fixed the five lines the checking pass marked as provisional. (1) The training run of the question-as-slots model (job 196239) is now recorded as passing 3 of its 4 health checks. Its training loss stayed above the comparison model's (.480 vs .392), so it did not pass \"health PASS\" as the old record said. It was not re-run: the same model given the question in plain text ties the comparison model, so the run is not broken. (2) The prediction for the question-readback test is now marked provisional instead of \"held\". (3) The campaign rules now say a future question-as-slots training needs the owner's word on how that loss check is read before it launches. (4) The open owner question now labels its evidence as solid, provisional or descriptive. Its option B (4 tokens per slot) now names the loss-check issue. Its options and recommendation are unchanged. (5) The breakdown by question length keeps only the numbers in the results table; I made the same corrections in docs/question_compression.md. The result stands: at 8 tokens per slot the model loses 6.7 points on documents (95% CI −9.0 to −4.5, 1,500 questions). Still waiting on the owner: A close (recommended, 0 GPU-hours), B try 4 tokens per slot (about 14 GPU-hours) or C a short 100-step test first (about 3 GPU-hours). Used so far: 18.4 of 40 GPU-hours, 14 of 30 runs.","launched":[],"verdicts":[{"jobid":"196239","verdict":"closed","note":"re-recorded: training health 3 of 4 checks pass; the loss check missed (.480 vs .392); not re-run, because the same model with the question in plain text ties the comparison model; the training-health part of the deciding test is provisional"}],"blocked":"BLOCKED.md: the owner chooses A (close the question, recommended, 0 GPU-hours), B (try 4 tokens per slot, about 14 GPU-hours, outside the budget, and the owner must also say how the training loss check is read) or C (a 100-step test at 4 tokens per slot, about 3 GPU-hours).","gripes":["+1 on be8057a1: 'expmon display --exp qmem' says '0 table rows from 0 runs', but the page it writes holds all 14 runs"]}
+== rc=0 secs=269
+== verify: 7/13
+== news nfe0381 posted for pisco:qmem by its tick: Law prediction for the trained arm ('ties within ±1.5 pt on documents, loses most on text') WRONG; G0 (median 2 question slots at rate 8, +0.495% prompt growth, 195934) and arm A (≥ 10 pt loss: −19.5 / −20.7) predictions held. Marked in CAMPAIGN.md.
+== codereview: none
