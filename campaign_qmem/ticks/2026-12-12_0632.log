@@ -1,0 +1,112 @@
+== campaign qmem wake 2026-12-12_0632  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797024722 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=10.9 idle_h=0.3 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=4062 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196396_max_120m
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:196396 (ended)   (NEXT was: wake-when job:196396 max 120m)
+== session 07df087c-ef3e-4825-a097-0e9bcebc8a89  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+23 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/07df087c-ef3e-4825-a097-0e9bcebc8a89/tool-results/b0880ixbf.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-12_0632   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md
+  ↳ 385 CAMPAIGN.md (+130 lines)
+→ Bash: cat CAMPAIGN.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/07df087c-ef3e-4825-a097-0e9bcebc8a89/tool-results/b1v3mzshx.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+385 lines)
+Job 196396 (the Round 2 reads) has ended. I'm checking how it ended, then running the health check and writing the owner checkpoint.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 196396 --format=JobID,State,ExitCode,Elapsed,NodeList,Start,End -X -P 2>&1 | tail -5; expmon logs 196396 40 2>&1 | tail -45
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|Start|End (+42 lines)
+→ Bash: grep -n "^## " expQ/qmem/round2_196396.out | head -30; sed -n '/^## D1/,/^## D4/p' expQ/qmem/round2_196396.out | head -60
+  ↳ 15833:## D1 - swapped question (another row's question, same source, answers unchanged) (+37 lines)
+All 9 reads finished, exit 0, no `exceeds` or Error 802 lines. Next: the health check on the 3 text reads, which no wake has checked yet.
+→ Bash: head -40 scripts/qmem/round2_health.py; ls -la expQ/qmem/round2/ 2>&1 | head -40
+  ↳ #!/usr/bin/env python3 (+47 lines)
+→ Bash: ls -la expQ/qmem/zs_P_s42/eval/*text*.json expQ/qmem/ft_qc_s42/eval/*swapq_text*.json 2>&1
+  ↳ -rw-rw-r-- 1 hdejean hdejean 826722 Dec 11 23:27 expQ/qmem/ft_qc_s42/eval/mm_docqa_pisco_px1003520_cml4096_qc_mnt512_qmem_swapq_text.json (+6 lines)
+Files are under 1 MB, so the stdlib checker is safe on the login node (law hard rule 11 allows it).
+→ Bash: timeout 60 python3 -I scripts/qmem/round2_health.py --json expQ/qmem/round2/round2_health.json 2>&1 | tail -30
+  ↳ read=D1 arm Q swapped docs n=1500 judged=1500 unparseable=0 compress_query=True flag_as_launched=True pred_ge512_chars=5 pred_ge512_share=0.0033 max_pred_chars=1790 mem_rows_ok=1500 mem_rows_bad=0 q_s (+8 lines)
+All 9 reads pass health. Now the verifier's notes in full, then recording.
+→ Bash: ls .expmon/campaign/qmem/ 2>&1 | head; f=$(ls -t .expmon/campaign/qmem/VERIFY.md campaign_qmem/VERIFY.md 2>/dev/null | head -1); echo "== $f"; grep -n "TL;DR\|D3 readback\|D1 documents\|D4 attention" "$f" | cut -c1-1500
+  ↳ alert.seen (+14 lines)
+→ Bash: sed -n '30p' campaign_qmem/VERIFY.md | cut -c1500-3500; sed -n '1,12p' campaign_qmem/VERIFY.md | cut -c1-400
+  ↳ # VERIFY — campaign qmem — 2026-12-12_0602   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+11 lines)
+→ Bash: expmon probe 196396 reads_done=9/9 health_reads_pass=9/9 d1_text_ctrl_drop=-0.609 d1_text_ctrl_drop_lo=-0.636 d1_text_ctrl_drop_hi=-0.581 d1_text_ctrl_mcn=46/960 d1_text_armq_drop_hi=-0.535 d1_text_did=0.047 d1_text_did_lo=0.019 d1_text_did…
+  ↳ probe recorded: 196396 (reads_done=9/9 health_reads_pass=9/9 d1_text_ctrl_drop=-0.609 d1_text_ctrl_drop_lo=-0.636 d1_text_ctrl_drop_hi=-0.581 d1_text_ctrl_mcn=46/960 d1_text_armq_drop_hi=-0.535 d1_tex
+→ Bash: expmon verdict 196396 closed "Round 2 reads, 9/9 COMPLETED 0:0 (restart 05:03-06:12 homer-010), health 9/9 PASS (1500/1500 judged, 0 unparseable, at-cap <= 0.33%, <MEM> totals row for row 1500/1500, 0 exceeds, 0 Error 802). provisional (one…
+  ↳ verdict recorded: 196396 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+9 lines)
+→ Bash: sed -n '1,24p;191,300p' docs/question_compression.md
+  ↳ # The question as `<MEM>` slots — campaign qmem (+109 lines)
+Health 9/9 PASS and the verdict is recorded. Before I write the owner checkpoint, I'm checking which next-round candidates need code changes in shared files, because that sets their cost and timing.
+→ Bash: grep -n "teacher\|kd_\|compress_query\|query_compr_rate" pisco/mm_collator.py | head -50; ls scripts/qmem/; cat known_issues.md 2>/dev/null | head -0; sed -n '1,30p' campaign_qmem/known_issues.md
+  ↳ 34:    build_teacher_inputs, (+92 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60; echo ===; sacct -X -P -S 2026-12-10 --format=JobID,Elapsed,AllocTRES,State -j 196394,196395,196396,196494 2>&1 | head
+  ↳ **Settled** (+16 lines)
+→ Bash: sed -n '1,30p' scripts/qmem/eval_qc.sbatch | grep -v "^$" | head -30; grep -n "QCR" eval_mm_4b.sh | head; grep -n "196054\|196055" EXPERIMENTS.md | head -3; sacct -X -P -j 196054,196055 --format=JobID,Elapsed,State
+  ↳ #!/bin/bash (+37 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Now the reading paragraph under the table, which still says "text pending".
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Now the owner checkpoint. Confirming the finetune launcher's rate argument so the command I propose is exact.
+→ Bash: grep -n "RATE\|rate\|\$2\|\$3\|query_compr" scripts/qmem/ft_qc.sbatch | head -20; md5sum scripts/qmem/ft_qc.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py …
+  ↳ 17:#   full:   expmon launch --exp qmem --stage Q  --time … scripts/qmem/ft_qc.sbatch <42|43> [rate=8] (+18 lines)
+The launcher takes the rate as its second argument (`ft_qc.sbatch 42 2`), with the config check already allowing it. Writing the owner checkpoint now.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md (file state is current in your context — no need to Read it back)
+Now posting the result to the three campaigns that depend on it (firstshot, instr, longread).
+→ Bash: expmon handoff tell "qmem Round 2 complete (provisional, seed 42, n 1,500 paired, cap 512): the start model's rate-8 question slots keep the question (control on the question rebuilt from them: documents -0.5 pt [-1.1,+0.1], text -0.9 [-1.7…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 599): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "qmem Round 2 done (provisional, s42, n 1,500): question slots keep the question (rebuilt-question read: docs -0.5 pt, text -0.9) and find the gold page as well (pick@1 .987 vs .985); the -6.7 pt loss is in using the que…
+  ↳ news ne4e83b posted by pisco:qmem: qmem Round 2 done (provisional, s42, n 1,500): question slots keep the question (rebuilt-question read: docs -0.5 pt, text -0.9) and find the gold page as well (pick (+1 lines)
+→ Bash: expmon note "qmem Round 2 complete -> owner checkpoint (BLOCKED.md). provisional (s42, n 1,500 paired, cap 512): D2 control on question rebuilt from start-model rate-8 slots docs -0.5 [-1.1,+0.1], text -0.9 [-1.7,-0.2] (graded known positiv…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+The display page came out empty (0 rows from 0 runs), although the grid has 25 runs. Checking whether that is a tool problem.
+→ Bash: expmon display --help 2>&1 | head -25; git show HEAD:display_qmem.html 2>/dev/null | grep -c "<tr" ; grep -c "<tr" display_qmem.html; grep -o "Settled[^<]*" display_qmem.html | head -3
+  ↳ display [--exp <label>] [--out page.html] [--no-media]  ONE self-contained HTML page to SEE results: the (+5 lines)
+→ Bash: grep -o "<tr[^>]*>.\{0,200\}" display_qmem.html | sed 's/<[^>]*>/ /g' | head -8; expmon gripe --open --search "display 0 runs" 2>&1 | head -5; expmon gripe --open --search "display table rows" 2>&1 | head -5
+  ↳ job  arm  state  verdict / latest probe  result dir     (+17 lines)
+The page is fine (22 rows); only the printed count is wrong, a known open tool report. Adding a +1, then updating known_issues.
+→ Bash: expmon gripe --same be8057a1 "qmem 2026-12-12: same, stdout says 0 rows / 0 runs while display_qmem.html has 22 <tr> rows; cost one extra check per wake" 2>&1 | tail -1; python3 - <<'EOF' ⏎ p="campaign_qmem/known_issues.md" ⏎ s=open(p).read…
+  ↳ logged as a +1 of be8057a1 (entry d22f7167) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: echo "waiting-owner" > campaign_qmem/NEXT && cat campaign_qmem/NEXT && git status --short campaign_qmem docs/question_compression.md scripts/qmem | head
+  ↳ waiting-owner (+6 lines)
+Round 2 of the question-compression campaign is complete, and the campaign now waits for your decision on the next training round, written up in `campaign_qmem/BLOCKED.md`.
+
+**Where the loss comes from** (one training seed, 1,500 questions per set, scored by the judge model):
+- **The question is not lost when compressed.** I rebuilt each question as text from the starting model's 2 question slots (a slot is one compressed vector) and gave it to the normal model. Accuracy barely moved: −0.5 points on documents, −0.9 on text. A deliberate harder case (4× fewer slots) dropped 24 and 19 points, so the test can detect a loss.
+- **Both models really use the question.** Giving each row another row's question drops accuracy by 54–61 points.
+- **The model still finds the right page.** With the question as slots, the page it attends to most is the correct one 98.5% of the time, against 98.7% with the plain question.
+- **So the ~7-point loss is in using the question's exact wording while answering.** The biggest losses are where exact words matter (one text source loses 16 points).
+- **One limit:** the "not lost" test used the starting model's slots. The trained model's own slots copy back much worse (21% exact copies against 77% for the plain-question model, on only 100 questions). That test cannot tell lost wording from a model that has forgotten how to copy.
+
+All 9 runs passed the health checks. Nothing was launched or changed in code this wake. About 25.5 of the 40 GPU-hours are spent, and 21 of 30 runs.
+
+**My recommendation:** train once with about 6–7 question slots instead of 2 (2 words per slot instead of 8), seed 42 only, about 15 GPU-hours. It is the only change ready today (one setting), it also answers "at what rate", and another project (reranking) lost only 3 points with 8 slots. The risk is that 2 slots already hold the question, so more may not help. In that case, the next candidate is training the model to restate the question before answering, which needs about a day of code first.
+
+**You also need to set the training-loss health check.** It says the training loss must end near the normal model's. The first run's loss ended higher (.48 against .39) because its input is harder, not because training broke. I suggest the new bar be "no higher than the first run's .48".
+
+Your decision: answer `BLOCKED.md`. Either say yes to 6–7 question slots with the .48 loss bar, or pick another option from its ranked list. You can add "also E", a 2–3 GPU-hour test of whether adding text to the question helps at all.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Round 2 read job 196396 ended COMPLETED 0:0 (9/9 reads); health 9/9 PASS by scripts/qmem/round2_health.py. Text half recorded as probes: D1 control text drop -60.9 [-63.6,-58.1]; D2 text rebuilt-questio…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.8383 turns=37 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Round 2 read job 196396 ended COMPLETED 0:0 (9/9 reads); health 9/9 PASS by scripts/qmem/round2_health.py. Text half recorded as probes: D1 control text drop -60.9 [-63.6,-58.1]; D2 text rebuilt-question -0.9 [-1.7,-0.2], rate-32 known positive -18.6. Verdict closed on 196396. Reading (provisional, seed 42): start-model rate-8 question slots keep the question (D2 docs -0.5 / text -0.9), both model…", "launched": [], "verdicts": [{"jobid": "196396", "verdict": "closed", "note": "Round 2 reads 9/9, health 9/9 PASS; provisional: D2 docs -0.5 [-1.1,+0.1], text -0.9 [-1.7,-0.2]; D1 control docs -58.7, text -60.9; D4 pick@1 .987 vs .985; curve flat final-step400 +0.5"}], "blocked": "BLOCKED.md: owner picks ONE change for the next training round (recommended: about 6-7 question slots / rate 2, seed 42, ~15 GPU-h, outside the 40 by law) and how the training-loss health bar reads for question-as-slots finetunes (recommended: last-10 loss <= arm Q s42's .480).", "gripes": ["+1 be8057a1: expmon display --exp qmem prints '0 table rows, 0 media files from 0 runs' while display_qmem.html has 22 rows"]}
+== final:
+{"next":"waiting-owner","summary":"Round 2 read job 196396 ended COMPLETED 0:0 (9/9 reads); health 9/9 PASS by scripts/qmem/round2_health.py. Text half recorded as probes: D1 control text drop -60.9 [-63.6,-58.1]; D2 text rebuilt-question -0.9 [-1.7,-0.2], rate-32 known positive -18.6. Verdict closed on 196396. Reading (provisional, seed 42): start-model rate-8 question slots keep the question (D2 docs -0.5 / text -0.9), both models use the question (D1), page picking unchanged (D4 .987 vs .985); the -6.7 pt loss is in using the question's wording; limit (verifier's point) written: D2 tested the start model's slots, arm Q's own only via ambiguous D3. Rewrote docs/question_compression.md Round 2 + intro + rate rows, known_issues health row, STATE.md; posted news to firstshot/instr/longread; ledger note. Wrote BLOCKED.md owner checkpoint: ranked candidates, recommendation = about 6-7 question slots (rate 2) at seed 42 (~15 GPU-h) with loss bar 'last-10 <= arm Q .480'. Nothing launched; ~25.5 of 40 GPU-h, 21 of 30 cells.","launched":[],"verdicts":[{"jobid":"196396","verdict":"closed","note":"Round 2 reads 9/9, health 9/9 PASS; provisional: D2 docs -0.5 [-1.1,+0.1], text -0.9 [-1.7,-0.2]; D1 control docs -58.7, text -60.9; D4 pick@1 .987 vs .985; curve flat final-step400 +0.5"}],"blocked":"BLOCKED.md: owner picks ONE change for the next training round (recommended: about 6-7 question slots / rate 2, seed 42, ~15 GPU-h, outside the 40 by law) and how the training-loss health bar reads for question-as-slots finetunes (recommended: last-10 loss <= arm Q s42's .480).","gripes":["+1 be8057a1: expmon display --exp qmem prints '0 table rows, 0 media files from 0 runs' while display_qmem.html has 22 rows"]}
+== rc=0 secs=473
+== verify: 8/22
+== codereview: none

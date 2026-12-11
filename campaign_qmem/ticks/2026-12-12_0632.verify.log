@@ -1,0 +1,37 @@
+== verifier 2026-12-12_0632  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session 9a8f11cd-fb22-4d26-9fc3-d9704978df1e  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+215 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 216	- provisional: learning curve, documents with slots − control (job 196396 probe `curve_*`): step 400 (25,600 rows) (+117 lines)
+→ Glob: {"pattern": "expQ/qmem/round2*"}
+→ Glob: {"pattern": "expQ/qmem/round2/*.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2/round2_report.json
+  ↳ 1	{ (+642 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2/round2_health.json
+  ↳ 1	[ (+145 lines)
+→ Grep: {"pattern": "D1|D2|D3|D4|D5|Round 2", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 83:## Round 2 — why the question slots lose (owner 2026-12-11), inference only (+16 lines)
+Checking each Settled claim in STATE.md against the grid, verdicts and the Round 2 report files. Most numbers match so far. Now reading the Round 2 rules in CAMPAIGN.md.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 83	## Round 2 — why the question slots lose (owner 2026-12-11), inference only (+44 lines)
+→ Grep: {"pattern": "196494", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem", "output_mode": "content", "head_limit": 30}
+  ↳ campaign_qmem/VERIFY.md:9:| Identity across merge 9ac6bf7 PASS — job 196494: control ft_P_s42, question plain, first 100 documents rows, 100/100 same predictions, same <MEM>s, same prompt tokens | sup (+24 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-11_2332.log
+  ↳ 15	→ Bash: date; cd /beegfs/scratch/user/hdejean/pisco; expmon help 2>&1 | grep -i -n gate | head -20; cat campaign_qmem/CODEREVIEW.md; ls campaign_qmem/ticks/ | tail -3 (+39 lines)
+→ Grep: {"pattern": "exceeds --decoder|Error 802|Traceback|EXIT CODE|restart", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2_196396.out", "output_mode": "content", "head_limit": 30}
+  ↳ 2:node homer-010.kr.europe.naverlabs.com restart 0 (+24 lines)
+→ Grep: {"pattern": "±1\\.5|loses most|Prediction|predict", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 79:  `expQ/qmem/`; ≈ 0.1 GPU-h; a check, not a twin, so allowed). PASS = the 100 predictions identical to longread's (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 333	this law when the evidence refutes it — a wrong prediction is kept and marked, never quietly deleted. A campaign seeded (+14 lines)
+Every Settled claim is checked against the grid, the verdicts, `expQ/qmem/round2/round2_report.json`, `round2_health.json` and the Round 2 log. Writing the structured answer now.
+→ StructuredOutput: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240)", "status": "provisional", "reason": "Grid 196240 shows docs_diff −0.067 [−0.090, −0.04…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.3397 turns=15 is_error=False denials=0
+== declared: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch …", "status": "provisional", "reason": "Grid 196240 shows docs_diff −0.067 [−0.090, −0.045], n 1500,…"}, {"claim": "TL;DR: Round 2 complete (196396, 9/9 reads, health 9/9 PASS)…", "status": "provisional", "reason": "The numbers match round2_report.json: D2 docs −0.005, text −…"}, {"claim": "Identity across merge 9ac6bf7 PASS — job 196494: 100/100 sam…", "status": "supported", "reason": "Grid row 196494 (identity2, limit 100) is closed. Verdict 20…"}, {"claim": "provisional: Arm Q seed 42 gate 2 FAIL — 196240: documents .…", "status": "provisional", "reason": "Every number is in grid 196240: docs_lo −0.090, photos_lo −0…"}, "… +18 more"], "summary": "Every cited number matches the grid, the verdicts, and expQ/…"}
+== final:
+{"claims":[{"claim":"TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240)","status":"provisional","reason":"Grid 196240 shows docs_diff −0.067 [−0.090, −0.045], n 1500, gate2=FAIL, 110/210 discordant. The law's 'Arm Q mid-run' outcome allows closing arm Q on seed 42 alone when the lower bound is below −4. There is still only one seed, and training run 196239 missed the loss-health bar (.480 vs .392) without the one relaunch the law requires. The wake marked it provisional, and it stays provisional."},{"claim":"TL;DR: Round 2 complete (196396, 9/9 reads, health 9/9 PASS); start model's rate-8 slots keep the question (D2), both models use the question (D1), question slots find the right page (D4) → by the law's reading the loss is in USING the question's wording","status":"provisional","reason":"The numbers match round2_report.json: D2 docs −0.005, text −0.009; D1 drops −58.7 and −53.7; D4 pick@1 .987 vs .985. The conclusion has three gaps. (1) The law's reading ('D2 ≈ control → slots hold the question') was tested on the START model's slots, but arm Q's own slots read back much worse (D3 exact .21 vs .87, n 100), so 'loss in using' is not isolated. (2) D4 sits at ceiling (.987/.985) and has no swapped-question control, so nothing shows that pick@1 depends on the question rather than on page salience. (3) One seed."},{"claim":"Identity across merge 9ac6bf7 PASS — job 196494: 100/100 same predictions, same <MEM>s, same prompt tokens vs longread's control file","status":"supported","reason":"Grid row 196494 (identity2, limit 100) is closed. Verdict 2026-12-11 23:35 gives 100/100, and tick 2026-12-11_2332 re-ran identity_read.py. Other evidence agrees: in round2_report.json, the D2 exact-copy subsets read after the merge give docs −0.1 (0/1 discordant, n 1308) and text −0.2 (0/2, n 1305) against the old control files."},{"claim":"provisional: Arm Q seed 42 gate 2 FAIL — 196240: documents .583 vs .650 = −6.7 [−9.0, −4.5] (110/210); photos −5.3 [−7.7, −2.9]; text −6.7 [−9.0, −4.5]; mixed (n 500) −4.2 [−8.2, −0.4]; known positive +17.4; seed floor 0.4/0.7/0.1/1.8; slot growth +0.61%","status":"provisional","reason":"Every number is in grid 196240: docs_lo −0.090, photos_lo −0.077, text_lo −0.090, mixed_lo −0.082, uncomp_docs_diff 0.174 (bar +10 met), seed_floor .004/.007/.001/.018, slot_growth 0.61 (law expects ≈ +0.5%). Under the law, FAIL means a documents lower bound below −3, and −9.0 meets that. It stays provisional because of 196239's loss-bar miss and the single seed."},{"claim":"provisional: same model, QC=0: documents .657 vs .650 = +0.7 [−1.3, +2.6]; text .743 vs .718 = +2.5 [+0.7, …]; vs step-100 copy +4.5 [+2.5, …]; vs zero-shot +12.9 [+10.5, …]","status":"provisional","reason":"Grid 196240 matches: docs_qc0_diff .007 [−.013, .026], text_qc0_diff .025 (lo .007), docs_vs_step100 .045 (lo .025), docs_vs_zs .129 (lo .105). The law lists these as deciding nothing. The 'z
+== rc=0
