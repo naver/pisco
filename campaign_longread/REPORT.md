@@ -1,7 +1,7 @@
-# Campaign report — longread (2026-12-11 15:29)
+# Campaign report — longread (2026-12-11 20:26)
 Successor of campaign 'longdoc' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/REPORT.md). Open at hand-off: nothing — the previous campaign settled every arm. **Question (owner 2026-12-09, QUESTION.md, "both as recommended"), two parts, in this order:** (1) **Answer cap.** The shared eval cuts every answer at 32 tokens, which cuts the uncompressed decoder's sentences (LongDocURL judge .340 at cap 32 → .717 at cap 256, jobs 191634 → 191669). Re-measure the yardstick at cap 512 for the uncompressed decoder and for the models this campaign compares, on the house sets and on the long-document sets it gates on, before any training arm is judged. Old cap-32 numbers stay as recorded; nothing is overwritten.
-window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 90 ticks · 14 wakes (5 rc≠0) · 34.1 GPU-h over 29 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 11.4 h of its 44.5 h window (25%) — with work outstanding, that is the main operational fact.
+window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 rc≠0) · 43.9 GPU-h over 30 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+⚠ The campaign idled 11.4 h of its 49.5 h window (23%) — with work outstanding, that is the main operational fact.
 
 ## Where this leaves the question
 **Settled**
@@ -14,9 +14,10 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 90 ticks · 14 wakes (5 r
 - … 14 more
 
 **Open, and running**
-- ft_long.sbatch — job 196320 PENDING 0:00
+- ft_long.sbatch — job 196320 RUNNING 4:51:01
 - MNT=512 PX=1003520 — job 196321 PENDING 0:00
-- MNT=512 PX=1003520 — job 196322 PENDING 0:00
+- MNT=512 PX=1003520 — job 196322 RUNNING 4:51:01
+- MNT=512 PX=1003520 — job 196490 RUNNING 1:13
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -41,7 +42,7 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 90 ticks · 14 wakes (5 r
 | kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 | 195853 | COMPLETED | 3.3 | closed | health OK (arm C control s42, 5 sets at MNT=512 PX=1003520): documents .650 / ph |
 | kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 | 195854 | COMPLETED | 4.5 | closed | health OK (arm C control s43, 5 sets at MNT=512 PX=1003520): documents .646 / ph |
 | kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 | 195855 | COMPLETED | 1.0 | closed | health OK (195859): uncompressed decoder, house sets at cap 512, COMPLETED 0:0 5 |
-| … 9 more | | | | | |
+| … 10 more | | | | | |
 
 ## Findings (from verdicts, not prose)
 - health OK + arm T seed 42 gate read (cap 512, PX 1003520, n paired per question): Delta_drop = (T p40 - T p10) - (ctl s42 p40 - ctl s42 p10) = +4.9 pt [+2.3,+7.5], sign 190/125 p=.0003, n 1,407 (length_effect.py 2ef82f2c --strip_bucket, expQ/longread/length/T_s42_Ddrop_judge.json): T p10 .525 / p40 .488 (drop -3.7) vs control .505 / .419 (-8.6); p40 T-ctl +6.9 [+4.8,+9.1] 171/74, p10 +2.0 [-0.1,+4.1] 125/97. Guards (paired_judge.py a3cc13b2, 10,000 boot, expQ/longread/length/T_s42_guard_*.txt): documents .630 vs re-read control ctl_P_s42_m2 .650 = -2.0 [-3.9,-0.1] McNemar 99/129 p .055 (infovqa -3.6, mpdocvqa -1.4, slidevqa -1.0) -> by the law's reading (>= 1 pt with CI wholly below 0) the documents guard FAILS at seed 42; photos .677 vs .686 = -0.9 [-2.3,+0.6] held; text .703 vs .718 = -1.5 [-3.1,+0.1] held. Health: COMPLETED 0:0 5:41:41 homer-010, 6/6 sets rc 0, all rows judged, 0 unparseable, at cap <= 1.49%, mems_used = audit (1,689,350 / 6,757,206), md5 09ae66f9/ef3c2b35/02bc8748/2a1cc007 on every set = control sets 2-5 and the re-read; control documents re-read .650 = recorded .650 (job 196288, closed)
@@ -51,17 +52,17 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 90 ticks · 14 wakes (5 r
 - health OK (arm C control s42, 5 sets at MNT=512 PX=1003520): documents .650 / photos .686 / text .718 (n 1,500 each, health 195859), 10 pages .505 / 40 pages .419 (n 1,407 each, health 195988); preempted twice, per-set resume, set 5 regenerated 05:24-08:41 homer-010 at md5 09ae66f9/ef3c2b35/02bc8748/2a1cc007; COMPLETED 0:0 (job 195853, closed)
 
 ## What went wrong
-- The campaign idled 11.4 h of its 44.5 h window (25%) — with work outstanding, that is the main operational fact.
-- 5 of 14 LLM wakes returned rc≠0.
+- The campaign idled 11.4 h of its 49.5 h window (23%) — with work outstanding, that is the main operational fact.
+- 5 of 15 LLM wakes returned rc≠0.
 - Alert raised: the last two LLM wakes failed fast (rc!= in <s) — unknown: r|2026-12-09.
 - Alert raised: the last two LLM wakes failed fast (rc!= in <s) — unknown: r|2026-12-10.
 - 4 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 195757 195758 195759 195791.
 
 ## Left, and what it costs
-- 3 arm(s) without a verdict; at the median arm cost of 0.4 GPU-h that is ~1.3 GPU-h
+- 4 arm(s) without a verdict; at the median arm cost of 0.4 GPU-h that is ~1.7 GPU-h
 - window: until 2027-03-09
 
 ## Artifacts
 - (no best/runner-up run yet)
 - campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_longread (STATE.md)
-- ledger: 55 entries of this campaign — expmon ledger (linked, never pasted)
+- ledger: 56 entries of this campaign — expmon ledger (linked, never pasted)

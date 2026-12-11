@@ -1,0 +1,81 @@
+== campaign longread wake 2026-12-11_2021  reasons=law  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796988061 live=196320:RUNNING,196321:PENDING,196322:RUNNING running=2 pending=1 problems=0 problems_other=0 new=0 gpuh24=36.0 idle_h=0.0 min_util=99 alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4460 sig=c9bcf931 same=9 behind=0 upstream=5 upfiles=14 upmine=0 upsib=5 uplaw=1 push_rc=0 next=wake-when_job:196321,196322_max_30h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session 3119ae4f-8ea3-45a5-8cc8-c8d9bbc82605  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-11_2021   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+134 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && ls -la && git log --oneline -5 -- CAMPAIGN.md && git diff HEAD -- CAMPAIGN.md | head -100
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ total 167 (+19 lines)
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/3119ae4f-8ea3-45a5-8cc8-c8d9bbc82605/tool-results/bnnmzulyn.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+155 lines)
+→ Bash: cat STATE.md && echo ---- && cat VERIFY.md
+  ↳ # STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append) (+81 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_longread/known_issues.md | head -20; echo ....; git show c73383e --stat; git show c73383e -- campaign_longread/known_issues.md | head -60
+  ↳ # Known issues — campaign longread   (symptom → verdict → action; check here BEFORE diagnosing) (+58 lines)
+→ Bash: git diff --stat b7054e9 HEAD -- pisco scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/judge_prompts.py scripts/paired_judge.py eval_mm_4b.sh scripts/longdoc scripts/longread scripts/rebuild 2>&1 | tail -20; md5sum eval_mm_4b.sh s…
+→ Bash: cat scripts/longread/eval_multi.sbatch; ls expQ/196322/ 2>/dev/null | head; expmon logs 196322 80 2>&1 | tail -80
+  ↳ eval_mm_4b.sh                     |  6 +++--- (+17 lines)
+  ↳ #!/bin/bash (+111 lines)
+Checking whether this morning's code merge affects the pairing of the seed-43 results; reading the running eval's log now.
+→ Bash: grep -nE "===|md5|^[0-9a-f]{8} |node |FACTORS|rc=|judge|EXIT|start|set " expQ/longread/eval_multi_196322.out | grep -v pad_token | head -60
+  ↳ 1:FACTORS kind=eval_multi groups=4 MNT=512 PX=1003520 (+31 lines)
+→ Bash: sed -n 3,16p expQ/longread/eval_multi_196322.out; echo ...; sed -n 1735,1750p expQ/longread/eval_multi_196322.out; ls -la --time-style=full-iso expQ/longread/T_docpages_v1_s42/eval/ | grep xd36; ls -la --time-style=full-iso expQ/longread/T_…
+  ↳ 97e7e96 (+35 lines)
+→ Bash: git diff b7054e9 HEAD -- eval_mm_4b.sh pisco/mm_collator.py scripts/judge_prompts.py | head -120
+  ↳ diff --git a/eval_mm_4b.sh b/eval_mm_4b.sh (+86 lines)
+→ Bash: grep -n '"196321"\|"196288"' .expmon/runs.jsonl 2>/dev/null | head; ls .expmon/ | head -30
+  ↳ 1311:{"ts": "2026-12-11 02:28", "jobid": "196288", "launcher": "scripts/longread/eval_multi.sbatch", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42_m2/model", "pisco", "/beegfs/s (+28 lines)
+→ Bash: ls -la --time-style=+%m-%d_%H:%M expQ/longread/T_docpages_v1_s42/eval/.done/ expQ/longread/ctl_P_s42_m2/eval/.done/ 2>/dev/null | grep 196288; ls -la expQ/longread/ | head -40
+  ↳ -rw-rw-r-- 1 hdejean hdejean 0 12-11_09:57 mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json.196288.gen (+50 lines)
+→ Bash: grep -n "196321\|196322" EXPERIMENTS.md | head -10; expmon launch --help 2>&1 | head -50
+  ↳ 2087:  - did: verdict 196288 (arm T s42 gate read); launched seed 43 finetune 196320 + chained eval 196321 (afterok) + reported rows 196322; saved the cap 32->512 paired output (verifier) (+22 lines)
+Decided: the seed-43 controls must be re-run on the new code so both sides of each comparison use identical files. Doing a dry run of that launch now.
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --dry-run --exp longread --stage T_eval --parent 196320 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 14:30:00 scripts/longread…
+  ↳ would submit: sbatch -p gpu-be -x homer-[005-009],homer-[011-014],homer-017,homer-019 --time 14:30:00 scripts/longread/eval_multi.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s43_m2/m (+13 lines)
+→ Bash: expmon note "intent: arm T seed 43 control re-read at the post-merge code (merge 9ac6bf7, 19:53): control s43 (expQ/rebuild/ft_P_s43/model via fresh dir expQ/longread/ctl_P_s43_m2) on photos, text (CML 4096), long 10-page and 40-page sets (…
+  ↳ expmon note: 137 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp longread --stage T_eval --parent 196320 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 14:30:00 scripts/longread/eval_mult…
+  ↳ Submitted batch job 196490 (+7 lines)
+→ Bash: expmon note -j 196490 "intent: control s43 re-read on 4 sets at the post-merge md5s (see the note above); pairs with T s43 sets 2-5 of 196321" >/dev/null 2>&1; squeue -j 196490 -h -o "%i %T %R %N" ; grep -oE "'loss': [0-9.]+|'epoch': [0-9.]…
+  ↳ 196490 RUNNING homer-018 homer-018 (+3 lines)
+→ Bash: grep -E "loss" expQ/longread/ft_196320.out | grep -v "^\s*$" | tail -5 | cut -c1-300; python3 - <<'EOF' ⏎ import json,glob ⏎ # seed 42 control curve at same step from trainer_state ⏎ for p in ["expQ/longread/T_docpages_v1_s42/model/../check…
+  ↳ 18%|█▊        | 80/437 [3:03:28<13:31:26, 136.38s/it] (+45 lines)
+→ Bash: grep -oE "\{'loss': '[0-9.]+'[^}]*'epoch': '[0-9.]+'" expQ/longread/ft_196320.out | sed -E "s/.*'loss': '([0-9.]+)'.*'epoch': '([0-9.]+)'/\2 \1/" | tail -12 | tr '\n' ';'; echo; grep -oE "'eval_loss': '[0-9.]+'" expQ/longread/ft_196320.out;…
+  ↳ 0.02291 0.6134;0.04582 0.5251;0.06873 0.4514;0.09164 0.4743;0.1145 0.4561;0.1375 0.4529;0.1604 0.5033;0.1833 0.4516;0.2062 0.4153;0.2291 0.4292;0.252 0.4494;0.2749 0.4546; (+2 lines)
+Seed 43 training is on track (loss level with seed 42 at the same point). Recording the progress, then updating the campaign notes.
+→ Bash: expmon probe 196320 --step 0.27 loss120=.455 s42_loss120=.464 eval_loss100=.373 s42_eval_loss100=.383 s_step=123 nan=0 2>&1 | tail -1; expmon gripe --open --search woken law 2>&1 | head -8
+  ↳ probe recorded: 196320 @0.27 (loss120=.455 s42_loss120=.464 eval_loss100=.373 s42_eval_loss100=.383 s_step=123 nan=0)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+5 lines)
+→ Bash: expmon gripe --open --search "known_issues" 2>&1 | head -5; expmon gripe --open --search "law diff" 2>&1 | head -5
+  ↳ == 15 open report(s) matching 'known_issues', every machine, newest first == (+9 lines)
+→ Bash: expmon gripe --open --search "md5 campaign" 2>&1 | head -6; expmon gripe --open --search "brief reason" 2>&1 | head -6
+  ↳ == 4 open report(s) matching 'md5 campaign', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe -c gap "longread brief 2026-12-11_2021 said only 'woken because: law'; the change was one known_issues.md row added by a chat in commit c73383e (merge 9ac6bf7 changed eval md5s). Suggest: name the changed law file + commit and …
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ 1	# Known issues — campaign longread   (symptom → verdict → action; check here BEFORE diagnosing) (+7 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md has been updated successfully.
+Updating the campaign state file now; one quick look for the job behind an old cap-32 file the checker flagged.
+→ Bash: ls -la --time-style=full-iso expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mm_docqa_1500_1m.json; ls expQ/base_qwen35_4b/eval/.done/ 2>/dev/null | grep "^mm_docqa_base_px1003520_mm_docqa_1500_1m.json\." | head; python3 -c " ⏎ import json…
+  ↳ -rw-rw-r-- 1 hdejean hdejean 901921 2026-10-20 22:22:51.000000000 +0900 expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mm_docqa_1500_1m.json (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+13 lines)
+→ Bash: expmon campaign report 2>&1 | grep -iE "gpu-?h|cells|runs" | head -6
+  ↳ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 rc≠0) · 43.9 GPU-h over 30 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>) (+2 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon probe 196322 T_s42_docs40=.604 T_s42_docs40_infovqa=.456 T_s42_docs40_mpdocvqa=.668 T_s42_docs40_slidevqa=.688 2>&1 | tail -1; head -20 expQ/longread/eval_multi_196490.out | grep -E "node|[0-9a-f]{32}|===|FACTORS" ; expmon note --did…
+  ↳ probe recorded: 196322 (T_s42_docs40=.604 T_s42_docs40_infovqa=.456 T_s42_docs40_mpdocvqa=.668 T_s42_docs40_slidevqa=.688)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+12 lines)
+→ Bash: printf 'wake-when job:196321,196322,196490 max 30h\nfull\n' > campaign_longread/NEXT && cat campaign_longread/NEXT
+  ↳ wake-when job:196321,196322,196490 max 30h (+1 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196321,196322,196490 max 30h (full)", "summary": "Woken by a law-file edit: a pisco chat merged code-review fixes (commit 9ac6bf7, 19:53) that changed the md5 of eval_mm_4b.sh, mm_collator.py and pair…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2692 turns=34 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196321,196322,196490 max 30h (full)", "summary": "Woken by a law-file edit: a pisco chat merged code-review fixes (commit 9ac6bf7, 19:53) that changed the md5 of eval_mm_4b.sh, mm_collator.py and paired_judge.py, and added a known_issues row proposing a 100-row identity cell to pair across the merge. The seed-43 eval (196321, queued after training) would run on the new code while control s43's recorded photos/text/10-page/40-page files ran the old code; the law pairs only on equal md5s, so I launched 196490: control s43 re-read on those 4 sets at the new code in expQ/longread/ctl_P_s43_m2 (same settings as 196321's arm group, --time 14:30 = 3x measured walls). It started on homer-018 with eval_mm_4b.sh b46cb720. Checked 196322 (reported rows): both 40-page document groups ran before the merge, both long-text groups will run after, so each pair stays on one side; T s42 on 40-page house documents scored .604. Seed 43 training at step 127/437 (0.29 epoch), loss at step 120 .455 vs seed 42 .464, 0 NaN, ends ~07:00. Cells now 30 of 30; GPU…", "launched": ["196490"], "gripes": ["gap: brief said only 'woken because: law' — should name the changed law file, commit and diff (here a known_issues row from c73383e)", "wish: expmon check should warn when a queued/chained campaign cell will load a tracked file whose md5 differs from what its paired cells recorded"]}
+== final:
+{"next":"wake-when","wake_when":"job:196321,196322,196490 max 30h (full)","summary":"Woken by a law-file edit: a pisco chat merged code-review fixes (commit 9ac6bf7, 19:53) that changed the md5 of eval_mm_4b.sh, mm_collator.py and paired_judge.py, and added a known_issues row proposing a 100-row identity cell to pair across the merge. The seed-43 eval (196321, queued after training) would run on the new code while control s43's recorded photos/text/10-page/40-page files ran the old code; the law pairs only on equal md5s, so I launched 196490: control s43 re-read on those 4 sets at the new code in expQ/longread/ctl_P_s43_m2 (same settings as 196321's arm group, --time 14:30 = 3x measured walls). It started on homer-018 with eval_mm_4b.sh b46cb720. Checked 196322 (reported rows): both 40-page document groups ran before the merge, both long-text groups will run after, so each pair stays on one side; T s42 on 40-page house documents scored .604. Seed 43 training at step 127/437 (0.29 epoch), loss at step 120 .455 vs seed 42 .464, 0 NaN, ends ~07:00. Cells now 30 of 30; GPU-h 43.9, projected ~73 of 90. Rewrote known_issues row 1 and STATE.md; probes and ledger note recorded.","launched":["196490"],"gripes":["gap: brief said only 'woken because: law' — should name the changed law file, commit and diff (here a known_issues row from c73383e)","wish: expmon check should warn when a queued/chained campaign cell will load a tracked file whose md5 differs from what its paired cells recorded"]}
+== rc=0 secs=325
+== verify: 10/15
+== codereview: none
