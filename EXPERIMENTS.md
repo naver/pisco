@@ -2092,3 +2092,6 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
   - did: fixed the verifier's 5 provisional lines: 196239 verdict re-recorded as training health 3 of 4 bars PASS, loss bar MISSED (.480 vs .392, not relaunched, QC=0 read ties the control); probe R taken out of 'predictions held' in CAMPAIGN.md; CAMPAIGN.md tightened (loss bar stands for a question-as-slots finetune; owner says how it is read before any arm Q2 training); known_issues row rewritten (report MISSED, never PASS); BLOCKED.md evidence labelled solid / provisional / descriptive and option B names the loss bar (heading, options, recommendation unchanged); docs/question_compression.md same corrections; display refreshed
   - saw: longread arm T s42 news; our control files ctl_P_s42 / ctl_P_s42_m2 unchanged, nothing changes here
   - next: waiting-owner on BLOCKED.md: A close (recommended, 0 GPU-h) / B rate 4 (~14 GPU-h) / C 100-step probe (~3 GPU-h); 18.4 of 40 GPU-h, 14 of 30 cells
+- 2026-12-11 17:09 code review of the core path (read-only, 2026-12-11): no critical bug in the campaigns' path; 15 fixes listed for when no campaign runs
+  - saw: top 2 verified in the code: resume never reloads a FULL compressor (train.py:48); paired_judge.py pairs without checking judge prompt/model
+  - next: apply docs/code_review_2026-12-11.md fixes when longread + qmem are idle
