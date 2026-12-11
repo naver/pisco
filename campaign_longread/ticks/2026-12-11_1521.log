@@ -1,0 +1,141 @@
+== campaign longread wake 2026-12-11_1521  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796970062 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=31.9 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4522 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:196288_max_10h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== wait condition met: job:196288 (ended)   (NEXT was: wake-when job:196288 max 10h)
+== session 4b8e4b4c-4254-4b75-a0e2-b911184f68ae  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-11_1521   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+98 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat CAMPAIGN.md && echo ===== && cat STATE.md && echo ===== && cat known_issues.md && ls -la
+  ↳ <persisted-output> (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+155 lines)
+→ Bash: cat STATE.md; echo =====; cat known_issues.md | head -80; ls -la; cat VERIFY.md 2>/dev/null | head -40
+  ↳ <persisted-output> (+18 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/4b8e4b4c-4254-4b75-a0e2-b911184f68ae/tool-results/brzkfd3f2.txt
+  ↳ 1	# STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append) (+155 lines)
+Checking the finished gate-read job (arm T seed 42 eval) and its health output.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 196288 -o JobID,State,ExitCode,Elapsed,NodeList,Start,End -X; expmon logs 196288 80 2>&1 | tail -90
+  ↳ JobID             State ExitCode    Elapsed        NodeList               Start                 End  (+85 lines)
+Arm T seed 42 finished cleanly. Rough numbers before the paired tests: 40-page score .488 vs control .419, 10-page .525 vs .505. Now checking code versions per set, then running the paired reads.
+→ Bash: grep -nE "md5|eval_seq set|=== eval_multi|Error 802|^wrote|requeue|restart" expQ/longread/eval_multi_196288.out | head -60; ls -la expQ/longread/T_docpages_v1_s42/eval/ expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s42_m2/eval/
+  ↳ 5:=== eval_multi group: /beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42_m2/model pisco /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m (+49 lines)
+→ Bash: grep -nE "09ae66f9|ef3c2b35|02bc8748|2a1cc007|8ca0cd51|12d80001|3bc52a92|dfe32aa0" expQ/longread/eval_multi_196288.out | head -30; sed -n 1,12p expQ/longread/eval_multi_196288.out | cut -c1-300
+  ↳ 9:09ae66f99cbed97833ec5d967a226020  eval_mm_4b.sh (+35 lines)
+All 5 arm-T sets and the control re-read ran the same code versions as the control files they pair with. Now the paired reads.
+→ Bash: sed -n 1,60p scripts/longdoc/length_effect.py; echo ====; grep -nE "add_argument|^def |argv" scripts/paired_judge.py | head -30; ls expQ/longread/ | head -50; grep -n "195792" -A3 EXPERIMENTS.md | head -20
+  ↳ """Paired contrasts of judged eval files (campaign longdoc, arms J / L / U). Stdlib only. (+108 lines)
+→ Bash: sed -n 50,120p scripts/paired_judge.py; ls expQ/longread/length/
+  ↳ def main(): (+32 lines)
+→ Bash: T=expQ/longread/T_docpages_v1_s42/eval; C=expQ/longread/ctl_P_s42/eval; L=expQ/longread/length ⏎ time python3 -I scripts/longdoc/length_effect.py --strip_bucket --json $L/T_s42_Ddrop_judge.json +$T/mm_docqa_pisco_k1000_px1003520_cml1024_mnt…
+  ↳ + 0.4883  (rows 1407)  expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json (+14 lines)
+Seed 42 clears the bar: the 40-page minus 10-page drop shrinks by +4.9 pt [+2.3, +7.5] (bar: +3 at both seeds). Now the three guard sets.
+→ Bash: T=expQ/longread/T_docpages_v1_s42/eval; C=expQ/longread/ctl_P_s42/eval; L=expQ/longread/length ⏎ for s in "docs ctl_P_s42_m2 mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json" "photos ctl_P_s42 mm_docqa_pisco_px1003520_mnt512_mm_natural…
+  ↳ ==== docs (+30 lines)
+→ Bash: grep -E '"(195856|196288|195853|195854)"' .expmon/runs.jsonl | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     r=json.loads(l); print(json.dumps({k:r.get(k) for k in ('jobid','argv','env','sbatch','flags','cmd','launch','label…
+  ↳ {"jobid": "195853", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/model", "pisco", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m", "/beegfs/scratch/user/hdejean (+6 lines)
+→ Bash: grep -E '"(195856|196288)"' .expmon/runs.jsonl | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     r=json.loads(l); print(sorted(r.keys())); print({k:v for k,v in r.items() if k not in ('factors',)}) ⏎ "; grep -nE "195856|196288…
+  ↳ ['argv', 'env', 'exp', 'factors', 'factors_src', 'git', 'jobid', 'launcher', 'outdir', 'slurm', 'stage', 'ts'] (+5 lines)
+→ Bash: cat scripts/longread/ft_long.sbatch; echo ======; sed -n 1,40p scripts/longread/eval_multi.sbatch; md5sum scripts/longread/ft_long.sbatch scripts/longread/eval_multi.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py pi…
+  ↳ #!/bin/bash (+79 lines)
+→ Bash: sed -n 1,14p expQ/longread/ft_195856.out | cut -c1-200; sacct -j 195856 -o JobID,MaxRSS,ReqMem,Elapsed,State -P | head; ls expQ/rebuild/ft_P_s43/ | head; ls expQ/longread/ctl_P_s43 -la; ls expQ/longread/ctl_P_s43/eval
+  ↳ FACTORS kind=ft_long arm=T seed=42 max_steps=full data=longread_docpages_v1 topk=40 dml=6144 rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+40 lines)
+→ Bash: md5sum ft_mm_4b.sh pisco/train.py pisco/mm_utils.py scripts/rebuild/config_check.py | cut -c1-8,33-; ls -la expQ/longread/ctl_P_s42_m2/ expQ/longread/T_docpages_v1_s42/ | head -20; ls expQ/longread/T_docpages_v1_s43 2>&1 | head -3; gpucap l…
+  ↳ 4522a9fc  ft_mm_4b.sh (+29 lines)
+→ Bash: expmon launch --help 2>&1 | grep -iE "after-commit|dependency|--env|--stage|--parent|dry" | head -12; expmon verdict --help 2>&1 | head -8
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+9 lines)
+→ Bash: expmon verdict 196288 closed "health OK + arm T seed 42 gate read (cap 512, PX 1003520, n paired per question): Delta_drop = (T p40 - T p10) - (ctl s42 p40 - ctl s42 p10) = +4.9 pt [+2.3,+7.5], sign 190/125 p=.0003, n 1,407 (length_effect.p…
+  ↳ verdict recorded: 196288 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon launch --dry-run --exp longread --stage T --time 20:00:00 --mem 66G --partition gpu --constraint gpu_a100 --exclude 'homer-[011-014],homer-017,homer-019' -- scripts/longread/ft_long.sbatch 43 2>&1 | tail -25
+  ↳ would submit: sbatch --time 20:00:00 --mem 66G --partition gpu --constraint gpu_a100 --exclude homer-[011-014],homer-017,homer-019 scripts/longread/ft_long.sbatch 43 (+3 lines)
+→ Bash: expmon note "intent: arm T seed 43 long-input finetune (pre-authorised: law 'Seed 43 is launched only if seed 42's Delta_drop >= +1.2 pt'; s42 Delta_drop +4.9 [+2.3,+7.5], verdict 196288). Exact copy of 195856's launch: scripts/longread/ft_…
+  ↳ expmon note: 118 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+9 lines)
+→ Bash: sacct -j 196288 -o JobID,MaxRSS,ReqMem,AllocTRES%60 -P | head -4; mkdir -p expQ/longread/ctl_P_s43_m2 && ln -s /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model expQ/longread/ctl_P_s43_m2/model && ls -la expQ/longread/ctl_P_s43…
+  ↳ JobID|MaxRSS|ReqMem|AllocTRES (+14 lines)
+→ Bash: expmon launch --dry-run --exp longread --stage T_eval --parent 196320 --env MNT=512 --env PX=1003520 --dependency afterok:196320 --time 17:06:00 --partition gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' -- scripts/l…
+  ↳ launch: note — same factors as closed run 196288 but different args: launched as a new cell (kill it if it is the same one) (+5 lines)
+Seed 43 training is submitted (held until the tick commits). Now chaining its evaluation to start when training succeeds.
+→ Bash: expmon note -j 196320 "intent: chain arm T seed 43 eval (one eval_multi cell, afterok 196320, --after-commit): group 1 control s43 documents re-read at current md5s in fresh dir ctl_P_s43_m2 (its recorded documents file ran old code 3bc52a9…
+  ↳ held:    until the tick has committed this wake's code, then released by the tick (by hand: scontrol release 196321) (+6 lines)
+Seed 43 eval chained (job waits for training). Now checking the settings for the descriptive rows (long text set, held-out long rows) before deciding to launch them.
+→ Bash: grep 'longdoc_text_1500' .expmon/runs.jsonl | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     r=json.loads(l); print(r['jobid'], r.get('exp'), r.get('launcher'), r.get('env'), r['slurm'].get('time'), ' '.join(a.split('/')[-1] …
+  ↳ 191635 longdoc eval_mm_4b.sh {'CML': '1024', 'PX': '1003520', 'TOPK': '1000'} 1:00:00 model base 300 longdoc_text_1500 (+26 lines)
+→ Bash: sacct -j 192323,192359,192366,192367,192374,192375,192266 -X -o JobID,State,Elapsed,NodeList -P; grep -nE "\[job (192323|192366)\] (verdict|result)" EXPERIMENTS.md | cut -c1-500 | head -4
+  ↳ JobID|State|Elapsed|NodeList (+9 lines)
+→ Bash: grep -nE "extra_distractors|with_distractors|\[:12\]" scripts/eval_mm_docqa.py | head -20; sed -n 125,175p scripts/eval_mm_docqa.py
+  ↳ 135:def with_distractors(ds, i, row, by_source, n_extra) -> Dict[str, Any]: (+57 lines)
+→ Bash: python3 -I -c " ⏎ import json,collections ⏎ r=json.load(open('expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'))['records'] ⏎ print(sorted(r[0].keys())) ⏎ by=collections.defaultdict(list) ⏎ for x in r: by[…
+  ↳ ['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'prediction', 'query', 'query_id', 'source'] (+8 lines)
+→ Bash: cat scripts/longdoc/eval_seq.sbatch | head -40; python3 -I -c " ⏎ import json,collections ⏎ r=json.load(open('expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'))['records'] ⏎ print(collections.Counter(x['so…
+  ↳ #!/bin/bash (+31 lines)
+→ Bash: grep 'mm_docqa_1500_1m' .expmon/runs.jsonl | grep -E '"XD": "(16|36|30)"' | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     r=json.loads(l); print(r['jobid'], r.get('exp'), r.get('env'), r['argv'][1] if len(r['argv'])>1 else '…
+  ↳ 191375 longdoc {'DML': '19564', 'PX': '1003520', 'TOPK': '20', 'XD': '16'} base l_r42 (+7 lines)
+Still working: checking how long a 20-page house-document eval took, to size the descriptive-rows cell.
+→ Bash: sacct -j 191377,192007,191668 -X -o JobID,State,Elapsed,NodeList -P; grep -E "^\[1500/1500\]|prompt_max|mems_used" expQ/longdoc/eval*191377* 2>/dev/null | tail -3; grep -n "191377\] verdict" EXPERIMENTS.md | cut -c1-400
+  ↳ JobID|State|Elapsed|NodeList (+5 lines)
+→ Bash: sinfo -p gpu-be,gpu -o "%P %l %D" | head; cd /beegfs/scratch/user/hdejean/pisco && grep -nE "XD|xd" eval_mm_4b.sh | head -8
+  ↳ PARTITION TIMELIMIT NODES (+5 lines)
+Separate groups keep the distractor setting from leaking into the text set. Launching the descriptive-rows cell (seed 42 model and its control, on 40-page house documents and the long text set).
+→ Bash: E=/beegfs/scratch/user/hdejean/pisco/eval_data; M=/beegfs/scratch/user/hdejean/pisco/expQ/longread; expmon launch --dry-run --exp longread --stage T_rows --parent 196288 --env MNT=512 --env PX=1003520 --time 37:40:00 --partition gpu-be --ex…
+  ↳ launch: note — same factors as closed run 196288 but different args: launched as a new cell (kill it if it is the same one) (+5 lines)
+→ Bash: expmon note -j 196288 "intent: reported rows (law Arms: decide nothing), arm T s42 and control s42 in ONE eval_multi cell, 4 groups (separate groups so XD does not leak into the text set): (1-2) held-out long rows = house documents mm_docqa…
+  ↳ expmon note: 139 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+4 lines)
+Three jobs submitted (seed 43 training, its chained eval, the descriptive rows). Now fixing the verifier's finding: saving the cap 32 → 512 paired test output to a file.
+→ Bash: B=expQ/base_qwen35_4b/eval; python3 -I scripts/paired_judge.py --names cap512 cap32 --boot 10000 $B/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json $B/mm_docqa_base_px1003520_mm_docqa_1500_1m.json | tee expQ/longread/length/C_base_docs…
+  ↳ judge: cap512 = expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json (+6 lines)
+Saved (+1.5 pt [+0.9, +2.2], 23 gained / 0 lost, 22 of the 23 on SlideVQA). Now updating the results page `docs/longread.md`.
+→ Bash: cat docs/longread.md
+  ↳ # Campaign longread — answer cap 512, then a long-input finetune (+68 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ p='docs/longread.md' ⏎ s=open(p).read() ⏎ old_head=s[s.index('Rewritten (never appended)'):s.index('Regime of every number below')] ⏎ new_head='''Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-…
+  ↳ 89
+Results page updated. Posting the seed-42 result to the dependent campaign (qmem) and the ledger.
+→ Bash: expmon handoff tell "longread arm T seed 42 (long-input finetune, 10-40 page rows, cap 512): 40-vs-10-page drop shrinks by +4.9 pt [+2.3,+7.5] vs control ft_P_s42 (n 1,407; p40 .488 vs .419), but house documents -2.0 pt [-3.9,-0.1] vs contr…
+  ↳ news n528078 posted by pisco:longread: longread arm T seed 42 (long-input finetune, 10-40 page rows, cap 512): 40-vs-10-page drop shrinks by +4.9 pt [+2.3,+7.5] vs control ft_P_s42 (n 1,407; p40 .488  (+9 lines)
+→ Bash: expmon display --exp longread 2>&1 | tail -3; expmon campaign report --section leaves 2>&1 | head -40; squeue -u hdejean -o "%.8i %.10T %.20j %.12r" | head
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_longread.html   (0 table rows, 0 media files from 0 runs) (+18 lines)
+→ Bash: ls -la display_longread.html; grep -o "<tr" display_longread.html | wc -l; expmon gripe --open --search display rows 2>&1 | head -6
+  ↳ -rw-r--r-- 1 hdejean hdejean 21444 Dec 11 15:29 display_longread.html (+7 lines)
+→ Bash: expmon campaign report 2>&1 | grep -iE "gpu-h|gpuh|cells|budget" | head -8
+  ↳ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 90 ticks · 14 wakes (5 rc≠0) · 34.1 GPU-h over 29 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>) (+2 lines)
+Writing the campaign state file for the next wake.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat >> known_issues.md <<'EOF' ⏎ | the law's reported row asks for "300 held-out long rows", but `eval_multi.sbatch` → `scripts/longdoc/eval_seq.sbatch` passes `""` as the row-limit…
+  ↳ | the campaign guard refuses a command whose launcher args were built in a shell loop or array (`F+=($J:$D/file.json)`:  (+1 lines)
+→ Bash: printf 'wake-when job:196321,196322 max 30h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:196321,196322 max 30h (+1 lines)
+## Long-input finetune, seed 42: the 40-page loss shrinks, but short documents lose 2 pt
+
+**Result for seed 42.** Long-input finetune means the decoder is also trained on rows of 10 to 40 pages.
+- **The main bar is met.** The control model loses 8.6 pt going from 10 to 40 pages of one PDF; the finetuned model loses only 3.7 pt.
+  - That is a gain of +4.9 pt [+2.3, +7.5] on 1,407 paired questions (sign test p = .0003). The bar is +3 pt at both seeds.
+  - At 40 pages: .488 vs the control's .419. The uncompressed decoder scores .659.
+- **The short house documents get worse.** Score .630 vs the control's .650: −2.0 pt [−3.9, −0.1].
+  - Paired significance test (McNemar): p = .055, so this is borderline.
+  - By the campaign's rule (a loss of 1 pt or more with the whole confidence interval below 0), this check fails at seed 42.
+  - Most of the loss is on InfoVQA (−3.6 pt).
+- **Photos and text hold:** −0.9 and −1.5 pt, and both intervals include 0.
+- **Health:** every row judged, 0 unparseable answers, at most 1.5% of answers hit the length cap, and each result file used the same code as the control file it is compared with.
+
+**Launched this wake.** All three jobs start once the tick commits.
+- **Seed 43 training,** an exact copy of the seed-42 settings, about 16 h. The rule allows it because seed 42's gain is above +1.2 pt.
+- **Seed 43 evaluation,** chained to start when training succeeds, about 6 h. It includes a re-read of the seed-43 control on the house documents, because the control's saved file ran older code.
+- **Two extra reads of seed 42 that decide nothing,** about 12.5 h: house documents padded to 40 pages, and the long text set.
+
+**Also done**
+- The verifier said the cap 32 → 512 comparison had no saved output. It is now saved to a file: +1.5 pt [+0.9, +2.2], 23 questions gained and 0 lost. 22 of the 23 are on SlideVQA, not all 23 as the last state file said.
+- `docs/longread.md` has the seed-42 results, the state file is rewritten, and qmem was told.
+
+**Budget:** about 69 of 90 GPU-hours projected. 29 of 30 job slots are used, so one is left for a relaunch.
+
+**Next wake:** when the seed-43 evaluation and the extra reads finish (at most 30 h). If short documents lose again at seed 43, the arm does not pass the gate. I expect to ask you whether the gain on long inputs is worth the small loss on short documents.
+
+Nothing needed from you now.
+→ StructuredOutput: {"next": "wake-when", "summary": "Arm T seed 42 gate read (196288) verdict closed: 40-vs-10-page drop shrinks by +4.9 pt [+2.3,+7.5] (sign 190/125 p .0003, n 1,407; p40 .488 vs control .419) = Delta_drop bar met at seed 42; house documents …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.0325 turns=46 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Arm T seed 42 gate read (196288) verdict closed: 40-vs-10-page drop shrinks by +4.9 pt [+2.3,+7.5] (sign 190/125 p .0003, n 1,407; p40 .488 vs control .419) = Delta_drop bar met at seed 42; house documents guard -2.0 [-3.9,-0.1] (McNemar p .055) fails by the law's reading, photos -0.9 and text -1.5 hold. Seed 43 finetune 196320 launched (pre-authorised by the +1.2 pt rule) with chained eval 196321 (afterok, incl. control s43 documents re-read), and reported rows 196322 (T s42 + control on 40-page house documents and long text). Verifier fix: cap 32->512 paired output saved (22 of 23 gains on SlideVQA). docs/longread.md, STATE.md, known_issues rewritten; qmem told. 29/30 cells, ~69/90 GPU-h projected.", "launched": ["196320", "196321", "196322"], "verdicts": [{"jobid": "196288", "verdict": "closed", "note": "arm T s42 gate read: Delta_drop +4.9 [+2.3,+7.5] (bar met at s42); documents guard -2.0 [-3.9,-0.1] fails by law reading; photos -0.9, text -1.5 held; health OK"}], "wake_when": "job:196321,196322 max 30h", "gripes": []}
+== final:
+{"next":"wake-when","summary":"Arm T seed 42 gate read (196288) verdict closed: 40-vs-10-page drop shrinks by +4.9 pt [+2.3,+7.5] (sign 190/125 p .0003, n 1,407; p40 .488 vs control .419) = Delta_drop bar met at seed 42; house documents guard -2.0 [-3.9,-0.1] (McNemar p .055) fails by the law's reading, photos -0.9 and text -1.5 hold. Seed 43 finetune 196320 launched (pre-authorised by the +1.2 pt rule) with chained eval 196321 (afterok, incl. control s43 documents re-read), and reported rows 196322 (T s42 + control on 40-page house documents and long text). Verifier fix: cap 32->512 paired output saved (22 of 23 gains on SlideVQA). docs/longread.md, STATE.md, known_issues rewritten; qmem told. 29/30 cells, ~69/90 GPU-h projected.","launched":["196320","196321","196322"],"verdicts":[{"jobid":"196288","verdict":"closed","note":"arm T s42 gate read: Delta_drop +4.9 [+2.3,+7.5] (bar met at s42); documents guard -2.0 [-3.9,-0.1] fails by law reading; photos -0.9, text -1.5 held; health OK"}],"wake_when":"job:196321,196322 max 30h","gripes":[]}
+== rc=0 secs=518
+== verify: 10/14
+== codereview: none
