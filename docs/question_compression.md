@@ -242,6 +242,12 @@ The owner added two candidates for the checkpoint (2026-12-11, `campaign_qmem/kn
 (rate 2), the design of project Reranking's query compression, where a fixed 8 slots cost a text reranker −4.3 pt
 nDCG@10 zero-shot (job 192243) and −3.0 trained on one set, against our −20 / −6.7 with about 2 slots; and a reranking
 read of arm Q in that project's harness (top-20 pages, 16 labelled sets), a harder test of "which page" than D4's 4.
+A third owner candidate (2026-12-12): question slots are worth having only if they carry MORE than the question, so
+first measure, in plain text and with no training, whether extra text helps the control at all: question + a short
+LLM expansion (≤ 128 tokens, from the question alone) and question + feedback text from the top-ranked page (PRF),
+each vs the plain question, paired, the judge seeing only the original question (≈ 2-3 GPU-h). Bar: ≥ +3 pt with the
+CI above 0, else enrichment closes for answering. Caveat: D4 says the compressed question already finds the page; what
+it loses is detail, which an expansion may not restore.
 
 **D5 — where the loss sits** (arm Q with slots − control plain; descriptive, a cut made after the result, decides
 nothing; `scripts/qmem/round2_report.py` on job 196240's files, 95% bootstrap CI over questions, 2,000 resamples):

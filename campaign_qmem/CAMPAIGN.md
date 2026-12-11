@@ -107,7 +107,11 @@ the prompt may be not compressed"); (v) model: a marker telling question slots f
 learned type vector) — needs `pisco/**` code, so a hand-off to the pisco chats after running campaigns end; (vi) rate 4
 (arm Q2), only if D2 says information is lost; (vii) about 8 question slots (rate 2, `query_compr_rate=2` / `QCR=2`, one
 variable vs arm Q) and (viii) a reranking read of arm Q in project Reranking's harness (inference; its scorer is a
-hand-off there) — both added by the owner 2026-12-11, evidence in known_issues.md, listed whatever D2 says.
+hand-off there) — both added by the owner 2026-12-11, evidence in known_issues.md, listed whatever D2 says; (ix) a
+plain-text enrichment ceiling (candidate E, owner 2026-12-12, known_issues.md row 1; inference only, ≈ 2-3 GPU-h): the
+control read with question + a short LLM expansion, and with question + PRF text, vs the plain question, paired, the
+judge seeing only the original question; ≥ +3 pt with the CI above 0 means enrichment is worth compressing, else that
+direction closes for answering.
 **Owner checkpoint:** after D1-D5, BLOCKED.md with one table (probe | number | CI | what it says) and the ranked
 candidates; nothing trains before a REQUEST.
 **While waiting:** nothing is launched; the wake only keeps `docs/question_compression.md` and STATE.md current, because

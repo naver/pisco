@@ -1,6 +1,6 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-12 00:35 (the sixteenth; woken by the law: the owner's two known_issues rows, commit f7a3779).
+Last wake: 2026-12-12 02:02 (the seventeenth; woken by the law: the owner's known_issues row "candidate E", commit d91fe5d).
 Question: can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed
 without it) at no loss of judge accuracy, and at what rate?
 
@@ -10,9 +10,10 @@ job 196240; provisional because its training run 196239 missed the law's loss-he
 Round 2 (owner's "why?" probes) has its documents half in, provisional: the start model's rate-8 question slots KEEP the
 question (D2 −0.5 pt), both models USE the question (D1), and question slots find the right page (D4). By the law's
 reading this puts the loss in READING the slots → a next round changes the training task.
-The read job still waits in the queue (preempted at 23:32 after 6 of 9 reads, requeued; SLURM start estimate
-2026-12-14 05:30). The three text reads of the control remain, then the owner checkpoint (BLOCKED.md: one table, ranked
-next-round candidates, now incl. the owner's two new ones). Nothing trains before a REQUEST.
+The read job still waits in the queue (preempted at 23:32 after 6 of 9 reads, requeued; no SLURM start estimate at
+02:04; widening it to the `gpu` partition is allowed from 05:32). The three text reads of the control remain, then the
+owner checkpoint (BLOCKED.md: one table, ranked next-round candidates, incl. the owner's three additions: about 8
+question slots, a reranking read, a plain-text enrichment ceiling). Nothing trains before a REQUEST.
 ≈ 26 of 40 GPU-h by the end of Round 2 (18.4 before it); 21 of 30 cells.
 
 **Settled**
@@ -75,7 +76,7 @@ next-round candidates, now incl. the owner's two new ones). Nothing trains befor
 
 **Open, and running**
 - Round 2 reads — job 196396: D4 + reads 1-6 done and healthy; PREEMPTED on gpu-be at 23:32:31 during read 7
-  (control on swapped text, 130 / 1,500); SLURM requeued it; PENDING Priority, SLURM start estimate 2026-12-14 05:30.
+  (control on swapped text, 130 / 1,500); SLURM requeued it; PENDING Priority, no SLURM start estimate at 02:04.
   On restart it keeps `d4.json` and the six reads' `.done` markers and runs reads 7-9 (control on swapped / rate-8 /
   rate-32 text) ≈ 1.7 h, then `round2_report.py`.
 
@@ -99,28 +100,33 @@ the daemon 195708 are others', never touched)
 ## The owner checkpoint (BLOCKED.md, after the text reads) — what it must list
 One table probe | number | CI | what it says (D1-D5, D3, curve), then the ranked candidates of CAMPAIGN.md Round 2, ONE
 per round: training-task changes first (i distillation from the plain-question teacher, ii restate-then-answer rows,
-iii question-slot rows in stage 2, iv first words plain), then the owner's two additions of 2026-12-11
-(known_issues.md rows 1-2, CAMPAIGN.md (vii)-(viii)): **about 8 question slots** (rate 2, `+collator_kwargs.query_compr_rate=2`
-/ `QCR=2`, ≈ 6-7 slots for a 11.5-token question; Reranking's fixed 8 slots cost −4.3 pt zero-shot and −3.0 trained vs
-our −20 / −6.7 with ~2 slots; listed beside rate 4, whatever D2 says) and **a reranking read** of arm Q in project
-Reranking's harness (inference; its scorer must compress the question = a hand-off to /beegfs/scratch/user/hdejean/Reranking,
-sent only if the owner picks it). Any new question-as-slots finetune needs the owner's word on the loss-health bar first
-(CAMPAIGN.md, tightened 2026-12-11). Each candidate gets its GPU-h (a finetune ≈ 11 h + 2 h reads per seed).
+iii question-slot rows in stage 2, iv first words plain), then the owner's three additions (known_issues.md rows 1, 3, 4;
+CAMPAIGN.md (vii)-(ix)): **about 8 question slots** (rate 2, `+collator_kwargs.query_compr_rate=2` / `QCR=2`, ≈ 6-7 slots
+for a 11.5-token question; Reranking's fixed 8 slots cost −4.3 pt zero-shot and −3.0 trained vs our −20 / −6.7 with ~2
+slots; listed beside rate 4, whatever D2 says); **a reranking read** of arm Q in project Reranking's harness (inference;
+its scorer must compress the question = a hand-off to /beegfs/scratch/user/hdejean/Reranking, sent only if the owner picks
+it); **E. plain-text enrichment ceiling** (inference only, ≈ 2-3 GPU-h, needs new `scripts/qmem/` code: a local LLM writes
+one ≤ 128-token expansion per question of the documents and text sets; PRF text = the top page's transcription where one
+exists; the control `ft_P_s42` reads question + expansion and question + PRF in plain text vs the plain question, paired,
+n 1,500 per set (PRF: its n); the judge must see only the ORIGINAL question; bar ≥ +3 pt with the CI above 0, else the
+enrichment direction closes for answering; PRF for retrieval is the Reranking project's, hand-off already filed by the
+owner). Any new question-as-slots finetune needs the owner's word on the loss-health bar first (CAMPAIGN.md, tightened
+2026-12-11). Each candidate gets its GPU-h (a finetune ≈ 11 h + 2 h reads per seed). Budget left after Round 2 ≈ 14 of 40
+GPU-h, 9 of 30 cells.
 
 ## If 196396 still pends at the next wake
 Pre-authorised (CAMPAIGN.md): an inference cell PENDING > 6 h on gpu-be for Priority → `gpucap land a100 1`, then
 `scontrol update JobId=196396 Partition=gpu,gpu-be` (trainings + this ≤ 8 GPUs on `gpu`). It pends since 2026-12-11
-23:32, so from 05:32 on 2026-12-12; NEXT wakes at the latest ≈ 05:40.
+23:32, so from 05:32 on 2026-12-12; at 02:04 SLURM gave no start estimate (N/A). NEXT wakes at the latest ≈ 05:40.
 
 ## Health evidence and edits this wake
-- Law trigger: commit f7a3779 (owner, 23:59) added two known_issues rows (the "about 8 question slots" candidate and the
-  reranking read). Folded into CAMPAIGN.md's candidate list as (vii) / (viii) (one sentence, a clarification citing the
-  rows, no rule relaxed) and into `docs/question_compression.md` (Round 2 reading + the rate table, new rate-2 row).
-- Verifier (VERIFY.md 23:41) points fixed: (1) "health incomplete" → `scripts/qmem/round2_health.py` (new, stdlib,
-  small JSON, ran on the login node in < 5 s) counted the at-cap share and the `<MEM>` totals: 6 / 6 PASS, probe on
-  196396; (2) D2 reads the START model's slots — now said in STATE and the doc (it is the law's design, not a defect);
-  (3) "flat at the end" covered 37 steps / 0.085 epoch, not 0.15 → corrected in the doc and here.
-- Code review 17:32 (suggestion only): unchanged; the text set has `doc_images` and the build swapped 1,500 text rows.
+- Law trigger: commit d91fe5d (owner, 01:23) added known_issues row 1, candidate "E. plain-text enrichment ceiling"
+  (does extra text in the question — an LLM expansion or page feedback (PRF) — help the control at all, before
+  compressing it?). Folded into CAMPAIGN.md's candidate list as (ix) (a clarification citing the row; no rule relaxed,
+  nothing launched: the law lists it at the checkpoint) and into `docs/question_compression.md` (Round 2 reading).
+- No ✗ for this campaign; 196396 still PENDING Priority on gpu-be since 23:32 (2.5 h), no start estimate.
+- Verifier (VERIFY.md 00:32): 24 claims, 0 unsupported; every provisional stays provisional. Nothing to fix.
+- Code review 00:41: 0 findings on `scripts/qmem/round2_health.py`.
 - md5 now (unchanged since the merge): eval_mm_4b.sh b46cb720, eval_mm_docqa.py ef3c2b35, judge_mm_docqa.py 02bc8748,
   paired_judge.py b1b5135d, model.py 2a1cc007, mm_collator.py 5a8bb256.
 - GPU-h: 18.4 before Round 2; smoke 0.25, build 1.8, reads 3.8 before preemption + ≈ 1.7 left, identity 0.08 → ≈ 26

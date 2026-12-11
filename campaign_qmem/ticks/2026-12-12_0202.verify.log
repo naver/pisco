@@ -1,0 +1,47 @@
+== verifier 2026-12-12_0202  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session 464684a5-c7d5-4808-99a6-c0c4591ae4ff  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+238 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 239	## Open arms and the next decision for each (+115 lines)
+→ Grep: {"pattern": "±1\\.5|loses most|READING|reading the slots|Round 2 reading|D2.*keep|use.*question", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content", "-i": true}
+  ↳ 92:| D1. is the question used? | `eval_data/qmem_swapq_{docs,text}`: every row's question replaced by another row's (fixed permutation, seed 0, never the same document), answers unchanged; arm Q with  (+3 lines)
+→ Glob: {"pattern": "expQ/qmem/round2/**/*.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 84	Owner, plain words: "can you set up some probes/test. I would love a version with query compression. should we change (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 330	## The wake owns the science (+14 lines)
+→ Grep: {"pattern": "4\\+|\\.108|\\.147|\\.485|\\.432|−9\\.1|-9\\.1|−53\\.5|-53\\.5|−4\\.8|-4\\.8", "path": "/beegfs/scratch/user/hdejean/pisco/docs/question_compression.md", "output_mode": "content"}
+  ↳ 119:| 110 / 120 / 130 / 140 (7,040-8,960, 0.25-0.32) | .507 / .534 / .534 / .486 | .394 / .432 / .430 / .373 | +.113 / +.102 / +.104 / +.113 | (+6 lines)
+Checking the cited numbers against the campaign files. Most claims match so far. Two items are left to confirm: the attention shares in D4 and the preemption log for job 196396.
+→ Grep: {"pattern": "^\\| D4|attention on the question|q_mass|\\.108 vs|\\.147", "path": "/beegfs/scratch/user/hdejean/pisco/docs/question_compression.md", "output_mode": "content"}
+  ↳ 205:| D4 | does the question steer attention to the right page? | attention of the answer-start position on each page's slots (mean over full-attention layers): share on the gold page, and pick@1 (mos (+1 lines)
+→ Grep: {"pattern": "196714|196715|\\.6500|\\.6460", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md", "output_mode": "content"}
+  ↳ 15:  seeds, not just documents.** Control finetune seed 42 (job **196714**, COMPLETED 0:0, 1:04:08, (+6 lines)
+→ Grep: {"pattern": "D4.*pick@1", "path": "/beegfs/scratch/user/hdejean/pisco/docs/question_compression.md", "output_mode": "content", "-o": true}
+  ↳ 205:D4 | does the question steer attention to the right page? | attention of the answer-start position on each page's slots (mean over full-attention layers): share on the gold page, and pick@1 (most- (+2 lines)
+→ Glob: {"pattern": "*196396*", "path": "/beegfs/scratch/user/hdejean/pisco/logs"}
+  ↳ No files found
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ 233	| D4 | pick@1 (most-attended page is gold) ↑: control .987 vs arm Q .985 = −0.2 pt [−0.8, +0.4] (9 / 12 discordant, p .66); gold-page attention share ↑ .779 vs .780. Known positive PASS: .987 vs c
+→ Grep: {"pattern": "196396", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-12_0202.log", "output_mode": "content", "head_limit": 20}
+  ↳ 2:== sensors: ts=1797008521 live=196396:PENDING running=0 pending=1 problems=0 problems_other=0 new=0 gpuh24=14.7 idle_h=5.4 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=4266 sig=c6610f05 sa (+6 lines)
+→ Grep: {"pattern": "PREEMPT|preempt|23:32", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md", "output_mode": "content"}
+  ↳ 13:The read job still waits in the queue (preempted at 23:32 after 6 of 9 reads, requeued; no SLURM start estimate at (+5 lines)
+→ Glob: {"pattern": "*196396*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2"}
+  ↳ No files found
+→ Grep: {"pattern": "PREEMPT|CANCELLED|due to preemption", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2", "output_mode": "content", "head_limit": 10}
+  ↳ No matches found
+→ Grep: {"pattern": "196396.*preempt|preempt.*196396|130 / 1,500|130/1500", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem", "output_mode": "content", "head_limit": 10}
+  ↳ campaign_qmem/VERIFY.md:32:[Omitted long matching line] (+9 lines)
+Last check: the read job's log, to confirm the preemption time and progress.
+→ Grep: {"pattern": "CANCELLED|PREEMPT|requeue|130/1500|=== round2 read|read 7", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2_196396.out", "output_mode": "content", "head_limit": 30}
+  ↳ 83:=== round2 read: ft_qc_s42/model QC=1 CML=256 qmem_swapq_docs (+26 lines)
+→ StructuredOutput: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240; provisional because training run 196239 missed the loss-health bar and was not relaunch…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.0777 turns=20 is_error=False denials=0
+== declared: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch …", "status": "provisional", "reason": "Grid 196240: docs_diff=-0.067, docs_lo=-0.090, docs_hi=-0.04…"}, {"claim": "TL;DR: Round 2 documents half: start model's rate-8 question…", "status": "provisional", "reason": "This follows CAMPAIGN.md:97 ('D2 ≈ control → … loss is in RE…"}, {"claim": "Identity across merge 9ac6bf7 PASS — job 196494: control ft_…", "status": "supported", "reason": "The 196494 verdict (2026-12-11 23:35) records 100/100 predic…"}, {"claim": "provisional: Arm Q seed 42, gate 2 FAIL — job 196240: docume…", "status": "provisional", "reason": "Every number matches grid 196240 and its verdict: docs_lo -0…"}, "… +19 more"], "summary": "All 23 claims checked: none unsupported. 10 are supported (a…"}
+== final:
+{"claims":[{"claim":"TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240; provisional because training run 196239 missed the loss-health bar and was not relaunched)","status":"provisional","reason":"Grid 196240: docs_diff=-0.067, docs_lo=-0.090, docs_hi=-0.045, n=1500, gate2=FAIL. Under the law, a lower bound below −4 pt closes arm Q on seed 42 alone. The 196239 loss bar was missed (train_last10 .480 vs .392), so this stays provisional, as the wake stated."},{"claim":"TL;DR: Round 2 documents half: start model's rate-8 question slots KEEP the question (D2 −0.5), both models USE the question (D1), question slots find the right page (D4); by the law's reading the loss is in READING the slots → next round changes the training task","status":"provisional","reason":"This follows CAMPAIGN.md:97 ('D2 ≈ control → … loss is in READING them'). D2 is −0.5 [−1.1, +0.1] and D4 pick@1 is −0.2 [−0.8, +0.4] (grid 196396). Caveats: D2 reads the START compressor, not arm Q's own. D3 shows arm Q's own question slots read back worse (exact .21 vs .87, word recall .911 vs .990, n 100, no CI). The text half is still missing. So this is a reading, not a result."},{"claim":"Identity across merge 9ac6bf7 PASS — job 196494: control ft_P_s42, question plain, first 100 documents rows, 100/100 same predictions, same <MEM>s, same prompt tokens; firstshot reproduced on all 1,500 rows at both seeds (196714/196715, .6500/.6460)","status":"supported","reason":"The 196494 verdict (2026-12-11 23:35) records 100/100 predictions, <MEM>s and prompt tokens. campaign_firstshot/STATE.md:15-20,50-53 records .6500 / .6460 with identical judge verdicts. Both equal the controls in grid 196054/196055 (docs_ctl .650 / .646)."},{"claim":"provisional: Arm Q seed 42, gate 2 FAIL — job 196240: documents .583 vs .650 = −6.7 [−9.0, −4.5] (110/210); photos .633 vs .686 = −5.3 [−7.7, −2.9]; text .651 vs .718 = −6.7 [−9.0, −4.5]; mixed (n 500) .622 vs .664 = −4.2 [−8.2, −0.4]; known positive +17.4; seed floor 0.4/0.7/0.1/1.8; slot growth +0.61%","status":"provisional","reason":"Every number matches grid 196240 and its verdict: docs_lo -0.090, docs_mcn 110/210, photos_lo -0.077, text_lo -0.090, mixed_lo -0.082, uncomp_docs_diff 0.174 ≥ bar .10, seed floors .004/.007/.001/.018, slot_growth 0.61. FAIL needs only one seed under the law. It stays provisional only because 196239 missed the loss-health bar."},{"claim":"provisional: same model, question plain (QC=0): documents .657 vs .650 = +0.7 [−1.3, +2.6]; text .743 vs .718 = +2.5 [+0.7, …]; finished vs step-100 +4.5 [+2.5, …]; vs zero-shot +12.9 [+10.5, …]","status":"provisional","reason":"Grid 196240: docs_qc0 .657, diff .007, CI [-.013, .026]; text_qc0 .743, diff .025, lo .007; docs_vs_step100 .045, lo .025; docs_vs_zs .129, lo .105. These read out beside the gate and decide nothing. The text +2.5 has a lower bound under 3 pt, so it is not a gain."},{"claim":"Arm Q seed 43: nev
+== rc=0
