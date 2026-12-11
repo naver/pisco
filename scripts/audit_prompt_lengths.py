@@ -42,7 +42,10 @@ def _collator(compress_query, max_len):
 def _init(compress_query, max_len, path, n):
     import datasets
     _C["coll"] = _collator(compress_query, max_len)
-    _C["ds"] = datasets.load_from_disk(path).select(range(n))
+    d = datasets.load_from_disk(path)
+    if isinstance(d, datasets.DatasetDict):   # as pisco/train.py `_load_one`: the "train" split, first n rows
+        d = d["train"]
+    _C["ds"] = d.select(range(min(len(d), n)))
 
 
 def _length(i):
@@ -66,6 +69,10 @@ def main():
     args = ap.parse_args()
     worst, over_total, rows_total = 0, 0, 0
     for name, (path, n) in SETS.items():
+        # load once in this process first: a broken load then fails here, at once, instead of making the Pool
+        # restart failing workers forever (what job 196365 did)
+        _init(args.compress_query, args.max_len, path, n)
+        print(f"{name}: {len(_C['ds'])} rows loaded, first row prompt {_length(0)} tokens", flush=True)
         with Pool(args.workers, initializer=_init, initargs=(args.compress_query, args.max_len, path, n)) as pool:
             lens = pool.map(_length, range(n), chunksize=64)
         s = sorted(lens)
