@@ -1,0 +1,100 @@
+== campaign qmem wake 2026-12-11_1432  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796967122 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=18.4 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=9 daemon=1 disk_gb=4522 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196240_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:196240 (ended)   (NEXT was: wake-when job:196240 max 12h)
+== session a26cfb9d-cd49-43fe-b796-818df644f8ae  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-11_1432   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+96 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat CAMPAIGN.md && echo ======= && cat STATE.md && echo ====== && cat known_issues.md && ls -la
+  ↳ <persisted-output> (+24 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+334 lines)
+→ Bash: cat STATE.md; ls -la; ls ../expQ/qmem/
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+130 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs 2>/dev/null | grep -E "19623[9]|196240" ; sacct -j 196239,196240 --format=JobID,State,ExitCode,Elapsed,NodeList,Start,End -X; tail -40 expQ/qmem/eval_qc_196240.out
+  ↳ 196239     ended     -           qmem           79ef735+dirty  ft_qc.sbatch     kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000 | p=gpu,C=g (+47 lines)
+Both arm-Q seed-42 jobs finished cleanly (training 11:59 h, reads 2:01 h). Now reading the six result files to score gate 2.
+→ Bash: ls -la expQ/qmem/ft_qc_s42/eval/ expQ/qmem/ft_qc_s42/ && cat scripts/qmem/eval_qc.sbatch | head -80 && grep -nE "=== eval_qc set|rc=|unparseable|judge  " expQ/qmem/eval_qc_196240.out
+  ↳ expQ/qmem/ft_qc_s42/: (+124 lines)
+Documents with the question as slots: .583 vs the control's .650 — about 7 points lower. Running the paired comparison now.
+→ Bash: sed -n 1,12p expQ/qmem/eval_qc_196240.out; ls expQ/longread/ctl_P_s42/eval/ | grep mnt512; ls expQ/qcomp/ctl_P_s42/eval/ | grep slotcheck; ls expQ/base_qwen35_4b/eval/ | grep mnt512; python3 scripts/paired_judge.py -h 2>&1 | head -30
+  ↳ FACTORS kind=eval_qc arm=Q model=ft_qc_s42 limit=all mnt=512 px=1003520 qcr=8 sets=6 (+48 lines)
+→ Bash: grep -nE "^import|^from" scripts/paired_judge.py; Q=expQ/qmem/ft_qc_s42/eval; C=expQ/longread/ctl_P_s42/eval; B=expQ/base_qwen35_4b/eval ⏎ for pair in "$Q/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json $C/mm_docqa_pisco_px1003520_…
+  ↳ 8:import argparse (+85 lines)
+→ Bash: cat > /tmp/qmem_pairs.sh <<'EOF' ⏎ Q=expQ/qmem/ft_qc_s42/eval; C=expQ/longread/ctl_P_s42/eval; B=expQ/base_qwen35_4b/eval ⏎ run(){ echo "##### $3"; python3 scripts/paired_judge.py "$1" "$2" --names arm ref 2>&1 | tail -20; } ⏎ run $Q/mm_doc…
+  ↳ ##### docs_QC (+69 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ f="expQ/qmem/ft_qc_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json" ⏎ d=json.load(open(f)); print(list(d.keys())); r=d["records"][0]; print(list(r.keys())) ⏎ print({k:v for k,v in d.items(…
+  ↳ ['summary', 'records'] (+16 lines)
+→ Bash: ls -la scripts/qmem/; grep -n "cap\|400 char" campaign_qmem/known_issues.md | sed -n 1,20p | cut -c1-300
+  ↳ total 48 (+15 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,os ⏎ Q="expQ/qmem/ft_qc_s42/eval/"; C="expQ/longread/ctl_P_s42/eval/"; X="expQ/qcomp/ctl_P_s42/eval/" ⏎ pairs=[("mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json",C+"mm_docqa_pisco_px1003520_mnt512_mm…
+  ↳ {'em': 0.48333333333333334, 'f1': 0.5678346976964429, 'anls': 0.5791047927413654, 'match': 0.54, 'n': 1500, 'mode': 'pisco', 'checkpoint': '/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/model (+6 lines)
+→ Bash: L=expQ/qmem/ft_qc_196239.out; grep -ciE "\bnan\b" $L; grep -c "Error 802" $L; grep -aoE "'loss': '?[0-9.]+'?|'eval_loss': '?[0-9.]+'?|'epoch': '?[0-9.]+'?" $L | tail -8; grep -aE "437/437|train_runtime|config_check|unexpected|DIFF|EXIT" $L …
+  ↳ 1 (+34 lines)
+→ Bash: L=expQ/qmem/ft_qc_196239.out; grep -aniE "\bnan\b" $L | cut -c1-200; python3 - <<'EOF' ⏎ import re ⏎ L=open("expQ/qmem/ft_qc_196239.out",errors="replace").read() ⏎ pairs=re.findall(r"\{'loss': '?([0-9.]+)'?[^}]*?'epoch': '?([0-9.]+)", L) ⏎ …
+  ↳ 4725:=== NaN lines === (+1 lines)
+→ Bash: sed -n '4720,4735p' expQ/qmem/ft_qc_196239.out | cut -c1-200
+  ↳ [A (+19 lines)
+Training health passes (437/437 steps = 1 epoch, 0 NaN, config check clean). Now checking which questions lose the most, to inform the owner's next decision.
+→ Bash: cat > /tmp/qmem_pairs2.sh <<'EOF' ⏎ Q=expQ/qmem/ft_qc_s42/eval ⏎ run(){ echo "##### $3"; python3 scripts/paired_judge.py "$1" "$2" --names arm ref 2>&1 | sed -n '3,4p'; } ⏎ run $Q/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json exp…
+  ↳ ##### final_vs_step100 (+28 lines)
+→ Bash: python3 scripts/paired_judge.py expQ/qmem/ft_qc_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_mm_docqa_1500_1m.json expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1003520_qc_mnt512_checkpoint-100_mm_docqa_1500_1m.json --names arm ref | sed…
+  ↳ source             n     arm     ref     diff      SE            95% CI  A-only  B-only    p McN (+38 lines)
+The loss is spread across short and long questions alike, so it is not one fixable cause. Now reading the deliverable doc to rewrite it with the decision table.
+→ Bash: wc -l docs/question_compression.md && cat docs/question_compression.md
+  ↳ 153 docs/question_compression.md (+153 lines)
+Now recording the verdicts and the metrics in expmon.
+→ Bash: python3 - <<'EOF' ⏎ import json,glob ⏎ for f in sorted(glob.glob("expQ/qmem/ft_qc_s42/eval/*.json")): ⏎     r=json.load(open(f))["records"]; print(f.split("/")[-1][:80], max(len(x["prediction"]) for x in r)) ⏎ EOF ⏎ expmon probe 196239 --st…
+  ↳ mm_docqa_pisco_k8_px1003520_cml2048_qc_mnt512_slotcheck_docqa_imgtext_500.json 938 (+7 lines)
+→ Bash: expmon verdict 196239 closed "training health PASS (arm Q seed 42, question as slots at rate 8): 437/437 steps = 28,000 rows = 1 epoch, COMPLETED 0:0 11:59:18 homer-009, 0 NaN, 0 Error 802, config check 4 differences 0 unexpected, compress_…
+  ↳ verdict recorded: 196239 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon note -j 196240 "decision: arm Q (question as <MEM> slots, rate 8) CLOSED on seed 42 alone by the law (CAMPAIGN.md 'Arm Q mid-run' Outcome + owner REQUEST 2026-12-11 03:32): documents CI lower bound -9.0 pt < -4 -> seed 43 never train…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+Writing the deliverable doc with the gate-2 table.
+→ Bash: python3 - <<'EOF' ⏎ # held-out losses at steps of both runs (for the doc) ⏎ import json,re ⏎ L=open("expQ/qmem/ft_qc_196239.out",errors="replace").read() ⏎ ev=re.findall(r"'eval_loss': '?([0-9.]+)'?[^}]*?'epoch': '?([0-9.]+)", L) ⏎ print(so…
+  ↳ [('0.5132', '0.2291'), ('0.4585', '0.4582'), ('0.4356', '0.6873'), ('0.4758', '0.9164'), ('0.4538', '1')] (+7 lines)
+→ Bash: python3 - <<'EOF' ⏎ import re ⏎ p="docs/question_compression.md" ⏎ s=open(p).read() ⏎ start=s.index("**Where it stands") ⏎ end=s.index("Judge accuracy everywhere") ⏎ new_where='''**Where it stands (2026-12-11 14:40) — answer: NO at rate 8.*…
+  ↳ 9:**Where it stands (2026-12-11 14:40) — answer: NO at rate 8.** After one finetune epoch with the question as slots (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ 104	## Mid-run check — seed 42 (job 196239; decides nothing, gates the seed-43 start) (+35 lines)
+→ Bash: python3 - <<'EOF' ⏎ p="docs/question_compression.md"; s=open(p).read() ⏎ old_start=s.index("| 110 / 120 / 130 / 140 (7,040-8,960") ⏎ old_end=s.index("**Documents preview of the step-100 model**") ⏎ s=s[:old_start]+'''| 110 / 120 / 130 / 140…
+  ↳ ## Mid-run check — seed 42 (job 196239; decides nothing, gates the seed-43 start) (+5 lines)
+Now marking the law's wrong prediction and the gate-2 outcome in CAMPAIGN.md (kept, not deleted).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Posting the result to the dependent campaign and refreshing the results page.
+→ Bash: expmon handoff tell "qmem gate 2 seed 42: the question given to the decoder as <MEM> slots (rate 8, compressed alone, documents question-free) after 1 finetune epoch LOSES vs the plain-question control ft_P_s42 at cap 512: documents .583 vs…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 470): the detail belongs in your STATE.md (+1 lines)
+→ Bash: expmon handoff tell "qmem: question as <MEM> slots (rate 8) after 1 finetune epoch loses vs the plain-question control ft_P_s42 at cap 512: documents -6.7 pt [-9.0,-4.5], photos -5.3, text -6.7, mixed -4.2; same model with the question plai…
+  ↳ news nb6e099 posted by pisco:qmem: qmem: question as <MEM> slots (rate 8) after 1 finetune epoch loses vs the plain-question control ft_P_s42 at cap 512: documents -6.7 pt [-9.0,-4.5], photos -5.3, te (+2 lines)
+Now writing the owner question (the law requires an owner checkpoint before the question-rate round). First, the GPU-hours actually used.
+→ Bash: sacct -X -n -P -j 195860,195861,195933,195934,195935,196053,196054,196055,196094,196095,196096,196239,196240,196289 --format=JobID,Elapsed,AllocTRES | awk -F'|' '{split($2,t,"[-:]"); n=split($2,a,"[-:]"); if(n==4){s=a[1]*86400+a[2]*3600+a[3…
+  ↳ 195860 00:02:11 gpu=0 0.00 (+14 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && tail -3 known_issues.md | cut -c1-250; grep -n "^|" known_issues.md | head -3 | cut -c1-200
+  ↳ | probe R exits 3 (health FAIL) because the plain-text control copies only 65/100 photo questions (196095, 2026-12-10; trial 196094 3/5) | a limit of the CONTROL prompt, not of the slots: every realwo (+5 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a wake's loop `for pair in "a.json b.json name" …; do set -- $pair; python3 scripts/paired_judge.py "$1" "$2"` fails with `FileNotFoundError` naming all three words as ONE path (gate-2 wake 2026-12-11 14:3…
+  ↳ == 19 open report(s) matching 'paired grid', every machine, newest first == (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --same af99bb93 "qmem gate 2 (2026-12-11): 9 paired_judge.py runs by hand (4 gate sets + 2 plain-question reads + known-positive + vs step-100 + vs zero-shot), then ~20 numbers copied in…
+  ↳ logged as a +1 of af99bb93 (entry 201b9571) -> /home/hdejean/.claude/feedback/ncp.log
+Now rewriting STATE.md.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon probe 196240 docs_qc_vs_qc0=-0.073 docs_qc_vs_qc0_lo=-0.094 docs_vs_step100=0.045 docs_vs_step100_lo=0.025 docs_vs_zs=0.129 docs_vs_zs_lo=0.105 docs_qc0_lo=-0.013 docs_qc0_hi=0.026 text_qc0_lo=0.007 seed_floor_docs=0.004 seed_floor_p…
+  ↳ probe recorded: 196240 (docs_qc_vs_qc0=-0.073 docs_qc_vs_qc0_lo=-0.094 docs_vs_step100=0.045 docs_vs_step100_lo=0.025 docs_vs_zs=0.129 docs_vs_zs_lo=0.105 docs_qc0_lo=-0.013 docs_qc0_hi=0.026 text_qc0
+→ Bash: expmon note "qmem wake 2026-12-11 14:32 (seed-42 reads 196240 ended) ⏎   - did: verdicts 196239 (training health PASS) and 196240 (gate 2 FAIL); arm Q closed on seed 42 alone by the law, seed 43 never trained; docs/question_compression.md g…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Gate 2 for arm Q seed 42 (the question given to the decoder as <MEM> slots at 8 tokens per slot, 1 finetune epoch) FAILS. Documents .583 vs the plain-question control .650 = -6.7 pt [-9.0, -4.5], n 1,50…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.7486 turns=40 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Gate 2 for arm Q seed 42 (the question given to the decoder as <MEM> slots at 8 tokens per slot, 1 finetune epoch) FAILS. Documents .583 vs the plain-question control .650 = -6.7 pt [-9.0, -4.5], n 1,500 paired, McNemar 110/210, p<.001. Guards: photos -5.3, text -6.7, mixed -4.2. The known-positive is recovered (uncompressed +17.4). The lower bound is under -4 pt, so by the law arm Q is closed on …", "launched": [], "verdicts": [{"jobid": "196239", "verdict": "closed", "note": "training health PASS: 437/437 steps = 28,000 rows = 1 epoch, 0 NaN, config check 0 unexpected; last-10 loss .480 vs control .392"}, {"jobid": "196240", "verdict": "closed", "note": "gate 2 FAIL seed 42: documents -6.7 pt [-9.0,-4.5], photos -5.3, text -6.7, mixed -4.2; known-positive +17.4; arm Q closed, seed 43 never trained"}], "blocked": "Owner checkpoint before arm Q2 (the question-rate round, outside the 40 GPU-h budget). Options: A, close here (recommended, 0 GPU-h); B, rate 4 on seed 42 (about 14 GPU-h); C, a 100-step rate-4 probe first (about 3 GPU-h). Details in campaign_qmem/BLOCKED.md.", "gripes": ["+1 on af99bb93: no paired-compare step in expmon; this gate needed 9 manual paired_judge.py runs and about 20 numbers copied by hand into probes and verdicts"]}
+== final:
+{"next":"waiting-owner","summary":"Gate 2 for arm Q seed 42 (the question given to the decoder as <MEM> slots at 8 tokens per slot, 1 finetune epoch) FAILS. Documents .583 vs the plain-question control .650 = -6.7 pt [-9.0, -4.5], n 1,500 paired, McNemar 110/210, p<.001. Guards: photos -5.3, text -6.7, mixed -4.2. The known-positive is recovered (uncompressed +17.4). The lower bound is under -4 pt, so by the law arm Q is closed on seed 42 alone and seed 43 is never trained (about 14 GPU-h saved). The same model given the question in plain text ties the control (+0.7), so the loss comes from reading the question from slots. Training health PASS: 437/437 steps, 0 NaN, config check clean. Verdicts recorded on 196239 and 196240. docs/question_compression.md now has the gate-2 tables. The wrong prediction in CAMPAIGN.md is marked. News posted to longread. BLOCKED.md asks the owner whether to try a finer question rate (rate 4, about 14 GPU-h, outside the budget), run a 3 GPU-h probe first, or close; the recommendation is to close. 18.4 of 40 GPU-h used, 14 of 30 cells.","launched":[],"verdicts":[{"jobid":"196239","verdict":"closed","note":"training health PASS: 437/437 steps = 28,000 rows = 1 epoch, 0 NaN, config check 0 unexpected; last-10 loss .480 vs control .392"},{"jobid":"196240","verdict":"closed","note":"gate 2 FAIL seed 42: documents -6.7 pt [-9.0,-4.5], photos -5.3, text -6.7, mixed -4.2; known-positive +17.4; arm Q closed, seed 43 never trained"}],"blocked":"Owner checkpoint before arm Q2 (the question-rate round, outside the 40 GPU-h budget). Options: A, close here (recommended, 0 GPU-h); B, rate 4 on seed 42 (about 14 GPU-h); C, a 100-step rate-4 probe first (about 3 GPU-h). Details in campaign_qmem/BLOCKED.md.","gripes":["+1 on af99bb93: no paired-compare step in expmon; this gate needed 9 manual paired_judge.py runs and about 20 numbers copied by hand into probes and verdicts"]}
+== rc=0 secs=453
+== verify: 8/13
+== codereview: none

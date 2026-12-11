@@ -97,6 +97,8 @@ redirect, not to finish.
   seed-42 gate-2 wake ONLY if seed 42 passes on its own (documents CI lower bound > −3 pt, no guard < −3 pt); a
   documents lower bound in [−4, −3] pt → the "promising" owner question first; below −4 pt → arm Q closed on seed 42
   alone, seed 43 never trained.
+  **Outcome (gate 2, seed 42, 2026-12-11, jobs 196239 / 196240):** documents −6.7 pt [−9.0, −4.5] → arm Q CLOSED on
+  seed 42 alone; seed 43 is never trained. Arm Q2 stays behind its owner checkpoint (BLOCKED.md).
 - **Feasibility gate G0 — can "the question as slots" be compared with the plain-text question, the documents' slots
   untouched, on today's code?** ALONE, before any other GPU cell, ≈ 0.5 GPU-h, `-p gpu-be`. On 20 rows each of
   `data/mm_ft_docpages_20k_1m_teacher`, `eval_data/mm_docqa_1500_1m`, `eval_data/mm_naturalqa_1500` and
@@ -293,6 +295,8 @@ deliberately unfinished names the properties the wake may not weaken while fixin
 prompt growth on documents; arm A (no training) loses ≥ 10 pt on documents (the decoder has never read a question from
 slots); the trained arm Q ties the control within ±1.5 pt on documents and loses most on text, where exact numbers and
 entities matter; probe R reproduces the question verbatim at rates 4 and 8 and starts dropping content words at 16-32.
+**Marked 2026-12-11 (gate 2, seed 42, job 196240):** G0, arm A and probe R held. The arm-Q prediction was WRONG: −6.7 pt
+[−9.0, −4.5] on documents, and text lost the same −6.7 (not "most"); photos −5.3, mixed −4.2.
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp qmem` / `expmon sweep --exp qmem`; never raw sbatch (enforced).

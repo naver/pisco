@@ -6,15 +6,14 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-11 04:10).** Everything before training is in, and the owner released the trained arm
-(2026-12-10 23:59: "yes, train seed 42 at 8 tokens per slot"). At 8 tokens per slot the start model writes the
-question back from its 2 slots with word recall .988 (provisional: the readback's plain-text control missed its own
-bar on photos, below). A decoder never trained on question slots loses about 20 pt on documents when the question
-arrives that way. The seed-42 finetune with the question as slots is training (job 196239, 28,000 rows = 1 epoch,
-ends ≈ 12:05); its six reads follow it automatically (job 196240, ≈ 14:30). After 6,400 rows (0.23 epoch) it has
-won back about 8 of those 20 pt on documents, but still sits 11 pt under the finished control (preview, decides
-nothing), and its train-loss gap to the control has stayed at ≈ .10-.11 since then. The owner chose to wait
-(2026-12-11 03:32): seed 43 starts only if seed 42 passes gate 2 on its own (below, "Mid-run check").
+**Where it stands (2026-12-11 14:40) — answer: NO at rate 8.** After one finetune epoch with the question as slots
+(8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI −9.0 to −4.5) against
+the same recipe with the question in plain text, and loses on every guard too (photos −5.3, text −6.7, mixed −4.2).
+The bar was "no loss": the CI's lower bound above −3 pt. By the law, a lower bound under −4 pt closes the trained arm on
+seed 42 alone, so seed 43 is not trained. The same trained model, given the question back in plain text, ties the
+control (documents +0.7 pt), so the finetune did not damage the plain path: the 7 pt are the cost of reading the
+question from slots. Training won back 13 of the 19.5 pt an untrained decoder loses. Still open, for the owner: whether
+to try a finer question rate (the rate round, outside the 40 GPU-hour budget).
 
 Judge accuracy everywhere = Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`), in [0, 1], ↑ better, pt = .01;
 answer cap 512 tokens; differences paired per question by `scripts/paired_judge.py` (bootstrap 95% CI, McNemar).
@@ -114,6 +113,8 @@ in `pisco/train.py`; not checked row by row). Control = `expQ/rebuild/ft_P_s42` 
 | 50 (3,200, 0.11) | .566 | .428 | +.138 |
 | 100 (6,400, 0.23) | .525 | .421 | +.104 |
 | 110 / 120 / 130 / 140 (7,040-8,960, 0.25-0.32) | .507 / .534 / .534 / .486 | .394 / .432 / .430 / .373 | +.113 / +.102 / +.104 / +.113 |
+| 200 / 300 / 400 (12,800 / 19,200 / 25,600, 0.46 / 0.69 / 0.92) | .503 / .535 / .511 | .410 / .426 / .447 | +.093 / +.108 / +.064 |
+| last 10 logs (steps 340-430, 0.78-0.99) | .480 | .392 | +.087 |
 | held-out loss at step 100 | .513 | .365 | **+.148** |
 
 **Documents preview of the step-100 model** (job 196289, question as slots, n 1,500 paired; decides nothing — a
@@ -129,25 +130,66 @@ Per source vs the control: infovqa .414 vs .522 (−10.8), mpdocvqa .604 vs .710
 (−12.2). Uncompressed decoder on the same questions .824. Health: 1,500 judged, 0 unparseable, 0 prompt-length
 errors, 0 empty answers, `compress_query` true, slots = control + question.
 
-What it means: the decoder is learning to read the question from slots — 0.23 epoch won back about 8 of the 19.5 pt
-the zero-shot read lost — but the train-loss gap has stayed at ≈ .10-.11 from 6,400 to 8,960 rows instead of closing.
-For gate 2 the remaining 0.77 epoch must take the documents gap from about −11 pt to above −3 pt (CI lower bound).
-The law's bar for starting seed 43 at step 100 was a held-out gap under .137; it MISSED by .011. The owner's answer
-(2026-12-11 03:32, 0 GPU-h): seed 43 is trained only if seed 42 passes gate 2 on its own; a documents lower bound
-between −4 and −3 pt goes to the owner as the law's "promising" question first; below −4 pt the arm closes on seed 42
-alone.
+What it meant: after 0.23 epoch the decoder had won back about 8 of the 19.5 pt the zero-shot read lost, and the
+train-loss gap then stayed near .10 to the end of the epoch. The law's bar for starting seed 43 at step 100 (held-out
+gap under .137) MISSED by .011; the owner chose (2026-12-11 03:32, 0 GPU-h) to train seed 43 only if seed 42 passed
+gate 2 on its own. It did not (below), so seed 43 was never trained.
 
-## Gate 2 — accuracy (not read yet: seed 42 training, job 196239; reads chained, job 196240)
+## Gate 2 — accuracy, seed 42 (jobs 196239 finetune + 196240 reads; FAIL → arm closed, seed 43 not trained)
 
-One table per seed when the trained reads exist: set | n pairs | judge accuracy with the question as slots ↑ |
-control ↑ | difference (95% CI; McNemar; p) | seed floor | uncompressed ↑ | compression rate | answers at the cap ↓ |
-health | verdict. PASS = documents CI lower bound above −3 pt at both seeds and no guard below −3 pt.
+Model `expQ/qmem/ft_qc_s42/model`: start `expQ/rebuild/P/model`, 28,000 rows = 1 epoch, the control's recipe plus
+`+collator_kwargs.compress_query=true` (config check: 4 differences, 0 unexpected). Read with the question as slots
+(`QC=1`) against the control `ft_P_s42` read with the question plain (campaign longread's cap-512 files; mixed set:
+campaign qcomp's file). Compression: documents 8 tokens per slot = 107.7 slots per page; question 8 tokens per slot,
+median 2 slots on documents. Seed floor = |control s42 − control s43| on that set at cap 512.
+
+| set | n pairs | question as slots ↑ | control, plain question ↑ | difference (95% CI) | McNemar slots-only / plain-only, p | seed floor | uncompressed ↑ | slot growth | longest answer (chars; 512 tokens ≈ 1,500+) | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **documents** | 1,500 | .583 | .650 | **−6.7 pt** [−9.0, −4.5] | 110 / 210, p < .001 | 0.4 | .824 | +0.61% | 383 | OK | **FAIL** (bound < −3; < −4 closes the arm) |
+| photos (guard) | 1,500 | .633 | .686 | −5.3 [−7.7, −2.9] | 131 / 211, p < .001 | 0.7 | .707 | +5.64% | 601 | OK | FAIL (bound < −3) |
+| text (guard) | 1,500 | .651 | .718 | −6.7 [−9.0, −4.5] | 101 / 202, p < .001 | 0.1 | .807 | +3.83% | 542 | OK | FAIL (bound < −3) |
+| mixed text + image (guard) | 500 | .622 | .664 | −4.2 [−8.2, −0.4] | 38 / 59, p = .04 | 1.8 | — | +0.40% | 938 | OK | FAIL (bound < −3) |
+
+Per source, documents: infovqa .444 vs .522 (−7.8), mpdocvqa .664 vs .710 (−4.6), slidevqa .642 vs .718 (−7.6).
+Photos: realworldqa −10.6, textvqa −5.0, vizwiz −0.4. Text: DROP −16.4, TextbookQA −12.8, BioASQ −4.0, DuoRC −5.6,
+RelationExtraction −2.0, RACE +0.4. Mixed: infovqa −10.2, mpdocvqa −3.6, slidevqa +1.2.
+
+Known-positive (blocking): the uncompressed decoder beats the control on documents by +17.4 pt [+15.1, +19.7]
+(309 / 48), above the +10 bar, so the judge and pairing register a real difference. Health: every row judged,
+0 unparseable, 0 prompt-length errors, 0 empty answers, `compress_query` true on the four files, slots = control +
+question; no answer is near the 512-token cap. Training health: 437/437 steps, 0 NaN; last-10 train loss .480 vs
+control .392.
+
+Beside the gate, deciding nothing:
+
+| read | n pairs | judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar, p |
+|---|---|---|---|---|---|---|
+| same model, question plain (`QC=0`), documents | 1,500 | .657 | control | .650 | +0.7 [−1.3, +2.6] | 112 / 102, p = .54 |
+| same model, question plain (`QC=0`), text | 1,500 | .743 | control | .718 | +2.5 [+0.7, +4.2] | 108 / 71, p = .007 |
+| same model: question as slots vs plain, documents | 1,500 | .583 | itself, plain | .657 | −7.3 [−9.4, −5.5] | 58 / 168, p < .001 |
+| finished model vs its step-100 copy (6,400 rows), documents, both as slots | 1,500 | .583 | step 100 | .538 | +4.5 [+2.5, +6.5] | 157 / 89, p < .001 |
+| finished model vs the untrained control read as slots (zero-shot), documents | 1,500 | .583 | zero-shot | .455 | +12.9 [+10.5, +15.1] | 269 / 76, p < .001 |
+
+Where the loss sits (descriptive; a new cut with no known-positive, decides nothing). Documents, by the question's own
+slots: 1 slot (73 questions) −15.1 pt, 2 slots (764) −4.3, 3 slots (432) −8.1, 4+ slots (231) −8.9. Photos: questions
+over 25 words (301, mostly realworldqa with answer options) −15.0, shorter ones −2.7 to −8.9. The loss is spread over
+every length; no single question shape explains it.
+
+Held-out loss, question as slots vs control at the same step (64 rows, one seed): step 100 .513 vs .365 (+.148),
+200 .459 vs .360 (+.099), 300 .436 vs .374 (+.062), 400 .476 vs .365 (+.111), 437 .454 vs .369 (+.085). The
+narrowing seen at step 300 did not hold; the gap ends at about the train-loss gap (+.087).
+
+What it means for "the question as slots": at rate 8 and one finetune epoch, the decoder reads a question from slots
+markedly worse than from text (−7 pt), on documents, photos, text and mixed alike. The question's words are in the
+slots (readback .988 at rate 8, probe R), so the loss is in how the decoder uses them, not in what the compressor kept.
+The law's prediction for the trained arm ("ties within ±1.5 pt on documents, loses most on text") was wrong on
+documents; text lost as much as documents.
 
 ## The rate
 
 | question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
-| 4 | 4 | .993 | — | — | not needed unless rate 8 fails |
-| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42 training; preview after 6,400 rows .538 (decides nothing) | first rate to train |
+| 4 | 4 | .993 | — | — | not trained; the owner decides (rate round outside the budget) |
+| 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42: .583 vs control .650 = −6.7 pt [−9.0, −4.5] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 16 | 1 | .869 | — | — | loses words |
 | 32 | 1 | .740 | — | — | loses words and numbers |
