@@ -20,7 +20,7 @@ compressed at 8 tokens per slot = 107.7 slots per page, 430.7 per question; phot
 **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/model` (fp32 stage 2 of campaign
 rebuild); control = its ordinary finetunes `expQ/rebuild/ft_P_s42/model` / `ft_P_s43/model`
 (`scripts/rebuild/ft.sbatch P <42|43>`: 28,000 rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, ≈ 11 h on one A100).
-**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646** (seeds 42 / 43).
+**Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646**, target **≥ .620 / .616** (seeds 42 / 43; the arm's lower 95% bound above control − 3 pt).
 The bar is on the PAIRED DIFFERENCE, not on the arm's mean: QC-ft − control with its 95% CI lower bound above −3 pt
 (.620 / .616 are only the control minus 3 pt, written for scale; an arm mean above them does not pass by itself).
 Now = the control at the 512 answer cap (campaign longread arm C, health job 195859, 2026-12-10; at cap 32 it was
@@ -79,6 +79,41 @@ original command exactly (a flag left at its default is not a factor, but a chan
   `expQ/qmem/`; ≈ 0.1 GPU-h; a check, not a twin, so allowed). PASS = the 100 predictions identical to longread's
   control file on the same `query_id`s (100/100); then cells on either side of 251acd8 pair. FAIL → BLOCKED.md, nothing paired
   across the commit (question review 2026-12-10). Image answers move on homer-[005-009] — exclude them for evals.
+
+## Round 2 — why the question slots lose (owner 2026-12-11), inference only
+Owner, plain words: "can you set up some probes/test. I would love a version with query compression. should we change
+the training task? the model?" Arm Q seed 42 lost −6.7 pt on documents; with its question back in plain text the same
+model ties the control (+0.7, job 196240). These probes find WHERE the loss is before any new training. Every probe
+runs on `expQ/qmem/ft_qc_s42/model` (arm Q) and the control `expQ/longread/ctl_P_s42/model`, cap 512, PX 1,003,520,
+documents AND text sets (owner rule: all modalities; photos only where a probe says so), new files only
+(`scripts/qmem/**`, `eval_data/qmem_*`; CLAUDE.md forbids editing shared training / eval files while a campaign runs).
+| probe | what | n | known positive (else the probe decides nothing) | GPU-h |
+|---|---|---|---|---|
+| D1. is the question used? | `eval_data/qmem_swapq_{docs,text}`: every row's question replaced by another row's (fixed permutation, seed 0, never the same document), answers unchanged; arm Q with `QC=1`, control plain | 1,500 per set | the control drops ≥ 20 pt on swapped questions | 1.5 |
+| D2. is the question's information lost? | reconstruct each question from its rate-8 slots (probe R's readback path, start model), then `eval_data/qmem_reconq_{docs,text}` = rows with the reconstruction as plain text, read by the control (no `QC`); report exact-copy share and the paired difference on exactly-copied vs altered questions (descriptive) | 1,500 per set | the control on the true question = its recorded file (.650 documents) | 2 |
+| D3. did the finetune keep the question readable? | probe R (readback) on arm Q's own question slots | 100 per set | the start model's recorded .988 word recall reproduced in the same job | 0.3 |
+| D4. does the question steer attention to the right page? | `scripts/qmem/attn_probe.py` (new): share of the answer-start position's attention on the gold page's slots (mean over full-attention layers) and pick@1 (gold = most-attended page), control (plain question) vs arm Q (question slots), paired | 1,500 documents | the control's pick@1 beats chance (25% with 4 pages) by ≥ 15 pt | 1 |
+| D5. where the loss sits (CPU, existing files) | arm Q vs control by source, answer type (number / words / yes-no), question length in slots, gold-page position; descriptive only, no CI-free claim | 1,500 | — | 0 |
+**Reading (written before the cells):** D2 ≈ control → the slots hold the question, the loss is in READING them →
+next round changes the training task; D2 ≈ arm Q or below → information is lost at compression → next round changes the
+compressor side (rate 4, or question-like short texts in stage 2). D1 small drop / D4 lower pick@1 for arm Q → the
+decoder does not use the question slots to pick the page.
+**Candidates for the next round, ONE per round, chosen by the owner at the checkpoint after D1-D5 (not run here):**
+(i) logit distillation: the same model with the plain question as teacher, the question-slots model as student
+(teacher prompts already exist in the collator's KD path); (ii) restate-then-answer rows: on a share of rows the
+target is the question's words, then the answer; (iii) compressed-question rows in stage 2 (160k rows, the decoder
+learns to read instructions from slots there); (iv) keep the question's first words plain (the owner's "some part of
+the prompt may be not compressed"); (v) model: a marker telling question slots from document slots (own token or a
+learned type vector) — needs `pisco/**` code, so a hand-off to the pisco chats after running campaigns end; (vi) rate 4
+(arm Q2), only if D2 says information is lost.
+**Owner checkpoint:** after D1-D5, BLOCKED.md with one table (probe | number | CI | what it says) and the ranked
+candidates; nothing trains before a REQUEST.
+**While waiting:** nothing is launched; the wake only keeps `docs/question_compression.md` and STATE.md current, because
+every next step is a training run the owner chooses.
+**Gate check:** gate 2 (documents, n 1,500 paired): measured CI half-width ±2.3 pt (arm Q s42 −6.7 [−9.0, −4.5], job
+196240), so a true tie gives a lower bound ≈ −2.3 > −3: the bar can be met. D1 (n 1,500): a ≥ 20 pt drop is ~9× that
+noise. D2 (n 1,500 vs the control's .650): ±2.3 pt, enough to tell .650 from .583. D4 (n 1,500): pick@1 binomial SE
+≈ 1.2 pt at 25%, so the ≥ 40% known-positive bar is ~12 SE above chance. D3 (n 100): word recall SE ≈ 1 pt at .99.
 
 ## Decision gates
 House bars (campaign_rebuild, quoted campaign_qcomp/CAMPAIGN.md:60-61): a gain needs ≥ 3 pt with the 95% CI above 0;
@@ -202,7 +237,7 @@ redirect, not to finish.
   4:44, job 195754) · probe R 0.5 · arm A 2 (qcomp read 6 sets in 2:00 h, job 195793 → 3 house sets ≈ 1 h per seed) ·
   gate-1 smoke 0.6 (qcomp 35:03, job 195755) · two finetunes 22 (10:54 / 10:55 h measured, jobs 195782 / 195783) ·
   arm Q evals 2 per seed = 4 · control, uncompressed and mixed-control reads 0 (read from longread / qcomp) ·
-  health cells 0 · ≈ 10 slack. **Arm Q2 (a second question rate, ≈ 13 per seed) is OUTSIDE it.**
+  health cells 0 · ≈ 10 slack. **Arm Q2 (a second question rate, ≈ 13 per seed) is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (18.4 spent by 2026-12-11).
 - Cells ≤ 30, wakes ≈ 30. Over either: BLOCKED.md.
 - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
   cannot be undone cheaply): the wake writes BLOCKED.md with G0's numbers, probe R's rate ranking and arm A's zero-shot

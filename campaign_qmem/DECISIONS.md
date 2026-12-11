@@ -7,23 +7,31 @@ deleting the `GUESS:` marker; `expmon campaign preflight` refuses while one is l
 - none
 
 ## Always yours: budget
-- L186: - GPU-hours for round 1 (committed): **40**. Built from measured costs: unit tests 0 (CPU) · G0 0.5 (qcomp's G0 ran in
-- L192: - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
+- L236: - GPU-hours for round 1 (committed): **40**. Built from measured costs: unit tests 0 (CPU) · G0 0.5 (qcomp's G0 ran in
+- L240: health cells 0 · ≈ 10 slack. **Arm Q2 (a second question rate, ≈ 13 per seed) is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (18.4 spent by 2026-12-11).
+- L242: - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
 
 ## Always yours: which score this campaign moves
-- L23: **Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.649 / .645**, target **≥ .619 / .615** (lower CI bound; seeds 42 / 43).
+- L23: **Headline score:** documents judge accuracy, `eval_data/mm_docqa_1500_1m`, n 1,500 paired — now **.650 / .646**, target **≥ .620 / .616** (seeds 42 / 43; the arm's lower 95% bound above control − 3 pt).
 
 ## Always yours: where your go-ahead is needed
-- L48: | A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it | everything else | decides nothing; the owner checkpoint's m …
-- L51: | Q2. a second question rate | same launcher with `+collator_kwargs.query_compr_rate=<R>` | the question's rate ONLY (one variable) | everything of arm Q | **owner checkpoint first**; gate 3 | 13 per seed, OUTSIDE the budget |
-- L192: - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
+- L50: | A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it | everything else | decides nothing; the owner checkpoint's m …
+- L53: | Q2. a second question rate | same launcher with `+collator_kwargs.query_compr_rate=<R>` | the question's rate ONLY (one variable) | everything of arm Q | **owner checkpoint first**; gate 3 | 13 per seed, OUTSIDE the budget |
+- L109: **Owner checkpoint:** after D1-D5, BLOCKED.md with one table (probe | number | CI | what it says) and the ranked
+- L136: seed 42 alone; seed 43 is never trained. Arm Q2 stays behind its owner checkpoint (BLOCKED.md).
+- L242: - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
+
+## Always yours: what goes on while you are asked
+- L111: **While waiting:** nothing is launched; the wake only keeps `docs/question_compression.md` and STATE.md current, because
+
+## Always yours: the pass bars against their noise
+- L113: **Gate check:** gate 2 (documents, n 1,500 paired): measured CI half-width ±2.3 pt (arm Q s42 −6.7 [−9.0, −4.5], job
 
 ## Always yours: what an accepted result becomes (default-on needs a proper judge)
-- L156: - **On acceptance:** nothing is switched on by the wake. Default-on is refused because the judge is not proper here:
+- L206: - **On acceptance:** nothing is switched on by the wake. Default-on is refused because the judge is not proper here:
 
 ## Always yours: what live campaigns already use
-- longread: **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/model` (fp32 stage 2 of campaign / Now = the control at the old cap 32 (`docs/stage2_rebuild.md:97, 100`; its cap-512 value is campaign longread's / | C. control (trained; never la …
-- qcomp: Successor of campaign 'qcomp' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/REPORT.md). Open at hand-off: nothing — the previous campaign settled every arm. / **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/mode …
+- longread: **Models, held fixed as campaigns longread and qcomp:** start `expQ/rebuild/P/model` (fp32 stage 2 of campaign / Now = the control at the 512 answer cap (campaign longread arm C, health job 195859, 2026-12-10; at cap 32 it was / | C. control (trained; never  …
 
 ## Checker findings
-- ⚠ length: 322 lines: every wake re-reads the law; move reasoning out (the templates are ~100 lines, the owner's laws 130-230)
+- ⚠ length: 380 lines: every wake re-reads the law; move reasoning out (the templates are ~100 lines, the owner's laws 130-230)
