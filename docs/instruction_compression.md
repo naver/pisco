@@ -20,12 +20,18 @@ The band to read in (recorded, documents, judge accuracy, answer cap 512): OSCAR
 .770 / .702 (seeds 42 / 43), the same models with no prefix .619 / .623, the ordinary finetunes .650 / .646,
 uncompressed decoder .824. Near .62 = the instruction is useless; near .77 = it carries most of the question's gain.
 
-## Status (2026-12-12)
-- Code written (`scripts/instr/`): `instructions.py`, `instr_collator.py` (subclass of the finetune collator; no shared
-  file edited), `eval_instr.py` (wrapper of `scripts/eval_mm_docqa.py`), `read_instr.sbatch`, `g0_instr.sbatch`,
-  `g0_check.py`. `ft_instr.sbatch` (round 2) is not written yet.
-- Running: the feasibility check G0 (can the instruction sit on the compressor side without touching shared code?),
-  then the first zero-shot read (OSCAR seed 42, documents, 1,500 questions, no prefix / question / I0 / I1 / I2).
+## Status (2026-12-12 08:30)
+- **Feasibility check G0 passed** (job 196759, 100 documents questions, OSCAR model seed 42). The instruction can sit
+  on the compressor side through new files only (`scripts/instr/`, no shared file edited):
+  - the new reader with the row's own question gives the same answers as the house eval with the question: 100 / 100
+    answers, slot counts and prompt tokens identical; and 100 / 100 equal to the recorded pre-merge file (job 195793);
+  - the decoder prompt does not change except for the instruction's own slots: +2 slots on every page with I1
+    (400 / 400 pages), the rest of the prompt identical on 100 / 100 questions;
+  - the instruction reaches the compressor: slots per page 92.9 → +2.15% with I1, +33.4% with I1 repeated 20 times.
+- Code (`scripts/instr/`): `instructions.py`, `instr_collator.py`, `eval_instr.py`, `read_instr.sbatch`,
+  `g0_instr.sbatch`, `g0_check.py`. `ft_instr.sbatch` (round 2) is not written yet.
+- Queued: documents reads, 1,500 questions each, for OSCAR seeds 42 and 43 (no prefix / question / I0 / I1 / I2) and
+  for the ordinary finetunes seeds 42 and 43 (no prefix / I0 / I1 / I2). One job per model.
 
 ## Table 1 — the zero-shot probe (round 1)
 Judge accuracy ↑ = share of answers the Qwen3-8B rubric judge marks correct. Differences are paired per question,
