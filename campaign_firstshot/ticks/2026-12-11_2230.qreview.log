@@ -1,0 +1,49 @@
+== question review 2026-12-11_2230  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session da9fb438-0973-4c48-aec0-8803147c2166  model claude-opus-5  tools 28
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign firstshot (law sha 55eadfdac73834a1) (+259 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/QREVIEW_INPUT.md
+  ↳ 261	⚠ The campaign idled 8.0 h of its 24.0 h window (33%) — with work outstanding, that is the main operational fact. (+140 lines)
+I have the full input. Now let me verify the arms against the actual project files.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/code_review_2026-12-11.md
+  ↳ 1	# Code review of the core path — 2026-12-11 (+40 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/rebuild/ft.sbatch
+  ↳ 1	#!/bin/bash (+80 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh
+  ↳ 1	#!/bin/bash (+40 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 30	class PISCOTrainer(Trainer): (+39 lines)
+→ Grep: {"pattern": "lora_compressor|lora_decoder|freeze_compressor|compressor_model_name", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/configs", "output_mode": "content", "-n": true}
+  ↳ pisco/configs/arc.yaml:46:      lora_decoder: False (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml
+  ↳ 1	# MULTIMODAL RAG finetuning: retrieved documents are page images (and/or text passages). (+58 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_dataset.md
+  ↳ 1	# First-shot dataset: one new stage 2 (design, checks, state) (+112 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/pt_lora_mm.yaml
+  ↳ 1	# Stage-2 MULTIMODAL pretraining: continue a text PISCO checkpoint on (page image, page text) (+56 lines)
+→ Glob: {"pattern": "eval_data/{heldout_docs_1m,heldout_charts_1m,text_hotpotqa_1500,text_mrqa_ood_1500,firstshot_recall_pages,mm_docqa_1500_1m,mm_naturalqa_1500}/*.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "eval_data/*/dataset_info.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qafreeze/build_init.sbatch
+  ↳ 1	#!/bin/bash (+69 lines)
+I've read the law, the owner's question, the dataset doc, the code-review doc, and the actual finetune/stage-2 recipes and configs the arms copy. Here is my review.
+
+**What I checked beyond the input**
+
+- `scripts/rebuild/ft.sbatch` + `ft_mm_4b.sh`: arm A's finetune is the control's recipe field for field, differing only in the start model — it runs `--config-name=finetune_mm`, *not* the KD config whose `teacher_max_length` the 2026-12-11 merge changed, so that merge edit cannot confound the two chains.
+- `docs/code_review_2026-12-11.md:24`: the merge's collator change kept the stage-2 trim ("The stage-2 collator keeps its trim"), so the new page-pretraining run and the recorded control one train under the same behaviour; the finetune error path was audited inert on the 28,000 rows.
+- `pisco/configs/pt_lora_mm.yaml` / `finetune_mm.yaml`: the compressor is LoRA in both stages, so the merge's resume fix (which only bit a *full* compressor) is inert for both chains — no silent asymmetry between control and new chain.
+- `scripts/qafreeze/build_init.sbatch`: the frozen-twin init the law copies carries md5 + key/shape/dtype asserts, so a badly spliced start model fails loudly rather than scoring low.
+
+The deciding metric (judge accuracy on document questions, paired, two seeds), the models (both chains finetuned on the same question-answering rows) and the data (the eval's scanned pages and infographics are exactly page types the new sources add) all line up with the decision, and both deciding gates carry known-positive controls.
+→ StructuredOutput: {"decision": {"text": "Adopt the page-pretraining run built on the new image sources as the recipe to carry forward instead of the current one, and decide whether a compressor frozen after question-answering training (with only a fresh deco…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2191 turns=15 is_error=False denials=0
+== declared: {"decision": {"text": "Adopt the page-pretraining run built on the new image source…", "evidence": "give slots that keep more of a page and answer more document…", "file": ""}, "decisive": {"answer": "yes", "why": "The deciding number is judge accuracy on document questions,…", "evidence": "**The number that decides part 1:** judge accuracy on docume…", "file": ""}, "missing": [{"what": "Launch the fully-trained text-question finetune at seed 42 a…", "why": "The law already says the frozen-versus-trained read decides …", "blocks": false, "evidence": "T-full − arm A on text, paired, same seed, must be above 0 w…", "file": ""}, {"what": "State in the law, before launching, how the owner should rea…", "why": "The deciding set is infographics, scanned documents and slid…", "blocks": false, "evidence": "Reported beside it, deciding nothing: `heldout_docs_1m` (365…", "file": ""}], "summary": "The campaign decides whether to adopt a page-pretraining run…"}
+== final:
+{"decision":{"text":"Adopt the page-pretraining run built on the new image sources as the recipe to carry forward instead of the current one, and decide whether a compressor frozen after question-answering training (with only a fresh decoder adapter) is good enough for text questions rather than training everything.","evidence":"give slots that keep more of a page and answer more document questions, without losing photos or text? (2) **arm T:** do slots from a **frozen** compressor serve a task that compressor was not finetuned on (text questions)?","file":""},"decisive":{"answer":"yes","why":"The deciding number is judge accuracy on document questions, new chain minus control, paired per question at both seeds, measured on models that were both finetuned on the same 28,000 question-answering rows with only the start model different, so a gain at or above the bar means adopt and a flat or negative read means keep the current recipe. The data can show the effect: the eval's scanned pages and infographics are page types the new sources add, and the metric is proved able to move by the blocking known positive (uncompressed decoder +17.4 pt over the control on the same questions) plus the recall known positive (+8.6 pt re-derived from recorded files, self-pair 0.0). Part 2 is also decidable: the frozen twin and the fully trained twin share rows, chunk length and seed, their difference is read on two text sets, and the law blocks the read when the text rows produced no effect to transfer.","evidence":"**The number that decides part 1:** judge accuracy on documents, new-chain finetune − control finetune, paired per question, at BOTH seeds.","file":""},"missing":[{"what":"Launch the fully-trained text-question finetune at seed 42 alone first and read it on MRQA and HotpotQA against the 28,000-row finetune at the same seed, and spend the other three text-question finetunes only if that difference is above 0 with its confidence interval above 0.","why":"The law already says the frozen-versus-trained read decides nothing unless the 4,000 text rows moved text; testing that precondition after one finetune instead of four avoids spending roughly 37 of the 55 GPU-hours on a comparison that cannot be read, and it costs nothing if the precondition holds.","blocks":false,"evidence":"T-full − arm A on text, paired, same seed, must be above 0 with its CI above 0 on MRQA or on HotpotQA","file":""},{"what":"State in the law, before launching, how the owner should read a result where the house document questions miss the +3-point bar while the never-scored chart questions gain at the bar, since charts, app screens, tables, diagrams, navigation frames and short texts are about a third of the new rows and no deciding set contains them.","why":"The deciding set is infographics, scanned documents and slides only, so a large part of what the new data adds can only appear on sets the law marks as deciding nothing; fixing the reading in advance keeps that outcome from becomi
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 2 advice, 0 dropped)

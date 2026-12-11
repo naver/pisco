@@ -1,0 +1,133 @@
+== campaign firstshot wake 2026-12-11_2309  reasons=first  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796998142 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=5.5 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=10 daemon=1 disk_gb=4361 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== session 4578dc0f-de84-46ea-ae03-a4009a31787f  model claude-opus-5  tools 51
+I'll start by reading the brief, as instructed.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-11_2309   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+116 lines)
+First wake of this campaign. Reading the law and prior state.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && ls -la && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+26 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+169 lines)
+→ Bash: echo "=== STATE.md ===" && cat STATE.md && echo && echo "=== DECISIONS.md ===" && cat DECISIONS.md && echo && echo "=== QUESTION_REVIEW.md ===" && cat QUESTION_REVIEW.md
+  ↳ === STATE.md === (+78 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la scripts/firstshot/ && echo "=== dedup ===" && ls -la scripts/dedup/ && echo "=== expQ/firstshot ===" && ls -la expQ/firstshot/ 2>/dev/null
+  ↳ total 71 (+84 lines)
+→ Bash: echo "=== pt_fs_196582.out ===" && cat expQ/firstshot/pt_fs_196582.out && echo && echo "=== ft_fs_196583.out ===" && cat expQ/firstshot/ft_fs_196583.out && echo && ls -la expQ/firstshot/D_cfg expQ/firstshot/ft_D_s42_cfg
+  ↳ === pt_fs_196582.out === (+26 lines)
+→ Bash: echo "===== pt_fs.sbatch =====" && cat -n scripts/firstshot/pt_fs.sbatch && echo && echo "===== ft_fs.sbatch =====" && cat -n scripts/firstshot/ft_fs.sbatch
+  ↳ ===== pt_fs.sbatch ===== (+152 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && grep -vE '^\s*#' campaign.conf | grep -vE '^\s*$' | head -80
+  ↳ CAMP_LABEL='firstshot'            # the expmon --exp label every campaign run carries (grid/sweep/verdict key) (+59 lines)
+→ Bash: grep -n '^##' known_issues.md && echo "--- row count ---" && grep -c '^|' known_issues.md
+  ↳ (Bash completed with no output)
+→ Bash: head -40 known_issues.md && echo "......" && grep -n 'smoke\|pt_mm_4b\|config_check\|task counts\|OOM\|--time' known_issues.md | head -40
+  ↳ # Known issues — campaign firstshot   (symptom → verdict → action; check here BEFORE diagnosing) (+49 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon ledger 40 2>&1 | tail -30
+  ↳ - 2026-12-11 22:55 [job 196424] verdict: closed — data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell (+29 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     r=json.loads(line) ⏎     if str(r.get('jobid')) in ('194580','194989','194990','195855'): ⏎         print(r.get('jobid'), r.get('exp'), r.get('launcher'), '| argv:',…
+  ↳ 194580 rebuild scripts/rebuild/pt_stage2.sbatch | argv: ['P'] | slurm: {'partition': 'gpu', 'constraint': 'gpu_a100', 'time': '43:45:00'} | env: {} (+3 lines)
+→ Bash: ls -la expQ/longread/ | head -20 && echo "--- ctl_P_s42 ---" && ls -la expQ/longread/ctl_P_s42/ && echo "--- eval files ---" && ls -la expQ/longread/ctl_P_s42/eval/ 2>/dev/null | head
+  ↳ total 3074 (+36 lines)
+→ Bash: cat -n scripts/longdoc/eval_seq.sbatch
+  ↳ 1	#!/bin/bash (+30 lines)
+→ Bash: cat -n scripts/longdoc/eval_mnt.sbatch
+  ↳ 1	#!/bin/bash (+22 lines)
+→ Bash: cat -n eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+93 lines)
+→ Bash: echo "=== base eval files (mnt512) ===" && ls -la expQ/base_qwen35_4b/eval/ | grep -i mnt512 ; echo "=== all base eval ===" && ls expQ/base_qwen35_4b/eval/ | head -30; echo "=== rebuild ft_P_s42 eval ===" && ls expQ/rebuild/ft_P_s42/eval/ 2…
+  ↳ === base eval files (mnt512) === (+60 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     r=json.loads(line) ⏎     if str(r.get('jobid'))=='195855': ⏎         print(json.dumps(r, indent=1)[:2000]) ⏎ "
+  ↳ { (+47 lines)
+→ Bash: ls -la expQ/longdoc/eval_seq_1958*.out 2>&1 | head; echo "---"; ls -la expQ/longread/eval_seq_1958*.out 2>&1 | head; echo "--- expmon launch help (head) ---"; expmon launch --help 2>&1 | head -40
+  ↳ (eval):1: no matches found: expQ/longdoc/eval_seq_1958*.out (+26 lines)
+→ Bash: grep -vE '^\s*#|^\s*$' .expmon.conf
+  ↳ EXP_ROOT=. (+13 lines)
+→ Bash: sacct -j 194990,195853,195854,195855,196288 -X -o JobID,JobName%20,State,Elapsed,Start,End,NodeList 2>&1 | head -20
+  ↳ JobID                     JobName      State    Elapsed               Start                 End        NodeList  (+6 lines)
+→ Bash: for d in data/firstshot_s2_pdfa data/firstshot_wiki_desc data/firstshot_s2_photos data/firstshot_s2_pages data/firstshot_s2_charts data/nav_pretrain_desc data/firstshot_short_texts_desc data/firstshot_text_ft_4k_teacher data/mm_ft_docpages_…
+  ↳ OK  data/firstshot_s2_pdfa   (+22 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,os ⏎ tot=0 ⏎ for d in ['firstshot_s2_pdfa','firstshot_wiki_desc','firstshot_s2_photos','firstshot_s2_pages','firstshot_s2_charts','nav_pretrain_desc','firstshot_short_texts_desc','firstshot_text_ft_4k_teacher…
+  ↳ firstshot_s2_pdfa                  err FileNotFoundError (+8 lines)
+→ Bash: ls data/firstshot_s2_pdfa/ && echo "---" && cat data/firstshot_s2_pdfa/filter.json 2>/dev/null | head -20
+  ↳ dataset_dict.json (+11 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,os ⏎ tot=0 ⏎ for d in ['firstshot_s2_pdfa','firstshot_wiki_desc','firstshot_s2_photos','firstshot_s2_pages','firstshot_s2_charts','nav_pretrain_desc','firstshot_short_texts_desc','firstshot_text_ft_4k_teacher…
+  ↳ firstshot_s2_pdfa                  0 (+8 lines)
+→ Bash: for d in firstshot_s2_pdfa firstshot_wiki_desc firstshot_s2_photos firstshot_s2_pages firstshot_s2_charts nav_pretrain_desc firstshot_short_texts_desc firstshot_text_ft_4k_teacher; do printf "%-32s " $d; for f in filter.json build.json atta…
+  ↳ firstshot_s2_pdfa                filter.json {'rows_in': 50000, 'dropped': 13, 'rows_out': 49987}  (+7 lines)
+→ Bash: gpucap free a100 2>&1 | tail -20 && echo "=== LAND ===" && gpucap land a100 1 2>&1 | tail -25
+  ↳ NODE        TYPE                    FREE PARTITIONS                 CUDA (+10 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage D_smoke --time 1:30:00 -p gpu -C gpu_a100 --after-commit scripts/firstshot/pt_fs.sbatch 20 2>&1 | tail -25
+  ↳ would submit: sbatch --time 1:30:00 -p gpu -C gpu_a100 --hold scripts/firstshot/pt_fs.sbatch 20 (+3 lines)
+→ Bash: expmon launch --exp firstshot --stage D_smoke --time 1:30:00 -p gpu -C gpu_a100 --after-commit scripts/firstshot/pt_fs.sbatch 20 2>&1 | tail -10
+  ↳ Submitted batch job 196713 (+7 lines)
+→ Bash: expmon note -j 196713 "intent: gate 0(d) feasibility smoke — 20 steps (1,280 rows) of scripts/firstshot/pt_fs.sbatch = arm D's stage-2 recipe on the first-shot data (159,353 rows across 8 sets). Checks: config_check vs expQ/rebuild/P/traini…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: mkdir -p expQ/firstshot/ctl_P_s42 expQ/firstshot/ctl_P_s43 && ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model expQ/firstshot/ctl_P_s42/model && ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model ex…
+  ↳ expQ/firstshot/ctl_P_s42: (+20 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage ctl --env MNT=512 --env PX=1003520 --time 12:00:00 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e /b…
+  ↳ would submit: sbatch --time 12:00:00 -p gpu-be -x homer-[005-009],homer-[011-014],homer-017,homer-019 -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e /beegfs/scratch/user/hdeje (+4 lines)
+→ Bash: for S in 42 43; do expmon launch --exp firstshot --stage ctl --env MNT=512 --env PX=1003520 --time 12:00:00 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.…
+  ↳ Submitted batch job 196714 (+5 lines)
+→ Bash: for J in 196714:42 196715:43; do jid=${J%%:*}; s=${J##*:}; expmon note -j $jid "intent: gate-2 baseline re-read of the control finetune ft_P_s$s (expQ/rebuild/ft_P_s$s/model via symlink expQ/firstshot/ctl_P_s$s/model) with TODAY's code, on …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: head -30 scripts/longdoc/recall_pair.py && echo "...." && grep -n '^import\|^from' scripts/longdoc/recall_pair.py
+  ↳ """Pair two transcription-probe rebuilds per page against one reference (campaign longdoc, arm T). Stdlib only. (+37 lines)
+→ Bash: ls expQ/rebuild/recall/ && echo "=== firstshot recall ===" && ls expQ/firstshot/recall/
+  ↳ cued (+30 lines)
+→ Bash: echo "=== KNOWN-POSITIVE: P - K on held-out dense (bar +8.6 pt ±0.1) ===" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_heldout.json --a expQ/rebuild/recall/k_heldout.json --b expQ/rebuild/recall/p_heldout.json …
+  ↳ === KNOWN-POSITIVE: P - K on held-out dense (bar +8.6 pt ±0.1) === (+4 lines)
+→ Bash: echo "=== SELF-PAIR (must be exactly 0.0) ===" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_heldout.json --a expQ/rebuild/recall/p_heldout.json --b expQ/rebuild/recall/p_heldout.json 2>&1 | tail -4 && echo "===…
+  ↳ === SELF-PAIR (must be exactly 0.0) === (+13 lines)
+→ Bash: cat > docs/firstshot_results.md <<'EOF' ⏎ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) ⏎  ⏎ **What this campaign asks.** Does a page-pretraining run (stage 2) rebuilt on **new kinds of page …
+  ↳ written (+1 lines)
+→ Bash: T=$(date +%H:%M) && sed -i "s/Status 2026-12-11 23:xx:/Status 2026-12-11 $T:/" docs/firstshot_results.md && grep -n "^Status" docs/firstshot_results.md && expmon status 2>&1 | head -12
+  ↳ 18:Status 2026-12-11 23:19: gate 0 (can this run at all) is **read and passed**; arm D (the new stage 2) is at (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat > BLOCKED.md <<'EOF' ⏎ # BLOCKED — campaign firstshot ⏎  ⏎ ## May this campaign regenerate the three recorded "no-compression" baseline files? ⏎  ⏎ **In plain words:** to compa…
+  ↳ written
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat > STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 1 — 2026-12-11 23:09 (first wake after arming). Everything b…
+  ↳ ok
+→ Bash: tail -4 known_issues.md | cut -c1-180 && echo "=== lines: $(wc -l < known_issues.md)"
+  ↳ | the eval health check "no `exceeds` error" greps a result JSON and finds matches (P-ft documents 194990: 3, 2026-12-03) | not an error: 3 mm_docqa questions contain "exceeding be (+4 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | the wake brief says "42 run(s) launched under --exp firstshot of CAMP_MAX_CELLS=35" before this campaign has launched anything (wake 1, 2026-12-11) | the counter counts every run carrying the label, and th…
+  ↳ rows now: 70
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "max cells" 2>&1 | head -12; echo "==="; expmon gripe --open --search "cell count" 2>&1 | head -12; echo "=== output dir ==="; expmon gripe --open --search "output log" 2…
+  ↳ == 19 open report(s) matching 'max cells', every machine, newest first == (+37 lines)
+→ Bash: expmon gripe --same 5480b24b "firstshot wake 1 (ncp/pisco, 2026-12-11): same defect, and here it is the FIRST wake — the brief opened with '42 run(s) launched under --exp firstshot of CAMP_MAX_CELLS=35' before the campaign had launched a si…
+  ↳ logged as a +1 of 5480b24b (entry 4cc78a26) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: expmon note "campaign firstshot GATE 0 (a,b,c) PASS, read at wake 1 (2026-12-11): the 8 first-shot stage-2 sets (159,353 rows) pass the real collator with no row without a target (job 196459); the control model's page word recall on the NEW…
+  ↳ expmon note: 113 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'wake-when job:196713 max 6h\nfull\n' > NEXT && cat NEXT && ls -la /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/ | grep -E 'NEXT|BLOCKED|STATE'
+  ↳ wake-when job:196713 max 6h (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -u hdejean -o "%.8i %.16j %.9T %.10M %.9P %R" | head -12
+  ↳ JOBID             NAME     STATE       TIME PARTITION NODELIST(REASON) (+9 lines)
+All three launches are queued, state is written, and the wake contract is set.
+
+## Done this wake (first wake after arming)
+
+**Gate 0 — feasibility — read and passed.** The eight new training sets (159,353 rows) go through the real collator with no row left without a target (job 196459); the overlap drop list was accepted by the owner (job 196450); and there is room to improve — today's model rebuilds **.629** of a new-type page's words (267 pages, job 196449) against **.777** on the dense PDF pages it trained on, with 4 of 5 types below the .727 bar.
+
+**Reading tools verified at zero GPU cost:** the paired recall reader recovers the recorded known-positive difference **+8.6 pt** [+4.9, +12.7] (68 pages up / 31 down, sign p .0003) to the decimal, and returns **exactly 0.000** when a file is paired with itself.
+
+## Running now
+| job | what | why |
+|---|---|---|
+| 196713 | 20-step plumbing smoke (1,280 rows) of the new stage-2 recipe | closes gate 0(d) and fixes the 40-hour run's wall-time; held until the tick commits `scripts/firstshot/` |
+| 196714 / 196715 | the two control models re-read on documents + photos + text, 512-token answer cap | the recorded control reads predate the 2026-12-11 code merge; the deciding comparison needs one code version on both sides |
+
+## Your action
+**One question in `campaign_firstshot/BLOCKED.md`:** may this campaign keep a copy of, then regenerate, the three recorded no-compression baseline result files? The shared eval script can only write them to one fixed path, so re-reading with today's code overwrites them. Recommendation: keep byte-identical copies in the campaign's own folder first, then regenerate — about 2 GPU-hours, fully reversible. Nothing in the next few days waits on it.
+
+**One thing to know, no action yet:** the law sizes eval cells from 32-token-answer reads (~1 h per model for three sets); at the 512-token cap the same three sets measured 3.3 / 4.5 h. Re-sized, round 1 lands near 97 GPU-hours of the 85 budgeted, and the whole campaign near 151 of 140 if the frozen-compressor part runs in full. The table will come with the checkpoint before that part, so sets can be trimmed rather than the budget surprised.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196713 max 6h", "summary": "First wake of campaign firstshot. Gate 0 (a,b,c) read and PASSED: the 8 first-shot stage-2 sets (159,353 rows) pass the real collator with no target-less row (job 196459); …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.2612 turns=52 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196713 max 6h", "summary": "First wake of campaign firstshot. Gate 0 (a,b,c) read and PASSED: the 8 first-shot stage-2 sets (159,353 rows) pass the …", "launched": ["196713 — D_smoke: 20-step (1,280-row) smoke of scripts/firstshot/pt_fs.sbatch, gate 0(d), -p gpu -C gpu_a100 --time 1:30…", "196714 — ctl: control finetune ft_P_s42 re-read on mm_docqa_1500_1m + mm_naturalqa_1500 + text_mrqa_ood_1500 (CML=4096),…", "196715 — ctl: same re-read for control finetune ft_P_s43"], "verdicts": [{"jobid": "196449", "verdict": "gate 0(c) PASS (already closed by the pisco chat; re-derived from its files this wake)", "note": "pooled page word recall .629 on 267 new-type pages vs the control's .777 on held-out dense PDF pages; scans .761, charts…"}], "blocked": "BLOCKED.md — one question: may the campaign keep a byte-identical copy of, then regenerate, the three recorded no-compre…", "gripes": ["+1 of 5480b24b — the wake brief counted 42 runs of CAMP_MAX_CELLS=35 before this campaign launched anything (all 42 are …", "new gap — expmon launch cannot put a job's log inside the campaign's tree when the launcher is another campaign's frozen…"]}
+== final:
+{"next":"wake-when","wake_when":"job:196713 max 6h","summary":"First wake of campaign firstshot. Gate 0 (a,b,c) read and PASSED: the 8 first-shot stage-2 sets (159,353 rows) pass the real collator with no target-less row (job 196459); the owner-accepted overlap drop list stands (196450); the control model's page word recall on the new page types is pooled .629 on 267 pages vs .777 on the dense PDF pages it trained on, 4 of 5 types below the .727 bar (196449) = room to improve. Re-derived the gate-1 reading controls at 0 GPU-h: known positive +8.6 pt [+4.9,+12.7] sign p .0003 recovered exactly, self-pair +0.000 on both files. Launched gate 0(d), the 20-step stage-2 smoke (196713, held --after-commit since scripts/firstshot/ is untracked), and the two control baseline re-reads with today's code on documents+photos+text at cap 512 (196714 s42, 196715 s43), written into the campaign's own tree via model symlinks so nothing is written in rebuild's or longread's dirs. Wrote docs/firstshot_results.md (gate-0 table filled, gate-1/2 tables in their final shape), rewrote STATE.md, added 4 known_issues rows. No code changed, no guard refusal. Flagged provisionally in STATE.md: the law's eval budget is sized from 32-token reads; at the 512 cap round 1 lands near 97 GPU-h of 85.","launched":["196713 — D_smoke: 20-step (1,280-row) smoke of scripts/firstshot/pt_fs.sbatch, gate 0(d), -p gpu -C gpu_a100 --time 1:30:00, held --after-commit","196714 — ctl: control finetune ft_P_s42 re-read on mm_docqa_1500_1m + mm_naturalqa_1500 + text_mrqa_ood_1500 (CML=4096), MNT=512 PX=1003520, gpu-be, 12:00:00","196715 — ctl: same re-read for control finetune ft_P_s43"],"verdicts":[{"jobid":"196449","verdict":"gate 0(c) PASS (already closed by the pisco chat; re-derived from its files this wake)","note":"pooled page word recall .629 on 267 new-type pages vs the control's .777 on held-out dense PDF pages; scans .761, charts .653, tables .622, app screens .541, web pages .494 — 4 of 5 types below the .727 bar. The law quotes .631 on 261 pages from the job's own summary line; verdict unchanged."}],"blocked":"BLOCKED.md — one question: may the campaign keep a byte-identical copy of, then regenerate, the three recorded no-compression (uncompressed-decoder) baseline result files? eval_mm_4b.sh hard-codes expQ/base_qwen35_4b/eval/ for base mode and the file name carries no job id, so the law-required re-read with today's code would overwrite files cited by campaign longread and docs/firstshot_dataset.md; the script is in the law's never-edit list. Recommendation A: copy to expQ/firstshot/baseline_kept/ first, then regenerate (~2 GPU-h, reversible). Not blocking: the three never-read sets (held-out documents, held-out charts, HotpotQA) need no permission, and gate 2 is days away.","gripes":["+1 of 5480b24b — the wake brief counted 42 runs of CAMP_MAX_CELLS=35 before this campaign launched anything (all 42 are the project chat's pre-arming data builds the law adopts); suggested counting
+== rc=0 secs=797
+== verify: 4/8
+== codereview: none
