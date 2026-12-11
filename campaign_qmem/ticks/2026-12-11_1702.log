@@ -1,0 +1,108 @@
+== campaign qmem wake 2026-12-11_1702  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796976121 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=18.4 idle_h=2.9 min_util=- alert=0 unpushed=1 cron=9 daemon=1 disk_gb=4500 sig=ba6a75f0 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 46547974-5432-4897-bb82-bae168c767e0  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+19 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/46547974-5432-4897-bb82-bae168c767e0/tool-results/b09rscjpr.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-11_1702   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+158 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && ls -la && cat CAMPAIGN.md
+  ↳ <persisted-output> (+36 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/46547974-5432-4897-bb82-bae168c767e0/tool-results/bhtfc0io9.txt
+  ↳ 1	  379 CAMPAIGN.md (+401 lines)
+→ Bash: cat STATE.md && echo ---- && cat DECISIONS.md && echo ---- && cat QUESTION_REVIEW.md && echo ---- && cat REQUEST && cat CODEREVIEW.md
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+163 lines)
+Executing the owner's request: set up the round-2 inference probes D1–D5 (why question slots lose). Reading known issues and existing scripts first.
+→ Bash: grep -n "2026-12-11" known_issues.md | head -40; echo; head -12 known_issues.md
+  ↳ 81:| a compress-query finetune's loss sits far ABOVE the control's on the same rows (smoke 196096: .809 vs .515 at step 10, .724 vs .519 at step 20; full run 196239: last-10 .480 vs .392, held-out .45 (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la scripts/qmem/ expQ/qmem/ && ls expQ/qmem/*/ 2>/dev/null | head -50; git log --oneline -3 -- scripts/qmem campaign_qmem
+  ↳ expQ/qmem/: (+78 lines)
+→ Bash: cat scripts/qmem/eval_qc.sbatch && echo ---- && cat scripts/qmem/probe_question_ae.sbatch && echo ---- && cat scripts/qmem/probe_question_ae.py
+  ↳ #!/bin/bash (+261 lines)
+→ Bash: cat eval_mm_4b.sh | head -120; ls -la expQ/qmem/ft_qc_s42_step100/ expQ/qmem/ft_qc_s42_step100/checkpoint-100 expQ/qmem/ft_qc_s42/checkpoint-400 expQ/qmem/ft_qc_s42/model; ls -la expQ/longread/ctl_P_s42/ | head
+  ↳ #!/bin/bash (+148 lines)
+→ Bash: grep -n "add_argument\|def \|records\.\|rec\[\|\"query_id\"\|gold" scripts/eval_mm_docqa.py | head -120
+  ↳ 4:query, mistral_label, answers, gold_positions, source. (+87 lines)
+→ Bash: sed -n 1,20p scripts/eval_mm_docqa.py && sed -n 236,354p scripts/eval_mm_docqa.py && sed -n 690,800p scripts/eval_mm_docqa.py
+  ↳ """Multimodal document-QA eval: compressed PISCO vs. the uncompressed VLM reading raw pages. (+248 lines)
+Writing the round-2 probe scripts now (question swap, question rebuilt from slots, readback, attention on the gold page). Checking data schema and past launch flags first.
+→ Bash: for d in eval_data/mm_docqa_1500_1m eval_data/text_mrqa_ood_1500; do echo "== $d"; ls $d; du -sh $d; python3 -c " ⏎ import json,sys,glob ⏎ p='$d' ⏎ f=glob.glob(p+'/dataset_info.json')+glob.glob(p+'/train/dataset_info.json') ⏎ print(f); d=js…
+  ↳ == eval_data/mm_docqa_1500_1m (+15 lines)
+→ Bash: sacct -j 196095,196240,196289,196054 -X -o JobID,Elapsed,MaxRSS,NodeList,State -n; grep -a -E "^=== eval_qc set|\[1500/1500\]|\[500/500\]|judge.*(done|wrote|accuracy)" expQ/qmem/eval_qc_196240.out | head -30; grep -a -E "probeR\] (documents…
+  ↳ 196054         01:10:23                  homer-010  COMPLETED  (+30 lines)
+→ Bash: sed -n 60,100p scripts/eval_mm_docqa.py && sed -n 355,377p scripts/eval_mm_docqa.py && grep -n "def query_chunks" -A 22 pisco/mm_collator.py && grep -n "query\b\|\"query\"\|\['query'\]" scripts/judge_mm_docqa.py | head
+  ↳ def _cfg_value(v: str): (+87 lines)
+→ Bash: grep -n "def example_chunks" -A 45 pisco/mm_collator.py | head -70; grep -n "class MMChunkBatch" -A 25 pisco/mm_utils.py | head -40
+  ↳ 624:    def example_chunks(self, docs: List[str], doc_images: List[Any], query: Optional[str]): (+71 lines)
+→ Bash: ls expQ/longread/ctl_P_s42/eval/ expQ/qmem/ft_qc_s42/eval/ expQ/qmem/zs_P_s42/eval/ && python3 - <<'EOF' ⏎ import json,collections ⏎ for f in ["expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json","expQ/longre…
+  ↳ expQ/longread/ctl_P_s42/eval/: (+38 lines)
+→ Bash: grep -n "load_from_disk\|_FT_DEFAULTS\s*=\|DatasetDict\|\.select(" scripts/eval_mm_docqa.py | head; grep -n "user_prompt\|system_prompt" pisco/collator.py | head -5; grep -n "^name = \"datasets\"\|datasets-[0-9]\|/datasets-" pixi.lock | hea…
+  ↳ 47:_FT_DEFAULTS = {k: v.default for k, v in __import__("inspect").signature(FineTuningCollator.__init__).parameters.items() (+55 lines)
+Writing the probe scripts now (build sets + readback, attention probe, loss-location cuts, one launcher).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ import re ⏎ p="scripts/qmem/round2_build.py" ⏎ s=open(p).read() ⏎ rep=[ ⏎ # column helpers ⏎ ('''def row_ids(n, limit):''','''def col(split, name): ⏎     """One column as a plain list (no image decoding; datasets 4 retur…
+  ↳ 17:            recon readbacks of the same rows), each with the plain-text repeat control (health: >= 95% exact). (+1 lines)
+→ Bash: python3 - <<'EOF' ⏎ import sys, random ⏎ sys.argv=["x"] ⏎ sys.path.insert(0,"scripts/qmem") ⏎ import round2_build as B ⏎ # synthetic: 3 sources, 500 rows each, same-doc groups up to 7, a few duplicate questions ⏎ rng=random.Random(1) ⏎ src=…
+  ↳ ok 1500 0 (+3 lines)
+→ Bash: sed -n 636,690p scripts/eval_mm_docqa.py
+  ↳ "--mem_keep_frac / --answer_style expand / --num_samples (those paths build the question raw)") (+54 lines)
+Now the attention probe (D4).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/attn_probe.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/attn_probe.py (file state is current in your context — no need to Read it back)
+→ Bash: ls -la expQ/qmem/zs_P_s42/ expQ/qmem/ft_qc_s42_step100/eval/; readlink -f expQ/qmem/zs_P_s42/model expQ/longread/ctl_P_s42/model; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py…
+  ↳ expQ/qmem/ft_qc_s42_step100/eval/: (+20 lines)
+Now the report script (stdlib only; computes D1, D2, D3, D4, D5 and the learning-curve table from the result files).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_report.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_report.py (file state is current in your context — no need to Read it back)
+→ Bash: timeout 120 python3 scripts/qmem/round2_report.py --json /tmp/qmem_r2_now.json 2>&1 | tail -60
+  ↳ missing: armq/swap/docs (expQ/qmem/ft_qc_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_qmem_swapq_docs.json) (+57 lines)
+→ Bash: expmon launch --help 2>&1 | head -60; sacct -j 196240,196095,196289 -o JobID,MaxRSS,Elapsed -n | grep -v "^ *$" | head
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+28 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ p="scripts/qmem/round2.sbatch"; s=open(p).read() ⏎ a='''    for f in $Q/../eval/mm_docqa_pisco_px1003520_qc_mnt512_qmem_smoke_swapq_docs.json \\ ⏎              $C/../eval/mm_docqa_pisco_px1003520_mnt512_qmem_smoke_swapq_…
+  ↳ OK
+Scripts compile. Dry-running the launch of the three chained cells (smoke → build → read).
+→ Bash: gpucap free 2>&1 | tail -8; expmon launch --dry-run --exp qmem --stage D_smoke --parent 196240 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 1:00:00 --mem 24G --after-commit scripts/qme…
+  ↳ homer-013   A100-SXM4-80GB             7 gpu-be,gpu                 cuda_13.2 (+12 lines)
+→ Bash: expmon note "intent: round 2 inference probes (owner REQUEST 2026-12-11 16:52: do not close; D1-D5 + the three known_issues rows of 2026-12-11; nothing trains). Chain of 3 cells, one launcher scripts/qmem/round2.sbatch: smoke (12 rows/set, …
+  ↳ Exit code 1 (+6 lines)
+→ Bash: expmon note "intent: round 2 inference probes (owner REQUEST 2026-12-11 16:52; nothing trains). One launcher scripts/qmem/round2.sbatch, 3 chained cells: smoke -> build (D1 swapped questions, D2 question rebuilt from rate-8/32 slots, D3 rea…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp qmem --stage D_smoke --parent 196240 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 1:00:00 --mem 24G --after-commit scripts/qmem/round2.sbatch smoke 2>&1 | tail -8
+  ↳ job id:  196361 (+7 lines)
+→ Bash: expmon launch --exp qmem --stage D_build --parent 196361 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 7:00:00 --mem 24G -d afterok:196361 --after-commit scripts/qmem/round2.sbatch buil…
+  ↳ job id:  196362 (+1 lines)
+→ Bash: expmon launch --exp qmem --stage D_read --parent 196362 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 12:00:00 --mem 16G -d afterok:196362 --after-commit scripts/qmem/round2.sbatch read…
+  ↳ job id:  196363 (+8 lines)
+Three cells queued (held until the tick commits the scripts). Now recording: STATE.md, docs, known issues, and removing the answered question.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40; wc -l docs/question_compression.md; grep -n "^#" docs/question_compression.md
+  ↳ **Settled** (+21 lines)
+→ Bash: sed -n 1,20p docs/question_compression.md; sed -n 138,198p docs/question_compression.md
+  ↳ # The question as `<MEM>` slots — campaign qmem (+80 lines)
+→ Bash: python3 - <<'EOF' ⏎ p="docs/question_compression.md"; s=open(p).read() ⏎ old_start=s.index("**Where it stands (2026-12-11 14:40)") ⏎ old_end=s.index("Judge accuracy everywhere") ⏎ new_stand='''**Where it stands (2026-12-11 17:15) — answer s…
+  ↳ 1:# The question as `<MEM>` slots — campaign qmem (+8 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ r=json.load(open("expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json"))["records"] ⏎ for src in ["mrqa_TextbookQA","mrqa_DROP","mrqa_RACE"]: ⏎     xs=[x for x in r …
+  ↳ mrqa_TextbookQA 'anything that has mass and volume' ['matter'] (+14 lines)
+→ Bash: python3 - <<'EOF' ⏎ p="docs/question_compression.md"; s=open(p).read() ⏎ a='''Reading (descriptive): the loss is everywhere, not in one question shape; it is largest where the question carries ⏎ the whole task — DROP (multi-step arithmetic …
+  ↳ ok
+→ Bash: python3 - <<'EOF' ⏎ p="campaign_qmem/known_issues.md"; s=open(p).read() ⏎ anchor="| photo rows under compress_query:" ⏎ row=("| a path written `expQ/qmem/zs_P_s42/model/../eval/…` (round-2 smoke check, caught before launch 2026-12-11) | " ⏎…
+  ↳ 81
+Rewriting STATE.md now, then removing the answered question and the REQUEST file, then posting news to the sibling campaign.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && rm REQUEST BLOCKED.md && ls; cd .. && expmon note -j 196361 "intent: round-2 smoke: every path on 12 rows/set (build, D4 6 rows, 3 judge reads); exit != 0 stops build 196362 and read 19…
+  ↳ campaign.conf (+14 lines)
+→ Bash: printf 'wake-when job:196363 max 14h\nfull\n' > campaign_qmem/NEXT && cat campaign_qmem/NEXT && squeue -u hdejean -o "%.8i %.10T %.20R" | grep -E "19636[123]"
+  ↳ wake-when job:196363 max 14h (+4 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196363 max 14h", "summary": "Executed the owner's REQUEST of 2026-12-11 16:52: the question is not closed. Round 2 inference probes queued; nothing trains. New launcher scripts/qmem/round2.sbatch (wit…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.4738 turns=45 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196363 max 14h", "summary": "Executed the owner's REQUEST of 2026-12-11 16:52: the question is not closed. Round 2 inference probes queued; nothing trains. New launcher scripts/qmem/round2.sbatch (with round2_build.py, attn_probe.py and round2_report.py) runs three chained cells. Smoke 196361 runs every path on 12 rows per set. Build 196362 makes the swapped-question sets (D1) and the questions read back from their slots at 8 and 32 tokens per slot (D2, with rate 32 as the graded known positive). It also runs the readback by arm Q, the control and the start model (D3). Read 196363 runs the attention-on-gold-page probe (D4), 9 judge reads (D1, D2, and the step-400 checkpoint for the learning curve), then the readout. All three are held until the tick commits the scripts. Estimate ≈ 6.7 GPU-h (≈ 25 of 40 after). D5 (where the loss sits) is computed already from existing files and is descriptive. The loss shows up in every cut. It is largest on text questions whose exact words decide the answer (DROP −16.4, TextbookQ…", "launched": ["196361 D_smoke scripts/qmem/round2.sbatch smoke (gpu-be, 1:00, held for commit)", "196362 D_build scripts/qmem/round2.sbatch build (afterok 196361, 7:00)", "196363 D_read scripts/qmem/round2.sbatch read (afterok 196362, 12:00)"], "verdicts": [], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:196363 max 14h","summary":"Executed the owner's REQUEST of 2026-12-11 16:52: the question is not closed. Round 2 inference probes queued; nothing trains. New launcher scripts/qmem/round2.sbatch (with round2_build.py, attn_probe.py and round2_report.py) runs three chained cells. Smoke 196361 runs every path on 12 rows per set. Build 196362 makes the swapped-question sets (D1) and the questions read back from their slots at 8 and 32 tokens per slot (D2, with rate 32 as the graded known positive). It also runs the readback by arm Q, the control and the start model (D3). Read 196363 runs the attention-on-gold-page probe (D4), 9 judge reads (D1, D2, and the step-400 checkpoint for the learning curve), then the readout. All three are held until the tick commits the scripts. Estimate ≈ 6.7 GPU-h (≈ 25 of 40 after). D5 (where the loss sits) is computed already from existing files and is descriptive. The loss shows up in every cut. It is largest on text questions whose exact words decide the answer (DROP −16.4, TextbookQA −12.8) and on 1-slot documents questions (−15.1, n 73). RACE loses nothing (+0.4). The readout script reproduces gate 2 exactly (documents −6.7 [−9.0, −4.5]). REQUEST and the answered BLOCKED.md were deleted. STATE.md and docs/question_compression.md were rewritten, and a known_issues row was added for the symlink path trap.","launched":["196361 D_smoke scripts/qmem/round2.sbatch smoke (gpu-be, 1:00, held for commit)","196362 D_build scripts/qmem/round2.sbatch build (afterok 196361, 7:00)","196363 D_read scripts/qmem/round2.sbatch read (afterok 196362, 12:00)"],"verdicts":[],"gripes":[]}
+== rc=0 secs=752
+== verify: 7/13
+== news n368494 posted for pisco:qmem by its tick: G0 feasibility PASS — job 195934, closed. Identity check PASS — job 195935, closed (100 / 100 identical across commit 251acd8). Unit tests 67 / 67 — job 195861, closed. Trials 195933 / 196053 closed.
+== codereview: 1/1

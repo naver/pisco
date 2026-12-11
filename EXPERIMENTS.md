@@ -2095,3 +2095,6 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-11 17:09 code review of the core path (read-only, 2026-12-11): no critical bug in the campaigns' path; 15 fixes listed for when no campaign runs
   - saw: top 2 verified in the code: resume never reloads a FULL compressor (train.py:48); paired_judge.py pairs without checking judge prompt/model
   - next: apply docs/code_review_2026-12-11.md fixes when longread + qmem are idle
+- 2026-12-11 17:13 intent: round 2 inference probes (owner REQUEST 2026-12-11 16:52; nothing trains). One launcher scripts/qmem/round2.sbatch, 3 chained cells: smoke -> build (D1 swapped questions, D2 question rebuilt from rate-8/32 slots, D3 readback) -> read (D4 attention on gold page + 9 judge reads incl. step-400). Est. 6.7 GPU-h (25 of 40). md5s = gate 2 (09ae66f9/ef3c2b35/02bc8748/2a1cc007/8ca0cd51); --time = est x3, detail in STATE.md
+- 2026-12-11 17:15 [job 196361] intent: round-2 smoke: every path on 12 rows/set (build, D4 6 rows, 3 judge reads); exit != 0 stops build 196362 and read 196363
+- 2026-12-11 17:15 decision: owner REQUEST 2026-12-11 16:52 executed: qmem not closed; Round 2 probes D1-D5 + step-400 + graded D2 (rate 32) + D3 beside control queued as chain 196361 -> 196362 -> 196363; BLOCKED.md (finer rate or close) answered and removed; owner checkpoint after Round 2
