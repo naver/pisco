@@ -1,0 +1,93 @@
+== campaign qmem wake 2026-12-11_2332  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796999522 live=196396:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=20.4 idle_h=0.0 min_util=71 alert=1 unpushed=0 cron=10 daemon=1 disk_gb=4360 sig=c8e9ff33 same=6 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:196396,196494_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 1e4082bc-52ac-4950-b920-1d228049bae3  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+17 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/1e4082bc-52ac-4950-b920-1d228049bae3/tool-results/b5scub75d.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-11_2332   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+144 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && ls -la && echo ---GATE && cat GATE && echo ---REQUEST && cat REQUEST && echo ---ALERT && cat ALERT 2>/dev/null; echo ---NEXT; cat NEXT
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat STATE.md
+  ↳ total 143 (+27 lines)
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+117 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+379 lines)
+→ Bash: date; cd /beegfs/scratch/user/hdejean/pisco; expmon help 2>&1 | grep -i -n gate | head -20; cat campaign_qmem/CODEREVIEW.md; ls campaign_qmem/ticks/ | tail -3
+  ↳ Fri Dec 11 11:33:31 PM KST 2026 (+18 lines)
+Executing the owner's request (clear the stale alert), then checking the identity cell and the running Round 2 reads.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/qmem/id_merge_P_s42/eval/ 2>&1; sacct -j 196494 --format=JobID,State,ExitCode,Elapsed,NodeList -X 2>&1 | tail -2; ls scripts/qmem/
+  ↳ total 55 (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -30 scripts/qmem/identity_read.py | grep -n "import" ; python3 -I scripts/qmem/identity_read.py expQ/qmem/id_merge_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m_lim100.json expQ/long…
+  ↳ 9:import argparse, json, sys (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; rm campaign_qmem/ALERT && echo ALERT-deleted; expmon logs 196396 40 2>&1 | tail -40
+  ↳ ALERT-deleted (+40 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 196396 --format=JobID,State,ExitCode,Elapsed,Start,End,NodeList,Requeue -X 2>&1 | tail -3; squeue -j 196396 2>&1 | tail -2; expmon runs 2>&1 | grep -E "196396|qmem" | head; ls -la expQ/196396/…
+  ↳ sacct: error: Invalid field requested: "Requeue" (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qmem/round2.sbatch
+  ↳ #!/bin/bash (+96 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; L=expQ/qmem/round2_196396.out; grep -a -n -E "=== round2 read|d4.json|restart|^[0-9a-f]{8} |EXIT CODE|exceeds --decoder|Error 802|judge.*(unparse|done)|Traceback" $L | head -60; md5sum eval_mm_4b.sh sc…
+  ↳ 2:node homer-010.kr.europe.naverlabs.com restart 0 (+35 lines)
+Six of the nine Round 2 reads finished before the read job was preempted at 23:32; SLURM requeued it. Checking that the restart will skip the six finished reads.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for d in expQ/qmem/ft_qc_s42/eval expQ/qmem/zs_P_s42/eval expQ/qmem/ft_qc_s42/checkpoint-400/eval; do echo "== $d"; ls $d/.done 2>/dev/null | grep -E "swapq|reconq|mm_docqa_1500_1m" ; ls $d 2>/dev/null…
+  ↳ == expQ/qmem/ft_qc_s42/eval (+46 lines)
+→ Bash: expmon help 2>&1 | sed -n 225,260p; expmon help 2>&1 | grep -n -i "GATE\b\|GATE file\|touch.*GATE" | head
+  ↳ config                    print the resolved config (debug) (+19 lines)
+→ Bash: L=$(dirname $(readlink -f $(which expmon))); grep -n "GATE" $L/campaign.lib.sh 2>/dev/null | head -20
+  ↳ 15:#                     reason: ALERT / GATE / new or STANDING problems / new results / work left while (+19 lines)
+Identity check across the code merge re-run here: PASS (100/100 same answers). Now reading the six finished Round 2 result files while the job waits to restart.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -60 scripts/qmem/round2_report.py; grep -n "^def \|argparse\|add_argument" scripts/qmem/round2_report.py | head -40
+  ↳ """Campaign qmem, round 2 readout (campaign_qmem/CAMPAIGN.md "Round 2"): every probe's number from the result files, (+72 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; time timeout 180 python3 -I scripts/qmem/round2_report.py --build expQ/qmem/round2 --d4 expQ/qmem/round2/d4 --json /tmp/qmem_round2_partial.json 2>&1 | head -120
+  ↳ missing: ctrl/swap/text (expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_qmem_swapq_text.json) (+67 lines)
+Documents results from the six finished reads are in (text reads still pending). Recording them now.
+→ Bash: expmon help 2>&1 | grep -n -A3 "^  probe\|^  verdict\|^  note\|handoff tell" | head -30; squeue -j 196396 -o "%i %T %r %S %l %P" 2>&1
+  ↳ 70:  verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+19 lines)
+→ Bash: python3 -I -c " ⏎ import json; d=json.load(open('/tmp/qmem_round2_partial.json')); ⏎ def walk(x,p=''): ⏎     if isinstance(x,dict): ⏎         for k,v in x.items(): walk(v,p+'.'+k if p else k) ⏎     elif isinstance(x,list): print(p,'[list',l…
+  ↳ d1_ctrl_docs.n = 1500 (+79 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; for f in expQ/qmem/ft_qc_s42/eval/mm_docqa_pisco_px1003520_qc_mnt512_qmem_swapq_docs.json expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_qmem_swapq_docs.json expQ/qmem/zs_P_s42/eval/mm_docqa_p…
+  ↳ mm_docqa_pisco_px1003520_qc_mnt512_qmem_swapq_docs.json n 1500 judged 1500 unparseable 0 qc True judge 0.046 (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I -c ' ⏎ import json,sys ⏎ for f in sys.argv[1:]: ⏎     d=json.load(open(f)); r=d["records"] ⏎     k=[k for k in r[0] if "tok" in k.lower() or "len" in k.lower() or "cap" in k.lower()] ⏎     c…
+  ↳ mm_docqa_pisco_px1003520_qc_mnt512_qmem_swapq_docs.json ['decoder_prompt_tokens'] at_cap 1 (+5 lines)
+Health of all six finished files: PASS (1,500 judged each, 0 unparseable, question-slot flag as launched, 0 over-length prompts, 0 GPU errors). Recording.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco ⏎ expmon verdict 196494 closed "identity PASS across merge 9ac6bf7: control ft_P_s42, question plain, first 100 documents rows, 100/100 same predictions, same <MEM>s, same prompt tokens vs longread cont…
+  ↳ verdict recorded: 196494 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+Now updating the results page `docs/question_compression.md`.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l docs/question_compression.md; grep -n "^#" docs/question_compression.md
+  ↳ 247 docs/question_compression.md (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ 1	# The question as `<MEM>` slots — campaign qmem (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ 185	slots (provisional: readback .988 at rate 8, probe R, whose health check failed on photos), so the loss is in how the decoder uses them, not in what the compressor kept. (+62 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -i 's/reading it while answering → the next round should change the training task\.\*\*/reading it while answering → the next round should change the training task (provisional).**/' docs/question_…
+  ↳ **Where it stands (2026-12-11 23:45) — answer so far: NO at rate 8; Round 2 has read WHY on documents (text pending): (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "preempt\|requeue" campaign_qmem/known_issues.md | cut -c1-250
+  ↳ 15:| gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action | (+4 lines)
+Preemption is already a known benign case. Posting the documents result to the two dependent campaigns, then closing out the owner request and rewriting STATE.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff tell "provisional (qmem Round 2, documents only, text reads pending): the start model's rate-8 question slots keep the question — the control fed the question rebuilt as text from those …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 615): the detail belongs in your STATE.md (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff tell "provisional, qmem Round 2 documents: rate-8 question slots keep the question (control on the rebuilt question -0.5 pt [-1.1,+0.1], n 1500); arm Q's -6.7 pt gap is flat after step 4…
+  ↳ news n56c4a7 posted by pisco:qmem: provisional, qmem Round 2 documents: rate-8 question slots keep the question (control on the rebuilt question -0.5 pt [-1.1,+0.1], n 1500); arm Q's -6.7 pt gap is fl (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+Writing STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; printf 'wake-when job:196396 max 390m\nfull\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT; ls campaign_qmem/ | grep -E "ALERT|REQUEST|BLOCKED" || echo "no ALERT/REQUEST/BLOCKED"
+  ↳ wake-when job:196396 max 390m (+2 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196396 max 390m (full)", "summary": "Owner REQUEST executed: ALERT deleted (its bug was fixed at 17:32 and proven by builds 196394/196395); identity check across merge 9ac6bf7 re-run and PASS (100/100…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2690 turns=38 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196396 max 390m (full)", "summary": "Owner REQUEST executed: ALERT deleted (its bug was fixed at 17:32 and proven by builds 196394/196395); identity check across merge 9ac6bf7 re-run and PASS (100/100 same predictions, slots, prompt tokens; job 196494 verdict closed); REQUEST deleted. Round 2 read job 196396 was preempted on gpu-be at 23:32 after D4 + 6 of 9 reads (all rc 0, health PASS); SLURM requeued it and the restart keeps the finished reads via done markers, leaving 3 control text reads (~1.7 h). Documents results read from the finished files (provisional): D2 — control on the question rebuilt from the start model's rate-8 slots −0.5 pt [−1.1,+0.1] n 1500 (rate-32 known positive −24.0 PASS) → slots keep the question; D1 — swapped question drops control −58.7, arm Q −53.7 (known positive PASS) → question is used; learning curve step 400 −7.1, final−step400 +0.5 [−0.7,+1.6] → flat. Law's reading: loss is in reading the slots → next round changes the training task, not the rate. Recorded as probes on 196396, written in…", "launched": [], "verdicts": [{"jobid": "196494", "verdict": "closed", "note": "identity PASS across merge 9ac6bf7: 100/100 same predictions, <MEM>s, prompt tokens"}], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:196396 max 390m (full)","summary":"Owner REQUEST executed: ALERT deleted (its bug was fixed at 17:32 and proven by builds 196394/196395); identity check across merge 9ac6bf7 re-run and PASS (100/100 same predictions, slots, prompt tokens; job 196494 verdict closed); REQUEST deleted. Round 2 read job 196396 was preempted on gpu-be at 23:32 after D4 + 6 of 9 reads (all rc 0, health PASS); SLURM requeued it and the restart keeps the finished reads via done markers, leaving 3 control text reads (~1.7 h). Documents results read from the finished files (provisional): D2 — control on the question rebuilt from the start model's rate-8 slots −0.5 pt [−1.1,+0.1] n 1500 (rate-32 known positive −24.0 PASS) → slots keep the question; D1 — swapped question drops control −58.7, arm Q −53.7 (known positive PASS) → question is used; learning curve step 400 −7.1, final−step400 +0.5 [−0.7,+1.6] → flat. Law's reading: loss is in reading the slots → next round changes the training task, not the rate. Recorded as probes on 196396, written into docs/question_compression.md, posted to longread/firstshot (news n56c4a7). STATE.md rewritten. No launches. If 196396 still pends past 05:32 the next wake applies the pre-authorised partition move. Owner checkpoint (BLOCKED.md) after the text reads.","launched":[],"verdicts":[{"jobid":"196494","verdict":"closed","note":"identity PASS across merge 9ac6bf7: 100/100 same predictions, <MEM>s, prompt tokens"}],"gripes":[]}
+== rc=0 secs=296
+== verify: 7/21
+== codereview: none
