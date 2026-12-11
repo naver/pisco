@@ -1,0 +1,45 @@
+== verifier 2026-12-12_0010  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/VERIFY_INPUT.md
+== session 74a1d057-869c-494f-9e91-2280f4d1da5d  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign instr (+128 lines)
+→ Glob: {"pattern": "scripts/instr/**"}
+→ Glob: {"pattern": "campaign_instr/**"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/instr"}
+  ↳ scripts/instr/instructions.py (+6 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_instr"}
+  ↳ campaign_instr/ticks/.keep (+14 lines)
+→ Grep: {"pattern": "19675[89]|196760|afterok|hold", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_instr/ticks/2026-12-12_0010.log", "output_mode": "content", "head_limit": 60}
+  ↳ 73:  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 1:00:00 --hold scripts/instr/g0_instr.sbatch expQ/instr/qd_s42/model 5 (+4 lines) (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_instr.sbatch
+  ↳ 1	#!/bin/bash (+51 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/ticks/2026-12-12_0010.log
+  ↳ 60	  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/read_instr.sbatch (file state is current in your context — no need to Read it back) (+39 lines)
+Checking the instr campaign's state claims against the job log and launch scripts; the claims match so far, and one script is left to read.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/instr/read_instr.sbatch
+  ↳ 1	#!/bin/bash (+100 lines)
+→ Grep: {"pattern": "none,query,I0,I1,I2", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_instr/ticks/2026-12-12_0010.log", "output_mode": "content", "-o": true, "head_limit": 10}
+  ↳ No matches found
+→ Grep: {"pattern": "19676[0]|196759|196758", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "head_limit": 10}
+  ↳ 2187:[Omitted long matching line] (+2 lines)
+→ Grep: {"pattern": "196760.{0,300}", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-o": true, "head_limit": 5}
+  ↳ 2189:196760] intent: gate 1 first read, OSCAR model s42 (expQ/qcomp/ft_qd_s42 via expQ/instr/qd_s42/model), documents mm_docqa_1500_1m n 1,500, MNT=512 PX=1003520 TOPK=4, prefixes none,query (eval_mm_
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_check.py
+  ↳ 1	"""Campaign instr, feasibility gate G0 (campaign_instr/CAMPAIGN.md "Decision gates"). Stdlib only (small JSON). (+114 lines)
+→ Grep: {"pattern": "195793.{0,200}", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qcomp/STATE.md", "output_mode": "content", "-o": true, "head_limit": 5}
+  ↳ 12:195793 vs longread 195853 (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/known_issues.md
+  ↳ 1	# Known issues — campaign instr   (symptom → verdict → action; check here BEFORE diagnosing) (+77 lines)
+→ Grep: {"pattern": "b46cb720|ef3c2b35|2a1cc007|5a8bb256", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md", "output_mode": "content", "head_limit": 5}
+  ↳ 66:  b46cb720, `scripts/eval_mm_docqa.py` ef3c2b35, `scripts/judge_mm_docqa.py` 02bc8748, (+1 lines)
+→ Grep: {"pattern": "md5s: eval_mm_4b.{0,400}", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-o": true, "head_limit": 4}
+  ↳ 2178:md5s: eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, paired_judge b1b5135d, model 2a1cc007, mm_collator 5a8bb256; git b06223d. Outputs under expQ/firstshot/ctl_P_s42/eval/, (+5 lines)
+All of the instr campaign's state claims match the job queue, the launch log and the ledger. Writing up the verdicts now.
+→ StructuredOutput: {"claims": [{"claim": "Settled: (none yet — wake 1, 2026-12-12 00:10)", "status": "supported", "reason": "Nothing is claimed as settled. VERIFY_INPUT §4 (verdicts) and §5 (probes) are empty, and all 3 grid cells are PENDING with VERDICT '-'…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.8522 turns=19 is_error=False denials=0
+== declared: {"claims": [{"claim": "Settled: (none yet — wake 1, 2026-12-12 00:10)", "status": "supported", "reason": "Nothing is claimed as settled. VERIFY_INPUT §4 (verdicts) an…"}, {"claim": "G0 feasibility: 5-row plumbing smoke job 196758 (held until …", "status": "supported", "reason": "Tick log 2026-12-12_0010.log:73-77 shows the launches ('--af…"}, {"claim": "Gate 1, first read: OSCAR model seed 42 on documents (n 1,50…", "status": "supported", "reason": "As a launch state. The intent note (EXPERIMENTS.md:2189) and…"}, {"claim": "Next wake (on G0's end): launch the same read on OSCAR seed …", "status": "supported", "reason": "This is a plan, not a result. It matches the law (arms I at …"}, "… +4 more"], "summary": "Nothing is settled yet. The three queued jobs (5-row trial 1…"}
+== final:
+{"claims":[{"claim":"Settled: (none yet — wake 1, 2026-12-12 00:10)","status":"supported","reason":"Nothing is claimed as settled. VERIFY_INPUT §4 (verdicts) and §5 (probes) are empty, and all 3 grid cells are PENDING with VERDICT '-'."},{"claim":"G0 feasibility: 5-row plumbing smoke job 196758 (held until the tick commits `scripts/instr/`), then the 100-row gate job 196759 (afterok 196758).","status":"supported","reason":"Tick log 2026-12-12_0010.log:73-77 shows the launches ('--after-commit' → sbatch '--hold … g0_instr.sbatch … 5' = 196758; '--dependency afterok:196758 … 100' = 196759). squeue has 196758 PENDING (JobHeldUser) and 196759 PENDING (Dependency). The grid shows 196759 with parent 196758. git status still lists scripts/instr/ as untracked, so the hold is real. This is only a launch state: it decides nothing yet, and the 5-row smoke is plumbing by the law."},{"claim":"Gate 1, first read: OSCAR model seed 42 on documents (n 1,500), prefixes none / question / I0 / I1 / I2 in one job, job 196760 (afterok 196759: runs only if G0 passes).","status":"supported","reason":"As a launch state. The intent note (EXPERIMENTS.md:2189) and tick log line 78 give: qd_s42 → expQ/qcomp/ft_qd_s42, mm_docqa_1500_1m, MNT 512, PX 1003520, TOPK 4, prefixes none,query,I0,I1,I2, --dependency afterok:196759. The queue shows 196760 PENDING (Dependency). g0_instr.sbatch:51 exits with g0_check's rc (0 PASS / 3 / 5), so afterok means 'only on a G0 pass'. Caveat for gate 1 later: the `none` anchor is read by eval_mm_4b.sh QD=0, while the I* arms are read by eval_instr.py. G0 (a) proves the two paths identical only on the question path (rowq vs QD=1). G0 (b) compares eval_instr's own none with I1, not eval_mm_4b.sh's none, so the none-path identity is not directly tested."},{"claim":"Next wake (on G0's end): launch the same read on OSCAR seed 43 and on the two ordinary finetunes (arm C).","status":"supported","reason":"This is a plan, not a result. It matches the law (arms I at s42+s43 and C on ft_P_s4{2,3}, after G0 runs alone). NEXT says 'wake-when job:196759' (tick log:96). The model cells qd_s43 / ftP_s42 / ftP_s43 were created as symlinks (tick log:70)."},{"claim":"Shared md5s at launch eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, paired_judge b1b5135d, model 2a1cc007, mm_collator 5a8bb256 — same set as firstshot's gate-2 reads 196714/196715","status":"supported","reason":"The intent notes EXPERIMENTS.md:2187-2188 record exactly these md5s plus the instr files (eval_instr ffecc1f6, instr_collator 5eaace5b, instructions e7d68c79, g0_instr a9defc1d, read_instr 4a5e90e7, g0_check e2cb99e2). firstshot's intents (EXPERIMENTS.md:2178-2179) and campaign_firstshot/STATE.md:66-67 carry the same six shared md5s. The scripts/instr/ files were uncommitted at launch (noted as 'git f7a3779 + uncommitted, held --after-commit'). The next wake must confirm that the committed md5s equal these."},{"claim":"Reading of G0 (b) written in known_issues.md: the 
+== rc=0

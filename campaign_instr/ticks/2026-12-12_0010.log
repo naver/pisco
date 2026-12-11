@@ -1,0 +1,136 @@
+== campaign instr wake 2026-12-12_0010  reasons=first  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797001801 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=inf min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=4348 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/hook.log
+== session 3bae64b9-9532-4c08-b286-e5ae78dc9d9f  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md
+  ↳ # Wake brief — campaign instr — 2026-12-12_0010   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+143 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && ls -la && cat CAMPAIGN.md
+  ↳ <persisted-output> (+25 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN instr — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+171 lines)
+→ Bash: cat STATE.md && echo ---- && cat DECISIONS.md && echo ---- && cat QUESTION.md && echo ---- && cat QUESTION_REVIEW.md && ls ticks && cat campaign.conf | grep -v '^#' | grep -v '^$'
+  ↳ # STATE — campaign instr   (rewritten WHOLESALE by every LLM wake; never append) (+192 lines)
+→ Bash: cat known_issues.md | head -150
+  ↳ <persisted-output> (+17 lines)
+Starting the first wake of campaign instr: reading the law, then writing the feasibility (G0) scripts under `scripts/instr/`.
+→ Bash: sed -n 12,200p known_issues.md | cut -c1-400
+  ↳ | `starved util=NN%` on a run older than 1 h | wrong bs/ga or a data-loading bottleneck — the 15%-for-34-days class | `expmon occupancy`; kill + `expmon optimize` before any relaunch; never "just rela (+64 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls scripts/instr 2>/dev/null; ls scripts/qmem scripts/qcomp; wc -l scripts/eval_mm_docqa.py eval_mm_4b.sh pisco/mm_collator.py; git log --oneline -3; git status --short | head -30
+  ↳ scripts/qcomp: (+60 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 1	"""Multimodal document-QA eval: compressed PISCO vs. the uncompressed VLM reading raw pages. (+803 lines)
+→ Bash: sed -n 540,746p pisco/mm_collator.py
+  ↳ compressor_tokenizer, (+206 lines)
+→ Bash: sed -n 150,290p pisco/mm_utils.py && grep -n "def preprend_query_to_docs" -A 25 pisco/collator.py && grep -n "query_dependent" pisco/collator.py | head -20
+  ↳ self.image_grid_thw.extend(other.image_grid_thw) (+203 lines)
+→ Bash: cat eval_mm_4b.sh && echo ----- && cat scripts/qcomp/eval_q.sbatch
+  ↳ #!/bin/bash (+155 lines)
+Still in the first wake: I've read the law and the shared eval code; now checking the sibling campaign's wrapper pattern before writing the G0 scripts.
+→ Bash: sed -n 1,200p scripts/qmem/identity_read.py
+  ↳ """Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a (+49 lines)
+→ Bash: sed -n 1,60p scripts/paired_judge.py && grep -n "argparse\|add_argument\|summary\[" scripts/judge_mm_docqa.py | head -40
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+67 lines)
+→ Bash: ls -la expQ/qcomp/ft_qd_s42/ expQ/qcomp/ft_qd_s42/eval/ expQ/qcomp/ft_qd_s43/eval/ | head -40; ls -la expQ/qmem/ | head; ls expQ/instr 2>&1 | head
+  ↳ expQ/qcomp/ft_qd_s42/: (+47 lines)
+→ Bash: sed -n 735,790p pisco/collator.py && grep -n "def assert_consistent_n_mems" -A 15 pisco/collator.py | head -20 && grep -n "def clean_text" -A 12 pisco/collator.py pisco/mm_collator.py | head -30 && ls -la expQ/qmem/zs_P_s42 2>/dev/null; ls …
+  ↳ self, (+112 lines)
+→ Bash: grep -rn "011-014" campaign_firstshot/CAMPAIGN.md campaign_qmem/CAMPAIGN.md campaign_longread/CAMPAIGN.md campaign_*/known_issues.md 2>/dev/null | cut -c1-400 | head -8
+  ↳ campaign_instr/known_issues.md:72:| a GPU job RUNNING for many minutes with no progress; its log line 3 says `CUDA initialization: Unexpected error from cudaGetDeviceCount() … Error 802: system not ye (+2 lines)
+→ Bash: sed -n 72p campaign_instr/known_issues.md | cut -c400-1500; grep -n "Error 802\|homer-01" campaign_qmem/STATE.md campaign_firstshot/STATE.md 2>/dev/null | cut -c1-300 | head -6; sinfo -p gpu-be -o "%n %G %C %t" 2>/dev/null | head -30
+  ↳ 3:49 to 2026-12-10 00:57 (homer-011, 012, 013, 014, 017, 019; `scontrol show node <n> \| grep BootTime`) did not bring up the NVSwitch fabric, torch falls back to the CPU; nodes booted 2026-12-07 (hom (+17 lines)
+Writing the G0 scripts next; first a quick check of which nodes are healthy so the evals land on good ones.
+→ Bash: for n in homer-010 homer-012 homer-013 homer-014 homer-016 homer-017 homer-018 homer-019 homer-020; do echo "$n $(scontrol show node $n | grep -o 'BootTime=[^ ]*')"; done; squeue -u hdejean -o "%i %j %N %M" | grep mm_bench | head; ls /beegf…
+  ↳ homer-010 BootTime=2026-12-07T18:18:01 (+19 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/instructions.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/instructions.py (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/instr_collator.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/instr_collator.py (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/eval_instr.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/eval_instr.py (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ import re ⏎ p='scripts/instr/eval_instr.py' ⏎ s=open(p).read() ⏎ old_start=s.index('def prompt_facts(') ⏎ old_end=s.index('def run_prefix(') ⏎ new='''def facts(model, coll, batch, background, query, decoder_max_length): …
+  ↳ compiled
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/instr/eval_instr.py
+  ↳ 60	    return InstrFineTuningCollator( (+109 lines)
+→ Bash: grep -n "summary" scripts/judge_mm_docqa.py | head -20; sed -n 60,140p scripts/paired_judge.py | grep -n "summary\|allow\|refus\|exit" | head
+  ↳ 7:summary, IN PLACE. --prompt rubric (default): the explicit rubric of scripts/judge_prompts.py, the judge replies (+15 lines)
+Writing the G0 checker and the two launchers now (the wrapper eval and the instruction collator are written).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_check.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_check.py (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/read_instr.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/read_instr.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/instr/read_instr.sbatch' ⏎ s=open(p).read() ⏎ s=s.replace('for v in QD QC CML TOPK RAW GOLD CHUNK XD MQ KEEPF CFG STYLE NSAMP RATE MINPX; do', ⏎  'for v in QD QC QCR CML TOPK RAW GOLD CHUNK XD MQ KEEPF KEEPM C…
+  ↳ syntax-ok
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_instr.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/g0_instr.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: bash -n scripts/instr/g0_instr.sbatch && bash -c 'CNT="/x/mm_docqa_instrcount-{prefix}_px_lim5.json"; c() { echo "${CNT/\{prefix\}/$1}"; }; c none; c I1x20' && mkdir -p /tmp/instr_g0test && python3 -I - <<'EOF' ⏎ import json ⏎ def w(name, r…
+  ↳ /x/mm_docqa_instrcount-none_px_lim5.json (+8 lines)
+The G0 checker passes and fails where it should on toy files. Next: create the model symlink cells and dry-run the launches.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: mkdir -p expQ/instr/qd_s42 expQ/instr/qd_s43 expQ/instr/ftP_s42 expQ/instr/ftP_s43 && \ ⏎ ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/qcomp/ft_qd_s42/model expQ/instr/qd_s42/model && \ ⏎ ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/q…
+  ↳ expQ/instr/ftP_s42/: (+41 lines)
+→ Bash: expmon launch --dry-run --exp instr --stage G0_smoke -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:00:00 --env JUDGE=1 --after-commit scripts/instr/g0_instr.sbatch expQ/instr/qd_s42/model 5 2>&1 | tail -…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 1:00:00 --hold scripts/instr/g0_instr.sbatch expQ/instr/qd_s42/model 5 (+4 lines)
+→ Bash: expmon launch --exp instr --stage G0_smoke -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:00:00 --env JUDGE=1 --after-commit scripts/instr/g0_instr.sbatch expQ/instr/qd_s42/model 5 2>&1 | tail -8
+  ↳ job id:  196758 (+7 lines)
+→ Bash: expmon launch --exp instr --stage G0 --parent 196758 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:00:00 --dependency afterok:196758 scripts/instr/g0_instr.sbatch expQ/instr/qd_s42/model 100 2>&1 | grep …
+  ↳ job id:  196759 (+1 lines)
+→ Bash: expmon launch --exp instr --stage I_qd --parent 196759 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 5:00:00 --dependency afterok:196759 scripts/instr/read_instr.sbatch expQ/instr/qd_s42/model documents no…
+  ↳ job id:  196760 (+5 lines)
+Three jobs are queued (smoke → G0 → first gate-1 read, chained). Now recording intent notes, then STATE.md, the results doc and NEXT.
+→ Bash: MD="md5s: eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, paired_judge b1b5135d, model 2a1cc007, mm_collator 5a8bb256, eval_instr ffecc1f6, instr_collator 5eaace5b, instructions e7d68c79, g0_instr a9defc1d, read_instr …
+  ↳ expmon note: 94 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+5 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -30; expmon grid instr 2>&1 | head
+  ↳ **Settled** (+10 lines)
+Now the known-issues row (the G0 (b) reading), the results doc skeleton, and STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && python3 - <<'EOF' ⏎ p='known_issues.md' ⏎ s=open(p).read() ⏎ row=("| G0 (b) asks the decoder prompt with an instruction to be \"byte-equal\" to the `none` prompt, but the prefix counts…
+  ↳ 1
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/instruction_compression.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/docs/instruction_compression.md (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "report leaves" 2>&1 | head -8; expmon gripe --open --search "env label" 2>&1 | head -5
+  ↳ == 26 open report(s) matching 'report leaves', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe --same 98903ef4 "instr wake 1 (2026-12-12): the G0 smoke 196758 shows as 'JUDGE=1 — job 196758' in Open-and-running; its --stage G0_smoke is the name a reader needs — print the stage first, then env" 2>&1 | tail -1; expmon disp…
+  ↳ logged as a +1 of 98903ef4 (entry bc49ce4d) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: printf 'wake-when job:196759 max 12h\nfull\n' > campaign_instr/NEXT && cat campaign_instr/NEXT && git status --short scripts/instr docs/instruction_compression.md campaign_instr | head
+  ↳ wake-when job:196759 max 12h (+7 lines)
+→ Bash: ls -a scripts/instr; git check-ignore -v scripts/instr/__pycache__ 2>&1 | head -2
+  ↳ . (+9 lines)
+I wrote the campaign's first-round code and queued three chained jobs. Nothing has run yet: the first job is held until the tick commits the new code.
+
+## What was done
+- **New code, all in `scripts/instr/`, no shared file edited:**
+  - `instructions.py` holds the three fixed instructions:
+    - I0: a content-free control sentence.
+    - I1: "keep key facts, numbers and names".
+    - I2: "record every number, name and table cell".
+  - `instr_collator.py` puts the fixed instruction in front of every page on the compressor side. The decoder still gets the real question.
+  - `eval_instr.py` wraps the existing eval script and reuses its answer generation and scoring, so the judge and the paired comparison read its files unchanged.
+  - Two launchers: `read_instr.sbatch` runs one model on one set with several prefixes in one job; `g0_instr.sbatch` runs the feasibility check.
+  - `g0_check.py` scores the feasibility check. I tested it only on toy files: it passes the good case and fails a wrong answer and a flat slot count.
+- **Model folders:** links under `expQ/instr/` point to the two question-aware (OSCAR) models and the two ordinary finetunes. Outputs stay inside this campaign's folders.
+- **One reading of the law, noted in `known_issues.md`:** the instruction adds `<MEM>` slots (compressed tokens) by design. So "the decoder prompt is unchanged" is checked with each run of slots collapsed to one; the slot count is measured separately.
+
+## Running now
+| Job | What it is | Runs when |
+|---|---|---|
+| 196758 | 5-row trial of the feasibility check | after the tick commits the code |
+| 196759 | Feasibility check on 100 document questions. Pass means: the new wrapper gives the same answers as the existing eval run with the question (100/100), the decoder prompt is unchanged, and repeating the instruction 20 times grows slots per page by at least 10% | after 196758 succeeds |
+| 196760 | First real read: OSCAR seed 42 on 1,500 document questions, with no prefix, the real question, I0, I1 and I2 | only if 196759 passes |
+
+## Next
+- The next wake fires when the feasibility check ends. If it passed, I launch the same read on OSCAR seed 43 and on the two ordinary finetunes.
+- If the new wrapper's answers differ from the existing eval, the law stops the campaign and asks you.
+- GPU time used so far: 0 of the 15 GPU-hours for round 1; 3 of 25 jobs.
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Wake 1 (first): wrote the round-1 code under scripts/instr/ (instructions.py, instr_collator.py subclassing the finetune collator, eval_instr.py wrapping eval_mm_docqa.py, read_instr.sbatch, g0_instr.sbatch…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.1219 turns=46 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Wake 1 (first): wrote the round-1 code under scripts/instr/ (instructions.py, instr_collator.py subclassing the finetune collator, eval_instr.py wrapping eval_mm_docqa.py, read_instr.sbatch, g0_instr.sbatch, g0_check.py unit-tested on toy JSON: PASS rc0 / (a) FAIL rc3 / flat counter rc5); no shared file edited (shared md5s = firstshot's post-merge set). Created symlinked model cells expQ/instr/{qd_s42,qd_s43,ftP_s42,ftP_s43}/model. Launched a chain: G0 smoke 196758 (5 rows, JUDGE=1, held --after-commit) -> G0 196759 (100 rows, afterok) -> gate-1 read 196760 (OSCAR s42 documents, none/query/I0/I1/I2, afterok G0). Added known_issues row on reading G0 (b) with <MEM> runs collapsed. Wrote docs/instruction_compression.md skeleton and STATE.md. Next wake on G0's end launches s43 and control-model reads.", "launched": ["196758", "196759", "196760"], "verdicts": [], "gripes": ["+1 of 98903ef4: report --section leaves names the G0 smoke by its env 'JUDGE=1' instead of its stage G0_smoke"], "wake_when": "job:196759 max 12h"}
+== final:
+{"next":"wake-when","summary":"Wake 1 (first): wrote the round-1 code under scripts/instr/ (instructions.py, instr_collator.py subclassing the finetune collator, eval_instr.py wrapping eval_mm_docqa.py, read_instr.sbatch, g0_instr.sbatch, g0_check.py unit-tested on toy JSON: PASS rc0 / (a) FAIL rc3 / flat counter rc5); no shared file edited (shared md5s = firstshot's post-merge set). Created symlinked model cells expQ/instr/{qd_s42,qd_s43,ftP_s42,ftP_s43}/model. Launched a chain: G0 smoke 196758 (5 rows, JUDGE=1, held --after-commit) -> G0 196759 (100 rows, afterok) -> gate-1 read 196760 (OSCAR s42 documents, none/query/I0/I1/I2, afterok G0). Added known_issues row on reading G0 (b) with <MEM> runs collapsed. Wrote docs/instruction_compression.md skeleton and STATE.md. Next wake on G0's end launches s43 and control-model reads.","launched":["196758","196759","196760"],"verdicts":[],"gripes":["+1 of 98903ef4: report --section leaves names the G0 smoke by its env 'JUDGE=1' instead of its stage G0_smoke"],"wake_when":"job:196759 max 12h"}
+== rc=0 secs=640
+== verify: 5/8
+== codereview: 0/1

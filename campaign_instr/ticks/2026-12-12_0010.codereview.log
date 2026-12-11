@@ -1,0 +1,27 @@
+== code review 2026-12-12_0010  model=claude-sonnet-5-5  files=6 (the wake's own: 6)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/CODEREVIEW_INPUT.md
+== session 8fa56ee9-f3c5-42f8-85b4-d643e064f94e  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign instr -- 2026-12-12_0010 (+607 lines)
+→ Grep: {"pattern": "def gen_pisco|def make_collator|def example_chunks|def _build_chat_prompt|mems_used|decoder_prompt_tokens|TIMINGS|def score|query_dependent|def clean_text|def assert_consistent_n_mems", "path": "/beegfs/scratch/user/hdejean/pis…
+  ↳ 17:--compressor_max_length, clean_text, the OSCAR query prefix with --query_dependent). A prompt longer than (+23 lines)
+→ Grep: {"pattern": "def example_chunks|def clean_text|query_dependent|def assert_consistent_n_mems|def doc_segments|def __init__", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py", "output_mode": "content"}
+  ↳ 56:    def clean_text(self, text: str) -> str: (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 268	def gen_pisco(model: PISCO, coll: MultimodalFineTuningCollator, row, *, device, decoder_max_length, max_new_tokens, (+74 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 536	    """ (+149 lines)
+→ Grep: {"pattern": "def assert_consistent_n_mems|class MMChunkBatch|input_ids|def preprend_query_to_docs", "path": "/beegfs/scratch/user/hdejean/pisco/pisco", "output_mode": "content", "glob": "{collator.py,collator_utils.py,mm_utils.py}", "head_l…
+  ↳ pisco/mm_utils.py:136:class MMChunkBatch: (+41 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/collator.py
+  ↳ 40	        self.decoder_max_length = decoder_max_length (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py
+  ↳ 134	 (+79 lines)
+→ Grep: {"pattern": "_lim|LIMIT|_qd|SUF|OUT=|\\.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+31 lines)
+→ StructuredOutput: {"summary": "The wake adds a thin wrapper around the document-QA eval that puts a fixed instruction on the compressor side, plus a feasibility check (G0) and two launch scripts. I found no critical bug: the output file names, the record key…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.3628 turns=11 is_error=False denials=0
+== declared: {"summary": "The wake adds a thin wrapper around the document-QA eval that puts a fixed instruction on the compressor side, plus a feasibility check (G0) and two launch scripts. I found no critical bug: the output file names, the record keys and the prompt-consistency checks line up with `eval_mm_4b.sh` and `eval_mm_docqa.py`, so it is safe to run, though I did not confirm the mixed set's code path.", "findings": [{"file": "scripts/instr/read_instr.sbatch", "severity": "suggestion", "line": 46, "problem": "The `mixed` set (slotcheck_docqa_imgtext_500, TOPK=8, CML=2048) is read through `eval_instr.py`, which always calls `E.gen_pisco`. I did not confirm that `eval_mm_4b.sh` also uses `gen_pisco` for this set; `eval_mm_docqa.py` has a separate `gen_pisco_mixed`. If the set needs that function, the `I*` reads would use a different generation path than their `none`/`query` twins, and the paired comparison would be skewed.", "fix": "Before reading the mixed set, check which generator `eval_mm_docqa.py` uses for it and mirror that choice in `eval_instr.py`, or leave `mixed` out of the supported sets."}]}
+== final:
+{"summary":"The wake adds a thin wrapper around the document-QA eval that puts a fixed instruction on the compressor side, plus a feasibility check (G0) and two launch scripts. I found no critical bug: the output file names, the record keys and the prompt-consistency checks line up with `eval_mm_4b.sh` and `eval_mm_docqa.py`, so it is safe to run, though I did not confirm the mixed set's code path.","findings":[{"file":"scripts/instr/read_instr.sbatch","severity":"suggestion","line":46,"problem":"The `mixed` set (slotcheck_docqa_imgtext_500, TOPK=8, CML=2048) is read through `eval_instr.py`, which always calls `E.gen_pisco`. I did not confirm that `eval_mm_4b.sh` also uses `gen_pisco` for this set; `eval_mm_docqa.py` has a separate `gen_pisco_mixed`. If the set needs that function, the `I*` reads would use a different generation path than their `none`/`query` twins, and the paired comparison would be skewed.","fix":"Before reading the mixed set, check which generator `eval_mm_docqa.py` uses for it and mirror that choice in `eval_instr.py`, or leave `mixed` out of the supported sets."}]}
+== rc=0
