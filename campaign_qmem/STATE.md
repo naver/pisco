@@ -1,6 +1,7 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-12 06:32 (the nineteenth; woken because the Round 2 read job 196396 ended).
+Last wake: 2026-12-12 07:02 (the twentieth; woken by a news post from campaign longread — its control documents
+re-read .650 = recorded .650, consistent with ours; nothing to act on). Previous: 06:32, Round 2 closed.
 Question: can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed
 without it) at no loss of judge accuracy, and at what rate?
 
@@ -96,15 +97,21 @@ arm Q's .480". Nothing launches before a REQUEST. ≈ 25.5 of 40 GPU-h spent; 21
 ## Health evidence and edits this wake
 - No ✗ for this campaign. 196396: COMPLETED 0:0, 1:09:20 after its 05:03 restart, homer-010; log health 0 exceeds,
   0 Error 802; `reads_done=9/9`.
-- Verifier (VERIFY.md 06:02): 9 supported, 13 provisional, 0 unsupported. Its TL;DR note (D2 tested the start model's
-  slots, not arm Q's; D3 is the only read of arm Q's own) is now written as a limit in the TL;DR, the doc and BLOCKED.md.
+- Verifier (VERIFY.md 06:44): 8 supported, 14 provisional, 0 unsupported. Its repeated point "196239 missed the loss
+  bar and was not relaunched once as the law requires": the law answers it at CAMPAIGN.md:343-346 (tightened
+  2026-12-11) — the miss stays reported MISSED, never PASS, and any further question-as-slots finetune needs the
+  owner's reading of that bar BEFORE launch; that reading is question 2 of BLOCKED.md. A relaunch of the same recipe
+  would cost ≈ 11 GPU-h to re-test a closed arm and is not pre-authorised while the owner checkpoint is open. Its
+  D1 note (the +4.9 drop difference is partly a floor effect) and D4 note (both arms at ceiling, no swapped-question
+  D4) are limits, already stated as "decides nothing" in the doc; the D5 slot buckets carry CIs in
+  `round2_report.json` (1-slot n 73: −15.1 [−26.0, −6.8]).
 - Edits: `docs/question_compression.md` (intro, Round 2 section complete, rate table rows 2 / 4); `known_issues.md`
   (health row: 9 / 9); BLOCKED.md written (owner checkpoint). No code edited. md5 unchanged since the merge:
   eval_mm_4b.sh b46cb720, eval_mm_docqa.py ef3c2b35, judge_mm_docqa.py 02bc8748, paired_judge.py b1b5135d, model.py
   2a1cc007, mm_collator.py 5a8bb256; ft_qc.sbatch fdd5863d; git 93577c7.
 - News posted to firstshot / instr / longread (`expmon handoff tell`, ne4e83b).
 - GPU-h: 18.4 before Round 2; Round 2 smoke 0.25, build 1.80, reads 3.8 + 1.16, identity 0.08 → ≈ 25.5 of 40. Cells
-  21 of 30. Nothing launched this wake.
+  21 of 30. Nothing launched at 06:32 or 07:02.
 
 ## Blockers / needs the owner
 - BLOCKED.md: which ONE change the next training round tests (recommended: about 6-7 question slots, seed 42, ≈ 15
