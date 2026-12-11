@@ -1,0 +1,107 @@
+== campaign qmem wake 2026-12-11_1732  reasons=alert,problems  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796977921 live=196363:PENDING,196362:PENDING running=0 pending=2 problems=1 problems_other=0 new=0 gpuh24=18.4 idle_h=0.2 min_util=- alert=1 unpushed=0 cron=9 daemon=1 disk_gb=4497 sig=8e379b22 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196363_max_14h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 990b33da-a5ff-49e3-84d3-7fca1f279378  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+17 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/990b33da-a5ff-49e3-84d3-7fca1f279378/tool-results/bkb6iruyn.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-11_1732   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+130 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat CAMPAIGN.md
+  ↳ 379 CAMPAIGN.md (+110 lines)
+  ↳ <persisted-output> (+24 lines)
+→ Bash: grep -n "^## \|^### " CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n 83,117p CAMPAIGN.md && echo ----- && sed -n 235,379p CAMPAIGN.md
+  ↳ ## Round 2 — why the question slots lose (owner 2026-12-11), inference only (+180 lines)
+Fixing the crash that killed the Round 2 smoke cell (a variable named `col` hides a helper function in `round2_build.py`), then I'll relaunch the probe chain.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon logs 196361 60 2>&1 | tail -60; echo ---ERR; expmon logs 196361 60 -e 2>&1 | tail -40
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2_196361.out (last 60) <== (+50 lines)
+→ Bash: cat -n scripts/qmem/round2_build.py
+  ↳ 1	"""Campaign qmem, round 2 (campaign_qmem/CAMPAIGN.md "Round 2", owner 2026-12-11), inference only: builds the probe (+302 lines)
+→ Bash: cat -n scripts/qmem/round2.sbatch; for d in eval_data/mm_docqa_1500_1m eval_data/text_mrqa_ood_1500; do echo "== $d"; ls $d $d/train 2>/dev/null | head; python3 -c "import json,sys; f=json.load(open(sys.argv[1])); print(list(f['features'].k…
+  ↳ 1	#!/bin/bash (+118 lines)
+→ Bash: cat eval_data/mm_docqa_1500_1m/train/state.json; echo; cat eval_data/text_mrqa_ood_1500/train/state.json; echo; python3 -c "import json; f=json.load(open('eval_data/mm_docqa_1500_1m/train/dataset_info.json'))['features']; print(f['doc_image…
+  ↳ <persisted-output> (+70 lines)
+→ Bash: ls -la expQ/qmem/ | sed -n 18,40p; ls -la expQ/qmem/round2_smoke 2>&1; ls -d eval_data/qmem_* 2>&1
+→ Bash: cut -c1-330 campaign_qmem/known_issues.md
+  ↳ Exit code 1 (+12 lines)
+  ↳ # Known issues — campaign qmem   (symptom → verdict → action; check here BEFORE diagnosing) (+84 lines)
+→ Bash: grep -n "def make_collator\|def _pos_kwargs" -A6 scripts/eval_mm_docqa.py | head -30; grep -n "def query_chunks\|def clean_text\|def collate_compressor\|vision_ids" pisco/mm_collator.py pisco/mm_utils.py | head; grep -n "def decoder_eos_ids…
+  ↳ 83:def make_collator(model: PISCO, *, topk: int, compressor_max_length: int, image_compr_rate, query_dependent: bool, chunk_docs: bool = False, (+47 lines)
+Applying the one-line fix (rename the local variable so the helper `col()` still works), then a CPU-free syntax check.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: python3 -m py_compile scripts/qmem/round2_build.py scripts/qmem/attn_probe.py scripts/qmem/round2_report.py && echo compile-ok && python3 - <<'EOF' ⏎ import ast,sys ⏎ for f in ["scripts/qmem/round2_build.py","scripts/qmem/attn_probe.py","sc…
+  ↳ compile-ok (+3 lines)
+→ Bash: wc -l scripts/qmem/attn_probe.py && cat -n scripts/qmem/attn_probe.py
+  ↳ 168 scripts/qmem/attn_probe.py (+168 lines)
+→ Bash: grep -n "^def _reset_rope_deltas\|^def _build_chat_prompt\|^def compress_sliced\|^def mem_attention" scripts/eval_mm_docqa.py; grep -n "def example_chunks\|def query_chunks" -A3 pisco/mm_collator.py | head -12; grep -n "def extend\|is_image…
+  ↳ 73:def _build_chat_prompt(tokenizer, *, background: str, question: str, system: str = None) -> str: (+20 lines)
+→ Bash: grep -n "tokenizer.mem_token_id\|\.mem_token_id =" pisco/model.py | head -5; sed -n 242,262p scripts/eval_mm_docqa.py
+  ↳ 757:        decoder_tokenizer.mem_token_id = decoder_tokenizer.convert_tokens_to_ids( (+25 lines)
+→ Bash: grep -E '"(jobid|job)": ?"?19636[123]' .expmon/runs.jsonl | cut -c1-1500
+  ↳ {"ts": "2026-12-11 17:13", "jobid": "196361", "launcher": "scripts/qmem/round2.sbatch", "argv": ["smoke"], "git": "7ed6ad1+dirty", "outdir": "/beegfs/scratch/user/hdejean/pisco/expQ/196361", "exp": "q (+2 lines)
+Fix applied and checked. Now cancelling the two cells that can never start (their parent failed) and relaunching the smoke → build → read chain.
+→ Bash: for j in 196362 196363; do scontrol show job $j | grep -oE "(Dependency|MinMemoryNode|TimeLimit|Reason)=[^ ]+" | tr '\n' ' '; echo; done; sacct -j 196361 -o JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -n
+  ↳ Reason=DependencyNeverSatisfied Dependency=afterok:196361(failed) TimeLimit=07:00:00 MinMemoryNode=24G  (+3 lines)
+→ Bash: expmon note -j 196361 "result: smoke FAILED exit 4 in 10 s (homer-010): scripts/qmem/round2_build.py:95 'TypeError: pyarrow.lib.ChunkedArray object is not callable' — local var 'col' in page_keys shadowed the col() helper (code review 2026-…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+25 lines)
+→ Bash: expmon verdict 196361 closed "crash, not a result: round2_build.py page_keys shadowed col() (TypeError ChunkedArray not callable) at the first phase, 10 s, nothing written but gold_positions.json; patched, chain relaunched" && expmon verdic…
+  ↳ verdict recorded: 196361 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+7 lines)
+→ Bash: expmon launch --help 2>&1 | grep -iE "after-commit|dependency|--stage|--parent|--mem|--dry" | head -12
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+5 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage D_smoke --parent 196240 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:00:00 --mem 24G --after-commit scripts/qmem/round2.sbatch smoke 2>…
+  ↳ launch: note — same cell as closed run 196361, but round2.sbatch changed since that run's commit: launched as a new cell (+5 lines)
+→ Bash: X='homer-[005-009],homer-[011-014],homer-017,homer-019' && S=$(expmon launch --exp qmem --stage D_smoke --parent 196240 --env MNT=512 --env PX=1003520 -p gpu-be -x "$X" --time 1:00:00 --mem 24G --after-commit scripts/qmem/round2.sbatch smok…
+  ↳ env:     MNT=512 PX=1003520   (recorded in the run row) (+4 lines)
+Smoke resubmitted (job 196394, held until the tick commits the fix). Chaining the build and read cells behind it.
+→ Bash: X='homer-[005-009],homer-[011-014],homer-017,homer-019' && expmon launch --exp qmem --stage D_build --parent 196394 --env MNT=512 --env PX=1003520 -p gpu-be -x "$X" --time 7:00:00 --mem 24G --dependency afterok:196394 --after-commit scripts…
+  ↳ Submitted batch job 196395 (+1 lines)
+→ Bash: X='homer-[005-009],homer-[011-014],homer-017,homer-019' && expmon launch --exp qmem --stage D_read --parent 196395 --env MNT=512 --env PX=1003520 -p gpu-be -x "$X" --time 12:00:00 --mem 16G --dependency afterok:196395 --after-commit scripts…
+  ↳ Submitted batch job 196396 (+4 lines)
+→ Bash: expmon gripe --open --search DependencyNeverSatisfied 2>&1 | head -8; echo ---; expmon gripe --open --search "verdict denominator" 2>&1 | head -6; echo ---; expmon gripe --open --search "no n" 2>&1 | head -6
+  ↳ == 3 open report(s) matching 'dependencyneversatisfied', every machine, newest first == (+20 lines)
+→ Bash: expmon gripe -c defect "regression of b12e7cba: qmem 2026-12-11 17:32 — afterok child 196362 sat PENDING Reason=DependencyNeverSatisfied (parent 196361 FAILED exit 4) and its own child 196363 Dependency, yet 'expmon check' printed both as '…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+Gripes filed. Now recording the relaunch, adding a known-issues row, and rewriting STATE.md.
+→ Bash: expmon note -j 196394 "intent: Round 2 chain relaunched after the round2_build.py fix (law: Patchable, reproduced crash, 2-line patch in scripts/qmem/): smoke 196394 -> build 196395 (afterok) -> read 196396 (afterok), all --after-commit (re…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: tail -3 campaign_qmem/known_issues.md | cut -c1-200 && cat >> campaign_qmem/known_issues.md <<'EOF' ⏎ | a chained smoke FAILS in seconds (round 2 smoke 196361: exit 4 in 10 s, `TypeError: 'pyarrow.lib.ChunkedArray' object is not callable` i…
+  ↳ | a single full-set `eval_mm_4b.sh` cell (no LIMIT) must be launched with arg 4 = DATA, but arg 3 = LIMIT sits in between (step-100 preview 196289, 2026-12-11) | `expmon launch` keeps an empty argumen (+3 lines)
+→ Bash: ls .expmon/campaign/qmem/ 2>/dev/null | head -30; f=$(ls -t .expmon/campaign/qmem/VERIFY.md campaign_qmem/VERIFY.md 2>/dev/null | head -1); echo "== $f"; cat "$f" | cut -c1-900
+  ↳ alert.seen (+51 lines)
+→ Bash: wc -l scripts/qmem/round2_report.py && grep -n "def \|source\|boot\|D5" scripts/qmem/round2_report.py | head -50
+  ↳ 213 scripts/qmem/round2_report.py (+14 lines)
+→ Bash: sed -n 41,104p scripts/qmem/round2_report.py && sed -n 180,213p scripts/qmem/round2_report.py
+  ↳ def load(key): (+97 lines)
+→ Bash: time timeout 90 python3 scripts/qmem/round2_report.py 2>&1 | grep -A40 "## D5" | grep -E "text \| source|docs \| source|text \| answer"
+  ↳ docs | source = infovqa: 0.444 vs 0.522 = -7.8 pt [-11.8, -3.8] n 500 (33/72, p 0.0002) (+13 lines)
+Got the per-source text confidence intervals the verifier asked for. Now updating the results doc's job numbers and rewriting STATE.md.
+→ Bash: grep -n "19636\|DROP\|TextbookQA" docs/question_compression.md | cut -c1-260
+  ↳ 156:Photos: realworldqa −10.6, textvqa −5.0, vizwiz −0.4. Text: DROP −16.4, TextbookQA −12.8, BioASQ −4.0, DuoRC −5.6, (+10 lines)
+→ Bash: sed -n 188,225p docs/question_compression.md
+  ↳ ## Round 2 — why the question slots lose (owner 2026-12-11; inference only, running) (+36 lines)
+→ Bash: timeout 90 python3 scripts/qmem/round2_report.py 2>&1 | grep -E "text \| question slots"
+  ↳ text | question slots = 1: 0.519 vs 0.565 = -4.6 pt [-11.1, +1.9] n 216 (20/30, p 0.2026) (+3 lines)
+Now editing the results doc: new job numbers, the law's known-positive checks stated first, and confidence intervals on the text rows.
+→ Bash: python3 - <<'EOF' ⏎ p="docs/question_compression.md"; s=open(p).read() ⏎ rep=[ ⏎ ("three chained cells: plumbing smoke (job 196361) → build the probe sets (job 196362) → reads (job 196363).", ⏎  "three chained cells: plumbing smoke (job 196…
+  ↳ ok (+6 lines)
+→ Bash: timeout 60 expmon campaign report --section leaves 2>&1 | head -40 | cut -c1-250
+  ↳ **Settled** (+12 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Now writing NEXT: wait for the read cell (the last of the chain); a smoke failure wakes me anyway.
+→ Bash: printf 'wake-when job:196396 max 16h\nfull\n' > campaign_qmem/NEXT && cat campaign_qmem/NEXT && git status --short scripts/qmem docs/question_compression.md campaign_qmem | head
+  ↳ wake-when job:196396 max 16h (+7 lines)
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:196396 max 16h", "summary": "The Round 2 probes (inference tests of why question slots lose accuracy) are queued again. The first run crashed 10 seconds into its smoke test (job 196361, exit 4). Cause…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.4691 turns=44 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:196396 max 16h", "summary": "The Round 2 probes (inference tests of why question slots lose accuracy) are queued again. The first run crashed 10 seconds into its smoke test (job 196361, exit 4). Cause: in scripts/qmem/round2_build.py a local variable named `col` hid the `col()` helper, so the code tried to call a data column and got \"TypeError: 'pyarrow.lib.ChunkedArray' object is not callable\". The code review had flagged th…", "launched": ["196394 D_smoke (round2.sbatch smoke, held for commit)", "196395 D_build (afterok 196394)", "196396 D_read (afterok 196395)"], "verdicts": [{"jobid": "196361", "verdict": "closed", "note": "crash, not a result: round2_build.py shadowed col() -> TypeError; patched, chain relaunched"}, {"jobid": "196362", "verdict": "closed", "note": "never ran: parent failed (DependencyNeverSatisfied); cancelled"}, {"jobid": "196363", "verdict": "closed", "note": "never ran: parent never ran; cancelled"}], "gripes": ["defect: regression of b12e7cba — expmon check prints PENDING OK on a DependencyNeverSatisfied afterok child (196362)", "+1 a8c573b8: dead chain children count toward CAMP_MAX_CELLS", "+1 7a147030: 'no n' warning fires on crash / never-ran verdicts"]}
+== final:
+{"next":"wake-when","wake_when":"job:196396 max 16h","summary":"The Round 2 probes (inference tests of why question slots lose accuracy) are queued again. The first run crashed 10 seconds into its smoke test (job 196361, exit 4). Cause: in scripts/qmem/round2_build.py a local variable named `col` hid the `col()` helper, so the code tried to call a data column and got \"TypeError: 'pyarrow.lib.ChunkedArray' object is not callable\". The code review had flagged this as critical. Fixed by renaming the variable (2 lines). Login-node checks pass: the three Round 2 scripts compile, a scan finds no other hidden helper names, and every helper that attn_probe.py calls exists. The two follow-on cells could never start (196362 stuck on a failed dependency, 196363 behind it), so I killed them with expmon kill. All three got verdict closed, and the crashed smoke folder was renamed VOID_*. I relaunched the chain with the same settings: smoke 196394, then build 196395, then read 196396. It is held until the tick commits the fix. I also fixed what the verifier flagged. The text-by-source rows of the descriptive breakdown (D5) now have 95% CIs; for example DROP −16.4 [−22.8, −10.0] and TextbookQA −12.8 [−18.0, −7.6]. The known-positive checks for D2, D3 and D4 now match the law, with the stricter checks listed as additions. The headline \"No at rate 8\" is now marked provisional. Usage: 18.4 of 40 GPU-h, 20 of 30 cells. Next: when the read cell ends (about 8 h after release), record verdicts, write the checkpoint table, then BLOCKED.md for the owner to pick one next-round change.","launched":["196394 D_smoke (round2.sbatch smoke, held for commit)","196395 D_build (afterok 196394)","196396 D_read (afterok 196395)"],"verdicts":[{"jobid":"196361","verdict":"closed","note":"crash, not a result: round2_build.py shadowed col() -> TypeError; patched, chain relaunched"},{"jobid":"196362","verdict":"closed","note":"never ran: parent failed (DependencyNeverSatisfied); cancelled"},{"jobid":"196363","verdict":"closed","note":"never ran: parent never ran; cancelled"}],"gripes":["defect: regression of b12e7cba — expmon check prints PENDING OK on a DependencyNeverSatisfied afterok child (196362)","+1 a8c573b8: dead chain children count toward CAMP_MAX_CELLS","+1 7a147030: 'no n' warning fires on crash / never-ran verdicts"]}
+== rc=0 secs=370
+== verify: 6/14
+== news n18911b posted for pisco:qmem by its tick: Arm Q seed 43: never trained (law, CAMPAIGN.md 'Arm Q mid-run' Outcome; documents lower bound −9.0 < −4)
+== news ne45c4b posted for pisco:qmem by its tick: Round 2 first chain — jobs 196361 / 196362 / 196363 closed, no result: smoke FAILED exit 4 after 10 s, round2_build.py:95 TypeError (local col shadowed col())
+== codereview: 0/1

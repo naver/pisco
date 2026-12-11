@@ -1,14 +1,11 @@
-# CODE REVIEW — campaign qmem — 2026-12-11_1702   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
+# CODE REVIEW — campaign qmem — 2026-12-11_1732   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file)
 
-Files reviewed (4): scripts/qmem/attn_probe.py, scripts/qmem/round2.sbatch, scripts/qmem/round2_build.py, scripts/qmem/round2_report.py
-Changed during this wake by someone else, reviewed apart: scripts/firstshot/attach.py, scripts/firstshot/check_transcription.sbatch, scripts/firstshot/cpu.sbatch, scripts/firstshot/dryrun.py
+Files reviewed (1): scripts/qmem/round2_build.py
 
-The wake adds the round-2 inference probes: question-swap and rebuilt-question set builders, an attention probe, a launcher and a readout. The build script has a name-shadowing bug that crashes the swap phase on its first call, so the smoke and build runs fail until it is fixed. I found nothing else wrong in the wake's files or in the four other loop's first-shot files.
+The wake renamed a local variable in `page_keys` (`col` to `imgs`). This fixes a bug where the local `col` shadowed the module-level `col()` helper, so the later `col(split, "docs")` call would have crashed. The fix is correct and safe to run.
 
-1 finding(s): 1 critical · 0 suggestion(s)
+1 finding(s): 0 critical · 1 suggestion(s)
 
 | severity | file:line | problem | fix |
 |---|---|---|---|
-| critical | scripts/qmem/round2_build.py:94 | In `page_keys`, `col = split.data.column("doc_images")` makes `col` a local variable holding a pyarrow ChunkedArray, which shadows the module-level helper `col(split, name)`. The next line `docs = col(split, "docs")` then calls the ChunkedArray and raises TypeError ('ChunkedArray' object is not callable). The swap phase calls `page_keys` first, so both the smoke phase (exit 4) and the build phase crash before any set is written, and the dependent read phase never runs. | Rename the local variable (e.g. `imgs = split.data.column("doc_images")`) so `col(split, "docs")` still calls the helper. |
-
-The next wake fixes the critical findings FIRST, or states in STATE.md why one is wrong.
+| suggestion | scripts/qmem/round2_build.py:94 | `page_keys` reads `split.data.column("doc_images")` and indexes it by the row ids in `idx`. This is only correct while `split` has no index mapping (no prior `select` or `filter`). `load_split` returns the raw loaded split, so it holds today. The text set `eval_data/text_mrqa_ood_1500` also needs a `doc_images` column; I could not check that, and a missing column would raise a KeyError in the swap phase. | Keep `page_keys` on unmapped splits only, or read the column with `split["doc_images"]` and skip the text set if it has no such column. |

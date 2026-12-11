@@ -190,16 +190,17 @@ documents; text lost as much as documents.
 
 Every probe reads the arm-Q model (`expQ/qmem/ft_qc_s42/model`, question as slots) and the control (`ft_P_s42`,
 question plain), answer cap 512, documents and text, paired per question. One launcher `scripts/qmem/round2.sbatch`,
-three chained cells: plumbing smoke (job 196361) → build the probe sets (job 196362) → reads (job 196363).
+three chained cells: plumbing smoke (job 196394) → build the probe sets (job 196395) → reads (job 196396). A first
+chain (196361-196363) died in the smoke after 10 s on a bug in `round2_build.py` (fixed 2026-12-11 17:3x); nothing ran.
 
 | probe | question it answers | how | n | known positive (else it decides nothing) | cell |
 |---|---|---|---|---|---|
-| D1 | is the question used at all? | every row's question replaced by another row's of the same source (never one sharing a page), answers unchanged; arm Q with slots, control plain | 1,500 per set | the control drops ≥ 20 pt on documents | 196362 → 196363 |
-| D2 | is the question's information lost at compression? | each question compressed alone at 8 tokens per slot by the start model, read back as text, given to the control as a plain question | 1,500 per set | graded: the same at 32 tokens per slot (readback word recall .74) must drop the control (CI below 0) | 196362 → 196363 |
-| D3 | did the finetune keep the question readable from slots? | readback at rate 8 by arm Q, the control and the start model, on the same 100 questions per set; plain "repeat the question" as health | 100 per set | each model's plain repeat ≥ 95% exact | 196362 |
-| D4 | does the question steer attention to the right page? | attention of the answer-start position on each page's slots (mean over full-attention layers): share on the gold page, and pick@1 (most-attended page is gold) | 1,500 documents | the control's pick@1 beats chance by ≥ 15 pt | 196363 |
-| learning curve | would more of the same training close the gap? | arm Q's step-400 checkpoint read with slots on documents, beside step 100 and the final | 1,500 | — | 196363 |
-| D5 | where does the loss sit? | per-cut paired difference on the gate-2 files (no new cell; gold-page position comes with 196362) | 1,500 | — | done (descriptive) |
+| D1 | is the question used at all? | every row's question replaced by another row's of the same source (never one sharing a page), answers unchanged; arm Q with slots, control plain | 1,500 per set | the control drops ≥ 20 pt on documents | 196395 → 196396 |
+| D2 | is the question's information lost at compression? | each question compressed alone at 8 tokens per slot by the start model, read back as text, given to the control as a plain question | 1,500 per set | law: the control on the true question = its recorded file (.650 documents); added (known_issues): the same at 32 tokens per slot (readback word recall .74) must drop the control (CI below 0) | 196395 → 196396 |
+| D3 | did the finetune keep the question readable from slots? | readback at rate 8 by arm Q, the control and the start model, on the same 100 questions per set; plain "repeat the question" as health | 100 per set | law: the start model's recorded .988 word recall (probe R, documents, rate 8) reproduced in the same job; added: each model's plain repeat ≥ 95% exact | 196395 |
+| D4 | does the question steer attention to the right page? | attention of the answer-start position on each page's slots (mean over full-attention layers): share on the gold page, and pick@1 (most-attended page is gold) | 1,500 documents | law: the control's pick@1 ≥ .40 (chance 25% with 4 pages + 15 pt); also read against per-row chance (gold pages / pages) | 196396 |
+| learning curve | would more of the same training close the gap? | arm Q's step-400 checkpoint read with slots on documents, beside step 100 and the final | 1,500 | — | 196396 |
+| D5 | where does the loss sit? | per-cut paired difference on the gate-2 files (no new cell; gold-page position comes with 196395) | 1,500 | — | done (descriptive) |
 
 How each outcome points (written in the law before the cells): D2 ≈ control → the slots hold the question, the loss is in
 READING them → change the training task; D2 near arm Q → information is lost at compression → change the compressor side
@@ -207,15 +208,15 @@ READING them → change the training task; D2 near arm Q → information is lost
 use the question slots to find the page.
 
 **D5 — where the loss sits** (arm Q with slots − control plain; descriptive, a cut made after the result, decides
-nothing; `scripts/qmem/round2_report.py` on job 196240's files):
+nothing; `scripts/qmem/round2_report.py` on job 196240's files, 95% bootstrap CI over questions, 2,000 resamples):
 
 | set | cut | bucket (n) | arm Q ↑ | control ↑ | difference (95% CI) |
 |---|---|---|---|---|---|
 | documents | question slots | 1 (73) / 2 (764) / 3 (432) / 4+ (231) | .644 / .630 / .553 / .468 | .795 / .673 / .634 / .558 | −15.1 [−26.0, −6.8] / −4.3 [−7.6, −1.2] / −8.1 [−12.5, −3.5] / −9.1 [−15.2, −3.5] |
 | documents | answer type | number (723) / words (774) | .533 / .629 | .588 / .707 | −5.5 [−8.9, −2.2] / −7.8 [−10.9, −4.5] |
 | documents | source | infovqa / mpdocvqa / slidevqa (500 each) | .444 / .664 / .642 | .522 / .710 / .718 | −7.8 [−11.8, −3.8] / −4.6 [−8.6, −0.6] / −7.6 [−11.6, −4.0] |
-| text | source | DROP / TextbookQA / DuoRC / BioASQ / RelationExtraction / RACE (250 each) | .452 / .716 / .524 / .844 / .812 / .556 | .616 / .844 / .580 / .884 / .832 / .552 | −16.4 / −12.8 / −5.6 / −4.0 / −2.0 / +0.4 |
-| text | question slots | 1 (216) / 2 (1,047) / 3 (196) / 4+ (41) | .519 / .669 / .668 / .805 | .565 / .735 / .760 / .878 | −4.6 / −6.7 / −9.2 / −7.3 |
+| text | source | DROP / TextbookQA / DuoRC / BioASQ / RelationExtraction / RACE (250 each) | .452 / .716 / .524 / .844 / .812 / .556 | .616 / .844 / .580 / .884 / .832 / .552 | −16.4 [−22.8, −10.0] / −12.8 [−18.0, −7.6] / −5.6 [−12.0, +0.8] / −4.0 [−7.6, −0.4] / −2.0 [−6.4, +2.8] / +0.4 [−5.2, +6.4] |
+| text | question slots | 1 (216) / 2 (1,047) / 3 (196) / 4+ (41) | .519 / .669 / .668 / .805 | .565 / .735 / .760 / .878 | −4.6 [−11.1, +1.9] / −6.7 [−9.5, −3.9] / −9.2 [−14.8, −3.1] / −7.3 [−17.1, +2.4] |
 
 Reading (descriptive): the loss is everywhere, not in one question shape. On text it is largest where the exact
 words of the question decide the answer: DROP (comparisons between named people, "who had more punt return yards,

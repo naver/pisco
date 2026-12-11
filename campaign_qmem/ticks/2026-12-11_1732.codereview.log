@@ -1,0 +1,17 @@
+== code review 2026-12-11_1732  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+== session a54db92b-e482-417c-a056-65665a2b8ef6  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qmem -- 2026-12-11_1732 (+27 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py
+  ↳ 1	"""Campaign qmem, round 2 (campaign_qmem/CAMPAIGN.md "Round 2", owner 2026-12-11), inference only: builds the probe (+149 lines)
+→ Grep: {"pattern": "page_keys|row_ids|split\\.select|\\.data\\b", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py", "output_mode": "content"}
+  ↳ 73:def row_ids(n, limit): (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/round2_build.py
+  ↳ 150	    phases = set(a.phases.split(",")) (+29 lines)
+→ StructuredOutput: {"summary": "The wake renamed a local variable in `page_keys` (`col` to `imgs`). This fixes a bug where the local `col` shadowed the module-level `col()` helper, so the later `col(split, \"docs\")` call would have crashed. The fix is correc…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1236 turns=6 is_error=False denials=0
+== declared: {"summary": "The wake renamed a local variable in `page_keys` (`col` to `imgs`). This fixes a bug where the local `col` shadowed the module-level `col()` helper, so the later `col(split, \"docs\")` call would have crashed. The fix is correct and safe to run.", "findings": [{"file": "scripts/qmem/round2_build.py", "line": 94, "severity": "suggestion", "problem": "`page_keys` reads `split.data.column(\"doc_images\")` and indexes it by the row ids in `idx`. This is only correct while `split` has no index mapping (no prior `select` or `filter`). `load_split` returns the raw loaded split, so it holds today. The text set `eval_data/text_mrqa_ood_1500` also needs a `doc_images` column; I could not check that, and a missing column would raise a KeyError in the swap phase.", "fix": "Keep `page_keys` on unmapped splits only, or read the column with `split[\"doc_images\"]` and skip the text set if it has no such column."}]}
+== final:
+{"summary":"The wake renamed a local variable in `page_keys` (`col` to `imgs`). This fixes a bug where the local `col` shadowed the module-level `col()` helper, so the later `col(split, \"docs\")` call would have crashed. The fix is correct and safe to run.","findings":[{"file":"scripts/qmem/round2_build.py","line":94,"severity":"suggestion","problem":"`page_keys` reads `split.data.column(\"doc_images\")` and indexes it by the row ids in `idx`. This is only correct while `split` has no index mapping (no prior `select` or `filter`). `load_split` returns the raw loaded split, so it holds today. The text set `eval_data/text_mrqa_ood_1500` also needs a `doc_images` column; I could not check that, and a missing column would raise a KeyError in the swap phase.","fix":"Keep `page_keys` on unmapped splits only, or read the column with `split[\"doc_images\"]` and skip the text set if it has no such column."}]}
+== rc=0

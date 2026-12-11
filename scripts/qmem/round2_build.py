@@ -91,12 +91,12 @@ def save_set(split, idx, queries, dest):
 
 def page_keys(split, idx):
     """Per row: the set of md5s of its pages (image bytes, or non-empty document text)."""
-    col = split.data.column("doc_images")   # list<struct<bytes, path>>, never decoded
+    imgs = split.data.column("doc_images")   # list<struct<bytes, path>>, never decoded
     docs = col(split, "docs")
     keys = []
     for i in idx:
         ks = set()
-        for im in (col[i].as_py() or []):
+        for im in (imgs[i].as_py() or []):
             if im and im.get("bytes"):
                 ks.add("img:" + hashlib.md5(im["bytes"]).hexdigest())
         for d in docs[i] or []:
