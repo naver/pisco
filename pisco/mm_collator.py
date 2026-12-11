@@ -258,12 +258,15 @@ class MultimodalPretrainingCollator(_VisionSafeText, PretrainingCollator):
             start = int(np.random.randint(1, len(text_ids) - cap + 1))     # a full window fits
             window = text_ids[start : start + cap]
             c = self.ae_window_cue
+            # A cut between token ids can split a multi-byte character: drop the U+FFFD that decoding leaves at the
+            # window's and the cue's edges (code review 2026-12-11; the default path below is unchanged).
+            dec = lambda ids: self.compressor_tokenizer.decode(ids).strip("\ufffd")  # noqa: E731
             decoder_text = (
                 self.decoder_tokenizer.ae_token
-                + self.compressor_tokenizer.decode(window[:c])
+                + dec(window[:c])
                 + self.decoder_tokenizer.mem_token * chunks.total_mems
                 + self.decoder_tokenizer.bos_token
-                + self.compressor_tokenizer.decode(window[c:])
+                + dec(window[c:])
                 + self.decoder_tokenizer.eos_token
             )
             self._last_ae_window = start
@@ -690,6 +693,16 @@ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator):
                 teacher_texts.append(t_prompt)
 
         compressor_inputs = collate_compressor(batches, self, self.vision_ids)
+
+        # A prompt over decoder_max_length is right-trimmed below: its answer (at the end) would be clipped with no
+        # error whenever every <MEM> survives. The eval raises on such a prompt; training does too (code review
+        # 2026-12-11, finding 4; longread's long rows peak at 5,134 of 6,144 tokens, audit 195788).
+        if self.decoder_max_length is not None:
+            lens = [len(x) for x in self.decoder_tokenizer(decoder_texts, add_special_tokens=False)["input_ids"]]
+            over = [(i, n) for i, n in enumerate(lens) if n > self.decoder_max_length]
+            if over:
+                raise ValueError(f"{len(over)} decoder prompt(s) over decoder_max_length={self.decoder_max_length} "
+                                 f"(row, tokens) {over[:3]}: raise decoder_max_length, or lower topk_docs / the image rate")
 
         decoder_inputs = self.decoder_tokenizer(
             decoder_texts,

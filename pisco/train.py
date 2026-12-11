@@ -44,8 +44,11 @@ class PISCOTrainer(Trainer):
             m = self.accelerator.unwrap_model(m, keep_torch_compile=False)
         if not os.path.exists(os.path.join(resume_from_checkpoint, "connector.pt")):
             raise ValueError(f"Can't find a PISCO checkpoint (connector.pt) at {resume_from_checkpoint}")
+        # compressor=True: load_trainable_state picks LoRA (compressor_state.pt) or FULL (HF weights under compressor/).
+        # It used to pass bool(lora_compressor), so a requeued full-compressor run silently restarted the compressor
+        # from base weights (code review 2026-12-11, finding 1).
         load_trainable_state(m, resume_from_checkpoint,
-                             decoder=not m.config.freeze_decoder, compressor=bool(m.config.lora_compressor))
+                             decoder=not m.config.freeze_decoder, compressor=True)
 
     # Connector learning rate (archq2, 2026-10-29). At the finetune rate (2e-5) the connector moves by <1% and a
     # connector change tested in a finetune is a null test (ledger 2026-10-29). `connector_lr` (Hydra top-level key,
@@ -113,6 +116,9 @@ def compute_metrics(eval_pred, model):
     Computes the evaluation metrics
     """
     preds, labels = eval_pred
+    # Causal LM: the argmax at position t predicts token t+1, so compare preds[:, :-1] with labels[:, 1:]
+    # (they were compared unshifted before: code review 2026-12-11, finding 5).
+    preds, labels = preds[:, :-1].copy(), labels[:, 1:].copy()
 
     original_model = model.module if hasattr(model, "module") else model
     ignore_positions = labels == -100

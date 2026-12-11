@@ -33,7 +33,7 @@ mkdir -p "$RUN_DIR/eval"
 SUF=""; RATEARG=""; [[ -n "$RATE" ]] && { SUF="_r${RATE}"; RATEARG="--image_compr_rate $RATE"; }
 [[ "$TOPK" != "4" ]] && SUF="${SUF}_k${TOPK}"
 [[ "$PX" != "451584" ]] && SUF="${SUF}_px${PX}"
-MINPXARG=""; [[ -n "$MINPX" ]] && MINPXARG="--image_min_pixels $MINPX"
+MINPXARG=""; [[ -n "$MINPX" ]] && { MINPXARG="--image_min_pixels $MINPX"; SUF="${SUF}_minpx${MINPX}"; }   # own file name (code review 2026-12-11: two MINPX runs overwrote each other)
 RAWARG=""; [[ -n "${RAW:-}" ]] && { RAWARG="--raw_policy $RAW"; DML=${DML:-6144}; SUF="${SUF}_raw${RAW}"; }   # env RAW=gold|route1|route2|all: pages fed raw (selective expansion)
 DMLARG=""; [[ -n "${DML:-}" ]] && DMLARG="--decoder_max_length $DML"   # env DML: decoder prompt limit (default 2048)
 RANKARG=""; [[ -n "${RANK:-}" ]] && { RANKARG="--rank_scores $RANK"; SUF="${SUF}_rk$(basename $RANK .json)"; }   # env RANK=<json {query_id: [score per page]}>: external retriever (RAW=rank1|rank2, KEEPK)
@@ -55,7 +55,7 @@ STYLEARG=""; MNT=${MNT:-32}; [[ "$MNT" =~ ^[1-9][0-9]*$ ]] || { echo "eval_mm_4b
 MNTF=""; [[ "$MNT" != "32" ]] && { MNTF=" max_new_tokens=$MNT"; SUF="${SUF}_mnt${MNT}"; }   # env MNT=N: answer cap in tokens. 32 (default) cuts the uncompressed decoder's sentences (hand-off 8d45d0); another cap = its own file name, never a cap-32 result overwritten (same names as scripts/longdoc/eval_mnt.sbatch)
 [[ "${STYLE:-brief}" == "expand" ]] && { [[ -n "$MNTF" ]] && { echo "eval_mm_4b: STYLE=expand sets its own cap (256); unset MNT"; exit 2; }; STYLEARG="--answer_style expand"; MNT=256; SUF="${SUF}_expand"; }   # env STYLE=expand: evidence, then answer
 MERGEARG=""; [[ "${MERGE:-0}" == "1" ]] && { MERGEARG="--merge_lora"; SUF="${SUF}_merged"; }   # fold LoRA (inference speed)
-CFGARG=""; [[ -n "${CFG:-}" ]] && { for kv in $CFG; do CFGARG="$CFGARG --config_override $kv"; done; SUF="${SUF}_cfg"; }   # env CFG="mem_position_stride=8 compressor_extra_layers=[18]": PISCOConfig fields the ckpt lacks (shake-outs). Own suffix: on 2026-10-29 a 4-row CFG shake-out without one overwrote 174908's 1500-Q result files
+CFGARG=""; [[ -n "${CFG:-}" ]] && { for kv in $CFG; do CFGARG="$CFGARG --config_override $kv"; done; SUF="${SUF}_cfg$(printf '%s' "$CFG" | md5sum | cut -c1-6)"; }   # env CFG="mem_position_stride=8 compressor_extra_layers=[18]": PISCOConfig fields the ckpt lacks (shake-outs). Own suffix (+ a hash of CFG since 2026-12-11, so two CFG shake-outs never share a file): on 2026-10-29 a 4-row CFG shake-out without one overwrote 174908's 1500-Q result files
 NSAMP=${NSAMP:-0}   # env: G sampled answers/question + greedy confidence (mmrl headroom probe); judge scores them too
 SAMPARG=""; JSAMP=""; [[ "$NSAMP" != "0" ]] && { SAMPARG="--num_samples $NSAMP --temperature ${TEMP:-1.0} --top_p ${TOPP:-0.95}"; JSAMP="--samples"; SUF="${SUF}_s${NSAMP}"; }
 CKNAME=$(basename "$CKPT"); [[ "$CKNAME" != "model" ]] && SUF="${SUF}_${CKNAME}"   # intermediate checkpoint previews
@@ -88,7 +88,7 @@ if [[ $RC -eq 0 && "${JUDGE:-1}" == "1" ]]; then
   elif pixi run python -u scripts/judge_mm_docqa.py "$OUTJ" $JSAMP --prompt ${JPROMPT:-rubric} --judge_model ${JMODEL:-Qwen/Qwen3-8B}; then
     [[ -n "$MARK" ]] && touch "$MARK.judge"
   else
-    echo "!! judge failed (eval json kept)"
+    echo "!! judge failed (eval json kept, no judge field): exit 4"; RC=4   # was exit 0 (code review 2026-12-11)
   fi
 fi
 echo "=== EXIT CODE $RC ==="; exit $RC

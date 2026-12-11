@@ -80,9 +80,10 @@ def parse_verdict(reply, kind):
                 return (int(tok) - 1) / 4.0
         return None
     if kind == "rubric":
+        # The rubric asks for a JSON verdict; a reply without one is unparseable, never guessed from a stray "yes"
+        # (code review 2026-12-11; ~12,000 recorded rubric replies all matched, so no recorded verdict changes).
         m = re.search(r'"verdict"\s*:\s*"(yes|no)"', t)
-        if m:
-            return 1 if m.group(1) == "yes" else 0
+        return (1 if m.group(1) == "yes" else 0) if m else None
     if "yes" in t:
         return 1          # the project rule: any "yes" counts
     if "no" in t:
