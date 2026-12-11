@@ -190,8 +190,9 @@ documents; text lost as much as documents.
 
 Every probe reads the arm-Q model (`expQ/qmem/ft_qc_s42/model`, question as slots) and the control (`ft_P_s42`,
 question plain), answer cap 512, documents and text, paired per question. One launcher `scripts/qmem/round2.sbatch`,
-three chained cells: plumbing smoke (job 196394) → build the probe sets (job 196395) → reads (job 196396). A first
-chain (196361-196363) died in the smoke after 10 s on a bug in `round2_build.py` (fixed 2026-12-11 17:3x); nothing ran.
+three chained cells: plumbing smoke (job 196394, PASS) → build the probe sets (job 196395, done) → reads (job 196396,
+running). A first chain (196361-196363) died in the smoke after 10 s on a bug in `round2_build.py` (fixed 2026-12-11
+17:3x); nothing ran.
 
 | probe | question it answers | how | n | known positive (else it decides nothing) | cell |
 |---|---|---|---|---|---|
@@ -206,6 +207,19 @@ How each outcome points (written in the law before the cells): D2 ≈ control �
 READING them → change the training task; D2 near arm Q → information is lost at compression → change the compressor side
 (rate 4, or question-like short texts in stage 2). A small D1 drop or a lower D4 pick@1 for arm Q → the decoder does not
 use the question slots to find the page.
+
+The 9 eval reads of job 196396 started after the merge of the code-review fixes (commit 9ac6bf7, 2026-12-11 19:53;
+`eval_mm_4b.sh` and `pisco/mm_collator.py` changed, the eval path by test only in error handling). They pair with the
+older files (control, arm Q's gate-2 reads) only after one identity cell passes: job 196494, the control on 100
+documents rows on the new code, predictions 100 / 100 identical to its recorded file.
+
+**Results in so far** (provisional until the reads end and `round2_report.py` runs):
+
+| probe | number | n (job) | what it says |
+|---|---|---|---|
+| D4 | pick@1 (most-attended page is gold) ↑: control .987 vs arm Q .985 = −0.2 pt [−0.8, +0.4] (9 / 12 discordant, p .66); gold-page attention share ↑ .779 vs .780. Known positive PASS: .987 vs chance .26, gold pages spread over positions 0-3 (357 / 395 / 412 / 411), so not a position artefact | 1,500 documents (196396) | the question slots steer attention to the right page as well as the plain question: the loss is NOT in finding the page. Arm Q puts less attention on the question (.108 vs .147) and more on the document slots (.485 vs .432) |
+| D3 | readback at 8 tokens per slot, exact copy ↑ / word recall ↑. Documents: start model .87 / .990 (probe R .988: known positive reproduced), control .77 / .981, arm Q .21 / .911. Text: start .83 / .979, control .70 / .972, arm Q .44 / .946. Plain "repeat the question" ≥ .99 exact for every model | 100 per set (196395) | arm Q's finetune made its own question slots much harder to copy back than the control's (documents exact .21 vs .77); no CI yet |
+| D2 inputs | questions rebuilt as text from the start model's slots, exact copy ↑ / word recall ↑: documents rate 8 .872 / .988, rate 32 .211 / .672; text rate 8 .870 / .982, rate 32 .358 / .785; 0 empty | 1,500 per set (196395) | the graded known positive has room: at rate 32 79% of documents questions come back altered |
 
 **D5 — where the loss sits** (arm Q with slots − control plain; descriptive, a cut made after the result, decides
 nothing; `scripts/qmem/round2_report.py` on job 196240's files, 95% bootstrap CI over questions, 2,000 resamples):

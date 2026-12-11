@@ -1,0 +1,78 @@
+== campaign qmem wake 2026-12-11_2032  reasons=law  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1796988721 live=196396:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=20.8 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=9 daemon=1 disk_gb=4457 sig=c8e9ff33 same=0 behind=0 upstream=4 upfiles=13 upmine=1 upsib=1 uplaw=1 push_rc=0 next=wake-when_job:196396_max_16h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session baeac8c6-9992-4e5b-be4e-d1bc7079a943  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ # Wake brief — campaign qmem — 2026-12-11_2032   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+135 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md && git log --oneline -8 -- . && git diff HEAD~5 --stat -- . | tail -5
+  ↳ 379 CAMPAIGN.md (+136 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && git show c73383e -- campaign_qmem/ | head -60; cat campaign_qmem/known_issues.md | tail -20
+  ↳ commit c73383e123a95cf1bed5d581f86183eaf8e5058d (+42 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+379 lines)
+→ Bash: ls scripts/qmem/ && wc -l scripts/qmem/round2.sbatch && sed -n 1,200p scripts/qmem/round2.sbatch
+  ↳ attn_probe.py (+109 lines)
+Checking whether the Round 2 read job ran on the pre- or post-merge eval code.
+→ Bash: L=expQ/qmem/round2_196396.out; head -30 $L; echo ...; grep -a -n "=== round2\|EXIT\|wrote\|d4\|Traceback\|Error" $L | head -40; date; ls -la --time-style=full-iso eval_mm_4b.sh pisco/mm_collator.py scripts/paired_judge.py | cut -c40-
+  ↳ FACTORS kind=probe arm=round2 phase=read mnt=512 px=1003520 model=ft_qc_s42+ft_P_s42 (+74 lines)
+→ Bash: git diff 9ac6bf7^1 9ac6bf7 --stat && git diff 9ac6bf7^1 9ac6bf7 -- pisco/mm_collator.py eval_mm_4b.sh scripts/eval_mm_docqa.py | head -150
+  ↳ docs/code_review_2026-12-11.md    |  56 +++++------ (+80 lines)
+→ Bash: sed -n 1,40p scripts/qmem/identity_read.py; grep -n "195935" EXPERIMENTS.md | head; grep '"195935"' .expmon/runs.jsonl | head -2; ls -la expQ/qmem/ | head -40
+  ↳ """Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a (+75 lines)
+→ Bash: grep -n "MARK\|LIMIT\|OUTJ=\|RUN_DIR=\|CKPT=" eval_mm_4b.sh | head -30; ls -la expQ/qmem/zs_P_s42/ expQ/qmem/zs_P_s42/eval/ | head -30
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+35 lines)
+→ Bash: grep -n "paired_judge\|import" scripts/qmem/round2_report.py | head -20; git diff 9ac6bf7^1 9ac6bf7 -- scripts/paired_judge.py | head -70; ls -la expQ/longread/ctl_P_s42/eval/ | grep mnt512 | head
+  ↳ 14:import argparse, json, math, os, random, re (+64 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py | cut -c1-8,33- ; git rev-parse --short HEAD; gpucap free 2>&1 | head -20
+  ↳ b46cb720  eval_mm_4b.sh (+17 lines)
+Launching the one post-merge identity check (100 document questions, control model) the merge rule requires before Round 2 results can be paired with older files.
+→ Bash: mkdir -p expQ/qmem/id_merge_P_s42 && ln -s /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model expQ/qmem/id_merge_P_s42/model && ls -la expQ/qmem/id_merge_P_s42/ && expmon launch --exp qmem --stage identity2 --parent 196396 --env…
+  ↳ total 1 (+8 lines)
+→ Bash: expmon note "intent: identity cell across merge 9ac6bf7 (known_issues row of 19:59, owner 'merge'): Round 2 read 196396's 9 eval_mm_4b.sh reads all start after 19:53 (D4 ended 20:20), so they run eval_mm_4b.sh b46cb720 / mm_collator.py 5a8b…
+  ↳ expmon note: 119 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+6 lines)
+→ Bash: ls expQ/qmem/round2/ expQ/qmem/round2/d4 && python3 -c " ⏎ import json,collections ⏎ g=json.load(open('expQ/qmem/round2/gold_positions.json')) ⏎ print(type(g), len(g)) ⏎ items=list(g.items())[:3] if isinstance(g,dict) else g[:3] ⏎ print(ite…
+  ↳ <persisted-output> (+15 lines)
+→ Bash: python3 -c " ⏎ import json,collections ⏎ g=json.load(open('expQ/qmem/round2/gold_positions.json'))['docs'] ⏎ c=collections.Counter(); n1=0 ⏎ for k,v in g.items(): ⏎     for p in v: c[p]+=1 ⏎     n1+= (0 in v) ⏎ print('rows',len(g),'gold pos…
+  ↳ rows 1500 gold pos counts [(0, 357), (1, 395), (2, 412), (3, 411), (4, 56)] rows with gold at pos0 357 (+1 lines)
+→ Bash: expmon probe 196396 d4_n=1500 d4_ctrl_pick1=0.9873 d4_armq_pick1=0.9853 d4_diff_pick1=-0.002 d4_diff_pick1_lo=-0.008 d4_diff_pick1_hi=0.004 d4_pick1_mcn=9/12 d4_pick1_p=0.66 d4_ctrl_gold_share=0.779 d4_armq_gold_share=0.780 d4_diff_gold_sha…
+  ↳ probe recorded: 196396 (d4_n=1500 d4_ctrl_pick1=0.9873 d4_armq_pick1=0.9853 d4_diff_pick1=-0.002 d4_diff_pick1_lo=-0.008 d4_diff_pick1_hi=0.004 d4_pick1_mcn=9/12 d4_pick1_p=0.66 d4_ctrl_gold_share=0.7 (+1 lines)
+→ Bash: for j in 196394 196395; do echo "== $j"; grep -a "EXIT CODE\|smoke file OK\|exceeds:\|Error 802:\|=== round2 read rc\|RESULT" expQ/qmem/round2_$j.out | cut -c1-300 | tail -14; sacct -j $j -X -n -o JobID,State,ExitCode,Elapsed,NodeList,MaxRS…
+  ↳ == 196394 (+21 lines)
+Recording verdicts for the finished smoke and build cells, then rewriting STATE.
+→ Bash: expmon verdict 196394 closed "plumbing PASS, decides nothing: Round 2 smoke COMPLETED 0:0 15:04 homer-010; build 12 rows per set, D4 6 rows, 3 smoke reads 12/12 judged, compress_query as launched (True/False/False), 0 exceeds, 0 Error 802" …
+  ↳ verdict recorded: 196394 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: grep -n "Round 2\|D4\|D3\|D2\|D1\|196394\|196395\|196396" docs/question_compression.md | head -40; wc -l docs/question_compression.md
+  ↳ 17:training task? The model?" Round 2 (below) runs inference-only probes to find where the 7 pt go; the owner then picks (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ 185	slots (provisional: readback .988 at rate 8, probe R, whose health check failed on photos), so the loss is in how the decoder uses them, not in what the compressor kept. (+47 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Bash: squeue -j 196494,196396 -o "%i %T %M %N %r" ; expmon gripe --open --search md5 changed 2>&1 | head -10; expmon gripe --open --search "mid-run" 2>&1 | head -10
+  ↳ JOBID STATE TIME NODELIST REASON (+12 lines)
+→ Bash: expmon gripe --same 4f3a3b49 "qmem too: Round 2 read 196396 started 19:45 and printed the PRE-merge md5s in its header (09ae66f9 / 8ca0cd51), but all 9 of its eval_mm_4b.sh reads started after 19:53 and ran the merged files (b46cb720 / 5a8b…
+  ↳ logged as a +1 of 4f3a3b49 (entry 7cc2551d) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+Adding the new symptom row to known_issues, then rewriting STATE.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && python3 - <<'EOF' ⏎ p='known_issues.md' ⏎ s=open(p).read() ⏎ anchor='| round 2, D2 (question rebuilt from rate-8 slots' ⏎ row=("| a long multi-read job's log header prints the shared-fi…
+  ↳ 84
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff tell "qmem Round 2 D4 (provisional): question-as-slots model finds the answer page as well as the plain-question control, pick@1 .985 vs .987 = -0.2 pt [-0.8,+0.4], n 1,500 documents; …
+  ↳ the other campaigns of pisco read it in their next brief; it wakes only those the owner linked (CAMP_RELATED_WAKE) (+12 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon display --exp qmem 2>&1 | tail -2; printf 'wake-when job:196396,196494 max 8h\nfull\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT; expmon note "did: qmem wake 20:32 (law edit: merge 9ac6bf7 changed eval md5s under Round 2): launche…
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs) (+3 lines)
+→ Bash: expmon gripe --open --search display rows 2>&1 | head -6
+  ↳ == 15 open report(s) matching 'display rows', every machine, newest first == (+5 lines)
+→ Bash: grep -c "<tr" display_qmem.html; expmon gripe --same be8057a1 "qmem 2026-12-11 20:4x: same '0 table rows … from 0 runs' message; HTML has $(grep -c '<tr' display_qmem.html) <tr> rows" 2>&1 | tail -1
+  ↳ 22 (+1 lines)
+Wrapping up: state, notes and the wait condition are written.
+→ StructuredOutput: {"next": "wake-when", "summary": "The Round 2 probes are about half done. The attention probe D4 is in (provisional): the model that gets the question as slots finds the answer page as well as the control that gets it as plain text (pick@1,…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2166 turns=32 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "The Round 2 probes are about half done. The attention probe D4 is in (provisional): the model that gets the question as slots finds the answer page as well as the control that gets it as plain text (pick@1, i.e. how often the most-attended page is the right one: .985 vs .987 = −0.2 pt [−0.8, +0.4], n 1,500 documents). So the −6.7 pt documents loss does not come from finding the page. The readback …", "launched": ["196494 identity check across merge 9ac6bf7: control ft_P_s42, question plain, 100 documents rows, MNT=512 PX=1003520 JUDGE=0, fresh dir expQ/qmem/id_merge_P_s42"], "verdicts": [{"jobid": "196394", "verdict": "closed", "note": "Round 2 smoke: plumbing PASS, decides nothing"}, {"jobid": "196395", "verdict": "closed", "note": "Round 2 build done: swapped sets + questions rebuilt at rates 8 and 32; D3 readback n 100 per set"}], "gripes": ["+1 4f3a3b49: merge changed md5s under running Round 2 job; its log header shows the pre-merge md5s", "+1 5cb246fa: 'woken because: law' does not name the changed file", "+1 be8057a1: display says 0 table rows although the HTML has 22"], "wake_when": "job:196396,196494 max 8h (full)"}
+== final:
+{"next":"wake-when","summary":"The Round 2 probes are about half done. The attention probe D4 is in (provisional): the model that gets the question as slots finds the answer page as well as the control that gets it as plain text (pick@1, i.e. how often the most-attended page is the right one: .985 vs .987 = −0.2 pt [−0.8, +0.4], n 1,500 documents). So the −6.7 pt documents loss does not come from finding the page. The readback probe D3 (provisional, n 100 per set, no CI yet): this model's own question slots copy back much worse than the control's (exact copy .21 vs .77). The smoke passed and the build of the probe sets finished; both got closed verdicts. Code-review fixes were merged at 19:53, while the reads job was running. All 9 of its judge reads started after that, so they ran the changed eval files, while the files they will be compared with ran the old ones. As the known-issues entry the owner's chat added at the merge requires, this wake launched one identity check: the control model on 100 document questions with the new code, which must give the same answers on all 100. It writes to a fresh folder so the earlier identity file is not overwritten. The earlier critical code-review alert was already fixed, and the smoke and the full build confirm it. Also done: the results doc and STATE updated, one known-issues entry added, the result posted to the longread campaign, 3 existing complaints about expmon gained a +1. Budget: about 24.6 of 40 GPU-hours, 21 of 30 cells.","launched":["196494 identity check across merge 9ac6bf7: control ft_P_s42, question plain, 100 documents rows, MNT=512 PX=1003520 JUDGE=0, fresh dir expQ/qmem/id_merge_P_s42"],"verdicts":[{"jobid":"196394","verdict":"closed","note":"Round 2 smoke: plumbing PASS, decides nothing"},{"jobid":"196395","verdict":"closed","note":"Round 2 build done: swapped sets + questions rebuilt at rates 8 and 32; D3 readback n 100 per set"}],"gripes":["+1 4f3a3b49: merge changed md5s under running Round 2 job; its log header shows the pre-merge md5s","+1 5cb246fa: 'woken because: law' does not name the changed file","+1 be8057a1: display says 0 table rows although the HTML has 22"],"wake_when":"job:196396,196494 max 8h (full)"}
+== rc=0 secs=346
+== verify: 9/21
+== codereview: none
