@@ -2106,3 +2106,16 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-11 17:35 [job 196362] verdict: closed — never ran: afterok parent 196361 failed (DependencyNeverSatisfied); cancelled, relaunched in the new chain
 - 2026-12-11 17:35 [job 196363] verdict: closed — never ran: parent 196362 never ran; cancelled, relaunched in the new chain
 - 2026-12-11 17:36 [job 196394] intent: Round 2 chain relaunched after the round2_build.py fix (law: Patchable, reproduced crash, 2-line patch in scripts/qmem/): smoke 196394 -> build 196395 (afterok) -> read 196396 (afterok), all --after-commit (released when the tick commits the fix). Same recipe as 196361-196363: --env MNT=512 PX=1003520, -p gpu-be -x homer-[005-009],[011-014],017,019, --time 1:00/7:00/12:00 (estimate x3: smoke ~20 min, build 7,200 readbacks x 1.1 s = 2.3 h from probe R 196095, read 3.9 h from 196240), --mem 24G/24G/16G (MaxRSS 6.3 G x1.5 + set writes). Crashed smoke dir renamed expQ/qmem/VOID_round2_smoke_196361. Cells 20 of 30; GPU-h 18.4 of 40 before (+~6.7 if all run).
+- 2026-12-11 17:54 [job 196364] verdict: closed — test-side bug (duplicate kwarg in my test); rerun 196366 passed 78/78
+- 2026-12-11 18:07 did: documented the first-shot dataset (docs/firstshot_dataset.md), rewrote HANDOFF.md (2026-12-11), pointer in CLAUDE.md
+  - saw: built: data/firstshot_pages 24,864 images, data/firstshot_short_texts_desc 10,000; teacher transcription word recall .939 on 200 PDF pages (jobs 196338/196356); overlap hash v2 full run 196335: control 295/300, false matches concentrate on a few sparse eval pages
+  - next: attach teacher text; overlap v3 with pixel confirmation; collator dry run; campaign plan to the owner
+- 2026-12-11 18:42 [job 196365] verdict: closed — script bug: dataset is a DatasetDict (train split); fixed, relaunched
+- 2026-12-11 18:57 [job 196455] verdict: closed — prompt-length audit PASS: 28,000 finetune rows, max 658 / 1,024 tokens (605 with compress_query), 0 over; torch_call ran on 50 real rows per set
+- 2026-12-11 18:57 [job 196366] verdict: closed — codefix unit tests 78/78 pass (67 existing + 11 new), branch code imported
+- 2026-12-11 18:57 codefix branch codefix-2026-12-11 ready (1d52e3d): 9 review findings fixed, 5 kept by decision, 1 at merge; 78/78 tests, prompt audit 0 of 28,000 rows over 1,024
+  - next: merge into arc when no campaign has cells running or queued; then an identity cell before pairing across the merge
+- 2026-12-11 19:59 [job 196488] verdict: closed — merged tree 9ac6bf7: 78/78 CPU tests pass (1 skipped: stdout identity, run on the branch in 196366)
+- 2026-12-11 19:59 merged codefix into arc (9ac6bf7, owner 'merge'): 9 review fixes live; md5 of eval_mm_4b.sh / mm_collator.py / paired_judge.py changed
+  - saw: 78/78 tests on the merged tree (196488); launchers same command (stub)
+  - next: longread + qmem: one identity cell (100 rows, identical predictions) before pairing across 9ac6bf7 (known_issues)
