@@ -1,16 +1,18 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-11 04:02 (the eighth; woken because the step-100 documents preview, job 196289, ended). Question:
-can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed without
-it) at no loss of judge accuracy, and at what question rate?
+Last wake: 2026-12-11 10:02 (the ninth; woken by news from campaign longread — its arm C answer-cap-512 controls,
+already the yardstick here; nothing in this campaign changes). Question: can the question itself reach the decoder as
+`<MEM>` slots (compressed on its own; documents still compressed without it) at no loss of judge accuracy, and at
+what question rate?
 
 ## TL;DR — where this leaves the question
-The seed-42 finetune with the question as slots (rate 8 tokens per slot) is a third through (142 of 437 steps ≈
-9,100 of 28,000 rows at 04:01, 0 NaN, ≈ 98 s per step, ends ≈ 12:05); its six reads (job 196240) follow
+The seed-42 finetune with the question as slots (rate 8 tokens per slot) is four fifths through (361 of 437 steps ≈
+23,100 of 28,000 rows at 10:02, 0 NaN, ≈ 98 s per step, ends ≈ 12:10); its six reads (job 196240) follow
 automatically, ≈ 14:30. The step-100 preview (decides nothing) shows the decoder learning to read the question from
-slots — documents .538, +8.3 pt over the untrained zero-shot read — but still 11.2 pt under the finished control, and
-the train-loss gap to the control has stayed flat at ≈ .10-.11 since 6,400 rows. Seed 43 waits for seed 42's gate-2
-read (owner, 2026-12-11 03:32).
+slots — documents .538, +8.3 pt over the untrained zero-shot read — but 11.2 pt under the finished control.
+provisional: the held-out loss gap to the control narrows with training (.148 / .099 / .062 at steps 100 / 200 / 300;
+one seed, 64 held-out rows), while the train-loss gap on the same rows moves little (.108 → .095). Seed 43 waits for
+seed 42's gate-2 read (owner, 2026-12-11 03:32).
 
 **Settled**
 - Arm U (unit tests): 67/67 CPU tests pass on the `compress_query` code, commit 251acd8 — job 195861, closed; again
@@ -54,21 +56,20 @@ read (owner, 2026-12-11 03:32).
   (Outcome line).
 
 **Open, and running**
-- Arm Q seed 42 finetune — job 196239, RUNNING since 00:07 on homer-009 (A100), 142 of 437 steps at 04:01 (9,088
-  rows, 0.32 epoch), 0 NaN, 0 Error 802, ≈ 98 s/step.
-  provisional: mid-run probe at step 100 (6,400 rows) — held-out .513 vs control .365 = +.148, law bar < .137 MISSED
-  by .011 (one seed, 64 held-out rows, not matched row by row; the control's own seed spread at step 100 is .365 vs
-  .415).
-  provisional: train-loss gap to the control on the same rows, steps 100 / 110 / 120 / 130 / 140 = .104 / .113 / .102
-  / .104 / .113 (QC .486 vs control .373 at step 140; probe on 196239 @8960): flat since 6,400 rows, after falling
-  .306 → .138 → .104 over steps 10 / 50 / 100.
+- Arm Q seed 42 finetune — job 196239, RUNNING since 00:07 on homer-009 (A100), 361 of 437 steps at 10:02 (23,100
+  rows, 0.83 epoch), 0 NaN, 0 Error 802, ≈ 98 s/step; checkpoints 200 and 300 on disk.
+  provisional: held-out loss vs control ft_P_s42 at the same step (64 rows, one seed, not matched row by row): step
+  100 .513 vs .365 = +.148 (law mid-run bar < .137 MISSED by .011; control seed spread at step 100 .365 vs .415),
+  step 200 .459 vs .360 = +.099, step 300 .436 vs .374 = +.062 (probe on 196239 @23104).
+  provisional: train-loss gap to the control on the same rows, mean of the 10-step logs: steps 100-140 .108, 150-250
+  .108, 260-360 .095 (QC .493 vs control .398 over steps 270-360), after falling .306 → .138 over steps 10 / 50.
 - Arm Q seed 42 reads (6 sets) — job 196240, PENDING on `afterok:196239`.
 - Arm Q seed 43 — not launched; by the owner's answer, decided at the seed-42 gate-2 wake (rule in "Open arms").
 
 ## Owned jobs (jobid | arm | state | rows | eta | note)
 | job | arm | state | rows | eta | note |
 |---|---|---|---|---|---|
-| 196239 | Q seed 42 finetune, `scripts/qmem/ft_qc.sbatch 42` → `expQ/qmem/ft_qc_s42/` | RUNNING homer-009 | ≈ 9,100 of 28,000 (142 / 437 steps, 0.32 epoch) at 04:01 | ≈ 12:05 (295 steps × 98 s) | log `expQ/qmem/ft_qc_196239.out`; checkpoint-100 copied to `expQ/qmem/ft_qc_s42_step100/checkpoint-100`; `--time 14:40:00` covers it |
+| 196239 | Q seed 42 finetune, `scripts/qmem/ft_qc.sbatch 42` → `expQ/qmem/ft_qc_s42/` | RUNNING homer-009 | ≈ 23,100 of 28,000 (361 / 437 steps, 0.83 epoch) at 10:02 | ≈ 12:10 (76 steps × 98 s) | log `expQ/qmem/ft_qc_196239.out`; checkpoint-100 copied to `expQ/qmem/ft_qc_s42_step100/checkpoint-100`; `--time 14:40:00` covers it |
 | 196240 | Q seed 42 reads, `scripts/qmem/eval_qc.sbatch expQ/qmem/ft_qc_s42/model Q`, MNT=512 PX=1003520 | PENDING afterok | 6 sets (documents / photos / text / mixed QC=1; documents / text QC=0) | ≈ 2:20 after 196239 (≈ 14:30) | `-p gpu-be`, exclude homer-[005-009],[011-014],017,019, `--time 7:00:00`, `--mem 16G` |
 The 12 earlier cells (195860, 195861, 195933, 195934, 195935, 196053-196055, 196094-196096, 196289) all ended with a
 verdict.
@@ -85,18 +86,13 @@ verdict.
 | Q2 second rate | second owner checkpoint, outside the budget | only after gate 2; rate 4 adds nothing in readback, rate 16 loses 13% of words |
 
 ## Health evidence this wake
-- 196289: `sacct` COMPLETED 0:0, 30:03, homer-010, MaxRSS 6.0 GB; log ends `=== EXIT CODE 0 ===`; 0 `exceeds`, 0
-  Error 802 in the log; judge .5380, unparseable 0. Paired with `scripts/paired_judge.py` (stdlib, login node).
-- 196239 at 04:01: 142 / 437 steps, 0 lines matching `nan` (case-insensitive), 0 Error 802; grad norm .27 / .29 at
-  steps 130 / 140; lr 1.44e-5 (the control's linear decay).
-- No code touched this wake; edits only to `campaign_qmem/STATE.md` and `docs/question_compression.md`.
-- Verifier (03:38): 14/18 supported, 4 provisional (probe R, gate 1, mid-run probe, curve table) — all kept
-  `provisional:` above; no unsupported claim. It reported 196289 finished (judge .538) — recorded this wake.
-- CODEREVIEW.md (19:02, ft_qc.sbatch): 0 findings.
-- `expmon display --exp qmem` prints "0 table rows … 0 runs" but the page has 15 rows incl. 196289 (+1 to gripe
-  be8057a1).
-- Cells used: 14 of 30 (the preview counted). GPU-h used ≈ 3.9 (before training) + seed 42 ≈ 4.0 so far + preview 0.5
-  ≈ 8.4 of 40.
+- 196239 at 10:02: 361 / 437 steps, 0 lines matching `nan` (case-insensitive), 0 Error 802 in
+  `expQ/qmem/ft_qc_196239.out`; lr 3.76e-6 (the control's linear decay); held-out evals at steps 200 / 300 logged.
+- Gaps recomputed this wake from the log and `expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json`.
+- Verifier (04:07): every number matched; it asked that the TL;DR mark the train-loss "flat" claim provisional —
+  done above.
+- No code touched this wake; edits only to `campaign_qmem/STATE.md`.
+- Cells used: 14 of 30. GPU-h used ≈ 3.9 (before training) + seed 42 ≈ 10.0 so far + preview 0.5 ≈ 14.4 of 40.
 
 ## Blockers / needs the owner
 (none)
