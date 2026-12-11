@@ -1,7 +1,6 @@
-# Campaign report — longread (2026-12-11 20:26)
+# Campaign report — longread (2026-12-12 06:54)
 Successor of campaign 'longdoc' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/REPORT.md). Open at hand-off: nothing — the previous campaign settled every arm. **Question (owner 2026-12-09, QUESTION.md, "both as recommended"), two parts, in this order:** (1) **Answer cap.** The shared eval cuts every answer at 32 tokens, which cuts the uncompressed decoder's sentences (LongDocURL judge .340 at cap 32 → .717 at cap 256, jobs 191634 → 191669). Re-measure the yardstick at cap 512 for the uncompressed decoder and for the models this campaign compares, on the house sets and on the long-document sets it gates on, before any training arm is judged. Old cap-32 numbers stay as recorded; nothing is overwritten.
-window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 rc≠0) · 43.9 GPU-h over 30 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
-⚠ The campaign idled 11.4 h of its 49.5 h window (23%) — with work outstanding, that is the main operational fact.
+window 2026-12-09 → 2026-12-12 (until 2027-03-09) · 121 ticks · 16 wakes (5 rc≠0) · 51.1 GPU-h over 30 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
 
 ## Where this leaves the question
 **Settled**
@@ -14,10 +13,10 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 
 - … 14 more
 
 **Open, and running**
-- ft_long.sbatch — job 196320 RUNNING 4:51:01
+- ft_long.sbatch — job 196320 RUNNING 15:18:51
 - MNT=512 PX=1003520 — job 196321 PENDING 0:00
-- MNT=512 PX=1003520 — job 196322 RUNNING 4:51:01
-- MNT=512 PX=1003520 — job 196490 RUNNING 1:13
+- MNT=512 PX=1003520 — job 196322 PENDING 0:00
+- MNT=512 PX=1003520 — job 196490 RUNNING 1:37:55
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -52,8 +51,7 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 
 - health OK (arm C control s42, 5 sets at MNT=512 PX=1003520): documents .650 / photos .686 / text .718 (n 1,500 each, health 195859), 10 pages .505 / 40 pages .419 (n 1,407 each, health 195988); preempted twice, per-set resume, set 5 regenerated 05:24-08:41 homer-010 at md5 09ae66f9/ef3c2b35/02bc8748/2a1cc007; COMPLETED 0:0 (job 195853, closed)
 
 ## What went wrong
-- The campaign idled 11.4 h of its 49.5 h window (23%) — with work outstanding, that is the main operational fact.
-- 5 of 15 LLM wakes returned rc≠0.
+- 5 of 16 LLM wakes returned rc≠0.
 - Alert raised: the last two LLM wakes failed fast (rc!= in <s) — unknown: r|2026-12-09.
 - Alert raised: the last two LLM wakes failed fast (rc!= in <s) — unknown: r|2026-12-10.
 - 4 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 195757 195758 195759 195791.
@@ -65,4 +63,4 @@ window 2026-12-09 → 2026-12-11 (until 2027-03-09) · 100 ticks · 15 wakes (5 
 ## Artifacts
 - (no best/runner-up run yet)
 - campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_longread (STATE.md)
-- ledger: 56 entries of this campaign — expmon ledger (linked, never pasted)
+- ledger: 58 entries of this campaign — expmon ledger (linked, never pasted)

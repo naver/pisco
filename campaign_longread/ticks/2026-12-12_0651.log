@@ -1,0 +1,77 @@
+== campaign longread wake 2026-12-12_0651  reasons=problems  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797025862 live=196320:RUNNING,196322:PENDING,196321:PENDING,196490:RUNNING running=2 pending=2 problems=1 problems_other=0 new=0 gpuh24=27.0 idle_h=0.0 min_util=0 alert=0 unpushed=0 cron=11 daemon=1 disk_gb=4055 sig=b4c95278 same=0 behind=0 upstream=2 upfiles=0 upmine=0 upsib=11 uplaw=0 push_rc=0 next=wake-when_job:196321,196322,196490_max_30h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session fec47a63-38fc-49bd-9f62-cc37a75d62a0  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/fec47a63-38fc-49bd-9f62-cc37a75d62a0/tool-results/b5tprysh7.txt
+  ↳ 1	# Wake brief — campaign longread — 2026-12-12_0651   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+149 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md
+  ↳ 155 CAMPAIGN.md (+65 lines)
+→ Bash: cat CAMPAIGN.md
+→ Bash: cat known_issues.md
+  ↳ <persisted-output> (+15 lines)
+  ↳ # Known issues — campaign longread   (symptom → verdict → action; check here BEFORE diagnosing) (+59 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/fec47a63-38fc-49bd-9f62-cc37a75d62a0/tool-results/bvd516dlp.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+155 lines)
+Woken because the control re-read job (196490) is flagged as using 0% GPU. Checking its log and the training job now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && date && expmon logs 196490 60 2>&1 | tail -70
+  ↳ Sat Dec 12 06:52:24 AM KST 2026 (+61 lines)
+→ Bash: F=expQ/longread/eval_multi_196490.out; grep -nE "requeue|restart|md5|FACTORS|Error 802|==>|^=+|judge|set |rc=|Traceback|Error|GROUP|group|\[1407/1407\]|\[1500/1500\]" $F | grep -v pad_token | head -60; sacct -j 196490 -D -o JobID,State,Exit…
+  ↳ 1:FACTORS kind=eval_multi groups=1 MNT=512 PX=1003520 (+40 lines)
+→ Bash: sed -n 45,52p expQ/longread/eval_multi_196490.out; grep -n "\[660/1407\]" expQ/longread/eval_multi_196288.out 2>/dev/null | head; ls expQ/longread/ | head -50; expmon occupancy 196490 2>&1 | tail -5
+  ↳ === eval_seq set 4: /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p40  (TOPK=1000 CML=1024 DML=5612 KEEPF= KEEPM= MNT=512) (+47 lines)
+The 0% GPU flag is the known false alarm for 40-page evals (GPU at 39% now, pace matches the seed-42 twin). Now checking the seed-43 training and the reported-rows job.
+→ Bash: grep -E "'loss'|eval_loss|nan|Error|Traceback|train_runtime|EXIT" expQ/longread/ft_196320.out | tail -8; grep -oE "[0-9]+/437 \[[^]]*\]" expQ/longread/ft_196320.out | tail -1; sacct -j 196320,196322 -D -o JobID,State,ExitCode,Elapsed,NodeLi…
+  ↳ 78%|███████▊  | 340/437 [12:47:15<3:18:25, 122.74s/it] (+111 lines)
+Training is at step 410 of 437 (94% of one epoch), about an hour left. Now looking at where the reported-rows job stopped before its two preemptions.
+→ Bash: F=expQ/longread/eval_multi_196322.out; grep -nE "requeue|=== eval|EXIT CODE|rc=|judge=|FACTORS kind=eval_mm|eval_mm_4b.sh$|Error 802|Traceback" $F | grep -v pad_token | tail -30; grep -nE "^\[[0-9]+/1500\]" $F | tail -2; tail -c 600 $F
+  ↳ 17:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=T_docpages_v1_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=40 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_ (+37 lines)
+→ Bash: sed -n 57,84p expQ/longread/eval_multi_196322.out | grep -v pad_token | cut -c1-200; echo ---; grep -oE "\{'eval_loss': '[0-9.]+'[^}]*'epoch': '0.9164'\}|\{'loss': '[0-9.]+'[^}]*'epoch': '0.9(164|393)'\}" expQ/longread/ft_195856.out | cut -…
+  ↳ [judge] loading Qwen/Qwen3-8B (+35 lines)
+→ Bash: expmon gripe --open --search starved 2>&1 | head -20
+  ↳ == 2 open report(s) matching 'starved', every machine, newest first == (+6 lines)
+→ Bash: expmon gripe --same 8bd028a9 "again 2026-12-12 on longread 196490 (40-page control eval): 'util=0% over 428m' while the job had run 96 min since a requeue and occupancy showed 46 GB / 39%; the window seems to span the 5.5 h the job sat PEND…
+  ↳ logged as a +1 of 8bd028a9 (entry c6bf37d0) -> /home/hdejean/.claude/feedback/ncp.log (+4 lines)
+Now rewriting the state file. Getting the budget and settled/open block first.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40; expmon campaign report 2>&1 | grep -iE "gpu-h|GPU hours|cells" | head -5
+  ↳ **Settled** (+16 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/known_issues.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: printf 'wake-when job:196321,196490 max 14h\nfull\n' > campaign_longread/NEXT && cat campaign_longread/NEXT && expmon note "wake 2026-12-12_0651: starved alarm on 196490 diagnosed benign (preempted 23:41, requeued 05:16, 40-page set at twin…
+  ↳ wake-when job:196321,196490 max 14h (+2 lines)
+Nothing is needed from you. The 0% GPU alarm was false, and the campaign is on track for the seed-43 read later today.
+
+**Why I was woken**
+- The control re-read job (the seed-43 control model read again with the current code) was flagged at 0% GPU over 428 minutes.
+- It was preempted at 23:41 and requeued at 05:16. The 428-minute window counts the 5.5 hours it sat waiting in the queue.
+- In reality the GPU is at 39% (46 GB held). Its 40-page set runs at the same pace as the seed-42 run of that set: row 660 of 1,407 at 5,586 s, against 4,986 s for seed 42.
+- The other three sets (photos, text, 10 pages) were already done and were reused. It should finish around 09:00. No action taken.
+
+**Running now**
+- **Seed-43 long-input finetune:** 94% of one epoch (about 26,200 of 28,000 rows), no NaN. Held-out loss at the same point: .321, against .340 for seed 42 (lower is better). Ends around 08:00.
+- **Seed-43 eval:** starts automatically when that training succeeds. It reads the seed-43 model on documents, photos, text, 10 pages and 40 pages.
+- **Reported rows (they decide nothing):** this job was preempted twice and is waiting for a GPU, with an estimated start around 17:15. Three of its four reads are kept:
+  - New this wake: the seed-42 long-input model scores .401 judge accuracy (higher is better) on long text, 2,246 questions.
+  - The seed-42 control on long text starts again from row 0.
+
+**Next**
+- I'll wake when both the seed-43 eval and the control re-read have ended, or in 14 hours at most.
+- At that wake I'll compute the main score: how much less the model loses going from 10 to 40 pages than its control does, at seed 43. The bar is at least +3 pt at both seeds; seed 42 gave +4.9. I'll also compute the house-set checks.
+- At seed 42 the house-documents check failed: −2.0 pt, with the 95% range [−3.9, −0.1] entirely below zero. If it fails again at seed 43, the arm does not pass. Whether to close it, or keep it as a trade-off (better on long inputs, worse on short documents), will then be your decision.
+
+**Budget:** 51.1 of 90 GPU-hours used, about 64 projected. All 30 allowed jobs are used, so any relaunch would need your approval first.
+
+Housekeeping: I added a +1 to the existing tooling report about this false 0% GPU alarm, and widened the matching known-issues row.
+→ StructuredOutput: {"next": "wake-when", "summary": "Starved-GPU alarm on control re-read 196490 diagnosed benign: preempted 23:41, requeued 05:16, the util window spans its pending time; its 40-page set regenerates at the seed-42 twin's pace (GPU 39%, 46 GB)…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.5392 turns=20 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Starved-GPU alarm on control re-read 196490 diagnosed benign: preempted 23:41, requeued 05:16, the util window spans its pending time; its 40-page set regenerates at the seed-42 twin's pace (GPU 39%, 46 GB). Seed-43 finetune 196320 at 0.94 epoch, eval loss .321 vs seed 42 .340 at the same step, no NaN. Reported-rows job 196322 preempted twice, now pending (start ≈17:15); groups 1-3 kept (T s42 long text judge .401, n 2,246), group 4 regenerates. Nothing launched (cells 30/30). STATE.md rewritten, known_issues row widened, gripe 8bd028a9 +1.", "launched": [], "verdicts": [], "gripes": ["+1 8bd028a9: starved check counts the pending time after a requeue (196490 'util=0% over 428m' after 96 min running at 39%)"], "wake_when": "job:196321,196490 max 14h"}
+== final:
+{"next":"wake-when","summary":"Starved-GPU alarm on control re-read 196490 diagnosed benign: preempted 23:41, requeued 05:16, the util window spans its pending time; its 40-page set regenerates at the seed-42 twin's pace (GPU 39%, 46 GB). Seed-43 finetune 196320 at 0.94 epoch, eval loss .321 vs seed 42 .340 at the same step, no NaN. Reported-rows job 196322 preempted twice, now pending (start ≈17:15); groups 1-3 kept (T s42 long text judge .401, n 2,246), group 4 regenerates. Nothing launched (cells 30/30). STATE.md rewritten, known_issues row widened, gripe 8bd028a9 +1.","launched":[],"verdicts":[],"gripes":["+1 8bd028a9: starved check counts the pending time after a requeue (196490 'util=0% over 428m' after 96 min running at 39%)"],"wake_when":"job:196321,196490 max 14h"}
+== rc=0 secs=219
+== verify: 10/15
+== news n0bffe0 posted for pisco:longread by its tick: 196288 health: COMPLETED 0:0 5:41:41 homer-010, 6/6 sets rc 0, every row judged, 0 unparseable, answers at the cap ≤ 1.49%, mems_used = audit 1,689,350 / 6,757,206; md5 09ae66f9 / ef3c2b35 / 02bc8748 / 2a1cc007 on every set; control documents re-read .650 = recorded .650
+== codereview: none

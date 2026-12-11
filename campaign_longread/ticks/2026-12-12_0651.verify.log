@@ -1,0 +1,81 @@
+== verifier 2026-12-12_0651  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+== session fe386950-f603-4268-ad44-21575b538f80  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign longread (+197 lines)
+→ Glob: {"pattern": "expQ/longread/length/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longread/VERIFY.md
+  ↳ 1	# VERIFY — campaign longread — 2026-12-11_2021   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+23 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "196320|196490|196322", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md", "output_mode": "content"}
+  ↳ 3:Last wake: 2026-12-12 06:51-07:05. Woken by: `expmon check` flagging control re-read 196490 as "starved util=0% over 428m". Diagnosis: benign (known_issues row "40-page eval starved"): the job was p (+12 lines)
+→ Glob: {"pattern": "*1963*", "path": "/beegfs/scratch/user/hdejean/pisco/logs"}
+  ↳ No files found
+→ Glob: {"pattern": "**/ft_196320*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread"}
+  ↳ expQ/longread/ft_196320.out
+→ Grep: {"pattern": "'epoch': 0\\.9[0-9]|eval_loss|grad_norm': [3-9]\\.", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_196320.out", "output_mode": "content"}
+  ↳ 4472: (+11 lines)
+Checking the seed-43 training log numbers now; the next step is the 196490 and 196322 eval logs.
+→ Grep: {"pattern": "'loss': .*'epoch': '0\\.9", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_196320.out", "output_mode": "content"}
+  ↳ 4608:[Omitted long matching line] (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_196320.out
+  ↳ 4655	 (+28 lines)
+→ Grep: {"pattern": "\\{'loss': '0\\.4[0-9]*', 'grad_norm': '5\\.[0-9]*'[^}]*\\}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_196320.out", "output_mode": "content", "-o": true}
+  ↳ 4608:{'loss': '0.4199', 'grad_norm': '5.75', 'learning_rate': '1.831e-06', 'epoch': '0.9164'}
+→ Grep: {"pattern": "\\{'loss': '[0-9.]*', 'grad_norm': '[0-9.]*', 'learning_rate': '[0-9.e-]*', 'epoch': '0\\.9[0-9]*'\\}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195856.out", "output_mode": "content", "-o": true}
+  ↳ 4607:{'loss': '0.4347', 'grad_norm': '2.625', 'learning_rate': '1.831e-06', 'epoch': '0.9164'} (+7 lines)
+→ Grep: {"pattern": "'eval_loss': '[0-9.]*'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_195856.out", "output_mode": "content", "-o": true}
+  ↳ 4471:'eval_loss': '0.3826' (+4 lines)
+→ Glob: {"pattern": "expQ/longread/eval_multi_19*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "md5|Error 802|rc=|judge|SKIP|reuse|marker|requeue|Restart|START", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out", "output_mode": "content", "head_limit": 80}
+  ↳ 11:02bc874887bce216c7da14dfab5b74f5  scripts/judge_mm_docqa.py (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out
+  ↳ 1	FACTORS kind=eval_multi groups=1 MNT=512 PX=1003520 (+63 lines)
+The control re-read log (196490) matches STATE: restart 1, three sets reused, post-merge md5s. Now checking its row count and the 196322 reported-row numbers.
+→ Grep: {"pattern": "\\[eval\\].*(6[0-9]{2}|7[0-9]{2})/1407", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out", "output_mode": "content", "head_limit": 10}
+  ↳ No matches found
+→ Grep: {"pattern": "Error 802|CUDA error|Traceback", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out", "output_mode": "count"}
+  ↳ No matches found (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out
+  ↳ 60	 (+41 lines)
+→ Grep: {"pattern": "^\\[6[5-9]0/1407\\]|^\\[7[0-9]0/1407\\]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196490.out", "output_mode": "content"}
+  ↳ 785:[650/1407] em=0.232 f1=0.381 anls=0.302 match=0.308  5485s (+5 lines)
+→ Grep: {"pattern": "^\\[6[5-6]0/1407\\]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196288.out", "output_mode": "content"}
+  ↳ 7660:[650/1407] em=0.309 f1=0.476 anls=0.397 match=0.365  1760s (+3 lines)
+Control re-read row 660 at 5,586 s matches, and so does the seed-42 twin at 4,986 s. Now checking the 196322 reported rows.
+→ Grep: {"pattern": "judge|=== eval_multi group|rc=|b46cb720|09ae66f9|requeue|unparse", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/eval_multi_196322.out", "output_mode": "content", "head_limit": 80}
+  ↳ 5:=== eval_multi group: /beegfs/scratch/user/hdejean/pisco/expQ/longread/T_docpages_v1_s42/model pisco TOPK=40 XD=36 DML=8192 /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m (+44 lines)
+Groups 1-3 of 196322 read as STATE says (.401 on long text, n 2,246, 0 unparseable). Next: confirming which code version generated group 3, since that job's log was overwritten on requeue.
+→ Grep: {"pattern": "\"(job|jobid|slurm_job|md5|code_md5|git)[a-z_]*\": ?\"?[^,]{0,80}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_text_1500.json", "output…
+  ↳ No matches found
+→ Glob: {"pattern": "*longdoc_text_1500*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/T_docpages_v1_s42/eval"}
+  ↳ expQ/longread/T_docpages_v1_s42/eval/.done/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_text_1500.json.196322.gen (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/T_docpages_v1_s42/eval/.done/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_text_1500.json.196322.gen
+  ↳ <system-reminder>Warning: the file exists but the contents are empty.</system-reminder>
+→ Grep: {"pattern": "longtext|long text|group 3", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks", "output_mode": "content", "head_limit": 30}
+  ↳ campaign_longread/ticks/2026-12-09_1742.qreview.log:42:[Omitted long matching line] (+12 lines)
+→ Glob: {"pattern": "2026-12-1[12]_*.log", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks"}
+  ↳ campaign_longread/ticks/2026-12-11_0221.verify.log (+9 lines)
+→ Grep: {"pattern": "b46cb720|09ae66f9", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks/2026-12-12_0651.log", "output_mode": "content", "head_limit": 20}
+  ↳ No matches found
+Still checking which code version generated the long-text set of 196322. I'm looking in the campaign notes for when that set started relative to the 19:53 code merge.
+→ Grep: {"pattern": "group 3|longdoc_text|b46cb720", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_longread", "glob": "*.md", "output_mode": "content", "head_limit": 30}
+  ↳ campaign_longread/CAMPAIGN.md:26:[Omitted long matching line] (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/length/T_s42_Ddrop_judge.txt
+  ↳ 1	  + 0.4883  (rows 1407)  expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/length/T_s42_guard_docs.txt
+  ↳ 1	judge: T_s42 = expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/length/T_s42_guard_photos.txt
+  ↳ 1	judge: T_s42 = expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longread/length/T_s42_guard_text.txt
+  ↳ 1	judge: T_s42 = expQ/longread/T_docpages_v1_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json (+10 lines)
+Seed-42 gate and guard files match STATE exactly. One last check: NaN in the seed-43 training log.
+→ Grep: {"pattern": "'loss': 'nan'|grad_norm': 'nan'|'inf'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ft_196320.out", "output_mode": "count"}
+  ↳ No matches found (+2 lines)
+→ StructuredOutput: {"claims": [{"claim": "Arm T seed 42 gate read — job 196288: Δ_drop = +4.9 pt [+2.3, +7.5], sign test 190 / 125, p = .0003, n 1,407; T p10 .525 / p40 .488 (−3.7) vs control .505 / .419 (−8.6); per size p40 +6.9 [+4.8, +9.1] (171/74), p10 +2…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.1819 turns=35 is_error=False denials=0
+== declared: {"claims": [{"claim": "Arm T seed 42 gate read — job 196288: Δ_drop = +4.9 pt [+2.3…", "status": "supported", "reason": "T_s42_Ddrop_judge.txt: d=+0.0490 [+0.0227,+0.0753], n=1407, …"}, {"claim": "Guards at seed 42 (paired_judge a3cc13b2, 10,000 resamples):…", "status": "supported", "reason": "T_s42_guard_docs.txt: ALL 1500, .630 vs .650, −0.020 [−0.039…"}, {"claim": "196288 health: COMPLETED 0:0 5:41:41 homer-010, 6/6 sets rc …", "status": "supported", "reason": "The 196288 verdict records all of these. The previous verifi…"}, {"claim": "Arm T seed 42 training health PASS — job 195856: 437/437 ste…", "status": "supported", "reason": "The 195856 verdict holds all of these. ft_195856.out logs ev…"}, "… +11 more"], "summary": "Every Settled number matches its result file, log or recorde…"}
+== final:
+{"claims":[{"claim":"Arm T seed 42 gate read — job 196288: Δ_drop = +4.9 pt [+2.3, +7.5], sign test 190 / 125, p = .0003, n 1,407; T p10 .525 / p40 .488 (−3.7) vs control .505 / .419 (−8.6); per size p40 +6.9 [+4.8, +9.1] (171/74), p10 +2.0 [−0.1, +4.1] (125/97)","status":"supported","reason":"T_s42_Ddrop_judge.txt: d=+0.0490 [+0.0227,+0.0753], n=1407, +190/−125, sign p=0.000297. Means .4883 / .5252 / .4193 / .5053. The 196288 verdict holds the same per-size numbers. The metric passed its known-positive control first (195792). This is a one-seed read, and the law needs both seeds, so it is not an arm verdict."},{"claim":"Guards at seed 42 (paired_judge a3cc13b2, 10,000 resamples): documents .630 vs ctl_P_s42_m2 .650 = −2.0 [−3.9, −0.1], McNemar 99/129 p .055 (infovqa −3.6, mpdocvqa −1.4, slidevqa −1.0) → the documents guard FAILS by the law's reading; photos −0.9 [−2.3, +0.6] held; text −1.5 [−3.1, +0.1] held","status":"supported","reason":"T_s42_guard_docs.txt: ALL 1500, .630 vs .650, −0.020 [−0.039,−0.001], 99/129, p .055; infovqa −.036, mpdocvqa −.014, slidevqa −.010. Photos: −0.009 [−0.023,+0.006]. Text: −0.015 [−0.031,+0.001]. The law's reading is a loss of ≥ 1 pt with the CI wholly below 0. Only documents meets it."},{"claim":"196288 health: COMPLETED 0:0 5:41:41 homer-010, 6/6 sets rc 0, every row judged, 0 unparseable, answers at the cap ≤ 1.49%, mems_used = audit 1,689,350 / 6,757,206; md5 09ae66f9 / ef3c2b35 / 02bc8748 / 2a1cc007 on every set; control documents re-read .650 = recorded .650","status":"supported","reason":"The 196288 verdict records all of these. The previous verifier checked them in eval_multi_196288.out: rc=0 per set, unparseable 0, p40 at_cap 21/1407 = 1.49%, mems_used equal to the audit, and the md5 lines. Nothing has changed since."},{"claim":"Arm T seed 42 training health PASS — job 195856: 437/437 steps = 28,000 rows = 1 epoch, 0 NaN, 16:07 wall homer-018; last-10 loss .399 vs control .392; config check 3 differences, 0 unexpected; slot histogram = audit 195788","status":"supported","reason":"The 195856 verdict holds all of these. ft_195856.out logs eval_loss .3826/.3448/.3552/.3395/.3544, matching the recorded .383/.345/.355/.340/.354. The config check (3 differences, 0 unexpected) is from launcher check 195789. The histogram comes from audit 195788: p50 2,395, max 4,843."},{"claim":"Arm C yardstick at cap 512, house sets, n 1,500 per set, health PASS (job 195859): control s42 .650/.686/.718 (195853); control s43 .646/.679/.719 (195854); uncompressed .824/.707/.807 (195855)","status":"supported","reason":"The 195859 verdict covers all 9 files: 1,500 rows each, all judged, 0 unparseable, at most 2/1,500 answers at the cap. The judge values match the 195853 / 195854 / 195855 verdicts."},{"claim":"Arm C long-document sets, n 1,407 per file, health PASS (job 195988): control s42 .505/.419 (−8.6), control s43 .514/.444 (−7.0), uncompressed .672/.659 (−1.4); answers at the cap ≤ 2.91%, mems_used = audit","status":"suppo
+== rc=0
