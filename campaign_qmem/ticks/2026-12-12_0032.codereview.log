@@ -1,0 +1,23 @@
+== code review 2026-12-12_0032  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+== session 0c5beecb-8e61-4692-946a-d318adb27c3a  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qmem -- 2026-12-12_0032 (+110 lines)
+→ Grep: {"pattern": "\"judge\"|\"mems_used\"|\"judge_unparseable\"", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py", "output_mode": "content", "head_limit": 20}
+  ↳ 81:        prev = data["summary"].get("judge_prompt", "project") if "judge" in data["summary"] else None (+8 lines)
+→ Grep: {"pattern": "mems_used|\"compress_query\"|swap_perm", "path": "/beegfs/scratch/user/hdejean/pisco/scripts", "output_mode": "content", "head_limit": 20}
+  ↳ scripts/probe_mm_frames.py:115:            r[f"r{rate}_mems"] = st["mems_used"] (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py
+  ↳ 60	            for i in range(0, len(prompts), args.batch_size): (+64 lines)
+→ Grep: {"pattern": "compress_query", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 84:                  compr_rate=None, compress_query: bool = False, query_compr_rate=None): (+11 lines)
+→ Grep: {"pattern": "mems_used|query_id", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 137:    document (first 12 characters differ), then all pages shuffled (seeded by query_id), gold_positions remapped.""" (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 770	            agg["pass@G_anls50"].append(hit); agg[f"pass@G_anls50/{row.get('source', '?')}"].append(hit) (+9 lines)
+→ StructuredOutput: {"summary": "The wake added a stdlib-only health checker for the Round 2 eval reads. It checks judged counts, the flag as launched, the 512-character cap share and per-row `<MEM>` slot counts against the control and arm Q files. The script …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1626 turns=9 is_error=False denials=0
+== declared: {"summary": "The wake added a stdlib-only health checker for the Round 2 eval reads. It checks judged counts, the flag as launched, the 512-character cap share and per-row `<MEM>` slot counts against the control and arm Q files. The script is read-only and CPU-only; its field names match what the eval and judge scripts write, so it is safe to run.", "findings": []}
+== final:
+{"summary":"The wake added a stdlib-only health checker for the Round 2 eval reads. It checks judged counts, the flag as launched, the 512-character cap share and per-row `<MEM>` slot counts against the control and arm Q files. The script is read-only and CPU-only; its field names match what the eval and judge scripts write, so it is safe to run.","findings":[]}
+== rc=0

@@ -6,7 +6,7 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-11 23:45) — answer so far: NO at rate 8; Round 2 has read WHY on documents (text pending):
+**Where it stands (2026-12-12 00:45) — answer so far: NO at rate 8; Round 2 has read WHY on documents (text pending):
 the slots keep the question (D2 −0.5 pt), the decoder uses it (D1) and finds the right page with it (D4); the loss is in
 reading it while answering → the next round should change the training task (provisional).** After one finetune epoch with
 the question as slots (8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI
@@ -218,15 +218,18 @@ on the new code, 100 / 100 identical predictions, `<MEM>`s and prompt tokens vs 
 
 **Results in so far** (`scripts/qmem/round2_report.py` on the finished files, 95% bootstrap CI over questions, McNemar
 discordant pairs; documents complete, text waits on the three control reads; provisional until the reads end).
-Health of every finished read: 1,500 / 1,500 judged, 0 unparseable, question-as-slots flag as launched, 0 prompts over
-the decoder limit, 0 GPU errors.
+Health of every finished read (`scripts/qmem/round2_health.py`, 6 of 9 reads, all PASS): 1,500 / 1,500 judged,
+0 unparseable, question-as-slots flag as launched, 0 prompts over the decoder limit, 0 GPU errors; answers possibly at
+the 512 cap ≤ 0.33% (≤ 5 of 1,500 predictions reach 512 characters, an upper bound; bar 5%); `<MEM>` totals row for row
+= the control's document slots, plus, for a slots read, the same question slots arm Q's own file gives that question
+(1,500 / 1,500 per read).
 
 | probe | number | n (job) | what it says |
 |---|---|---|---|
 | D1 documents | judge accuracy ↑ with another row's question − with its own: control .063 vs .650 = **−58.7 pt** [−61.4, −56.0] (29 / 909); arm Q .046 vs .583 = **−53.7** [−56.6, −51.0] (27 / 833). Arm Q's drop − control's = +4.9 [+2.3, +7.5]. Known positive (control drops ≥ 20 pt) PASS | 1,500 (196396) | both models depend on the question almost entirely; arm Q does use its question slots. Its drop is 5 pt smaller only because it starts 6.7 pt lower |
 | D1 text | arm Q .089 vs .651 = −56.2 [−59.1, −53.5]; control: read pending | 1,500 (196396) | same on text for arm Q |
-| D2 documents | control given the question rebuilt as text from the START model's rate-8 slots − control on the true question: .645 vs .650 = **−0.5 pt** [−1.1, +0.1] (8 / 16, p .15). 87.2% of questions come back exactly (−0.1 pt there); the 192 altered ones −3.6 [−8.9, +1.0]. Graded known positive: from rate-32 slots .410 vs .650 = −24.0 [−26.4, −21.7] (altered rows −30.4) — PASS | 1,500 (196396) | **rate-8 slots of the start model hold the question**: a decoder that gets their content as text loses nothing. By the law's reading, the 6.7 pt are lost in READING the slots, not at compression → the next round changes the training task, not the question rate |
-| learning curve | arm Q documents with slots − control: step 100 (6,400 rows) −11.2 [−13.4, −8.9]; step 400 (25,600 rows) **−7.1** [−9.5, −4.8]; final 437 (28,000 rows, 1 epoch) −6.7 [−9.0, −4.5]. Final − step 400 (same model) +0.5 [−0.7, +1.6] | 1,500 (196289, 196396, 196240) | the gap closed fast early and is flat over the last 0.15 epoch: more of the same training is unlikely to close it |
+| D2 documents | control given the question rebuilt as text from the START model's rate-8 slots − control on the true question: .645 vs .650 = **−0.5 pt** [−1.1, +0.1] (8 / 16, p .15). 87.2% of questions come back exactly (−0.1 pt there); the 192 altered ones −3.6 [−8.9, +1.0]. Graded known positive: from rate-32 slots .410 vs .650 = −24.0 [−26.4, −21.7] (altered rows −30.4) — PASS | 1,500 (196396) | **rate-8 slots of the start model hold the question**: a decoder that gets their content as text loses nothing (the start model's slots, as the law set D2; arm Q's own finetuned compressor is read only through D3). By the law's reading, the 6.7 pt are lost in READING the slots, not at compression → the next round changes the training task, not the question rate |
+| learning curve | arm Q documents with slots − control: step 100 (6,400 rows) −11.2 [−13.4, −8.9]; step 400 (25,600 rows) **−7.1** [−9.5, −4.8]; final 437 (28,000 rows, 1 epoch) −6.7 [−9.0, −4.5]. Final − step 400 (same model) +0.5 [−0.7, +1.6] | 1,500 (196289, 196396, 196240) | the gap closed fast early; it is flat over the last 37 steps only (2,400 rows, 0.085 epoch) at the tail of a decaying learning rate, so this cannot rule out that a longer run would close more of it |
 | D4 | pick@1 (most-attended page is gold) ↑: control .987 vs arm Q .985 = −0.2 pt [−0.8, +0.4] (9 / 12 discordant, p .66); gold-page attention share ↑ .779 vs .780. Known positive PASS: .987 vs chance .26, gold pages spread over positions 0-3 (357 / 395 / 412 / 411), so not a position artefact | 1,500 documents (196396) | the question slots steer attention to the right page as well as the plain question: the loss is NOT in finding the page. Arm Q puts less attention on the question (.108 vs .147) and more on the document slots (.485 vs .432) |
 | D3 | readback at 8 tokens per slot, exact copy ↑ / word recall ↑. Documents: start model .87 / .990 (probe R .988: known positive reproduced), control .77 / .981, arm Q .21 / .911. Text: start .83 / .979, control .70 / .972, arm Q .44 / .946. Plain "repeat the question" ≥ .99 exact for every model | 100 per set (196395) | arm Q's finetune made its own question slots much harder to copy back than the control's (documents exact .21 vs .77); no CI yet |
 
@@ -235,6 +238,10 @@ right page (D4); the remaining suspect is how the decoder uses the question's ex
 consistent with D3 (arm Q's own slots copy back worse) and with D5 (largest losses where exact words decide: DROP,
 TextbookQA), not proven by them. That points to the training
 task (candidates i, ii, iii, iv of the law), not to the question's rate (candidate vi needs D2 to show loss; it does not).
+The owner added two candidates for the checkpoint (2026-12-11, `campaign_qmem/known_issues.md`): about 8 question slots
+(rate 2), the design of project Reranking's query compression, where a fixed 8 slots cost a text reranker −4.3 pt
+nDCG@10 zero-shot (job 192243) and −3.0 trained on one set, against our −20 / −6.7 with about 2 slots; and a reranking
+read of arm Q in that project's harness (top-20 pages, 16 labelled sets), a harder test of "which page" than D4's 4.
 
 **D5 — where the loss sits** (arm Q with slots − control plain; descriptive, a cut made after the result, decides
 nothing; `scripts/qmem/round2_report.py` on job 196240's files, 95% bootstrap CI over questions, 2,000 resamples):
@@ -256,6 +263,7 @@ about one short story) loses nothing. On documents, 1-slot and long (3+ slot) qu
 
 | question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
+| 2 | ≈ 6-7 (median 11.5 question tokens) | — | — | — | not trained; the owner's "about 8 question slots" candidate (2026-12-11), listed at the checkpoint beside rate 4 |
 | 4 | 4 | .993 | — | — | not trained; a candidate for the next round only if Round 2's D2 says the question is lost at compression |
 | 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42: .583 vs control .650 = −6.7 pt [−9.0, −4.5] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 16 | 1 | .869 | — | — | loses words |
