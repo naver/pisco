@@ -5,6 +5,12 @@ All Rights Reserved.
 
 This file contains metrics for surface-form analysis of texts
 It's typically used as a quick proxy for decoder generation quality
+
+Known looseness, kept ON PURPOSE (code review 2026-12-11, finding 9): `normalize` drops punctuation without inserting
+a space ("3.5" == "35"), and `match_single` is a substring test ("1" matches "11"), so EM / match are inflated on
+short numeric answers. They are secondary metrics (the LLM judge is the headline). Changing them would change every
+recorded EM / F1 / match number and the answer-in-text audits that import `normalize`
+(scripts/slotcheck/build_text_sets.py, scripts/longdoc/audit_inputs.py); add a stricter variant instead.
 """
 
 import string
@@ -75,7 +81,7 @@ def anls_single(prediction, ground_truth, threshold: float = 0.5) -> float:
     return sim if sim >= threshold else 0.0
 
 
-def match_single(prediction, ground_truth):  # TODO: fix this
+def match_single(prediction, ground_truth):  # substring test, loose by design: see the module docstring
     return float(normalize(ground_truth) in normalize(prediction))
 
 

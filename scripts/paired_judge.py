@@ -9,11 +9,20 @@ import argparse
 import json
 import math
 import random
+import sys
 from collections import defaultdict
 
 
 def records(path):
     return {r["query_id"]: r for r in json.load(open(path))["records"]}
+
+
+def judge_meta(path):
+    """(judge prompt, judge model) a file was scored with; None when not recorded. A file judged before the prompt was
+    recorded used the "project" prompt (the convention of scripts/judge_mm_docqa.py)."""
+    s = json.load(open(path)).get("summary", {})
+    prompt = s.get("judge_prompt", "project" if "judge" in s else None)
+    return prompt, s.get("judge_model")
 
 
 def stats(pairs):
@@ -54,10 +63,30 @@ def main():
     ap.add_argument("--metric", default="judge")
     ap.add_argument("--names", nargs=2, default=["A", "B"])
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--allow_judge_mismatch", action="store_true",
+                    help="compare files scored with different judge prompts / models (refused by default)")
     args = ap.parse_args()
     A, B = records(args.a), records(args.b)
     ids = [i for i in A if i in B and args.metric in A[i] and args.metric in B[i]]
     assert ids, f"no shared question ids with metric {args.metric!r}"
+    # Checks on stderr, so the table on stdout keeps its format for the scripts that read it (code review 2026-12-11).
+    n_a = sum(1 for r in A.values() if args.metric in r)
+    n_b = sum(1 for r in B.values() if args.metric in r)
+    print(f"[paired_judge] n: A {n_a}, B {n_b}, paired {len(ids)}", file=sys.stderr)
+    if len(ids) < max(n_a, n_b):
+        print(f"[paired_judge] WARNING: {max(n_a, n_b) - len(ids)} questions are in only one file (a --limit run?); "
+              "the comparison covers the paired ones only", file=sys.stderr)
+    if args.metric == "judge":
+        (pa, ma), (pb, mb) = judge_meta(args.a), judge_meta(args.b)
+        for what, x, y in (("prompt", pa, pb), ("model", ma, mb)):
+            if x is not None and y is not None and x != y:
+                msg = f"[paired_judge] judge {what} differs: A {x!r} vs B {y!r}"
+                if not args.allow_judge_mismatch:
+                    sys.exit(msg + " (re-judge one file, or pass --allow_judge_mismatch)")
+                print("WARNING: " + msg, file=sys.stderr)
+            elif x is None or y is None:
+                print(f"[paired_judge] note: judge {what} not recorded in {'A' if x is None else 'B'} "
+                      f"(A {x!r}, B {y!r}); cannot check", file=sys.stderr)
     groups = defaultdict(list)
     for i in ids:
         pair = (float(A[i][args.metric]), float(B[i][args.metric]))
