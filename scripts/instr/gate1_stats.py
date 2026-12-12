@@ -61,6 +61,8 @@ def main():
         hdr = (f"   {'prefix':8} {'n':>5} {'judge':>6} {'unpars':>6} {'at_cap':>7} {'mems':>9} {'growth':>7}"
                f" {'gap_fill':>8} {'num':>6} {'d_num vs none [95% CI]':>24} {'non':>6} {'d_non vs none [95% CI]':>24}")
         print(hdr)
+        if not any(os.path.basename(f).startswith("mm_docqa_instr-") for f in fs):
+            print(f"   WARNING: no mm_docqa_instr-*_mnt{a.cap}_{a.set}.json file in {d}: no instruction row")
         for f in fs:
             b = os.path.basename(f)
             lab = "none" if f == none[0] else ("query" if f in q else re.sub(r"^mm_docqa_instr-([^_]+)_.*", r"\1", b))
