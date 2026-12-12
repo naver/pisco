@@ -1,7 +1,7 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-12 07:02 (the twentieth; woken by a news post from campaign longread — its control documents
-re-read .650 = recorded .650, consistent with ours; nothing to act on). Previous: 06:32, Round 2 closed.
+Last wake: 2026-12-12 14:02 (the twenty-first; woken by two news posts, from longread and instr; nothing to act on,
+the owner question is still unanswered, 7.4 h old). Previous: 07:02 (news, no action), 06:32 (Round 2 closed).
 Question: can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed
 without it) at no loss of judge accuracy, and at what rate?
 
@@ -83,8 +83,8 @@ arm Q's .480". Nothing launches before a REQUEST. ≈ 25.5 of 40 GPU-h spent; 21
 | — | — | none running or queued | — | — | 196396 ended COMPLETED 0:0 06:12 (homer-010), verdict closed |
 
 ## Adopted jobs
-(none — longread's 196320 / 196321 / 196322 / 196490, firstshot's 196755-196773, instr's 196758-196760 and the daemon
-195708 are others', never touched)
+(none — firstshot's 196755 (stage-2 training, running), instr's 196966-196968 (guard reads), longread's ended jobs and
+the daemon 195708 are others', never touched)
 
 ## Open arms and the next decision for each
 | arm | status | next |
@@ -111,7 +111,14 @@ arm Q's .480". Nothing launches before a REQUEST. ≈ 25.5 of 40 GPU-h spent; 21
   2a1cc007, mm_collator.py 5a8bb256; ft_qc.sbatch fdd5863d; git 93577c7.
 - News posted to firstshot / instr / longread (`expmon handoff tell`, ne4e83b).
 - GPU-h: 18.4 before Round 2; Round 2 smoke 0.25, build 1.80, reads 3.8 + 1.16, identity 0.08 → ≈ 25.5 of 40. Cells
-  21 of 30. Nothing launched at 06:32 or 07:02.
+  21 of 30. Nothing launched at 06:32, 07:02 or 14:02 (law: nothing launches while the owner question is open).
+- News read at 14:02: (1) longread — the long-input finetune cuts the 10→40-page loss by +4.9 / +4.2 pt but costs ~2 pt
+  on 4-page documents; not adopted; does not touch qmem (our control model is unchanged). (2) instr — on text, the
+  OSCAR models' gain from the question is mostly the prompt frame (a content-free prefix gives +3.8 / +3.9 pt; the
+  real question adds +2.3 / +0.1 over it; jobs 196936 / 196937). Consequence for qmem: only for candidate E
+  (plain-text enrichment) if the owner picks it — any gain from added text must be paired with a content-free text of
+  the same length. Our D1 (swapped question −58.7 pt) already shows our models need the real question's content.
+- Gripe logged: a waiting-owner campaign is woken by sibling news that does not concern it (2 wakes today).
 
 ## Blockers / needs the owner
 - BLOCKED.md: which ONE change the next training round tests (recommended: about 6-7 question slots, seed 42, ≈ 15
