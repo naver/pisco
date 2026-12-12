@@ -1,0 +1,109 @@
+== campaign instr wake 2026-12-12_1510  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797055801 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=12.8 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=3981 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:196966,196967,196968_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/hook.log
+== wait condition met: job:196966,196967,196968 (ended)   (NEXT was: wake-when job:196966,196967,196968 max 12h)
+== session 65306f0f-ddda-479a-a350-82e47e42953f  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md
+  ↳ # Wake brief — campaign instr — 2026-12-12_1510   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+136 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr; cat CAMPAIGN.md; echo ======; cat STATE.md; echo =====; cat known_issues.md; ls -la
+  ↳ <persisted-output> (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr; wc -c CAMPAIGN.md STATE.md known_issues.md; ls -la
+  ↳ 40951 CAMPAIGN.md (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md
+  ↳ 1	# CAMPAIGN instr — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+  ↳ 1	# STATE — campaign instr   (rewritten WHOLESALE by every LLM wake; never append) (+67 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CODEREVIEW.md
+  ↳ 1	# CODE REVIEW — campaign instr — 2026-12-12_1340   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file) (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_instr/VERIFY.md; echo ====; sacct -j 196966,196967,196968 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Restarts,Start,End -X
+  ↳ # VERIFY — campaign instr — 2026-12-12_1340   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+30 lines)
+Three guard reads finished OK (photos at both seeds, mixed at seed 43). Reading their logs now, then pairing and closing them.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/instr/ 2>/dev/null; for j in 196966 196967 196968; do f=$(ls logs/*${j}* 2>/dev/null; find . -maxdepth 3 -name "*${j}*.out" 2>/dev/null | head -3); echo "== $j: $f"; done
+  ↳ total 3778 (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/instr; for j in 196966 196967 196968; do echo "=========== $j"; head -12 read_instr_$j.out; echo ...; grep -nE "judge (acc|accuracy)|judge_mean|^judge|unparseable|at_cap|mems_per|HEALTH|exceeds|EXI…
+  ↳ =========== 196966 (+168 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/instr; for j in 196966 196967; do echo "== $j"; sed -n '1695,1733p' read_instr_$j.out | grep -vE "^\[judge\]|Loading|generation flags"; sed -n '3400,3420p' read_instr_$j.out | grep -E "at_cap|mems|…
+  ↳ == 196966 (+125 lines)
+Photos: no prefix .677/.680 vs instruction .676/.679 at seeds 42/43; mixed seed 43: .672 vs .672. Now pairing them per question.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -40 scripts/paired_judge.py | grep -nE "argparse|add_argument|usage|def main" ; grep -n "add_argument" scripts/paired_judge.py; ls scripts/instr/; grep -n "paired_judge" scripts/instr/*.py scripts…
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>/dev/null | grep -E "196938|196936" | head -5; grep -n "paired_judge\|python3 -I" EXPERIMENTS.md | tail -10
+  ↳ 8:import argparse (+16 lines)
+  ↳ - 2026-12-12 11:46 [job 196936] intent: guard read, TEXT (eval_data/text_mrqa_ood_1500, n 1,500, TOPK 4, CML 4096), OSCAR model s42, prefixes none,query,I0,I1 in one job, MNT=512 PX=1003520. Documents (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; E=expQ/instr; for s in 42 43; do echo "=== photos s$s"; python3 -I scripts/paired_judge.py $E/qd_s$s/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json $E/qd_s$s/eval/mm_docqa_instr-I1_px10035…
+  ↳ === photos s42 (+26 lines)
+Photos and mixed show no change at all: instruction − no prefix = −0.1 pt (seed 42), −0.1 pt (seed 43), 0.0 pt (mixed seed 43). No guard loss. Now checking slot growth and the at-cap share.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; head -40 scripts/instr/gate1_stats.py; grep -nE "^import|^from|argparse|add_argument" scripts/instr/gate1_stats.py
+  ↳ #!/usr/bin/env python3 (+45 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/base_qwen35_4b/eval/ 2>/dev/null | grep -E "mnt512.*(naturalqa|imgtext)"; ls -la expQ/instr/qd_s4*/eval/ | grep -E "naturalqa|imgtext"
+  ↳ -rw-rw-r-- 1 hdejean hdejean  964999 Dec 10 18:06 mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 60 python3 -I scripts/instr/gate1_stats.py --set mm_naturalqa_1500 --base expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json expQ/instr/qd_s42/eval expQ/instr/qd_s43…
+  ↳ == expQ/instr/qd_s42/eval  set mm_naturalqa_1500  numeric rows 142/1500 (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_instr/BLOCKED.md; echo ====; cat docs/instruction_compression.md | head -150; wc -l docs/instruction_compression.md
+  ↳ ## Training round: train the compressor with a fixed instruction, or stop here? (+168 lines)
+No guard lost anything. Recording the three verdicts now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco;  ⏎ expmon verdict 196966 closed "guard PHOTOS, OSCAR s42, n 1,500 paired, cap 512, COMPLETED 0:0 0:40 homer-018, HEALTH 0 exceeds, 0 unparseable both reads, I1 at cap 1/1500. I1 - none -0.1 [-1.7,+1.6]…
+  ↳ verdict recorded: 196966 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon grid instr 2>&1 | grep -E "RUN|1969(66|67|68)" | cut -c1-200
+  ↳ RUN        STG  PARENT   STATE     VERDICT    kind     max_new_tokens mode     ckpt     data     limit    image_rate topk     max_pixels merged   samples_per_q raw_policy answer_style gold_only mem_qu (+3 lines)
+Round 1 is now fully read. Next: update the owner question with the final guard numbers (and fix the wording the verifier flagged), then the results doc and STATE.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_instr/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/BLOCKED.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Now the results doc: rewrite the answer paragraph and fill the photo / mixed rows.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/instruction_compression.md' ⏎ s=open(p).read() ⏎ old_start=s.index('## Answer so far') ⏎ old_end=s.index('## Table 1 — the zero-shot probe') ⏎ new='''## Answer (2026-12-12, …
+  ↳ 90:| text | OSCAR s42 (196936) | question (known positive) | .766 | .705 | **+6.1** (+4.1, +7.9) | <.001 | 100% | +3.89 | holds | (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 78,90p docs/instruction_compression.md; sed -n 100,125p docs/instruction_compression.md
+  ↳ ## Table 1b — guards (text, mixed, photos), OSCAR models (+34 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/instruction_compression.md' ⏎ s=open(p).read() ⏎ a='''all rows judged, 0 unparseable, 0 prompts over the decoder limit, 0 instruction answers at the cap.''' ⏎ b='''all rows …
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -nE "git sha|sibling tick|factors.*-|grid.*-  " campaign_instr/known_issues.md | head; head -8 campaign_instr/known_issues.md
+  ↳ 35:| `expmon launch` REFUSED "closed as a dead arm by run <a closed smoke>" for a cell with other factors (2026-11-11 04:00, cited smoke 188421 for the L1024 full cell and for a stage-2 cell) | false  (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -3 campaign_instr/known_issues.md | cut -c1-200; cat >> campaign_instr/known_issues.md <<'EOF' ⏎ | reads launched in one wake print different git SHAs in their log header (196966 c0a1b56, 196967 3…
+  ↳ | a gate pairs both sides at the 512 answer cap but the control exists only at cap 32 (qcomp gate 2, 2026-12-10: longread's cap-512 control reads never ran) | confounded by the cap, but bounded: greed (+3 lines)
+Now refreshing the display page and telling the sibling campaigns the final fact.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 100 expmon display --exp instr 2>&1 | tail -5; timeout 60 expmon handoff tell "A fixed instruction before each page on the compressor side (zero-shot, OSCAR and ordinary finetunes, both seeds, …
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_instr.html   (0 table rows, 0 media files from 0 runs) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 60 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+Writing STATE.md now.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "did: wake 15:10: read and closed the last guards — photos s42/s43 (196966/196967) I1 - none -0.1 [-1.7,+1.6] / -0.1 [-1.5,+1.4], mixed s43 (196968) +0.0 [-3.2,+3.0]; all COMPLETED 0:0, hea…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+The fixed-instruction idea fails on every test set. Round 1 (reading the existing models, no training) is complete, and nothing is running. The campaign now waits for your answer on whether to train.
+
+**Done this wake**
+- The last three safety-check reads finished cleanly (exit 0, every answer scored by the judge, no prompt over the length limit):
+  - Photos, both seeds: score with the instruction minus score with no prefix = −0.1 pt each (95% CI about ±1.6). The score is judge accuracy (share of answers the judge marks correct, higher is better).
+  - Mixed image + text pages, seed 43: +0.0 pt (CI −3.2 to +3.0).
+  - No safety-check set lost anything. Slots per page grew +2.6 to +3.9%, inside the allowed ±5%. ("Slots" = the compressed vectors that stand in for a page.)
+- The owner question file (BLOCKED.md) now has the photo and mixed rows.
+  - It fixes the wording the automatic checker flagged: on text, the instruction helps less than a sentence with no content (+1.7 pt, p .06, at seed 43).
+  - Option B now names the one instruction it would train with: "Keep the key facts, numbers and names of this document."
+- `docs/instruction_compression.md`, STATE.md and the ledger are updated. The other campaigns got the result as a one-line news item.
+
+**What round 1 found, in short**
+
+| set | instruction − no prefix (pt, 95% CI) |
+|---|---|
+| documents, seed 42 / 43 | +0.2 (−1.5, +2.0) / +1.5 (−0.2, +3.1) |
+| photos, seed 42 / 43 | −0.1 / −0.1 |
+| mixed image + text, seed 42 / 43 | −1.6 / +0.0 |
+| text, seed 42 / 43 | +2.9 / +1.7 |
+
+- The bar to pass was +3 pt with the CI above 0, at both seeds. No instruction reached it on documents.
+- On text, a sentence with no content does as well or better (+3.8 / +3.9). The text gain comes from the prompt shape the question-trained models learned, not from the instruction's words.
+- Spent: about 12.9 GPU-hours of round 1's 15.
+
+**Your decision:** should we spend about 26 GPU-hours training two models that always see the instruction before each page?
+- **A, recommended: no.** Close the campaign at 0 GPU-hours. The next run writes the final report and stands the campaign down.
+- **B:** train as planned with the instruction above (26 GPU-hours). A pass would only show that some fixed sentence during training helps, not that its words matter.
+- **C:** B plus a twin trained with the no-content sentence (about 48 GPU-hours). This needs a budget above the campaign's 41.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Round 1 of campaign instr complete. Last guards read and closed: photos s42/s43 I1 − none −0.1 [−1.7,+1.6] / −0.1 [−1.5,+1.4], mixed s43 +0.0 [−3.2,+3.0], all COMPLETED 0:0, health 0. Gate 1 FAIL at bot…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.9830 turns=31 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Round 1 of campaign instr complete. Last guards read and closed: photos s42/s43 I1 − none −0.1 [−1.7,+1.6] / −0.1 [−1.5,+1.4], mixed s43 +0.0 [−3.2,+3.0], all COMPLETED 0:0, health 0. Gate 1 FAIL at both seeds, no guard loss on text/photos/mixed, ≈12.9 GPU-h spent. BLOCKED.md updated (photo/mixed rows, verifier's wording fix, option B names instruction I1). docs/instruction_compression.md, STATE.md, known_issues (git-SHA row), display refreshed, sibling news posted. Nothing running; waiting on the owner's arm-T answer (recommended: do not train).", "launched": [], "verdicts": [{"jobid": "196966", "verdict": "closed", "note": "guard photos OSCAR s42: I1 − none −0.1 [−1.7,+1.6], n 1,500, no guard loss"}, {"jobid": "196967", "verdict": "closed", "note": "guard photos OSCAR s43: I1 − none −0.1 [−1.5,+1.4], n 1,500, no guard loss"}, {"jobid": "196968", "verdict": "closed", "note": "guard mixed OSCAR s43: I1 − none +0.0 [−3.2,+3.0], n 500, no guard loss"}], "blocked": "Owner checkpoint (law): train arm T (26 GPU-h, instruction I1) or stop. Recommendation A: stop, 0 GPU-h. BLOCKED.md.", "gripes": []}
+== final:
+{"next":"waiting-owner","summary":"Round 1 of campaign instr complete. Last guards read and closed: photos s42/s43 I1 − none −0.1 [−1.7,+1.6] / −0.1 [−1.5,+1.4], mixed s43 +0.0 [−3.2,+3.0], all COMPLETED 0:0, health 0. Gate 1 FAIL at both seeds, no guard loss on text/photos/mixed, ≈12.9 GPU-h spent. BLOCKED.md updated (photo/mixed rows, verifier's wording fix, option B names instruction I1). docs/instruction_compression.md, STATE.md, known_issues (git-SHA row), display refreshed, sibling news posted. Nothing running; waiting on the owner's arm-T answer (recommended: do not train).","launched":[],"verdicts":[{"jobid":"196966","verdict":"closed","note":"guard photos OSCAR s42: I1 − none −0.1 [−1.7,+1.6], n 1,500, no guard loss"},{"jobid":"196967","verdict":"closed","note":"guard photos OSCAR s43: I1 − none −0.1 [−1.5,+1.4], n 1,500, no guard loss"},{"jobid":"196968","verdict":"closed","note":"guard mixed OSCAR s43: I1 − none +0.0 [−3.2,+3.0], n 500, no guard loss"}],"blocked":"Owner checkpoint (law): train arm T (26 GPU-h, instruction I1) or stop. Recommendation A: stop, 0 GPU-h. BLOCKED.md.","gripes":[]}
+== rc=0 secs=291
+== verify: 16/18
+== codereview: none

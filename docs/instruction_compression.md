@@ -16,17 +16,18 @@ on the compressor side. The decoder still gets the real question. Only the words
 | I1 | "Keep the key facts, numbers and names of this document." | generic |
 | I2 | "Record every number, name and table cell exactly." | numbers first (numeric answers are the weak spot) |
 
-## Answer so far (2026-12-12, documents both seeds, text both seeds, mixed seed 42)
+## Answer (2026-12-12, round 1 complete: documents, text, photos and mixed, both seeds)
 **No. A fixed instruction does not make the slots better.** Read without training, on the models trained with the
 question (OSCAR) and on the ordinary finetunes, no instruction gains the +3 pt the gate asks on documents; the best is
 +1.5 pt (CI −0.2 to +3.1) at one seed and +0.2 at the other. The words add nothing measurable over a content-free
 sentence in the same place: instruction − content-free I0 is −0.3 (−1.7, +1.1) and +0.9 (−0.1, +1.9) on documents,
 both CIs inside ±3 pt (the house bar for "no effect"). The question itself, in the same place, still gives +15.1 /
 +7.9 pt: the instrument works.
-On text the OSCAR models gain from ANY prefix: the content-free I0 gives +3.8 / +3.9 pt and fills 63% / 98% of the
-question's gain; the instruction I1 does worse than I0 (−0.9, and −2.3 with the CI below 0). That is the prompt frame
-the OSCAR models were trained with, not the instruction's words (the gate calls it "a format effect").
-No guard loses: text gains, mixed −1.6 pt (CI −4.8 to +1.6). Photos (both seeds) and mixed seed 43 are running.
+On text the OSCAR models gain from a prefix: the content-free I0 gives +3.8 / +3.9 pt and fills 63% / 98% of the
+question's gain; the instruction I1 gives less (+2.9, and +1.7 with p .06 at seed 43) and does worse than I0 (−0.9,
+and −2.3 with the CI below 0). That is the prompt frame the OSCAR models were trained with, not the instruction's
+words (the gate calls it "a format effect").
+On photos and mixed image + text pages the instruction changes nothing: −0.1 / −0.1 and −1.6 / +0.0 pt. No guard loses.
 The training round (an instruction-finetune, 26 GPU-h) waits on the owner; the recommendation is not to train.
 
 ## Table 1 — the zero-shot probe (round 1), documents
@@ -76,11 +77,13 @@ The numbers-first instruction I2 does not help numeric answers (it is the worst 
 
 ## Table 1b — guards (text, mixed, photos), OSCAR models
 Same regime and columns as Table 1. A guard only counts a LOSS (≥ 3 pt with the CI wholly below 0). Every read:
-all rows judged, 0 unparseable, 0 prompts over the decoder limit, 0 instruction answers at the cap.
+all rows judged, 0 unparseable, 0 prompts over the decoder limit; instruction answers at the cap 0 on text and mixed,
+1 / 1,500 and 2 / 1,500 on photos (bar 5%).
 Text = `eval_data/text_mrqa_ood_1500` (n 1,500, 6 MRQA sources × 250), 53.3 slots per question with no prefix;
 uncompressed decoder **.807** ↑ on the same questions; the ordinary finetunes read plain **.718 / .719** (recorded by
 campaign longread with older eval code: scale only, not paired). Mixed = `eval_data/slotcheck_docqa_imgtext_500`
-(n 500, image + text pages, top 8 pages).
+(n 500, image + text pages, top 8 pages). Photos = `eval_data/mm_naturalqa_1500` (n 1,500: realworldqa / textvqa /
+vizwiz × 500), 52.9 slots per photo with no prefix; uncompressed decoder **.707** ↑ on the same questions.
 
 | set | model (job) | prefix | judge acc ↑ | same model, no prefix ↑ | difference, pt (95% CI) | McNemar p | share of the question's gain filled | slot growth % | verdict |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,16 +94,18 @@ campaign longread with older eval code: scale only, not paired). Mixed = `eval_d
 | text | OSCAR s43 (196937) | I0 format control | .747 | .708 | +3.9 (+2.1, +5.6) | <.001 | 98% | +3.23 | format effect |
 | text | OSCAR s43 (196937) | I1 | .725 | .708 | +1.7 (+0.0, +3.3) | .060 | 42% | +3.97 | no guard loss; I1 − I0 **−2.3** (−4.1, −0.4) p .017 |
 | mixed | OSCAR s42 (196938) | I1 | .666 | .682 | −1.6 (−4.8, +1.6) | .42 | — | +2.61 | no guard loss |
-| mixed | OSCAR s43 (196968) | I1 | running | | | | | | |
-| photos | OSCAR s42 (196966) | I1 | running | | | | | | |
-| photos | OSCAR s43 (196967) | I1 | running | | | | | | |
+| mixed | OSCAR s43 (196968) | I1 | .672 | .672 | +0.0 (−3.2, +3.0) | 1.00 | — | +2.61 | no guard loss |
+| photos | OSCAR s42 (196966) | I1 | .676 | .677 | −0.1 (−1.7, +1.6) | 1.00 | — | +3.94 | no guard loss |
+| photos | OSCAR s43 (196967) | I1 | .679 | .680 | −0.1 (−1.5, +1.4) | 1.00 | — | +3.94 | no guard loss |
 
 Question − I0 (what the question's content adds over the bare frame): text +2.3 (+0.4, +4.3) / +0.1 (−1.7, +1.9);
 documents +14.5 (+12.4, +16.7) / +7.3 (+5.5, +9.1).
 **What it means:** on text, the OSCAR models' gain from the question is mostly the prompt frame they were trained
 with — a content-free sentence recovers it. A fixed instruction's words do not help on text either; at seed 43 they
-do worse than the content-free sentence. Per source, mixed I1 − none: infovqa −4.8 (−11.4, +1.8), mpdocvqa +0.6,
-slidevqa −0.6. Text has only 45 / 1,500 numeric answers, too few for the numeric split.
+do worse than the content-free sentence. On photos and mixed pages the instruction changes nothing at either seed. Per source, mixed I1 − none: infovqa −4.8 (−11.4, +1.8), mpdocvqa +0.6,
+slidevqa −0.6 (s42); infovqa +1.2, mpdocvqa −0.6, slidevqa −0.6 (s43). Photos per source, I1 − none: realworldqa
+−0.2 / +0.4, textvqa −1.2 / −0.4, vizwiz +1.2 / −0.2; numeric photo answers (142 / 1,500) +2.1 / +2.1 (CIs −2.8 to
++7.0), too few to read. Text has only 45 / 1,500 numeric answers, too few for the numeric split.
 The text no-prefix and question reads differ from the recorded qcomp files on 54-75 / 1,500 predictions (means within
 0.33 pt): the recorded ones ran an older `scripts/eval_mm_docqa.py` (md5 dfe32aa0 vs ef3c2b35 now). Only this
 campaign's own reads are paired.
