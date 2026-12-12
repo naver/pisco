@@ -1,0 +1,90 @@
+== campaign instr wake 2026-12-12_1140  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797043202 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=8.4 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=4009 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:196760,196868,196869,196870_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/hook.log
+== wait condition met: job:196760,196868,196869,196870 (ended)   (NEXT was: wake-when job:196760,196868,196869,196870 max 12h)
+== session 876b02ac-eaaa-424f-a914-bf6294bbcd25  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md
+  ↳ # Wake brief — campaign instr — 2026-12-12_1140   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+83 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ <persisted-output> (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN instr — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+171 lines)
+→ Bash: cat STATE.md && echo ---------- && cat known_issues.md && ls -la && ls /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/
+  ↳ <persisted-output> (+25 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md
+  ↳ 1	# STATE — campaign instr   (rewritten WHOLESALE by every LLM wake; never append) (+57 lines)
+→ Bash: ls -la && ls /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/ && head -c 300 known_issues.md && grep -n '^|' known_issues.md | cut -c1-200 | head -80
+  ↳ total 124 (+140 lines)
+All four gate-1 document reads have left the queue; I'm now checking their exit codes and results before pairing them.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 196760,196868,196869,196870 -X -o JobID,State,ExitCode,Elapsed,Start,End,NodeList,Restarts -P 2>&1 | column -t -s'|'; ls -la expQ/instr/; for d in expQ/instr/*/; do echo "== $d"; ls -la $d/e…
+  ↳ JobID   State      ExitCode  Elapsed   Start                End                  NodeList   Restarts (+67 lines)
+→ Bash: ls scripts/instr/ && for j in 196760 196868 196869 196870; do echo "===== $j"; grep -c -i 'exceeds' expQ/instr/read_instr_$j.out; grep -n -i -E 'error|traceback|802|summary|judge acc|^RESULT|md5|rc=' expQ/instr/read_instr_$j.out | grep -v -…
+  ↳ eval_instr.py (+135 lines)
+→ Bash: head -60 scripts/paired_judge.py | grep -n -E 'argparse|add_argument|usage|def main' ; grep -n 'add_argument' scripts/paired_judge.py
+  ↳ 8:import argparse (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/instr && P=/beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py; S=px1003520_mnt512_mm_docqa_1500_1m.json ⏎ for m in qd_s42 qd_s43; do ⏎  N=$m/eval/mm_docqa_pisco_$S ⏎  for x in pisco_px10035…
+  ↳ ### qd_s42 pisco_px1003520_qd_mnt512_mm_docqa_1500_1m.json vs none (+83 lines)
+→ Bash: P=/beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py; S=px1003520_mnt512_mm_docqa_1500_1m.json ⏎ for m in ftP_s42 ftP_s43; do ⏎  N=$m/eval/mm_docqa_pisco_$S ⏎  for x in I0 I1 I2; do echo "### $m $x vs none"; python3 -I $P $m/eval/mm…
+  ↳ ### ftP_s42 I0 vs none (+77 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat scripts/instr/read_instr.sbatch; grep -n -E 'measured|photos|text' campaign_instr/known_issues.md | sed -n '1,20p' | cut -c1-600 | grep -E '^11:'
+  ↳ #!/bin/bash (+100 lines)
+Gate 1 on documents is read: no fixed instruction helps (best +1.5 pt, bar +3). Next I'm launching the text and mixed guard reads the law still requires.
+→ Bash: ls expQ/qcomp/ 2>/dev/null | head; f=$(ls expQ/qcomp/*195793* 2>/dev/null | head -1); echo "log: $f"; grep -n -E '^=== |imgtext|text_mrqa|naturalqa|real|elapsed|[0-9]+s$' "$f" 2>/dev/null | grep -E 'eval_data|done|sec|[0-9]{3,}s' | head -30
+  ↳ bench_195756 (+40 lines)
+→ Bash: f=expQ/qcomp/eval_q_195793.out; grep -n -E '^=== eval_q set' $f; grep -n -E '\[(500/500|1500/1500)\]' $f | cut -c1-120
+  ↳ 11:=== eval_q set 1: QD=1 TOPK=4 CML= /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m (+17 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/instr/eval_instr.py scripts/instr/instr_collator.py scripts/instr/instructions.py scripts/instr/read…
+  ↳ b46cb720  eval_mm_4b.sh (+27 lines)
+→ Bash: expmon runs 2>/dev/null | grep -E '19686[89]|196870|196760' | cut -c1-400; ls .expmon/ 2>/dev/null | head; grep -rl 196868 .expmon/runs* 2>/dev/null | head -3
+  ↳ 196760     ended     -           instr          f7a3779+dirty  read_instr.sbatch kind=eval_mm max_new_tokens=512 mode=pisco ckpt=qd_s42 data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixel (+14 lines)
+→ Bash: grep '"196868"' .expmon/runs.jsonl | head -1 | python3 -I -c 'import json,sys; d=json.loads(sys.stdin.readline()); print({k:d[k] for k in d if k not in ("factors",)})' 2>&1 | cut -c1-1500
+  ↳ {'ts': '2026-12-12 08:13', 'jobid': '196868', 'launcher': 'scripts/instr/read_instr.sbatch', 'argv': ['expQ/instr/qd_s43/model', 'documents', 'none,query,I0,I1,I2'], 'git': '77a751a+dirty', 'outdir': 
+→ Bash: sed -n '78,79p' campaign_instr/known_issues.md | cut -c1-1500; grep -rln -i 'numeric' scripts/*.py scripts/*/*.py 2>/dev/null | head; python3 -I -c ' ⏎ import json ⏎ d=json.load(open("expQ/instr/qd_s42/eval/mm_docqa_instr-I1_px1003520_mnt51…
+  ↳ | the law asks the share of answers at the 512 cap for every read, but the result JSON stores no output-token count and the Qwen3.5 tokenizer may not run on the login node (preview 195795, 2026-12-10) (+10 lines)
+Pairing done; now checking the answer-length health (share of answers at the 512-token cap) and slot counts before launching the text and mixed guard reads.
+→ Bash: cat scripts/qcomp/health_q.sbatch | head -40; python3 -I -c ' ⏎ import json ⏎ d=json.load(open("expQ/instr/qd_s42/eval/mm_docqa_instr-I1_px1003520_mnt512_mm_docqa_1500_1m.json")) ⏎ print(d["summary"].keys() if isinstance(d["summary"],dict) …
+  ↳ #!/bin/bash (+34 lines)
+→ Bash: sed -n '55,66p' docs/review_2026-11-18.md | cut -c1-700; grep -n -i 'numeric' docs/instruction_compression.md scripts/instr/*.py 2>/dev/null | head
+  ↳ **Evaluation** (+13 lines)
+→ Bash: python3 -I -c ' ⏎ import json ⏎ for f in ["expQ/instr/qd_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json"]: ⏎   d=json.load(open(f)); r=d["records"][0]; print(sorted(d["summary"].keys())); print({k:(v if len(str(v))<120 else …
+  ↳ ['anls', 'anls/infovqa', 'anls/mpdocvqa', 'anls/slidevqa', 'answer_style', 'checkpoint', 'drop_unexpanded', 'em', 'em/infovqa', 'em/mpdocvqa', 'em/slidevqa', 'extra_distractors', 'f1', 'f1/infovqa', ' (+5 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/instr/gate1_stats.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/instr/gate1_stats.py (file state is current in your context — no need to Read it back)
+→ Bash: time python3 -I scripts/instr/gate1_stats.py --set mm_docqa_1500_1m --base expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json expQ/instr/qd_s42/eval expQ/instr/qd_s43/eval expQ/instr/ftP_s42/eval expQ/instr/ftP_s4…
+  ↳ == expQ/instr/qd_s42/eval  set mm_docqa_1500_1m  numeric rows 614/1500 (+30 lines)
+Documents result is clear. Now launching the guard reads (text at both seeds, mixed at seed 42) — dry-run first.
+→ Bash: expmon launch --help 2>&1 | grep -E -- '--(dry-run|stage|parent|exclude|time|after-commit|env)' | head; expmon launch --exp instr --stage G_text --parent 196760 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --tim…
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+11 lines)
+→ Bash: X='homer-[005-009],homer-[011-014],homer-017,homer-019' ⏎ expmon launch --exp instr --stage G_text --parent 196760 -p gpu-be --exclude "$X" --time 3:15:00 scripts/instr/read_instr.sbatch expQ/instr/qd_s42/model text none,query,I0,I1 2>&1 | …
+  ↳ output:  /beegfs/scratch/user/hdejean/pisco/expQ/196936/   (unless the script sets a named run dir) (+8 lines)
+→ Bash: M="md5s eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, paired_judge b1b5135d, model 2a1cc007, mm_collator 5a8bb256, eval_instr ffecc1f6, instr_collator 5eaace5b, instructions e7d68c79, read_instr 4a5e90e7 (= the docum…
+  ↳ expmon note: 122 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+7 lines)
+→ Bash: ls expQ/longread/ctl_P_s42/eval/ | grep mm_docqa_1500_1m; python3 -I scripts/paired_judge.py expQ/instr/ftP_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa…
+  ↳ mm_docqa_pisco_k40_px1003520_xd36_mnt512_mm_docqa_1500_1m.json (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/instruction_compression.md
+  ↳ 1	# Instruction compression — a fixed instruction on the compressor side (campaign instr) (+47 lines)
+→ Bash: cat > docs/instruction_compression.md <<'EOF' ⏎ # Instruction compression — a fixed instruction on the compressor side (campaign instr) ⏎  ⏎ Rewritten whenever a gate decides. Law: `campaign_instr/CAMPAIGN.md`. Live state: `campaign_instr/S…
+  ↳ ok
+Results table written to the doc. Now marking the law's prediction against what came out, then rewriting STATE.md.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40; expmon gripe --open --search 'grid factors' 2>&1 | head -8
+  ↳ **Settled** (+19 lines)
+→ Bash: expmon display --exp instr 2>&1 | tail -3; squeue -j 196936,196937,196938 -o '%i %T %r %S' 2>&1
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_instr.html   (0 table rows, 0 media files from 0 runs) (+4 lines)
+→ Bash: cat > campaign_instr/STATE.md <<'EOF' ⏎ # STATE — campaign instr   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ ## TL;DR — where this leaves the question (readable as an email) ⏎ **Answer on documents: a fixed instruction does…
+  ↳ ok
+Now adding the one new symptom to known_issues.md and writing NEXT.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && python3 -I - <<'EOF' ⏎ p="known_issues.md"; s=open(p).read() ⏎ anchor="| gpu-be job shows CANCELLED then RUNNING again" ⏎ row=("| `grep -c exceeds expQ/instr/read_instr_<job>.out` prin…
+  ↳ ok (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --did "gate 1 read on documents, both seeds (196760/196868 OSCAR, 196869/196870 ordinary finetunes); guards launched: text s42/s43 (196936/196937), mixed s42 (196938)" --saw "provisional:…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ StructuredOutput: {"next": "wake-when", "summary": "Gate 1 (documents, n 1,500 paired, both seeds) is read: a fixed compressor-side instruction does not help. OSCAR models: I1 +0.2 [-1.5,+2.0] (s42) / +1.5 [-0.2,+3.1] (s43), I0 +0.5/+0.6, I2 -2.1/-0.7 vs bar…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.6890 turns=37 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Gate 1 (documents, n 1,500 paired, both seeds) is read: a fixed compressor-side instruction does not help. OSCAR models: I1 +0.2 [-1.5,+2.0] (s42) / +1.5 [-0.2,+3.1] (s43), I0 +0.5/+0.6, I2 -2.1/-0.7 vs bar +3; known positive (real question) +15.1/+7.9 holds; ordinary finetunes flat (-0.3 to -1.4). All four reads COMPLETED 0:0, healthy, no-prefix reads identical to recorded ones 1500/1500. Verdicts recorded, deliverable doc rewritten, law prediction marked, new stdlib stats script scripts/instr/gate1_stats.py. Launched guards: text s42/s43 (none/query/I0/I1) and mixed s42 (none/I1). Next wake: pair them, launch photos s42/s43 + mixed s43, then put the arm-T (training) question to the owner, planned recommendation: do not train.", "launched": ["196936", "196937", "196938"], "verdicts": [{"jobid": "196760", "verdict": "closed", "note": "gate 1 documents OSCAR s42: FAIL, I1 +0.2 [-1.5,+2.0], known positive +15.1 holds"}, {"jobid": "196868", "verdict": "closed", "note": "gate 1 documents OSCAR s43: FAIL, I1 +1.5 [-0.2,+3.1], known positive +7.9 holds"}, {"jobid": "196869", "verdict": "closed", "note": "gate 1b ordinary finetune s42: flat, I0/I1/I2 -0.9/-1.4/-1.2"}, {"jobid": "196870", "verdict": "closed", "note": "gate 1b ordinary finetune s43: flat, I0/I1/I2 -0.5/-0.9/-0.3"}], "wake_when": "job:196936,196937,196938 max 12h", "gripes": []}
+== final:
+{"next":"wake-when","summary":"Gate 1 (documents, n 1,500 paired, both seeds) is read: a fixed compressor-side instruction does not help. OSCAR models: I1 +0.2 [-1.5,+2.0] (s42) / +1.5 [-0.2,+3.1] (s43), I0 +0.5/+0.6, I2 -2.1/-0.7 vs bar +3; known positive (real question) +15.1/+7.9 holds; ordinary finetunes flat (-0.3 to -1.4). All four reads COMPLETED 0:0, healthy, no-prefix reads identical to recorded ones 1500/1500. Verdicts recorded, deliverable doc rewritten, law prediction marked, new stdlib stats script scripts/instr/gate1_stats.py. Launched guards: text s42/s43 (none/query/I0/I1) and mixed s42 (none/I1). Next wake: pair them, launch photos s42/s43 + mixed s43, then put the arm-T (training) question to the owner, planned recommendation: do not train.","launched":["196936","196937","196938"],"verdicts":[{"jobid":"196760","verdict":"closed","note":"gate 1 documents OSCAR s42: FAIL, I1 +0.2 [-1.5,+2.0], known positive +15.1 holds"},{"jobid":"196868","verdict":"closed","note":"gate 1 documents OSCAR s43: FAIL, I1 +1.5 [-0.2,+3.1], known positive +7.9 holds"},{"jobid":"196869","verdict":"closed","note":"gate 1b ordinary finetune s42: flat, I0/I1/I2 -0.9/-1.4/-1.2"},{"jobid":"196870","verdict":"closed","note":"gate 1b ordinary finetune s43: flat, I0/I1/I2 -0.5/-0.9/-0.3"}],"wake_when":"job:196936,196937,196938 max 12h","gripes":[]}
+== rc=0 secs=474
+== verify: 11/14
+== codereview: 0/1

@@ -1,0 +1,19 @@
+== code review 2026-12-12_1140  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/CODEREVIEW_INPUT.md
+== session 18292d3a-e06e-46ce-b2e4-11140d11c497  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign instr -- 2026-12-12_1140 (+98 lines)
+→ Grep: {"pattern": "query_id|mems_used|judge_unparseable|\"answers\"", "path": "/beegfs/scratch/user/hdejean/pisco/scripts", "glob": "{eval_mm_docqa,judge_mm_docqa,eval_instr}.py", "output_mode": "content", "head_limit": 40}
+  ↳ scripts/eval_mm_docqa.py:137:    document (first 12 characters differ), then all pages shuffled (seeded by query_id), gold_positions remapped.""" (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/judge_mm_docqa.py
+  ↳ 85	                    r[f"judge_{prev}"] = r["judge"] (+39 lines)
+→ Grep: {"pattern": "_mnt|mm_docqa_", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/instr/eval_instr.py", "output_mode": "content"}
+  ↳ No matches found
+→ Grep: {"pattern": "_mnt|_qd", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 51:QDARG=""; QDF=""; [[ "${QD:-0}" == "1" ]] && { QDARG="--query_dependent"; QDF=" query_dependent=1"; SUF="${SUF}_qd"; } (+1 lines)
+→ StructuredOutput: {"summary": "The change adds one stdlib-only reporting script, `scripts/instr/gate1_stats.py`, which prints gate-1 side numbers (accuracy, growth, gap fill, numeric vs non-numeric) from the eval result JSONs. It only reads result files and …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.2076 turns=7 is_error=False denials=0
+== declared: {"summary": "The change adds one stdlib-only reporting script, `scripts/instr/gate1_stats.py`, which prints gate-1 side numbers (accuracy, growth, gap fill, numeric vs non-numeric) from the eval result JSONs. It only reads result files and is safe to run. I found no bugs, though I did not confirm the name of the instr result files.", "findings": [{"file": "scripts/instr/gate1_stats.py", "line": 45, "severity": "suggestion", "problem": "The glob `mm_docqa_*_mnt{cap}_{set}.json` and the `none`/`query` split (starts with `mm_docqa_pisco_`, contains `_qd_`) fit the `eval_mm_4b.sh` suffixes (`_qd`, then `_mnt512`). I could not confirm that `eval_instr.py` writes `mm_docqa_instr-I*_..._mnt512_<set>.json`, because its output name did not show up in my grep. If the name differs, the instr rows are silently dropped from the table.", "fix": "Check that the file names `eval_instr.py` writes match the glob and the `instr-([^_]+)` label regex, and print a warning when no instr file matches."}]}
+== final:
+{"summary":"The change adds one stdlib-only reporting script, `scripts/instr/gate1_stats.py`, which prints gate-1 side numbers (accuracy, growth, gap fill, numeric vs non-numeric) from the eval result JSONs. It only reads result files and is safe to run. I found no bugs, though I did not confirm the name of the instr result files.","findings":[{"file":"scripts/instr/gate1_stats.py","line":45,"severity":"suggestion","problem":"The glob `mm_docqa_*_mnt{cap}_{set}.json` and the `none`/`query` split (starts with `mm_docqa_pisco_`, contains `_qd_`) fit the `eval_mm_4b.sh` suffixes (`_qd`, then `_mnt512`). I could not confirm that `eval_instr.py` writes `mm_docqa_instr-I*_..._mnt512_<set>.json`, because its output name did not show up in my grep. If the name differs, the instr rows are silently dropped from the table.","fix":"Check that the file names `eval_instr.py` writes match the glob and the `instr-([^_]+)` label regex, and print a warning when no instr file matches."}]}
+== rc=0
