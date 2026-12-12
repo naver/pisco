@@ -1,7 +1,7 @@
 {
  "label": "longread",
  "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_longread",
- "generated": "2026-12-12 06:54",
+ "generated": "2026-12-12 13:57",
  "mission": "Successor of campaign 'longdoc' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner 2026-12-09, QUESTION.md, \"both as recommended\"), two parts, in this order:** (1) **Answer cap.** The shared eval cuts every answer at 32 tokens, which cuts the uncompressed decoder's sentences (LongDocURL judge .340 at cap 32 \u2192 .717 at cap 256, jobs 191634 \u2192 191669). Re-measure the yardstick at cap 512 for the uncompressed decoder and for the models this campaign compares, on the house sets and on the long-document sets it gates on, before any training arm is judged. Old cap-32 numbers stay as recorded; nothing is overwritten.",
  "window": [
   "2026-12-09",
@@ -9,10 +9,10 @@
  ],
  "until": "2027-03-09",
  "over": false,
- "ticks": 121,
- "wakes": 16,
+ "ticks": 135,
+ "wakes": 17,
  "wakes_bad": 5,
- "gpu_h": 51.1,
+ "gpu_h": 62.4,
  "card_h": 0,
  "idle_max_h": 11.4,
  "idle_flag": false,
@@ -227,27 +227,27 @@
  "open": [
   {
    "jobid": "196320",
-   "state": "RUNNING",
-   "arm": "ft_long.sbatch",
-   "text": "ft_long.sbatch \u2014 job 196320 RUNNING 15:18:51"
+   "state": "COMPLETED",
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
+   "text": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000 \u2014 job 196320 COMPLETED, no verdict"
   },
   {
    "jobid": "196321",
-   "state": "PENDING",
+   "state": "COMPLETED",
    "arm": "MNT=512 PX=1003520",
-   "text": "MNT=512 PX=1003520 \u2014 job 196321 PENDING 0:00"
+   "text": "MNT=512 PX=1003520 \u2014 job 196321 COMPLETED, no verdict"
   },
   {
    "jobid": "196322",
-   "state": "PENDING",
-   "arm": "MNT=512 PX=1003520",
-   "text": "MNT=512 PX=1003520 \u2014 job 196322 PENDING 0:00"
+   "state": "COMPLETED",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=longdoc_text_1500 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "text": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=longdoc_text_1500 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 \u2014 job 196322 COMPLETED, no verdict"
   },
   {
    "jobid": "196490",
-   "state": "RUNNING",
-   "arm": "MNT=512 PX=1003520",
-   "text": "MNT=512 PX=1003520 \u2014 job 196490 RUNNING 1:37:55"
+   "state": "COMPLETED",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43_m2 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "text": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43_m2 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 \u2014 job 196490 COMPLETED, no verdict"
   }
  ],
  "findings": [
@@ -258,7 +258,7 @@
   "health OK (arm C control s42, 5 sets at MNT=512 PX=1003520): documents .650 / photos .686 / text .718 (n 1,500 each, health 195859), 10 pages .505 / 40 pages .419 (n 1,407 each, health 195988); preempted twice, per-set resume, set 5 regenerated 05:24-08:41 homer-010 at md5 09ae66f9/ef3c2b35/02bc8748/2a1cc007; COMPLETED 0:0 (job 195853, closed)"
  ],
  "wrong": [
-  "5 of 16 LLM wakes returned rc\u22600.",
+  "5 of 17 LLM wakes returned rc\u22600.",
   "Alert raised: the last two LLM wakes failed fast (rc!= in <s) \u2014 unknown: r|2026-12-09.",
   "Alert raised: the last two LLM wakes failed fast (rc!= in <s) \u2014 unknown: r|2026-12-10.",
   "4 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 195757 195758 195759 195791."
@@ -473,34 +473,34 @@
    "headline": "health OK + arm T seed 42 gate read (cap 512, PX 1003520, n paired per question): Delta_drop = (T p40 - T p10) - (ctl s42 p40 - ctl s42 p10) = +4.9 pt [+2.3,+7.5], sign 190/125 p=.0003, n 1,407 (length_effect.py 2ef82f2c --strip_bucket, expQ/longread/length/T_s42_Ddrop_judge.json): T p10 .525 / p40 .488 (drop -3.7) vs control .505 / .419 (-8.6); p40 T-ctl +6.9 [+4.8,+9.1] 171/74, p10 +2.0 [-0.1,+4.1] 125/97. Guards (paired_judge.py a3cc13b2, 10,000 boot, expQ/longread/length/T_s42_guard_*.txt): documents .630 vs re-read control ctl_P_s42_m2 .650 = -2.0 [-3.9,-0.1] McNemar 99/129 p .055 (infovqa -3.6, mpdocvqa -1.4, slidevqa -1.0) -> by the law's reading (>= 1 pt with CI wholly below 0) the documents guard FAILS at seed 42; photos .677 vs .686 = -0.9 [-2.3,+0.6] held; text .703 vs .718 = -1.5 [-3.1,+0.1] held. Health: COMPLETED 0:0 5:41:41 homer-010, 6/6 sets rc 0, all rows judged, 0 unparseable, at cap <= 1.49%, mems_used = audit (1,689,350 / 6,757,206), md5 09ae66f9/ef3c2b35/02bc8748/2a1cc007 on every set = control sets 2-5 and the re-read; control documents re-read .650 = recorded .650"
   },
   {
-   "arm": "ft_long.sbatch",
+   "arm": "kind=ft_mm init=P samples=28000 bs=1 accum=64 topk=4 max_pixels=451584 ft_data=mm_ft_natural_8k_teacher:8000",
    "jobid": "196320",
-   "state": "RUNNING",
-   "gpu_h": 15.3,
+   "state": "COMPLETED",
+   "gpu_h": 16.3,
    "verdict": "-",
    "headline": "probe @0.94 loss400=.420 s42_loss400=.435 eval_loss400=.321 s42_eval_loss400=.340 loss410=.408 s42_loss410=.354 gnorm400=5.75 s42_gnorm400=2.63 s_step=123 nan=0"
   },
   {
    "arm": "MNT=512 PX=1003520",
    "jobid": "196321",
-   "state": "PENDING",
-   "gpu_h": 0.0,
+   "state": "COMPLETED",
+   "gpu_h": 5.9,
    "verdict": "-",
    "headline": "-"
   },
   {
-   "arm": "MNT=512 PX=1003520",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=longdoc_text_1500 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
    "jobid": "196322",
-   "state": "PENDING",
-   "gpu_h": 0.0,
+   "state": "COMPLETED",
+   "gpu_h": 2.7,
    "verdict": "-",
    "headline": "probe T_s42_longtext=.401 T_s42_longtext_n=2246"
   },
   {
-   "arm": "MNT=512 PX=1003520",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43_m2 data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
    "jobid": "196490",
-   "state": "RUNNING",
-   "gpu_h": 1.6,
+   "state": "COMPLETED",
+   "gpu_h": 3.3,
    "verdict": "-",
    "headline": "-"
   }

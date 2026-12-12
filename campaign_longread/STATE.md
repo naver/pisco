@@ -1,68 +1,59 @@
 # STATE — campaign longread   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-12 06:51-07:05. Woken by: `expmon check` flagging control re-read 196490 as "starved util=0% over 428m". Diagnosis: benign (known_issues row "40-page eval starved"): the job was preempted at 23:41 and requeued at 05:16; the 428-min window includes the 5.5 h it sat PENDING (gripe 8bd028a9 +1). Its 40-page set regenerates at the seed-42 twin's pace, GPU 39% / 46 GB. Nothing launched (cells 30 / 30 used). NEXT `wake-when job:196321,196490 max 14h` + `full`.
+Last wake: 2026-12-12 13:51-14:20. Woken by: `wake-when job:196321,196490` met (both COMPLETED 0:0; 196320 and 196322 also COMPLETED 0:0). Read the arm-T gate at seed 43 and the descriptive rows, recorded 4 verdicts, rewrote `docs/longread.md`, refreshed the display page, posted the result to qmem / firstshot / instr (news n6d4831), wrote the owner's end checkpoint (BLOCKED.md, 2 questions). Nothing launched (cells 30 / 30). NEXT `waiting-owner`.
 
 ## TL;DR — where this leaves the question
 **Settled**
-- Arm T seed 42 gate read (cap 512, PX 1,003,520, paired per question) — job 196288, closed:
-  - Δ_drop = (T p40 − T p10) − (control s42 p40 − control s42 p10) = **+4.9 pt [+2.3, +7.5]**, sign test 190 / 125, p = .0003, n 1,407 (`expQ/longread/length/T_s42_Ddrop_judge.{json,txt}`, length_effect.py 2ef82f2c `--strip_bucket`). T p10 .525 / p40 .488 (drop −3.7 pt) vs control .505 / .419 (−8.6 pt). Per size: p40 +6.9 [+4.8, +9.1] (171 / 74), p10 +2.0 [−0.1, +4.1] (125 / 97).
-  - Guards (paired_judge.py a3cc13b2, 10,000 resamples, `expQ/longread/length/T_s42_guard_{docs,photos,text}.txt`): house documents .630 vs control re-read `ctl_P_s42_m2` .650 = **−2.0 [−3.9, −0.1]**, McNemar 99 / 129 p .055 (infovqa −3.6, mpdocvqa −1.4, slidevqa −1.0) → by the law's reading ("≥ 1 pt with its CI wholly below 0") the documents guard FAILS at seed 42; photos .677 vs .686 = −0.9 [−2.3, +0.6] held; text .703 vs .718 = −1.5 [−3.1, +0.1] held.
-  - Health: COMPLETED 0:0 5:41:41 homer-010, 6 / 6 sets rc 0, every row judged, 0 unparseable, answers at the cap ≤ 1.49%, `mems_used` = audit 1,689,350 / 6,757,206; md5 09ae66f9 / ef3c2b35 / 02bc8748 / 2a1cc007 on every set (= control sets 2-5 and the re-read). Control documents re-read .650 = recorded .650.
-- Arm T seed 42 training health PASS — job 195856, closed: 437 / 437 steps = 28,000 rows = 1 epoch, 0 NaN, 16:07 wall homer-018; last-10 loss .399 vs control .392; config check 3 differences, 0 unexpected; slot histogram = audit 195788 (15% of document rows at ≥ 1,198 slots, p50 2,395, max 4,843).
-- Arm C yardstick at answer cap 512, house sets, n 1,500 per set, health PASS (all judged, 0 unparseable, answers at the cap ≤ 2 / 1,500) — health job 195859: control s42 documents / photos / text .650 / .686 / .718 (195853); control s43 .646 / .679 / .719 (195854); uncompressed .824 / .707 / .807 (195855).
-- Arm C long-document sets (10 / 40 consecutive pages of one PDF), n 1,407 per file, health PASS (answers at the cap ≤ 2.91%, `mems_used` = audit) — job 195988: control s42 .505 / .419 (−8.6 pt), control s43 .514 / .444 (−7.0 pt), uncompressed .672 / .659 (−1.4 pt; recorded files 192287 / 192267).
-- Re-run check PASS: uncompressed 10-page set at cap 512 reproduces recorded 192287 on 1,407 / 1,407 answers — job 195857.
-- Arm F feasibility PASS — audit 195788 and smoke 195790 (130.5 s/step, 58.6 GiB peak).
-- Δ_drop known-positive control PASS: arm U's D +.0284 / +.0334 recovered, self-pair 0 — job 195792.
-- Plumbing: 195785-195791, 195858; node-fault launches 195757-195762, 195767-195769.
-- provisional (decides nothing): cap 32 → 512, uncompressed decoder, house documents, paired n 1,500: .809 → .824 = +1.5 pt [+0.9, +2.2], 23 gained / 0 lost (22 on SlideVQA). The cap-32 file `expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mm_docqa_1500_1m.json` carries no job marker or md5, so it cannot meet the same-md5 rule (`expQ/longread/length/C_base_docs_cap512_vs_cap32.txt`).
+- Arm T seed 43 gate read (cap 512, PX 1,003,520, paired per question) — job 196321, closed:
+  - Δ_drop = (T p40 − T p10) − (control s43 re-read p40 − p10) = **+4.2 pt [+1.6, +6.7]**, sign 172 / 119, p = .0023, n 1,407 (`expQ/longread/length/T_s43_Ddrop_judge.{json,txt}`, length_effect.py 2ef82f2c `--strip_bucket`). T p10 .521 / p40 .484 (drop −3.7 pt) vs control `ctl_P_s43_m2` .523 / .444 (−7.9 pt). Per size: p40 +4.0 [+1.9, +6.0] (139 / 83, p .0002), p10 −0.2 [−2.3, +1.9] (107 / 110).
+  - Guards vs `ctl_P_s43_m2` (paired_judge.py b1b5135d, 10,000 resamples, `T_s43_guard_{docs,photos,text}.txt`): house documents .627 vs .646 = **−1.9 [−4.1, +0.3]**, McNemar 119 / 147 p .098 (slidevqa −4.2 [−7.2, −1.2] p .009, infovqa −1.0, mpdocvqa −0.4) → held by the law's reading (CI not wholly below 0); photos .675 vs .679 = −0.5 [−2.1, +1.1]; text .715 vs .717 = −0.2 [−1.6, +1.2].
+  - Health: COMPLETED 0:0 5:54:31 homer-018, 6 / 6 sets rc 0, every row judged, 0 unparseable, answers at the cap ≤ 2.35%, `mems_used` = audit 1,689,350 / 6,757,206; md5 b46cb720 / ef3c2b35 / 02bc8748 / 2a1cc007 on every set of both sides (`health_multi_196321.json`, `health_multi_196490.json`).
+  - Sensitivity, decides nothing (pre-merge md5, not a legal pair): against the recorded control `ctl_P_s43` Δ_drop = +3.3 [+0.7, +5.9], p .014 (`T_s43_Ddrop_vs_recorded_ctl_SENSITIVITY.txt`).
+- Arm T seed 42 gate read — job 196288, closed: Δ_drop **+4.9 pt [+2.3, +7.5]**, sign 190 / 125, p .0003, n 1,407; T .525 / .488 vs control .505 / .419. Guards vs `ctl_P_s42_m2`: house documents .630 vs .650 = **−2.0 [−3.9, −0.1]** McNemar 99 / 129 p .055 → FAILS by the law's reading; photos −0.9 [−2.3, +0.6], text −1.5 [−3.1, +0.1] held.
+- **Arm T gate, both seeds: does not pass.** The Δ_drop bar (≥ +3 pt, CI > 0) is met at both seeds (+4.9 / +4.2); the documents guard fails at seed 42 (CI wholly below 0) and holds just at seed 43, with the same size of loss (−2.0 / −1.9). Not PROMISING (the gain clears the noise band), so no mixed repeat. Closing it is the owner's end checkpoint (BLOCKED.md).
+- Arm T training health PASS at both seeds: seed 43 job 196320, closed (437 / 437 steps = 28,000 rows = 1 epoch, 0 NaN, 16:16:35 homer-007, last-10 loss .4045 vs control .400, config check 3 differences 0 unexpected, held-out loss .320 at the end); seed 42 job 195856, closed (16:07, last-10 .399 vs .392).
+- Control s43 re-read at the post-merge code — job 196490, closed: photos .679 / text .717 / 10 pages .523 / 40 pages .444, health OK. Versus the recorded `ctl_P_s43` files: 40 pages 1,407 / 1,407 and documents 1,500 / 1,500 identical answers; 10 pages 1,060 / 1,407 (+0.9 [−0.3, +2.2], 47 / 34); photos 1,318 / 1,500 (.679 both); text 1,427 / 1,500 (.717 vs .719). Cause not isolated (known_issues row).
+- Descriptive rows, seed 42 vs control s42, decide nothing — job 196322, closed (`T_s42_rows_{docs40,longtext}.txt`): house documents padded to 40 pages .604 vs .601 = +0.3 [−1.7, +2.3] (both 09ae66f9); long text n 2,246 .401 vs .415 = −1.4 [−2.8, +0.0], by length 4k −3.3 [−5.8, −0.8], 8k −3.1 [−5.7, −0.5], 16k −2.0 [−4.9, +0.9], 32k **+5.1 [+1.2, +9.0]** (both b46cb720); uncompressed long text .594 (recorded file, cap 512).
+- Arm C yardstick at cap 512, house sets n 1,500, health PASS — health job 195859: control s42 .650 / .686 / .718, control s43 .646 / .679 / .719, uncompressed .824 / .707 / .807 (documents / photos / text).
+- Arm C long-document sets n 1,407, health PASS — job 195988: control s42 .505 / .419, s43 .514 / .444, uncompressed .672 / .659 (10 / 40 pages).
+- Re-run check PASS (1,407 / 1,407) — job 195857. Arm F feasibility PASS — 195788 / 195790. Δ_drop known-positive control PASS — 195792.
+- provisional (decides nothing): cap 32 → 512, uncompressed decoder, house documents, n 1,500: .809 → .824 = +1.5 pt [+0.9, +2.2], 23 gained / 0 lost (the cap-32 file has no job marker or md5; `expQ/longread/length/C_base_docs_cap512_vs_cap32.txt`).
+- provisional (descriptive, not a gate): the house-documents losses overlap across seeds more than chance (32 questions lost at both seeds, 12.6 expected if independent; 129 / 147 lost per seed); answer length unchanged (median 1 word, mean 2.4-2.6).
 
 **Open, and running**
-- Arm T seed 43 finetune — 196320 RUNNING homer-007: step 410 of 437 at 15:13 wall (0.94 epoch ≈ 26,200 rows), ≈ 123 s/step, 0 NaN. Same point as seed 42: loss at step 400 .420 vs .435, held-out eval loss at step 400 **.321 vs .340**; one grad-norm spike 5.75 at step 400 (seed 42 had 2.63 there), back to .53 at step 410 (probe recorded). Expect end ≈ 2026-12-12 08:00.
-- Arm T seed 43 eval — 196321 PENDING `afterok:196320`: group 1 control s43 house documents re-read (`ctl_P_s43_m2`), group 2 T s43 on documents, photos, text, 10 pages, 40 pages. Post-merge code. `--time 17:06:00`.
-- Control s43 re-read at the post-merge code — 196490 RUNNING homer-010 (`ctl_P_s43_m2` on photos, text `CML=4096`, 10 and 40 pages `CML=1024 DML=5612 TOPK=1000`, `MNT=512 PX=1003520`). Preempted 2026-12-11 23:41 after 3:16 on homer-018 with photos, text and 10 pages generated and judged; requeued 05:16 on homer-010, those three reused by the per-set markers, 40 pages regenerating: row 660 / 1,407 at 5,586 s (seed-42 twin 196288: 4,986 s at the same row). Set-4 md5 b46cb720 / ef3c2b35 / 02bc8748 / 2a1cc007, no Error 802. Expect end ≈ 2026-12-12 09:00.
-- Reported rows (decide nothing) — 196322 PENDING (Priority, scheduler start ≈ 2026-12-12 17:15), preempted twice (2026-12-11 23:32, 2026-12-12 05:16). Kept by the per-set markers:
-  - group 1 T s42 on house documents padded to 40 pages (`XD=36 TOPK=40 DML=8192`): judge **.604** (infovqa .456, mpdocvqa .668, slidevqa .688); generated pre-merge 09ae66f9.
-  - group 2 control s42 on the same set: generated and judged pre-merge 09ae66f9 in the first run; number not read yet.
-  - group 3 T s42 on long text `longdoc_text_1500` (`CML=1024 DML=5232 TOPK=1000`): judge **.401**, n 2,246, 0 unparseable (4k .399 / 8k .402 / 16k .401 / 32k .402); post-merge b46cb720.
-  - group 4 control s42 on long text: regenerates from row 0 at b46cb720 (was at 100 / 2,246).
-  - Each pair sits on one side of the merge (groups 1-2 old code, 3-4 new code). The previous wake's verifier confirmed md5 09ae66f9 in groups 1 and 2 of the first run's log; the requeued log no longer holds those lines.
+- Nothing running. Two owner questions open in BLOCKED.md: (1) end checkpoint: close arm T as "not passed, trade-off", plain fail, or a fix round (recommend: close as trade-off, 0 GPU-h); (2) one mixed-documents descriptive job, needs `CAMP_MAX_CELLS` 30 → 31 (recommend: run it, ≈ 8.2 GPU-h).
 
 ## Owned jobs (jobid | arm | state | what | eta | note)
 | job | arm | state | what | eta | note |
 |---|---|---|---|---|---|
-| 196320 | T | RUNNING | seed 43 finetune, 1 epoch | ≈ 2026-12-12 08:00 | loaded pre-merge code at 15:35; a requeue would load the new train.py / mm_collator (default batch identical by test) |
-| 196321 | T_eval | PENDING (afterok 196320) | ctl s43 documents re-read + T s43 on 5 sets | ≈ 6 h after it starts | post-merge code |
-| 196490 | T_eval | RUNNING (restart 1) | ctl s43 re-read on photos / text / p10 / p40 | ≈ 2026-12-12 09:00 | post-merge code; pairs with 196321's T s43 sets 2-5 |
-| 196322 | T_rows | PENDING (restart 2) | T s42 + ctl s42 on 40-page house documents and long text | ≈ 3.5 h after it starts | decides nothing |
-| 196288 | T_eval | closed | seed 42 gate read | — | verdict above |
-| 195856 | T | closed | seed 42 finetune | — | model `expQ/longread/T_docpages_v1_s42/model` |
+| 196320 | T | closed | seed 43 finetune, 1 epoch | — | model `expQ/longread/T_docpages_v1_s43/model` |
+| 196321 | T_eval | closed | seed 43 gate read + control documents re-read | — | verdict above |
+| 196490 | T_eval | closed | control s43 re-read, 4 sets | — | pairs with 196321 |
+| 196322 | T_rows | closed | descriptive rows, seed 42 | — | decides nothing |
+| 196288 / 195856 | T | closed | seed 42 gate read / finetune | — | model `expQ/longread/T_docpages_v1_s42/model` |
 | 195853-195859, 195988 | C | closed | yardstick at cap 512 | — | — |
-| 195785-195792, 195858 | F, T_ctl, C_health | closed | builds, audits, smoke, controls | — | — |
+| 195785-195792 | F, T_ctl | closed | builds, audits, smoke, controls | — | — |
 
 ## Code versions: pair PER SET (law: same md5s)
-- Before the merge (seed 42 and all arm-C files): eval_mm_4b.sh 09ae66f9, eval_mm_docqa.py ef3c2b35, judge 02bc8748, model.py 2a1cc007, mm_collator.py 8ca0cd51, paired_judge a3cc13b2.
-- Since merge 9ac6bf7 (2026-12-11 19:53): eval_mm_4b.sh **b46cb720**, mm_collator.py **5a8bb256**, paired_judge **b1b5135d**, judge_prompts 1bf05bc8; eval_mm_docqa.py ef3c2b35, judge 02bc8748, model.py 2a1cc007 unchanged. Other tools: length_effect 2ef82f2c, eval_multi edab1109, eval_seq a0a2a212.
-- Why seed 43 re-reads its control instead of pairing across the merge: known_issues row 1. Campaign firstshot has since shown the merge inert on the compressed read path (9,000 / 9,000 identical predictions and verdicts, jobs 196714 / 196715); longread still keeps the law's same-md5 line, and the re-read is already paid for.
-- CODEREVIEW.md (2026-12-10) suggestions on eval_multi.sbatch are both already in the file: exit 1 when fewer sets judged than run (`NS` check), and a group-level `MNT=` is refused.
+- Before the merge (seed 42, its control, all arm-C files, both 40-page-padded house documents files of 196322): eval_mm_4b.sh 09ae66f9, eval_mm_docqa.py ef3c2b35, judge 02bc8748, model.py 2a1cc007, mm_collator.py 8ca0cd51.
+- Since merge 9ac6bf7 (2026-12-11 19:53; seed 43, its re-read control, both long-text files of 196322): eval_mm_4b.sh b46cb720, mm_collator.py 5a8bb256, paired_judge b1b5135d; the others unchanged. Tools: length_effect 2ef82f2c, eval_multi edab1109, eval_seq a0a2a212.
 
 ## Open arms and the next decision for each
 | arm | status | next |
 |---|---|---|
 | C, F | done | nothing |
-| T seed 42 | read: Δ_drop +4.9 (bar met), documents guard −2.0 [−3.9, −0.1] (fails by the law's reading) | nothing until seed 43 |
-| T seed 43 | training at 0.94 epoch; eval chained; control re-read on its last set | when 196321 and 196490 end: training health of 196320 (437 / 437 steps, 0 NaN, last-10 loss vs control s43 .400, config check 0 unexpected) and `expmon verdict`; eval health of both (exit 0, all judged, 0 unparseable, at the cap < 5%, `mems_used` = audit, md5 lines per set = b46cb720 / ef3c2b35 / 02bc8748 / 2a1cc007 on BOTH sides). Then on the frontend (stdlib, seconds; SAVE every output under `expQ/longread/length/T_s43_*`): `length_effect.py --strip_bucket --json …` (T s43 p40/p10 vs **`ctl_P_s43_m2/eval`** p40/p10), `paired_judge.py --boot 10000` documents / photos / text, all vs **`ctl_P_s43_m2`**. Also report the control re-read vs the recorded `ctl_P_s43` files (should agree). Arm verdict per the law: PASS needs Δ_drop ≥ +3 with CI > 0 at both seeds AND no guard ≥ 1 pt with CI wholly below 0. If the documents guard fails again, the arm does not pass; closing it or offering it as a trade-off (long inputs better, short documents worse) is the owner's end checkpoint (BLOCKED.md, "Stop rule"). If Δ_drop misses at s43 by < 1 pt → PROMISING → mixed repeat is ONE owner question (18 GPU-h, outside the 90). Then write `docs/longread.md` (Deliverable) and `expmon display --exp longread`, and post the result to qmem / firstshot / instr with `expmon handoff tell` |
-| reported rows | 196322 pending, groups 1-3 done | when it ends: paired_judge T s42 vs control s42 on the 40-page house documents (both 09ae66f9) and on long text (both b46cb720); report beside the gate, decide nothing |
+| T (both seeds) | read: Δ_drop met at both seeds, documents guard fails at seed 42 → not passed | owner's end checkpoint (BLOCKED.md question 1). On a REQUEST: write the answered verdict in `docs/longread.md`, hand the HANDOFF.md line to the pisco chat (`expmon handoff add --to pisco`), then close-out (report, retro, `expmon gripe -c retro`, `expmon campaign standby`) |
+| mixed-documents descriptive row | not run (cell cap spent) | BLOCKED.md question 2. If the cap becomes 31: ONE `expmon launch --exp longread` of `scripts/longread/eval_multi.sbatch` with two groups (T s42 and `ctl_P_s42_m2` on `longdoc_mixed_1500_m10` then `_m40`, `CML=1024 DML=5612 TOPK=1000`, env `MNT=512 PX=1003520`), `-p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019`, `--time 12:21:00` (measured 192357 1:11:51 + 192325 2:55:10, × 3); copy the group syntax from 196490's runs.jsonl entry (`expmon lineage 196490`); `--dry-run` first; md5s in the intent note. Pair with `length_effect.py --strip_bucket` (Δ_drop on mixed) and report as a row that decides nothing |
 
 ## Budget
-- GPU-hours: 51.1 on 30 runs (`expmon campaign report`, running jobs counted to now). Projected: seed 43 training ≈ 1 more + its eval ≈ 6 + control re-read ≈ 2.5 more + reported rows ≈ 3.5 more → ≈ 64 of 90. The two preemptions of 196322 and one of 196490 cost ≈ 4 GPU-h of regenerated sets.
-- **Cells: 30 of 30 used.** Any further cell, including a relaunch of a failed seed-43 training or eval, needs BLOCKED.md first (law: "Over either: BLOCKED.md"). All four jobs run with `--requeue`, so a preemption does not need a new cell.
-- Pre-authorised if a cell pends > 6 h on gpu-be for Priority: move it to `gpu,gpu-be` after `gpucap land a100 1` (trainings + this ≤ 8 GPUs on `gpu`). 196322 has pended since 05:16; check at the next wake.
+- GPU-hours: 62.4 of 90 on 30 runs (`expmon campaign report`). The mixed row would add ≈ 8.2 → ≈ 70.6.
+- **Cells: 30 of 30 used.** Any further job needs the owner (BLOCKED.md question 2).
 
 ## Hand-offs / news
-- Nothing settled this wake, so nothing posted to qmem / firstshot / instr. The control s43 re-read files at the new code will sit in `expQ/longread/ctl_P_s43_m2/eval/` (tell qmem at the read wake).
+- Posted news n6d4831 to qmem / firstshot / instr: the gate result and where the control s43 re-read files are.
 - No hand-off open.
 
 ## Blockers / needs the owner
-- None open now. Expected at the seed-43 wake: the law's end checkpoint (Stop rule), likely with a trade-off question if the documents guard fails again.
+- BLOCKED.md: (1) end checkpoint for arm T; (2) one more job for the mixed-documents row (`CAMP_MAX_CELLS` 30 → 31).
+- Gripe +1 be8057a1: `expmon display --exp longread` prints "0 table rows … from 0 runs" while the page holds 31 grid rows; `expmon results` fails headless (`pixi` not on PATH).
 - Worth telling the cluster admin: homer-011 to 014, 017, 019 gave CUDA Error 802 after the 2026-12-09/10 reboot; still excluded from this campaign's GPU cells.

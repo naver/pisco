@@ -1,13 +1,14 @@
 # Campaign longread — answer cap 512, then a long-input finetune
 
-Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-12-11 15:40. Law: `campaign_longread/CAMPAIGN.md`.
+Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-12-12 14:10. Law: `campaign_longread/CAMPAIGN.md`.
 
-**Where it stands (2026-12-11 15:40).** Seed 42 of the long-input finetune shrinks the 40-page loss: the drop from 10
-to 40 pages is 3.7 pt instead of the control's 8.6 pt, so Δ_drop = +4.9 pt [+2.3, +7.5] (bar: +3 pt with the CI above
-0, at both seeds). But on the short house documents it scores 2.0 pt below its control, with a CI just below 0
-[−3.9, −0.1] (McNemar p .055): by the law's reading that guard fails at seed 42. Seed 43 trains now (≈ 16 h, then
-≈ 6 h of evaluation); it decides both the gate and whether the documents loss is real. Two descriptive reads of
-seed 42 run beside it (40-page house documents, long text).
+**Where it stands (2026-12-12).** The long-input finetune does what it was built for, at both seeds: going from 10
+to 40 pages costs it 3.7 pt instead of its control's 8.6 / 7.9 pt, so Δ_drop = **+4.9 pt [+2.3, +7.5]** (seed 42) and
+**+4.2 pt [+1.6, +6.7]** (seed 43); bar +3 pt with the CI above 0 at both seeds: met. The price: on the short house
+documents (4 pages) it scores **2.0 / 1.9 pt below** its control at both seeds. At seed 42 that CI lies wholly below 0
+[−3.9, −0.1], so by the law's guard rule the arm **does not pass**; at seed 43 the CI just reaches 0 [−4.1, +0.3].
+Photos and text hold at both seeds. Whether to keep it as an opt-in long-input recipe (a trade-off) or close it is the
+owner's end checkpoint (`campaign_longread/BLOCKED.md`). Nothing is switched on.
 
 Regime of every number below: Qwen3-8B rubric judge accuracy in [0, 1] (↑ better), pt = .01, greedy, answer cap
 512 tokens unless a column says 32, compression 8 tokens per `<MEM>` slot ≈ 120 slots per page, paired per question.
@@ -58,32 +59,52 @@ Sources: control cells 195853 / 195854, uncompressed 195855, health 195859 (hous
 What it means: the decoder can be shown rows of up to ~4,800 slots (today's finetune: at most 488) on one GPU in
 under a day, with the other 25,000 rows exactly as the control saw them.
 
-## 3. The long-input gate (arm T)
+## 3. The long-input gate (arm T) — read at both seeds
 
 | arm | seed | p10 ↑ | p40 ↑ | p40 − p10 ↑ | control's p40 − p10 ↑ | Δ_drop (95% CI, sign test) | house documents / photos / text vs control, pt (95% CI) | uncompressed p10 / p40 ↑ | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T | 42 | .525 | .488 | −3.7 pt | −8.6 pt (.505 → .419) | **+4.9 pt [+2.3, +7.5]**, 190 better / 125 worse, p .0003 | **−2.0 [−3.9, −0.1]** (McNemar p .055) / −0.9 [−2.3, +0.6] / −1.5 [−3.1, +0.1] | .672 / .659 | PASS (training: 1 epoch = 28,000 rows, 0 NaN, last-10 loss .399 vs control .392, config check 0 unexpected; eval: every row judged, 0 unparseable, answers at the cap ≤ 1.5%, slot counts = audit) | drop bar met; documents guard fails at this seed; gate needs seed 43 |
-| T | 43 | training (started 2026-12-11) | | | −7.0 pt (.514 → .444) | | | .672 / .659 | | |
+| T | 42 | .525 | .488 | −3.7 pt | −8.6 pt (.505 → .419) | **+4.9 pt [+2.3, +7.5]**, 190 better / 125 worse, p .0003 | **−2.0 [−3.9, −0.1]** (McNemar p .055) / −0.9 [−2.3, +0.6] / −1.5 [−3.1, +0.1] | .672 / .659 | PASS (training 1 epoch = 28,000 rows, 0 NaN, last-10 loss .399 vs control .392, config check 0 unexpected; eval every row judged, 0 unparseable, answers at the cap ≤ 1.5%, slot counts = audit) | drop bar met; documents guard FAILS |
+| T | 43 | .521 | .484 | −3.7 pt | −7.9 pt (.523 → .444, control re-read) | **+4.2 pt [+1.6, +6.7]**, 172 better / 119 worse, p .002 | −1.9 [−4.1, +0.3] (McNemar p .098) / −0.5 [−2.1, +1.1] / −0.2 [−1.6, +1.2] | .672 / .659 | PASS (training 1 epoch = 28,000 rows, 0 NaN, last-10 loss .405 vs control .400, config check 0 unexpected; eval every row judged, 0 unparseable, answers at the cap ≤ 2.4%, slot counts = audit) | drop bar met; guards held (documents just) |
 
-What it means (seed 42 only, one seed is not a result yet):
-- The long-input finetune helps most where it was aimed: +6.9 pt at 40 pages [+4.8, +9.1] (171 / 74 questions),
-  +2.0 pt at 10 pages [−0.1, +4.1]. The uncompressed decoder still leads by 17 pt at 40 pages (.659 vs .488).
-- The price is on short house documents: −2.0 pt, mostly InfoVQA (−3.6 [−7.2, 0.0]); MP-DocVQA −1.4, SlideVQA −1.0.
-  Text −1.5 and photos −0.9 have CIs that include 0.
+What it means:
+- The gain sits where it was aimed: at 40 pages the finetune scores +6.9 pt [+4.8, +9.1] (seed 42) and +4.0 pt
+  [+1.9, +6.0] (seed 43) above its control; at 10 pages +2.0 / −0.2 pt (CIs include 0). The uncompressed decoder still
+  leads by 17 pt at 40 pages (.659 vs .488 / .484).
+- The price is a small loss on short house documents at both seeds (−2.0 / −1.9 pt). It is spread over many
+  questions (129 / 147 lost, 32 lost at both seeds where 13 would be expected by chance), not on one source (seed 42:
+  InfoVQA −3.6; seed 43: SlideVQA −4.2 [−7.2, −1.2]). Answers are not longer or shorter (median 1 word, mean 2.4-2.6
+  words on both sides).
 - Compression is the control's: 8 tokens per slot, ≈ 120 slots per page (1,201 / 4,803 slots per question at 10 / 40
   pages, 431 on house documents).
+- Sensitivity, decides nothing: seed 43 is paired with a control re-read at today's code (law: same md5s on both
+  sides). Paired instead with the control's recorded November-code files, Δ_drop is +3.3 [+0.7, +5.9] (p .014): the
+  re-read moved the control's 10-page score by +0.9 pt [−0.3, +2.2] (1,060 / 1,407 identical answers; its 40-page
+  and house-documents files are identical). The cause (GPU node vs code) is not isolated.
 
 Gate: Δ_drop ≥ +3 pt with the CI above 0 at both seeds, no guard set losing ≥ 1 pt with its CI wholly below 0.
 Δ_drop = (arm p40 − arm p10) − (control p40 − control p10), paired per question (n 1,407), by
 `scripts/longdoc/length_effect.py --strip_bucket`; its known-positive control passed (arm U's +2.8 / +3.3 pt recovered
-exactly; self-pair 0; job 195792). Guards by `scripts/paired_judge.py` (10,000 bootstrap resamples). The control's
-house-documents file was re-read at today's code (.650, same as recorded). Outputs: `expQ/longread/length/T_s42_*`.
-Jobs: training 195856, evaluation 196288.
-Training curve of seed 42 (held-out loss, 64 rows, lower is better): .383 / .345 / .355 / .340 / .354 at 0.23 / 0.46 /
-0.69 / 0.92 / 1.0 epoch; the control's .365 / .360 at 0.23 / 0.46. Loss is not the gate metric.
+exactly; self-pair 0; job 195792). Guards by `scripts/paired_judge.py` (10,000 bootstrap resamples) against the
+control re-read at the same code (`ctl_P_s4{2,3}_m2`). Outputs: `expQ/longread/length/T_s4{2,3}_*`.
+Jobs: training 195856 / 196320, evaluation 196288 / 196321, control re-read 196490.
+Held-out training loss (64 rows, lower is better) at 0.23 / 0.46 / 0.69 / 0.92 / 1.0 epoch: seed 42 .383 / .345 /
+.355 / .340 / .354; seed 43 .373 / .351 / .326 / .321 / .320. Loss is not the gate metric.
+Models: `expQ/longread/T_docpages_v1_s42/model`, `expQ/longread/T_docpages_v1_s43/model`.
 
-## 4. Descriptive rows (decide nothing) — running
+## 4. Descriptive rows (decide nothing) — seed 42 against its control
 
-Seed 42 and its control on (a) house documents padded to 40 pages with pages of other documents of the same source,
-shuffled (built like the training long rows; tells "did not learn long rows" from "did not carry over to one PDF"),
-and (b) the long text set `longdoc_text_1500` (4k-32k tokens; uncompressed beside it: recorded file 192266). Job 196322.
+| set | n | long-input finetune ↑ | control ↑ | difference, pt (95% CI, McNemar) | uncompressed ↑ | slots per question |
+|---|---|---|---|---|---|---|
+| house documents, 4 pages (the guard, for reference) | 1,500 | .630 | .650 | −2.0 [−3.9, −0.1] | .824 | 431 |
+| house documents padded to 40 pages (36 pages of other documents, shuffled) | 1,500 | .604 | .601 | +0.3 [−1.7, +2.3], 120 / 116 | not run | 4,306 |
+| long text, 4k-32k tokens (`longdoc_text_1500`) | 2,246 | .401 | .415 | −1.4 [−2.8, +0.0], p .068 | .594 | 1,731 |
+| long text, 4k tokens | 637 | .399 | .432 | −3.3 [−5.8, −0.8] | .612 | |
+| long text, 8k tokens | 610 | .402 | .433 | −3.1 [−5.7, −0.5] | .615 | |
+| long text, 16k tokens | 588 | .401 | .422 | −2.0 [−4.9, +0.9] | .587 | |
+| long text, 32k tokens | 411 | .401 | .350 | **+5.1 [+1.2, +9.0]**, p .013 | .547 | |
+
+What it means: on padded house documents the finetune loses 2.6 pt from 4 to 40 pages where the control loses
+4.9 pt, so its 4-page loss is gone at 40 pages: consistent with "learned long rows", but no lead there either. On long text the same pattern: flat at .40 at every length, better than the control only at 32k tokens, worse
+at 4k-8k. The finetune trades short-input accuracy for long-input robustness, on text as on pages. Not read: mixed
+documents (`longdoc_mixed_1500_{m10,m40}`); the 30-cell cap is spent (owner question). Jobs 196322 (both sets),
+uncompressed long text = recorded file at cap 512 in `expQ/base_qwen35_4b/eval/`. Outputs `expQ/longread/length/T_s42_rows_*`.
