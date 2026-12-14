@@ -50,7 +50,8 @@ fails: job 171696, EXPERIMENTS.md:152) and `QC=1` at eval (`eval_mm_4b.sh`:52-53
 | A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it | everything else | decides nothing; the owner checkpoint's main evidence (QUESTION.md:37-39) | 2 |
 | C. control (trained; never launched here) | `scripts/rebuild/ft.sbatch P 42 / 43` (run, never edited). Its cap-512 house reads are campaign longread's arm C; its mixed-set reads are campaign qcomp's `expQ/qcomp/ctl_P_s4{2,3}` (195763 / 195784) | nothing | the recipe | the baseline of every gate | 0 |
 | Q. compress-query finetune, rate 8, seed 42 then 43 | `scripts/qmem/ft_qc.sbatch <42\|43> [rate] [steps]` (to write: `ft.sbatch`'s P path + the one append override, output `expQ/qmem/ft_qc_s<seed>/`) | the question as `<MEM>` slots at finetune AND at eval; listed side effect: each one-image photo row becomes a two-row compressor batch, so photo rows leave the one-row padding path the control trained on (G0 195934: 100/100 → 0/100) — a photo GAIN never counts, a photo loss does | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, topk 4, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 2 per seed = 26 |
-| Q2. a second question rate | same launcher with `+collator_kwargs.query_compr_rate=<R>` | the question's rate ONLY (one variable) | everything of arm Q | **owner checkpoint first**; gate 3 | 13 per seed, OUTSIDE the budget |
+| Q2. question rate 2 (≈ 6-7 question slots), **released by the owner 2026-12-14** (REQUEST 17:35, "as recommended": seed 42 only; seed 43 only if seed 42 passes gate 3 alone) | `scripts/qmem/ft_qc.sbatch 42 2` (adds `+collator_kwargs.query_compr_rate=2`, output `expQ/qmem/ft_qc_s42_r2/`); reads `eval_qc.sbatch <model> Q` with `--env QCR=2` | the question's rate ONLY, 8 → 2 tokens per slot (one variable vs arm Q) | everything of arm Q | gate 3 vs `ft_P_s42` | ≈ 15, OUTSIDE the 40: smoke 0.6 + finetune 12 + reads 2 + zero-shot rate-2 read of the control (arm A2) 1.2 + step-100 preview 0.5 |
+| A2. zero-shot at rate 2, no training (reported beside gate 3, decides nothing) | `eval_qc.sbatch expQ/qmem/zs_P_s42/model A` with `--env QCR=2` (files `…_qc2_…`, never overwrite arm A's `_qc_`) | the question as slots at rate 2 at EVAL only | everything else | decides nothing | inside Q2's ≈ 15 |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. Before launching two arms
 that will be compared, diff their resolved configs and list EVERY difference in this table — a comparison with
@@ -112,10 +113,9 @@ plain-text enrichment ceiling (candidate E, owner 2026-12-12, known_issues.md ro
 control read with question + a short LLM expansion, and with question + PRF text, vs the plain question, paired, the
 judge seeing only the original question; ≥ +3 pt with the CI above 0 means enrichment is worth compressing, else that
 direction closes for answering.
-**Owner checkpoint:** after D1-D5, BLOCKED.md with one table (probe | number | CI | what it says) and the ranked
-candidates; nothing trains before a REQUEST.
-**While waiting:** nothing is launched; the wake only keeps `docs/question_compression.md` and STATE.md current, because
-every next step is a training run the owner chooses.
+**Owner checkpoint (held 2026-12-12 → answered 2026-12-14 17:35):** the owner chose candidate (vii), about 6-7
+question slots (rate 2), seed 42 only, ≈ 15 GPU-h, and set the loss bar for question-as-slots finetunes (see
+"Health bar" below). That round is arm Q2 / gate 3. Every other candidate stays unlaunched.
 **Gate check:** gate 2 (documents, n 1,500 paired): measured CI half-width ±2.3 pt (arm Q s42 −6.7 [−9.0, −4.5], job
 196240), so a true tie gives a lower bound ≈ −2.3 > −3: the bar can be met. D1 (n 1,500): a ≥ 20 pt drop is ~9× that
 noise. D2 (n 1,500 vs the control's .650): ±2.3 pt, enough to tell .650 from .583. D4 (n 1,500): pick@1 binomial SE
@@ -139,7 +139,7 @@ redirect, not to finish.
   documents lower bound in [−4, −3] pt → the "promising" owner question first; below −4 pt → arm Q closed on seed 42
   alone, seed 43 never trained.
   **Outcome (gate 2, seed 42, 2026-12-11, jobs 196239 / 196240):** documents −6.7 pt [−9.0, −4.5] → arm Q CLOSED on
-  seed 42 alone; seed 43 is never trained. Arm Q2 stays behind its owner checkpoint (BLOCKED.md).
+  seed 42 alone; seed 43 is never trained. Arm Q2 was released by the owner on 2026-12-14 at rate 2 (gate 3).
 - **Feasibility gate G0 — can "the question as slots" be compared with the plain-text question, the documents' slots
   untouched, on today's code?** ALONE, before any other GPU cell, ≈ 0.5 GPU-h, `-p gpu-be`. On 20 rows each of
   `data/mm_ft_docpages_20k_1m_teacher`, `eval_data/mm_docqa_1500_1m`, `eval_data/mm_naturalqa_1500` and
@@ -178,11 +178,24 @@ redirect, not to finish.
     does the plain path survive?); per-source rows (infovqa / mpdocvqa / slidevqa); the share of answers at the cap
     (bar 5%); the compression-rate column (documents 8 tokens per slot, 107.7 slots per page; question rate and slots
     from G0); arm A's zero-shot numbers on the same sets.
-- **Gate 3 (the rate half; only after the owner releases arm Q2):** the same read at the second rate, same bar. The
-  answer to "at what rate" is the coarsest question rate whose gate-2 PASS holds at both seeds; if rate 8 fails and a
-  finer rate passes, that finer rate is the answer. A rate changed at inference only is a dead end (below).
+- **Gate 3 (the rate half; arm Q2 at rate 2, released 2026-12-14; written before its cells):** the same read as gate 2
+  (`eval_qc.sbatch <model> Q`, `QCR=2` on the QC=1 sets) minus `ft_P_s42` plain, same bar: documents CI lower bound
+  above −3 pt, no guard (photos, text, mixed) below −3 pt. Seed 42 PASS alone → seed 43 (`ft_qc.sbatch 43 2`, same
+  chain) is pre-authorised inside Q2's budget, and the arm passes only at BOTH seeds. Seed 42 lower bound in [−4, −3]
+  → PROMISING (the repeat rule below, one owner question first). Below −4 → Q2 closed on seed 42; the campaign then
+  asks the owner once more (BLOCKED.md) before any other round. Reported beside, deciding nothing: rate 2 − rate 8
+  (arm Q 196240) on the same questions, paired; arm A2's zero-shot rate-2 numbers; question slots per set and slot
+  growth vs the control (expect ≈ 4× arm Q's: documents ≈ +2%, text ≈ +14%, photos ≈ +28% — a photos or text GAIN
+  is never a result, slot-budget rule above); the QC=0 reads. The answer to "at what rate" is the coarsest question
+  rate whose PASS holds at both seeds; if rate 8 fails and a finer rate passes, that finer rate is the answer. A rate
+  changed at inference only is a dead end (below).
+- **Arm Q2 mid-run (written 2026-12-14, before its launch):** when `expQ/qmem/ft_qc_s42_r2/checkpoint-100/` exists
+  (6,400 rows, 0.23 epoch), the wake copies its model files to `expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100`
+  (rotation deletes it at step 300) and reads documents with `QC=1 QCR=2` (one `eval_mm_4b.sh` cell, ≈ 0.5 GPU-h);
+  a preview that decides nothing, put beside arm Q's step-100 −11.2 pt (196289) in the learning-curve row.
 - **Health per arm** (a number that looks like a result can be a bug): finetune = 437 / 437 steps = 28,000 rows
-  (1 epoch), no NaN, last-10 loss beside the control's .392 (s42) / .400 (s43) (`campaign_rebuild/STATE.md:56-57`),
+  (1 epoch), no NaN, last-10 loss beside the control's .392 (s42) / .400 (s43) (`campaign_rebuild/STATE.md:56-57`; a question-as-slots
+  finetune: ≤ .480, owner 2026-12-14, "Health bar" below),
   config check 0 unexpected; eval = n rows judged, `judge_unparseable` 0, 0 `exceeds` in the eval LOG (never grep the
   result json, known_issues.md), ≤ 5% of answers at the cap, the file's `compress_query` flag as launched, and total
   `<MEM>`s = the control twin's + the question's slots; probe R = every generation non-empty and the plain-text control
@@ -243,13 +256,13 @@ redirect, not to finish.
   4:44, job 195754) · probe R 0.5 · arm A 2 (qcomp read 6 sets in 2:00 h, job 195793 → 3 house sets ≈ 1 h per seed) ·
   gate-1 smoke 0.6 (qcomp 35:03, job 195755) · two finetunes 22 (10:54 / 10:55 h measured, jobs 195782 / 195783) ·
   arm Q evals 2 per seed = 4 · control, uncompressed and mixed-control reads 0 (read from longread / qcomp) ·
-  health cells 0 · ≈ 10 slack. **Arm Q2 (a second question rate, ≈ 13 per seed) is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (18.4 spent by 2026-12-11).
+  health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈ 25.5 spent by 2026-12-12).
 - Cells ≤ 30, wakes ≈ 30. Over either: BLOCKED.md.
 - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
   cannot be undone cheaply): the wake writes BLOCKED.md with G0's numbers, probe R's rate ranking and arm A's zero-shot
   table, sets NEXT `waiting-owner`, and continues only on a REQUEST. Once seed 42 is released, **seed 43 and every
   arm-Q eval are pre-authorised inside the 40** (campaign_rebuild/RETRO.md:112-113: checkpoints cost that campaign 57%
-  of its window). A second checkpoint before arm Q2 (the rate round), which is outside the budget.
+  of its window). The second checkpoint, before arm Q2 (the rate round, outside the budget), was answered 2026-12-14: rate 2, seed 42.
 - Set by the owner in campaign.conf before arming (the wake may not edit it, hard rule 3): `CAMP_PATCH_LINES=40` (at 0 the wake may not write the four `scripts/qmem/` files this law needs),
   `CAMP_MAX_SUBMIT_PER_WAKE=3` (now 1; evals come in threes), `CAMP_COMMIT_PATHS='scripts/qmem docs/question_compression.md'`,
   `CAMP_MAX_CELLS=30`, `CAMP_RELATED='longread qcomp'` and `CAMP_RELATED_WAKE='longread'` (this campaign waits on
@@ -340,10 +353,12 @@ entities matter; probe R reproduces the question verbatim at rates 4 and 8 and s
 [−9.0, −4.5] on documents, and text lost the same −6.7 (not "most"); photos −5.3, mixed −4.2. Probe R: provisional, not
 "held" (its cell 196095 failed health on the photo plain-text control, 65 / 100); on documents the shape was as predicted
 but not verbatim: exact copy .92 / .89 at rates 4 / 8, word recall .87 / .74 at 16 / 32 (n 100).
-**Health bar for a question-as-slots finetune (tightened 2026-12-11 after the verifier):** the loss bar ("last-10 loss
-beside the control's") stands. Seed 42 missed it (.480 vs .392, job 196239) and was not relaunched; that miss is reported
-as MISSED, never written PASS and never waived by a known_issues row. Any further question-as-slots finetune (arm Q2)
-needs the owner's word on how that bar is read BEFORE it is launched.
+**Health bar for a question-as-slots finetune (owner REQUEST 2026-12-14 17:35, option (b) of the checkpoint: "set to
+arm Q's own level — its miss came from the arm, not from an unhealthy run"):** for arm Q2 (and any later
+question-as-slots finetune) the loss bar is **last-10 training loss ≤ .480** (arm Q seed 42, job 196239), with the gap
+to the control's .392 (s42) / .400 (s43) printed beside it; the other bars are unchanged (437 / 437 steps, no NaN,
+config check 0 unexpected). Arm Q seed 42's own miss of the OLD bar stays reported as MISSED (.480 vs .392): the new
+reading applies from Q2 on and is never written back onto 196239.
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp qmem` / `expmon sweep --exp qmem`; never raw sbatch (enforced).

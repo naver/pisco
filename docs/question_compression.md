@@ -6,11 +6,12 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-12 07:00) — answer so far: NO at 8 tokens per slot after one epoch (provisional). Round 2
+**Where it stands (2026-12-14 18:15) — answer so far: NO at 8 tokens per slot after one epoch (provisional). Round 2
 is complete on documents and text: the start model's question slots keep the question (D2 −0.5 / −0.9 pt), the decoder
 uses the question (D1) and finds the right page with it (D4); the 7 pt are lost when the decoder uses the question's
-wording to answer. The owner now picks ONE change for a next training round (`campaign_qmem/BLOCKED.md`); nothing
-trains before that.** After one finetune epoch with
+wording to answer. Round 3 is training (owner, 2026-12-14, "as recommended"): the same finetune with the question at
+2 tokens per slot (about 6-7 question slots instead of 2), seed 42 only; gate 3 = the same no-loss bar. Training-loss
+health bar for question-as-slots runs: last-10 loss ≤ arm Q's .480.** After one finetune epoch with
 the question as slots (8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI
 −9.0 to −4.5) against the same recipe with the question in plain text, and loses on every guard too (photos −5.3,
 text −6.7, mixed −4.2). The bar was "no loss": the CI's lower bound above −3 pt. By the law, a lower bound under −4 pt
@@ -247,8 +248,9 @@ no longer copies from question slots". So "the loss is in reading" is shown for 
 consistent with the data for arm Q's own.
 **Learning curve:** most of the gap closed early (−11.2 at 0.23 epoch, −7.1 at 0.91, −6.7 at 1 epoch); the last 0.085
 epoch at a decaying learning rate moved +0.5 [−0.7, +1.6], which cannot rule out that a longer run closes more.
-The ranked candidates for the next round, with what each needs and costs, are in `campaign_qmem/BLOCKED.md` (owner
-checkpoint, 2026-12-12). The owner's three additions are listed there: about 8 question slots (rate 2; project
+At the owner checkpoint (2026-12-12, answered 2026-12-14) the ranked candidates were: about 6-7 question slots
+(chosen, now arm Q2), restate-then-answer rows, distillation from the plain-question model, question-as-slots rows in
+stage 2, the question's first words plain. The owner's three additions were: about 8 question slots (rate 2; project
 Reranking's design, where a fixed 8 slots cost a text reranker −4.3 pt nDCG@10 zero-shot, job 192243, and −3.0 trained
 on one set, against our −19.5 / −6.7 with about 2 slots), a reranking read of arm Q in that project's harness, and a
 plain-text enrichment ceiling (question + a short LLM expansion, or + feedback text from the top page, read by the
@@ -274,7 +276,7 @@ about one short story) loses nothing. On documents, 1-slot and long (3+ slot) qu
 
 | question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
 |---|---|---|---|---|---|
-| 2 | ≈ 6-7 (median 11.5 question tokens) | — | — | — | not trained; the owner's "about 8 question slots" candidate (2026-12-11), first in the ranked list of `campaign_qmem/BLOCKED.md` |
+| 2 | ≈ 6-7 (median 11.5 question tokens) | — | running (job 198504, seed 42) | running: seed 42 finetune 198503 (after smoke 198502), reads chained next | arm Q2, released by the owner 2026-12-14; gate 3 |
 | 4 | 4 | .993 | — | — | not trained; the law ties it to D2 showing loss at rate 8, and D2 shows none (−0.5 / −0.9 pt), so it is not ranked |
 | 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42: .583 vs control .650 = −6.7 pt [−9.0, −4.5] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 16 | 1 | .869 | — | — | loses words |

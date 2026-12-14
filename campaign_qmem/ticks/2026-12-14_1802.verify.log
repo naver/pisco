@@ -1,0 +1,43 @@
+== verifier 2026-12-14_1802  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session 4b0d0bab-e3a3-442b-965f-0d3ac935ef50  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+212 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 214	- provisional: D4 (196396, n 1,500 documents): pick@1 control .987 vs arm Q .985 = −0.2 pt [−0.8, +0.4] (9 / 12, (+132 lines)
+→ Grep: {"pattern": "(?i)predict|Health bar|Round 2|D5|known.positive", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 73:- Every intent note records the md5 of `eval_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_mm_docqa.py`, (+21 lines)
+→ Glob: {"pattern": "expQ/qmem/round2/*.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 84	## Round 2 — why the question slots lose (owner 2026-12-11), inference only (+44 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 340	The WRITE BOUNDARY is not prose: `CAMP_WRITE_ROOTS` in campaign.conf (default: this repo) is enforced by the wake hook, (+35 lines)
+→ Glob: {"pattern": "*.json", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2"}
+  ↳ expQ/qmem/round2/gold_positions.json (+5 lines)
+Checking each STATE.md claim against the grid and verdicts; next I'm opening the Round 2 report to confirm the per-bucket numbers.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2/round2_report.json
+  ↳ 1	{ (+642 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2/round2_health.json
+  ↳ 1	[ (+145 lines)
+→ Glob: {"pattern": "campaign_qmem/ticks/2026-12-14_1802*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "198502|198503|198504|Error 802|md5", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-14_1802.log", "output_mode": "content", "head_limit": 40}
+  ↳ 33:→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/qmem/ft_qc (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ticks/2026-12-14_1802.log
+  ↳ 30	→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -d expQ/qmem/ft_qc_s42_r2* 2>&1; squeue -u hdejean -h -o '%i %j %T' | grep -i -E 'qc|qmem' ; gpucap land a100 1 2>&1 | tail -15 (+61 lines)
+→ Grep: {"pattern": "196494", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content"}
+  ↳ 2128:- 2026-12-11 20:36 [job 196396] saw: D4 done (pre-merge code, both models in one process, n 1,500 documents): pick@1 control .987 vs arm Q .985 = -0.2 [-0.8,+0.4] (9/12, p .66); gold-page attenti (+3 lines)
+→ Grep: {"pattern": "9ac6bf7", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content"}
+  ↳ No matches found
+Nearly done. I'm checking whether the campaign rules cover the 9ac6bf7 code merge, because the identity claim depends on it.
+→ Grep: {"pattern": "(?i)merge|identity", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md", "output_mode": "content"}
+  ↳ 78:  Before gate 2 is read, run ONE identity cell: the seed-42 control on the new code with the question plain
+→ Grep: {"pattern": "9ac6bf7.{0,300}", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-o": true, "head_limit": 8}
+  ↳ 2118:9ac6bf7: 78/78 CPU tests pass (1 skipped: stdout identity, run on the branch in 196366) (+9 lines)
+→ StructuredOutput: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240; provisional because training run 196239 missed the loss bar that applied then)", "statu…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.3383 turns=18 is_error=False denials=0
+== declared: {"claims": [{"claim": "TL;DR: provisional: no at 8 tokens per slot after one epoch …", "status": "provisional", "reason": "Grid row 196240 matches: docs_diff −0.067 [−0.090, −0.045], …"}, {"claim": "TL;DR: Round 2 is complete (job 196396, 9 / 9 reads healthy)…", "status": "provisional", "reason": "Numbers check out in round2_report.json and round2_health.js…"}, {"claim": "TL;DR: Round 3 started this wake (owner REQUEST 2026-12-14 1…", "status": "supported", "reason": "CAMPAIGN.md:116-118 and 356-361 record the owner's choice an…"}, {"claim": "Identity across merge 9ac6bf7 PASS — job 196494, closed: con…", "status": "provisional", "reason": "The 100/100 match is in verdict 196494. But the law's md5 ex…"}, "… +21 more"], "summary": "Every number in STATE.md matches the grid, the verdicts and …"}
+== final:
+{"claims":[{"claim":"TL;DR: provisional: no at 8 tokens per slot after one epoch (seed 42: documents −6.7 pt [−9.0, −4.5], n 1,500 paired, job 196240; provisional because training run 196239 missed the loss bar that applied then)","status":"provisional","reason":"Grid row 196240 matches: docs_diff −0.067 [−0.090, −0.045], n 1500, gate2=FAIL. The law fails the arm when the lower bound is below −3 at either seed, and closes it on seed 42 alone below −4. Stays provisional: one seed, and training 196239 missed its loss bar."},{"claim":"TL;DR: Round 2 is complete (job 196396, 9 / 9 reads healthy), provisional (one seed): the start model's rate-8 question slots keep the question (D2), both models use the question (D1), question slots find the right page (D4) → the loss is in USING the question's wording while answering","status":"provisional","reason":"Numbers check out in round2_report.json and round2_health.json (9/9 PASS). The conclusion follows the reading the law wrote first (CAMPAIGN.md:98). But D2 tested the START model's slots, while D3 shows arm Q's own slots read back worse (exact .21 vs .87, n 100). So compressor drift is not ruled out. One seed."},{"claim":"TL;DR: Round 3 started this wake (owner REQUEST 2026-12-14 17:35, 'as recommended'): arm Q2 = rate 2, seed 42 only; loss-health bar last-10 ≤ .480; ≈ 15 GPU-h outside the 40; cells 24 of 30","status":"supported","reason":"CAMPAIGN.md:116-118 and 356-361 record the owner's choice and the ≤ .480 bar. The arms table puts Q2 at ≈15 GPU-h outside the 40. The grid has 24 rows. The queue shows 198502 / 198503 / 198504, and tick log lines 52-59 show their launch."},{"claim":"Identity across merge 9ac6bf7 PASS — job 196494, closed: control ft_P_s42, question plain, first 100 documents rows, 100 / 100 same predictions vs longread's control file. Reads after the merge pair with older files.","status":"provisional","reason":"The 100/100 match is in verdict 196494. But the law's md5 exception (CAMPAIGN.md:78) names only commit 251acd8; 9ac6bf7 is not in CAMPAIGN.md. The check covered documents with the question in plain text only. The broad licence ('reads after the merge pair') also covers question-as-slots reads and text reads, which this check never tested."},{"claim":"provisional: Arm Q seed 42, gate 2 FAIL — job 196240: documents .583 vs .650 = −6.7 pt [−9.0, −4.5] (110 / 210 discordant); photos −5.3 [−7.7, −2.9]; text −6.7 [−9.0, −4.5]; mixed (n 500) −4.2 [−8.2, −0.4]. Known positive +17.4 pt (bar +10). Seed floor documents 0.4, photos 0.7, text 0.1, mixed 1.8 pt. Slot growth documents +0.61%.","status":"provisional","reason":"Every number is in grid 196240 and verdict 196240. Text and documents share the same CI by coincidence, not a copy error: their discordant pairs differ (101/202 vs 110/210, round2_report.json). The FAIL clears the law's bar on one seed. Kept provisional by the wake."},{"claim":"provisional: same model, deciding nothing (job 196240): question plain (QC=0) documents .657 vs
+== rc=0
