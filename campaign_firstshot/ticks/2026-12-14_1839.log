@@ -1,0 +1,104 @@
+== campaign firstshot wake 2026-12-14_1839  reasons=alert  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797241141 live=198531:RUNNING,198530:RUNNING,198524:RUNNING,198525:RUNNING,198526:RUNNING,198529:RUNNING running=6 pending=0 problems=0 problems_other=0 new=0 gpuh24=1.4 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=11 daemon=1 disk_gb=3246 sig=f6b3de5b same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:198524,198525,198526_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== session c1536d1d-05ce-4d1e-83b6-b259772c2d0e  model claude-opus-5  tools 51
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ <persisted-output> (+17 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/c1536d1d-05ce-4d1e-83b6-b259772c2d0e/tool-results/b6zfdikaj.txt
+  ↳ <persisted-output> (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ 1	# Wake brief — campaign firstshot — 2026-12-14_1839   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+142 lines)
+Woken by an alert: the verifier flagged one unsupported claim in STATE.md. Jobs are still running. Let me read the verifier's finding and the state.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/VERIFY.md
+  ↳ 1	# VERIFY — campaign firstshot — 2026-12-14_1809   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ 1	# STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+117 lines)
+→ Bash: ls -la expQ/firstshot/gate1_tools/ 2>&1 | head -30; echo "=== dataset table ==="; grep -n -i -E "chart|rows|source" docs/firstshot_dataset.md | head -60
+  ↳ total 8 (+30 lines)
+→ Bash: sed -n '27,50p' docs/firstshot_dataset.md
+  ↳ ## 2. The set (final, de-duplicated; 159,353 rows) (+22 lines)
+→ Bash: sed -n '1,27p' docs/firstshot_dataset.md
+  ↳ # First-shot dataset: one new stage 2 (design, checks, state) (+26 lines)
+→ Bash: echo "--- knownpos ---"; cat expQ/firstshot/gate1_tools/knownpos_p_minus_k_heldout.txt; echo "--- selfpair ---"; cat expQ/firstshot/gate1_tools/selfpair_p_heldout.txt
+  ↳ --- knownpos --- (+9 lines)
+→ Bash: squeue -u hdejean -h -o "%i %T %M %N" | grep -E "19852[4-6]|19852[9]|19853[0-1]" ; echo "rc=$?"; ls -la expQ/firstshot/recall/ 2>&1 | head -20
+  ↳ 198531 RUNNING 8:31 homer-013 (+15 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for f in ['d_docqa_lim5','d_newtypes_lim5','d_heldout_lim5']: ⏎     d=json.load(open('expQ/firstshot/recall/'+f+'.json')) ⏎     if isinstance(d,dict): ⏎         print(f, {k:v for k,v in d.items() if not isins…
+  ↳ d_docqa_lim5 {} (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/recall/d_docqa_lim5.json')) ⏎ print(list(d.keys())[:5]) ⏎ k=list(d.keys())[0] ⏎ v=d[k] ⏎ print(type(v), (list(v.keys()) if isinstance(v,dict) else str(v)[:200])) ⏎ "
+  ↳ ['args', 'records'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for f in ['d_docqa_lim5','d_newtypes_lim5','d_heldout_lim5']: ⏎     d=json.load(open('expQ/firstshot/recall/'+f+'.json')) ⏎     r=d['records']; print(f,'n=',len(r)) ⏎     rec=r[0]; print('  keys:',list(rec.ke…
+  ↳ d_docqa_lim5 n= 5 (+8 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for f in ['d_docqa_lim5','d_newtypes_lim5','d_heldout_lim5','p_newtypes_lim5']: ⏎     d=json.load(open('expQ/firstshot/recall/'+f+'.json')) ⏎     r=d['records'] ⏎     print(f,'n=',len(r),'text lens:',[len(x['…
+  ↳ d_docqa_lim5 n= 5 text lens: [502, 415, 92, 181, 225] mems: [97, 97, 97, 97, 97] (+7 lines)
+→ Bash: grep -n -A14 "## Deliverable" campaign_firstshot/CAMPAIGN.md; echo "=== display file ==="; ls -la display_firstshot.html; grep -c "<tr" display_firstshot.html 2>/dev/null; grep -o "0 table rows from 0 runs" display_firstshot.html | head -2
+  ↳ 101:## Deliverable — how results reach the owner (+17 lines)
+→ Bash: grep -o -E "[0-9]+ table rows from [0-9]+ runs" display_firstshot.html | head -3; echo "---"; grep -o -E "19(6755|8524|8525|8526)" display_firstshot.html | sort -u | tr '\n' ' '; echo; echo "--- title/headers ---"; grep -o -E "<h[12][^>]*>[…
+  ↳ --- (+6 lines)
+All six jobs are running and healthy (arm D's preview files carry real transcriptions at the same slot budget as the control). Now fixing the one unsupported claim — I'll check the arithmetic against the dataset table.
+→ Bash: python3 -I -c " ⏎ tot=159353 ⏎ charts=9674; tables=3500; diagrams=2246; info=2118 ⏎ print('charts only %d = %.1f%%'%(charts,100*charts/tot)) ⏎ w=charts+tables+diagrams+info ⏎ print('chart-like widest %d = %.1f%%'%(w,100*w/tot)) ⏎ print('gap…
+  ↳ charts only 9674 = 6.1% (+3 lines)
+The "a third" figure is wrong — charts are 6.1% of rows (11.0% counting every chart-like page type). Rewriting STATE.md with the table-backed numbers.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Now recording the ledger note and checking whether the verifier's false negative is already griped.
+→ Bash: expmon gripe --open --search verifier saved 2>&1 | head -30
+  ↳ == 1 open report(s) matching 'verifier saved', every machine, newest first == (+2 lines)
+→ Bash: expmon gripe --same defec5c3 "firstshot wake 5: hit again, and this time it cost an ALERT wake. The verifier wrote 'gate 1's own known-positive control (recall_pair recovering +8.6 pt and 0.0 on a self-pair) has not been run and saved yet' …
+  ↳ logged as a +1 of defec5c3 (entry d36e581b) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon note "wake 5 (ALERT from the verifier, no launch): fixed the one unsupported claim of wake 4's STATE.md FIRST, as the law requires. Wake 4 wrote 'a third of the new training rows are chart-like' — WRONG on docs/firstshot_dataset.md's…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --did "wake 5 (woken by the verifier's ALERT; nothing launched, killed or patched): fixed wake 4's one unsupported STATE.md claim first, re-derived the chart shares from docs/firstshot_dataset.md's own row table, and restored th…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --help 2>&1 | head -40
+  ↳ Usage: expmon note [-j <jobid>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --did "wake 5 (verifier ALERT; no launch/kill/patch): fixed wake 4's unsupported chart claim against docs/firstshot_dataset.md's row table" --saw "'a third of new rows are chart-like' is WRONG: charts 9,674 = 6.1% of 159,353; wi…
+  ↳ expmon note: 86 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: grep -n -i "chart" campaign_firstshot/CAMPAIGN.md | head -20; echo "=== gate headings ==="; grep -n -E "^#+ *(Gate|gate)" campaign_firstshot/CAMPAIGN.md | head
+  ↳ 10:**Regime of every number:** judge accuracy in [0, 1], pt = .01, Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`, greedy), **answer cap `MNT=512`**, `PX=1003520`, `TOPK=4` **except HotpotQA, wher (+8 lines)
+The law itself contains the "a third" figure — I need to check its provenance before asserting a correction.
+→ Bash: python3 -I -c " ⏎ tot=159353 ⏎ new_pages=24700; charts=9674; frames=5000; shorts=10000 ⏎ new=new_pages+charts+frames+shorts ⏎ print('new-source rows %d = %.1f%% of %d'%(new,100*new/tot,tot)) ⏎ print('charts only %.1f%%'%(100*charts/tot)) ⏎ …
+  ↳ new-source rows 49374 = 31.0% of 159353 (+2 lines)
+Found the provenance: the law's "a third" means new-source rows (31.0%), not chart-like rows. Correcting the bullet precisely.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note --did "traced where wake 4's 'a third' figure came from" --saw "CAMPAIGN.md:50 says a third of rows are NEW CONTENT with no deciding set = 31.0% (new page types 24,700 + charts 9,674 + frames 5,000 + short texts 10,000 = 49,374/…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+Now writing the NEXT contract.
+→ Bash: printf 'wake-when job:198524,198525,198526 max 10h\nfull\n' > campaign_firstshot/NEXT && cat campaign_firstshot/NEXT
+  ↳ wake-when job:198524,198525,198526 max 10h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && ls -la ALERT REQUEST GATE BLOCKED.md 2>&1; echo "--- ALERT ---"; cat ALERT 2>/dev/null
+  ↳ ls: cannot access 'REQUEST': No such file or directory (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && rm -f campaign_firstshot/ALERT && ls campaign_firstshot/ALERT 2>&1; echo "deleted (answered this wake)"
+  ↳ ls: cannot access 'campaign_firstshot/ALERT': No such file or directory (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: tail -6 campaign_firstshot/known_issues.md
+  ↳ | `expmon launch --exclude=homer-[005-009],…` dies in the wake's shell with `no matches found` before expmon ever runs (wake 2, 2026-12-12) | the wake's shell is zsh and `[005-009]` is a glob; zsh fai (+5 lines)
+→ Bash: cat >> campaign_firstshot/known_issues.md <<'EOF' ⏎ | the verifier reports a gate's known-positive control as "has not been run and saved yet" although the file exists at the prescribed path (wake 5, 2026-12-14: `gate1_tools/knownpos_p_minu…
+  ↳ | the verifier reports a gate's known-positive control as "has not been run and saved yet" although the file exists at t (+1 lines)
+Everything is recorded. Final state of this wake:
+
+**Done**
+- **Fixed the verifier's one unsupported claim, first thing.** The previous wake wrote "a third of the new training rows are chart-like". That is wrong, and I found where it came from: the campaign law says a third of the rows come from *sources the control never saw* (new page types + charts + navigation frames + short texts = 49,374 of 159,353 = **31.0%**), and that those have no deciding set. It is not a statement about charts. Charts alone are **9,674 rows = 6.1%**; every chart-like page type together (charts, rendered tables, diagrams, infographics) is **11.0%**. The claim is deleted and replaced with the table-backed numbers.
+- **Restored a control the verifier said was missing.** It reported that gate 1's pairing tool had no known-positive check. It has had one since 2026-12-12: the tool recovers a real difference of **−8.6 points** on 100 pages (95% CI [−12.7, −4.9], sign p 0.00026) and scores a model against itself at **exactly +0.000**. The files were saved but never quoted, so the verifier could not see them. Now cited with paths and numbers.
+- **Added the chart reading the law already fixes**: a chart gain can never turn a document miss into a pass — it reads "partial coverage, no document gain" and goes to the owner.
+- Two new rows in the campaign's symptom table; two ledger notes; a +1 on the open report about wake-derived results being invisible to the verifier.
+
+**Running now** — all six jobs are alive and healthy, none finished.
+- Gate 1 (does a new slot keep more of a page?): three jobs on one node, each holding the new model and the control side by side. Mid-flight check: the new model returns real page transcriptions (92–3,040 characters) and uses **exactly the control's slot budget** — 119 slots per page on the new page types for both, 97 on the evaluation pages. That is a like-for-like comparison, confirmed before the hours burn.
+- The three HotpotQA re-reads at the corrected setting.
+
+**Next** — nothing to launch until gate 1 ends. I submitted nothing (0 of 3 allowed), killed nothing, patched nothing.
+
+**Your action: none.** No decision is waiting on you. The next owner checkpoint is still the one the law fixes, before the transfer arm.
+→ StructuredOutput: {"blocked": "", "gripes": ["+1 on defec5c3 (gap): a result derived inside the wake with no SLURM job is invisible to the verifier. This time it cost an ALERT wake — the verifier reported gate 1's known-positive control as 'not run' while th…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.9591 turns=36 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["+1 on defec5c3 (gap): a result derived inside the wake with no SLURM job is invisible to the verifier. This time it cost an ALERT wake — the verifier reported gate 1's known-positive control as 'not run' while the files had existed since 2026-12-12. Suggested either letting the verifier read files a STATE.md bullet cites by path, or an 'expmon note -j <id> --artifact <path>' so a wake-derived arti…"], "launched": [], "next": "wake-when", "summary": "Woken by the verifier's ALERT, not by results: the declared wait (gate-1 jobs 198524/198525/198526) is not met — all six jobs are still RUNNING. Nothing launched, killed or patched (0 of 3 submissions).\\n\\nFixed the one unsupported claim first, as the law requires. Wake 4 wrote \\\"a third of the new training rows are chart-like\\\"; that is wrong on docs/firstshot_dataset.md's table and I traced its …", "verdicts": [], "wake_when": "job:198524,198525,198526 max 10h"}
+== final:
+{"blocked":"","gripes":["+1 on defec5c3 (gap): a result derived inside the wake with no SLURM job is invisible to the verifier. This time it cost an ALERT wake — the verifier reported gate 1's known-positive control as 'not run' while the files had existed since 2026-12-12. Suggested either letting the verifier read files a STATE.md bullet cites by path, or an 'expmon note -j <id> --artifact <path>' so a wake-derived artifact attaches to the grid row."],"launched":[],"next":"wake-when","summary":"Woken by the verifier's ALERT, not by results: the declared wait (gate-1 jobs 198524/198525/198526) is not met — all six jobs are still RUNNING. Nothing launched, killed or patched (0 of 3 submissions).\\n\\nFixed the one unsupported claim first, as the law requires. Wake 4 wrote \\\"a third of the new training rows are chart-like\\\"; that is wrong on docs/firstshot_dataset.md's table and I traced its provenance: CAMPAIGN.md:50's \\\"a third\\\" counts rows from sources the control never saw (new page types 24,700 + charts 9,674 + frames 5,000 + short texts 10,000 = 49,374 / 159,353 = 31.0%) and says THOSE have no deciding set — it is not about charts. Charts alone are 9,674 = 6.1%; every chart-like page type (charts + tables 3,500 + diagrams 2,246 + infographics 2,118) = 17,538 = 11.0%. Claim deleted and replaced with the table-backed numbers. The descriptive half stands: charts .334/.346 is the lowest score of any set scored and sits 20.8 pt below its uncompressed ceiling .542, the largest gap (held-out documents 16.2 pt) — an across-set comparison, not a paired test.\\n\\nAlso restored what the verifier said was missing: gate 1's pairing tool DOES have both known-positive controls, saved 2026-12-12 00:20 — knownpos_p_minus_k_heldout.txt recovers −8.6 pt on n 100 (CI [−12.7, −4.9], 31 pages up / 68 down, sign p 0.00026) and selfpair_p_heldout.txt pairs the control against itself at exactly +0.000. They were saved but never cited, so the verifier could not see them; now quoted with paths and numbers. Added the gate-2 chart reading the law already fixes (a chart gain never turns a document miss into a PASS; it reads PARTIAL and goes to the owner).\\n\\nMid-flight health read of the three gate-1 cells (n 5, health only, not a finding): all wrote their preview files at 18:24–18:26, arm D returns real transcriptions (92–3,040 chars) and the slot budget matches the control exactly — 119 slots/page on the new page types for both D and the recorded P, 97 on the eval gold pages. Like-for-like confirmed before the hours burn.\\n\\nSTATE.md rewritten wholesale; 2 new known_issues.md rows; 2 ledger notes; answered ALERT deleted. No guard refusal. Spend unchanged at ≈ 38.9 GPU-h of round 1's 85.","verdicts":[],"wake_when":"job:198524,198525,198526 max 10h"}
+== rc=0 secs=433
+== verify: 5/9
+== codereview: none
