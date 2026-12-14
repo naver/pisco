@@ -1,0 +1,84 @@
+== campaign longread wake 2026-12-14_1751  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797238261 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=52.0 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=3330 sig=3f0317b9 same=104 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== session fbe62cf3-364c-433d-9e66-08f8d942fe05  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-14_1751   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+153 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat CAMPAIGN.md && echo ======STATE && cat STATE.md && echo =====KI && cat known_issues.md && echo ====BLOCKED && cat BLOCKED.md && echo ===REQ && cat REQUEST && echo ===GATE && cat…
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/fbe62cf3-364c-433d-9e66-08f8d942fe05/tool-results/bod1vmhrw.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+360 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon ledger 40 2>&1 | tail -45; echo ====; expmon lineage 196490 2>&1 | head -40; echo ===; cat scripts/longread/eval_multi.sbatch
+  ↳ - 2026-12-12 08:13 [job 196759] verdict: G0 PASS (COMPLETED 0:0 10:04 homer-018, 100 documents rows, OSCAR s42): (a) eval_instr.py with the row's own question = eval_mm_4b.sh QD=1 on 100/100 predictio (+81 lines)
+→ Bash: grep -E '"(196490|196322|196321)"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(json.dumps({k:d[k] for k in d if k not in ('factors_full',)}, indent=None)[:3000]); print() ⏎ "
+  ↳ {"ts": "2026-12-11 15:26", "jobid": "196321", "launcher": "scripts/longread/eval_multi.sbatch", "argv": ["/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s43_m2/model", "pisco", "/beegfs/scratc (+4 lines)
+→ Bash: grep -E '"(192357|192325)"' .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print(d['jobid'], d['launcher'], d['argv'], d.get('env'), d.get('slurm')) ⏎ "; ls -la expQ/longread/ | head -50; ls…
+  ↳ 192325 scripts/longdoc/eval_mnt.sbatch ['expQ/longdoc/e_r42/model', 'pisco', '', '/beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_mixed_1500_m40'] {'CML': '1024', 'DML': '15672', 'MNT': '512', 'P (+69 lines)
+→ Bash: ls -la expQ/longread/ctl_P_s42_m2/model expQ/longread/ctl_P_s42/model expQ/longread/T_docpages_v1_s42/model | head; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_coll…
+  ↳ lrwxr-xr-x 1 hdejean hdejean 62 Dec 11 02:28 expQ/longread/ctl_P_s42_m2/model -> /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model (+41 lines)
+→ Bash: timeout 60 gpucap free 2>&1 | tail -15; sacct -j 192357,192325 -X -o JobID,Elapsed,NodeList,MaxRSS,State 2>&1 | head; sacct -j 192357,192325 -o JobID,MaxRSS,State | head
+  ↳ NODE        TYPE                    FREE PARTITIONS                 CUDA (+17 lines)
+→ Bash: expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: expmon launch --dry-run --exp longread --stage T_rows --parent 196288 --env MNT=512 --env PX=1003520 --time 24:43:00 --partition gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' scripts/longread/eval_multi.sbatch /beeg…
+  ↳ would submit: sbatch --time 24:43:00 --partition gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/longread/eval_multi.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/longrea (+4 lines)
+→ Bash: expmon note "intent (owner REQUEST 2026-12-14 17:36, question c6225a, cap 30->31 by owner): ONE eval_multi cell, descriptive row that decides nothing — arm T seed 42 (expQ/longread/T_docpages_v1_s42/model) and its control s42 (expQ/longread…
+  ↳ expmon note: 150 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+9 lines)
+Launched the mixed-documents evaluation (job 198495). Now checking it was recorded correctly, then updating the campaign files.
+→ Bash: expmon note -j 198495 "intent: mixed-documents descriptive row (owner REQUEST c6225a), see the note above; arm T s42 + control s42 on longdoc_mixed m10/m40, one job" 2>&1 | tail -1; tail -1 .expmon/runs.jsonl | python3 -c "import sys,json; …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat VERIFY.md | head -60; cat NEXT; cat CODEREVIEW.md | head -30
+  ↳ # VERIFY — campaign longread — 2026-12-12_1351   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+36 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/longread/length && ls; for f in T_s42_guard_docs.txt T_s42_guard_photos.txt T_s42_guard_text.txt; do echo "== $f"; head -5 $f; done
+  ↳ C_base_docs_cap512_vs_cap32.txt (+47 lines)
+→ Bash: for n in $(sinfo -p gpu-be -h -N -o "%n" | sort -u); do echo "$n $(scontrol show node $n | grep -oE 'BootTime=[^ ]+') $(scontrol show node $n | grep -oE 'State=[^ ]+')"; done 2>&1 | head -30
+  ↳ homer-005 BootTime=2026-12-07T18:17:54 State=MIXED+PLANNED (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && timeout 90 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Bash: expmon help 2>&1 | grep -n -i -B2 -A4 'GATE' | head -40
+  ↳ 1-expmon.sh — generic SLURM experiment monitor (project-agnostic; stdlib/bash + SLURM only). (+25 lines)
+The mixed-documents job is queued. Now rewriting the campaign state file, removing the answered owner questions, and setting the wake condition.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: rm campaign_longread/REQUEST campaign_longread/BLOCKED.md && expmon note --did "wake 17:51: executed owner REQUEST 2026-12-14 17:36 (both 'as recommended'): launched the mixed-documents row 198495 (arm T s42 + control s42, longdoc_mixed m10…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+17 lines)
+→ Bash: cat >> campaign_longread/known_issues.md <<'EOF' ⏎ | a plan (STATE.md 2026-12-12) gives the mixed long-document sets the page sets' `DML=5612` | wrong limit: mixed m40 prompts reach 15,416 slots (p99 6,502, `docs/longdoc_diagnosis.md:296`);…
+  ↳ | `length_effect.py … -- +A -B` dies with "unrecognized arguments" | its +FILE/-FILE terms are parsed by hand; a `--` se (+2 lines)
+→ Bash: squeue -j 198495 -o "%i %T %N %M" -h; head -40 expQ/longread/eval_multi_198495.out 2>&1 | cut -c1-200; grep -c 'Error 802' expQ/longread/eval_multi_198495.out
+  ↳ 198495 RUNNING homer-010 0:39 (+18 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='campaign_longread/STATE.md'; s=open(p).read() ⏎ s=s.replace("job 198495, PENDING (Resources) at 18:00:","job 198495, RUNNING on homer-010 (booted 2026-12-07) since ~18:05; log checked: A100 visible (no Error 802), set…
+  ↳ 3:Last wake: 2026-12-14 17:51-18:10. Woken by: owner REQUEST + GATE (2026-12-14 17:36, pisco chat, "as recommended" to both BLOCKED.md questions). Executed the  (+3 lines)
+I ran the one extra evaluation you approved: it tests the long-input finetune on documents that mix text pages and image pages. The campaign closes once that result is in. Nothing is needed from you now.
+
+## Done this wake
+- **Mixed-documents evaluation launched (job 198495).** It reads two models on 10-page and 40-page mixed documents, 1,407 questions each:
+  - the long-input finetune (seed 42);
+  - its ordinary-finetune control.
+- Both models run in one job on one node, so their answers can be compared question by question.
+- The job started on homer-010. Its log shows the GPU is visible and the code versions match the earlier reads.
+- It needs about 8.2 GPU-hours. That brings the campaign to about 70.6 of its 90 GPU-hours and uses the last of its 31 job slots.
+- **Your close-out choice is recorded:** "not passed, a trade-off". Both finetuned models stay on disk as an option for long documents. As you asked, the close-out waits until the mixed result is in.
+- Your request file and the two answered questions are deleted.
+
+## One fix to the plan
+The previous plan used the 40-page image set's prompt-length limit (5,612 `<MEM>` slots, the compressed tokens the decoder reads) for the mixed sets. That is too small: mixed 40-page prompts reach 15,416 slots, and the evaluation refuses any prompt over its limit. I used 15,672, the limit the earlier campaign used on these same sets. I added this to the campaign's list of known issues.
+
+## Next (automatic, when the job ends)
+1. Check the job's health: every answer judged, none unreadable, under 5% of answers cut at the 512-token answer limit.
+2. Compare the finetune with its control on how much accuracy drops from 10 to 40 mixed pages. This result is descriptive and decides nothing.
+3. Finish the close-out:
+   - rewrite `docs/longread.md` with the final verdict and the mixed result;
+   - send a hand-off asking the pisco chat to list the two models on `HANDOFF.md`;
+   - post the result to the two campaigns that depend on this one (firstshot, qmem);
+   - write the campaign report and retro, then put the campaign on standby.
+
+I also corrected one mislabel the checking pass found in the state file. At seed 42, the photo and text checks were compared with the control's original files, not its re-read.
+→ StructuredOutput: {"next": "wake-when", "summary": "Executed owner REQUEST 2026-12-14 17:36: launched the one mixed-documents descriptive eval (198495: arm T s42 + control s42 on longdoc_mixed m10/m40, DML=15672 copied from longdoc's mixed cells, cell 31/31,…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.0129 turns=24 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Executed owner REQUEST 2026-12-14 17:36: launched the one mixed-documents descriptive eval (198495: arm T s42 + control s42 on longdoc_mixed m10/m40, DML=15672 copied from longdoc's mixed cells, cell 31/31, ~8.2 GPU-h), running on homer-010 with md5s as recorded and no Error 802. Recorded owner option A (close arm T as 'not passed, a trade-off', models kept as a long-document option) — close-out deferred until 198495 is in, as the owner asked. Deleted REQUEST and the answered BLOCKED.md; fixed the verifier's seed-42 guard mislabel in STATE.md; added a known-issues row on the mixed-set DML.", "launched": ["198495"], "verdicts": [], "gripes": [], "wake_when": "job:198495 max 30h"}
+== final:
+{"next":"wake-when","summary":"Executed owner REQUEST 2026-12-14 17:36: launched the one mixed-documents descriptive eval (198495: arm T s42 + control s42 on longdoc_mixed m10/m40, DML=15672 copied from longdoc's mixed cells, cell 31/31, ~8.2 GPU-h), running on homer-010 with md5s as recorded and no Error 802. Recorded owner option A (close arm T as 'not passed, a trade-off', models kept as a long-document option) — close-out deferred until 198495 is in, as the owner asked. Deleted REQUEST and the answered BLOCKED.md; fixed the verifier's seed-42 guard mislabel in STATE.md; added a known-issues row on the mixed-set DML.","launched":["198495"],"verdicts":[],"gripes":[],"wake_when":"job:198495 max 30h"}
+== rc=0 secs=287
+== verify: 12/15
+== codereview: none
