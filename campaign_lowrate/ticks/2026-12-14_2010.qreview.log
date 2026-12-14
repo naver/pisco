@@ -1,0 +1,37 @@
+== question review 2026-12-14_2010  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 97a9f9ac-7393-4d0f-8bcc-674ad09f81b1  model claude-opus-5  tools 28
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign lowrate (law sha 451e8ca142dc60de) (+376 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 378	11. Never touch the live siblings `longread`, `firstshot` and `qmem` (their jobs, dirs, scripts, outputs), and never (+176 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+94 lines)
+→ Grep: {"pattern": "image_compr_rate", "output_mode": "content", "-n": true}
+  ↳ test_mm_collators.py:202:    def test_image_compr_rate_override(self): (+117 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 175	        self.connector_out_norm = bool(connector_out_norm) (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py
+  ↳ 160	def segments_to_chunks( (+59 lines)
+→ Grep: {"pattern": "def compressor_spread_position_ids", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "-n": true, "-A": 35}
+  ↳ 318:def compressor_spread_position_ids( (+35 lines)
+→ Glob: {"pattern": "eval_data/longdoc_*"}
+→ Glob: {"pattern": "scripts/lowrate/*"}
+→ Glob: {"pattern": "expQ/rebuild/recall/*.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/lowrate/eval_rate.sbatch
+  ↳ 1	#!/bin/bash (+36 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/known_issues.md
+  ↳ 1	# Known issues — campaign lowrate   (symptom → verdict → action; check here BEFORE diagnosing) (+22 lines)
+I've read the review input and checked the code paths it depends on (the rate knob in `eval_mm_4b.sh:33`/`pisco/mm_utils.py:202`, the spread slot tiling in `pisco/model.py`, the campaign's own launchers).
+→ StructuredOutput: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new compression chain from scratch at a lower rate (4 or 2 tokens per memory slot, so 2x-4x more slots per page) for long documents, or keep today's rate of 8 — the campa…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.6270 turns=14 is_error=False denials=0
+== declared: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new compressi…", "evidence": "The owner reads it to decide whether a model TRAINED at rate…", "file": ""}, "decisive": {"answer": "yes", "why": "Each of the three possible outcomes leads the owner somewher…", "evidence": "M — recall flat across rates = the extra slots hold nothing …", "file": ""}, "missing": [{"what": "Add one slot-content recall row at rate 8 and rate 4 on the …", "why": "The fixed reading lets a flat recall row close the whole que…", "blocks": false, "evidence": "at rates 8 / 4 / 2 on the control's STAGE-2 model `expQ/rebu…", "file": ""}, {"what": "If the rate-4 read with the decoder position step set to 4 d…", "why": "A chain trained at rate 4 would use position step 4, so this…", "blocks": false, "evidence": "(eval_mm_4b.sh's config-override switch; no file edited), p1…", "file": ""}, {"what": "State in advance that the 4-page house-document cells at rat…", "why": "The law admits it has no planted-case control for this parti…", "blocks": false, "evidence": "a second program on planted cases — exists for the JUDGE", "file": ""}], "summary": "This campaign re-reads two already-trained models at 4 and 2…"}
+== final:
+{"decision":{"text":"Whether to spend about 60 GPU-hours training a new compression chain from scratch at a lower rate (4 or 2 tokens per memory slot, so 2x-4x more slots per page) for long documents, or keep today's rate of 8 — the campaign itself only reports numbers and switches nothing on.","evidence":"The owner reads it to decide whether a model TRAINED at rate 4 or 2 (≈ 60 GPU-h, a new chain from stage 1)","file":""},"decisive":{"answer":"yes","why":"Each of the three possible outcomes leads the owner somewhere different (a gain of at least 3 points at both seeds on 10 and 40 pages = propose the training round; a gain at 10 pages but a loss at 40 = the decoder must first be trained to read many slots; nothing anywhere = more slots is not the lever), and the arms measure exactly the quantity those readings use: judge accuracy on the same long-document question sets, paired question by question against recorded reads of the same two models at the trained rate, at both seeds, with the uncompressed decoder as the ceiling. The structural risk — that both models were trained at 8 tokens per slot, so reading them at 4 or 2 is off-distribution and a flat result could be an artefact rather than an answer — is covered: the slot-content recall probe separates 'the extra slots hold nothing new' from 'the slots hold more and this decoder cannot use them', and the law forbids closing the question in the second case. The knob itself is real code, not a plan: the fifth argument of the shared eval script sets the per-image slot rate and the slot count follows length/rate, so the feasibility cell can verify 2.00x and 3.99x more slots before anything expensive runs.","evidence":"M — recall flat across rates = the extra slots hold nothing new (more slots is not the lever, trained or not);","file":""},"missing":[{"what":"Add one slot-content recall row at rate 8 and rate 4 on the seed-42 finetune that the answer arms actually read (same 120 gold pages), or, if that model cannot transcribe well enough to read, say plainly in the deliverable that the slot-content probe was measured on the earlier stage-2 model and on 4-page house pages, not on the weights and not on the long document pages the answers come from.","why":"The fixed reading lets a flat recall row close the whole question ('more slots is not the lever, trained or not'), but that row is measured on different weights, and on different pages, from the answers it would close.","blocks":false,"evidence":"at rates 8 / 4 / 2 on the control's STAGE-2 model `expQ/rebuild/P/model` (the transcription task lives in stage 2)","file":""},{"what":"If the rate-4 read with the decoder position step set to 4 differs from the step-8 read by more than the noise band at seed 42, repeat that cell at seed 43 on both 10 and 40 pages before any step-4 number enters the owner's reading.","why":"A chain trained at rate 4 would use position step 4, so this is the configuration closest to the decision, yet it runs at one seed on
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)

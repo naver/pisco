@@ -1,0 +1,51 @@
+== question review 2026-12-14_1955  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 698a2448-9ad2-4c97-9d48-c2b35fe57de3  model claude-opus-5  tools 28
+I'll start by reading the review input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign lowrate (law sha 72684e3c12fcf501) (+378 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 380	BLOCKED.md (what, why, options, recommendation) and stop. The watchdog mails  and writes ALERT for what (+165 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+94 lines)
+→ Grep: {"pattern": "image_compr_rate", "output_mode": "content", "-n": true}
+  ↳ EXPERIMENTS.md:123:- 2026-10-12 17:14 mmpisco capacity probe (user: lower compression as a waypoint): eval-time image_compr_rate sweep on the stage-2 ckpt, slidevqa-100 (+108 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/QUESTION_REVIEW.md
+  ↳ 1	# QUESTION REVIEW -- 2026-12-14_1948   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake) (+20 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/known_issues.md
+  ↳ 1	# Known issues — campaign lowrate   (symptom → verdict → action; check here BEFORE diagnosing) (+22 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 118	  - saw: per bucket 28.4/25.3/22.4/16.4 -> 23.1/22.3/18.0/13.7; p_text=0.3 rehearsal insufficient (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 186	  - saw: QA finetune makes it far better at confirming objects but slightly worse at free description; stage-2 is conservative (says 'no') (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py
+  ↳ 160	def segments_to_chunks( (+59 lines)
+→ Grep: {"pattern": "spread", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/collator_utils.py", "output_mode": "content", "-n": true, "-C": 6}
+  ↳ No matches found
+→ Grep: {"pattern": "mem_layout", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "pisco/*.py", "output_mode": "content", "-n": true, "-C": 4}
+  ↳ pisco/model.py-90-        connector_out_norm_init: float = 0.4, (+60 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 328	    """Compressor position ids with the <MEM>s spread over the chunk they compress (PISCOConfig.compressor_mem_layout). (+74 lines)
+→ Grep: {"pattern": "config_override", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "-C": 8}
+  ↳ 583-    ap.add_argument("--compress_query", action="store_true", (+34 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 80	    return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False) (+29 lines)
+→ Grep: {"pattern": "compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "-n": true}
+  ↳ 48:    # compr_rate: int = 16 (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 183	        #   was saved without them, so a retrofitted model starts byte-identical to the old one. (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_longdoc/RETRO.md
+  ↳ 108	Closed 2026-12-01 by the owner ("yes" to the final checkpoint: close, 0 GPU-h). 101 of 111 runs, 98.3 of 116 GPU-h, (+15 lines)
+→ Grep: {"pattern": "arm P|stride", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 27:[Omitted long matching line] (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md
+  ↳ 25	| the judge decides the number (arm J) | every length number re-scored with the project (Yes/No) prompt on copies (job 191629) and with exact match | 1,500 pairs per number | Δ_len rubric / project (+11 lines)
+I've read the law, the owner's question, the past-campaign record, and checked what the arms actually run in the code.
+→ StructuredOutput: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8) for long documents, or keep today's 8-tokens-per-slot settin…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2836 turns=21 is_error=False denials=0
+== declared: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model cha…", "evidence": "The owner reads it to decide whether a model TRAINED at rate…", "file": ""}, "decisive": {"answer": "yes", "why": "The owner fixed the winning number before any cell, and the …", "evidence": "a gain ≥ +3 pt with CI above 0 at both seeds on 10 AND 40", "file": ""}, "missing": [{"what": "Add one rate-4 cell at 10 pages and one at 40 pages, seed 42…", "why": "The code's own design rule is that the decoder's position st…", "blocks": false, "evidence": "S = compr_rate reproduces it up to the \"+1\" <MEM>", "file": "pisco/model.py"}, {"what": "Add a rate-4 read of the long text set at both seeds, paired…", "why": "The law drops text on the ground that a text slot rate at in…", "blocks": false, "evidence": "for kv in $CFG; do CFGARG=\"$CFGARG --config_override $kv\"; d…", "file": "eval_mm_4b.sh"}, {"what": "Report, from files the campaign already writes and at no GPU…", "why": "Every planned comparison changes the slots per page and the …", "blocks": false, "evidence": "≈ 123 / 246 / 491 slots per page at 1,003,520 px", "file": ""}], "summary": "The campaign can settle what it is for: the owner fixed in a…"}
+== final:
+{"decision":{"text":"Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8) for long documents, or keep today's 8-tokens-per-slot setting — with a side call, from the added retrieval arm, on whether reading only the top-ranked pages becomes the long-document setting.","evidence":"The owner reads it to decide whether a model TRAINED at rate 4 or 2 (≈ 60 GPU-h, a new chain from stage 1)","file":""},"decisive":{"answer":"yes","why":"The owner fixed the winning number before any cell, and the arms measure exactly that number: judge accuracy at the 512-token answer cap, paired per question, on both finetuned models, on 10- and 40-page documents of one PDF, against the recorded 8-tokens-per-slot reads of the same models and the uncompressed ceiling on the same questions. A read at or above the bar flips the owner to 'train it'; a read below it closes the idea. The usual trap — an untrained model cannot show the effect, so no outcome means anything — is covered here, because the slot-content probe separates 'the extra slots hold nothing new' (close it) from 'the slots hold more but a decoder trained at 8 tokens per slot cannot use them' (still open), and the feasibility trial checks first that the knob really doubles and quadruples the slot count.","evidence":"a gain ≥ +3 pt with CI above 0 at both seeds on 10 AND 40","file":""},"missing":[{"what":"Add one rate-4 cell at 10 pages and one at 40 pages, seed 42, run with the decoder's position step set to 4 through the launcher's existing config-override switch, so the probe also reads the layout a model trained at 4 tokens per slot would really use.","why":"The code's own design rule is that the decoder's position step should equal the compression rate, so each slot keeps the positional footprint of the tokens it replaces. The law pins the step at 8 while lowering the rate, so every page's footprint doubles at rate 4 and quadruples at rate 2, and the 40-page rate-2 prompt reaches about 157,000 position ids — five times further out than the only measurement that bounds this cost (a shift to about 30,000 ids, worth −0.6 / −0.1 pt). Rate and position footprint therefore move together, and a flat or negative read could be the footprint rather than the slots. Not blocking: at rate 4 the footprint stays inside the range already measured as harmless, so the main arm's reading survives.","blocks":false,"evidence":"S = compr_rate reproduces it up to the \"+1\" <MEM>","file":"pisco/model.py"},{"what":"Add a rate-4 read of the long text set at both seeds, paired against the rate-8 read of that same set the control-reads arm already produces, by setting the text slot rate through the launcher's existing config-override switch rather than editing any protected file.","why":"The law drops text on the ground that a text slot rate at inference would need a change in protected eval or model code. That is not so: the share
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)

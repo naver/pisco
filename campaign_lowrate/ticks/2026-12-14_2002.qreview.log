@@ -1,0 +1,79 @@
+== question review 2026-12-14_2002  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 0ce0208a-a484-4ba6-9867-1dec9bc4b37d  model claude-opus-5  tools 28
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign lowrate (law sha 7b77721306191718) (+376 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 378	#### Wake checklist (expmon grid tooling) (+173 lines)
+Now let me verify what the arms actually run against the project's code.
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+94 lines)
+→ Grep: {"pattern": "config_override|image_compr_rate|compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true}
+  ↳ 83:def make_collator(model: PISCO, *, topk: int, compressor_max_length: int, image_compr_rate, query_dependent: bool, chunk_docs: bool = False, (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 660	    import datasets (+49 lines)
+→ Bash: ls -d /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p10 /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p20 /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p40 /beegfs/scratch/user/hdejean/p…
+  ↳ <tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>
+→ Glob: {"pattern": "eval_data/longdoc_*/dataset_dict.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/*.py"}
+  ↳ scripts/longdoc/audit_table.py (+18 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/scripts/firstshot/*"}
+  ↳ scripts/firstshot/__pycache__/inventory.cpython-39.pyc (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/recall.sbatch
+  ↳ 1	#!/bin/bash (+57 lines)
+→ Grep: {"pattern": "add_argument|image_compr_rate|compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/mem_recall.py", "output_mode": "content", "-n": true}
+  ↳ 46:    coll = make_collator(model, topk=1, compressor_max_length=256, image_compr_rate=args.image_compr_rate, (+10 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model/*.json"}
+  ↳ expQ/rebuild/ft_P_s42/model/compressor/tokenizer_config.json (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model/config.json
+  ↳ 1	{ (+40 lines)
+→ Grep: {"pattern": "image_compr_rate|spread|n_mems", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/mm_utils.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 18:  so the decoder keeps seeing "1 MEM ~ `compr_rate` compressor tokens". `image_compr_rate` (+10 lines)
+→ Grep: {"pattern": "mem_layout|spread", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/collator_utils.py", "output_mode": "content", "-n": true, "-C": 4, "head_limit": 60}
+  ↳ No matches found
+→ Grep: {"pattern": "compressor_mem_layout", "path": "/beegfs/scratch/user/hdejean/pisco", "output_mode": "content", "-n": true, "glob": "pisco/*.py", "head_limit": 30}
+  ↳ pisco/model.py:94:        compressor_mem_layout: str = "tail", (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 320	    attention_mask: torch.Tensor, (+59 lines)
+→ Grep: {"pattern": "def decoder_position_ids", "path": "/beegfs/scratch/user/hdejean/pisco/pisco/model.py", "output_mode": "content", "-n": true, "-A": 25}
+  ↳ 1037:    def decoder_position_ids( (+25 lines)
+→ Grep: {"pattern": "colqwen|ColQwen|colpali", "path": "/beegfs/scratch/user/hdejean/pisco", "output_mode": "files_with_matches", "-i": true, "head_limit": 20}
+  ↳ Found 14 files (+14 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate/**"}
+  ↳ campaign_lowrate/ticks/.keep (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/QUESTION_REVIEW.md
+  ↳ 1	# QUESTION REVIEW -- 2026-12-14_1955   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake) (+20 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall/*"}
+  ↳ expQ/rebuild/recall/r2_dense100_lim5.json (+46 lines)
+→ Grep: {"pattern": "\"(checkpoint_path|per_source|image_compr_rate|recall|data_path|mean|overall)\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall/p_docqa.json", "output_mode": "content", "-o": true, "head_limit": 20}
+  ↳ 4:"checkpoint_path" (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/recall/p_docqa.json
+  ↳ 1	{ (+24 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_*"}
+  ↳ No files found
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/pisco/eval_data/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ 1	# Campaign longread — answer cap 512, then a long-input finetune (+74 lines)
+→ Glob: {"pattern": "/beegfs/scratch/user/hdejean/Reranking/cache/hub/models--Qwen--Qwen3.5-4B/snapshots/*/config.json"}
+  ↳ No files found
+→ Grep: {"pattern": "max_position_embeddings", "path": "/beegfs/scratch/user/hdejean/pisco/docs", "output_mode": "content", "-n": true, "head_limit": 15}
+  ↳ No matches found
+→ Grep: {"pattern": "118,232|118232|position id|max_position", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md", "output_mode": "content", "-n": true, "-C": 3, "head_limit": 40}
+  ↳ 10-| 1 | the compression itself, at every length (not a length effect) | ~233 (s42) / ~258 (s43) already at 10 pages | measured at both seeds, every set (−16.6 / −18.3 pt at 10 pages) | better slots ( (+34 lines)
+I have what I need. Let me verify one last claim — that the arm-M launcher's interface really takes no rate argument.
+→ Grep: {"pattern": "image_compr_rate|RATE", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/firstshot/recall.sbatch", "output_mode": "content", "-n": true}
+  ↳ No matches found
+**Verdict: the campaign can settle its question; one fix first.**
+
+The arms read the two existing models at 4 and 2 tokens per memory slot on the 10‑ and 40‑page sets and pair per question against the same models' recorded reads at 8 — exactly the number the owner's pre‑set bar is written on. The one real gap is the page‑recall cell: it is pointed at a still‑running campaign's launcher that takes no rate setting and writes into that campaign's folder.
+→ StructuredOutput: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8) for long documents, or keep today's 8 tokens per slot — with…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.1670 turns=33 is_error=False denials=0
+== declared: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model cha…", "evidence": "The owner reads it to decide whether a model TRAINED at rate…", "file": ""}, "decisive": {"answer": "yes", "why": "The main arms read the two existing finetunes at 4 and 2 tok…", "evidence": "uncompressed decoder beats the rate-8 control by ≥ +10 pt on…", "file": ""}, "missing": [{"what": "The cell that asks whether the smaller slots hold more of th…", "why": "That cell is the only thing that tells 'the extra slots hold…", "blocks": true, "evidence": "scripts/firstshot/recall.sbatch NAME:ARM:SET[:PER_SOURCE] [.…", "file": "scripts/firstshot/recall.sbatch"}, {"what": "The page-recall cell's 8-tokens-per-slot row must first repr…", "why": "The law's own rule says a new metric decides nothing until i…", "blocks": false, "evidence": "\"checkpoint_path\": \"/beegfs/scratch/user/hdejean/pisco/expQ/…", "file": "expQ/rebuild/recall/p_docqa.json"}, {"what": "Add one read at the trained 8 tokens per slot with twice the…", "why": "Every planned arm doubles the slots per page only by reading…", "blocks": false, "evidence": "≈ 123 / 246 / 490 visual tokens per page = the slots of a pa…", "file": ""}], "summary": "The campaign can answer what it is for: it reads today's two…"}
+== final:
+{"decision":{"text":"Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8) for long documents, or keep today's 8 tokens per slot — with a side call, from the added retrieval arm, on whether reading only the top-ranked pages becomes the long-document setting.","evidence":"The owner reads it to decide whether a model TRAINED at rate 4 or 2 (≈ 60 GPU-h, a new chain from stage 1)","file":""},"decisive":{"answer":"yes","why":"The main arms read the two existing finetunes at 4 and 2 tokens per slot on the 1,407-question 10- and 40-page sets and pair per question against the recorded 8-tokens-per-slot reads of the same models, which is precisely the quantity the owner's pre-set bar (+3 pt with the interval above 0 at both seeds, on 10 and 40 pages) is written on; the sets are large enough for that bar (measured interval half-width about 2 pt) and the metric demonstrably moves on this data and these models, since the uncompressed reader scores 10 to 24 pt above the compressed one on the same questions. A read at or above the bar flips the owner to 'train it'. The one weak outcome is a flat result: the models were never trained at 4 or 2 tokens per slot, so 'no gain' is ambiguous between 'the smaller slots hold nothing new' and 'the decoder cannot read them' — the law anticipates this and makes the page-recall cell the discriminator, which is why that cell has to be runnable (see missing).","evidence":"uncompressed decoder beats the rate-8 control by ≥ +10 pt on every set on the same questions","file":""},"missing":[{"what":"The cell that asks whether the smaller slots hold more of the page must run from a launcher this campaign owns under its own scripts folder, calling the stride-aware recall tool with the rate setting and writing its output under this campaign's own results folder, because the launcher the law names takes only a name/model/set argument, never a rate, and writes into a live sibling campaign's folder that this law forbids touching.","why":"That cell is the only thing that tells 'the extra slots hold nothing new' from 'the slots hold more and the decoder trained at 8 cannot use them'; as written it cannot be launched without editing a protected file of a running campaign, so it would be silently dropped and a flat answer result would be reported as 'more slots is not the lever' when it may only be the untrained read.","blocks":true,"evidence":"scripts/firstshot/recall.sbatch NAME:ARM:SET[:PER_SOURCE] [...]","file":"scripts/firstshot/recall.sbatch"},{"what":"The page-recall cell's 8-tokens-per-slot row must first reproduce, within a stated tolerance, the recall already recorded for the same model, the same pages and the same 120 pages per source before its rate-4 and rate-2 rows are read as a result.","why":"The law's own rule says a new metric decides nothing until it recovers a known positive, and that recorded file exists, so this chec
+== rc=0
+== question review: findings (decisive=yes, 1 missing that block, 2 advice, 0 dropped)

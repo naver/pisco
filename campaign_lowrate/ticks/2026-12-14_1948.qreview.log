@@ -1,0 +1,49 @@
+== question review 2026-12-14_1948  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+== session 6cd65a65-5a4c-4c89-8e48-c973642418a4  model claude-opus-5  tools 28
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign lowrate (law sha a46333820f5f1e42) (+382 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/QREVIEW_INPUT.md
+  ↳ 384	Successor of campaign 'qcomp' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_qcomp/REPORT.md). Open at hand-off: nothing — the previous campaign settled every arm. **Question (owner 2026 (+154 lines)
+Now let me verify what the arms actually run in the code.
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+94 lines)
+→ Grep: {"pattern": "image_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco", "output_mode": "content", "-n": true}
+  ↳ EXPERIMENTS.md:123:- 2026-10-12 17:14 mmpisco capacity probe (user: lower compression as a waypoint): eval-time image_compr_rate sweep on the stage-2 ckpt, slidevqa-100 (+98 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/model.py
+  ↳ 175	        self.connector_out_norm = bool(connector_out_norm) (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/lowrate/eval_rate.sbatch
+  ↳ 1	#!/bin/bash (+36 lines)
+→ Grep: {"pattern": "[Cc]ol[Qq]wen|colpali", "path": "/beegfs/scratch/user/hdejean/pisco", "output_mode": "files_with_matches", "head_limit": 30}
+  ↳ Found 11 files (+11 lines)
+→ Grep: {"pattern": "max_position_embeddings", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ No matches found
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model/config.json 2>/dev/null | head -60; echo ---; ls /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model
+  ↳ <tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 270	              mem_keep_frac=None, mem_keep_mode="first"): (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s42/model/config.json
+  ↳ 1	{ (+40 lines)
+→ Grep: {"pattern": "position|max slots|157|118,232|118232", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longdoc_diagnosis.md", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 3:[Omitted long matching line] (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 118	  - saw: per bucket 28.4/25.3/22.4/16.4 -> 23.1/22.3/18.0/13.7; p_text=0.3 rehearsal insufficient (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 185	- 2026-10-13 22:16 [job 172395] mmnav probe on STAGE-2 ckpt (no QA ft): objects confirmed 50 MEM .49 / 25 .49 / 13 .40 / 7 .27 (ft model .72/.72/.51/.39); absent rejected ~.92 (ft ~.75); listing r (+13 lines)
+→ Glob: {"pattern": "eval_data/longdoc_*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Glob: {"pattern": "expQ/longread/ctl_P_s4*/eval/*mnt512*longdoc_pages*.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ 14	512 tokens unless a column says 32, compression 8 tokens per `<MEM>` slot ≈ 120 slots per page, paired per question. (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/lowrate/rank_topk.py
+  ↳ 1	"""Campaign lowrate, retrieval arm (owner 2026-12-14): keep each question's top-K pages of its OWN document, ranked by (+44 lines)
+I've read the review input, the launcher chain (`eval_mm_4b.sh` → `scripts/eval_mm_docqa.py`), the checkpoint config, the recorded rate-8 references in `docs/longread.md`, and the earlier inference-time rate sweep in `EXPERIMENTS.md`. Here is my review.
+→ StructuredOutput: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8), or keep the current 8-tokens-per-slot setting — with a side…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2424 turns=20 is_error=False denials=0
+== declared: {"decision": {"text": "Whether to spend about 60 GPU-hours training a new model cha…", "evidence": "The owner reads it to decide whether a model TRAINED at rate…", "file": ""}, "decisive": {"answer": "yes", "why": "An outcome flips the owner: a gain of at least 3 points with…", "evidence": "a gain ≥ +3 pt with CI above 0 at both seeds on 10 AND 40", "file": ""}, "missing": [{"what": "Beside the rate-4 and rate-2 answer reads, run the existing …", "why": "The only rate-related health number in the law is a count of…", "blocks": false, "evidence": "ap.add_argument(\"--image_compr_rate\", type=int, default=None…", "file": "scripts/probe_mem_recall.py"}, {"what": "Add a rate-4 read of the 20-page set at both seeds, paired a…", "why": "The owner asks how accuracy behaves with length, but only tw…", "blocks": false, "evidence": "gives the fp32 control on 20 pages (`longdoc_pages_1500_p20`…", "file": ""}, {"what": "State that the equal-token raw-page baseline runs on the dec…", "why": "That arm can veto a trained low-rate round whatever the main…", "blocks": false, "evidence": "if [[ \"$MODE\" == \"base\" && -n \"$ADAPTER\" ]]; then RUN_DIR=$(…", "file": "eval_mm_4b.sh"}], "summary": "The campaign asks whether to pay about 60 GPU-hours to train…"}
+== final:
+{"decision":{"text":"Whether to spend about 60 GPU-hours training a new model chain that writes more, smaller memory slots per page (4 or 2 tokens per slot instead of today's 8), or keep the current 8-tokens-per-slot setting — with a side decision, from the added retrieval arm, on whether reading only the top-ranked pages should become the long-document setting.","evidence":"The owner reads it to decide whether a model TRAINED at rate 4 or 2 (≈ 60 GPU-h, a new chain from stage 1)","file":""},"decisive":{"answer":"yes","why":"An outcome flips the owner: a gain of at least 3 points with the confidence interval above zero at both seeds on 10- and 40-page documents makes a trained low-rate chain worth proposing, anything less makes it not worth 60 GPU-hours. The arms measure the quantity the decision rests on (judge accuracy at the 512-token answer cap, paired per question, both seeds) on documents of exactly the kind never read at these rates, with the recorded 8-tokens-per-slot twins and the uncompressed decoder on the same questions as references, and a 20-question cost trial that stops the campaign before any real spend if the read does not fit. The knob itself is known to work at inference and to move the score (an earlier eval-time rate sweep: 4x more slots +0.5 ANLS point, half the slots -2.5), so a null would be a real null and not a dead instrument. The one limit to state in the deliverable: these models were never trained to read 2x/4x more slots, so a flat result supports 'do not spend' but does not by itself prove that more slots cannot help.","evidence":"a gain ≥ +3 pt with CI above 0 at both seeds on 10 AND 40","file":""},"missing":[{"what":"Beside the rate-4 and rate-2 answer reads, run the existing slot-content probe (scripts/probe_mem_recall.py, which already accepts --image_compr_rate, so no protected file is edited) at 8, 4 and 2 tokens per slot on about 100 long-document pages and report whether the extra slots actually hold more of the page.","why":"The only rate-related health number in the law is a count of slots, which cannot tell 'the extra slots hold nothing new' apart from 'the slots hold more but a decoder trained at 8 tokens per slot cannot use them'. Those two lead to opposite answers on the 60-GPU-hour question, and the law's reading of a flat result ('more slots is not the lever') picks one of them without measuring it. Cheap: one short GPU cell.","blocks":false,"evidence":"ap.add_argument(\"--image_compr_rate\", type=int, default=None)","file":"scripts/probe_mem_recall.py"},{"what":"Add a rate-4 read of the 20-page set at both seeds, paired against the rate-8 read of that same set that the control-reads arm already produces, so the length pattern rests on three paired document lengths (10, 20, 40 pages) rather than two.","why":"The owner asks how accuracy behaves with length, but only two long lengths are paired (the 4-page house set is a different question set and cannot be paired), so a non-monotone shape — the gain
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)
