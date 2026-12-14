@@ -50,7 +50,7 @@ fails: job 171696, EXPERIMENTS.md:152) and `QC=1` at eval (`eval_mm_4b.sh`:52-53
 | A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it | everything else | decides nothing; the owner checkpoint's main evidence (QUESTION.md:37-39) | 2 |
 | C. control (trained; never launched here) | `scripts/rebuild/ft.sbatch P 42 / 43` (run, never edited). Its cap-512 house reads are campaign longread's arm C; its mixed-set reads are campaign qcomp's `expQ/qcomp/ctl_P_s4{2,3}` (195763 / 195784) | nothing | the recipe | the baseline of every gate | 0 |
 | Q. compress-query finetune, rate 8, seed 42 then 43 | `scripts/qmem/ft_qc.sbatch <42\|43> [rate] [steps]` (to write: `ft.sbatch`'s P path + the one append override, output `expQ/qmem/ft_qc_s<seed>/`) | the question as `<MEM>` slots at finetune AND at eval; listed side effect: each one-image photo row becomes a two-row compressor batch, so photo rows leave the one-row padding path the control trained on (G0 195934: 100/100 → 0/100) — a photo GAIN never counts, a photo loss does | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, topk 4, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 2 per seed = 26 |
-| Q2. question rate 2 (≈ 6-7 question slots), **released by the owner 2026-12-14** (REQUEST 17:35, "as recommended": seed 42 only; seed 43 only if seed 42 passes gate 3 alone) | `scripts/qmem/ft_qc.sbatch 42 2` (adds `+collator_kwargs.query_compr_rate=2`, output `expQ/qmem/ft_qc_s42_r2/`); reads `eval_qc.sbatch <model> Q` with `--env QCR=2` | the question's rate ONLY, 8 → 2 tokens per slot (one variable vs arm Q) | everything of arm Q | gate 3 vs `ft_P_s42` | ≈ 15, OUTSIDE the 40: smoke 0.6 + finetune 12 + reads 2 + zero-shot rate-2 read of the control (arm A2) 1.2 + step-100 preview 0.5 |
+| Q2. question rate 2 (≈ 6-7 question slots), **released by the owner 2026-12-14** (REQUEST 17:35, "as recommended": seed 42 only; seed 43 only if seed 42 passes gate 3 alone) | `scripts/qmem/ft_qc.sbatch 42 2` (adds `+collator_kwargs.query_compr_rate=2`, output `expQ/qmem/ft_qc_s42_r2/`); reads `eval_qc.sbatch <model> Q` with `--env QCR=2` | the question's rate ONLY, 8 → 2 tokens per slot (one variable vs arm Q); listed code difference: trained after merge 9ac6bf7 (no effect on batches or `eval_loss`, md5 rule below) | everything of arm Q | gate 3 vs `ft_P_s42` | ≈ 15, OUTSIDE the 40: smoke 0.6 + finetune 12 + reads 2 + zero-shot rate-2 read of the control (arm A2) 1.2 + step-100 preview 0.5 |
 | A2. zero-shot at rate 2, no training (reported beside gate 3, decides nothing) | `eval_qc.sbatch expQ/qmem/zs_P_s42/model A` with `--env QCR=2` (files `…_qc2_…`, never overwrite arm A's `_qc_`) | the question as slots at rate 2 at EVAL only | everything else | decides nothing | inside Q2's ≈ 15 |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. Before launching two arms
@@ -80,6 +80,19 @@ original command exactly (a flag left at its default is not a factor, but a chan
   `expQ/qmem/`; ≈ 0.1 GPU-h; a check, not a twin, so allowed). PASS = the 100 predictions identical to longread's
   control file on the same `query_id`s (100/100); then cells on either side of 251acd8 pair. FAIL → BLOCKED.md, nothing paired
   across the commit (question review 2026-12-10). Image answers move on homer-[005-009] — exclude them for evals.
+  **Merge 9ac6bf7 (2026-12-11 19:53, owner 'merge') is held to the same check, per set (written 2026-12-14 before the
+  cell; verifier 2026-12-14 18:02):** its identity cell 196494 covered only documents with the question plain (100/100).
+  Its diff touches no path our reads take (eval: only `MINPX` / `CFG` file names and judge-failure exit 4; collator: a
+  raise on an over-length prompt; judge: a rubric reply without JSON is unparseable instead of guessed). Before gate 3
+  pairs, ONE cell `scripts/qmem/identity2.sbatch` (LIMIT 100, no judge) re-reads on today's code: the control on
+  photos, text, mixed (question plain) and arm Q on documents and text (question as slots, rate 8), each against the
+  file gate 3 pairs with. PASS for a set = 100/100 identical predictions; that set's post-merge reads then pair with its
+  pre-merge files. A set below 100/100 is never paired across the merge: its gate-3 row is reported "not paired" and
+  BLOCKED.md asks the owner (a post-merge control read is a twin this campaign does not launch).
+  For TRAINING, arm Q2 runs post-merge code (`mm_collator.py` 5a8bb256, `train.py`) while arm Q and the control ran
+  8ca0cd51: listed difference, no effect on the batches (the only finetune-collator change is a raise; a run that does
+  not raise built the same batches), on resume (a LoRA compressor loads as before) or on `eval_loss`; the trainer's
+  `eval_Rouge` / `eval_M` are shifted by one token after the merge, so they are never compared across it.
 
 ## Round 2 — why the question slots lose (owner 2026-12-11), inference only
 Owner, plain words: "can you set up some probes/test. I would love a version with query compression. should we change

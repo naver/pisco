@@ -1,0 +1,105 @@
+== campaign qmem wake 2026-12-14_2202  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797253321 live=198503:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=5.1 idle_h=0.0 min_util=70 alert=0 unpushed=0 cron=12 daemon=1 disk_gb=3133 sig=cbed7b83 same=5 behind=0 upstream=0 upfiles=0 upmine=0 upsib=4 uplaw=0 push_rc=0 next=wake-when_file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2/checkpoint-100/trainer_state.json_max_6h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2/checkpoint-100/trainer_state.json (exists)   (NEXT was: wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2/checkpoint-100/trainer_state.json max 6h)
+== backup: claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-15 19:00 -> trying claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude-51
+== session 75504346-b684-4fb9-95ea-35f8169d3864  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Read: /mnt/ncp/home/hdejean/.claude-51/projects/-beegfs-scratch-user-hdejean-pisco/75504346-b684-4fb9-95ea-35f8169d3864/tool-results/bfo23rhr0.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-14_2202   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+199 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && ls -la
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ 400 CAMPAIGN.md (+17 lines)
+  ↳ 1	# STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+107 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+400 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/known_issues.md
+  ↳ 1	# Known issues — campaign qmem   (symptom → verdict → action; check here BEFORE diagnosing) (+93 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_qmem/CODEREVIEW.md; echo ----; head -50 campaign_qmem/VERIFY.md; echo ----; ls campaign_qmem/ticks | tail -5
+  ↳ # CODE REVIEW — campaign qmem — 2026-12-12_0032   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file) (+49 lines)
+Reading the brief: the Q2 finetune reached its step-100 checkpoint, so this wake copies it, launches the preview, and reads the finished smoke and zero-shot rate-2 runs.
+→ Bash: expmon ledger 40 2>&1 | grep -v '^$' | tail -60
+  ↳ == experiment ledger: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md == (+55 lines)
+→ Bash: sacct -j 198502,198503,198504 -X -o JobID,State,ExitCode,Elapsed,Start,End,NodeList%12,MaxRSS 2>&1; ls -la expQ/qmem/ft_qc_s42_r2/ expQ/qmem/ft_qc_s42_r2/checkpoint-100/ 2>&1 | head -50; ls expQ/qmem/
+  ↳ JobID             State ExitCode    Elapsed               Start                 End     NodeList     MaxRSS  (+63 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qmem && ls -la ft_qc_s42_step100/ ft_qc_s42_step100/checkpoint-100/ ft_qc_s42_step100/checkpoint-100/compressor; ls -la ft_qc_s42_r2/checkpoint-100/compressor; cat ft_qc_s42_r2/checkpoint-100/train…
+  ↳ ft_qc_s42_step100/: (+50 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -E '"(196289|198504|198503|198502|196240)"' .expmon/runs.jsonl | python3 -c " ⏎ import json,sys ⏎ for l in sys.stdin: ⏎     d=json.loads(l); print({k:d.get(k) for k in ('jobid','stage','parent',…
+  ↳ {'jobid': '196240', 'stage': 'Q', 'parent': '196239', 'argv': ['/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/model', 'Q'], 'env': {'MNT': '512', 'PX': '1003520'}, 'slurm': {'partition': 'gpu (+12 lines)
+→ Bash: cat scripts/qmem/eval_qc.sbatch; echo ----; ls scripts/qmem/; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/qmem/ft_qc.sbatch scripts/qmem/eval_qc…
+  ↳ #!/bin/bash (+100 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qmem && grep -aE "config|unexpected|DIFF|diff|compress_query|query_compr_rate|nan|NaN|'loss'|loss|Error 802|EXIT|A100|max_steps" ft_qc_198502.out | head -60; echo; tail -20 ft_qc_198502.out
+  ↳ FACTORS kind=ft arm=Q compress_query=1 query_rate=2 seed=42 max_steps=20 start=rebuild_P rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+118 lines)
+Smoke run read: plumbing passes (config check clean, both settings present, no NaN). Now reading the zero-shot rate-2 results.
+→ Bash: grep -ac "Error 802" ft_qc_198502.out ft_qc_198503.out; grep -aE "^=== |wrote|unparseable|judge acc|FACTORS|^node|exceeds|Error 802|md5|^[0-9a-f]{8}  " eval_qc_198504.out | head -60
+  ↳ ft_qc_198502.out:0 (+38 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/qmem/zs_P_s42/eval/ expQ/longread/ctl_P_s42/eval/ | grep -E "mnt512|:" ; sed -n 1,40p scripts/qmem/round2_health.py
+  ↳ expQ/longread/ctl_P_s42/eval/: (+64 lines)
+→ Bash: sed -n 40,200p scripts/qmem/round2_health.py; python3 -c " ⏎ import json; d=json.load(open('expQ/qmem/zs_P_s42/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json')) ⏎ print(type(d), list(d.keys())[:20] if isinstance(d,dict) else…
+  ↳ def load(path): (+62 lines)
+→ Bash: python3 scripts/paired_judge.py --help 2>&1 | head -30
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+15 lines)
+→ Bash: Z=expQ/qmem/zs_P_s42/eval C=expQ/longread/ctl_P_s42/eval; time python3 scripts/paired_judge.py $Z/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json $C/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json --names A2 ctl
+  ↳ [paired_judge] n: A 1500, B 1500, paired 1500 (+8 lines)
+→ Bash: ls expQ/qcomp/ctl_P_s42/eval/ | grep slotcheck; ls expQ/base_qwen35_4b/eval/ | grep mnt512; ls expQ/qmem/ft_qc_s42/eval/
+  ↳ mm_docqa_pisco_k8_px1003520_cml2048_mnt512_slotcheck_docqa_imgtext_500.json (+33 lines)
+Writing a small read-out script (standard library only) that checks the zero-shot rate-2 results and, later, the trained rate-2 results against the control.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/q2_read.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/q2_read.py (file state is current in your context — no need to Read it back)
+→ Bash: mkdir -p expQ/qmem/q2 && time python3 -I scripts/qmem/q2_read.py A2 --json expQ/qmem/q2/a2_read.json; echo rc=$?
+  ↳ read=A2 docs QC=1 n=1500 judged=1500 unparseable=0 compress_query=True query_compr_rate=2 flag_as_launched=True pred_ge512_share=0.004 mem_rows_bad=0 q_slots_median=8 q_slots_mean=8.94 q_slots_r8_medi (+4 lines)
+Zero-shot rate-2 read is healthy on all three sets. Now copying the step-100 checkpoint before the trainer's rotation deletes it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qmem && S=ft_qc_s42_r2/checkpoint-100 D=ft_qc_s42_r2_step100/checkpoint-100 && mkdir -p $D/compressor && time (for f in chat_template.jinja config.json connector.pt decoder_state.pt rng_state.pth t…
+  ↳ ( for f in chat_template.jinja config.json connector.pt decoder_state.pt    ;)  0.00s user 2.62s system 5% cpu 51.933 total (+9 lines)
+→ Bash: sacct -j 196289,196240 -X -o JobID,State,Elapsed,NodeList%12,MaxRSS; sacct -j 196289,196240 -o JobID,MaxRSS,Elapsed | grep batch; cd /beegfs/scratch/user/hdejean/pisco && expmon launch --help 2>&1 | head -40
+  ↳ JobID             State    Elapsed     NodeList     MaxRSS  (+26 lines)
+→ Bash: grep -n "compress_query\|query_compr_rate" expQ/qmem/ft_qc_s42_r2/training_config.yaml expQ/qmem/ft_qc_s42_r2_step100/training_config.yaml; grep -nE "OUT=|/model|model_out|output_dir|FT_OUT" scripts/qmem/ft_qc.sbatch | head; ls expQ/qmem/ft…
+  ↳ expQ/qmem/ft_qc_s42_r2/training_config.yaml:33:  compress_query: true (+20 lines)
+→ Bash: ls -R expQ/qmem/ft_qc_s42_step100/eval; date; gpucap free a100 2>&1 | tail -5
+  ↳ expQ/qmem/ft_qc_s42_step100/eval: (+7 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage Q2_preview --parent 198503 --env MNT=512 --env PX=1003520 --env QC=1 --env QCR=2 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:31:00 eval_mm_4b.sh /beegfs/scrat…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 1:31:00 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2_step100/checkpoint-1 (+4 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage Q2 --parent 198503 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 6:04:00 --dependency afterok:198503 scripts/qmem/eval_…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 6:04:00 --dependency afterok:198503 scripts/qmem/eval_qc.sbatch /beegfs/scratch/user/hdejean/pisco/e (+4 lines)
+Both launches look right in the dry run. Recording intent, then submitting the preview and the chained final reads.
+→ Bash: expmon note "intent (law 'Arm Q2 mid-run' + gate 3): (1) Q2 step-100 preview = copy expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100 (6,400 rows, 0.23 epoch; decoder/compressor/connector md5 = source, diff shows only optimizer/scheduler/traini…
+  ↳ expmon note: 109 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp qmem --stage Q2_preview --parent 198503 --env MNT=512 --env PX=1003520 --env QC=1 --env QCR=2 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:31:00 eval_mm_4b.sh /beegfs/scratch/user/hd…
+  ↳ env:     MNT=512 PX=1003520 QC=1 QCR=2   (recorded in the run row) (+11 lines)
+→ Bash: squeue -j 198804,198805,198503 -o "%.8i %.10T %.20R %.12M %.10l %E" ; scontrol show job 198805 | grep -E "Dependency|TimeLimit|ReqTRES"
+  ↳ JOBID      STATE     NODELIST(REASON)         TIME TIME_LIMIT DEPENDENCY (+6 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ def lh(p): ⏎     d=json.load(open(p)); tr={x['step']:x['loss'] for x in d['log_history'] if 'loss' in x}; ev={x['step']:x['eval_loss'] for x in d['log_history'] if 'eval_loss' in x}; return tr,ev ⏎ c=lh('expQ…
+  ↳ step ctl armQ Q2 (+14 lines)
+The rate-2 finetune sits about halfway between the rate-8 arm and the control on the same training rows. Recording verdicts and probes now.
+→ Bash: expmon probe 198503 --step 6400 rows=6400 epoch=0.23 step=100 train_loss_s100=0.465 train_mean_s60_100=0.491 armq_train_mean_s60_100=0.550 ctl_train_mean_s60_100=0.436 eval_loss_s100=0.410 armq_eval_loss_s100=0.513 ctl_eval_loss_s100=0.365 …
+  ↳ probe recorded: 198503 @6400 (rows=6400 epoch=0.23 step=100 train_loss_s100=0.465 train_mean_s60_100=0.491 armq_train_mean_s60_100=0.550 ctl_train_mean_s60_100=0.436 eval_loss_s100=0.410 armq_eval_los (+2 lines)
+→ Bash: expmon verdict 198502 closed "Q2 gate-1 smoke, plumbing PASS (decides nothing): 20/20 steps = 1,280 rows, COMPLETED 0:0 38:27 homer-007, A100 visible, 0 Error 802; config check 6 differences 0 unexpected (allow-list + max_steps); resolved c…
+  ↳ verdict recorded: 198502 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon note -j 198804 "intent: Q2 step-100 preview (decides nothing): copy of checkpoint-100 (6,400 rows, 0.23 epoch) read on documents with the question at rate 2 (QC=1 QCR=2), paired with the control's final file; beside arm Q step-100 -1…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+60 lines)
+→ Bash: git diff 9ac6bf7^ 9ac6bf7 -- eval_mm_4b.sh; git log --oneline -3 -- pisco/model.py scripts/eval_mm_docqa.py pisco/mm_collator.py eval_mm_4b.sh
+  ↳ diff --git a/eval_mm_4b.sh b/eval_mm_4b.sh (+33 lines)
+→ Bash: git diff 9ac6bf7^ 9ac6bf7 -- scripts/judge_prompts.py pisco/train.py | head -60
+  ↳ diff --git a/pisco/train.py b/pisco/train.py (+43 lines)
+→ Bash: sed -n 1,30p scripts/qmem/identity_read.py; sacct -j 196494,195935 -X -o JobID,State,Elapsed,NodeList%12; sacct -j 196494 -o JobID,MaxRSS | grep batch; grep -E '"(196494)"' .expmon/runs.jsonl | python3 -c "import json,sys; [print(json.loads…
+  ↳ """Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a (+48 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/identity2.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/identity2.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: sed -n 30,60p scripts/qmem/identity_read.py; bash -n scripts/qmem/identity2.sbatch && echo syntax-ok; grep -n 'SUF=.*cml\|_lim\|LIMIT' eval_mm_4b.sh | head -8
+  ↳ mems = [q for q in new if new[q].get("mems_used") != ctl[q].get("mems_used")] (+26 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/qmem && mkdir -p id_merge_Q_s42 && ln -s /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/model id_merge_Q_s42/model && ls -la id_merge_Q_s42/ && ls id_merge_Q_s42/model/ | head -3 && ls id_m…
+  ↳ total 1 (+7 lines)
+Now writing into the campaign rules what this check must show, before it runs, and listing the merge as a known difference for the rate-2 training.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+You've hit your weekly limit · resets 7pm (Asia/Seoul)
+== result: subtype=success cost=3.4247 turns=43 is_error=True denials=0
+== final:
+You've hit your weekly limit · resets 7pm (Asia/Seoul)
+== backup: claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-15 19:00; claude-opus-5-5 via /mnt/ncp/home/hdejean/.claude-51: usage-limit (weekly limit · resets 7pm (Asia/Seoul)) => no choice ran (rc=1)
+== rc=1 secs=617
+== the run ended on a usage limit: no LLM wake until 2026-12-15 19:00 on this login
+== codereview: fail
