@@ -1,0 +1,116 @@
+== campaign instr wake 2026-12-14_1740  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797237601 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=50.7 min_util=- alert=0 unpushed=0 cron=11 daemon=1 disk_gb=3418 sig=3f0317b9 same=101 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/hook.log
+== session 72d0e8b9-9658-4517-ad9a-966669a33e08  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/BRIEF.md
+  ↳ # Wake brief — campaign instr — 2026-12-14_1740   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+141 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && ls -la && cat CAMPAIGN.md && echo ======STATE && cat STATE.md && echo =====REQ && cat REQUEST && echo ====GATE && cat GATE && echo ===BLOCKED && cat BLOCKED.md
+  ↳ <persisted-output> (+30 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN instr — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+→ Bash: cat STATE.md && echo =====REQ && cat REQUEST && echo ====GATE && cat GATE && echo ===BLOCKED && cat BLOCKED.md && echo ===VERIFY && cat VERIFY.md && echo ===CODEREVIEW && cat CODEREVIEW.md && cat NEXT
+  ↳ # STATE — campaign instr   (rewritten WHOLESALE by every LLM wake; never append) (+166 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon ledger 40 2>&1 | tail -30; echo; expmon help 2>&1 | grep -iE "campaign (report|retro|standby)|retro|standby" | head -20
+  ↳ - 2026-12-12 11:46 [job 196937] intent: guard read, TEXT, OSCAR model s43, same four prefixes, same regime and --time 3:15 as 196936. md5s eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 0 (+33 lines)
+Executing the owner's answer: no training, close the campaign. Now running the report and retro.
+→ Bash: expmon campaign 2>&1 | head -60
+  ↳ campaign:      instr   dir /beegfs/scratch/user/hdejean/pisco/campaign_instr   until 2027-03-11 (launches allowed through 2027-03-11 23:59) (+44 lines)
+→ Bash: expmon help 2>&1 | grep -n -iE "retro|standby|report" | head -30; ls campaign_freeze campaign_probes | head -40
+  ↳ 20:                            the whole wait (default 240). Args < 10000 = minutes. Reports each (+32 lines)
+→ Bash: sed -n 225,250p <(expmon help 2>&1); ls campaign_qcomp campaign_rebuild; cat campaign_freeze/STAND-DOWN; cat campaign_freeze/NEXT
+  ↳ config                    print the resolved config (debug) (+55 lines)
+→ Bash: cat campaign_qcomp/STAND-DOWN campaign_qcomp/NEXT; echo ----; head -60 campaign_qcomp/RETRO.md; echo ----; head -30 campaign_qcomp/REPORT.md; ls campaign_qcomp/
+  ↳ 2026-12-10 18:53 — standby by hdejean — qcomp closed 2026-12-10 per owner REQUEST 17:24: gate 2 read once (PASS on documents +12.0/+5.6 pt, not adopted: owner wants question-free compression); report, (+109 lines)
+→ Bash: sed -n '/## Lessons/,$p' campaign_qcomp/RETRO.md | head -40; L=$(dirname $(readlink -f $(which expmon))); ls $L; grep -n "GATE" $L/campaign.lib.sh | head -20
+  ↳ ## Lessons (rewrite this section — what would you tell the next campaign?) (+92 lines)
+→ Bash: L=$(dirname $(readlink -f $(which expmon))); sed -n 2830,2870p $L/campaign.lib.sh; grep -n "standby" $L/campaign.lib.sh | head -10
+  ↳ mf=$(state_path runs.jsonl "$EXP_ROOT/.expmon_runs.jsonl") (+50 lines)
+Still closing the campaign: recording the owner's answer, then report, retro, and stand-down.
+→ Bash: expmon note "owner REQUEST 2026-12-14 17:37 (pisco chat, 'as recommended'): option A — do not train arm T; close the campaign. Executed wake 2026-12-14 17:40: no launch, 0 of round 2's 26 GPU-h spent; report, retro, Lessons, retro gripe, st…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cat docs/instruction_compression.md | head -60; wc -l docs/instruction_compression.md
+  ↳ # Instruction compression — a fixed instruction on the compressor side (campaign instr) (+60 lines)
+→ Bash: sed -n 60,121p docs/instruction_compression.md
+  ↳ Per source (difference to no prefix, pt): OSCAR s43 I1 infovqa +1.2, mpdocvqa +1.6, slidevqa +1.8; OSCAR s42 I2 (+60 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ p='docs/instruction_compression.md' ⏎ s=open(p).read() ⏎ reps=[ ⏎ ("Rewritten whenever a gate decides. Law: `campaign_instr/CAMPAIGN.md`. Live state: `campaign_instr/STATE.md`.", ⏎  "Campaign closed 2026-12-14 (owner:…
+  ↳ 125:`g0_check.py`, `gate1_stats.py`. `ft_instr.sbatch` (round 2) is not written. Feasibility check G0 (job 196759, 100
+→ Bash: expmon campaign report --help 2>&1 | head -20; echo ----; expmon campaign retro --help 2>&1 | head -20
+  ↳ report [--json]         ONE screen, generated, no TODOs: mission, Settled / Open-and-running, arms (headline = last verdict), (+3 lines)
+→ Bash: expmon campaign report 2>&1 | tail -40
+  ↳ - … 6 more (+39 lines)
+Deleting the answered question and the owner's request, then regenerating the report and retro.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && rm -f REQUEST BLOCKED.md && ls && cd .. && expmon campaign report >/dev/null 2>&1; sed -n '/## What went wrong/,/## Artifacts/p' campaign_instr/REPORT.md
+  ↳ campaign.conf (+22 lines)
+→ Bash: expmon gripe --open --search "idled waiting" 2>&1 | head -15; echo ----; expmon gripe --open --search "idle owner" 2>&1 | head -15
+  ↳ == 3 open report(s) matching 'idled waiting', every machine, newest first == (+20 lines)
+→ Bash: expmon gripe --same 6b0a2e21 "pisco/instr 2026-12-14: report + retro say 'idled 50.2 h of its 65.0 h window (77%) — with work outstanding' as 'the main operational fact', but every hour of it was NEXT=waiting-owner with BLOCKED.md open (own…
+  ↳ logged as a +1 of 6b0a2e21 (entry cbc026a6) -> /home/hdejean/.claude/feedback/ncp.log
+Now the retro.
+→ Bash: expmon campaign retro 2>&1 | tail -15; ls campaign_instr; sed -n '1,25p' campaign_instr/RETRO.md; echo ...; sed -n '/## What went wrong/,$p' campaign_instr/RETRO.md
+  ↳ Command did not complete within its 120s timeout and was moved to the background (ID: br5qtp4x1). Output is being written to: /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/72d0e8b9-9658-45
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/72d0e8b9-9658-4517-ad9a-966669a33e08/tasks/br5qtp4x1.output | tail -20; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_instr/ | grep -E "RETRO|SYNC"
+  ↳ -rw-r--r--  1 hdejean hdejean 46761 Dec 14 17:44 RETRO.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_instr && sed -n '1,20p' RETRO.md; echo ....; grep -n "^## " RETRO.md; sed -n '/^## Lessons/,$p' RETRO.md | head -60
+  ↳ <persisted-output> (+24 lines)
+→ Bash: grep -n "^## " RETRO.md; awk '/^## Lessons/{f=1} f' RETRO.md | head -50
+  ↳ 6:## Numbers (+58 lines)
+→ Bash: sed -n 56,80p RETRO.md; tail -5 /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/72d0e8b9-9658-4517-ad9a-966669a33e08/tasks/br5qtp4x1.output; awk '/^## Lessons/{f=1;next} f && /^## /{print NR": "$0}' RETRO.md; wc -l RETRO.md; ls SY…
+  ↳ ## What went wrong (+31 lines)
+Writing the Lessons section of the retro now, then the retro journal line and stand-down.
+→ Bash: grep -n "^## Lessons" RETRO.md && sed -n '81,82p' RETRO.md | cut -c1-80 && tail -3 RETRO.md | cut -c1-120
+  ↳ 81:## Lessons (rewrite this section — what would you tell the next campaign?) (+5 lines)
+→ Bash: head -80 RETRO.md > /tmp/instr_retro_head.md && cat /tmp/instr_retro_head.md - > RETRO.md <<'EOF' ⏎ ## Lessons (rewrite this section — what would you tell the next campaign?) ⏎ **Net.** A fixed instruction on the compressor side, read witho…
+  ↳ **For the next campaign** (+4 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_instr/RETRO.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_instr/RETRO.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe -c retro "RETRO instr: WENT OK: a 13-GPU-h zero-shot read with a same-job known positive (question +15.1/+7.9 pt) and a content-free twin (I0) settled that a fixed compressor instruction…
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon display --exp instr 2>&1 | tail -3; expmon handoff tell "campaign instr closed 2026-12-14 (owner: do not train): a fixed compressor-side instruction, read without training, does not help — doc…
+  ↳ logged (retro) -> /home/hdejean/.claude/feedback/ncp.log
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_instr.html   (0 table rows, 0 media files from 0 runs) (+1 lines)
+→ Bash: grep -c '<tr' display_instr.html; expmon handoff tell "campaign instr closed 2026-12-14 (owner: no training): a fixed compressor instruction, read without training, does not help — documents I1 +0.2/+1.5 pt vs bar +3 (n 1,500, 2 seeds), its…
+  ↳ 13 (+2 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ p='campaign_instr/STATE.md' ⏎ s=open(p).read() ⏎ a="- `expmon campaign report` (REPORT.md), `expmon campaign retro` (RETRO.md + Lessons), retro gripe, `expmon display --exp instr`, one `expmon handoff tell` to the sib…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: echo done > campaign_instr/NEXT && expmon campaign standby "instr closed 2026-12-14 per owner REQUEST 17:37 (option A: do not train): round 1 gate 1 FAIL at both seeds (fixed instruction +0.2/+1.5 pt on documents vs bar +3; words vs content…
+  ↳ standby: /beegfs/scratch/user/hdejean/pisco/campaign_instr/STAND-DOWN written. The crontab is UNTOUCHED (still 1 line(s)); every tick (+3 lines)
+The "instr" campaign is closed, as you chose: no training round. The campaign tested whether giving the compressor one fixed sentence before every page improves the page's compressed slots. Without training, it does not.
+
+## What round 1 found (no training, both seeds)
+Scores are judge accuracy (share of answers the judge marks correct). 1 pt = 0.01, and each difference is paired per question.
+
+| set | fixed instruction − no prefix | instruction − a sentence with no content |
+|---|---|---|
+| documents (1,500 questions) | +0.2 / +1.5 pt (bar was +3) | −0.3 / +0.9 pt |
+| text (1,500) | +2.9 / +1.7 pt | −0.9 / −2.3 pt |
+| photos (1,500) | −0.1 / −0.1 pt | not read |
+| mixed image + text (500) | −1.6 / +0.0 pt | not read |
+
+- **The test was sensitive enough.** Putting the real question in the same place gave +15.1 / +7.9 pt on documents.
+- **The text gain is not the instruction's words.** A sentence with no content gave more (+3.8 / +3.9). That is the prompt format the question-trained models were trained with.
+- **No set got worse.** On mixed pages the uncertainty range is about ±3 pt with 500 questions. That is enough to say "no loss", but not enough to say "no effect".
+- **Still unmeasured:** a compressor trained with a fixed instruction. That was the 26 GPU-hour training round you declined.
+
+## Done this wake
+- Deleted your request and the question it answered, and recorded your decision in the experiment log.
+- Final versions written:
+  - results: `docs/instruction_compression.md`
+  - report: `campaign_instr/REPORT.md`
+  - retro with lessons: `campaign_instr/RETRO.md`
+- Told the other pisco campaigns the result.
+- Stopped the campaign's wakes. Total spend: 12.8 GPU-hours over 12 jobs, and 7 wakes with none failed.
+- Logged one complaint about expmon (+1 on an existing report): the report and retro list the 50 hours spent waiting for your answer as idle time with work left.
+
+Nothing needed from you. Two optional steps:
+- Run `expmon campaign disarm` to remove the campaign's timer, which now does nothing.
+- Paste `campaign_instr/SYNC.md` into `~/.claude/SYNC.md` for the cross-cluster notes.
+→ StructuredOutput: {"next": "done", "summary": "Executed owner REQUEST (option A: do not train, close the campaign). No launch; deleted REQUEST and the answered BLOCKED.md; ledger notes; docs/instruction_compression.md finalised (answer final, Table 2 'not ru…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.3569 turns=36 is_error=False denials=0
+== declared: {"next": "done", "summary": "Executed owner REQUEST (option A: do not train, close the campaign). No launch; deleted REQUEST and the answered BLOCKED.md; ledger notes; docs/instruction_compression.md finalised (answer final, Table 2 'not run', mixed reworded to 'no loss, CI too wide for no effect' per the verifier); STATE.md rewritten; expmon campaign report + retro (Lessons rewritten); retro gripe; display refreshed; news n3cb50f to siblings; NEXT done; expmon campaign standby. Final: gate 1 FAIL at both seeds (documents I1 +0.2/+1.5 pt vs bar +3; words vs content-free I0 -0.3/+0.9), no guard loss on text/photos/mixed; 12.8 GPU-h over 12 cells; arm T not run.", "launched": [], "verdicts": [], "gripes": ["+1 of 6b0a2e21 (entry cbc026a6): report/retro count 50.2 h of NEXT=waiting-owner as 'idled with work outstanding'", "retro: RETRO instr journal line"]}
+== final:
+{"next":"done","summary":"Executed owner REQUEST (option A: do not train, close the campaign). No launch; deleted REQUEST and the answered BLOCKED.md; ledger notes; docs/instruction_compression.md finalised (answer final, Table 2 'not run', mixed reworded to 'no loss, CI too wide for no effect' per the verifier); STATE.md rewritten; expmon campaign report + retro (Lessons rewritten); retro gripe; display refreshed; news n3cb50f to siblings; NEXT done; expmon campaign standby. Final: gate 1 FAIL at both seeds (documents I1 +0.2/+1.5 pt vs bar +3; words vs content-free I0 -0.3/+0.9), no guard loss on text/photos/mixed; 12.8 GPU-h over 12 cells; arm T not run.","launched":[],"verdicts":[],"gripes":["+1 of 6b0a2e21 (entry cbc026a6): report/retro count 50.2 h of NEXT=waiting-owner as 'idled with work outstanding'","retro: RETRO instr journal line"]}
+== rc=0 secs=454
+== verify: 16/18
+== codereview: none

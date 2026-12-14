@@ -1,0 +1,45 @@
+== review 2026-12-14_1744  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/REVIEW_INPUT.md
+== session 97b47130-31fe-4a59-a514-c161fcdc02ff  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/REVIEW_INPUT.md
+  ↳ 1	# Campaign review input (+230 lines)
+→ Glob: {"pattern": "campaign_instr/**"}
+→ Glob: {"pattern": ".expmon/campaign/instr/**"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/RETRO.md
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/GATE
+  ↳ <system-reminder>Warning: the file exists but the contents are empty.</system-reminder>
+  ↳ 1	# Campaign retro — instr (2026-12-14) (+142 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_instr/ticks/2026-12-14_1740.log
+  ↳ 1	== campaign instr wake 2026-12-14_1740  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+49 lines)
+→ Grep: {"pattern": "no-number|no progress number", "path": "/home/hdejean/.claude", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ /home/hdejean/.claude/SYNC.md:179:     no progress number, no stop rule, over 100 KB of text a wake may read, wake reasons that mostly change nothing, (+16 lines)
+→ Read: /home/hdejean/.claude/expmon/campreview.py
+  ↳ 120	        parked = {j for j in pend if a[0] - since[j] >= PARKED_H * 3600} (+89 lines)
+I'm checking how the tool records a progress number, then I'll write the lessons.
+→ Grep: {"pattern": "expmon (campaign )?point|def read\\(", "path": "/home/hdejean/.claude/expmon/points.py", "output_mode": "content", "-n": true, "head_limit": 15}
+  ↳ 16:  tool    `expmon point <id> <value> ["what it counts"]` (and `expmon point <id> --close "<why>"`): the campaign says so itself (+4 lines)
+→ Grep: {"pattern": "point|progress number", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_instr/CAMPAIGN.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 8:**The number that decides it.** Round 1 (inference only): documents judge accuracy, the same model read with the instruction minus the same model read with no compressor-side prefix, paired per ques (+4 lines)
+→ Grep: {"pattern": "AUTO_ACCEPT_GPU_H", "path": "/home/hdejean/.claude/expmon", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ /home/hdejean/.claude/expmon/campaign.lib.sh:2719:# no judge / guard / hard rule, can be undone, is no choice of direction and costs <= CAMP_AUTO_ACCEPT_GPU_H (5) GPU-hours (+8 lines)
+→ Grep: {"pattern": "expmon point|number that decides|Headline score", "path": "/home/hdejean/.claude/expmon/templates/campaign/CAMPAIGN.train.md", "output_mode": "content", "-n": true}
+  ↳ 9:**Headline score:** TODO(owner): the project's main score this campaign aims to move (name, set, n), its value now (file), and the target. A campaign that only measures writes "none: measures only" 
+→ Grep: {"pattern": "idled .* with work outstanding|with work outstanding", "path": "/home/hdejean/.claude/expmon", "output_mode": "content", "-n": true, "head_limit": 10}
+  ↳ /home/hdejean/.claude/expmon/campaign.lib.sh:3579:if idle_flag: wrong.append("The campaign idled %.1f h of its %.1f h window (%d%%) — with work outstanding, that is the main operational fact." % (idle
+→ Read: /home/hdejean/.claude/expmon/campaign.lib.sh
+  ↳ 3555	for s_ in settled: (+25 lines)
+→ Read: /home/hdejean/.claude/expmon/points.py
+  ↳ 1	#!/usr/bin/env python3 (+39 lines)
+→ Grep: {"pattern": "CAMP_POINTS_CMD", "path": "/home/hdejean/.claude/expmon/templates/campaign", "output_mode": "content", "-n": true}
+  ↳ /home/hdejean/.claude/expmon/templates/campaign/campaign.conf:75:CAMP_POINTS_CMD=''                # a command the TICK runs in the project root after each agent run (at most CAMP_POINTS_TIMEOUT s, de
+→ Grep: {"pattern": "CAMP_POINTS_CMD", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_instr/campaign.conf", "output_mode": "content", "-n": true}
+  ↳ 75:CAMP_POINTS_CMD=''                # a command the TICK runs in the project root after each agent run (at most CAMP_POINTS_TIMEOUT s, default 120; it runs where the tick runs, so keep it to seconds)
+→ StructuredOutput: {"lessons": [{"lesson": "Make the report and the retro count the hours spent with NEXT set to waiting-owner as time waiting for the owner, not as idle time with work outstanding, the same way the review's own time split already separates th…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.1933 turns=19 is_error=False denials=0
+== declared: {"lessons": [{"lesson": "Make the report and the retro count the hours spent with NEXT set to waiting-owner as time waiting for the owner, not as idle time with work outstanding, the same way the review's own time split already separates them.", "for": "tooling", "evidence": "The campaign idled 50.2 h of its 65.0 h window (77%) — with work outstanding, that is the main operational fact."}, {"lesson": "Before arming, have the question review check every exact-match gate whose failure stops the campaign against the law's other gates and the code it names, and rewrite any gate that the design itself makes fail, so that no wake has to reinterpret a stopping gate on its own.", "for": "template", "evidence": "G0 (b) asks the decoder prompt with an instruction to be \"byte-equal\" to the `none` prompt, but the prefix counts toward the page's `<MEM>` budget"}, {"lesson": "When the law names the number that decides the campaign, fill CAMP_POINTS_CMD before arming with a short script the wake cannot edit, which prints that number from the closed verdicts (for example, gate reads closed out of those planned, and the paired difference for each seed), instead of leaving the setting empty and the number in prose only.", "for": "template", "evidence": "Round 1 (inference only): documents judge accuracy, the same model read with the instruction minus the same model read with no compressor-side prefix"}]}
+== final:
+{"lessons":[{"lesson":"Make the report and the retro count the hours spent with NEXT set to waiting-owner as time waiting for the owner, not as idle time with work outstanding, the same way the review's own time split already separates them.","for":"tooling","evidence":"The campaign idled 50.2 h of its 65.0 h window (77%) — with work outstanding, that is the main operational fact."},{"lesson":"Before arming, have the question review check every exact-match gate whose failure stops the campaign against the law's other gates and the code it names, and rewrite any gate that the design itself makes fail, so that no wake has to reinterpret a stopping gate on its own.","for":"template","evidence":"G0 (b) asks the decoder prompt with an instruction to be \"byte-equal\" to the `none` prompt, but the prefix counts toward the page's `<MEM>` budget"},{"lesson":"When the law names the number that decides the campaign, fill CAMP_POINTS_CMD before arming with a short script the wake cannot edit, which prints that number from the closed verdicts (for example, gate reads closed out of those planned, and the paired difference for each seed), instead of leaving the setting empty and the number in prose only.","for":"template","evidence":"Round 1 (inference only): documents judge accuracy, the same model read with the instruction minus the same model read with no compressor-side prefix"}]}
+== rc=0
+== review: 1 finding(s); 3 lesson(s) kept, 0 dropped (no quote in the record)

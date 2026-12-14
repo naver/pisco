@@ -1,6 +1,7 @@
 # Instruction compression — a fixed instruction on the compressor side (campaign instr)
 
-Rewritten whenever a gate decides. Law: `campaign_instr/CAMPAIGN.md`. Live state: `campaign_instr/STATE.md`.
+Campaign closed 2026-12-14 (owner: do not train). Law: `campaign_instr/CAMPAIGN.md`. Final state: `campaign_instr/STATE.md`;
+report and retro: `campaign_instr/REPORT.md`, `campaign_instr/RETRO.md`.
 
 ## The question
 Does a **fixed instruction** given to the compressor — the same text for every page and every question, never the
@@ -16,7 +17,7 @@ on the compressor side. The decoder still gets the real question. Only the words
 | I1 | "Keep the key facts, numbers and names of this document." | generic |
 | I2 | "Record every number, name and table cell exactly." | numbers first (numeric answers are the weak spot) |
 
-## Answer (2026-12-12, round 1 complete: documents, text, photos and mixed, both seeds)
+## Answer (final, 2026-12-14: round 1 complete on documents, text, photos and mixed, both seeds; no training round)
 **No. A fixed instruction does not make the slots better.** Read without training, on the models trained with the
 question (OSCAR) and on the ordinary finetunes, no instruction gains the +3 pt the gate asks on documents; the best is
 +1.5 pt (CI −0.2 to +3.1) at one seed and +0.2 at the other. The words add nothing measurable over a content-free
@@ -27,8 +28,12 @@ On text the OSCAR models gain from a prefix: the content-free I0 gives +3.8 / +3
 question's gain; the instruction I1 gives less (+2.9, and +1.7 with p .06 at seed 43) and does worse than I0 (−0.9,
 and −2.3 with the CI below 0). That is the prompt frame the OSCAR models were trained with, not the instruction's
 words (the gate calls it "a format effect").
-On photos and mixed image + text pages the instruction changes nothing: −0.1 / −0.1 and −1.6 / +0.0 pt. No guard loses.
-The training round (an instruction-finetune, 26 GPU-h) waits on the owner; the recommendation is not to train.
+On photos the instruction changes nothing: −0.1 / −0.1 pt, both CIs inside ±3 pt. On mixed image + text pages (n 500)
+it is −1.6 / +0.0 pt: no loss, but the CIs (−4.8 to +3.0) are too wide to rule out a 3-pt effect either way. No guard
+loses.
+The owner chose on 2026-12-14 not to run the training round (an instruction finetune, 26 GPU-h). What stays open: a
+compressor TRAINED with a fixed instruction was never measured. The OSCAR models never saw one, so this null, read
+without training, is weak evidence for that case.
 
 ## Table 1 — the zero-shot probe (round 1), documents
 Set `eval_data/mm_docqa_1500_1m`, n 1,500 paired questions (500 infovqa / mpdocvqa / slidevqa), answer cap 512 tokens.
@@ -102,7 +107,8 @@ Question − I0 (what the question's content adds over the bare frame): text +2.
 documents +14.5 (+12.4, +16.7) / +7.3 (+5.5, +9.1).
 **What it means:** on text, the OSCAR models' gain from the question is mostly the prompt frame they were trained
 with — a content-free sentence recovers it. A fixed instruction's words do not help on text either; at seed 43 they
-do worse than the content-free sentence. On photos and mixed pages the instruction changes nothing at either seed. Per source, mixed I1 − none: infovqa −4.8 (−11.4, +1.8), mpdocvqa +0.6,
+do worse than the content-free sentence. On photos the instruction changes nothing at either seed; on mixed pages it
+loses nothing, but n 500 cannot rule out a 3-pt effect. Per source, mixed I1 − none: infovqa −4.8 (−11.4, +1.8), mpdocvqa +0.6,
 slidevqa −0.6 (s42); infovqa +1.2, mpdocvqa −0.6, slidevqa −0.6 (s43). Photos per source, I1 − none: realworldqa
 −0.2 / +0.4, textvqa −1.2 / −0.4, vizwiz +1.2 / −0.2; numeric photo answers (142 / 1,500) +2.1 / +2.1 (CIs −2.8 to
 +7.0), too few to read. Text has only 45 / 1,500 numeric answers, too few for the numeric split.
@@ -111,7 +117,8 @@ The text no-prefix and question reads differ from the recorded qcomp files on 54
 campaign's own reads are paired.
 
 ## Table 2 — the training gate (round 2, behind the owner's go-ahead)
-Not started. The owner question is open (`campaign_instr/BLOCKED.md`): recommendation not to train.
+Not run. The owner chose option A on 2026-12-14 ("as recommended"): do not train, close the campaign. 0 of the round's
+26 GPU-h spent.
 
 ## Code
 `scripts/instr/`: `instructions.py`, `instr_collator.py`, `eval_instr.py`, `read_instr.sbatch`, `g0_instr.sbatch`,
