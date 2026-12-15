@@ -51,10 +51,10 @@ house r4 2048 (default) · house r2 3072 · p10 r4 3328 · p10 r2 6144 · p40 r4
 | arm | cell launcher (committed) | factors (what varies) | held constant | baseline cell | gate (metric vs baseline) | cells |
 |---|---|---|---|---|---|---|
 | **F. feasibility trials** (ALONE, first; seed 42) | `scripts/lowrate/eval_rate.sbatch` with `LIMIT=20`, one job per set, rates 8 → 4 → 2 inside it | the rate, on 20 questions | model, set, PX, TOPK, CML, MNT, node | the rate-8 run of the same job | **feasibility gate below; failing it on 10 pages STOPS the campaign** | 3 |
-| **S. same-code check** (owner, QUESTION.md:30-31) | same launcher, rate 8, `LIMIT=100`, one job per seed (p10 then p40) | nothing; today's code on the recorded questions | everything | the recorded rate-8 file of that model and set | 100 / 100 identical answers → pair with the recorded file; else that set is re-read in full at rate 8 (arm R) | 2 |
+| **S. same-code check** (owner, QUESTION.md:30-31) — **DONE 2026-12-15, PASSED** | same launcher, rate 8, `LIMIT=100`, one job per seed (p10 then p40) | nothing; today's code on the recorded questions | everything | the recorded rate-8 file of that model and set | 100 / 100 identical answers → pair with the recorded file; else that set is re-read in full at rate 8 (arm R). **Result: 100/100 predictions, judge verdicts and slot counts on BOTH long sets, job 198727.** Seed 43 needed no cell (its twin `ctl_P_s43_m2` is already post-merge) | 2 planned, **1 spent** |
 | **A. rate 4** (the main arm) | same launcher, `RATE=4`, one job per seed: house → p10 → p40 on one node | 8 → 4 tokens per slot | model, sets, PX, TOPK, CML, MNT, judge, stride 8 | the rate-8 file of the same model and set | gate G1 + G2 | 2 |
 | **B. rate 2** | same launcher, `RATE=2`; per seed: house → p10 in one job, p40 in its own job | 8 → 2 tokens per slot | as arm A | as arm A | gate G1 + G2; the p40 cell runs only if arm F passed it | 3-4 |
-| **R. reference re-read** (contingency, only on an S failure) | same launcher, `RATE` unset (= 8), full set | nothing | as arm A | — | decides nothing; it only gives arm A / B a twin at today's code | ≤ 2 |
+| ~~**R. reference re-read** (contingency, only on an S failure)~~ **CLOSED UNUSED 2026-12-15** | — | — | — | — | arm S passed 100/100 on BOTH long sets (job 198727), so every seed-42 cell pairs with the recorded pre-merge file; no re-read is owed. 1.2 GPU-h returned to the budget | **0** |
 | **E. equal-token raw baseline** (owner 2026-12-14, "prepare all") | same launcher, MODE `base` (the uncompressed decoder), `PX` = 125,952 / 251,904 / 501,760 px (≈ 123 / 246 / 490 visual tokens per page = the slots of a page at rate 8 / 4 / 2); `MINPX` below each PX | the pixel budget only | sets, TOPK, CML, MNT, judge | the compressed read at the SAME tokens per page (rate 8 ↔ 125,952 px, 4 ↔ 251,904, 2 ↔ 501,760) | reported: a rate is worth TRAINING only if compressed at that rate beats the raw page shrunk to the same tokens; house + p10 + p40, no seed (base model) | 3 |
 | **T. retrieval, top-K pages kept as slots** (owner 2026-12-14) | `scripts/lowrate/rank_topk.sbatch <set>` (WRITTEN by the pisco chat: ColQwen2 ranks each question's own pages, then builds `eval_data/<set>_colqwen_top{4,8}` with the top-K pages in document order) for p10 and p40; then the same eval launcher, rate 8, on those sets, both seeds, and MODE `base` once | which pages are read (top 4 / top 8 of the document) | model, rate 8, PX, CML, MNT, judge; nothing raw: compressed pages stay slots | the all-pages read of the same model and length (p10 / p40, rate 8) | reported: top-K − all pages per seed and length (judge, paired); the build prints recall@K (share of questions whose answer page survives); fixed reading below | 2 rank + 3 eval |
 | **C. missing control reads** (owner 2026-12-14) | same launcher, rate 8, both seeds | nothing (new sets for the fp32 control) | as arm A | the 184778 / 174908 files recorded on these sets (different models: reported side by side, never paired across models) | reported: gives the fp32 control on 20 pages (`longdoc_pages_1500_p20`), long text (`longdoc_text_1500`, CML 1024), mixed (`longdoc_mixed_1500_m10/m20/m40`) and MP-DocVQA whole documents (`mm_docqa_longdoc_1m`, TOPK 20) | 2 |
@@ -130,11 +130,14 @@ CPU, `--gres=gpu:0`). A cell failing health is `closed "health"` and relaunched 
   never a second repeat. Here the repeat set, if one is ever earned, is `eval_data/longdoc_mixed_1500_{m10,m40}` (each
   page text or image, same PDFs) — ONE owner question first, outside the budget.
 - **Owner checkpoint:** none before the cells inside the 25 GPU-h the owner released (QUESTION.md:42-43) — the owner
-  already chose the question, the arms and the budget. One before **any spend past 25 GPU-h**: the likely case is the
-  rate-2 40-page cell at seed 43 (≈ 4.5 GPU-h), which the owner's reading needs if seed 42 gains there; the wake
-  recommends exactly that cell, sized under `CAMP_AUTO_ACCEPT_GPU_H` (5) so the standing rule can take it at once, and
-  the costly remainder (a full rate-8 re-read of more than one set, ≈ 1.2-5 GPU-h) waits. No training is in scope, so
-  there is no step that cannot be undone.
+  already chose the question, the arms and the budget. One before **any spend past 25 GPU-h** (the bar itself is
+  unchanged). **Which cell crosses it, recomputed 2026-12-15 from the measured trials:** no longer the rate-2 40-page
+  cell at seed 43. F, S, A and all four B cells now cost **22.6 GPU-h** measured (arm R closed unused saved 1.2; rate 4
+  came in at 1.0× and rate 2 at 1.2× instead of 1.15× / 1.4×), so the whole rate question fits inside the released 25
+  with 2.4 h to spare and no checkpoint is due for it. The first cells past 25 GPU-h are therefore arms **E, T and C**
+  (≈ 20 h together, added by the owner's "prepare all" the same day); the wake asks ONE question before the first of
+  them, recommending the cheapest informative single cell sized under `CAMP_AUTO_ACCEPT_GPU_H` (5) so the standing rule
+  can take it at once. No training is in scope, so there is no step that cannot be undone.
 - **While waiting:** everything that does not depend on the answer keeps running — the remaining cells inside the 25,
   the CPU known-positive controls, `scripts/paired_judge.py` / `length_effect.py` reads of finished files, the health
   cells, `docs/lowrate_inference.md` and STATE.md. NEXT is `waiting-owner` only when nothing else in this law is left.
@@ -183,13 +186,17 @@ documents (≈ 10× fewer slots for the decoder); the owner decides whether it b
 Retrieval misses (recall@K) are reported beside it: they bound what T can reach.
 
 ## Budget and caps
-- cells for the whole campaign: **≤ 36** · GPU-hours: **52** (owner's go 2026-12-14 for 25, raised the same day by "prepare all" with arms E, T, C: E ≈ 6, T ≈ 6 incl. ranking, C ≈ 8; the trials rewrite these). Built from measured
-  rate-8 walls (`campaign_longread/CAMPAIGN.md:81`, jobs 193607 / 193608 / 194990: 10 pages 1:11, 40 pages 3:13, house
-  documents 28:37) × a rate factor the trials measure: arm F 0.8 · arm S 0.8 · arm A (rate 4, both seeds, 3 sets) 11.4
-  · arm B (rate 2, both seeds, house + 10 pages) 4.4 · arm B (rate 2, 40 pages, seed 42) 4.5 · arm R contingency 1.2
-  = **23.1** for F, S, A, B, R, plus ≈ 20 for E, T, C. The rate factors (1.15× at rate 4, 1.4× at rate 2) are estimates; the trials replace
-  them with measured numbers at the first wake after arm F, and this line is rewritten then. Over 52 GPU-h or 36
-  cells: BLOCKED.md with the cheapest sound recommendation first.
+- cells for the whole campaign: **≤ 36** · GPU-hours: **52** (owner's go 2026-12-14 for 25, raised the same day by "prepare all" with arms E, T, C: E ≈ 6, T ≈ 6 incl. ranking, C ≈ 8). **Rewritten 2026-12-15 from the measured
+  trials, as this line required.** Rate-8 full-set walls (jobs 194990 / 193607 / 193608: house documents 28:37 = 0.48 h,
+  10 pages 1:10:33 = 1.18 h, 40 pages 3:13:09 = 3.22 h) × the rate factors the trials MEASURED on 40 pages, warm rows
+  only (job 198725, steady-state wall per question 7.5 s at rate 8, 7.5 s at rate 4, 8.7 s at rate 2): **rate 4 = 1.0×,
+  rate 2 = 1.2×** (the law's estimates were 1.15× and 1.4×, so both arms are cheaper than planned). Arm F **0.72 spent**
+  (198703 0.21 + 198725 0.32 + 198726 0.19) · arm S **0.30 spent** (198727; the seed-43 cell is not needed) · arm A
+  (rate 4, both seeds, 3 sets) 9.8 · arm B (rate 2, both seeds, house + 10 pages) 4.0 · arm B (rate 2, 40 pages,
+  seed 42) 3.9 · arm B (rate 2, 40 pages, seed 43) 3.9 · arm R **0 — CLOSED UNUSED** (arm S reproduced the recorded
+  reference 100/100 on both long sets, job 198727, so no re-read is owed; the law budgeted 1.2) = **22.6** for F, S, A
+  and ALL FOUR B cells, plus ≈ 20 for E, T, C. Over 52 GPU-h or 36 cells: BLOCKED.md with the cheapest sound
+  recommendation first.
 - Order of spend, cheapest and most informative first: F → S → A seed 42 → A seed 43 → B house+p10 both seeds →
   B p40 seed 42 → (owner) B p40 seed 43. The rate-2 40-page seed-43 cell is the first thing dropped if the measured
   costs overrun; nothing else is dropped silently.
