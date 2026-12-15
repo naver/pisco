@@ -1,0 +1,43 @@
+== verifier 2026-12-15_1932  model=claude-opus-5-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+== session 1af9c7e9-578b-48b9-9908-fad340caadc1  model claude-opus-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign qmem (+193 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 194	**Two owner questions are open in BLOCKED.md:** (1) close, or one more round (recommended: restate-then-answer (+89 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ File content (27214 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 284	196055     A    196053   ended     closed     -        eval_mm  -        -         -        -        -        -        -        1              512            pisco    zs_P_s43 text_mrqa_ood_1500 a (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/VERIFY_INPUT.md
+  ↳ 314	{"ts": "2026-12-10 18:46", "jobid": "195933", "verdict": "closed", "note": "G0 trial PASS (plumbing, 2 rows/set, decides nothing): arm U 12+45+10 = 67/67 tests OK; (a) 8/8, (b) 8/8 (eval prompt == (+59 lines)
+→ Glob: {"pattern": "expQ/qmem/identity*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Glob: {"pattern": "expQ/qmem/round2/*.json", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+Checking the qmem state claims against the grid; now opening the identity-cell log and the Round 2 report to confirm a few numbers.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/identity2_199242.out
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qmem/round2/round2_report.json
+  ↳ 1	FACTORS kind=identity2 limit=100 mnt=512 px=1003520 reads=5 (+620 lines)
+  ↳ 1	{ (+642 lines)
+→ Grep: {"pattern": "RESULT|rc=|exceeds|Error 802|node |EXIT", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/identity2_199242.out", "output_mode": "content"}
+  ↳ 2:node homer-018.kr.europe.naverlabs.com restart 0 (+24 lines)
+→ Grep: {"pattern": "195853", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-n": true}
+  ↳ 1975:[Omitted long matching line] (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 1993	- 2026-12-10 18:20 qcomp wake 18:13 (verifier alert): the compress_query edit (251acd8) landed 17:28:24-17:29:05 under longread's reference evals 195853/195854/195855 (started 17:24). Per-set md5
+→ Grep: {"pattern": "max_pixels|FACTORS|PX", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qc.sbatch", "output_mode": "content", "-n": true}
+  ↳ 42:BASE=(hf_training.learning_rate=2e-5 +model_config_overrides.image_max_pixels=1003520 "${S[@]}" (+1 lines)
+→ Grep: {"pattern": "image_max_pixels", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42/training_config.yaml", "output_mode": "content", "-n": true}
+  ↳ 37:  image_max_pixels: 1003520
+→ Grep: {"pattern": "image_max_pixels", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2/training_config.yaml", "output_mode": "content", "-n": true}
+  ↳ 38:  image_max_pixels: 1003520
+Both question-as-slots finetunes trained at the same 1,003,520-pixel budget, so the 451,584 in the grid is a column-parsing slip, not a confound. Last check: the open owner questions file.
+→ Grep: {"pattern": "^#", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md", "output_mode": "content", "-n": true}
+  ↳ 1:## After the compression-rate-2 arm closed: stop, or one more round? (+1 lines)
+→ StructuredOutput: {"claims": [{"claim": "TL;DR — provisional: NO at question compression rates 8 and 2 after one finetune epoch (seed 42 each); rate 2 (median 8 question slots) documents .609 vs .650 = −4.1 pt [−6.4, −2.1], n 1,500 paired, job 198805 → arm Q…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.4458 turns=18 is_error=False denials=0
+== declared: {"claims": [{"claim": "TL;DR — provisional: NO at question compression rates 8 and …", "status": "provisional", "reason": "Grid row 198805 shows docs_qc2=0.609, docs_ctl=0.650, docs_l…"}, {"claim": "Identity re-check across merge 9ac6bf7 — job 199242: 0/5 set…", "status": "supported", "reason": "expQ/qmem/identity2_199242.out confirms every number. Lines …"}, {"claim": "provisional (untested): the cause of the identity misses is …", "status": "provisional", "reason": "The unchanged-file part checks out. In the 199242 log, model…"}, {"claim": "provisional: Arm Q2 (rate 2) seed 42, gate 3 FAIL — job 1988…", "status": "provisional", "reason": "Grid 198805 and the verdict of 2026-12-15 19:08 match every …"}, "… +10 more"], "summary": "Every number in STATE.md matches the grid, the recorded verd…"}
+== final:
+{"claims":[{"claim":"TL;DR — provisional: NO at question compression rates 8 and 2 after one finetune epoch (seed 42 each); rate 2 (median 8 question slots) documents .609 vs .650 = −4.1 pt [−6.4, −2.1], n 1,500 paired, job 198805 → arm Q2 closed","status":"provisional","reason":"Grid row 198805 shows docs_qc2=0.609, docs_ctl=0.650, docs_lo=−0.064, q_slots_docs_med=8, gate3=FAIL. Grid row 196240 shows docs_lo=−0.090, gate2=FAIL. Both lower bounds are below −4 pt, which closes each arm on seed 42 alone under the law. The claim is one seed per rate and the wake marked it provisional, so it stays provisional."},{"claim":"Identity re-check across merge 9ac6bf7 — job 199242: 0/5 sets at 100/100 (photos 76, text 98, mixed 92; arm Q documents 85, text 96); same <MEM> count and prompt length 100/100; exit 3 = launcher FAIL verdict; homer-018, 0 exceeds, 0 Error 802","status":"supported","reason":"expQ/qmem/identity2_199242.out confirms every number. Lines 161/316/468/623/778 give same_pred 76/98/92/85/96 of 100, with same_mems and same_prompt_tokens at 100/100 on each read. Every read has eval rc=0. Lines 785–788 give exceeds 0, Error 802 0, identity_pass=0/5 and EXIT CODE 3. Line 2 gives node homer-018. Grid row 199242 shows identity_pass=0/5. Under the law's per-set rule, those sets are 'not paired'."},{"claim":"provisional (untested): the cause of the identity misses is rounding between runs on different nodes, not the merge (references from homer-016/homer-010; merge changed neither pisco/model.py nor scripts/eval_mm_docqa.py)","status":"provisional","reason":"The unchanged-file part checks out. In the 199242 log, model.py is 2a1cc007 and eval_mm_docqa.py is ef3c2b35, the same md5s as 196240's list. EXPERIMENTS.md:1993 shows the photos/text reference files were written with code 09ae66f9/ef3c2b35, and line 1977 places them on homer-016. The cause itself is a hypothesis. No same-node re-run separates node from run-to-run noise. Also, the documents identity cell 196494 passed 100/100 across the same node change."},{"claim":"provisional: Arm Q2 (rate 2) seed 42, gate 3 FAIL — job 198805: documents .609 vs .650 = −4.1 [−6.4, −2.1] (102/164), n 1,500; infovqa −7.6, mpdocvqa −2.6, slidevqa −2.2; pairs via 196494/195935; known positive +17.4 [+15.1, +19.7]; health 6/6; slot growth documents +2.1%","status":"provisional","reason":"Grid 198805 and the verdict of 2026-12-15 19:08 match every number: docs_mcn 102/164, infovqa −0.076, mpdocvqa −0.026, slidevqa −0.022, uncomp_docs_diff 0.174, health=PASS, slot_growth_docs 2.075. Verdicts 196494 and 195935 both show 100/100 on documents. The two finetunes' training_config.yaml files both have image_max_pixels 1003520, so the grid's 451584 for arm Q is a parsing slip, not a confound. The result is clean, but it is one seed and the wake marked it provisional."},{"claim":"provisional, NOT PAIRED across the merge (199242), descriptive only — 198805 guards photos −4.1 [−6.1, −1.9], text −4.7 [−6.7, −2.5], mixed (n 500)
+== rc=0

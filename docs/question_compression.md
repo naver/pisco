@@ -6,10 +6,11 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-15 19:30) — answer: NO at question compression rates 8 and 2 after one epoch (seed 42, one
+**Where it stands (2026-12-15 20:00) — answer: NO at question compression rates 8 and 2 after one epoch (seed 42, one
 seed each, provisional).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
-finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control: better than
-rate 8 by 2.5 pt [+0.3, +4.8], still under the no-loss bar (lower bound above −3). By the law (lower bound under −4) the
+finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control, under the
+no-loss bar (lower bound above −3). Beside it, not paired across the code update of 2026-12-11 (identity re-check, job
+199242, below): rate 2 − rate 8 +2.5 pt [+0.3, +4.8] on documents, and the photos / text / mixed rows. By the law (lower bound under −4) the
 rate-2 arm is closed on seed 42 alone; seed 43 is not trained. The rate-2 model reached its score by 0.23 epoch and
 stayed there (+0.8 pt over the rest of the epoch), so more of the same training does not close the gap. Next: one
 owner question (campaign_qmem/BLOCKED.md) before any other round. Earlier findings: after one finetune epoch with
@@ -283,9 +284,9 @@ difference, no effect on the batches). Read with the question as slots at rate 2
 | set | n pairs | question as slots, rate 2 ↑ | control, plain question ↑ | difference (95% CI) | McNemar slots-only / plain-only, p | seed floor | uncompressed ↑ | gap to uncompressed ↓ | question slots (median) | slot growth | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **documents** | 1,500 | .609 | .650 | **−4.1 pt** [−6.4, −2.1] | 102 / 164, p < .001 | 0.4 | .824 | −21.5 pt | 8 | +2.1% | OK | **FAIL** (bound < −4 closes the arm) |
-| photos (guard) | 1,500 | .645 | .686 | −4.1 [−6.1, −1.9] | 110 / 171, p < .001 | 0.7 | .707 | −6.2 | 6 | +19.8% | OK | pairing across the merge waits on job 199242 |
-| text (guard) | 1,500 | .671 | .718 | −4.7 [−6.7, −2.5] | 96 / 166, p < .001 | 0.1 | .807 | −13.6 | 6 | +12.4% | OK | idem |
-| mixed text + image (guard) | 500 | .642 | .664 | −2.2 [−5.6, +1.0] | 29 / 40, p = .23 | 1.8 | — | — | 8 | +1.4% | OK | idem |
+| photos (guard) | 1,500 | .645 | .686 | −4.1 [−6.1, −1.9] | 110 / 171, p < .001 | 0.7 | .707 | −6.2 | 6 | +19.8% | OK | **not paired** (identity 76 / 100) |
+| text (guard) | 1,500 | .671 | .718 | −4.7 [−6.7, −2.5] | 96 / 166, p < .001 | 0.1 | .807 | −13.6 | 6 | +12.4% | OK | **not paired** (identity 98 / 100) |
+| mixed text + image (guard) | 500 | .642 | .664 | −2.2 [−5.6, +1.0] | 29 / 40, p = .23 | 1.8 | — | — | 8 | +1.4% | OK | **not paired** (identity 92 / 100) |
 
 Per source, documents: infovqa .446 vs .522 (−7.6 [−11.2, −4.0]), mpdocvqa .684 vs .710 (−2.6 [−6.8, +1.6]), slidevqa
 .696 vs .718 (−2.2 [−5.4, +1.2]): infographics carry most of the loss. Answers are as long as the control's (mean 14.8
@@ -312,23 +313,32 @@ teacher-forced loss on 64 finetune rows does not see what the judge sees here (u
 
 Beside the gate, deciding nothing:
 
-| read | n pairs | judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar, p |
-|---|---|---|---|---|---|---|
-| rate 2 − rate 8 (arm Q, 196240), documents, both as slots | 1,500 | .609 | rate 8 | .583 | **+2.5** [+0.3, +4.8] | 166 / 128, p = .031 |
-| rate 2 − rate 8, photos / text / mixed | 1,500 / 1,500 / 500 | .645 / .671 / .642 | rate 8 | .633 / .651 / .622 | +1.3 [−0.9, +3.5] / +2.1 [+0.1, +4.2] / +2.0 [−1.6, +5.8] | p .25 / .07 / .34 |
-| same model, question plain (`QC=0`), documents | 1,500 | .645 | control | .650 | −0.5 [−2.5, +1.5] | 113 / 120, p = .69 |
-| same model, question plain (`QC=0`), text | 1,500 | .700 | control | .718 | −1.8 [−3.7, +0.1] | 86 / 113, p = .07 |
-| step-100 copy (6,400 rows, 0.23 epoch; job 198804), documents, as slots | 1,500 | .601 | control | .650 | −4.9 [−7.3, −2.7] | 108 / 182, p < .001 |
-| finished − its step-100 copy, documents | 1,500 | .609 | step 100 | .601 | +0.8 [−1.2, +2.7] | 115 / 103, p = .46 |
-| zero-shot at rate 2: the control never trained on slots (arm A2, job 198504), documents / photos / text | 1,500 each | .475 / .577 / .586 | control | .650 / .686 / .718 | −17.5 [−19.7, −15.1] / −10.9 [−13.5, −8.3] / −13.2 [−15.4, −11.1] | p < .001 |
+| read | n pairs | judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar, p | paired across the code update? |
+|---|---|---|---|---|---|---|---|
+| rate 2 − rate 8 (arm Q, 196240), documents, both as slots | 1,500 | .609 | rate 8 | .583 | +2.5 [+0.3, +4.8] | 166 / 128, p = .031 | **no** (arm Q re-read 85 / 100) |
+| rate 2 − rate 8, photos / text / mixed | 1,500 / 1,500 / 500 | .645 / .671 / .642 | rate 8 | .633 / .651 / .622 | +1.3 [−0.9, +3.5] / +2.1 [+0.1, +4.2] / +2.0 [−1.6, +5.8] | p .25 / .07 / .34 | **no** (text 96 / 100; photos, mixed not re-read) |
+| same model, question plain (`QC=0`), documents | 1,500 | .645 | control | .650 | −0.5 [−2.5, +1.5] | 113 / 120, p = .69 | yes (196494, 100 / 100) |
+| same model, question plain (`QC=0`), text | 1,500 | .700 | control | .718 | −1.8 [−3.7, +0.1] | 86 / 113, p = .07 | **no** (98 / 100) |
+| step-100 copy (6,400 rows, 0.23 epoch; job 198804), documents, as slots | 1,500 | .601 | control | .650 | −4.9 [−7.3, −2.7] | 108 / 182, p < .001 | yes (196494) |
+| finished − its step-100 copy, documents | 1,500 | .609 | step 100 | .601 | +0.8 [−1.2, +2.7] | 115 / 103, p = .46 | both after the update |
+| zero-shot at rate 2: the control never trained on slots (arm A2, job 198504), documents / photos / text | 1,500 each | .475 / .577 / .586 | control | .650 / .686 / .718 | −17.5 [−19.7, −15.1] / −10.9 [−13.5, −8.3] / −13.2 [−15.4, −11.1] | p < .001 | documents yes; photos, text **no** |
 
-The rate-2 vs rate-8 rows and the guard rows pair post-merge reads with pre-merge files: they count only for the sets
-the identity cell (job 199242, 100 rows per set, no judge) reproduces 100 / 100; documents vs the control is already
-covered (job 196494).
+**Pairing across the code update (merge 9ac6bf7, 2026-12-11).** The rate-2 reads ran after it; the control's photos /
+text / mixed files and arm Q's reads ran before it. The law pairs a set across the update only if today's code re-reads
+100 of its questions with 100 / 100 identical answers. Identity re-check, job 199242 (one job, homer-018, 100 questions
+per set, no judge; `scripts/qmem/identity2.sbatch`): control with the question plain — photos **76 / 100**, text
+**98 / 100**, mixed **92 / 100**; arm Q with question slots — documents **85 / 100**, text **96 / 100**. Every read had
+the same `<MEM>` count and the same prompt length on all 100 rows, so the inputs did not change. Documents with the
+question plain gave 100 / 100 twice (jobs 195935, 196494): the gate-3 documents row stands. Every other set is
+reported **not paired** (law). Likely cause, untested: rounding differences between runs on different machines (the
+reference files came from homer-016 and homer-010), not the update — it did not touch `pisco/model.py` or
+`scripts/eval_mm_docqa.py`, and its collator change only raises on an over-long prompt. Differing answers are small
+wording changes ("60" vs "60%", a 4-item vs 5-item list) or long photo descriptions.
 
-What it means for "the question as slots": compression rate 2 instead of 8 (four times more question slots) recovers 2.5 of the 6.7 pt lost at rate 8,
-and the model gets there within a quarter epoch, then stops improving. The question as slots still costs about 4 pt on
-documents, text and photos; the plain path of the same model is intact (documents −0.5). The rate knob alone does not
+What it means for "the question as slots": compression rate 2 instead of 8 (four times more question slots) costs 4.1 pt
+on documents instead of 6.7 (the paired rate-2 − rate-8 row is not licensed across the code update), and the model gets
+there within a quarter epoch, then stops improving. Photos and text lose about as much (not paired); the plain path of
+the same model is intact on documents (−0.5). The rate knob alone does not
 reach "no loss" at one epoch.
 
 ## The rate

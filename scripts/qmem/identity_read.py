@@ -1,7 +1,7 @@
 """Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a
 check"): the seed-42 control read on the NEW code (after commit 251acd8, question plain) must give the same predictions
 as longread's control file read on the old code, on the same query_ids. PASS = every row of the new file identical
-(100/100); then cells on either side of 251acd8 pair. Stdlib only (small JSON): fine on the login node.
+(100/100) in prediction, <MEM> count and decoder prompt token count; then cells on either side of 251acd8 pair. Stdlib only (small JSON): fine on the login node.
 
   python3 scripts/qmem/identity_read.py <new _lim100 file> <control file> [--out <json>]
 Exit 0 = PASS, 3 = FAIL (a prediction differs), 2 = bad input.
@@ -32,7 +32,7 @@ def main():
     for k in ("query_dependent", "image_max_pixels", "topk_docs", "max_new_tokens"):
         if str(sn.get(k)) != str(sc.get(k)):
             print(f"identity: summary field {k} differs: new {sn.get(k)} control {sc.get(k)}")
-    ok = not diff
+    ok = not diff and not mems and not toks   # code review 2026-12-15: the inputs must match too
     res = {"new": a.new, "control": a.control, "rows": len(new), "same_prediction": len(new) - len(diff),
            "same_mems_used": len(new) - len(mems), "same_prompt_tokens": len(new) - len(toks),
            "differ": [{"query_id": q, "new": new[q]["prediction"], "control": ctl[q]["prediction"]} for q in diff[:20]],

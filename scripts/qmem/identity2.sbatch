@@ -56,6 +56,7 @@ for spec in "${READS[@]}"; do
     python3 -I scripts/qmem/identity_read.py "$NEW" "$REF"; r=$?
     echo "=== identity2 read $n identity rc=$r"
     [[ $r -eq 0 ]] && pass=$((pass + 1))
+  elif [[ $r -eq 0 ]]; then echo "=== identity2 read $n: eval rc 0 but no $NEW"; r=1   # code review 2026-12-15
   fi
   [[ $r -ne 0 ]] && RC=$r
 done
