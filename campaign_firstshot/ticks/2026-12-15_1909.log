@@ -1,0 +1,149 @@
+== campaign firstshot wake 2026-12-15_1909  reasons=heartbeat,idle,condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797329341 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=3.0 idle_h=18.3 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=2377 sig=260cc69f same=36 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_job:198524,198525,198526_max_10h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:198524,198525,198526 (ended)   (NEXT was: wake-when job:198524,198525,198526 max 10h)
+== session 8c5cf59f-9c03-4de0-a458-172753155887  model claude-opus-5  tools 51
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-15_1909   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+119 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo ===; cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,169p' CAMPAIGN.md
+  ↳ ## Budget and caps (+79 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+149 lines)
+→ Bash: cat known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs --exp firstshot 2>/dev/null | head -30; echo "=== sacct ==="; sacct -j 198524,198525,198526,198529,198530,198531 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,MaxRSS -X 2>/dev…
+  ↳ === sacct === (+8 lines)
+→ Bash: ls -la expQ/firstshot/recall/ 2>/dev/null | tail -30; echo "=== gate1_tools ==="; ls -la expQ/firstshot/gate1_tools/ 2>/dev/null
+  ↳ total 2810 (+23 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/recall_pair.py
+  ↳ """Pair two transcription-probe rebuilds per page against one reference (campaign longdoc, arm T). Stdlib only. (+59 lines)
+→ Bash: ls expQ/rebuild/recall/ 2>/dev/null; echo "=== logs ==="; ls -la expQ/firstshot/*198524* expQ/firstshot/*198525* expQ/firstshot/*198526* 2>/dev/null; find expQ -name "*198524*" -o -name "*198525*" -o -name "*198526*" 2>/dev/null | head
+  ↳ cued (+33 lines)
+→ Bash: for j in 198524 198525 198526; do echo "===== $j ====="; grep -nE "stride|pages|HEALTH|ERROR|Traceback|wrote|OUT=|REF=|MODEL|recall|Done|^\[" expQ/firstshot/recall_$j.out | head -40; done
+  ↳ ===== 198524 ===== (+122 lines)
+→ Bash: mkdir -p expQ/firstshot/gate1_tools && for s in "docqa expQ/rebuild/recall/ref_docqa.json" "heldout expQ/rebuild/recall/ref_heldout.json" "newtypes expQ/firstshot/recall/ref_newtypes.json"; do set -- $s; echo "########## GATE1 $1 (B - A = D…
+  ↳ Exit code 1 (+12 lines)
+→ Bash: echo "########## GATE1 docqa — eval gold pages n360, the BAR set (B-A = D-P) ##########" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_docqa.json --a expQ/firstshot/recall/p2_docqa.json --b expQ/firstshot/recall…
+  ↳ ########## GATE1 docqa — eval gold pages n360, the BAR set (B-A = D-P) ########## (+6 lines)
+→ Bash: echo "########## GATE1 heldout — dense PDF pages n100, the GUARD (B-A = D-P) ##########" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_heldout.json --a expQ/firstshot/recall/p2_heldout.json --b expQ/firstshot/re…
+  ↳ ########## GATE1 heldout — dense PDF pages n100, the GUARD (B-A = D-P) ########## (+14 lines)
+→ Bash: for j in 198529 198530 198531; do echo "===== $j ====="; grep -nE "judge|unparseable|exceeds|Error 802|wrote|FACTORS|n=|at cap|TOPK" expQ/firstshot/eval_seq_$j.out | tail -25; done
+  ↳ ===== 198529 ===== (+59 lines)
+→ Bash: for j in 198529 198530 198531; do echo "== $j: exceeds=$(grep -c 'exceeds' expQ/firstshot/eval_seq_$j.out) err802=$(grep -c 'Error 802' expQ/firstshot/eval_seq_$j.out)"; done; echo; python3 -I - <<'EOF' ⏎ import json ⏎ F=[("ctl s42","expQ/f…
+  ↳ == 198529: exceeds=0 err802=0 (+6 lines)
+→ Bash: python3 -I scripts/paired_judge.py expQ/firstshot/ctl_P_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json expQ/base_qwen35_4b/eval/mm_docqa_base_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json 2>&1 | tail -15…
+  ↳ [paired_judge] n: A 1500, B 1500, paired 1500 (+6 lines)
+→ Bash: cat scripts/firstshot/ft_fs.sbatch
+  ↳ #!/bin/bash (+72 lines)
+→ Bash: sacct -j 194989,195192 --format=JobID,JobName%18,State,ExitCode,Elapsed,NodeList,MaxRSS,ReqMem -X 2>/dev/null; echo "=== gpucap ==="; gpucap free 2>/dev/null | head -20
+  ↳ JobID                   JobName      State ExitCode    Elapsed        NodeList     MaxRSS     ReqMem  (+15 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -8; echo "=== DRY RUN ==="; expmon launch --exp firstshot --stage A --parent 196755 --time 13:45:00 --dry-run scripts/firstshot/ft_fs.sbatch 42 2>&1 | tail -20
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+9 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py scripts/longdoc/recall_pair.py ft_mm_4b.sh scripts/firstshot/ft_fs.sbatch scri…
+  ↳ b46cb720  eval_mm_4b.sh (+11 lines)
+→ Bash: expmon launch --exp firstshot --stage A --parent 196755 --time 13:45:00 scripts/firstshot/ft_fs.sbatch 42 2>&1 | tail -6
+  ↳ job id:  199247 (+5 lines)
+→ Bash: expmon launch --exp firstshot --stage A --parent 196755 --time 13:45:00 scripts/firstshot/ft_fs.sbatch 43 2>&1 | tail -6
+  ↳ job id:  199248 (+5 lines)
+→ Bash: expmon note -j 199247 "intent (arm A, gate 1 read and the law's 'before any finetune' satisfied): first-shot finetune seed 42 = scripts/firstshot/ft_fs.sbatch 42, start expQ/firstshot/D/model, 28,000 rows = 437 steps = 1 epoch, bs 1 x accum…
+  ↳ expmon note: 98 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: expmon verdict 198524 best "gate 1 BAR PASSED: eval gold pages n 360, arm D - control P page word recall +5.2 pt [+2.8, +7.6], 202 pages up / 121 down, sign p 7.7e-06 (bar +3 pt with the CI above 0). Per source infovqa +7.6 [+3.5,+12.0], sl…
+  ↳ verdict recorded: 198524 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: expmon verdict 198529 closed "control ft_P_s42 on HotpotQA at the owner's regime TOPK=10 CML=4096 MNT=512: judge .6027 (bridge .5673, comparison .7426), n 1500, all judged, unparseable 0, 0 exceeds, 0 Error 802, COMPLETED 0:0 24:35 homer-01…
+  ↳ verdict recorded: 198529 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: expmon campaign point --list 2>&1 | head -20 || expmon campaign --help 2>&1 | grep -i point | head
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"
+→ Bash: expmon campaign point control-reads-three-sets-nobody-ha --close "done: all three never-before-scored control reads are in at the owner's regime. Held-out documents 365 Q controls .6301/.6055, uncompressed .7918; held-out charts 500 Q contr…
+  ↳ point control-reads-three-sets-nobody-ha closed
+→ Bash: ls -la docs/firstshot_results.md 2>&1; echo "---"; expmon campaign point gate2-documents-arm-A-minus-contro running "arm A - control ft_P, documents judge accuracy, paired n 1500, both seeds; bar +3 pt with the CI above 0 at BOTH seeds (.68…
+  ↳ -rw-r--r-- 1 hdejean hdejean 12497 Dec 14 18:19 docs/firstshot_results.md (+2 lines)
+→ Bash: cat docs/firstshot_results.md
+  ↳ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+119 lines)
+→ Bash: cat > docs/firstshot_results.md <<'MDEOF' ⏎ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) ⏎  ⏎ **What this campaign asks.** Does a page-pretraining run (stage 2) rebuilt on **new kinds of pag…
+  ↳ written: 159 lines
+→ Bash: expmon handoff tell "firstshot gate 1 (page word recall at 8 tokens per slot, both models read in ONE job): a stage-2 DATA change alone moves recall by -16 to +20 pt depending on page type. New-data stage 2 minus control: eval gold pages n …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 469): the detail belongs in your STATE.md (+2 lines)
+→ Bash: expmon handoff tell "firstshot gate 1: a stage-2 DATA change alone moves page word recall (8 tok/slot, both models in ONE job) by -16 to +20 pt by page type. New-data minus control: eval gold pages n360 +5.2 [+2.8,+7.6]; held-out dense PDF …
+  ↳ news nad9699 posted by pisco:firstshot: firstshot gate 1: a stage-2 DATA change alone moves page word recall (8 tok/slot, both models in ONE job) by -16 to +20 pt by page type. New-data minus control: (+1 lines)
+→ Bash: expmon gripe --open --search "point id" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "campaign point" 2>&1 | head -20
+  ↳ == 26 open report(s) matching 'point id', every machine, newest first == (+40 lines)
+→ Bash: expmon gripe --same 2608fddf "ncp/pisco campaign firstshot 2026-12-15: 'gate2-documents-arm-A-minus-contro' was stored as 'gate-documents-arm-minus-contro' - the digit 2 AND the capital A were dropped, so the id no longer names the gate it …
+  ↳ logged as a +1 of 2608fddf (entry 3583b0ec) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && tail -4 known_issues.md | cut -c1-240
+  ↳ | a HotpotQA read of `eval_data/text_hotpotqa_1500` scores far under every recorded HotpotQA number (uncompressed .383 vs .752; controls .446 / .451 vs ft_mm_4b .607) (jobs 196756 / 196757 / 196773, 2 (+3 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | gate 1's deciding bar PASSES while its guard BREAKS on the same model (wake 6, 2026-12-15: eval gold pages +5.2 pt [+2.8,+7.6] n 360, held-out dense PDF pages -7.8 pt [-11.9,-3.6] n 100) | a real trade, no…
+  ↳ rows now: 83
+→ Bash: grep -n "Prediction, written before any cell" CAMPAIGN.md
+  ↳ 137:**Prediction, written before any cell, kept and marked if wrong:** gate 1 shows D − P ≥ +5 pt on the new page types and ≈ 0 on held-out dense PDF pages; the eval-gold-page bar (+3 pt) is the one a
+→ Bash: python3 -I - <<'PYEOF' ⏎ import io ⏎ p="CAMPAIGN.md" ⏎ s=open(p,encoding="utf-8").read() ⏎ old=s.split("\n")[136] ⏎ assert old.startswith("**Prediction, written before any cell"), old[:60] ⏎ new=("**Prediction, written before any cell, kept…
+  ↳ ok (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon status 2>&1 | head -12; echo "=== leaves ==="; expmon campaign report --section leaves 2>&1 | head -60
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+21 lines)
+→ Bash: expmon verdict 196767 closed "CANCELLED before it started (duplicate submission of the uncompressed-decoder identity probe); resubmitted as 196772, which carries the result. No GPU spent" 2>&1 | tail -1; expmon display --exp firstshot 2>&1 …
+  ↳ ⚠ the note states no n (cells / pairs / queries, e.g. n=12, 12/12, 12 of 12, 12 clips), p or control — a closing number without its denominator is not a result (law: Decision gates; VOID / superseded  (+1 lines)
+→ Bash: ls -la display_firstshot.html; grep -c "<tr" display_firstshot.html 2>/dev/null; echo "---verdict---"; grep -c '196767' .expmon/verdicts.jsonl; tail -1 .expmon/verdicts.jsonl | cut -c1-200
+  ↳ -rw-r--r-- 1 hdejean hdejean 27333 Dec 15 19:18 display_firstshot.html (+4 lines)
+→ Bash: expmon gripe --open --search "display rows" 2>&1 | head -8
+  ↳ == 15 open report(s) matching 'display rows', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe --same be8057a1 "ncp/pisco campaign firstshot 2026-12-15: still true, and it cost a wake. 'expmon display --exp firstshot' printed '(0 table rows, 0 media files from 0 runs)' while the file it had just written, display_firstsho…
+  ↳ logged as a +1 of be8057a1 (entry 8d481151) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon handoff --help 2>&1 | head -20; echo "=== projects ==="; expmon projects 2>&1 | head -20
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+40 lines)
+→ Bash: expmon loops 2>&1 | head -25
+  ↳ Command did not complete within its 120s timeout and was moved to the background (ID: blkolnnm6). Output is being written to: /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/8c5cf59f-9c03-4d
+→ Bash: timeout 60 expmon handoff add --to pisco --chats-only "campaign firstshot lost 18.0 h of its last 24 h to the shared login's usage limit (77% of the window; the tick's own efficiency measurement). Please run 'cc-team usage' and, if another …
+  ↳ hand-off fec1e9 filed: pisco:firstshot -> pisco (its chats): campaign firstshot lost 18.0 h of its last 24 h to the shared login's usage limit (77% of the window; the tick's own efficiency measurement (+1 lines)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/8c5cf59f-9c03-4de0-a458-172753155887/tasks/blkolnnm6.output 2>/dev/null | head -5; echo "(end)"
+  ↳ (end)
+→ ToolSearch: {"query": "select:TaskStop", "max_results": 1}
+→ TaskStop: {"task_id": "blkolnnm6"}
+  ↳ {"message":"Successfully stopped task: blkolnnm6 (expmon loops 2>&1 | head -25)","task_id":"blkolnnm6","task_type":"local_bash","command":"expmon loops 2>&1 | head -25"}
+→ Bash: timeout 60 expmon gripe --open --search "loops slow" 2>&1 | head -6
+  ↳ == 0 open report(s) matching 'loops slow', every machine, newest first == (+1 lines)
+→ Bash: timeout 60 expmon gripe --open --search "expmon loops" 2>&1 | head -6
+  ↳ == 4 open report(s) matching 'expmon loops', every machine, newest first == (+5 lines)
+→ Bash: timeout 60 expmon gripe -c defect "expmon loops hangs past 120 s on the ncp frontend (pisco, 2026-12-15, campaign firstshot wake 6): 'expmon loops | head -25' produced NOT ONE byte in 120 s and had to be killed, so the wake could not look u…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat > STATE.md <<'MDEOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 6 — 2026-12-15 19:10 (the declared wait `job:198524,198525…
+  ↳ wrote 176 lines
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --did "wake 6: gate 1 READ - bar PASSED, guard BROKEN; arm A's two finetunes launched (2 of 3 allowed)" --saw "page word recall, new stage 2 minus control, both models in ONE job: eval go…
+  ↳ expmon note: 147 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'wake-when job:199247,199248 max 14h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:199247,199248 max 14h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && for j in 199247 199248; do echo "== $j =="; grep -aE "FACTORS|CONFIG CHECK|differences|unexpected|Error|Traceback|EXIT CODE" expQ/firstshot/ft_fs_$j.out 2>/dev/null | head -8; done; squeue -u hdejean…
+  ↳ == 199247 == (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && python3 -I - <<'PYEOF' ⏎ p="STATE.md"; s=open(p,encoding="utf-8").read() ⏎ old="  `gpucap land a100 1` said yes (8 free nodes, gpu QOS 8 free of 8) before both. No kill, no patch, …
+  ↳ ok
+Wake complete. Gate 1 is read and arm A is running.
+
+## Done
+- **Gate 1 read (3 cells, all COMPLETED 0:0).** Page word recall, new stage 2 minus control, both models read in one job on one node:
+  - **Bar PASSED** — eval gold pages (n 360): **+5.2 pt [+2.8, +7.6]**, 202 pages up / 121 down, sign p 7.7e-06 (bar was +3 pt with the CI above 0). Infographics +7.6, slides +6.8, scanned documents +1.1 (flat).
+  - **Guard BROKEN** — held-out dense PDF pages (n 100): **−7.8 pt [−11.9, −3.6]**, 30 up / 69 down, p 1.1e-04.
+  - New page types (reported only, n 267): pooled +3.7 pt [−0.4, +7.7]; app screens **+19.8**, charts **−15.7**, scans +6.2, tables +6.0, web pages −0.2.
+- **HotpotQA now has its floor and ceiling at the owner's 10-paragraph regime** (n 1,500, all judged, 0 unparseable): controls .6027 / .6087, uncompressed decoder .8120, gap **+20.9 pt [+18.3, +23.7]** — gate 3's known positive recovered.
+- The law's written gate-1 prediction was **wrong** and is kept marked in CAMPAIGN.md; a new gate-2 prediction is on record before the finetunes can report.
+- `docs/firstshot_results.md` rewritten whole, with the owner's "gap to uncompressed" column on every answer row; the stale "a third of rows are chart-like" line corrected (charts are 6.1 %).
+
+## Running now
+- **Arm A, the two first-shot finetunes**: seed 42 and seed 43, each 28,000 rows = 1 epoch, ~11 h, both config-checked at start-up (3 differences, 0 unexpected — only the start model varies). Expected to end ~06:00 on 2026-12-16.
+
+## What it means
+The new data did not make the slots better everywhere; it moved what they keep. Pages resembling the new sources are rebuilt far more completely; dense PDF text pages and charts far less. That is a trade, and only the question-answering gate decides whether it is worth taking. Arm A proceeded because the owner pre-decided it and the law sets no stop on a broken gate-1 guard.
+
+## Your action
+Nothing needed. The next owner checkpoint is the law's own — before arm T, after gate 2. One hand-off was filed to the pisco chats: the shared login's usage limit held this loop 18 of the last 24 hours, and only a chat can move the login slot.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199247,199248 max 14h", "summary": "Gate 1 read: the deciding bar PASSED (eval gold pages n 360, new stage 2 minus control +5.2 pt [+2.8,+7.6], 202up/121down, p 7.7e-06, bar +3 with CI above 0) while …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1206 turns=60 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199247,199248 max 14h", "summary": "Gate 1 read: the deciding bar PASSED (eval gold pages n 360,…", "launched": ["199247 — arm A first-shot finetune seed 42, 28,000 rows = 1 …", "199248 — arm A first-shot finetune seed 43, same recipe, --t…"], "verdicts": [{"jobid": "198524", "verdict": "best", "note": "gate 1 BAR PASSED: eval gold pages n 360, +5.2 pt [+2.8,+7.6…"}, {"jobid": "198525", "verdict": "closed", "note": "gate 1 GUARD BROKEN: held-out dense PDF pages n 100, -7.8 pt…"}, {"jobid": "198526", "verdict": "closed", "note": "gate 1 reported only: new page types n 267, +3.7 pt [-0.4,+7…"}, {"jobid": "198529", "verdict": "closed", "note": "control ft_P_s42 HotpotQA TOPK=10: judge .6027, n 1500, 0 un…"}, "… +3 more"], "gripes": ["+1 of 2608fddf — expmon campaign point dropped the digit and…", "+1 of ce8db7f9 — no way to list a campaign's points; 'expmon…", "+1 of be8057a1 — expmon display printed '0 table rows, 0 med…", "NEW defect — expmon loops produced no byte in 120 s on the n…"]}
+== final:
+{"next":"wake-when","wake_when":"job:199247,199248 max 14h","summary":"Gate 1 read: the deciding bar PASSED (eval gold pages n 360, new stage 2 minus control +5.2 pt [+2.8,+7.6], 202up/121down, p 7.7e-06, bar +3 with CI above 0) while the guard BROKE (held-out dense PDF pages n 100, -7.8 pt [-11.9,-3.6], p 1.1e-04). New page types n 267 pooled +3.7 [-0.4,+7.7]: app screens +19.8, charts -15.7, scans +6.2, tables +6.0, web pages -0.2. So the new data moves WHAT the slots keep rather than improving them everywhere; only gate 2 decides whether the trade is worth taking. Arm A's two finetunes launched (199247 seed 42, 199248 seed 43, 28,000 rows = 1 epoch each, ~11 h, config check 3 differences 0 unexpected on both) because the owner pre-decided them and the law sets no stop on a broken gate-1 guard. HotpotQA re-read at the owner's TOPK=10 regime: controls .6027/.6087, uncompressed .8120, gap +20.9 pt [+18.3,+23.7] — gate 3's known positive recovered. The law's gate-1 prediction was wrong and is kept marked in CAMPAIGN.md:137-138; a gate-2 prediction is now on record (house documents gain, held-out documents gain less or lose, charts do not gain). docs/firstshot_results.md rewritten whole with a gap-to-uncompressed column; STATE.md rewritten; 3 known_issues rows added. Spend 43.2 of round 1's 85 GPU-h, projecting to ~71.","launched":["199247 — arm A first-shot finetune seed 42, 28,000 rows = 1 epoch, --time 13:45:00","199248 — arm A first-shot finetune seed 43, same recipe, --time 13:45:00"],"verdicts":[{"jobid":"198524","verdict":"best","note":"gate 1 BAR PASSED: eval gold pages n 360, +5.2 pt [+2.8,+7.6], 202up/121down, sign p 7.7e-06; D .749 vs P .697"},{"jobid":"198525","verdict":"closed","note":"gate 1 GUARD BROKEN: held-out dense PDF pages n 100, -7.8 pt [-11.9,-3.6], 30up/69down, p 1.1e-04; D .699 vs P .777"},{"jobid":"198526","verdict":"closed","note":"gate 1 reported only: new page types n 267, +3.7 pt [-0.4,+7.7] p .28; app screens +19.8, charts -15.7, scans +6.2, tables +6.0, web -0.2"},{"jobid":"198529","verdict":"closed","note":"control ft_P_s42 HotpotQA TOPK=10: judge .6027, n 1500, 0 unparseable"},{"jobid":"198530","verdict":"closed","note":"control ft_P_s43 HotpotQA TOPK=10: judge .6087, n 1500, 0 unparseable"},{"jobid":"198531","verdict":"best","note":"uncompressed decoder HotpotQA TOPK=10: judge .8120; +20.9 pt [+18.3,+23.7] over the control, gate 3's known positive recovered"},{"jobid":"196767","verdict":"closed","note":"CANCELLED before start, duplicate submission; resubmitted as 196772, no GPU spent"}],"gripes":["+1 of 2608fddf — expmon campaign point dropped the digit and the capital from the id 'gate2-documents-arm-A-minus-contro', stored as 'gate-documents-arm-minus-contro'","+1 of ce8db7f9 — no way to list a campaign's points; 'expmon campaign point --list' only prints usage","+1 of be8057a1 — expmon display printed '0 table rows, 0 media files from 0 runs' over the 27 KB / 60-row HTML it had just written","NEW defect — expmo
+== rc=0 secs=882
+== verify: 9/13
+== codereview: none

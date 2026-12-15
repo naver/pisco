@@ -1,150 +1,178 @@
 # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 5 — 2026-12-14 18:40 (woken by the ALERT the verifier raised on wake 4's STATE.md; the declared wait
-`job:198524,198525,198526` is NOT met — all six jobs are still running). Nothing was launched, killed or
-patched this wake. Everything below is re-derivable from `expmon grid firstshot`, the job logs named, and
-the saved outputs named.
+Wake 6 — 2026-12-15 19:10 (the declared wait `job:198524,198525,198526` was met: all three ended
+COMPLETED 0:0, and so did the three HotpotQA re-reads). **Gate 1 is read. Arm A, the two finetunes that
+answer the owner's real question, was launched this wake (2 of the 3 allowed submissions).** Everything
+below is re-derivable from `expmon grid firstshot`, the job logs named, and the saved outputs named.
 
 ## What this wake did
-1. **Fixed the verifier's one unsupported claim** (the first thing, as the law requires): wake 4 wrote
-   "a third of the new training rows are chart-like". That figure is **wrong** on the dataset table and is
-   deleted, not downgraded — the corrected, table-backed numbers are in the charts bullet below.
-2. **Restored the gate-1 known-positive control to the record.** The verifier's prose said it "has not been
-   run and saved yet". It has, since 2026-12-12 00:20 — numbers and paths in the gate-1 bullet below.
-3. Refreshed the job states (wake 4 wrote PENDING; all six have been RUNNING since ~18:21) and added the
-   mid-flight health read of the gate-1 cells.
+1. **Fixed the verifier's one unsupported claim.** It marked wake 5's "HotpotQA … 198529 RUNNING …
+   no results yet" unsupported, because those jobs had already ended. They had. Their numbers are below.
+2. **Read gate 1** — the three recall cells, with `recall_pair.py`, saved to
+   `expQ/firstshot/gate1_tools/gate1_{docqa,heldout,newtypes}_d_minus_p.txt`. Bar **PASSED**, guard
+   **BROKEN** (both below).
+3. **Launched arm A**: jobs **199247** (seed 42) and **199248** (seed 43), both RUNNING since 19:14.
+4. Marked the law's gate-1 prediction **WRONG** in CAMPAIGN.md:137-138 (kept, not deleted) and wrote a
+   new, dated prediction for gate 2 before the finetunes can report.
+5. Rewrote the deliverable `docs/firstshot_results.md` whole, with the owner's "gap to uncompressed"
+   column on every answer row.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
 **Settled**
-- **The owner's REQUEST of 17:47 is executed in both its parts, and the file is deleted.**
-  (1) *HotpotQA regime fix.* `eval_data/text_hotpotqa_1500` carries **10 paragraphs per question**; the
-  reads of jobs 196756 / 196757 / 196773 used the law's `TOPK=4`, which cuts the gold paragraph. Those
-  three HotpotQA files carry the verdict **invalid regime, not a finding** (uncompressed **.3833** at
-  TOPK 4 against **.752** recorded at TOPK 10; controls .4460 / .4513). Re-reads at `TOPK=10 CML=4096
-  MNT=512 PX=1003520` are running for `ft_P_s42` (**198529**), `ft_P_s43` (**198530**) and the
-  uncompressed decoder (**198531**); they write new `_k10_` files and overwrite nothing. CAMPAIGN.md:10
-  is amended so TOPK=10 is the regime for every HotpotQA read of this campaign; held-out documents and
-  charts stay at TOPK=4 (they really carry 4 pages per question). (2) *Proceed to gate 1* — done, below.
+- **Gate 1's deciding bar is PASSED (job 198524, verdict `best`).** On the pages the document evaluation
+  actually uses (`mm_docqa_1500_1m` gold pages, 120 per source, **n 360**), the new stage 2 rebuilds
+  **.749** of a page's words against the control's **.697** — **+5.2 pt, 95% CI [+2.8, +7.6]**, 202 pages
+  up / 121 down, sign p 7.7e-06. Bar was ≥ +3 pt with the CI above 0. Per source: infographics +7.6
+  [+3.5, +12.0], slides +6.8 [+2.9, +10.7], scanned documents +1.1 [−3.2, +6.0] (flat). The share of
+  pages whose rebuilt text contains the gold answer goes 198/360 → 208/360. COMPLETED 0:0 1:26:01,
+  homer-013, both models in ONE job, stride 8, 360/360 pages.
+- **Gate 1's guard is BROKEN (job 198525, verdict `closed`).** On held-out dense PDF pages (**n 100**),
+  the new stage 2 rebuilds **.699** against the control's **.777** — **−7.8 pt [−11.9, −3.6]**, 30 up /
+  69 down, sign p 1.1e-04. The law's guard breaks at ≤ −2 pt with the CI wholly below 0; both are true.
+  COMPLETED 0:0 1:27:27, homer-012, one job, stride 8, 100/100 pages.
+- **The new page types moved in opposite directions (job 198526, reported, never gating, n 267).** Pooled
+  **+3.7 pt [−0.4, +7.7]** p .28 — not clearly above 0. Underneath: app screens **+19.8** [+10.8, +30.3]
+  p 1.3e-05, scans +6.2 [−0.4, +13.7], rendered tables +6.0 [−1.7, +13.5], web pages −0.2 [−9.1, +8.6],
+  charts **−15.7** [−22.8, −8.7] p 7.8e-03 (n 60 each; web pages n 27).
+- **So gate 1 is a trade, not a win.** The new data moves *what* the slots keep: pages that look like the
+  new sources are rebuilt far more completely, dense PDF text pages and charts far less, scanned documents
+  not at all. Whether the trade is worth taking is a question about answers, and only gate 2 answers it.
+- **The law's gate-1 prediction was wrong and is kept marked** (CAMPAIGN.md:137-138). It said "≥ +5 pt on
+  the new page types, ≈ 0 on held-out dense PDF pages, the eval-gold-page bar is the one at risk". The bar
+  called at risk passed at +5.2; the new types gave +3.7; dense PDF pages lost 7.8.
+- **HotpotQA now has its control floor and its ceiling at the owner's regime** (TOPK=10, CML 4096,
+  MNT 512, PX 1003520; n 1,500, every row judged, `judge_unparseable` 0, 0 `exceeds`, 0 Error 802).
+  Control `ft_P_s42` **.6027** (job 198529), `ft_P_s43` **.6087** (198530), uncompressed decoder
+  **.8120** (198531, verdict `best`). Paired: uncompressed − control s42 = **+20.9 pt [+18.3, +23.7]**,
+  McNemar p 0.000, 396 base-only vs 82 control-only
+  (`expQ/firstshot/gate1_tools/hotpot_k10_ctl42_vs_base.txt`). **Gate 3's known positive (≥ +5 pt) is
+  recovered four times over.** The old TOPK=4 files (.3833 / .4460 / .4513) stay *invalid regime, not a
+  finding*.
 - **Arm D, the new stage 2, is finished and healthy (job 196755, verdict `best`).** 2,489 / 2,489 steps =
-  **159,296 rows = 1 epoch**, COMPLETED 0:0 in 31 h 57 m on homer-013, exit 0, **0 NaN** in 278 logged
-  loss points. Last-10 loss **.856** against the control P's **.840** (whole-run .9327 vs .9296).
-  Realised task mix summed over the 4 dataloader workers (143,398 draws): text **.517** / image-AE
-  **.208** / image-continuation **.046** / describe **.137** / find **.092** against the plan
-  .50 / .20 / .05 / .15 / .10 — **every task inside 1.7 pt** of plan, far inside the 5-pt bar. The
-  control's own describe→transcribe fallback is visible in its log and absent here, as the data intends
-  (control describe .096 and AE .283; on PDF pages control describe .071 vs arm D .142). Model at
+  **159,296 rows = 1 epoch**, COMPLETED 0:0 in 31 h 57 m on homer-013, **0 NaN** in 278 logged loss
+  points, last-10 loss **.856** against the control's **.840**. Realised task mix over 143,398 draws:
+  text .517 / image-AE .208 / image-continuation .046 / describe .137 / find .092 against the plan
+  .50 / .20 / .05 / .15 / .10 — every task inside 1.7 pt of plan (bar 5 pt). Model at
   `expQ/firstshot/D/model`, `config.json` byte-identical to the control's. Derivation:
   `expQ/firstshot/gate1_tools/armD_health.txt`.
-- **The recorded no-compression ceiling stands under today's code; nothing is regenerated** (job 196772,
-  verdict closed). First 100 document questions re-read in base mode: judge **.7900 = the recorded
-  file's own first-100 .7900**, 100 / 100 query ids aligned, **100 / 100 judge verdicts identical**,
-  95 / 100 answer strings identical (5 greedy-generation jitters, none changed its verdict). So gate 2
-  keeps **.824 documents / .707 photos / .807 text** (job 195855) as the ceiling.
-- **The two sets nobody had ever scored now have a floor and a ceiling** (jobs 196756 / 196757 / 196773,
-  all COMPLETED 0:0, every row judged, `judge_unparseable` 0). Held-out documents (365 Q): controls
-  **.6301 (s42) / .6055 (s43)**, uncompressed **.7918**. Held-out charts (500 Q): controls **.3340 /
-  .3460**, uncompressed **.5420**.
-- **Charts are the weakest set scored here, and the new data gives charts specifically little weight.**
-  .334 / .346 is the lowest score of any set this campaign has scored, and its distance to the
-  uncompressed ceiling, **20.8 pt**, is the largest (held-out documents, for comparison, sit 16.2 pt
-  below their ceiling). This is an across-set comparison of recorded numbers, **not a paired test**.
-  Against that, charts are a **small share** of the new stage 2 (`docs/firstshot_dataset.md`, "The set",
-  159,353 rows): charts with captions **9,674 rows = 6.1 %**; counting every chart-like page type
-  (charts + rendered tables 3,500 + diagrams 2,246 + infographics 2,118) = **17,538 = 11.0 %**.
-  *Correction of wake 4, which wrote "a third of the new training rows are chart-like":* the "a third"
-  is CAMPAIGN.md:50's and it means something else — **31.0 %** of the rows come from sources the control
-  never saw (new page types 24,700 + charts 9,674 + navigation frames 5,000 + short texts 10,000 =
-  49,374 / 159,353), and *those* are what have no deciding set. Charts are one-fifth of that third.
-  So this round should not be expected to close the chart gap on chart volume alone.
-- **What charts can and cannot decide (CAMPAIGN.md:50), so the gate-2 read is fixed in advance.** Charts
-  never turn a document miss into a PASS: if house documents miss the +3-pt bar while `heldout_charts_1m`
-  gains ≥ +3 pt with its CI above 0 at both seeds and no guard breaks, gate 2 reads **PARTIAL: wider
-  coverage, no document gain** — never PASS — and the wake writes BLOCKED.md for the owner. A document
-  PASS with a chart loss (CI wholly below 0) is reported as such beside the PASS.
+- **The recorded no-compression ceiling stands under today's code; nothing was regenerated** (job 196772,
+  closed). 100 document questions re-read in base mode: judge **.7900** = the recorded file's own
+  first-100 .7900, 100/100 query ids aligned, **100/100 judge verdicts identical**, 95/100 answer strings
+  identical (greedy jitter, no verdict changed). So gate 2 keeps **.824** documents / **.7073** photos /
+  **.8067** text (job 195855) as the ceiling.
+- **The two sets nobody had scored have a floor and a ceiling** (jobs 196756 / 196757 / 196773, all
+  COMPLETED 0:0, every row judged, `judge_unparseable` 0). Held-out documents (365 Q): controls **.6301**
+  (s42) / **.6055** (s43), uncompressed **.7918**. Held-out charts (500 Q): controls **.3340** / **.3460**,
+  uncompressed **.5420**.
+- **Charts are the weakest set scored here, and the new data gives charts little weight.** .334 / .346 is
+  the lowest score of any set this campaign has scored, and its distance to the uncompressed ceiling,
+  **20.8 pt**, is the largest (held-out documents sit 16.2 pt below theirs). *This is an across-set
+  comparison of recorded numbers on different questions, not a paired test.* Charts with captions are
+  **9,674 / 159,353 = 6.1 %** of the new stage 2; every chart-like page type together (charts + rendered
+  tables 3,500 + diagrams 2,246 + infographics 2,118) is **17,538 = 11.0 %**. CAMPAIGN.md:50's "a third"
+  means something else: **31.0 %** of rows come from sources the control never saw (24,700 + 9,674 +
+  5,000 + 10,000 = 49,374), and those are the rows with no deciding set. Gate 1 now adds that chart
+  *recall* fell 15.7 pt, so no chart gain should be expected from this round.
+- **Against the owner's "good enough" bar (within 2 pt of the uncompressed decoder):** today's control is
+  17.4 pt short on house documents, 16.2 / 18.6 on held-out documents, 20.9 / 20.3 on HotpotQA, 20.8 /
+  19.6 on charts, 8.9 on text — and **2.1 / 2.8 pt on photos**, the only set near the bar. The +3-pt gate
+  this campaign is chasing would close about one sixth of the document gap.
 
 **Open, and running**
-- **Gate 1 — does a new slot keep more of a page?** Three cells, each holding **both** arm D and the
-  control P in ONE job on ONE node (the law's rule; a same-model re-read on another node moves by up to
-  4 pt at n 100): **198524** eval gold pages `mm_docqa_1500_1m` 120/source, n 360 — the **+3-pt bar
-  set**; **198525** held-out dense PDF pages, n 100 — the **guard**; **198526** the five new page types,
-  n 267 — reported, never gating. All three RUNNING on `homer-012` since ~18:21.
-  **The pairing tool's two known-positive controls are run and saved** (2026-12-12 00:20, so the gate can
-  be read the moment the cells end): `expQ/firstshot/gate1_tools/knownpos_p_minus_k_heldout.txt` recovers
-  a known difference of **−8.6 pt** on n 100 (CI [−12.7, −4.9], 31 pages up / 68 down, sign p 0.00026),
-  and `selfpair_p_heldout.txt` pairs the control against itself at **exactly +0.000** (CI [0, 0], 0 pages
-  either way). A tool that can find a real difference and invents none.
-- **HotpotQA at the right regime** — 198529 RUNNING on homer-012, 198530 on homer-010, 198531 on
-  homer-013. No results yet, so gate 3's known positive (the uncompressed decoder ≈ .752) is not yet
-  reconfirmed.
-- Everything after gate 1 waits on it: the law puts gate 1 **before any finetune**, so arm A's two
-  finetunes are not chained onto arm D.
+- **Arm A — the two first-shot finetunes.** Job **199247** seed 42 (homer-008) and **199248** seed 43
+  (homer-012), both RUNNING since 19:14, `--time 13:45:00` = the control's measured 10:47:58 (job 194989)
+  × 1.25. 28,000 rows = 437 steps = 1 epoch each. They differ from the recorded control finetunes
+  `expQ/rebuild/ft_P_s42` / `ft_P_s43` in **one** setting: `model_name_or_path` = `expQ/firstshot/D/model`
+  (plus the same two bf16 dtype overrides `ft_P` itself took; the launcher's `config_check.py` kills the
+  run on anything else). Expected to end around 2026-12-16 06:00.
+- **Prediction for gate 2, on record before they report** (also in `docs/firstshot_results.md`): house
+  documents gain; **held-out documents, which are dense PDF pages, gain less or lose**, because that is
+  exactly where gate 1's guard broke; charts do not gain. The one that decides is house documents at both
+  seeds (bar +3 pt with the CI above 0 at BOTH, i.e. .680 / .676).
 
 ## Owned jobs (jobid | arm | state | note)
 | job | arm / cell | state | note |
 |---|---|---|---|
-| 198524 | **gate 1, bar set** — arm D + control P, eval gold pages, n 360 | RUNNING homer-012 20 m | `--time 8:45:00` = 2 × 1:27 measured (194828) × 3; pairs with `expQ/rebuild/recall/ref_docqa.json` |
-| 198525 | **gate 1, guard** — arm D + control P, held-out dense PDF pages, n 100 | RUNNING homer-012 20 m | `--time 4:15:00` = 2 × 0:41 (194827) × 3; control recorded .777 |
-| 198526 | **gate 1, reported** — arm D + control P, new page types, n 267 | RUNNING homer-012 20 m | `--time 4:45:00` = 1:34 for 2 models (196449) × 3; control recorded .631 pooled |
-| 198529 | ctl — `ft_P_s42` HotpotQA at TOPK=10 | RUNNING homer-012 20 m | REQUEST launch; new `_k10_` file |
-| 198530 | ctl — `ft_P_s43` HotpotQA at TOPK=10 | RUNNING homer-010 9 m | REQUEST launch; new `_k10_` file |
-| 198531 | ctl — uncompressed decoder HotpotQA at TOPK=10 | RUNNING homer-013 8 m | REQUEST launch; gate 3's known positive |
-| 196755 | **D — the new stage 2** | closed `best` | 2,489/2,489 steps, exit 0, health PASS on every bar (above) |
+| 199247 | **A — first-shot finetune, seed 42** | RUNNING homer-008 | 28,000 rows = 1 epoch; vs control `ft_P_s42` .6500 on documents |
+| 199248 | **A — first-shot finetune, seed 43** | RUNNING homer-012 | idem; vs control `ft_P_s43` .6460 |
+| 198524 | gate 1, bar set, n 360 | COMPLETED 0:0 `best` | **+5.2 pt [+2.8, +7.6]** — PASS |
+| 198525 | gate 1, guard, n 100 | COMPLETED 0:0 `closed` | **−7.8 pt [−11.9, −3.6]** — guard BROKEN |
+| 198526 | gate 1, new page types, n 267 | COMPLETED 0:0 `closed` | +3.7 pt [−0.4, +7.7]; app screens +19.8, charts −15.7 |
+| 198529 | ctl `ft_P_s42` HotpotQA TOPK=10 | COMPLETED 0:0 `closed` | judge **.6027**, n 1,500, 0 unparseable |
+| 198530 | ctl `ft_P_s43` HotpotQA TOPK=10 | COMPLETED 0:0 `closed` | judge **.6087** |
+| 198531 | uncompressed decoder HotpotQA TOPK=10 | COMPLETED 0:0 `best` | judge **.8120**; gate 3's known positive +20.9 pt |
+| 196755 | **D — the new stage 2** | COMPLETED 0:0 `best` | 2,489/2,489 steps, health PASS on every bar |
 | 196772 | no-compression identity probe, 100 document questions | closed | recorded ceiling stands |
-| 196756 | ctl — `ft_P_s42`, held-out documents + charts + HotpotQA | closed | held-out numbers valid; its HotpotQA file invalid regime |
-| 196757 | ctl — `ft_P_s43`, same three sets | closed | idem |
-| 196773 | uncompressed decoder, same three sets | closed | idem |
+| 196756 / 196757 / 196773 | ctl + uncompressed, held-out documents + charts (+ the invalid TOPK=4 HotpotQA files) | closed | held-out numbers valid |
 | 196714 / 196715 | ctl re-reads, three house sets, both seeds | closed | identity PASS, 9,000 / 9,000 answers and verdicts |
 | 196713 | D_smoke — gate 0(d) | closed | PASS |
-| 196767 | first submission of the identity probe | CANCELLED unstarted | log path; resubmitted as 196772 |
+| 196767 | first submission of the identity probe | CANCELLED unstarted, now `closed` | no GPU spent; resubmitted as 196772 |
 
-**This campaign's own cells: 15 of CAMP_MAX_CELLS 35.** (The brief's "57 runs under --exp firstshot"
+**This campaign's own cells: 17 of CAMP_MAX_CELLS 35.** (The brief's "57 runs under `--exp firstshot`"
 counts the pisco chat's 42 adopted data-build cells, all closed "not a campaign cell".)
 
 ## Adopted jobs (found in this project, not launched by the campaign — never killed, never duplicated)
 - 42 closed data-build cells of the pisco chat under this label (196098 … 196583). None running.
-- Live sibling jobs, never touched: `longread` 198495, `qmem` 198502 / 198503 / 198504, `qcomp` 198493 /
-  198494, 198489 / 198490 / 198425 (other chats), daemon 195708.
+- Live sibling jobs, never touched: `qmem` 199242 (homer-018), 198427 (another chat), daemon 195708.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
 | G0 feasibility | **PASS, closed** (a, b, c, d) | none |
 | D — the new stage 2 | **done, health PASS** (196755) | none; it is gate 1's and arm A's start model |
-| gate 1 — page word recall D − P | 3 cells running | when all three end: `python3 -I scripts/longdoc/recall_pair.py --ref <ref> --a expQ/firstshot/recall/p2_<set>.json --b expQ/firstshot/recall/d_<set>.json` (prints B − A = D − P), `tee` into `expQ/firstshot/gate1_tools/`; read the bar (+3 pt, CI above 0) on n 360, the guard on n 100, report the new types |
-| A — two finetunes from D | waits on gate 1 | `scripts/firstshot/ft_fs.sbatch 42` and `43`, start `expQ/firstshot/D/model`, 437 steps = 28,000 rows = 1 epoch each; ≈ 10.8 h per seed; CAMP_MAX_TRAIN 2 allows both at once |
-| control reads, never-scored sets | **done** | none |
-| control reads, HotpotQA | re-reading at TOPK=10 | read 198529 / 198530 / 198531 when they end |
-| no-compression ceiling | **settled** | none |
-| T-full / T-frozen | behind the owner checkpoint, after gates 1 and 2 | launchers `ft_T.sbatch`, `build_init_fs.sbatch` still to write |
+| gate 1 — page word recall | **READ: bar PASS +5.2 pt, guard BROKEN −7.8 pt** | none; the law sets no stop on a broken gate-1 guard and the owner pre-decided arm A ("No checkpoint before arm D or arm A"), so arm A ran. Both numbers go to the owner in `docs/firstshot_results.md` |
+| A — two finetunes from D | **running** (199247 / 199248) | when both end: health (437/437 steps, no NaN, last-10 loss beside the control's .392 / .400, config check 0 unexpected), then the gate-2 eval cells against `ft_P_s42` / `ft_P_s43` on documents, photos, text, held-out documents, held-out charts and HotpotQA at TOPK=10 |
+| control reads | **done**, every set including HotpotQA at the right regime | none |
+| no-compression ceiling | **settled** (.824 / .7073 / .8067; HotpotQA .8120) | none |
+| T-full / T-frozen | behind the owner checkpoint, after gate 2 | launchers `ft_T.sbatch`, `build_init_fs.sbatch` still to write; the checkpoint needs gate 1's table (now ready) + gate 2's table + the T smoke numbers |
 
 ## Health evidence this wake (numbers, not adjectives)
-- **Gate 1 is alive and like-for-like, read mid-flight.** All three cells wrote their 5-page preview files
-  at 18:24–18:26 (`expQ/firstshot/recall/d_{docqa,newtypes,heldout}_lim5.json`). Arm D returns real
-  transcriptions, not empty strings (text 92–3,040 characters, median ≈ 540 on the eval gold pages,
-  ≈ 2,340 on the dense held-out pages), and the **slot budget matches the control exactly** — 119 slots
-  per page on the new page types for both arm D and the recorded control `p_newtypes_lim5.json`, 97 on
-  the eval gold pages. n 5: a health read, **not a finding**.
-- `expmon check`: no ✗ line of this campaign — all 11 of its lines read OK. Disk 3.2 T free (floor 200 G).
-- **No submissions this wake** (0 of CAMP_MAX_SUBMIT_PER_WAKE 3), no kill, no patch, no guard refusal.
-- The code md5s stand from wake 4 (no file touched outside `campaign_firstshot/`): `eval_mm_4b.sh`
-  b46cb720, `scripts/eval_mm_docqa.py` ef3c2b35, `scripts/judge_mm_docqa.py` 02bc8748,
-  `scripts/paired_judge.py` b1b5135d, `pisco/model.py` 2a1cc007, `pisco/mm_collator.py` 5a8bb256,
-  `scripts/longdoc/mem_recall.py` 9f241620 (= job 196449, so the recall reads are code-identical to the
-  recorded ones), `scripts/longdoc/recall_pair.py` ea4a6bcd, `scripts/firstshot/recall.sbatch` ca2c425b;
-  git 428feb5.
-- Spend unchanged from wake 4: **≈ 38.9 GPU-h used** of round 1's 85 — arm D 32.0 (its line is 40), the
-  gate-0 smoke 0.4, the control / ceiling reads 4.9 (its line is 8). The six cells in flight add ≈ 6.0 h
-  of gate-1 recall (line 8) and ≈ 2.0 h of HotpotQA, so round 1 projects to ≈ 73 of 85 once arm A
-  (22 + 6) runs. Inside budget.
-- **The blank-deliverable gripe looks fixed.** `display_firstshot.html` (regenerated 18:20) now carries
-  58 table rows and names arm D plus all three gate-1 cells; the "0 table rows from 0 runs" string is
-  gone. Left as is — nothing decided this wake, so there is nothing new to publish.
+- **Gate-1 cells, all three:** COMPLETED exit 0:0 (1:26:01 / 1:27:27 / 1:42:22), 100 % of pages rebuilt
+  (360/360, 100/100, 267/267), `[probe] mem_position_stride=8` printed in every pass, both models loaded
+  in the same job from `expQ/firstshot/D/model` and `expQ/rebuild/P/model`.
+- **The pairing tool's two known-positive controls** (run 2026-12-12, still the ones that license the
+  reads above): `knownpos_p_minus_k_heldout.txt` recovers a known **−8.6 pt** on n 100 (CI [−12.7, −4.9],
+  31 up / 68 down, sign p 0.00026) and `selfpair_p_heldout.txt` gives **exactly +0.000** [0, 0] when a
+  file is paired with itself.
+- **HotpotQA cells:** COMPLETED 0:0, n 1,500 each, 1,500/1,500 judged, `unparseable` 0, `exceeds` 0,
+  `Error 802` 0, no answer anywhere near the 512-token cap.
+- **Submissions this wake: 2 of CAMP_MAX_SUBMIT_PER_WAKE 3.** Trainings in flight 2 of CAMP_MAX_TRAIN 2.
+  `gpucap land a100 1` said yes (8 free nodes, gpu QOS 8 free of 8) before both. No kill, no patch, no
+  guard refusal. **Both finetunes passed their config check at start-up: `3 difference(s), 0 unexpected
+  -> OK`** against the recorded control configs `expQ/ft_mm_4b_184778` (s42) and `184780` (s43), so the
+  only varying setting is the start model.
+- **Code md5s, all paths clean in git at `b9b35bf`:** `eval_mm_4b.sh` b46cb720, `scripts/eval_mm_docqa.py`
+  ef3c2b35, `scripts/judge_mm_docqa.py` 02bc8748, `scripts/paired_judge.py` b1b5135d, `pisco/model.py`
+  2a1cc007, `pisco/mm_collator.py` 5a8bb256, `scripts/longdoc/mem_recall.py` 9f241620,
+  `scripts/longdoc/recall_pair.py` ea4a6bcd, `ft_mm_4b.sh` 2b2a9f00, `scripts/firstshot/ft_fs.sbatch`
+  9945cf85, `scripts/rebuild/config_check.py` 29ad1852. No file outside `campaign_firstshot/` and
+  `docs/firstshot_results.md` was edited this wake.
+- **Spend, measured:** arm D 32.0 GPU-h + gate-0 smoke 0.4 + control / ceiling reads 6.2 (4.9 + 1.3 for
+  the three HotpotQA re-reads) + gate-1 recall 4.6 (1.43 + 1.46 + 1.71) = **43.2 of round 1's 85**. Arm A
+  adds ≈ 22 and its gate-2 evals ≈ 6, so round 1 projects to **≈ 71 of 85**. Inside budget. Arm T's 55 is
+  outside round 1 and behind the owner checkpoint.
+- **Deliverable:** `docs/firstshot_results.md` rewritten whole with gate 1 filled in, the wrong prediction
+  marked, the chart-share correction, and a "gap to uncompressed (pt)" column on every answer row (the
+  owner's 2026-12-14 bar). `expmon display --exp firstshot` refreshed: `display_firstshot.html`, 27 KB,
+  60 table rows — its summary line still *says* "0 table rows from 0 runs" while the file is full; that
+  is the known expmon counter bug, +1'd below, not a blank page.
+
+## Why one line of the brief's efficiency section was not acted on here
+The brief measures that the shared login's usage limit held this loop **18.0 h of the last 24 (77 %)** and
+suggests moving the loop or its co-tenant chats to a login with room (`cc-team usage`, `cc-team <slot>
+<folder>`). **The wake may not do it:** hard rule 3 forbids it touching `~/.claude` or any login
+configuration. It is filed as hand-off **fec1e9** to the pisco chats, with the measurement and the two
+commands. It delays this campaign but does not block it — arm A is running.
 
 ## Blockers / needs the owner
-- **None.** BLOCKED.md, REQUEST and GATE are absent. The ALERT this wake answers was the verifier's; it
-  is answered above and the file is deleted so it stops re-waking.
-- The next owner checkpoint is the one the law fixes: **before arm T**, after gates 1 and 2.
-- Two gripes stand from wake 4, both as a +1 of an open report: `2655b5de` (blank `expmon display` — now
-  apparently fixed, see above) and `8ca651c1` (a weekly pace hold suppressed 49 ticks for 24.9 h after
-  the campaign's only training had finished).
+- **None.** BLOCKED.md, REQUEST and GATE are absent, and nothing in the law needs the owner before gate 2
+  is read. The next owner checkpoint is the law's own: **before arm T**, with gate 1's table (ready),
+  gate 2's table (after 199247 / 199248) and the T launchers' smoke numbers.
+- **Gripes this wake** (all +1s of open reports, plus one new): `2608fddf` (`expmon campaign point` dropped
+  the digit and the capital from the id `gate2-documents-arm-A-minus-contro` → stored
+  `gate-documents-arm-minus-contro`), `ce8db7f9` (no way to list a campaign's points),
+  `be8057a1` (`expmon display` prints "0 table rows … from 0 runs" over a 60-row HTML file it just wrote —
+  wake 5 read the file and called it fixed, wake 6 read the counter and called it regressed), and a NEW
+  defect: `expmon loops` produced no byte in 120 s on this frontend and had to be killed, so the hand-off
+  target name had to be guessed.
