@@ -1,0 +1,125 @@
+== campaign lowrate wake 2026-12-16_0718  reasons=problems  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797373081 live=199323:RUNNING running=1 pending=0 problems=2 problems_other=0 new=0 gpuh24=9.6 idle_h=0.0 min_util=100 alert=1 unpushed=0 cron=12 daemon=1 disk_gb=5079 sig=c162675e same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:199323_max_5h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/hook.log
+== session d2a1537c-fbe6-43b8-93e7-c1eb8be43aa8  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ # Wake brief — campaign lowrate — 2026-12-16_0718   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+111 lines)
+Two arm-B 40-page cells failed. Reading the law, state, and known issues.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md && echo "=== known_issues.md ===" && cat known_issues.md
+  ↳ <persisted-output> (+28 lines)
+→ Bash: wc -l CAMPAIGN.md known_issues.md STATE.md && sed -n '1,120p' CAMPAIGN.md
+  ↳ 404 CAMPAIGN.md (+123 lines)
+→ Bash: sed -n '120,260p' CAMPAIGN.md
+  ↳ the effect it must show, every setting varies, each check both passes and fails, a fresh set is held back; (2) the (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "=== known_issues ===" && cat campaign_lowrate/known_issues.md && echo "=== logs 199742 ===" && expmon logs 199742 -e 2>&1 | tail -60
+  ↳ === known_issues === (+67 lines)
+The two rate-2 40-page cells died instantly on a bad data path. Checking the launcher and how they were submitted.
+→ Bash: echo "=== eval_rate.sbatch ===" && cat -n scripts/lowrate/eval_rate.sbatch && echo "=== submitted cmd 199742/199743 ===" && expmon runs --all 2>/dev/null | grep -E "19974[23]|199323|199324" 
+  ↳ === eval_rate.sbatch === (+37 lines)
+→ Bash: echo "=== 199324 log head ===" && grep -nE "^(eval_rate|=== eval_rate set)" expQ/lowrate/eval_rate_199324.out | head -20 && echo "=== 199563 ===" && grep -nE "^(eval_rate|=== eval_rate set)" expQ/lowrate/eval_rate_199563.out | head -20 && e…
+  ↳ === 199324 log head === (+67 lines)
+Root cause found: the two cells were launched with a bare set name instead of the absolute path. Checking state, verifier findings, and the running cell.
+→ Bash: echo "=== VERIFY.md ===" && cat campaign_lowrate/VERIFY.md 2>/dev/null | head -60 && echo "=== 199323 tail ===" && tail -5 expQ/lowrate/eval_rate_199323.out && echo "=== 199323 sets ===" && grep -nE "^(eval_rate|=== eval_rate set)" expQ/low…
+  ↳ === VERIFY.md === (+42 lines)
+→ Bash: grep -oE "\[[0-9]+/1407\]" expQ/lowrate/eval_rate_199323.out | tail -3 && echo "--- restarts ---" && grep -c "requeue (restart" expQ/lowrate/eval_rate_199323.out && echo "=== notes for 199742 ===" && expmon logs 199743 2>&1 | tail -12
+  ↳ [1060/1407] (+17 lines)
+199323 is at 1,080/1,407. Both failures are the same instant launch typo. Verifying paths before relaunch.
+→ Bash: ls -d eval_data/longdoc_pages_1500_p40 expQ/lowrate/m_s42/model expQ/lowrate/m_s43/model 2>&1 && echo "=== existing rate-2 files ===" && ls -lt expQ/lowrate/m_s42/eval/*.json expQ/lowrate/m_s43/eval/*.json 2>/dev/null | head -12 && echo "==…
+  ↳ eval_data/longdoc_pages_1500_p40 (+23 lines)
+All six pinned hashes match and the paths are clean. Dry-running the corrected relaunch.
+→ Bash: grep -nE "expmon launch.*19974|expmon launch" campaign_lowrate/ticks/2026-12-16_0548.log 2>/dev/null | head -5; ls campaign_lowrate/ticks/ | tail -3
+  ↳ 54:→ Bash: expmon launch --help 2>&1 | head -40 (+7 lines)
+→ Bash: expmon launch --dry-run --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 -t 12:00:00 --mem 16G -x "homer-[005-009],homer-[011-014],homer-017,homer-019" scripts/lowrate/eval_rate.sbatch expQ/lowrate/m_s42/model pisco TOPK=…
+  ↳ would submit: sbatch -t 12:00:00 --mem 16G -x homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/lowrate/eval_rate.sbatch expQ/lowrate/m_s42/model pisco TOPK=1000 CML=1024 DML=21504 /beegfs/s (+4 lines)
+Diagnosis confirmed. Recording the failures and submitting the two corrected cells.
+→ Bash: expmon verdict 199742 closed "launch typo, zero GPU burned: the set was passed as the bare name 'longdoc_pages_1500_p40' instead of the absolute path, so eval_mm_4b.sh handed it to --data_path unchanged and datasets.load_from_disk died in s…
+  ↳ verdict recorded: 199742 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: expmon launch --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 -t 12:00:00 --mem 16G -x "homer-[005-009],homer-[011-014],homer-017,homer-019" scripts/lowrate/eval_rate.sbatch expQ/lowrate/m_s42/model pisco TOPK=1000 CML=1…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_199776.out (+3 lines)
+→ Bash: expmon launch --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 -t 12:00:00 --mem 16G -x "homer-[005-009],homer-[011-014],homer-017,homer-019" scripts/lowrate/eval_rate.sbatch expQ/lowrate/m_s43/model pisco TOPK=1000 CML=1…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_199777.out (+3 lines)
+→ Bash: SHA=$(git rev-parse --short HEAD) && echo "sha=$SHA" && expmon note -j 199776 "ARM B, rate 2 = 2 tokens per MEM slot (4x the trained slot count), SEED 42, 40 PAGES - the RELAUNCH of 199742, which died in seconds on a launch typo (bare set n…
+  ↳ sha=8c6a484 (+2 lines)
+→ Bash: expmon note --long -j 199776 "ARM B, rate 2 = 2 tokens per MEM slot (4x the trained slot count), SEED 42, 40 PAGES - the RELAUNCH of 199742, which died in seconds on a launch typo (bare set name, no path). The ONE change from that command i…
+  ↳ expmon note: 216 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+3 lines)
+Both relaunched. Now reading STATE.md to fix what the verifier flagged.
+→ Bash: cat -n campaign_lowrate/STATE.md
+  ↳ 1	# STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) (+171 lines)
+Launches are in. Now settling two verifier flags with CPU reads of finished files.
+→ Bash: ls expQ/longread/ctl_P_s42_m2/eval/*.json 2>/dev/null && echo "--- paired_judge options ---" && python3 scripts/paired_judge.py --help 2>&1 | head -25
+  ↳ expQ/longread/ctl_P_s42_m2/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_mixed_1500_m10.json (+19 lines)
+→ Bash: ls expQ/longread/ctl_P_s42/eval/*mm_docqa_1500_1m*.json && echo "=== r4 house s42 vs PRE-merge twin ===" && python3 scripts/paired_judge.py expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json expQ/longread/ctl_P…
+  ↳ expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_k40_px1003520_xd36_mnt512_mm_docqa_1500_1m.json (+10 lines)
+paired_judge has per-source breakdown built in. Now the post-merge seed-42 house twin.
+→ Bash: echo "=== r4 house s42 vs POST-merge twin (ctl_P_s42_m2) ===" && python3 scripts/paired_judge.py expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json expQ/longread/ctl_P_s42_m2/eval/mm_docqa_pisco_px1003520_mnt51…
+  ↳ === r4 house s42 vs POST-merge twin (ctl_P_s42_m2) === (+17 lines)
+→ Bash: echo "=== r4 house s43 vs POST-merge twin ===" && python3 scripts/paired_judge.py expQ/lowrate/m_s43/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json expQ/longread/ctl_P_s43_m2/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500…
+  ↳ === r4 house s43 vs POST-merge twin === (+14 lines)
+Both seeds' house twins are byte-identical pre/post-merge, which settles two flagged caveats. Recording the new symptom.
+→ Bash: cat >> campaign_lowrate/known_issues.md <<'EOF' ⏎ | a cell FAILS within seconds of model load with `FileNotFoundError: Directory <setname> not found` from `datasets.load_from_disk` (`scripts/eval_mm_docqa.py:665`) | the set was passed to `e…
+  ↳ rows added: 37
+→ Bash: expmon status 2>&1 | head -12 && echo "--- 199323 progress now ---" && grep -oE "\[[0-9]+/1407\]" expQ/lowrate/eval_rate_199323.out | tail -1
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+12 lines)
+Rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Recording the new numbers as probes so the grid backs them.
+→ Bash: expmon probe 199324 src_mpdocvqa_pt=+7.8 src_infovqa_pt=+5.0 src_slidevqa_pt=-2.0 src_n_per_source=500 src_seed=43 2>&1 | tail -2 && expmon probe 199323 src_mpdocvqa_pt=+7.0 src_infovqa_pt=+2.6 src_slidevqa_pt=+1.4 src_n_per_source=500 src_…
+  ↳ probe recorded: 199324 (src_mpdocvqa_pt=+7.8 src_infovqa_pt=+5.0 src_slidevqa_pt=-2.0 src_n_per_source=500 src_seed=43)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+2 lines)
+→ Bash: expmon note --did "lowrate wake 07:18: diagnosed the two FAILED 40-page rate-2 cells, relaunched them corrected, settled two verifier flags from finished files (0 GPU-h)" --saw "199742/199743 died in 7 s at scripts/eval_mm_docqa.py:665 (Fil…
+  ↳ expmon note: 148 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: expmon gripe --open --search "path exist" 2>&1 | head -12; echo "---"; expmon gripe --open --search "launch argument" 2>&1 | head -12
+  ↳ == 13 open report(s) matching 'path exist', every machine, newest first == (+24 lines)
+→ Bash: expmon gripe -c wish "expmon launch --dry-run cannot catch an argument whose SHAPE changed from the launcher's previous good runs. lowrate jobs 199742/199743 passed a set as the bare name 'longdoc_pages_1500_p40' where every earlier run of …
+  ↳ logged (wish) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: printf 'wake-when job:199323 max 4h\nfull\n' > campaign_lowrate/NEXT && cat campaign_lowrate/NEXT && ls campaign_lowrate/BLOCKED.md campaign_lowrate/REQUEST 2>&1 | tail -2
+  ↳ wake-when job:199323 max 4h (+3 lines)
+Wake complete. Here is what happened.
+
+## Done
+
+**The two failed cells were a launch typo, not a fault — zero GPU burned.** Jobs 199742 and 199743 (reading the long-document eval at 2 tokens per memory slot, 40-page documents, both random seeds) died 7 seconds in with `FileNotFoundError: Directory longdoc_pages_1500_p40 not found`. The set was passed as a bare name instead of its full path, so the loader never found it. Every cell that worked passes the full path. No code, node, or data problem.
+
+**Relaunched, corrected:** jobs **199776** (seed 42) and **199777** (seed 43), full path, every other argument identical. Dry-run checked and the data directory confirmed on disk first.
+
+**Two open doubts from the read-only checker settled from finished files, no GPU time:**
+
+| Claim checked | Before | Now |
+|---|---|---|
+| Which document type gains from 2× more slots (judge accuracy, pt, 500 questions per source) | one seed only | **both seeds** — see table below |
+| Do the house-document scores depend on which reference file they pair against? | open since the code-merge check | **No** — the two reference files are identical answer for answer, n 1,500, at both seeds |
+
+Where the short-document gain lives (more slots vs the model's trained slot count, paired per question):
+
+| Source (4-page documents) | Seed 42: judge Δ (pt), 95% CI | Seed 43: judge Δ (pt), 95% CI |
+|---|---|---|
+| MP-DocVQA (dense printed pages), n 500 | **+7.0 [+3.4, +10.6]** | **+7.8 [+4.6, +11.2]** |
+| InfographicVQA, n 500 | +2.6 [−0.6, +5.8] | **+5.0 [+2.0, +8.2]** |
+| SlideVQA (slides), n 500 | +1.4 [−1.4, +4.2] | −2.0 [−4.6, +0.8] |
+
+Only dense printed pages replicate at both seeds. Slides never move. This replaces the earlier one-seed line "slides do not move", which read the sign from seed 43 alone.
+
+Also recorded: both per-source rows and the reference-file identity as probes (so the grid backs them), two new rows in `known_issues.md`, a corrected wording for a position-count figure, a refreshed results page, and one expmon wish (dry-run could warn when an argument's shape changes from the launcher's last good run).
+
+## Running now
+
+- **199323** — 2× slots, seed 42, 40-page documents: **1,100 of 1,407 questions**, ~50 min of generation left plus judging. It carries the seed-42 repeat that the two headline claims still marked provisional need.
+- **199776 / 199777** — 4× slots, 40-page documents, both seeds: queued. Three cells in flight = the cap.
+
+## Still provisional, on purpose
+
+The headline that more slots **hurt** on 40-page documents (−4.7 pt) and that accuracy falls as documents get longer (−6.9 pt) rest on one seed. The repeat is 199323, landing within the hour.
+
+## Your action
+
+Nothing needed from you. No blocker, no question open. The next decision point is when 199323 lands; the campaign wakes itself then (`wake-when job:199323 max 4h`).
+→ StructuredOutput: {"jobid": "placeholder", "next": "wake-when", "wake_when": "job:199323 max 4h", "summary": "Diagnosed the two FAILED 40-page rate-2 cells (199742/199743) to a launch typo: the eval set was passed as the bare name 'longdoc_pages_1500_p40' in…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.5103 turns=32 is_error=False denials=0
+== declared: {"jobid": "placeholder", "next": "wake-when", "wake_when": "job:199323 max 4h", "summary": "Diagnosed the two FAILED 40-page rate-2 cells (199742/199743) to a launch typo: the eval set was passed as the bare name…", "launched": ["199776 — arm B, rate 2 (2 tokens per slot), seed 42, 40-page documents, corrected relaunch of 199742, DML 21504, -t 12:0…", "199777 — arm B, rate 2, seed 43, 40-page documents, corrected relaunch of 199743, DML 21504, -t 12:00:00 --mem 16G"], "verdicts": [{"jobid": "199742", "verdict": "closed", "note": "Launch typo, zero GPU burned: set passed as the bare name instead of the absolute path -> FileNotFoundError at scripts/e…"}, {"jobid": "199743", "verdict": "closed", "note": "Same launch typo as its seed-42 twin 199742, zero GPU burned, 0 of 1,407 questions run. Relaunched as 199777."}], "gripes": ["wish: expmon launch --dry-run cannot catch an argument whose SHAPE changed from the launcher's previous good runs (bare …"]}
+== final:
+{"jobid":"placeholder","next":"wake-when","wake_when":"job:199323 max 4h","summary":"Diagnosed the two FAILED 40-page rate-2 cells (199742/199743) to a launch typo: the eval set was passed as the bare name 'longdoc_pages_1500_p40' instead of the absolute path, so datasets.load_from_disk raised FileNotFoundError at scripts/eval_mm_docqa.py:665 within 7 s - zero GPU-h burned, no code or node fault (eval_rate.sbatch:32 forwards the token verbatim by design; every cell that worked passed the full path). Both verdicted closed and relaunched corrected as 199776 (seed 42) and 199777 (seed 43), path fixed, every other argument identical, dry-run checked and the data dir confirmed on disk. Then settled two of the verifier's five provisional flags from finished files at 0 GPU-h: (1) the per-source breakdown is now read at BOTH seeds via paired_judge.py's own per-source split - MP-DocVQA +7.0 [+3.4,+10.6] (s42) and +7.8 [+4.6,+11.2] (s43) is the only source that replicates, SlideVQA +1.4 [-1.4,+4.2] and -2.0 [-4.6,+0.8] never moves, InfographicVQA mixed, n 500 per source; this replaces the earlier one-seed 'slides do not move' line. (2) Arm S's house-set gap is CLOSED: the pre- and post-merge trained-rate house twins are identical answer for answer at both seeds (+0.000 [+0.000,+0.000], 0 A-only, 0 B-only, n 1,500 each), so house rows pair the same against either file. Corrected arm F's wording (157,440 = position ids = max slots x stride 8, not prompt tokens; the largest prompt measured is 10,196). Kept provisional on purpose: G2's length pattern (one seed; its repeat is 199323, still running) and the seed-43 10-page twin choice (genuinely moves the delta across the +3-pt bar). Recorded the new numbers as probes on 199323/199324/198727 so the grid backs them, added two known_issues rows, rewrote STATE.md wholesale, refreshed the display. No code written or changed, no law rule touched, no cap raised. 199323 is at 1,100 of 1,407 questions and carries G1 and G2 at seed 42.","launched":["199776 — arm B, rate 2 (2 tokens per slot), seed 42, 40-page documents, corrected relaunch of 199742, DML 21504, -t 12:00:00 --mem 16G","199777 — arm B, rate 2, seed 43, 40-page documents, corrected relaunch of 199743, DML 21504, -t 12:00:00 --mem 16G"],"verdicts":[{"jobid":"199742","verdict":"closed","note":"Launch typo, zero GPU burned: set passed as the bare name instead of the absolute path -> FileNotFoundError at scripts/eval_mm_docqa.py:665 in 7 s, 0 of 1,407 questions run. Not a code or node fault. Relaunched as 199776."},{"jobid":"199743","verdict":"closed","note":"Same launch typo as its seed-42 twin 199742, zero GPU burned, 0 of 1,407 questions run. Relaunched as 199777."}],"gripes":["wish: expmon launch --dry-run cannot catch an argument whose SHAPE changed from the launcher's previous good runs (bare word where every earlier run passed an existing absolute path). expmon already stores each run's launcher + argv, so it could diff positional arguments against the sa
+== rc=0 secs=489
+== verify: 15/18
+== codereview: none
