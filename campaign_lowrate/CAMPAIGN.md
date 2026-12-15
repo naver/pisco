@@ -294,6 +294,16 @@ deliberately unfinished names the properties the wake may not weaken while fixin
 **Prediction, written before any cell, kept and marked if wrong:** rate 4 gains on 40 pages and little or nothing on
 4-page house documents, so Δ_len_rate is positive; rate 2 is flat or worse than rate 4 everywhere (the trained rate-2
 chain bought nothing at 4× the slots, EXPERIMENTS.md:190, 194) and may not fit the position range at 40 pages.
+**Marked WRONG on its first half, 2026-12-16** (kept, not deleted): rate 4 gains MOST on 4-page house documents
+(+3.7 pt seed 42 / +3.6 pt seed 43, n 1,500, CI above 0 at both seeds, jobs 199323 / 199324) and less on 10 pages
+(+3.4 / +2.2 pt, n 1,407) — so the gain shrinks with length over the two lengths read so far, the opposite sign of
+the predicted Δ_len_rate. The 40-page rows decide whether that trend continues. The second half is on track: rate 2
+is at or below rate 4 everywhere read (house +3.3 pt, 10 pages −0.6 pt, job 199325), and the position range did fit.
+**A dead end of hard rule 7 is contradicted by these numbers and is NOT re-opened here:** campaign spread closed
+"a rate changed at inference only, on 4-page house documents" on job 172296 (.466 vs .488 judge = a LOSS); on the
+fp32 rebuild-P finetunes the same manoeuvre is a GAIN of +3.3 to +3.7 pt at both seeds and at both low rates.
+Different checkpoints, so this is an observation about today's models, not a licence for a house-document arm; it is
+reported in the deliverable and handed to the pisco chats, and no cell of this campaign is added for it.
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp lowrate` / `expmon sweep --exp lowrate`; never raw sbatch (enforced).

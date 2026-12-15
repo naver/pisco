@@ -1,0 +1,174 @@
+== campaign lowrate wake 2026-12-15_2348  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797346082 live=199324:RUNNING,199323:RUNNING running=2 pending=0 problems=0 problems_other=0 new=0 gpuh24=2.8 idle_h=0.0 min_util=0 alert=0 unpushed=0 cron=12 daemon=1 disk_gb=5272 sig=dbcf43d4 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=5 uplaw=0 push_rc=0 next=wake-when_job:199325_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/hook.log
+== wait condition met: job:199325 (ended)   (NEXT was: wake-when job:199325 max 8h)
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 00:00 -> trying claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== session 2037a9c5-fb45-43bc-98f4-83e1480b0b14  model claude-opus-5  tools 51
+I'll start with the brief, as the law requires.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ # Wake brief — campaign lowrate — 2026-12-15_2348   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+115 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md && echo "=== STATE.md ===" && cat STATE.md && echo "=== known_issues.md ===" && cat known_issues.md
+  ↳ <persisted-output> (+28 lines)
+→ Bash: wc -l CAMPAIGN.md STATE.md known_issues.md && sed -n '1,120p' CAMPAIGN.md
+  ↳ 352 CAMPAIGN.md (+123 lines)
+→ Bash: sed -n '120,260p' CAMPAIGN.md
+  ↳ the effect it must show, every setting varies, each check both passes and fails, a fresh set is held back; (2) the (+140 lines)
+→ Bash: sed -n '260,352p' CAMPAIGN.md
+  ↳ | a grid cell of a listed arm is missing | `expmon launch --exp lowrate …` (or `sweep --dry-run`, then for real) | within CAMP_MAX_SUBMIT_PER_WAKE | (+92 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) (+139 lines)
+→ Bash: cat known_issues.md
+  ↳ # Known issues — campaign lowrate   (symptom → verdict → action; check here BEFORE diagnosing) (+30 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 199323,199324,199325 --format=JobID%14,JobName%18,State%20,ExitCode,Elapsed,Start,End,NodeList%14,MaxRSS,Restarts 2>/dev/null | head -40
+  ↳ JobID            JobName                State ExitCode    Elapsed               Start                 End       NodeList     MaxRSS Restarts  (+8 lines)
+→ Bash: ls -la expQ/lowrate/ 2>/dev/null && echo "--- m_s42 eval ---" && ls -lat expQ/lowrate/m_s42/eval/ 2>/dev/null | head -30 && echo "--- m_s43 eval ---" && ls -lat expQ/lowrate/m_s43/eval/ 2>/dev/null | head -20
+  ↳ total 228 (+41 lines)
+→ Bash: echo "=== 199325 log: key lines ===" && grep -nE "^\[eval_mm_4b\]|md5|export |judge|summary|n=|exceeds|Error|Traceback|OOM|requeue|DML" expQ/lowrate/eval_rate_199325.out | head -60
+  ↳ === 199325 log: key lines === (+21 lines)
+→ Bash: sed -n '1,30p' expQ/lowrate/eval_rate_199325.out && echo "=== tail 60 ===" && tail -60 expQ/lowrate/eval_rate_199325.out
+  ↳ eval_rate: RATE=2 LIMIT=all MNT=512 PX=1003520 (+96 lines)
+→ Bash: echo "=== ctl_P_s42 ===" && ls expQ/longread/ctl_P_s42/eval/ | head -20 && echo "=== ctl_P_s43_m2 ===" && ls expQ/longread/ctl_P_s43_m2/eval/ | head -20 && echo "=== scripts/lowrate ===" && ls -la scripts/lowrate/ && echo "=== base ===" && …
+  ↳ === ctl_P_s42 === (+43 lines)
+→ Bash: head -40 scripts/paired_judge.py && echo "---- which python3 ----" && python3 -c "import sys; print(sys.version)"
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+42 lines)
+→ Bash: R8_42=expQ/longread/ctl_P_s42/eval && R8_43=expQ/longread/ctl_P_s43_m2/eval && A42=expQ/lowrate/m_s42/eval && A43=expQ/lowrate/m_s43/eval ⏎ for spec in \ ⏎   "s42_r4_house:$A42/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json:$R8_42…
+  ↳ ##### s42_r4_house (+47 lines)
+→ Bash: expmon ledger 12 2>/dev/null | grep -n -A6 "19932" | head -60
+  ↳ (Bash completed with no output)
+→ Bash: grep -n "19932[345]" EXPERIMENTS.md | head -20
+  ↳ 2331:- 2026-12-15 19:27 [job 199323] intent: ARM A (the main arm), rate 4 = 4 tokens per MEM slot instead of the trained 8, SEED 42, inference only, nothing trained. One job, one node, three sets in t (+4 lines)
+→ Bash: expmon runs --exp lowrate 2>/dev/null | head -20; echo "=== cmd record ==="; ls .expmon/runs/199325* 2>/dev/null; cat .expmon/runs/199325*.json 2>/dev/null | head -40
+  ↳ === cmd record === (+2 lines)
+→ Bash: cat scripts/lowrate/eval_rate.sbatch
+  ↳ #!/bin/bash (+35 lines)
+→ Bash: head -30 scripts/longdoc/cell_health.py 2>/dev/null; echo "=== json keys ==="; python3 -c " ⏎ import json ⏎ p='expQ/lowrate/m_s42/eval/mm_docqa_pisco_r2_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json' ⏎ d=json.load(open(p)) ⏎ pr…
+  ↳ #!/usr/bin/env python3 (+33 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ pairs = { ⏎  "s42 r4 house": ("expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json", ⏎                   "expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1…
+  ↳ cell               n judged unpars   mems/q r8 mems/q  ratio maxprompt  judge     r8 (+6 lines)
+→ Bash: for j in 199323 199324 199325; do echo "=== $j ==="; grep -cE "exceeds|out of memory|OutOfMemory|Traceback" expQ/lowrate/eval_rate_$j.out; grep -nE "=== eval_rate set|rc=|EXIT CODE|requeue" expQ/lowrate/eval_rate_$j.out | tail -12; done
+  ↳ === 199323 === (+36 lines)
+→ Bash: for j in 199323 199324; do echo "=== $j ==="; grep -E "^\[[0-9]+/1407\]" expQ/lowrate/eval_rate_$j.out | tail -2; done; date
+  ↳ === 199323 === (+6 lines)
+→ Bash: grep -rn "cell_health" --include=*.sbatch --include=*.sh scripts/ 2>/dev/null | head; echo "=== tail cell_health.py ==="; tail -35 scripts/longdoc/cell_health.py; echo "=== an example cpu sbatch ==="; ls scripts/longdoc/*.sbatch | head
+  ↳ (eval):1: no matches found: --include=*.sbatch (+47 lines)
+→ Bash: sed -n '1,25p' scripts/longdoc/rejudge.sbatch
+  ↳ #!/bin/bash (+24 lines)
+→ Bash: ls -la expQ/lowrate/m_s43/ expQ/lowrate/m_s42/ && ls -d eval_data/mm_docqa_1500_1m eval_data/longdoc_pages_1500_p10 && ls .pixi/envs/default/bin/python && expmon launch --help 2>&1 | head -40
+  ↳ expQ/lowrate/m_s42/: (+36 lines)
+→ Bash: expmon launch --dry-run --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 --time 6:15:00 --mem 16G --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019
+→ Bash: expmon launch --dry-run --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 --time 6:15:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdeje…
+  ↳ would submit: sbatch --time 6:15:00 --mem 16G --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s43/model (+4 lines)
+Now the intent note and the real launch.
+→ Bash: expmon launch --exp lowrate --stage B --env MNT=512 --env PX=1003520 --env RATE=2 --time 6:15:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/e…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 time=6:15:00 (+5 lines)
+→ Bash: expmon note -j 199563 --long "ARM B, rate 2 = 2 tokens per MEM slot (4x the trained slot count), SEED 43 — the twin of 199325, the ONE difference is the seed. One job, two sets in the law's order of spend: house documents mm_docqa_1500_1m (…
+  ↳ expmon note: 215 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cat > scripts/lowrate/health.sbatch <<'EOF' ⏎ #!/bin/bash ⏎ #SBATCH -n 1 ⏎ #SBATCH -p gpu-be ⏎ #SBATCH --gres=gpu:0 ⏎ #SBATCH --cpus-per-task=2 ⏎ #SBATCH --mem=8G ⏎ #SBATCH --time=0:30:00 ⏎ #SBATCH --output=/beegfs/scratch/user/hdejean/pisc…
+  ↳ bash -n OK (+2 lines)
+→ Bash: expmon launch --exp lowrate --stage H --after-commit --time 0:30:00 --mem 8G scripts/lowrate/health.sbatch A_B_round1 \ ⏎  expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json \ ⏎  expQ/lowrate/m_s42/eval/mm_docq…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=- time=0:30:00 (+5 lines)
+→ Bash: expmon note -j 199566 --long "Health cell (arm H, CPU, --gres=gpu:0, cell 10 of 36): the law requires a health number next to every score. New launcher scripts/lowrate/health.sbatch (5d648624, 25 lines, freely patchable path, bash -n OK) ru…
+  ↳ expmon note: 177 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -iE "docqa_1500_1m|mnt512_longdoc_pages_1500_p10" 
+  ↳ mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json (+11 lines)
+→ Bash: B=expQ/base_qwen35_4b/eval && for spec in \ ⏎  "r4_house_vs_uncompressed:expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500_1m.json:$B/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json" \ ⏎  "r4_p10_vs_uncompressed:…
+  ↳ ##### r4_house_vs_uncompressed (+20 lines)
+→ Bash: expmon probe --help 2>&1 | head -12; echo ---; expmon verdict --help 2>&1 | head -10
+  ↳ --- (+6 lines)
+→ Bash: expmon help 2>&1 | grep -iE "^ *probe" -A4 | head -12
+  ↳ probe / note / verdict and shows in grid / display like a SLURM run. Runs nothing itself (+11 lines)
+→ Bash: expmon probe 199325 judge_house_r2=0.6833 d_house_pt=+3.3 judge_p10_r2=0.4989 d_p10_pt=-0.6 n_house=1500 n_p10=1407 mems_ratio_house=3.9834 mems_ratio_p10=3.9871 2>&1 | tail -2 && expmon probe 199323 judge_house_r4=0.6867 d_house_pt=+3.7 ju…
+  ↳ probe recorded: 199325 (judge_house_r2=0.6833 d_house_pt=+3.3 judge_p10_r2=0.4989 d_p10_pt=-0.6 n_house=1500 n_p10=1407 mems_ratio_house=3.9834 mems_ratio_p10=3.9871)   (-> /beegfs/scratch/user/hdejea (+2 lines)
+→ Bash: expmon verdict 199325 best "arm B rate 2 seed 42, COMPLETED 0:0 (1 preemption + requeue, resumed from the done marker): house documents judge .6833 vs the rate-8 twin .6500 = +3.3 pt [+1.4,+5.3] McNemar p .001 (n 1500); 10 pages .4989 vs .5…
+  ↳ verdict recorded: 199325 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: wc -l docs/lowrate_inference.md && head -45 docs/lowrate_inference.md
+  ↳ 102 docs/lowrate_inference.md (+45 lines)
+→ Bash: sed -n '45,102p' docs/lowrate_inference.md
+  ↳ is two questions. They are reported for completeness and decide nothing. (+57 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,glob ⏎ fs = sorted(glob.glob("expQ/lowrate/m_s4*/eval/*_mnt512_*.json")) + [ ⏎  "expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json", ⏎  "expQ/longread/ctl_P_s42/eval/mm_docqa_…
+  ↳ m_s42        mm_docqa_pisco_r2_k1000_px1003520_cml1024_mnt512_longdoc_pag   n= 1407 rate= 2 compress=1.24s decode=1.97s total=3.21s (+9 lines)
+→ Bash: python3 - <<'PY' ⏎ import io, re ⏎ p = "docs/lowrate_inference.md" ⏎ src = open(p).read() ⏎ head_end = src.index("Status 2026-12-15 19:30:") ⏎ tail_start = src.index("---\n\n## 4. The accuracy reads") ⏎ new_status = """Status 2026-12-15 23:…
+  ↳ written 11800 chars (+1 lines)
+→ Bash: sed -n '1,20p' docs/lowrate_inference.md && echo "......" && sed -n '55,75p' docs/lowrate_inference.md
+  ↳ # Reading today's models at a lower compression rate (campaign `lowrate`) (+41 lines)
+→ Bash: expmon help 2>&1 | grep -iE "point" -B2 -A6 | head -30
+  ↳ Config: expmon walks UP from $PWD to find `.expmon.conf` (like .git), sources it, and resolves (+17 lines)
+→ Bash: expmon campaign 2>&1 | grep -iE "point" -A6 | head -20
+  ↳ (Bash completed with no output)
+→ Bash: expmon campaign --help 2>&1 | head -40
+  ↳ Usage: expmon campaign [--dir D] <subcommand> (+39 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && expmon campaign points 2>&1 | head -12
+  ↳ POINT                              VALUE      SOURCE        UNCHANGED FOR (+2 lines)
+→ Bash: expmon campaign point decoder-length-budgets-in-law-hold --close "an engineering check that PASSED on 2026-12-15 (max prompt 1060/2048, 2023/3072, 2786/3328, 5196/6144 on the finished cells); it was never a number to move, and its value '40…
+  ↳ point decoder-length-budgets-in-law-hold closed (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "fraction parser" 2>&1 | head -10; echo "---"; expmon gripe --open --search "point value" 2>&1 | head -10
+  ↳ == 0 open report(s) matching 'fraction parser', every machine, newest first == (+6 lines)
+→ Bash: expmon gripe -c defect "The STATE.md fraction scraper that creates campaign POINTS mis-reads thousands separators: a headline reading 'checked against the FULL reference files (n 1 407 / 1 407 / 1 500)' became the point 'decoder-length-budg…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon handoff tell "lowrate: reading a trained-at-rate-8 model at 4 tokens per slot (2x the slots, inference only, NO training) gains +3.7 / +3.6 pt judge on 4-page house documents (n 1,500, seeds 42/43) and +3.4 / +2.2 pt on 10-page docum…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 402): the detail belongs in your STATE.md (+1 lines)
+→ Bash: expmon handoff tell "lowrate: re-reading a rate-8 model at 4 tokens per slot (2x the slots, inference only, no training) gains +3.7/+3.6 pt judge on house documents (n 1,500) and +3.4/+2.2 pt on 10-page documents (n 1,407), both seeds, CI a…
+  ↳ news nfb105e posted by pisco:lowrate: lowrate: re-reading a rate-8 model at 4 tokens per slot (2x the slots, inference only, no training) gains +3.7/+3.6 pt judge on house documents (n 1,500) and +3.4 (+1 lines)
+→ Bash: grep -n "Prediction, written before any cell" -A3 campaign_lowrate/CAMPAIGN.md
+  ↳ 294:**Prediction, written before any cell, kept and marked if wrong:** rate 4 gains on 40 pages and little or nothing on (+3 lines)
+→ Bash: python3 - <<'PY' ⏎ p="campaign_lowrate/CAMPAIGN.md" ⏎ s=open(p).read() ⏎ old="""**Prediction, written before any cell, kept and marked if wrong:** rate 4 gains on 40 pages and little or nothing on ⏎ 4-page house documents, so Δ_len_rate is …
+  ↳ ok
+→ Bash: cat >> campaign_lowrate/known_issues.md <<'EOF' ⏎ | a campaign POINT appears with a nonsense value (`decoder-length-budgets-in-law-hold = 407/1`) and the tick tracks it for staleness in every brief | the STATE.md fraction scraper read the t…
+  ↳ | a 3-set job's first set logs only `[eval_mm_4b] requeue (restart 1): generation already done by job <J>, reusing …` /  (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+12 lines)
+→ Bash: cat > STATE.md <<'EOF' ⏎ # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 4 — 2026-12-16 00:05. **The first full-set accuracy reads landed, and they are positive.** Re-reading a ⏎ model trained at…
+  ↳ 128 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --did "lowrate wake 2026-12-16 00:05: the first full-set rate reads landed and are positive. Rate 4 (2x the slots, inference only): house documents +3.7 pt (s42) / +3.6 (s43), n 1,500; 10…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --did "lowrate wake 2026-12-16: first full-set rate reads landed. Rate 4 (2x slots, inference only): house +3.7 pt s42 / +3.6 s43 (n 1,500); 10 pages +3.4 / +2.2 (n 1,407), CI above 0 at both seeds. Rate 2: house +3.3, 10 pages …
+  ↳ expmon note: 136 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon gripe --open --search "note usage" 2>&1 | head -8
+  ↳ == 5 open report(s) matching 'note usage', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe --same fd7506a8 "Hit again in --did/--saw/--next form (campaign lowrate, 2026-12-16): a 185-word three-field note printed the two usage lines and wrote NOTHING; the same note split shorter (136 words) was accepted WITH a warnin…
+  ↳ logged as a +1 of fd7506a8 (entry 8b7d0b25) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: printf 'wake-when job:199323,199324 max 5h\nfull\n' > campaign_lowrate/NEXT && cat campaign_lowrate/NEXT && echo "--- queue ---" && expmon status 2>/dev/null | head -12
+  ↳ wake-when job:199323,199324 max 5h (+14 lines)
+→ Bash: git status --porcelain | grep -E "lowrate" 
+  ↳ M campaign_lowrate/CAMPAIGN.md (+7 lines)
+Wake done. Summary of what happened and what it means.
+
+## Done
+**The first real accuracy numbers of this campaign landed, and they are positive.** Giving a model trained at 8 tokens per `<MEM>` slot **twice as many slots at read time** (4 tokens per slot, no training at all) beats its own trained setting:
+
+| Slots per page (compression) | Document set | Pages/question | n (paired questions) | Judge accuracy ↑ (rubric, 0–1) | Judge accuracy at the trained rate ↑ | Difference (points, 95% CI) | Gap to uncompressed decoder (points, bar ≤ 2) |
+|---|---|---|---|---|---|---|---|
+| 2× slots (4 tok/slot), seed 42 | house documents | 4 | 1,500 | **.687** | .650 | **+3.7 [+1.7, +5.5]** | −13.7 |
+| 2× slots, seed 43 | house documents | 4 | 1,500 | **.682** | .646 | **+3.6 [+1.9, +5.5]** | −14.2 |
+| 2× slots, seed 42 | long documents | 10 | 1,407 | **.539** | .505 | **+3.4 [+1.5, +5.5]** | −13.3 |
+| 2× slots, seed 43 | long documents | 10 | 1,407 | **.545** | .523 | **+2.2 [+0.3, +4.1]** | −12.7 |
+| 4× slots (2 tok/slot), seed 42 | house documents | 4 | 1,500 | .683 | .650 | +3.3 [+1.4, +5.3] | −14.1 |
+| 4× slots, seed 42 | long documents | 10 | 1,407 | .499 | .505 | −0.6 [−2.6, +1.4] | −17.3 |
+
+Four times the slots buys nothing beyond twice, and costs 34% more time per question on 10-page documents. Twice the slots costs 8–10% more time. All health bars passed (slot-count ratios 1.993–1.995 and 3.983–3.987 against the required 2.00±.02 / 3.99±.02, every row judged, zero unparseable, zero prompts over the decoder limit).
+
+Also: the 4× -slot cell at seed 42 finished and got its verdict; the deliverable `docs/lowrate_inference.md` was rewritten with both tables; the campaign's pre-registered prediction is marked **wrong on its first half** (it predicted little or no gain on short house documents — that is where the gain is largest) and kept in the law.
+
+## Running now
+- 40-page rows at twice the slots, both seeds (350 and 190 of 1,407 questions) — these carry the owner's actual question and finish in about 3 hours.
+- 4×-slot read at seed 43, launched this wake.
+- A cheap CPU cell measuring the one health number the login node cannot: the share of answers hitting the 512-token answer cap.
+
+## Next
+One wake when both 40-page jobs end (`wake-when job:199323,199324 max 5h`), which decides the two gates and releases the last two cells.
+
+## Your action
+Nothing needed. No owner decision is due until the side arms (raw-page baseline, retrieval, missing control reads, ≈20 GPU-hours), which sit past the 25 GPU-hours already released.
+
+One thing worth knowing: even the best low-rate read stays **12.7–14.2 points below the uncompressed decoder** on the same questions, against your 2-point "good enough" bar. More slots at inference is a real, repeatable gain — about a quarter of the gap — not a fix.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199323,199324 max 5h", "summary": "First full-set accuracy reads landed and are positive: re-reading a rate-8 model at 4 tokens per slot (2x slots, inference only, nothing trained) gains +3.7 pt (seed…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.7085 turns=65 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199323,199324 max 5h", "summary": "First full-set accuracy reads landed and are positive: re-reading a rate-8 model at 4 tokens per slot (2x slots, inferen…", "launched": ["199563 — arm B, rate 2 (4x slots), seed 43: house documents then 10 pages, twin of 199325 with the seed as its only diff…", "199566 — health cell (CPU, --gres=gpu:0, --after-commit): scripts/longdoc/cell_health.py over the six landed cells and t…"], "verdicts": [{"jobid": "199325", "verdict": "best", "note": "arm B rate 2 seed 42 COMPLETED 0:0: house documents .6833 vs .6500 = +3.3 pt [+1.4,+5.3] p .001 (n 1,500); 10 pages .498…"}], "gripes": ["defect: the STATE.md fraction scraper that creates campaign points reads a thousands separator as a fraction — '(n 1 407…", "+1 of fd7506a8: expmon note in --did/--saw/--next form refused a 185-word note by printing only the usage block and writ…"]}
+== final:
+{"next":"wake-when","wake_when":"job:199323,199324 max 5h","summary":"First full-set accuracy reads landed and are positive: re-reading a rate-8 model at 4 tokens per slot (2x slots, inference only, nothing trained) gains +3.7 pt (seed 42) / +3.6 (seed 43) judge on 4-page house documents (n 1,500) and +3.4 / +2.2 pt on 10-page documents (n 1,407), CI above 0 at both seeds; rate 2 (4x slots) gains +3.3 on house documents but -0.6 on 10 pages and costs 34% more time. All health bars pass (slot ratios 1.9927-1.9954 and 3.9834-3.9871, every row judged, 0 unparseable, 0 prompts over the decoder limit). Gap to the uncompressed decoder is still -12.7 to -14.2 pt vs the owner's 2-pt bar. Arm B seed 42 closed `best` (job 199325). Launched arm B seed 43 (199563) and a new CPU health cell (199566, new launcher scripts/lowrate/health.sbatch, --after-commit) for the one bar the login node cannot compute (answers at the 512-token cap). Deliverable docs/lowrate_inference.md rewritten with both tables; law's pre-registered prediction marked WRONG on its first half (the gain shrinks with length so far) and kept; campaign spread's closed house-document dead end is contradicted on today's fp32 models (+3.3/+3.7 vs its -2.2) - recorded as an observation, no new arm. No gate decided: the 40-page rows (199323, 199324, set 3 of 3) decide G1 and G2 in ~3 h. No owner question due; 4.2 of 52 GPU-h spent, 10 of 36 cells.","launched":["199563 — arm B, rate 2 (4x slots), seed 43: house documents then 10 pages, twin of 199325 with the seed as its only difference, -t 6:15:00 --mem 16G on gpu-be","199566 — health cell (CPU, --gres=gpu:0, --after-commit): scripts/longdoc/cell_health.py over the six landed cells and their four trained-rate twins, for the share of answers at the 512-token cap"],"verdicts":[{"jobid":"199325","verdict":"best","note":"arm B rate 2 seed 42 COMPLETED 0:0: house documents .6833 vs .6500 = +3.3 pt [+1.4,+5.3] p .001 (n 1,500); 10 pages .4989 vs .5053 = -0.6 pt [-2.6,+1.4] p .58 (n 1,407). Health: slot ratio 3.9834/3.9871, every row judged, unparseable 0, 0 exceeds, max prompt 2023/3072 and 5196/6144"}],"gripes":["defect: the STATE.md fraction scraper that creates campaign points reads a thousands separator as a fraction — '(n 1 407 / 1 407 / 1 500)' became the point 'decoder-length-budgets-in-law-hold = 407/1', tracked for staleness and reprinted in every brief","+1 of fd7506a8: expmon note in --did/--saw/--next form refused a 185-word note by printing only the usage block and writing nothing, while a 136-word note was accepted with a warning — same path, two behaviours, neither naming the limit"]}
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 00:00 => ran on claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0 secs=850
+== verify: 7/15
+== codereview: 0/0

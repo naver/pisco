@@ -4,9 +4,11 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-Status 2026-12-15 19:30: **every engineering check has passed; the first three measuring cells are queued.**
-No accuracy result exists yet. Sections 1–3 are the checks that the knob works, is affordable and may be
-compared against the recorded references; section 4 is the empty table the campaign owes.
+Status 2026-12-15 23:55: **the first full-set accuracy reads have landed.** Reading at 4 tokens per slot
+(twice the slots) is **better** than the trained rate on 4-page house documents at both seeds and on 10-page
+documents at both seeds; reading at 2 tokens per slot helps on house documents and does nothing on 10 pages.
+The 40-page rows — the ones the owner's question turns on — are still running. Sections 1-3 are the engineering
+checks; section 4 holds the accuracy tables, section 5 what is still missing.
 
 ---
 
@@ -75,26 +77,74 @@ check — its reference was already produced by today's code.
 
 ---
 
-## 4. The accuracy reads — not available yet
+## 4. The accuracy reads (full sets, paired per question)
 
-The deciding cells (1 407 questions per long set, 1 500 house documents, both seeds, paired per question with a
-bootstrap 95 % interval and McNemar) are running. This section gets the two tables the campaign owes — the rate
-reads, and the length pattern from 4 to 10 to 40 pages — as soon as the first arm decides.
+Every row below is the **same questions** read twice by the **same model**: once at the trained rate (8 tokens
+per slot) and once at the lower rate. Nothing was trained. Pairing is per `query_id` with a 95 % paired
+bootstrap interval and an exact McNemar test (`scripts/paired_judge.py`). Judge = Qwen3-8B rubric, answers
+capped at 512 tokens.
 
-What the campaign is measured against (recorded, same questions, judge accuracy ↑, `docs/longread.md:20-29`;
-the "gap to uncompressed" column is the owner's good-enough bar of 2 pt):
+### 4.1 The rate reads
 
-| model (8 tokens per slot = the trained rate) | 10-page documents ↑ | 40-page documents ↑ | 4-page house documents ↑ |
-|---|---|---|---|
-| today's model, seed 42 | .505 | .419 | .650 |
-| today's model, seed 43 | .514 (.523 re-read with today's code) | .444 | .646 |
-| the uncompressed decoder (no slots at all) | .672 | .659 | .824 |
-| **gap to uncompressed, seed 42 (pt, bar ≤ 2)** | **−16.7** | **−24.0** | **−17.4** |
+| tokens per slot (compression) | slots per page ↑ | slots per question ↑ (mean) | model (seed) | document set | pages per question | n pairs | judge accuracy ↑ | judge accuracy at the trained rate ↑ | Δ = rate R − rate 8 (pt, 95 % CI) | McNemar (R only / 8 only, p) | uncompressed decoder ↑, same questions | gap to uncompressed (pt, owner bar ≤ 2) | model time per question ↓ (s) | slots vs trained (health bar) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 215 | 858 | 42 | house documents | 4 | 1 500 | **.687** | .650 | **+3.7 [+1.7, +5.5]** | 133 / 78, p < .001 | .824 | −13.7 | 0.85 (×1.08) | ×1.9927 ✓ | gain |
+| 4 | 215 | 858 | 43 | house documents | 4 | 1 500 | **.682** | .646 | **+3.6 [+1.9, +5.5]** | 122 / 68, p < .001 | .824 | −14.2 | 0.82 (×1.03) | ×1.9927 ✓ | gain |
+| 2 | 429 | 1 716 | 42 | house documents | 4 | 1 500 | **.683** | .650 | **+3.3 [+1.4, +5.3]** | 135 / 85, p = .001 | .824 | −14.1 | 0.92 (×1.16) | ×3.9834 ✓ | gain |
+| 4 | 240 | 2 396 | 42 | 10-page documents | 10 | 1 407 | **.539** | .505 | **+3.4 [+1.5, +5.5]** | 126 / 78, p = .001 | .672 | −13.3 | 2.64 (×1.10) | ×1.9954 ✓ | gain |
+| 4 | 240 | 2 396 | 43 | 10-page documents | 10 | 1 407 | **.545** | .523 | **+2.2 [+0.3, +4.1]** | 114 / 83, p = .032 | .672 | −12.7 | 2.50 (×1.10) | ×1.9954 ✓ | promising (0.8 pt under the bar) |
+| 2 | 479 | 4 787 | 42 | 10-page documents | 10 | 1 407 | .499 | .505 | −0.6 [−2.6, +1.4] | 101 / 110, p = .58 | .672 | −17.3 | 3.21 (×1.34) | ×3.9871 ✓ | no effect |
+| 2 | 479 | 4 787 | 43 | 10-page documents | 10 | 1 407 | running (job 199563) | .523 | — | — | .672 | — | — | — | — |
+| 4 | 240 | ≈ 9 580 | 42 | 40-page documents | 40 | 1 407 | running (job 199323) | .419 | — | — | .659 | — | — | — | — |
+| 4 | 240 | ≈ 9 580 | 43 | 40-page documents | 40 | 1 407 | running (job 199324) | .444 | — | — | .659 | — | — | — | — |
+| 2 | 479 | ≈ 19 140 | 42 / 43 | 40-page documents | 40 | 1 407 | not launched | .419 / .444 | — | — | .659 | — | — | — | — |
 
-The owner's reading, fixed before any cell: a gain of at least +3 pt with the interval above 0 **at both seeds
-on 10 and 40 pages** means a chain trained at the lower rate is worth proposing; a gain at 10 pages but a loss
-at 40 means the decoder must first be trained to read many slots; no gain anywhere means more slots is not the
-lever.
+Health of every finished row: all 1 500 / 1 407 rows judged, `judge_unparseable` 0, **zero** prompts over the
+decoder limit, longest prompt 1 060 of 2 048 (house, rate 4), 2 023 of 3 072 (house, rate 2), 2 786 of 3 328
+(10 pages, rate 4), 5 196 of 6 144 (10 pages, rate 2). The share of answers at the 512-token cap is being
+measured on all ten files by job 199566 and is added here next wake; in the 20-question trials it was 0 %.
+
+**What the finished rows say.** More slots at inference help, and they help at both seeds. Giving the decoder
+twice as many slots per page, with no training at all, is worth about **+3.6 pt on 4-page house documents** and
+**+2.2 to +3.4 pt on 10-page documents**. Four times the slots (2 tokens per slot) buys nothing beyond that: it
+matches rate 4 on house documents and falls back to the trained rate on 10 pages, while costing a third more
+time per question. The price of rate 4 is small — 3 to 10 % more model time per question.
+
+**What they do not say.** Nothing here answers the owner's question yet, because the owner's question is about
+**long** documents and the 40-page rows are still running. The campaign's own written prediction — a gain on
+40 pages and little or nothing on 4-page house documents — is already **half wrong**: the house-document gain
+is one of the clearest effects measured. That prediction is kept, marked, and not deleted.
+
+**Against the "good enough" bar.** Even the best low-rate read stays **12.7 to 14.2 points** below the
+uncompressed decoder on the same questions. Twice the slots closes roughly a quarter of that gap (house
+documents: −17.4 → −13.7 pt; 10 pages: −16.7 → −13.3 pt). It is a real improvement and nowhere near the
+owner's 2-point bar.
+
+### 4.2 The length pattern — pending
+
+The second table the campaign owes (Δ at 4 pages, Δ at 10, Δ at 40, and the difference of differences with its
+interval, n 1 407) needs the 40-page rows. What exists so far, in points of judge accuracy against the trained
+rate:
+
+| tokens per slot | Δ, 4-page house documents | Δ, 10-page documents | Δ, 40-page documents | reading |
+|---|---|---|---|---|
+| 4 | +3.7 (s42) / +3.6 (s43) | +3.4 (s42) / +2.2 (s43) | running | the gain is **not** bigger on longer documents so far |
+| 2 | +3.3 (s42) | −0.6 (s42) | not launched | four times the slots decays with length |
+
+Read with care: 4-page house documents are a different question set, so the three columns are three separate
+paired differences, never a paired difference of differences. The 40-page column uses the same 1 407 questions
+as the 10-page column and will be read with `scripts/longdoc/length_effect.py --strip_bucket`.
+
+## 5. What is still missing before the owner's question is answered
+
+1. **40 pages at 4 tokens per slot, both seeds** (jobs 199323 / 199324, running, ≈ 3 h left each). This is the
+   row the owner's three readings turn on.
+2. **10 pages at 2 tokens per slot, seed 43** (job 199563, launched this wake) — completes both seeds for rate 2.
+3. **40 pages at 2 tokens per slot**, both seeds — released by the feasibility trial, queued behind arm A.
+4. The side arms the owner asked to prepare (raw pages shrunk to the same token count, retrieval of the top
+   pages, the missing control reads, slot-content recall by rate, 20 pages, position step 4, text at rate 4).
+   Together these cost about 20 GPU-hours and sit past the 25 the owner released, so **one question reaches the
+   owner before the first of them**.
 
 **Known limitation, named in advance:** only the rate of the **image** slots can be changed at inference
 (`eval_mm_4b.sh`'s `--image_compr_rate`). A text slot rate would need a change inside the evaluation or model
