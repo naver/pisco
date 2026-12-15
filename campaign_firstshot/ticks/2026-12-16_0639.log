@@ -1,0 +1,128 @@
+== campaign firstshot wake 2026-12-16_0639  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797370742 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=21.8 idle_h=0.5 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=5101 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=10 uplaw=0 push_rc=0 next=wake-when_job:199247,199248_max_14h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:199247,199248 (ended)   (NEXT was: wake-when job:199247,199248 max 14h)
+== session 8bdf16e1-2bfe-458c-9e8f-5278ea10a8ad  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ <persisted-output> (+24 lines)
+→ Bash: cat /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/8bdf16e1-2bfe-458c-9e8f-5278ea10a8ad/tool-results/bqpwjvh5y.txt
+  ↳ <persisted-output> (+24 lines)
+→ Bash: sed -n '20,200p' /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ ## Verifier (VERIFY.md: a read-only pass re-derived the last STATE.md from the grid — fix these FIRST) (+114 lines)
+→ Bash: wc -l .expmon/campaign/firstshot/BRIEF.md && sed -n '1,19p' .expmon/campaign/firstshot/BRIEF.md
+  ↳ 134 .expmon/campaign/firstshot/BRIEF.md (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && ls -la && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null
+  ↳ total 145 (+17 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+177 lines)
+→ Bash: cat VERIFY.md && echo "=== ALERT ===" && cat ALERT
+  ↳ # VERIFY — campaign firstshot — 2026-12-15_1909   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+22 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,170p' CAMPAIGN.md
+  ↳ ## Budget and caps (+80 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 199247,199248 --format=JobID,JobName%18,State,ExitCode,Elapsed,Start,End,MaxRSS,NodeList -X 2>/dev/null; echo "---"; ls -la expQ/firstshot/ 2>/dev/null
+  ↳ JobID                   JobName      State ExitCode    Elapsed               Start                 End     MaxRSS        NodeList  (+78 lines)
+→ Bash: for j in 199247 199248; do echo "=== $j ==="; grep -c "nan\|NaN" expQ/firstshot/ft_fs_$j.out; echo "-- config check --"; grep -i -A3 "difference" expQ/firstshot/ft_fs_$j.out | head -20; echo "-- last lines --"; tail -25 expQ/firstshot/ft_fs…
+  ↳ === 199247 === (+75 lines)
+→ Bash: for j in 199247 199248; do echo -n "$j last10 mean: "; grep -o "{'loss': '[0-9.]*'" expQ/firstshot/ft_fs_$j.out | grep -o "[0-9]\.[0-9]*" | tail -10 | python3 -c "import sys;v=[float(x) for x in sys.stdin];print(round(sum(v)/len(v),4), 'n='…
+  ↳ 199247 last10 mean: 0.3848 n= 10 (+29 lines)
+→ Bash: ls -la scripts/firstshot/ && echo "=== runs for control reads ===" && expmon runs --exp firstshot 2>/dev/null | head -40
+  ↳ total 71 (+26 lines)
+→ Bash: find scripts -name "eval_seq*" -o -name "eval_mnt*" | head; echo "=== grid launcher column for 196714 ==="; grep -E "^(196714|196756|198529|196772|198531) " .expmon/campaign/firstshot/brief/grid.txt | cut -c1-200
+  ↳ scripts/longdoc/eval_seq.sbatch (+7 lines)
+→ Bash: cat scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: grep -n "196714\|196715\|196756\|198529\|198531" EXPERIMENTS.md | head -30
+  ↳ 2178:- 2026-12-11 23:18 [job 196714] intent: gate-2 baseline re-read of the control finetune ft_P_s42 (expQ/rebuild/ft_P_s42/model via symlink expQ/firstshot/ctl_P_s42/model) with TODAY's code, on the (+23 lines)
+→ Bash: ls .expmon/ 2>/dev/null | head -20; find .expmon -name "*196714*" | head -5
+  ↳ adopted_ack (+19 lines)
+→ Bash: ls .expmon/ && echo "===" && grep -rl "196714" .expmon/ 2>/dev/null | head -5
+  ↳ adopted_ack (+26 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ want={'196714','196756','198529','198531','199247'} ⏎ for line in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(line) ⏎     except: continue ⏎     if str(d.get('jobid')) in want: ⏎         print(d.get('job…
+  ↳ 196714 |  (+9 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ want={'196714','196756','198529','198531'} ⏎ for line in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(line) ⏎     except: continue ⏎     if str(d.get('jobid')) in want: ⏎         print(d['jobid'], 'launch…
+  ↳ 196714 launcher= scripts/longdoc/eval_seq.sbatch (+18 lines)
+→ Bash: cat scripts/longdoc/eval_mnt.sbatch && echo "=== model dir ===" && ls -la expQ/firstshot/ft_D_s42/model/
+  ↳ #!/bin/bash (+33 lines)
+→ Bash: ls expQ/rebuild/ft_P_s42/model/ && echo "=== config diff s42 arm A vs control ===" && diff <(python3 -c "import json;print(json.dumps(json.load(open('expQ/firstshot/ft_D_s42/model/config.json')),indent=1,sort_keys=True))") <(python3 -c "imp…
+  ↳ Exit code 1 (+12 lines)
+→ Bash: grep -n "eval_seq set\|elapsed\|Generation took\|took .*s$\|^real" expQ/firstshot/eval_seq_196756.out | head -30
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/heldout_docs_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+5 lines)
+→ Bash: grep -oE "^\[20[0-9-]+ [0-9:]+" expQ/firstshot/eval_seq_196756.out | head -3; echo "---"; grep -nE "[0-9]+/[0-9]+ \[[0-9:]+<" expQ/firstshot/eval_seq_196756.out | sed -n '1p;$p' | cut -c1-200; echo "=== per-set wall from progress bars ===";…
+  ↳ --- (+19 lines)
+→ Bash: expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_mnt.sbatch | awk '{print substr($1,1,8), $2}'; echo "gi…
+  ↳ b46cb720 eval_mm_4b.sh (+9 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage A --parent 199247 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 6:45:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisc…
+  ↳ would submit: sbatch -p gpu-be -x homer-[005-009],homer-[011-014],homer-017,homer-019 -t 6:45:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_D_s42/model pisco  (+4 lines)
+→ Bash: sed -n '25,45p' eval_mm_4b.sh
+  ↳ PX=${PX:-451584}    # image pixel budget (env); eval sets built at another budget need the matching PX (+20 lines)
+→ Bash: expmon launch --exp firstshot --stage A --parent 199247 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 6:45:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/fir…
+  ↳ Submitted batch job 199747 (+7 lines)
+→ Bash: expmon launch --exp firstshot --stage A --parent 199248 --env MNT=512 --env PX=1003520 -p gpu-be -x 'homer-[005-009],homer-[011-014],homer-017,homer-019' -t 6:45:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/fir…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 time=6:45:00 (+5 lines)
+→ Bash: expmon note -j 199747 "intent: GATE 2, arm A seed 42 — the first-shot finetune expQ/firstshot/ft_D_s42/model (job 199247) read on ALL SIX gate-2 sets in ONE job, in the law's order: house documents mm_docqa_1500_1m (1,500 Q), photos mm_natu…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long -j 199747 "intent: GATE 2, arm A seed 42 — the first-shot finetune expQ/firstshot/ft_D_s42/model (job 199247) read on ALL SIX gate-2 sets in ONE job, in the law's order: house documents mm_docqa_1500_1m (1,500 Q), photos …
+  ↳ expmon note: 204 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon note --long -j 199748 "intent: GATE 2, arm A seed 43 — the twin of 199747, the ONE difference is the model: expQ/firstshot/ft_D_s43/model (job 199248). Same six sets in the same order (house documents 1,500 Q, photos 1,500, held-out …
+  ↳ expmon note: 141 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Now the verdicts for the two finetunes that just finished.
+→ Bash: expmon verdict 199247 best "arm A first-shot finetune seed 42, COMPLETED 0:0 in 10:55:48 on homer-008. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3848 against…
+  ↳ verdict recorded: 199247 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 199248 best "arm A first-shot finetune seed 43, COMPLETED 0:0 in 10:52:31 on homer-012. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3892 against…
+  ↳ verdict recorded: 199248 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: sed -n '20,45p' docs/firstshot_dataset.md
+  ↳ questions, run **both ways**: everything trained, and a frozen twin (the default finetune's compressor + connector (+25 lines)
+→ Bash: ls campaign_firstshot/ .expmon/campaign/firstshot/ 2>/dev/null; echo "=== known_issues head ==="; head -20 campaign_firstshot/known_issues.md
+  ↳ campaign_firstshot/: (+86 lines)
+→ Bash: squeue -j 199747,199748 -o "%.10i %.10T %.20R %.12M" 2>&1
+  ↳ JOBID      STATE     NODELIST(REASON)         TIME (+2 lines)
+→ Bash: wc -l docs/firstshot_results.md && sed -n '1,60p' docs/firstshot_results.md
+  ↳ 159 docs/firstshot_results.md (+60 lines)
+→ Bash: sed -n '60,159p' docs/firstshot_results.md
+  ↳ honesty: all 60 chart pages and 14 other pages of the new-type recall set have a near-identical page in the (+99 lines)
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎  ⏎ old_status = """**Status 2026-12-15 19:30.** Gate 0 **passed in full**. The new stage 2 (**arm D**) finished healthy on ⏎ 2026-12-13. **Gate 1 is now read,…
+  ↳ ok 18479
+→ Bash: timeout 120 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+→ Bash: cat > campaign_firstshot/STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 7 — 2026-12-16 06:45 (the declared wait `job:199247,199248` was met: both finetunes ended ⏎ COMPLETED…
+  ↳ STATE.md written, ALERT removed (+1 lines)
+→ Bash: timeout 180 expmon display --exp firstshot 2>&1 | tail -5; ls -la display_firstshot.html
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (61 rows: 0 results + 61 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the (+1 lines)
+→ Bash: timeout 120 expmon handoff tell "firstshot: the two finetunes on the NEW stage 2 are trained and healthy (1 epoch = 28,000 rows each, 0 NaN, last-10 loss .3848 / .3892 vs the control finetunes' .392 / .400, one config key differs). Models e…
+  ↳ news nacef7c posted by pisco:firstshot: firstshot: the two finetunes on the NEW stage 2 are trained and healthy (1 epoch = 28,000 rows each, 0 NaN, last-10 loss .3848 / .3892 vs the control finetunes' (+1 lines)
+→ Bash: expmon note --long "did: wake 2026-12-16 06:45: arm A is trained. Both first-shot finetunes ended COMPLETED 0:0 (199247 seed 42, 10:55:48; 199248 seed 43, 10:52:31), health PASS on every bar, verdicts 'best'. Launched gate 2: 199747 (seed 4…
+  ↳ expmon note: 233 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:199747,199748 max 10h\nfull\n' > campaign_firstshot/NEXT && cat campaign_firstshot/NEXT && squeue -j 199747,199748 -o "%.10i %.10T %.20R" 2>&1
+  ↳ wake-when job:199747,199748 max 10h (+4 lines)
+**Arm A is trained; gate 2's answer reads are queued.**
+
+## Done
+- **Both first-shot finetunes finished healthy** (seed 42 job 199247, 10 h 56 m; seed 43 job 199248, 10 h 53 m, both exit 0:0). 437/437 steps = **28,000 rows = 1 epoch** each, **0 NaN** in 63 logged loss points, last-10 training loss **.3848 / .3892** against the control finetunes' .392 / .400, config check `3 difference(s), 0 unexpected`. Each saved config differs from its control's in exactly one key — the path of its own start model, the campaign's single variable. Both recorded `best`.
+- **Answered the verifier's four flagged claims** (the ALERT), in STATE.md and `docs/firstshot_results.md`:
+  - the pooled new-page-type recall read is **+3.7 pt, p .28 — not above 0**, so "pages like the new sources are rebuilt far more completely" is withdrawn; only app screens (+19.8), infographics (+7.6) and slides (+6.8) moved clearly;
+  - HotpotQA's **+20.9 pt** uncompressed-over-control gap is a large known gap on that set, **not** gate 3's known positive (the law defines that as uncompressed − T-full on MRQA, and T-full does not exist yet);
+  - the no-compression identity probe covers **100 of 1,500** document rows; photos .7073 and text .8067 ceilings are now marked provisional;
+  - the 31.0 % of rows from sources the control never saw is **not** all "without a deciding set" — 12,118 of them (10,000 scans + 2,118 infographics) are the gate-1 bar set's own sources.
+
+## Running now
+- **Gate 2, jobs 199747 (seed 42) and 199748 (seed 43)**, queued on `gpu-be`. Each reads its model on all six sets in one job: house documents (1,500 questions), photos (1,500), held-out documents (365), held-out charts (500), text (1,500), then HotpotQA at 10 paragraphs per question (1,500). Same wrapper, answer cap 512, page budget, node pool and the same eight code checksums as every control read, so each set pairs file-for-file. About 2 h of work each; `--time` 6:45:00.
+
+## Next
+When both end: health bars, then the paired reads. **Gate 2 passes only if house documents gain ≥ +3 pt with the confidence interval above 0 at both seeds** — .680 against the control's .6500, and .676 against .6460.
+
+## Your action
+Nothing needed. 2 of 3 allowed submissions used, 19 of 35 cells, **65.0 of round 1's 85 GPU-hours** spent (projects to ≈ 69). No blocker; the next owner checkpoint is the law's own, before arm T.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199747,199748 max 10h", "summary": "Arm A's two first-shot finetunes ended COMPLETED 0:0 and passed every health bar (437/437 steps = 28,000 rows = 1 epoch each, 0 NaN in 63 loss points, last-10 loss …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.0712 turns=49 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199747,199748 max 10h", "summary": "Arm A's two first-shot finetunes ended COMPLETED 0:0 and passed every health bar (437/437 steps = 28,000 rows = 1 epoch each, 0 NaN in 63 loss points, last-10 loss .3848/.3892 vs the control finetunes' .392/.400, config check 3 differences / 0 unexpected, one config key apart from the controls). Both recorded 'best'. Launched gate 2: jobs 199747 (seed 42) and 199748 (seed 43), each reading its mod…", "launched": ["199747 — gate 2, arm A seed 42, six sets in one job (scripts/longdoc/eval_seq.sbatch, gpu-be, --time 6:45:00)", "199748 — gate 2, arm A seed 43, six sets in one job (same recipe, model expQ/firstshot/ft_D_s43/model)"], "verdicts": [{"jobid": "199247", "verdict": "best", "note": "arm A finetune seed 42, COMPLETED 0:0 10:55:48 homer-008; 437/437 steps = 28,000 rows = 1 epoch, 0 NaN in 63 loss points, last-10 loss .3848 vs control .392, config check 3 differences / 0 unexpected; model config differs from ft_P_s42 in one key (its own start model path)"}, {"jobid": "199248", "verdict": "best", "note": "arm A finetune seed 43, COMPLETED 0:0 10:52:31 homer-012; 437/437 steps = 1 epoch, 0 NaN in 63 loss points, last-10 loss .3892 vs control .400, config check 3 differences / 0 unexpected; both seeds trained so gate 2 can be read at both"}], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:199747,199748 max 10h","summary":"Arm A's two first-shot finetunes ended COMPLETED 0:0 and passed every health bar (437/437 steps = 28,000 rows = 1 epoch each, 0 NaN in 63 loss points, last-10 loss .3848/.3892 vs the control finetunes' .392/.400, config check 3 differences / 0 unexpected, one config key apart from the controls). Both recorded 'best'. Launched gate 2: jobs 199747 (seed 42) and 199748 (seed 43), each reading its model on all six sets in one job (house documents, photos, held-out documents, held-out charts, text at CML 4096, HotpotQA at TOPK=10) with the same wrapper, env, node pool and eight code md5s as the control reads, so every set pairs file-for-file. Answered the verifier's four provisional claims in STATE.md and docs/firstshot_results.md and deleted the ALERT. No code changed; 2 of 3 submissions used; 19 of 35 cells; 65.0 of round 1's 85 GPU-h spent. No gate decided this wake.","launched":["199747 — gate 2, arm A seed 42, six sets in one job (scripts/longdoc/eval_seq.sbatch, gpu-be, --time 6:45:00)","199748 — gate 2, arm A seed 43, six sets in one job (same recipe, model expQ/firstshot/ft_D_s43/model)"],"verdicts":[{"jobid":"199247","verdict":"best","note":"arm A finetune seed 42, COMPLETED 0:0 10:55:48 homer-008; 437/437 steps = 28,000 rows = 1 epoch, 0 NaN in 63 loss points, last-10 loss .3848 vs control .392, config check 3 differences / 0 unexpected; model config differs from ft_P_s42 in one key (its own start model path)"},{"jobid":"199248","verdict":"best","note":"arm A finetune seed 43, COMPLETED 0:0 10:52:31 homer-012; 437/437 steps = 1 epoch, 0 NaN in 63 loss points, last-10 loss .3892 vs control .400, config check 3 differences / 0 unexpected; both seeds trained so gate 2 can be read at both"}],"gripes":[]}
+== rc=0 secs=552
+== verify: fail
+== codereview: none
