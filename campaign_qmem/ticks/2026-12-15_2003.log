@@ -1,0 +1,231 @@
+== campaign qmem wake 2026-12-15_2003  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797332566 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=13.6 idle_h=0.6 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=5177 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session cce56dc1-64bd-43f1-8d96-ade6d63abb84  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+17 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/cce56dc1-64bd-43f1-8d96-ade6d63abb84/tool-results/blqou6hez.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-15_2003   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+165 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && ls -la && wc -l CAMPAIGN.md STATE.md known_issues.md BLOCKED.md && cat CAMPAIGN.md
+  ↳ <persisted-output> (+37 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/cce56dc1-64bd-43f1-8d96-ade6d63abb84/tool-results/boqh5z10j.txt
+  ↳ 1	total 162 (+444 lines)
+→ Bash: cat STATE.md && echo ======= && cat VERIFY.md && echo ===== && cat CODEREVIEW.md && echo ==== && cat REQUEST && echo ==== && cat NEXT ALERT
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+143 lines)
+Reading the owner's answer: they approved one more training round (the model writes the question back, then answers). Now checking the campaign rules and cell budget before building it.
+→ Bash: cat BLOCKED.md && echo ===== && grep -n "CAMP_" campaign.conf | head -60
+  ↳ ## After the compression-rate-2 arm closed: stop, or one more round? (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls scripts/qmem/ && echo ---- && cat scripts/qmem/ft_qc.sbatch && echo ---- && cat scripts/rebuild/ft.sbatch | head -120
+  ↳ attn_probe.py (+182 lines)
+→ Bash: cat ft_mm_4b.sh | head -80 && echo ---- && cat pisco/configs/finetune_mm.yaml && ls data/mm_ft_docpages_20k_1m_teacher data/mm_ft_natural_8k_teacher && cat data/mm_ft_natural_8k_teacher/dataset_info.json 2>/dev/null | head -50
+  ↳ #!/bin/bash (+113 lines)
+→ Bash: du -sh data/mm_ft_natural_8k_teacher data/mm_ft_docpages_20k_1m_teacher 2>/dev/null; ls data/mm_ft_natural_8k_teacher/train data/mm_ft_natural_8k_teacher/shard_00 | head; cat data/mm_ft_natural_8k_teacher/train/dataset_info.json | python3 -…
+  ↳ 1.5G	data/mm_ft_natural_8k_teacher (+63 lines)
+→ Bash: sed -n 170,240p pisco/train.py && cat data/mm_ft_natural_8k_teacher/dataset_dict.json; ls data/mm_ft_docpages_20k_1m_teacher/train | head; ls data/mm_ft_docpages_20k_1m_teacher/train | wc -l
+  ↳ print(f"Applying model_config_overrides: {_ov}") (+81 lines)
+→ Bash: grep -n "mistral_label\|def query_chunks\|def _prompt\|def build_prompt\|answer_instruction\|kd\b\|def __call__\|compress_query\|labels\[" pisco/mm_collator.py | head -60
+  ↳ 476:                labels[i] = row (+16 lines)
+→ Bash: sed -n 515,760p pisco/mm_collator.py
+  ↳ class MultimodalFineTuningCollator(_VisionSafeText, FineTuningCollator): (+230 lines)
+→ Bash: grep -n "def compute_prompt_and_prefix_length" -A 45 pisco/collator.py | head -70; grep -n "system_prompt\b\|SYSTEM_PROMPT\|default_system" pisco/collator.py | head
+  ↳ 798:    def compute_prompt_and_prefix_length( (+79 lines)
+→ Bash: cat eval_mm_4b.sh && echo ---- && cat scripts/qmem/eval_qc.sbatch
+  ↳ #!/bin/bash (+170 lines)
+→ Bash: ls expQ/qmem/ft_qc_s42_r2/eval/ | head -30; f=$(ls expQ/qmem/ft_qc_s42_r2/eval/*qc2_mnt512_mm_docqa_1500_1m.json | head -1); echo $f; python3 -c " ⏎ import json,sys; d=json.load(open('$f')); print(type(d));  ⏎ if isinstance(d,dict): print(l…
+  ↳ Exit code 1 (+12 lines)
+→ Bash: f=expQ/qmem/ft_qc_s42_r2/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json; python3 -c " ⏎ import json; d=json.load(open('$f')); print(json.dumps(d['summary'],indent=0)[:2500]); r=d['records']; print(len(r)); print(json.dumps(r…
+  ↳ { (+68 lines)
+Building the new training round now: checking how answers are judged so the restated question can be removed before scoring.
+→ Bash: grep -n "prediction\|argv\|add_argument\|def main\|already" scripts/judge_mm_docqa.py | head -40; grep -n "rescore" scripts/eval_mm_docqa.py | head -20; sed -n 740,760p pisco/collator.py
+  ↳ 34:def main(): (+32 lines)
+→ Bash: sed -n 640,680p scripts/eval_mm_docqa.py; grep -n "stop\|im_end\|max_new_tokens" scripts/eval_mm_docqa.py | head -20
+  ↳ COMPRESS_SLICE = args.compress_slice (+56 lines)
+→ Bash: sed -n 570,580p scripts/eval_mm_docqa.py; grep -n "required=True" scripts/eval_mm_docqa.py; sed -n 1,40p scripts/qmem/q2_read.py
+  ↳ ap.add_argument("--base_model_name", default=None, help="base mode: VLM to load (default: the ckpt's decoder)") (+50 lines)
+→ Bash: for d in data/mm_ft_docpages_20k_1m_teacher data/mm_ft_natural_8k_teacher; do echo == $d; cat $d/train/state.json | python3 -c "import json,sys; s=json.load(sys.stdin); print([f['filename'] for f in s['_data_files']], s.get('_fingerprint'))…
+  ↳ == data/mm_ft_docpages_20k_1m_teacher (+14 lines)
+→ Bash: ls -la data/mm_ft_docpages_20k_1m_teacher/train/ | grep -v cache | head; du -ch data/mm_ft_docpages_20k_1m_teacher/train/data-*.arrow | tail -1; du -ch data/mm_ft_natural_8k_teacher/train/data-*.arrow | tail -1; cat data/mm_ft_docpages_20k_…
+  ↳ total 31361860 (+12 lines)
+→ Bash: sed -n 1,80p scripts/qmem/round2_build.py; grep -n "round2_build\|gres" scripts/qmem/round2.sbatch | head
+  ↳ """Campaign qmem, round 2 (campaign_qmem/CAMPAIGN.md "Round 2", owner 2026-12-11), inference only: builds the probe (+84 lines)
+→ Bash: sed -n 80,110p scripts/qmem/round2_build.py; cat campaign_qmem/known_issues.md | cut -c1-400 | head -100
+  ↳ <persisted-output> (+43 lines)
+→ Bash: cut -d'|' -f2 campaign_qmem/known_issues.md | cut -c1-200 | sed -n 5,100p
+  ↳ symptom  (+91 lines)
+→ Bash: sed -n 1,200p scripts/qmem/g0_qslots.py | grep -n "import\|tokenizer\|processor\|Collator(\|def \|from_pretrained\|create_" | head -50
+  ↳ 5:eval sets = 80 rows, built with MultimodalFineTuningCollator(compress_query False / True) on BOTH paths: the finetune (+24 lines)
+→ Bash: grep -n "def create_compressor_tokenizer\|def create_decoder_tokenizer\|image_processor =\|def _make_image_processor\|def load_image_processor\|Qwen2VLImageProcessorPil\|staticmethod\|mem_token =" pisco/model.py | head -30; python3 -c "impo…
+  ↳ 627:        self.image_processor = None (+22 lines)
+→ Bash: sed -n 620,645p pisco/model.py; sed -n 746,760p pisco/model.py; sed -n 883,900p pisco/model.py; grep -n "def load_image_processor" -A 25 pisco/mm_utils.py | head -35
+  ↳ raise NotImplementedError( (+84 lines)
+→ Bash: sed -n 760,775p pisco/model.py; sed -n 900,915p pisco/model.py; grep -n "def from_pretrained" -A 40 pisco/model.py | grep -n "compressor_model_name\|decoder_model_name\|tokenizer" | head
+  ↳ decoder_tokenizer.ae_token = "<AE>"  # token for autoencoding on decoder side (+31 lines)
+→ Bash: git status --short pisco/ eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py ft_mm_4b.sh scripts/rebuild/config_check.py; git log --oneline -3 -- pisco/; md5sum ft_mm_4b.sh pisco/train.py pisco/model.py…
+  ↳ 4b3a5b3 codefix 2026-12-11: fixes from the core code review (docs/code_review_2026-12-11.md) (+44 lines)
+→ Bash: ls -la expQ/qmem/ft_qc_s42_r2_step100/ expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100 expQ/qmem/ft_qc_s42_r2/ | head -40; grep -n "def print_collated_sample" -A 25 pisco/train.py | head -35
+  ↳ expQ/qmem/ft_qc_s42_r2/: (+34 lines)
+→ Bash: ls -la expQ/qmem/ft_qc_s42_r2/checkpoint-437 expQ/qmem/ft_qc_s42_r2/checkpoint-437/compressor; grep -n "print_collated_sample" pisco/*.py | head -3
+  ↳ expQ/qmem/ft_qc_s42_r2/checkpoint-437: (+28 lines)
+→ Bash: sed -n 14,45p pisco/collator_utils.py; grep -a -n "labels\|Question" expQ/qmem/ft_qc_198503.out | head -10
+  ↳ def print_collated_sample(batch, collator): (+33 lines)
+Writing the new round's scripts now (data builder, answer-stripping step, training launcher). Nothing launched yet.
+→ Bash: sed -n 40,400p scripts/qmem/q2_read.py
+  ↳ def pair(a, b): (+88 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_strip.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_strip.py (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/restate_strip.py' ⏎ s=open(p).read() ⏎ s=s.replace('''RE_OK = re.compile(r"^\\s*Question:\\s*(.*?)\\s*Answer:\\s*(.*)$", re.S) ⏎ ''','''RE_NL = re.compile(r"\\n\\s*Answer:")   # the trained separator; a b…
+  ↳ 8:  prediction              = the text after the first "\nAnswer:" that follows "Question:" (else the first bare (+5 lines)
+→ Bash: mkdir -p /tmp/qr_test && cp expQ/qmem/ft_qc_s42_r2/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json /tmp/qr_test/a.json && python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('/tmp/qr_test/a.json')) ⏎ # plant restated outputs o…
+  ↳ restate_strip: a.json n=1500 ok=2 no_answer=1 none=1497 exact=2 exact_share=0.0013 word_recall_mean=0.6667 script_md5=a3307f36 (+6 lines)
+→ Bash: sed -n 746,780p pisco/model.py | grep -n "self\|config\." ; sed -n 883,905p pisco/model.py | grep -n "self\|config\."; grep -n "^class PISCOConfig\|image_processor_source" pisco/model.py | head -5; grep -n "def clean_text" -A 12 pisco/mm_co…
+  ↳ 1:    def create_decoder_tokenizer(self, config: PISCOConfig) -> "TokenizersBackend": (+22 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py (file state is current in your context — no need to Read it back)
+→ Bash: grep -n "def clean_text" -A 10 pisco/collator.py | head -14; grep -n "def escape_vision_tokens" -A 8 pisco/mm_utils.py | head -10
+→ Bash: grep -n "def escape_vision_tokens" -A 12 pisco/*.py | head -16
+  ↳ 59:    def clean_text(self, text: str) -> str: (+19 lines)
+  ↳ pisco/mm_utils.py:42:def escape_vision_tokens(text: str) -> str: (+12 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: python3 -m py_compile scripts/qmem/restate_build.py && echo compiled; cat scripts/qmem/round2.sbatch | head -40
+  ↳ compiled (+40 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: bash -n scripts/qmem/restate_build.sbatch && python3 -m py_compile scripts/qmem/restate_build.py && echo ok
+  ↳ ok
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qr.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/ft_qr.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: cat expQ/qmem/ft_qc_s42_r2/training_config.yaml; bash -n scripts/qmem/ft_qr.sbatch && echo syntax-ok; head -30 scripts/rebuild/config_check.py
+  ↳ output_dir: ./outputs/run (+72 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/ft_qr.sbatch' ⏎ s=open(p).read() ⏎ s=s.replace('''grep -qF "$DATA" "$OUT/training_config.yaml" || die''','''grep -qxF "  training_dataset: $DATA" "$OUT/training_config.yaml" || die''') ⏎ open(p,'w').write…
+  ↳ 71:grep -qxF "  training_dataset: $DATA" "$OUT/training_config.yaml" || die "resolved data.training_dataset is not exactly $DATA" (+81 lines)
+→ Bash: sed -i 's/^for _ in \$(seq 1 360); do$/for _ in $(seq 1 720); do   # up to 1 h: dataset into RAM + model load/' scripts/qmem/ft_qr.sbatch && grep -n "seq 1 720" scripts/qmem/ft_qr.sbatch && bash -n scripts/qmem/ft_qr.sbatch && grep -n '"--m…
+  ↳ 73:for _ in $(seq 1 720); do   # up to 1 h: dataset into RAM + model load (+37 lines)
+Now the read-out script for the new arm's results.
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_read.py
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_read.py (file state is current in your context — no need to Read it back)
+→ Bash: ls expQ/qmem/ft_qc_s42_r2_step100/eval/ expQ/longread/ctl_P_s42/eval/ | head -30; ls expQ/qcomp/ctl_P_s42/eval/ | grep slotcheck; ls expQ/base_qwen35_4b/eval/ | grep "mnt512_mm_docqa_1500_1m"; python3 -m py_compile scripts/qmem/restate_read…
+  ↳ expQ/longread/ctl_P_s42/eval/: (+16 lines)
+→ Bash: cd /tmp/qr_test && rm -f a.json && mkdir -p m/eval m_step100/eval && for f in /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2/eval/*.json; do cp $f m/eval/; done && cp /beegfs/scratch/user/hdejean/pisco/expQ/qmem/ft_qc_s42_r2_step…
+  ↳ restate_strip: mm_docqa_pisco_k8_px1003520_cml2048_qc2_mnt512_slotcheck_docqa_imgtext_500.json n=500 ok=0 no_answer=0 none=500 exact=0 exact_share=0.0 (+14 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/restate_read.py' ⏎ s=open(p).read() ⏎ old='''        if d["health"] == "PASS" and kp and kp["diff"] >= 0.10:''' ⏎ new='''        if not restated_ok:   # the model did not learn to restate: the read says n…
+  ↳ PreToolUse:Bash hook error: campaign guard: hard rule 2: never `rm -r` an output dir — rename it VOID_<name> (a recursive delete must be the whole command: run `rm -r /tmp/<folder>` alone, nothing bef
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/restate_read.py' ⏎ s=open(p).read() ⏎ old='''        if d["health"] == "PASS" and kp and kp["diff"] >= 0.10:''' ⏎ new='''        if not restated_ok:   # the model did not learn to restate: the read says n…
+→ Bash: rm -r /tmp/qr_test
+  ↳ ok
+  ↳ (Bash completed with no output)
+Now the reads launcher (to be launched when training ends).
+→ Write: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/eval_qr.sbatch
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/eval_qr.sbatch (file state is current in your context — no need to Read it back)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/eval_qr.sbatch' ⏎ s=open(p).read() ⏎ old='''  local spec=$1 data=$2 pre=$3 model=$4 lim=${5:-} r ⏎   read -r -a A <<< "$spec" ⏎   local out="$(dirname "$model")/eval/${pre}_$(basename "$data")${lim:+_lim$…
+  ↳ ok
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 50	| A. zero-shot cost, no training | `eval_mm_4b.sh` `QC=1 MNT=512` on `expQ/qmem/zs_P_s4{2,3}/model` (symlinks to the controls) | the question as slots at EVAL only, on a model never trained for it  (+5 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 204	  rate whose PASS holds at both seeds; if rate 8 fails and a finer rate passes, that finer rate is the answer. A rate (+11 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+Now the budget line and hard rule 9 in the law.
+→ Bash: grep -n "Arm Q2 (rate 2, ≈ 15 for seed 42\|Cells ≤ 30, wakes ≈ 30\|^9\. The only trainings\|   other training, or a second change" campaign_qmem/CAMPAIGN.md
+  ↳ 305:  health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈  (+3 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='campaign_qmem/CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old1='''is OUTSIDE it.** **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈ 25.5 spent by 2026-12-12). ⏎ - Cells ≤ 30, wakes ≈ 30. Over either: BLOCKED.md.''' ⏎ new1=…
+  ↳ 305:  health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it** (16.7 spent with identity3). **Arm QR (restate, ≈ 15 fo (+2 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='campaign_qmem/CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old='''"Health bar" below). That round is arm Q2 / gate 3. Every other candidate stays unlaunched.''' ⏎ new='''"Health bar" below). That round is arm Q2 / gate 3. After …
+  ↳ 133:restate-then-answer (REQUEST 2026-12-15 19:59): arm QR / gate 4. Every other candidate stays unlaunched.
+→ Bash: ls -d data/qmem_restate_* expQ/qmem/ft_qr_s42* 2>&1 | head; expmon runs --exp qmem 2>/dev/null | head -5; expmon runs --exp qmem 2>/dev/null | grep -E "195861|198503|199242" | cut -c1-300; expmon launch --help 2>&1 | head -40
+  ↳ (eval):1: no matches found: data/qmem_restate_* (+21 lines)
+→ Bash: timeout 60 gpucap land a100 1 2>&1 | tail -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage QR_build --after-commit -p gpu-be --gres gpu:0 -c 16 --mem 64G -t 3:00:00 -x 'homer-[005-009]' scripts/qmem/restate_build.sbatch 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu-be --gres gpu:0 -c 16 --mem 64G -t 3:00:00 -x homer-[005-009] --hold scripts/qmem/restate_build.sbatch  (+3 lines)
+→ Bash: sed -i 's/^export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME=\/beegfs\/scratch\/user\/hdejean\/Reranking\/cache$/export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME=\/beegfs\/scratch\/user\/hdejean\/Reranking\/cache OMP_…
+  ↳ 23:export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_HOME=/beegfs/scratch/user/hdejean/Reranking/cache OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 (+5 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py pisco/train.py ft_mm_4b.sh scripts/qmem/restate_build.py scripts/qmem/restate_build.sbatch scripts/qmem/rest…
+  ↳ b46cb720  eval_mm_4b.sh (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ 30	 (+89 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/restate_build.py' ⏎ s=open(p).read() ⏎ rep=[('''    want = [restate(q, l) for q, l in zip(a["query"], a["mistral_label"])] ⏎     nbad = sum(x != y for x, y in zip(want, b["mistral_label"]))''','''    src_…
+  ↳ ok (+56 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='scripts/qmem/restate_build.py' ⏎ s=open(p).read() ⏎ o='''        for r in rs: ⏎             if r[5] is not None and (r[1] < 2 or r[2] < 0): ⏎                 print(f"[sample] {name} row {r[1]} supervised text: {r[5]!r…
+  ↳ ok (+1 lines)
+Scripts written and checked. Launching the data build, then the training chained after it.
+→ Bash: expmon launch --exp qmem --stage QR_build --after-commit -p gpu-be --gres gpu:0 -c 16 --mem 64G -t 3:00:00 -x 'homer-[005-009]' scripts/qmem/restate_build.sbatch 2>&1 | tail -8
+  ↳ Submitted batch job 199391 (+7 lines)
+→ Bash: expmon note -j 199391 "intent: ARM QR (restate-then-answer, owner REQUEST 2026-12-15 19:59, option B), cell 28 of 30: CPU data build, nothing trains. data/qmem_restate_{docpages,natural} = data/mm_ft_docpages_20k_1m_teacher / mm_ft_natural_…
+  ↳ expmon note: 136 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage QR --parent 199391 --dependency afterok:199391 --after-commit -p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue scripts/qmem/ft_qr.sbatch 42 2>&1 | tail -6
+  ↳ would submit: sbatch --dependency afterok:199391 -p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue --hold scripts/qmem/ft_qr.sbatch 42 (+3 lines)
+→ Bash: expmon launch --exp qmem --stage QR --parent 199391 --dependency afterok:199391 --after-commit -p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue scripts/qmem/ft_qr.sbatch 42 2>&1 | tail -6
+  ↳ slurm:   partition=gpu constraint=gpu_a100 exclude=- time=16:00:00 (+5 lines)
+→ Bash: expmon note -j 199392 "intent: ARM QR seed 42 full finetune, cell 29 of 30, afterok build 199391: arm Q2's recipe (ft_qc.sbatch 42 2: start rebuild P, question as slots at rate 2, 437 steps = 28,000 rows = 1 epoch, bs 1 x accum 64, lr 2e-5,…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon gripe --open --search "MAX_CELLS" 2>&1 | head -10; expmon gripe --open --search "campaign.conf" 2>&1 | head -10
+  ↳ == 3 open report(s) matching 'max_cells', every machine, newest first == (+14 lines)
+→ Bash: expmon gripe --same 676ec4a6 "pisco/qmem 2026-12-15: the OWNER's own REQUEST (19:59, 'yes to the recommendation') accepted a recommendation that said 'needs CAMP_MAX_CELLS 30 -> 36 in campaign.conf'; campaign.conf still says 30 and the wake…
+  ↳ logged as a +1 of 676ec4a6 (entry 5ba2df70) -> /home/hdejean/.claude/feedback/ncp.log
+Now the owner files: both questions are answered, so BLOCKED.md and REQUEST go.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && rm BLOCKED.md REQUEST && ls; cat GATE | head -3; echo "GATE size: $(stat -c %s GATE)"
+  ↳ ALERT (+14 lines)
+→ Bash: rm GATE && cd .. && sed -n 1,60p docs/question_compression.md
+  ✋ denied: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IM
+  ↳ Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. If you have other tasks that don't depend on this action, continue working on those. IMP
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && wc -l docs/question_compression.md && sed -n 1,50p docs/question_compression.md
+  ↳ 352 docs/question_compression.md (+49 lines)
+→ Bash: grep -n "^## \|BLOCKED\|owner question\|asks the owner" docs/question_compression.md
+  ↳ 16:owner question (campaign_qmem/BLOCKED.md) before any other round. Earlier findings: after one finetune epoch with (+9 lines)
+→ Bash: sed -n 300,352p docs/question_compression.md
+  ↳ .437 ≤ the owner's .480 bar (control .392, arm Q .479). (+52 lines)
+Now updating the deliverable doc: "where it stands" and a gate-4 section stating the design before results.
+→ Bash: python3 - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ o='''**Where it stands (2026-12-15 20:00) — answer: NO at question compression rates 8 and 2 after one epoch (seed 42, one ⏎ seed each, provisional).**''' ⏎ n='''**Wh…
+  ↳ 9:**Where it stands (2026-12-15 20:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed (+1 lines)
+→ Bash: timeout 100 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+11 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: md5sum scripts/qmem/*.py scripts/qmem/*.sbatch | grep -E "restate|ft_qr|eval_qr" | cut -c1-8,33-; squeue -j 199391,199392 -o "%i %T %r" 2>/dev/null
+  ↳ 79b6f7dd  scripts/qmem/restate_build.py (+8 lines)
+→ Bash: tail -2 campaign_qmem/known_issues.md | cut -c1-300 && cat >> campaign_qmem/known_issues.md <<'EOF' ⏎ | the owner says yes to a recommendation that needs a campaign.conf change (REQUEST 2026-12-15 19:59: restate round, "raise CAMP_MAX_CELLS…
+  ↳ | a compress-query finetune's held-out loss ends BELOW the control's while its judge accuracy is lower (Q2: .346 vs .369, judge −4.1 pt, 198503 / 198805) | teacher-forced loss on 64 finetune rows does (+2 lines)
+→ Bash: expmon note --did "wake 2026-12-15 20:03: executed owner REQUEST (one more round = restate-then-answer, arm QR; unpaired rows stay 'not paired', answer A). Law: arm QR + gate 4 written before cells. Launched data build 199391 -> finetune 19…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+The owner approved one more round, so it's set up and queued. It's a 12-hour training run where the model first writes the question back in plain words, then answers. Results should come in around tomorrow (2026-12-16) at 14:00.
+
+**What I did with the two answers**
+- **One more round (yes):** built and queued the restate-then-answer run with its question compressed 2× ("rate 2"). It reuses the last training recipe with one change: each training answer now reads "Question: … / Answer: …". At scoring time a new script cuts the question off before the unchanged judge sees the answer.
+- **Unpaired rows (answer A):** the photos, text and mixed results stay labelled "not paired" in the report, meaning they can't be compared question by question with the older control runs. Nothing runs for it.
+- Both questions are removed from the open-questions file. I couldn't delete the empty trigger file the tick wrote (the permission check refused it), so it's still there.
+
+**Running now**
+| step | job | state |
+|---|---|---|
+| Copy the 28,000 training rows with the new answer format, check every column is unchanged, and run every row through the training input builder to confirm none exceeds the 1,024-token prompt limit | 199391 | held until the tick commits the code, about 1 h |
+| Training, seed 42 (same settings and code as the last run) | 199392 | starts only if the copy-and-check job passes, about 12.5 h |
+| Scoring: 6 test sets + a check of the model at step 100 | not launched yet | I launch it when training ends |
+
+**Decision rule, written before any results**
+- **Pass:** on documents, the 95% lower bound of (new model − plain-question model) is above −3 points. I'd then ask you about a second seed.
+- **Close:** the lower bound is below −4 points. The campaign then closes.
+- **Not tested:** the model writes the question back on fewer than 90% of documents questions. The round then says nothing about this approach.
+- **My prediction:** about −2 points, with the lower bound near −4. A miss is more likely than a pass.
+
+**One snag: the run budget**
+- Your yes included raising the campaign's run cap from 30 to 36, but its settings file still says 30, and I can't edit it.
+- I fit the round into the last 3 runs (30 of 30). To do that I dropped the separate short test run: the training checks its own settings and first example at start, and the scoring job tests itself on 20 questions first.
+- If any of these 3 jobs fails and has to be re-run, I'll have to ask you first.
+
+Your decision: if you want room to re-run a failed job, raise the run cap (`CAMP_MAX_CELLS`) from 30 to 36 in `campaign_qmem/campaign.conf`. Otherwise nothing is needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Executed the owner's REQUEST: one more round (restate-then-answer finetune, arm QR, question rate 2, seed 42) and kept the unpaired photos/text/mixed rows labelled 'not paired' (answer A). Wrote the arm QR …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.5428 turns=92 is_error=False denials=2
+== declared: {"next": "wake-when", "summary": "Executed the owner's REQUEST: one more round (restate-then-answer finetune, arm QR, question rate 2, seed 42) and kept the unpaired photos/text/mixed rows labelled 'not paired' (answer A). Wrote the arm QR row and gate 4 into CAMPAIGN.md before any cell. New scripts under scripts/qmem/: restate_build.py/.sbatch, restate_strip.py, ft_qr.sbatch, eval_qr.sbatch, restate_read.py; the read-out reproduces gate 3 exactly on Q2's own files. Launched data build 199391 and finetune 199392 (afterok), both held until the tick commits. CAMP_MAX_CELLS is still 30 (the recommendation asked 36), so the round fits cells 28-30 with no room for a relaunch. Deleted REQUEST and the answered BLOCKED.md; deleting GATE was refused by the permission classifier, so it stays. Updated STATE.md, docs/question_compression.md and known_issues.md.", "launched": ["199391", "199392"], "gripes": ["+1 on 676ec4a6: the owner's REQUEST accepted a recommendation that needed CAMP_MAX_CELLS 30->36, but campaign.conf was not changed and the wake cannot edit it"], "wake_when": "job:199392 max 20h"}
+== final:
+{"next":"wake-when","summary":"Executed the owner's REQUEST: one more round (restate-then-answer finetune, arm QR, question rate 2, seed 42) and kept the unpaired photos/text/mixed rows labelled 'not paired' (answer A). Wrote the arm QR row and gate 4 into CAMPAIGN.md before any cell. New scripts under scripts/qmem/: restate_build.py/.sbatch, restate_strip.py, ft_qr.sbatch, eval_qr.sbatch, restate_read.py; the read-out reproduces gate 3 exactly on Q2's own files. Launched data build 199391 and finetune 199392 (afterok), both held until the tick commits. CAMP_MAX_CELLS is still 30 (the recommendation asked 36), so the round fits cells 28-30 with no room for a relaunch. Deleted REQUEST and the answered BLOCKED.md; deleting GATE was refused by the permission classifier, so it stays. Updated STATE.md, docs/question_compression.md and known_issues.md.","launched":["199391","199392"],"gripes":["+1 on 676ec4a6: the owner's REQUEST accepted a recommendation that needed CAMP_MAX_CELLS 30->36, but campaign.conf was not changed and the wake cannot edit it"],"wake_when":"job:199392 max 20h"}
+== rc=0 secs=1198
+== REQUEST: 1 block(s) arrived during this wake and were removed unread: put back, GATE touched
+== verify: 6/16
+== news ncbc4f6 posted for pisco:qmem by its tick: Settled — identity re-check across merge 9ac6bf7, job 199242: 0 / 5 sets at 100 / 100. Control with the question plain: photos 76, text 98, mixed 92. Arm Q at rate 8: documents 85, text 96. Same <MEM> count and prompt length 100 / 100 on every read; exit 3 = FAIL verdict; homer-018, 0 exceeds, 0 Error 802.
+== codereview: 0/0

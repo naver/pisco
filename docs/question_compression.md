@@ -6,14 +6,16 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-15 20:00) — answer: NO at question compression rates 8 and 2 after one epoch (seed 42, one
-seed each, provisional).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
+**Where it stands (2026-12-15 20:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed
+42, one seed each, provisional). One more round runs: restate-then-answer (gate 4 below, results ≈ 2026-12-16 14:00).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
 finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control, under the
 no-loss bar (lower bound above −3). Beside it, not paired across the code update of 2026-12-11 (identity re-check, job
 199242, below): rate 2 − rate 8 +2.5 pt [+0.3, +4.8] on documents, and the photos / text / mixed rows. By the law (lower bound under −4) the
 rate-2 arm is closed on seed 42 alone; seed 43 is not trained. The rate-2 model reached its score by 0.23 epoch and
-stayed there (+0.8 pt over the rest of the epoch), so more of the same training does not close the gap. Next: one
-owner question (campaign_qmem/BLOCKED.md) before any other round. Earlier findings: after one finetune epoch with
+stayed there (+0.8 pt over the rest of the epoch), so more of the same training does not close the gap. The owner
+chose one more round (2026-12-15): the same rate-2 finetune where the model first writes the question back in plain
+words, then answers (gate 4). The rows "not paired" across the code update stay reported that way (owner, 2026-12-15).
+Earlier findings: after one finetune epoch with
 the question as slots (8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI
 −9.0 to −4.5) against the same recipe with the question in plain text, and loses on every guard too (photos −5.3,
 text −6.7, mixed −4.2). The bar was "no loss": the CI's lower bound above −3 pt. By the law, a lower bound under −4 pt
@@ -340,6 +342,35 @@ on documents instead of 6.7 (the paired rate-2 − rate-8 row is not licensed ac
 there within a quarter epoch, then stops improving. Photos and text lose about as much (not paired); the plain path of
 the same model is intact on documents (−0.5). The rate knob alone does not
 reach "no loss" at one epoch.
+
+## Gate 4 — restate-then-answer at compression rate 2, seed 42 (RUNNING: jobs 199391 data build → 199392 finetune → reads)
+
+**Why (owner's choice, 2026-12-15).** Round 2 showed the slots still hold the question: the plain-question control,
+given the question rebuilt as text from the start model's rate-8 slots, lost only 0.5 pt [−1.1, +0.1] on documents
+(87% of questions came back word for word). The finetuned question-slot models lose more (−6.7 at rate 8, −4.1 at
+rate 2), so the loss is in how the decoder uses the slots while answering. A model trained to write the question back
+first gets a plain copy of it in its own output, then answers from that copy.
+
+**The one change vs gate 3.** The training target becomes `Question: <the question>\nAnswer: <the original answer>`
+instead of `<the original answer>`: same 28,000 rows in the same order, every other column byte-identical
+(`data/qmem_restate_{docpages,natural}`, `scripts/qmem/restate_build.py`). Question at compression rate 2, documents at
+rate 8, seed 42, start model, learning rate, batch, pixel budget and code: all as gate 3. At eval the restatement is cut
+off (`scripts/qmem/restate_strip.py`) before the unchanged judge, which sees only the original question and the answer.
+
+**Bar, written before the cells.** Documents restate − control (question plain), n 1,500 paired: 95% lower bound above
+−3 pt → PASS on seed 42 (then an owner question: seed 43 and a fresh control read for the guards); between −4 and −3 →
+promising (one owner question); below −4 → closed, and the campaign closes. First, the model must restate on ≥ 90% of
+documents questions, else the round tests nothing. Photos / text / mixed are reported "not paired". Beside: restate −
+rate 2 without restating (same code: the cleanest view of the one change), the word-for-word restatement share, the
+step-100 preview, the question-plain reads.
+
+**Prediction, written before the cells:** restating is learned (≥ 95% of rows, ≥ 85% word for word); documents ≈ −2 pt
+vs the control with the lower bound near −4, so a miss of the −3 bar is more likely than a pass; ≈ +2 pt vs rate 2
+without restating.
+
+| read | n pairs | restated ↑ / word for word ↑ | restate judge accuracy ↑ | control judge accuracy ↑ | difference (95% CI) | vs rate 2 without restating (95% CI) | compression rate (question / documents) | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| documents | 1,500 | — | — | .650 | — | — | 2 / 8 | — | running |
 
 ## The rate
 

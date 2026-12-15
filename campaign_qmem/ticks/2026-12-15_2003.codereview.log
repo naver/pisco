@@ -1,0 +1,42 @@
+== code review 2026-12-15_2003  model=claude-sonnet-5-5  files=6 (the wake's own: 6)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+== session f17d4d78-af09-47a9-a13e-574632122020  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qmem -- 2026-12-15_2003 (+726 lines)
+→ Grep: {"pattern": "rescore|\\.gen|JUDGE|query_id|\"query\"", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 14:# in place afterwards unless JUDGE=0. (+5 lines)
+→ Grep: {"pattern": "rescore|restate|\"summary\"|\"query\"|query_id|data_path", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content"}
+  ↳ 12:      --data_path eval_data/mm_docqa_500 --output_path expQ/<run>/eval/mm_docqa_pisco.json [--limit 50] (+26 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 638	        ap.error("--query_compr_rate is only read with --compress_query") (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 1	#!/bin/bash (+94 lines)
+→ Grep: {"pattern": "mems_used|judge_unparseable|compress_query|query_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/scripts", "glob": "{eval_mm_docqa,judge_mm_docqa}.py", "output_mode": "content"}
+  ↳ scripts/judge_mm_docqa.py:118:        data["summary"]["judge_unparseable"] = weird (+14 lines)
+→ Grep: {"pattern": "\"ALL|ALL ", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py", "output_mode": "content", "-C": 6}
+  ↳ 87-            elif x is None or y is None: (+17 lines)
+→ Grep: {"pattern": "---- labels", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "*.py", "output_mode": "content", "-C": 4}
+  ↳ pisco/collator_utils.py-32-            batch["decoder_input_ids"][:n_to_print, :], skip_special_tokens=True (+8 lines)
+→ Grep: {"pattern": "FT_DATA|FT_OUT|training_dataset|\\$1|\\$2|\\$3|\\$4|shift", "path": "/beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh", "output_mode": "content"}
+  ↳ 25:shift $(( $# < 4 ? $# : 4 )); EXTRA=("$@")   # further args = Hydra overrides, one per argument (an array: an override with spaces stays whole; code review 2026-12-11) (+3 lines)
+Checking how the label line is printed, since the training script's label check depends on it.
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/collator_utils.py
+  ↳ 15	    """ (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/ft_mm_4b.sh
+  ↳ 20	 (+21 lines)
+→ Grep: {"pattern": "\"_column_names\"|\"column_names\"|mistral_label", "path": "/beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher/train", "glob": "{dataset_info.json,state.json}", "output_mode": "content", "-o": true}
+→ Glob: {"pattern": "data/qmem_restate_*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ data/mm_ft_docpages_20k_1m_teacher/train/dataset_info.json:48:mistral_label (+1 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher/train/state.json
+  ↳ 1	{ (+88 lines)
+→ Grep: {"pattern": "^    \"[a-z_]+\": \\{|^    \"[a-z_]+\": \\[", "path": "/beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher/train/dataset_info.json", "output_mode": "content"}
+  ↳ 5:    "docs": { (+8 lines)
+→ Grep: {"pattern": "^    \"[a-z_]+\": [\\{\\[]", "path": "/beegfs/scratch/user/hdejean/pisco/data/mm_ft_natural_8k_teacher/train/dataset_info.json", "output_mode": "content"}
+  ↳ 5:    "docs": { (+8 lines)
+→ StructuredOutput: {"summary": "The change adds arm QR (restate-then-answer) scripts: a data builder that rewrites only the label column, a finetune launcher, an eval launcher that strips the restated question before the judge, and a read-out script. I traced…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.3789 turns=18 is_error=False denials=0
+== declared: {"summary": "The change adds arm QR (restate-then-answer) scripts: a data builder that rewrites only the label column, a finetune launcher, an eval launcher that strips the restated question before the judge, and a read-out script. I traced them against eval_mm_4b.sh, eval_mm_docqa.py, paired_judge.py, ft_mm_4b.sh and the source datasets, and found nothing that would crash a run or corrupt a number; I did not run any of it.", "findings": []}
+== final:
+{"summary":"The change adds arm QR (restate-then-answer) scripts: a data builder that rewrites only the label column, a finetune launcher, an eval launcher that strips the restated question before the judge, and a read-out script. I traced them against eval_mm_4b.sh, eval_mm_docqa.py, paired_judge.py, ft_mm_4b.sh and the source datasets, and found nothing that would crash a run or corrupt a number; I did not run any of it.","findings":[]}
+== rc=0
