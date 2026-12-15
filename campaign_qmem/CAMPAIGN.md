@@ -316,10 +316,12 @@ redirect, not to finish.
   arm Q evals 2 per seed = 4 · control, uncompressed and mixed-control reads 0 (read from longread / qcomp) ·
   health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it** (16.7 spent with identity3). **Arm QR (restate, ≈ 16 for seed 42, incl. the
   fresh control read ≈ 0.9 the owner added, REQUEST 20:10) is OUTSIDE it too** (owner REQUEST 2026-12-15 19:59). **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈ 25.5 spent by 2026-12-12).
-- Cells ≤ 30, wakes ≈ 30. Over either: BLOCKED.md. Arm QR takes the last 3 cells (build, finetune, reads: 27 → 30):
-  the owner's yes of 2026-12-15 covered a recommendation that asked to raise CAMP_MAX_CELLS to 36, but campaign.conf
-  still says 30 and only the owner edits it, so QR is cut to fit 30 (no separate smoke cell; the reads launcher smokes
-  itself on 20 rows first). Any relaunch of a QR cell, or any further cell, is a BLOCKED.md question first.
+- Cells ≤ 32 (owner, for the QR check relaunch: REQUEST 2026-12-15 22:28, answer A, "restart the question-as-slots
+  training round"), wakes ≈ 30. Over either: BLOCKED.md. campaign.conf still says 30 (only the owner edits it; the
+  brief's "N of 30" is display only). Arm QR's cells: build 199391 (failed on its own check, 28), finetune 199392
+  (voided, never started, 29), check relaunch 199516 (30), finetune 199517 (31), reads (32, one job; the reads
+  launcher smokes itself on 20 rows first). Any further relaunch of a QR cell, or any further cell, is a BLOCKED.md
+  question first.
 - **Owner checkpoint:** before the FIRST full finetune (arm Q seed 42 — 22 of the 40 GPU-h and the step that
   cannot be undone cheaply): the wake writes BLOCKED.md with G0's numbers, probe R's rate ranking and arm A's zero-shot
   table, sets NEXT `waiting-owner`, and continues only on a REQUEST. Once seed 42 is released, **seed 43 and every

@@ -1,0 +1,96 @@
+== campaign qmem wake 2026-12-15_2232  reasons=gate,request  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797341522 live=199392:PENDING running=0 pending=1 problems=1 problems_other=0 new=0 gpuh24=11.1 idle_h=1.4 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=5322 sig=8d541275 same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 2fca19ce-9c30-494f-83fa-11d6653a8afd  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+19 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/2fca19ce-9c30-494f-83fa-11d6653a8afd/tool-results/bj2wpaqfh.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-15_2232   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+153 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qmem/CAMPAIGN.md; echo ======; cat campaign_qmem/STATE.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/2fca19ce-9c30-494f-83fa-11d6653a8afd/tool-results/bzycsjxv6.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+414 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/2fca19ce-9c30-494f-83fa-11d6653a8afd/tool-results/bzycsjxv6.txt
+  ↳ 415	[−9.0, −4.5] on documents, and text lost the same −6.7 (not "most"); photos −5.3, mixed −4.2. Probe R: provisional, not (+146 lines)
+Executing the owner's request to restart the restate-then-answer training round: cancel the stuck finetune, re-run the data check, chain the finetune on it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la campaign_qmem/; echo ---GATE; cat campaign_qmem/GATE; echo ---REQ; cat campaign_qmem/REQUEST; echo ---; cat .expmon/campaign/qmem/VERIFY.md 2>/dev/null | head -40; grep -n CAMP_MAX_CELLS campaig…
+  ↳ total 164 (+25 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat campaign_qmem/VERIFY.md | head -30; echo ----CR; cat campaign_qmem/CODEREVIEW.md; echo ---; cat campaign_qmem/ALERT; echo; cat scripts/qmem/restate_build.sbatch; echo ---; md5sum scripts/qmem/resta…
+  ↳ # VERIFY — campaign qmem — 2026-12-15_2132   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) (+76 lines)
+Step 1 of the owner's request: cancel the stuck finetune and void it.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note -j 199392 "intent: owner REQUEST 2026-12-15 22:28 (answer A, 'restart the question-as-slots training round'): kill this never-started finetune (parent build 199391 failed, afterok can never…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 199392 void "never started: its parent build 199391 failed (afterok can never be met)"; echo rc=$?; expmon verdict --help 2>&1 | head -5
+  ↳ verdict recorded: 199392 -> void   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+6 lines)
+Step 2: the data check (CPU), dry-run first.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -d data/qmem_restate_* ; expmon launch --exp qmem --stage QR_build --after-commit -p gpu-be --gres gpu:0 -c 16 --mem 50G -t 0:30:00 -x 'homer-[005-009]' --dry-run scripts/qmem/restate_build.sbatch 2…
+  ↳ data/qmem_restate_docpages (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp qmem --stage QR_build --after-commit -p gpu-be --gres gpu:0 -c 16 --mem 50G -t 0:30:00 -x 'homer-[005-009]' scripts/qmem/restate_build.sbatch 2>&1 | tail -15
+  ↳ Submitted batch job 199516 (+7 lines)
+Step 3: the finetune chained on the check. Checking GPU capacity first.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 60 gpucap land a100 1 2>&1 | tail -15; head -40 scripts/qmem/ft_qr.sbatch | grep -n "SBATCH" 
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la expQ/qmem/ | grep -i qr; expmon launch --exp qmem --stage QR --parent 199516 --dependency afterok:199516 --after-commit -p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue --dry…
+  ↳ drwxr-xr-x   2 hdejean hdejean       1 Dec 15 20:39 ctl_qr_P_s42 (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp qmem --stage QR --parent 199516 --dependency afterok:199516 --after-commit -p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue scripts/qmem/ft_qr.sbatch 42 2>&1 | t…
+  ↳ Submitted batch job 199517 (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py pisco/train.py ft_mm_4b.sh scripts/qmem/ft_qr.sbatch scripts/qmem/res…
+  ↳ b46cb720  eval_mm_4b.sh (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; git log --oneline -3 -- scripts/qmem/ft_qr.sbatch; expmon note -j 199516 "intent: arm QR data CHECK relaunch (cell 30 of 32, owner REQUEST 2026-12-15 22:28 answer A). Reuses data/qmem_restate_{docpages…
+  ↳ 6792047 campaign qmem: wake 2026-12-15_2003 (rc=0, gate,request) (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "step100\|snapshot\|checkpoint-100\|time\|s_per_step" scripts/qmem/ft_qr.sbatch | head -20
+  ↳ 7:#SBATCH --time=1-00:00:00 (+11 lines)
+Both jobs are submitted (check, then finetune chained on it). Now updating the campaign law's job cap to 32, as the owner allowed.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n "30\b" campaign_qmem/CAMPAIGN.md | grep -i "cell" | head; cat campaign_qmem/known_issues.md | head -5; grep -n "multiple of 64\|afterok child\|DependencyNeverSatisfied" campaign_qmem/known_issu…
+  ↳ 321:  brief's "N of 30" is display only). Arm QR's cells: build 199391 (failed on its own check, 28), finetune 199392 (+11 lines)
+The known-issues row already covers this failure. Now updating the results doc's status line.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "paused\|waits on the owner\|owner question" docs/question_compression.md | head
+  ↳ 10:42, one seed each, provisional). One more round is approved: restate-then-answer (gate 4 below). It is PAUSED: its data (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 8,14p docs/question_compression.md; sed -n 345,352p docs/question_compression.md
+  ↳ **Where it stands (2026-12-15 22:00) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ old1="""**Where it stands (2026-12-15 22:00) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed ⏎ …
+  ↳ 10:42, one seed each, provisional). One more round is approved: restate-then-answer (gate 4 below). It RESTARTED on the (+1 lines)
+Now clearing the answered question and the request file, then rewriting the state file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; rm campaign_qmem/BLOCKED.md campaign_qmem/REQUEST; echo rc=$?; expmon campaign report --section leaves 2>&1 | head -40
+  ↳ rc=0 (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 - <<'EOF' ⏎ p='campaign_qmem/STATE.md' ⏎ s=open(p).read() ⏎ # keep the Settled block verbatim from the previous state ⏎ a=s.index('**Settled**'); b=s.index('**Open, waiting on the owner**') ⏎ s…
+  ↳ 101 campaign_qmem/STATE.md (+20 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note --did "qmem wake 2026-12-15 22:32: owner REQUEST 22:28 (answer A) executed: 199392 killed + void; arm QR data check relaunched (199516, CPU) and finetune seed 42 chained afterok (199517); l…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --same 676ec4a6 "pisco/qmem 2026-12-15 22:28: owner answer A via campaign resolve raised the cell cap 30 -> 32; the wake can only rewrite the law, campaign.conf stays CAMP_MAX_CELLS=30, so…
+  ↳ logged as a +1 of 676ec4a6 (entry f423aff6) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; printf 'wake-when job:199517 max 20h\nfull\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT; ls campaign_qmem/
+  ↳ wake-when job:199517 max 20h (+15 lines)
+The owner's request is done: the restate-then-answer training round is restarted and needs nothing from you until its results arrive, about a day from now. In this round the model learns to write the question back before it answers.
+
+**Done this wake**
+- **Stuck job cancelled.** The training job was waiting on a data build that had failed, so it could never start. I cancelled it and marked it "void" (it measured nothing).
+- **Data check relaunched** (job 199516, CPU only, about 10 minutes). It re-runs every one of the 28,000 training rows through the training code. It checks that each prompt fits in 1,024 tokens and that each answer starts with the restated question. The one-line fix to the check, made last wake, is already committed.
+- **Training chained on it** (job 199517, one A100, about 12–13 hours). It starts only if the check passes. The recipe is the same as the cancelled job, and the training code is identical (same file checksums) to the previous question-as-slots round at question rate 2.
+- **Campaign rules updated.** The job cap is now 32 instead of 30, as you allowed. The extra jobs add no GPU-hours. The campaign config file still says 30, and the wake cannot edit it, so the status page will show "31 of 30". I added this to an existing expmon bug report.
+- **Cleanup.** The answered question and the request file are removed. `STATE.md` and `docs/question_compression.md` now say the round has restarted.
+
+**Running now**
+- Both jobs are held until the tick commits this wake, then the tick releases them.
+
+**Next**
+- The next wake comes when training ends (at most 20 hours).
+- It checks the run is healthy: one full pass over the data (437 steps), no NaN losses, and a final training loss of at most 0.480.
+- Then it launches the evaluation job (job 32 of 32), which also reads the control model fresh.
+- The decision rule: compare judge accuracy on documents, question as slots minus plain question. The 95% lower bound must stay above −3 points.
+- If the data check fails, that failure wakes the campaign at once.
+
+A stale verifier alert from 19:02 is still on the board. The latest verifier pass found no unsupported claims, so you can clear it when convenient.
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Owner REQUEST 2026-12-15 22:28 (answer A) executed exactly: stuck finetune 199392 killed + verdict void; arm QR data check relaunched (199516, CPU, -t 0:30:00, --mem 50G) and the seed-42 restate-then-answer…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.6623 turns=29 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Owner REQUEST 2026-12-15 22:28 (answer A) executed exactly: stuck finetune 199392 killed + verdict void; arm QR data check relaunched (199516, CPU, -t 0:30:00, --mem 50G) and the seed-42 restate-then-answer finetune chained afterok (199517, 1 A100, -t 16:00:00, recipe unchanged, md5s = Q2's); law cell cap 30 -> 32; BLOCKED.md and REQUEST deleted; STATE.md and docs/question_compression.md updated. Next wake when the finetune leaves the queue (max 20h) to check health and launch the reads job (cell 32).", "launched": ["199516", "199517"], "verdicts": [{"jobid": "199392", "verdict": "void", "note": "never started: its parent build 199391 failed (afterok can never be met)"}], "gripes": ["+1 of 676ec4a6: owner resolve raised the cell cap 30 -> 32 but campaign.conf CAMP_MAX_CELLS stays 30; brief will print 31 of 30"], "wake_when": "job:199517 max 20h"}
+== final:
+{"next":"wake-when","summary":"Owner REQUEST 2026-12-15 22:28 (answer A) executed exactly: stuck finetune 199392 killed + verdict void; arm QR data check relaunched (199516, CPU, -t 0:30:00, --mem 50G) and the seed-42 restate-then-answer finetune chained afterok (199517, 1 A100, -t 16:00:00, recipe unchanged, md5s = Q2's); law cell cap 30 -> 32; BLOCKED.md and REQUEST deleted; STATE.md and docs/question_compression.md updated. Next wake when the finetune leaves the queue (max 20h) to check health and launch the reads job (cell 32).","launched":["199516","199517"],"verdicts":[{"jobid":"199392","verdict":"void","note":"never started: its parent build 199391 failed (afterok can never be met)"}],"gripes":["+1 of 676ec4a6: owner resolve raised the cell cap 30 -> 32 but campaign.conf CAMP_MAX_CELLS stays 30; brief will print 31 of 30"],"wake_when":"job:199517 max 20h"}
+== rc=0 secs=283
+== verify: 6/15
+== codereview: none

@@ -1,7 +1,7 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-15 21:32 (the twenty-eighth; woken by a failure: the arm-QR data build, job 199391).
-Previous: 2026-12-15 20:32 (owner REQUEST 20:10 executed: the fresh control read joined arm QR's reads job).
+Last wake: 2026-12-15 22:32 (the twenty-ninth; woken by the owner's REQUEST 22:28 + GATE).
+Previous: 2026-12-15 21:32 (the arm-QR data build 199391 failed on a bug of its own check; fixed; owner asked).
 Question: can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed
 without it) at no loss of judge accuracy, and at what question compression rate?
 
@@ -9,10 +9,10 @@ without it) at no loss of judge accuracy, and at what question compression rate?
 **provisional: NO at question compression rates 8 and 2 after one finetune epoch (seed 42 each).** Rate 2 (median 8
 question slots on documents): documents .609 vs control .650 = −4.1 pt [−6.4, −2.1], n 1,500 paired, job 198805 →
 arm Q2 CLOSED on seed 42 (law: lower bound below −4), seed 43 not trained.
-**The owner's last round (REQUEST 2026-12-15 19:59, option B), arm QR = restate-then-answer at question rate 2, is
-PAUSED on an owner question.** Its data build (job 199391) wrote both training sets correctly (copy check PASS), but
-its row-by-row check crashed on every row on a bug of the check itself (fixed, one line). The chained finetune (199392)
-can never start. Restarting needs 2 jobs over the law's cap of 30 → BLOCKED.md (0 extra GPU-hours).
+**The owner's last round, arm QR = restate-then-answer at question rate 2 (seed 42), RESTARTED this wake** on the
+owner's answer A (REQUEST 2026-12-15 22:28, "restart the question-as-slots training round"; job cap 30 → 32, 0 extra
+GPU-hours): the data check re-runs (job 199516, CPU), the finetune (job 199517, ≈ 12 h on one A100) is chained on it
+`afterok`. Both are held until the tick commits this wake, then released by the tick.
 
 **Settled**
 - Identity re-check across merge 9ac6bf7 — job 199242, closed: 0 / 5 sets at 100 / 100 identical predictions. Control
@@ -52,15 +52,18 @@ can never start. Restarting needs 2 jobs over the law's cap of 30 → BLOCKED.md
 - G0 PASS (195934), arm A rate 8 (196054 / 196055: documents −19.5 / −20.7), probe R (196095, provisional, health
   missed on photos), unit tests 67 / 67 (195861), identity across 251acd8 (195935, documents 100 / 100).
 
-**Open, waiting on the owner**
-- Arm QR (restate-then-answer, question rate 2, seed 42): data written and copy-checked; row check to re-run (CPU,
-  ≈ 10 min) → finetune (≈ 12.5 h) → reads (one job, includes the fresh control read). Waits on BLOCKED.md.
+**Open, and running**
+- Arm QR data check — job 199516 (cell 30 of 32), PENDING/held: re-checks `data/qmem_restate_{docpages,natural}`
+  (copy check + every one of the 28,000 rows through the finetune's own collator: prompt ≤ 1,024, label restated).
+- Arm QR finetune seed 42 — job 199517 (cell 31 of 32), PENDING/held, `afterok:199516`: 0 of 28,000 rows.
 
 ## Owned jobs (jobid | arm | state | rows | eta | note)
 | job | arm | state | rows | eta | note |
 |---|---|---|---|---|---|
-| 199391 | QR data build (cell 28) | FAILED exit 3, 8:19 on homer-019, MaxRSS 32.8 GB; verdict closed "health" | copy 28,000 / 28,000 PASS; row check 0 / 28,000 measured | — | every row raised `ValueError: … truncation length (100000) is not a multiple of pad_to_multiple_of (64)`: the check's own collator limit. Data kept: `data/qmem_restate_docpages` 11G, `_natural` 538M |
-| 199392 | QR finetune s42 (cell 29) | PENDING `DependencyNeverSatisfied` (parent 199391 failed) | 0 of 28,000 | never, as is | left in place: killing and relaunching it is step 1 of the BLOCKED.md recommendation (the law's pre-authorised table has no "kill a stuck child" row) |
+| 199516 | QR data check relaunch (cell 30) | PENDING, held until the tick commits | 28,000 rows to check | ≈ 10 min after release (8:19 measured in 199391) | `-p gpu-be --gres gpu:0 -c 16 --mem 50G -t 0:30:00 -x homer-[005-009]`; restate_build.py f3403f14 (limit 131072); exit 0 releases 199517 |
+| 199517 | QR finetune s42 (cell 31) | PENDING, held + `afterok:199516` | 0 of 28,000 (1 epoch = 437 steps of 64 rows) | ≈ 12-13 h after start (Q2 measured 99.6 s/step) | recipe of the voided 199392 unchanged: `scripts/qmem/ft_qr.sbatch 42` e048c7aa, `-p gpu -C gpu_a100 --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue`; the launcher copies the step-100 snapshot itself |
+| 199391 | QR data build (cell 28) | FAILED exit 3, verdict closed "health" | copy 28,000 / 28,000 PASS; row check measured nothing | — | data kept and reused by 199516 |
+| 199392 | QR finetune s42 (cell 29) | cancelled this wake (`expmon kill`), verdict void | 0 | — | never started: parent 199391 failed (afterok could never be met) |
 
 ## Adopted jobs
 (none — 199247 / 199248 are campaign firstshot's finetunes, 199323-199325 campaign lowrate's evals, 195708 the
@@ -70,27 +73,29 @@ daemon, 198427 project Reranking; never touched)
 | arm | status | next |
 |---|---|---|
 | U, G0, identity ×3, A, R, gate 1, step-100 previews ×2, Q (rate 8), Round 2, Q2 (rate 2), A2 | closed | — |
-| QR (restate, gate 4) | paused: owner question | on the owner's REQUEST: execute BLOCKED.md's 4 steps exactly (kill 199392 + verdict void; check job `-t 0:30:00 --mem 50G`; finetune chained afterok, recipe of 199392; law cap 30 → 32). Then `wake-when job:<finetune>`; at its end: health (437 / 437, 0 NaN, last-10 ≤ .480, step-100 snapshot), CODEREVIEW.md on `eval_qr.sbatch` / `restate_read.py`, then the reads job: `expmon launch --exp qmem --stage QR_read --parent <finetune> --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model`. If the owner says close (option B): final grid, RETRO.md, standby |
+| QR (restate, gate 4) | data check + finetune queued | If 199516 fails: diagnose (log + exit + state); the finetune 199517 then sits `DependencyNeverSatisfied` — kill + void it; any QR relaunch beyond the 32 cells is an owner question. If 199516 PASSES (exit 0, row check: max prompt ≤ 1,024, label_bad 0): record its verdict; 199517 starts by itself. At 199517's end: health (437 / 437 steps = 28,000 rows, 0 NaN, config 0 unexpected with `data.training_dataset` = the two restate sets, last-10 ≤ .480 beside Q2's .437, step-100 snapshot present), read CODEREVIEW.md on `eval_qr.sbatch` / `restate_read.py`, then the reads job (cell 32): `expmon launch --exp qmem --stage QR_read --parent 199517 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model` (dry-run first). Gate 4 then reads per CAMPAIGN.md. |
 
 ## Health evidence and edits this wake
-- Diagnosis of 199391 (state FAILED + exit 3 + log together): exit 3 = the script's "a check failed"; the log's PROBLEM
-  lines are 28,000 rows "raised in the collator" + the same 28,000 "not restated" (the second is a consequence: an
-  errored row has no supervised text). The error line is raised by transformers 5.5.0
-  `tokenization_utils_base.py:2381-2391` (read in the pixi env) when truncation and padding are both on and
-  `max_length % pad_to_multiple_of != 0`; `MultimodalFineTuningCollator` calls the decoder tokenizer with
-  `padding="longest", truncation=True, max_length=decoder_max_length, pad_to_multiple_of=64` (`pisco/mm_collator.py:
-  707-716`). The check's limit was 100000 (100000 % 64 = 32). The finetune's 1,024 % 64 = 0: training is not affected.
-  Web search on the exact line: only the general HF padding / truncation docs, nothing specific.
-- Patch (`scripts/qmem/` is freely patchable; 1 line): `scripts/qmem/restate_build.py` 79b6f7dd → f3403f14,
-  `decoder_max_length=100000` → `131072` (= 2,048 × 64; padding stays "longest", so no extra memory). `py_compile` OK.
-  Not smoke-run: any run is a QR relaunch (owner question); the full check (8:19, CPU) IS its own smoke. The tick
-  commits it.
-- Deliverable `docs/question_compression.md`: status line and gate-4 heading now say "paused, waits on the owner".
-- known_issues.md: new row (measuring collator limit must be a multiple of 64; a failed parent leaves its afterok child
-  stuck).
-- ALERT (verifier 19:02) is stale: the latest VERIFY.md has 0 unsupported of 15 claims. Left in place for the owner.
-- GPU-h: rounds 1-2 ≈ 25.5 of the 40. Q2 16.7 (incl. identity3). QR ≈ 16 planned, 0 spent (the build was CPU).
-  Cells 29 of 30 used.
+- Owner REQUEST 2026-12-15 22:28 (answer A) executed exactly as BLOCKED.md wrote it:
+  1. `expmon kill 199392` (PENDING `DependencyNeverSatisfied`, never ran), `expmon verdict 199392 void "never started:
+     its parent build 199391 failed (afterok can never be met)"`.
+  2. `expmon launch --exp qmem --stage QR_build --after-commit -p gpu-be --gres gpu:0 -c 16 --mem 50G -t 0:30:00
+     -x 'homer-[005-009]' scripts/qmem/restate_build.sbatch` → 199516 (dry-run first; held until the tick commits).
+  3. `expmon launch --exp qmem --stage QR --parent 199516 --dependency afterok:199516 --after-commit -p gpu -C gpu_a100
+     --gres gpu:1 -c 8 --mem 48G -t 16:00:00 --requeue scripts/qmem/ft_qr.sbatch 42` → 199517 (`gpucap land a100 1`:
+     yes, 2 free nodes; dry-run first).
+  4. CAMPAIGN.md "Budget and caps": "Cells ≤ 30" → "Cells ≤ 32 (owner, for the QR check relaunch)".
+  Then BLOCKED.md (its only question, now answered) and REQUEST deleted.
+- Code state at launch: git 72a0df2, every listed path clean. md5 `train.py` 6edaec6d, `mm_collator.py` 5a8bb256,
+  `model.py` 2a1cc007, `ft_mm_4b.sh` 2b2a9f00 (= arm Q2's 198503), `ft_qr.sbatch` e048c7aa, `restate_build.py`
+  f3403f14, `restate_build.sbatch` 959cb24c, `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py`
+  02bc8748, `paired_judge.py` b1b5135d.
+- CODEREVIEW.md (21:32 wake's diff, `restate_build.py` 100000 → 131072): 0 findings. VERIFY.md (21:32): 14 claims,
+  0 unsupported. The ALERT (verifier 19:02) is stale; left for the owner.
+- Deliverable `docs/question_compression.md`: status line and gate-4 heading now say "restarted, jobs 199516 → 199517".
+- known_issues.md: no new symptom (the multiple-of-64 / stuck-child row was added last wake).
+- GPU-h: rounds 1-2 ≈ 25.5 of the 40. Q2 16.7 (incl. identity3). QR ≈ 16 planned, 0 spent so far.
+  Cells 31 of 32 used (the reads job is the 32nd).
 
 ## Blockers / needs the owner
-- BLOCKED.md: restart arm QR with 2 jobs over the cap (30 → 32), 0 extra GPU-hours. Recommendation A. NEXT: waiting-owner.
+- None. Nothing needed from the owner until gate 4 reads (≈ 1 day).
