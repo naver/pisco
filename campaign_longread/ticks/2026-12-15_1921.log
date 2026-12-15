@@ -1,0 +1,106 @@
+== campaign longread wake 2026-12-15_1921  reasons=heartbeat,idle,condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797330063 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=6.7 idle_h=12.8 min_util=- alert=0 unpushed=0 cron=12 daemon=1 disk_gb=2372 sig=3f0317b9 same=25 behind=0 upstream=0 upfiles=0 upmine=0 upsib=7 uplaw=0 push_rc=0 next=wake-when_job:198495_max_30h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/hook.log
+== wait condition met: job:198495 (ended)   (NEXT was: wake-when job:198495 max 30h)
+== session b7b93e59-e165-40ed-bfcc-ba932baf809c  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/longread/BRIEF.md
+  ↳ # Wake brief — campaign longread — 2026-12-15_1921   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+124 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && cat CAMPAIGN.md && echo ======== && cat STATE.md
+  ↳ <persisted-output> (+15 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/b7b93e59-e165-40ed-bfcc-ba932baf809c/tool-results/b61k8un3e.txt
+  ↳ 1	# CAMPAIGN longread — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+220 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_longread/known_issues.md | head -80; echo =====; sacct -j 198495 --format=JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -P; ls -la expQ/longread/ | grep -i -E "198495|health_multi" 
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sacct -j 198495 --format=JobID,State,ExitCode,Elapsed,NodeList,MaxRSS,Start,End -P; ls -la expQ/longread/ | grep -i -E "198495|health_multi|mixed"; ls expQ/longread/length/ | head -50
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|MaxRSS|Start|End (+49 lines)
+Job 198495 (the mixed-documents read, last cell of the campaign) finished COMPLETED 0:0 in 6:44 on homer-018. Checking its health file and output, then the close-out.
+→ Bash: cat expQ/longread/health_multi_198495.json; echo ====; grep -n -E "md5|Error 802|rc=|!!|judge|^==|group|EXIT|exceed|unpars|wrote|Saved|json" expQ/longread/eval_multi_198495.out | grep -v -E "it/s|%\|" | head -80
+  ↳ { (+144 lines)
+→ Bash: sed -n 1,30p expQ/longread/eval_multi_198495.out; echo; grep -n -c "Error 802" expQ/longread/eval_multi_198495.out; grep -n -E "^[0-9a-f]{32}  " expQ/longread/eval_multi_198495.out | sort -k2 | uniq -c -f1 | head; grep -n -E "^[0-9a-f]{32} …
+  ↳ FACTORS kind=eval_multi groups=2 MNT=512 PX=1003520 (+57 lines)
+→ Bash: sacct -j 198495 -D --format=JobID,State,ExitCode,Elapsed,NodeList,Start,End -P | grep -v "\." ; echo; git diff --stat 54b63c2 b9b35bf -- pisco/ eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py scripts…
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|Start|End (+16 lines)
+→ Bash: grep -n -i -E "preempt|frontend|login node|length_effect|paired_judge.*(ran|run)|--local" campaign_longread/known_issues.md | cut -c1-600
+  ↳ 7:| md5 changed by the merge of the code-review fixes (commit 9ac6bf7, 2026-12-11 19:54, owner: 'merge'): `eval_mm_4b.sh` 09ae66f9 -> b46cb720, `pisco/mm_collator.py` 8ca0cd51 -> 5a8bb256, `scripts/pa (+6 lines)
+→ Bash: grep -n -E "T_s43_Ddrop|T_s42_rows_longtext|guard_docs" EXPERIMENTS.md | cut -c1-500 | head; grep -rn -E "length_effect|paired_judge" campaign_longread/STATE.md campaign_longread/ticks/*.log 2>/dev/null | grep -i -E "login|frontend|srun|sba…
+  ↳ 2236:- 2026-12-12 13:57 [job 196321] verdict: closed — health OK + arm T seed 43 gate read (cap 512, PX 1003520, paired per question): Delta_drop = (T p40 - T p10) - (ctl s43 re-read p40 - p10) = +4.2 (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread/ticks && ls | grep 2026-12-12 | head -20; grep -l "T_s43_Ddrop_judge" *.log | head; f=$(grep -l "T_s43_Ddrop_judge.json" 2026-12-12*.log | head -1); grep -n -E "→ Bash" $f | grep -E "l…
+  ↳ 2026-12-12_0651.log (+7 lines)
+→ Bash: grep -n -E "length_effect|paired_judge" 2026-12-12_1351.log | cut -c1-600 | head -12
+  ↳ 37:→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 scripts/longdoc/length_effect.py --help 2>&1 | head -30; cat expQ/longread/length/T_s42_Ddrop_judge.json; cat expQ/longread/length/T_s42_p40 (+9 lines)
+Reading the mixed-set results now: computing the length effect and the paired comparisons (seconds each, same light reads the earlier wakes ran).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 -c " ⏎ import json;d=json.load(open('expQ/longread/length/T_s42_Ddrop_judge.json'));print({k:(v if not isinstance(v,(list,dict)) or len(str(v))<400 else str(v)[:400]) for k,v in d.items()})";…
+  ↳ {'metric': 'judge', 'n': 1407, 'mean': 0.04904051172707889, 'ci95': [0.022743425728500355, 0.07533759772565743], 'pos': 190, 'neg': 125, 'sign_p': 0.00029732942136828405, 'files': "[{'sign': 1.0, 'fil (+5 lines)
+→ Bash: T=expQ/longread/T_docpages_v1_s42/eval; C=expQ/longread/ctl_P_s42_m2/eval; L=expQ/longread/length; F=mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_mixed_1500 ⏎ ls -la $L/T_s42_mixed* 2>/dev/null ⏎ timeout 100 python3 scripts/longdoc…
+  ↳ (eval):2: no matches found: expQ/longread/length/T_s42_mixed* (+20 lines)
+Mixed-documents read is in: the long-input finetune again shrinks the 40-vs-10-page drop (+5.1 pt). Now checking the slot-count health line and the uncompressed baseline on the same questions.
+→ Bash: grep -n -E "1,406,369|1406369|5,635,667|5635667" docs/longdoc_diagnosis.md campaign_longdoc/*.md docs/longread.md 2>/dev/null | cut -c1-300; ls expQ/base_qwen35_4b/eval/ | grep -i mixed; 
+  ↳ docs/longdoc_diagnosis.md:234:1,406,369 / 2,815,326 / 5,635,667; text 3,887,462), one attempt each, code md5 equal to the uncompressed cells'. Δ_len (+5 lines)
+→ Bash: sed -n 230,236p docs/longdoc_diagnosis.md | cut -c1-900; B=expQ/base_qwen35_4b/eval; F=mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_mixed_1500; for m in 10 40; do python3 -c " ⏎ import json,sys ⏎ d=json.load(open('$B/${F}_m$m.json')…
+  ↳ | text, whole set | 2,246 | — | 8 tokens per slot | .415 (192323) | .594 (192266) | −17.9 [−20.0, −15.8], p < .001 | 147 / 549 | — | .422 (192359), −17.3 [−19.4, −15.1], 149 / 537 | (+23 lines)
+→ Bash: B=expQ/base_qwen35_4b/eval; F=mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_mixed_1500; python3 -c " ⏎ import json ⏎ for m in (10,40): ⏎     d=json.load(open('$B/${F}_m%d.json'%m)); print(type(d).__name__, list(d.keys())[:12] if isin…
+  ↳ dict ['summary', 'records'] (+5 lines)
+→ Bash: expmon verdict 198495 closed "health OK + mixed-documents descriptive row (owner REQUEST 2026-12-14, decides nothing): arm T seed 42 vs control ctl_P_s42_m2 on longdoc_mixed_1500_m10/m40, n 1,407 pairs, cap 512, PX 1003520. Delta_drop = (T …
+  ↳ verdict recorded: 198495 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+110 lines)
+Writing the final deliverable page (`docs/longread.md`) with the mixed-documents row and the owner's close-out decision.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longread.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longread.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/longread.md has been updated successfully.
+Page updated. Now posting the result to the campaigns that depend on it and handing the board entry to the project chat.
+→ Bash: expmon handoff --help 2>&1 | head -40
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+27 lines)
+→ Bash: expmon handoff tell "longread closed (owner option A): the long-input finetune (3,000 document rows grown to 10/20/40 pages) shrinks the 40-vs-10-page drop at both seeds (+4.9 / +4.2 pt on PDF pages, +5.1 pt [+2.5,+7.8] on mixed text+image …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 522): the detail belongs in your STATE.md (+2 lines)
+→ Bash: expmon handoff tell "longread closed: long-input finetune shrinks the 40-vs-10-page drop (+4.9/+4.2 pt PDF pages, +5.1 [+2.5,+7.8] mixed docs, n 1,407) but costs ~2 pt on 4-page house docs (s42 -2.0 [-3.9,-0.1]). Not passed, a trade-off; no…
+  ↳ news n0990c2 posted by pisco:longread: longread closed: long-input finetune shrinks the 40-vs-10-page drop (+4.9/+4.2 pt PDF pages, +5.1 [+2.5,+7.8] mixed docs, n 1,407) but costs ~2 pt on 4-page hous (+1 lines)
+News posted (n0990c2) and board hand-off filed (ec40b6). Now refreshing the results page and building the campaign report and retro.
+→ Bash: timeout 120 expmon display --exp longread 2>&1 | tail -5; echo ====; timeout 120 expmon campaign report longread 2>&1 | tail -60
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_longread.html   (0 table rows, 0 media files from 0 runs) (+61 lines)
+Report built. Now the retro (lessons), then the STATE rewrite and stand-down.
+→ Bash: ls campaign_longread/; timeout 180 expmon campaign retro longread 2>&1 | tail -15
+  ↳ campaign.conf (+13 lines)
+The retro is still running in the background. Meanwhile, rewriting STATE.md for the final state.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_longread/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/b7b93e59-e165-40ed-bfcc-ba932baf809c/tasks/bk6xlb8tt.output | tail -20; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_longread/ | grep -E "RETRO|SYNC"
+  ↳ campaign.conf (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_longread && grep -n -E "^#|Lessons" RETRO.md | head -40; wc -l RETRO.md
+  ↳ 1:# Campaign retro — longread (2026-12-15) (+12 lines)
+→ Bash: sed -n 1,20p RETRO.md | cut -c1-400; sed -n 60,136p RETRO.md | cut -c1-700
+  ↳ # Campaign retro — longread (2026-12-15) (+96 lines)
+Writing the Lessons section of the retro now.
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/b7b93e59-e165-40ed-bfcc-ba932baf809c/tasks/bk6xlb8tt.output | tail -5; ls -la SYNC.md RETRO.md 2>&1; grep -n "^## Lessons" RETRO.md
+  ↳ REPORT.json (+7 lines)
+→ Bash: pgrep -af "campaign retro|campreview|retro" | grep -v pgrep | head
+  ↳ <persisted-output> (+6 lines)
+→ Bash: ps -eo pid,etime,args | grep -E "expmon campaign retro|campreview|retro\.py" | grep -v grep | cut -c1-200
+  ↳ 3087233       02:56 /usr/bin/zsh -c source /home/hdejean/.claude/shell-snapshots/snapshot-zsh-1797330209521-0dove0.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL NO_EQUALS 2>/dev/ (+4 lines)
+The retro command is still running (it will stop at its 3-minute limit in seconds). Meanwhile, updating the preemption row in known_issues.md with this job's case.
+→ Bash: python3 - <<'EOF' ⏎ p='known_issues.md'; s=open(p).read() ⏎ old="longread arm C 195853 preempted twice and 195854 once, 2026-12-10/11)" ⏎ new="longread arm C 195853 preempted twice and 195854 once, 2026-12-10/11; mixed-documents cell 198495…
+→ Bash: ps -eo pid,etime,args | grep -E "expmon campaign retro" | grep -v grep | cut -c1-120; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_longread/ | grep -E "RETRO|SYNC"; tail -5 /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/b7b…
+  ↳ ok
+  ↳ -rw-r--r--  1 hdejean hdejean 45662 Dec 15 19:27 RETRO.md (+5 lines)
+→ Bash: expmon campaign help 2>&1 | grep -n -i -A3 "retro" | head -30
+  ↳ 17:                          every live sibling campaign named / hard rules / retros); rewrites DECISIONS.md; exit 1 = a ✗ (+14 lines)
+The retro wrote RETRO.md but stopped at its time limit before writing SYNC.md (the cross-cluster note). Filling in the Lessons section now.
+→ Bash: python3 - <<'EOF' ⏎ p='RETRO.md'; lines=open(p).read().split('\n') ⏎ i=[k for k,l in enumerate(lines) if l.startswith('## Lessons (rewrite this section')][0] ⏎ new='''## Lessons (what we would tell the next campaign) ⏎ - **The question got …
+  ↳ ok 97 (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --same 59125308 "again on pisco/longread 2026-12-15: retro wrote RETRO.md at 19:27 saying 'The cross-cluster note is ready in campaign_longread/SYNC.md' and no SYNC.md exists; the run al…
+  ↳ logged as a +1 of 59125308 (entry 419067ea) -> /home/hdejean/.claude/feedback/ncp.log (+4 lines)
+Now journaling the retro line, writing NEXT, and standing the campaign down as the last step.
+→ Bash: expmon gripe -c retro "RETRO longread: WENT OK: the answer-cap yardstick and the long-input finetune were read cleanly at both seeds with a known-positive control first; the length gain (+4.9/+4.2 pt Delta_drop, +5.1 on mixed docs, n 1,407)…
+  ↳ logged (retro) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: expmon campaign standby "longread closed 2026-12-15: every arm decided (arm T not passed, a trade-off, owner option A 2026-12-14); mixed-documents read 198495 recorded; docs/longread.md final, retro written, models kept as opt-in long-docum…
+  ↳ standby: /beegfs/scratch/user/hdejean/pisco/campaign_longread/STAND-DOWN written. The crontab is UNTOUCHED (still 1 line(s)); every tick (+3 lines)
+→ StructuredOutput: {"next": "done", "summary": "Campaign longread is closed (owner option A). The last cell, the mixed-documents read (job 198495), ended COMPLETED 0:0 after 7 gpu-be preemptions and passed health: 4/4 files, every one of the 1,407 rows judged…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.4235 turns=42 is_error=False denials=0
+== declared: {"next": "done", "summary": "Campaign longread is closed (owner option A). The last cell, the mixed-documents read (job 198495), ended COMPLETED 0:0 after 7 gpu-be preemptions and passed health: 4/4 files, every one of the 1,407 rows judged, 0 unparseable, answers at the cap 0.71-2.84%, <MEM> slot counts exactly as the audit predicted, same code md5s on both sides. On mixed text+image documents at seed 42, the long-input finetune shrinks the 40-vs-10-page drop by +5.1 pt [+2.5, +7.8] (sign test 176/114, p .0003): ahead of its control by +3.3 pt at 40 pages, behind by 1.8 pt at 10 pages (CI includes 0). The uncompressed decoder scores .654 / .631 on the same questions. Verdict recorded. Close-out done: docs/longread.md rewritten as final (verdict 'not passed, a trade-off', mixed rows added, close-out section), news n0990c2 posted to the dependent campaigns, hand-off ec40b6 asks the pisco chats to list both models on HANDOFF.md as an opt-in long-document option, display and report refreshed, Lessons written in RETRO…", "launched": [], "verdicts": [{"jobid": "198495", "verdict": "closed", "note": "health OK; mixed documents seed 42 Δ_drop +5.1 pt [+2.5,+7.8] p .0003, n 1,407; T .455/.434 vs control .473/.402; uncompressed .654/.631; decides nothing (descriptive row, owner REQUEST)"}], "gripes": ["+1 59125308: campaign retro says SYNC.md is ready but writes none; ran > 180 s", "retro: RETRO longread journal line"]}
+== final:
+{"next":"done","summary":"Campaign longread is closed (owner option A). The last cell, the mixed-documents read (job 198495), ended COMPLETED 0:0 after 7 gpu-be preemptions and passed health: 4/4 files, every one of the 1,407 rows judged, 0 unparseable, answers at the cap 0.71-2.84%, <MEM> slot counts exactly as the audit predicted, same code md5s on both sides. On mixed text+image documents at seed 42, the long-input finetune shrinks the 40-vs-10-page drop by +5.1 pt [+2.5, +7.8] (sign test 176/114, p .0003): ahead of its control by +3.3 pt at 40 pages, behind by 1.8 pt at 10 pages (CI includes 0). The uncompressed decoder scores .654 / .631 on the same questions. Verdict recorded. Close-out done: docs/longread.md rewritten as final (verdict 'not passed, a trade-off', mixed rows added, close-out section), news n0990c2 posted to the dependent campaigns, hand-off ec40b6 asks the pisco chats to list both models on HANDOFF.md as an opt-in long-document option, display and report refreshed, Lessons written in RETRO.md, retro line journaled, STATE.md rewritten, NEXT done, STAND-DOWN written. Spent ≈ 74 of 90 GPU-h over 31 of 31 cells. SYNC.md was not written because the retro ran past its 180 s call limit (+1 on gripe 59125308). Owner's remaining step: `expmon campaign disarm`.","launched":[],"verdicts":[{"jobid":"198495","verdict":"closed","note":"health OK; mixed documents seed 42 Δ_drop +5.1 pt [+2.5,+7.8] p .0003, n 1,407; T .455/.434 vs control .473/.402; uncompressed .654/.631; decides nothing (descriptive row, owner REQUEST)"}],"gripes":["+1 59125308: campaign retro says SYNC.md is ready but writes none; ran > 180 s","retro: RETRO longread journal line"]}
+== rc=0 secs=566
+== verify: 9/12
+== codereview: none

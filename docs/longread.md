@@ -1,14 +1,15 @@
 # Campaign longread — answer cap 512, then a long-input finetune
 
-Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-12-12 14:10. Law: `campaign_longread/CAMPAIGN.md`.
+Rewritten (never appended) whenever a gate decides. Last rewrite: 2026-12-15 19:40 (final, campaign closed). Law: `campaign_longread/CAMPAIGN.md`.
 
-**Where it stands (2026-12-12).** The long-input finetune does what it was built for, at both seeds: going from 10
-to 40 pages costs it 3.7 pt instead of its control's 8.6 / 7.9 pt, so Δ_drop = **+4.9 pt [+2.3, +7.5]** (seed 42) and
-**+4.2 pt [+1.6, +6.7]** (seed 43); bar +3 pt with the CI above 0 at both seeds: met. The price: on the short house
-documents (4 pages) it scores **2.0 / 1.9 pt below** its control at both seeds. At seed 42 that CI lies wholly below 0
-[−3.9, −0.1], so by the law's guard rule the arm **does not pass**; at seed 43 the CI just reaches 0 [−4.1, +0.3].
-Photos and text hold at both seeds. Whether to keep it as an opt-in long-input recipe (a trade-off) or close it is the
-owner's end checkpoint (`campaign_longread/BLOCKED.md`). Nothing is switched on.
+**Final verdict (2026-12-15, owner option A of 2026-12-14): not passed, a trade-off.** The long-input finetune does
+what it was built for, at both seeds: going from 10 to 40 pages costs it 3.7 pt instead of its control's 8.6 / 7.9 pt,
+so Δ_drop = **+4.9 pt [+2.3, +7.5]** (seed 42) and **+4.2 pt [+1.6, +6.7]** (seed 43); bar +3 pt with the CI above 0
+at both seeds: met. The same holds on mixed documents (text and image pages, a set nobody tuned on): **+5.1 pt
+[+2.5, +7.8]** at seed 42. The price: on the short house documents (4 pages) it scores **2.0 / 1.9 pt below** its
+control at both seeds; at seed 42 that CI lies wholly below 0 [−3.9, −0.1], so by the law's guard rule the arm
+**does not pass**. Photos and text hold. Nothing is switched on. Both models stay on disk as a long-document option
+(section 5).
 
 Regime of every number below: Qwen3-8B rubric judge accuracy in [0, 1] (↑ better), pt = .01, greedy, answer cap
 512 tokens unless a column says 32, compression 8 tokens per `<MEM>` slot ≈ 120 slots per page, paired per question.
@@ -63,7 +64,7 @@ under a day, with the other 25,000 rows exactly as the control saw them.
 
 | arm | seed | p10 ↑ | p40 ↑ | p40 − p10 ↑ | control's p40 − p10 ↑ | Δ_drop (95% CI, sign test) | house documents / photos / text vs control, pt (95% CI) | uncompressed p10 / p40 ↑ | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T | 42 | .525 | .488 | −3.7 pt | −8.6 pt (.505 → .419) | **+4.9 pt [+2.3, +7.5]**, 190 better / 125 worse, p .0003 | **−2.0 [−3.9, −0.1]** (McNemar p .055) / −0.9 [−2.3, +0.6] / −1.5 [−3.1, +0.1] | .672 / .659 | PASS (training 1 epoch = 28,000 rows, 0 NaN, last-10 loss .399 vs control .392, config check 0 unexpected; eval every row judged, 0 unparseable, answers at the cap ≤ 1.5%, slot counts = audit) | drop bar met; documents guard FAILS |
+| T | 42 | .525 | .488 | −3.7 pt | −8.6 pt (.505 → .419) | **+4.9 pt [+2.3, +7.5]**, 190 better / 125 worse, p .0003 | **−2.0 [−3.9, −0.1]** (McNemar p .055) / −0.9 [−2.3, +0.6] / −1.5 [−3.1, +0.1] | .672 / .659 | PASS (training 1 epoch = 28,000 rows, 0 NaN, last-10 loss .399 vs control .392, config check 0 unexpected; eval every row judged, 0 unparseable, answers at the cap ≤ 1.5%, slot counts = audit) | drop bar met; documents guard FAILS → arm not passed (owner: a trade-off, kept as an option) |
 | T | 43 | .521 | .484 | −3.7 pt | −7.9 pt (.523 → .444, control re-read) | **+4.2 pt [+1.6, +6.7]**, 172 better / 119 worse, p .002 | −1.9 [−4.1, +0.3] (McNemar p .098) / −0.5 [−2.1, +1.1] / −0.2 [−1.6, +1.2] | .672 / .659 | PASS (training 1 epoch = 28,000 rows, 0 NaN, last-10 loss .405 vs control .400, config check 0 unexpected; eval every row judged, 0 unparseable, answers at the cap ≤ 2.4%, slot counts = audit) | drop bar met; guards held (documents just) |
 
 What it means:
@@ -102,9 +103,30 @@ Models: `expQ/longread/T_docpages_v1_s42/model`, `expQ/longread/T_docpages_v1_s4
 | long text, 8k tokens | 610 | .402 | .433 | −3.1 [−5.7, −0.5] | .615 | |
 | long text, 16k tokens | 588 | .401 | .422 | −2.0 [−4.9, +0.9] | .587 | |
 | long text, 32k tokens | 411 | .401 | .350 | **+5.1 [+1.2, +9.0]**, p .013 | .547 | |
+| mixed documents, 10 pages (each page text or image) | 1,407 | .455 | .473 | −1.8 [−3.8, +0.1], 90 / 116, p .081 | .654 | 1,000 |
+| mixed documents, 40 pages | 1,407 | .434 | .402 | **+3.3 [+1.3, +5.3]**, 125 / 79, p .002 | .631 | 4,005 |
+| mixed documents, Δ_drop (40 − 10 pages, finetune minus control) | 1,407 pairs | −2.1 pt | −7.2 pt | **+5.1 [+2.5, +7.8]**, sign 176 / 114, p .0003 | −2.3 pt | |
 
 What it means: on padded house documents the finetune loses 2.6 pt from 4 to 40 pages where the control loses
-4.9 pt, so its 4-page loss is gone at 40 pages: consistent with "learned long rows", but no lead there either. On long text the same pattern: flat at .40 at every length, better than the control only at 32k tokens, worse
-at 4k-8k. The finetune trades short-input accuracy for long-input robustness, on text as on pages. Not read: mixed
-documents (`longdoc_mixed_1500_{m10,m40}`); the 30-cell cap is spent (owner question). Jobs 196322 (both sets),
-uncompressed long text = recorded file at cap 512 in `expQ/base_qwen35_4b/eval/`. Outputs `expQ/longread/length/T_s42_rows_*`.
+4.9 pt, so its 4-page loss is gone at 40 pages: consistent with "learned long rows", but no lead there either. On long
+text the same pattern: flat at .40 at every length, better than the control only at 32k tokens, worse at 4k-8k. On
+mixed documents (a set nobody tuned on, read once at the owner's request) the length gain repeats at the same size as
+on PDF pages (+5.1 vs +4.9 pt), with the same shape: ahead at 40 pages, a little behind at 10. The finetune trades
+short-input accuracy for long-input robustness, on text, image and mixed documents alike. The uncompressed decoder
+still leads by about 20 pt at 40 mixed pages (.631 vs .434).
+Jobs: 196322 (padded documents, long text), 198495 (mixed documents: COMPLETED after 7 preemptions, every row judged,
+0 unparseable, answers at the cap ≤ 2.8%, slot counts = the audit's 1,406,369 / 5,635,667); uncompressed = recorded
+files at cap 512 in `expQ/base_qwen35_4b/eval/` (192266 text, 192289 / 192268 mixed). Outputs
+`expQ/longread/length/T_s42_rows_*`, `T_s42_mixed_*`.
+
+## 5. Close-out — what the campaign leaves
+
+- **Models, opt-in only:** `expQ/longread/T_docpages_v1_s42/model`, `expQ/longread/T_docpages_v1_s43/model` — a
+  long-document option: about +4-7 pt at 40 pages, about −2 pt on short 4-page documents. Recipe
+  `scripts/longread/ft_long.sbatch` on data `data/longread_docpages_v1` (3,000 of the 20,000 document rows grown to
+  10 / 20 / 40 pages, gold page at a random depth).
+- **Yardstick:** every number of this project now reads at answer cap 512; the 32-token cap hid ≤ 0.2 pt on the
+  control finetunes and +1.5 pt on the uncompressed decoder (house documents).
+- **Open, for a successor:** keep the long-row gain without the short-document loss (for instance mixing fewer long
+  rows, or training long rows only after the short ones); the 20-pt gap to the uncompressed decoder at 40 pages is
+  untouched by this campaign.
