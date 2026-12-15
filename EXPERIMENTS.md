@@ -2341,3 +2341,6 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-15 20:23 did: wake 2026-12-15 20:03: executed owner REQUEST (one more round = restate-then-answer, arm QR; unpaired rows stay 'not paired', answer A). Law: arm QR + gate 4 written before cells. Launched data build 199391 -> finetune 199392 (afterok), both held until the tick commits
   - saw: cell cap still 30 in campaign.conf (recommendation asked 36): round fits cells 28-30, no relaunch room; read-out reproduces gate 3 exactly on Q2's own files
   - next: at 199392 end: health, code review, then the reads cell (eval_qr.sbatch, cell 30)
+- 2026-12-15 20:40 did: qmem wake 20:32: owner REQUEST 20:10 executed - fresh control read (ft_P_s42, question plain) on photos/text/mixed added INSIDE arm QR's reads job (eval_qr.sbatch 03bc2649), so gate 4 guards pair; no new cell
+  - saw: restate_read.py (27d44123) on copies of Q2 files: gate 3 reproduced (docs -4.1 [-6.4,-2.1]), guards pair, fresh-recorded 0; fallback and GUARD_FAIL branches fire
+  - next: 199391 build -> 199392 finetune; then reads cell 30, -t 11:30:00

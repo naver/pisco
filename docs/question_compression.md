@@ -358,11 +358,15 @@ rate 8, seed 42, start model, learning rate, batch, pixel budget and code: all a
 off (`scripts/qmem/restate_strip.py`) before the unchanged judge, which sees only the original question and the answer.
 
 **Bar, written before the cells.** Documents restate − control (question plain), n 1,500 paired: 95% lower bound above
-−3 pt → PASS on seed 42 (then an owner question: seed 43 and a fresh control read for the guards); between −4 and −3 →
-promising (one owner question); below −4 → closed, and the campaign closes. First, the model must restate on ≥ 90% of
-documents questions, else the round tests nothing. Photos / text / mixed are reported "not paired". Beside: restate −
-rate 2 without restating (same code: the cleanest view of the one change), the word-for-word restatement share, the
-step-100 preview, the question-plain reads.
+−3 pt, and no photos / text / mixed lower bound below −3 pt → PASS on seed 42 (then an owner question: seed 43);
+documents clear but a guard below → guard fail, one owner question; between −4 and −3 → promising (one owner
+question); below −4 → closed, and the campaign closes. First, the model must restate on ≥ 90% of documents questions,
+else the round tests nothing. **Photos / text / mixed now pair** (owner, 2026-12-15 20:10: "not paired, plus the
+control read"): the same job reads the control fresh on those three sets, on the same code and machine as the arm's
+reads (≈ 0.9 GPU-h). If that read fails its health check, those rows fall back to "not paired". Beside: restate − rate 2
+without restating (same code: the cleanest view of the one change), the word-for-word restatement share, the step-100
+preview, the question-plain reads, fresh − recorded control (run-to-run noise) and gate 3's rate-2 guards against the
+fresh control.
 
 **Prediction, written before the cells:** restating is learned (≥ 95% of rows, ≥ 85% word for word); documents ≈ −2 pt
 vs the control with the lower bound near −4, so a miss of the −3 bar is more likely than a pass; ≈ +2 pt vs rate 2
@@ -371,6 +375,9 @@ without restating.
 | read | n pairs | restated ↑ / word for word ↑ | restate judge accuracy ↑ | control judge accuracy ↑ | difference (95% CI) | vs rate 2 without restating (95% CI) | compression rate (question / documents) | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|
 | documents | 1,500 | — | — | .650 | — | — | 2 / 8 | — | running |
+| photos (control read fresh, same job) | 1,500 | — | — | — | — | — | 2 / 8 | — | running |
+| text (control read fresh, same job) | 1,500 | — | — | — | — | — | 2 / 8 | — | running |
+| mixed (control read fresh, same job) | 500 | — | — | — | — | — | 2 / 8 | — | running |
 
 ## The rate
 

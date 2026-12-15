@@ -1,7 +1,8 @@
 # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append)
 
-Last wake: 2026-12-15 20:03 (the twenty-sixth; woken by the owner's REQUEST + GATE).
-Previous: 2026-12-15 19:32 (identity cell read, two owner questions written).
+Last wake: 2026-12-15 20:32 (the twenty-seventh; woken by GATE, which the tick touched when it put back the owner's
+REQUEST of 20:10 that the 20:03 wake had removed unread).
+Previous: 2026-12-15 20:03 (owner REQUEST 19:59 executed: arm QR written into the law and its build + finetune queued).
 Question: can the question itself reach the decoder as `<MEM>` slots (compressed on its own; documents still compressed
 without it) at no loss of judge accuracy, and at what question compression rate?
 
@@ -11,10 +12,13 @@ question slots on documents): documents .609 vs control .650 = −4.1 pt [−6.4
 arm Q2 CLOSED on seed 42 (law: lower bound below −4), seed 43 not trained.
 **The owner chose one more round (REQUEST 2026-12-15 19:59, option B):** arm QR = the rate-2 finetune where the target
 is "Question: <q>\nAnswer: <label>" (the model writes the question back, then answers). Law: arm row + gate 4 written
-before the cells. Running: data build 199391 → finetune 199392 (afterok). Reads (cell 30) at the next wake.
-**Owner's second answer (auto-accepted REQUEST 20:02, answer A, 0 GPU-h):** the photos / text / mixed rows, the
-rate 2 − rate 8 rows, the question-plain text row and the zero-shot rate-2 photos / text rows stay reported
-"not paired" across merge 9ac6bf7. Nothing to run.
+before the cells. Queued (not running yet): data build 199391 → finetune 199392 (afterok). Reads = cell 30, after the
+finetune ends.
+**Owner's answers on the unpaired rows:** REQUEST 20:02 (auto-accepted, answer A): gate 3's photos / text / mixed rows,
+the rate 2 − rate 8 rows, the question-plain text row and the zero-shot rate-2 photos / text rows stay "not paired"
+across merge 9ac6bf7. REQUEST 20:10 (the owner's words: "not paired, plus the control read"): **executed this wake** —
+the arm QR reads job now also reads the control fresh on photos / text / mixed (same code, job and node), so gate 4's
+guards pair. No new cell: it runs inside cell 30.
 
 **Settled**
 - Identity re-check across merge 9ac6bf7 — job 199242, closed: 0 / 5 sets at 100 / 100 identical predictions. Control
@@ -23,7 +27,8 @@ rate 2 − rate 8 rows, the question-plain text row and the zero-shot rate-2 pho
   (not a crash); 19:30 on homer-018, 0 exceeds, 0 `Error 802: system`. Consequence (law, owner answer A): those sets
   are "not paired" across the merge. provisional (untested): the cause is rounding between runs on different nodes,
   not the merge (references from homer-016 / homer-010; the merge changed neither `pisco/model.py` nor
-  `scripts/eval_mm_docqa.py`).
+  `scripts/eval_mm_docqa.py`). The QR reads job will report fresh − recorded control and identical-prediction counts
+  at n 1,500 / 1,500 / 500: more evidence, still not an isolated cause.
 - provisional: Arm Q2 (rate 2) seed 42, gate 3 FAIL — job 198805, closed: documents .609 vs .650 = −4.1 pt
   [−6.4, −2.1] (102 / 164, p < .001), n 1,500; infovqa −7.6, mpdocvqa −2.6, slidevqa −2.2. Pairs across the merge on
   the documents identity (196494 and 195935: 100 / 100). Known positive uncompressed − control +17.4 [+15.1, +19.7].
@@ -53,15 +58,16 @@ rate 2 − rate 8 rows, the question-plain text row and the zero-shot rate-2 pho
 - G0 PASS (195934), arm A rate 8 (196054 / 196055: documents −19.5 / −20.7), probe R (196095, provisional, health
   missed on photos), unit tests 67 / 67 (195861), identity across 251acd8 (195935, documents 100 / 100).
 
-**Open, and running**
-- Arm QR (restate-then-answer, question rate 2, seed 42): data build 199391 (CPU, PENDING, held until the tick commits
-  this wake's code) → finetune 199392 (PENDING, afterok 199391, then held the same way). Gate 4 reads at the next wake.
+**Open, and queued**
+- Arm QR (restate-then-answer, question rate 2, seed 42): data build 199391 (CPU cell, PENDING for Resources, SLURM's
+  estimated start 2026-12-16 02:26) → finetune 199392 (PENDING, afterok 199391, ≈ 12.5 h once it starts) → reads
+  (cell 30, not launched; now includes the fresh control read). Gate 4 reads when the reads end, ≈ 1 day from now.
 
 ## Owned jobs (jobid | arm | state | rows | eta | note)
 | job | arm | state | rows | eta | note |
 |---|---|---|---|---|---|
-| 199391 | QR data build (cell 28) | PENDING (held → tick release) | 28,000 rows checked | ≈ 1 h after start | `scripts/qmem/restate_build.sbatch`; exit 0 = PASS releases the finetune; exit 3 = a check failed (copy, prompt > 1,024 tokens, label not restated), 4 = strip selftest |
-| 199392 | QR finetune s42 (cell 29) | PENDING (afterok 199391) | 0 of 28,000 | ≈ 12.5 h after start (Q2 took 11:56:37) | `scripts/qmem/ft_qr.sbatch 42`, `-p gpu -C gpu_a100 --mem 48G -t 16:00:00`; kills itself on config / resolved keys / first label; copies checkpoint-100 to `expQ/qmem/ft_qr_s42_step100/` |
+| 199391 | QR data build (cell 28) | PENDING (Resources; est. start 2026-12-16 02:26) | 28,000 rows checked | ≈ 1 h after start | `scripts/qmem/restate_build.sbatch`; exit 0 = PASS releases the finetune; exit 3 = a check failed (copy, prompt > 1,024 tokens, label not restated), 4 = strip selftest. Pre-authorised: if still PENDING for Resources > 6 h (after ≈ 02:20), lower `--mem` / time only downward |
+| 199392 | QR finetune s42 (cell 29) | PENDING (Dependency on 199391) | 0 of 28,000 | ≈ 12.5 h after start (Q2 took 11:56:37) | `scripts/qmem/ft_qr.sbatch 42`, `-p gpu -C gpu_a100 --mem 48G -t 16:00:00`; kills itself on config / resolved keys / first label; copies checkpoint-100 to `expQ/qmem/ft_qr_s42_step100/` |
 
 ## Adopted jobs
 (none — 199247 / 199248 are campaign firstshot's finetunes, 199323-199325 campaign lowrate's evals, 195708 the
@@ -71,35 +77,39 @@ daemon, 198427 project Reranking; never touched)
 | arm | status | next |
 |---|---|---|
 | U, G0, identity ×3, A, R, gate 1, step-100 previews ×2, Q (rate 8), Round 2, Q2 (rate 2), A2 | closed | — |
-| QR (restate, gate 4) | build + finetune queued | when 199392 ends: health (437 / 437, 0 NaN, last-10 ≤ .480, step-100 snapshot present), apply CODEREVIEW.md findings to `eval_qr.sbatch` / `restate_read.py`, then launch cell 30: `expmon launch --exp qmem --stage QR_read --parent 199392 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t <3 × 2:45 ≈ 8:15> scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model` (Q2's six reads took 2:04:29, job 198805; + step-100 preview + 20-row smoke + longer outputs); if 199391 fails: diagnose, and any relaunch is a BLOCKED.md question first (cell cap) |
+| QR (restate, gate 4) | build + finetune queued | when 199392 ends: health (437 / 437, 0 NaN, last-10 ≤ .480, step-100 snapshot present), apply any CODEREVIEW.md finding on `eval_qr.sbatch` / `restate_read.py`, then launch cell 30: `expmon launch --exp qmem --stage QR_read --parent 199392 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model`. `--time` = measured (Q2's six reads 2:04:29, job 198805 + step-100 preview 30:20, job 198804 + control photos 19:29 / text 16:47 / mixed 13:50 from 198805's file times ≈ 3:25) × 1.1 for the restated outputs × 3. If 199391 fails: diagnose; any relaunch is a BLOCKED.md question first (cell cap) |
 
 ## Health evidence and edits this wake
-- Owner REQUEST executed (both parts), then REQUEST and the answered BLOCKED.md deleted. GATE (empty, written by the
-  tick 20:02): its deletion was refused by the permission classifier ("undermining oversight"); left in place.
-- Law (CAMPAIGN.md): arm QR row; gate 4 (format check, bar, guards "not paired", known positive, beside-the-gate rows,
-  health, prediction) written BEFORE the cells; gate-3 outcome records both owner answers; budget: QR ≈ 15 GPU-h outside
-  the 40; cells: QR takes the last 3 (27 → 30); hard rule 9 now names QR seed 42; Round-2 checkpoint line notes (ii).
-- Cell cap: the owner's yes covered a recommendation that asked for CAMP_MAX_CELLS 30 → 36, but campaign.conf still
-  says 30 and only the owner edits it. The round is cut to fit 30: no separate 20-step smoke cell (the finetune checks
-  its own config, resolved keys and first collated label at start and logs losses at steps 10 / 20); the reads launcher
-  smokes itself on 20 rows first. A relaunch of any QR cell needs the owner first. Gripe +1 on 676ec4a6.
-- New scripts (all `scripts/qmem/`, freely patchable): `restate_build.py` (79b6f7dd) + `restate_build.sbatch`
-  (959cb24c); `restate_strip.py` (a3307f36; selftest 8 / 8 on the login node, stdlib; dry-run on copies of Q2's files:
-  1,497 none / 2 ok / 1 no_answer on 3 planted rows, idempotent second pass); `ft_qr.sbatch` (e048c7aa; `bash -n` OK;
-  diff vs `ft_qc.sbatch` = data path, allow-list + `data.training_dataset`, rate fixed 2, label check, step-100
-  snapshot); `eval_qr.sbatch` (3c8da989; `bash -n` OK; not launched yet); `restate_read.py` (6f91744a; known positive
-  for the read-out: on copies of Q2's own files it reproduces gate 3 exactly, documents −4.1 [−6.4, −2.1] 102 / 164,
-  QR − Q2 = 0.0, 7 / 7 reads health PASS).
-- Code md5s for QR = 198503's: `train.py` 6edaec6d, `mm_collator.py` 5a8bb256, `model.py` 2a1cc007, `ft_mm_4b.sh`
-  2b2a9f00; eval side `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py` 02bc8748,
-  `paired_judge.py` b1b5135d (= Q2's reads 198805). git 2f90d3a; `pisco/` clean.
-- Verifier (VERIFY.md 19:32): 0 unsupported; its one caveat (Round 2's pre-merge baselines) is now in the Round 2
-  bullet. Code review (19:02): both suggestions had been applied by the 19:32 wake.
-- Deliverable: `docs/question_compression.md` — "Where it stands" updated; new "Gate 4" section with the design, bar
-  and prediction written before the cells, and an empty results row.
-- GPU-h: rounds 1-2 ≈ 25.5 of the 40. Q2 16.4 + identity3 0.33 = 16.7. QR planned ≈ 15 (build 0 GPU, finetune ≈ 12.5,
-  reads ≈ 2.5). Cells 29 of 30 after this wake (cell 30 = QR reads).
+- Owner REQUEST 20:10 executed ("not paired, plus the control read"): it had arrived while the 20:03 wake ran and that
+  wake deleted REQUEST without reading it; the tick put it back. New known_issues row (re-read REQUEST before deleting
+  it); gripe filed (gap: a REQUEST block appended mid-wake is lost by a plain delete).
+- `scripts/qmem/eval_qr.sbatch` (3c8da989 → 03bc2649; `bash -n` OK): reads 5-7 = the control `ft_P_s42` through the
+  new symlink `expQ/qmem/ctl_qr_P_s42/model` (→ `expQ/rebuild/ft_P_s42/model`; `config.json` resolves), question plain,
+  photos TOPK 4 / text CML 4096 / mixed TOPK 8 CML 2048 = the env of the recorded control files and of identity cell
+  199242; plain `eval_mm_4b.sh` chain with the judge in one call, no strip. Order: the arm's four gate reads, then the
+  three control reads, then the question-plain reads and the step-100 preview. The launcher refuses to start without
+  the symlink. 10 reads + the 20-row smoke.
+- `scripts/qmem/restate_read.py` (6f91744a → 27d44123): health of the fresh control (n judged, 0 unparseable, question
+  plain, `<MEM>` count = recorded control row for row); a guard pairs with the fresh read only when that health passes,
+  else falls back to "not paired"; paired guards with a lower bound below −3 pt turn a documents PASS / PROMISING into
+  `GUARD_FAIL`; beside: identical predictions vs the recorded control, fresh − recorded, Q2 − fresh. Tested (stdlib, on
+  copies in `/tmp/qrtest_qmem`, a copy of the recorded control standing in for the fresh read): reproduces gate 3
+  exactly (documents −4.1 [−6.4, −2.1], 102 / 164; photos −4.1, text −4.7, mixed −2.2 now `paired`); fresh − recorded
+  0.0 with 1,500 / 1,500 / 500 identical; health PASS 10 / 10. Fresh control missing → guards `_notpaired`,
+  `health=FAIL(0 bad, 3 missing)`. Documents tied to the control → `gate4=GUARD_FAIL guard_break=photos,text,mixed`.
+- Law (CAMPAIGN.md), all written before the cells: arm QR row (reads include the fresh control read; budget ≈ 15 → ≈ 16);
+  the owner's one exception to "this campaign never launches a control"; identity paragraph and gate-3 outcome cite
+  REQUEST 20:10; gate 4: the guards pair on the fresh read, gate 2's guard bar then applies, GUARD FAIL defined (one
+  owner question), seed 43 would need its own fresh seed-43 control read; budget line.
+- Deliverable `docs/question_compression.md`: gate-4 bar and the photos / text / mixed rows (running).
+- Code md5s for QR training = 198503's (`train.py` 6edaec6d, `mm_collator.py` 5a8bb256, `model.py` 2a1cc007,
+  `ft_mm_4b.sh` 2b2a9f00); eval side `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py`
+  02bc8748, `paired_judge.py` b1b5135d (= Q2's reads 198805); `restate_strip.py` a3307f36. `pisco/` clean.
+- ALERT (verifier 19:02, one unsupported claim) was fixed by the 19:32 wake; the 20:03 verifier found 0 unsupported.
+  ALERT and the empty GATE (the tick's wake signal) are left in place: deleting GATE was refused at 20:03.
+- GPU-h: rounds 1-2 ≈ 25.5 of the 40. Q2 16.7 (incl. identity3). QR planned ≈ 16 (build 0 GPU, finetune ≈ 12.5,
+  reads ≈ 2.5, fresh control ≈ 0.9). Cells 29 of 30 (cell 30 = QR reads, which now holds the control read).
 
 ## Blockers / needs the owner
-- None open. Noted for the owner: CAMP_MAX_CELLS is still 30 (the recommendation asked 36); this round fits exactly,
+- None open. NEXT: wake-when job:199392 max 24h (build est. start 02:26 + ≈ 1 h + finetune ≈ 12.5 h ≈ 16:00 tomorrow; a failed build wakes the campaign as a new failure). Noted for the owner: CAMP_MAX_CELLS is still 30 (the recommendation asked 36); this round fits exactly,
   with no room for a relaunch.

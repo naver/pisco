@@ -52,7 +52,7 @@ fails: job 171696, EXPERIMENTS.md:152) and `QC=1` at eval (`eval_mm_4b.sh`:52-53
 | Q. compress-query finetune, rate 8, seed 42 then 43 | `scripts/qmem/ft_qc.sbatch <42\|43> [rate] [steps]` (to write: `ft.sbatch`'s P path + the one append override, output `expQ/qmem/ft_qc_s<seed>/`) | the question as `<MEM>` slots at finetune AND at eval; listed side effect: each one-image photo row becomes a two-row compressor batch, so photo rows leave the one-row padding path the control trained on (G0 195934: 100/100 → 0/100) — a photo GAIN never counts, a photo loss does | start `expQ/rebuild/P/model`, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, `connector_out_norm` .461, topk 4, seed | gate 2 vs `ft_P_s<same seed>` | 11 + 2 per seed = 26 |
 | Q2. question rate 2 (≈ 6-7 question slots), **released by the owner 2026-12-14** (REQUEST 17:35, "as recommended": seed 42 only; seed 43 only if seed 42 passes gate 3 alone) | `scripts/qmem/ft_qc.sbatch 42 2` (adds `+collator_kwargs.query_compr_rate=2`, output `expQ/qmem/ft_qc_s42_r2/`); reads `eval_qc.sbatch <model> Q` with `--env QCR=2` | the question's rate ONLY, 8 → 2 tokens per slot (one variable vs arm Q); listed code difference: trained after merge 9ac6bf7 (no effect on batches or `eval_loss`, md5 rule below) | everything of arm Q | gate 3 vs `ft_P_s42` | ≈ 15, OUTSIDE the 40: smoke 0.6 + finetune 12 + reads 2 + zero-shot rate-2 read of the control (arm A2) 1.2 + step-100 preview 0.5 |
 | A2. zero-shot at rate 2, no training (reported beside gate 3, decides nothing) | `eval_qc.sbatch expQ/qmem/zs_P_s42/model A` with `--env QCR=2` (files `…_qc2_…`, never overwrite arm A's `_qc_`) | the question as slots at rate 2 at EVAL only | everything else | decides nothing | inside Q2's ≈ 15 |
-| QR. restate-then-answer at question rate 2, **released by the owner 2026-12-15** (REQUEST 19:59, "one more round", option B: seed 42 only; seed 43 only if seed 42 passes) | `scripts/qmem/restate_build.sbatch` → `data/qmem_restate_{docpages,natural}` (`restate_build.py`); `scripts/qmem/ft_qr.sbatch 42` (output `expQ/qmem/ft_qr_s42/`, step-100 snapshot `…_step100/`); reads `scripts/qmem/eval_qr.sbatch <model>` with `--env QCR=2` (restatement removed by `restate_strip.py` before the unchanged judge; read-out `restate_read.py`) | the training target ONLY: `Question: <q>\nAnswer: <label>` instead of `<label>` — same rows, same order, every other column byte-identical (one variable vs arm Q2). Listed side effects: the training and held-out losses include the restated tokens (never compared with Q2's or the control's); each answer is generated after its restatement (≈ 15-60 more output tokens, inside the 512 cap), removed before the judge | everything of arm Q2: question rate 2, `compress_query`, seed 42, start P, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, the same code md5s as 198503 (`train.py` 6edaec6d, `mm_collator.py` 5a8bb256, `model.py` 2a1cc007, `ft_mm_4b.sh` 2b2a9f00) | gate 4 vs `ft_P_s42` | ≈ 15, OUTSIDE the 40: build 0 (CPU) + finetune 12.5 + reads 2.5 (incl. the step-100 preview) |
+| QR. restate-then-answer at question rate 2, **released by the owner 2026-12-15** (REQUEST 19:59, "one more round", option B: seed 42 only; seed 43 only if seed 42 passes) | `scripts/qmem/restate_build.sbatch` → `data/qmem_restate_{docpages,natural}` (`restate_build.py`); `scripts/qmem/ft_qr.sbatch 42` (output `expQ/qmem/ft_qr_s42/`, step-100 snapshot `…_step100/`); reads `scripts/qmem/eval_qr.sbatch <model>` with `--env QCR=2` (restatement removed by `restate_strip.py` before the unchanged judge; read-out `restate_read.py`); the same job reads the control `ft_P_s42` fresh on photos / text / mixed, question plain, through `expQ/qmem/ctl_qr_P_s42/model` (owner REQUEST 2026-12-15 20:10) | the training target ONLY: `Question: <q>\nAnswer: <label>` instead of `<label>` — same rows, same order, every other column byte-identical (one variable vs arm Q2). Listed side effects: the training and held-out losses include the restated tokens (never compared with Q2's or the control's); each answer is generated after its restatement (≈ 15-60 more output tokens, inside the 512 cap), removed before the judge | everything of arm Q2: question rate 2, `compress_query`, seed 42, start P, 28k rows, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, the same code md5s as 198503 (`train.py` 6edaec6d, `mm_collator.py` 5a8bb256, `model.py` 2a1cc007, `ft_mm_4b.sh` 2b2a9f00) | gate 4 vs `ft_P_s42` | ≈ 16, OUTSIDE the 40: build 0 (CPU) + finetune 12.5 + reads 2.5 (incl. the step-100 preview) + the fresh control read ≈ 0.9 (photos 19:29 + text 16:47 + mixed 13:50 in job 198805) |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. Before launching two arms
 that will be compared, diff their resolved configs and list EVERY difference in this table — a comparison with
@@ -68,7 +68,8 @@ original command exactly (a flag left at its default is not a factor, but a chan
 - Outputs under `expQ/qmem/**` only; never write into a recorded dir. Eval files are named by `eval_mm_4b.sh`
   (`…_px1003520[_cml…]_qc[<R>]_mnt512_<set>.json`); the control twin is the same name without `_qc` under
   `expQ/longread/ctl_P_s4{2,3}/eval/` (house sets) or `expQ/qcomp/ctl_P_s4{2,3}/eval/` (mixed set), the uncompressed
-  twin under `expQ/base_qwen35_4b/eval/`. **This campaign never launches a control or an uncompressed cell:** while a
+  twin under `expQ/base_qwen35_4b/eval/`. **This campaign never launches a control or an uncompressed cell** (ONE exception, by the owner's word, REQUEST
+  2026-12-15 20:10: the fresh control read of photos / text / mixed inside arm QR's reads job, gate 4): while a
   needed file is missing and a sibling's cell is queued or running, `wake-when job:<its id>`; when no sibling has one
   queued, `expmon handoff add --to pisco:longread` naming the file.
 - Every intent note records the md5 of `eval_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_mm_docqa.py`,
@@ -89,7 +90,8 @@ original command exactly (a flag left at its default is not a factor, but a chan
   photos, text, mixed (question plain) and arm Q on documents and text (question as slots, rate 8), each against the
   file gate 3 pairs with. PASS for a set = 100/100 identical predictions; that set's post-merge reads then pair with its
   pre-merge files. A set below 100/100 is never paired across the merge: its gate-3 row is reported "not paired" and
-  BLOCKED.md asks the owner (a post-merge control read is a twin this campaign does not launch).
+  BLOCKED.md asks the owner (a post-merge control read is a twin this campaign does not launch; the owner allowed
+  one for arm QR, REQUEST 2026-12-15 20:10, gate 4).
   For TRAINING, arm Q2 runs post-merge code (`mm_collator.py` 5a8bb256, `train.py`) while arm Q and the control ran
   8ca0cd51: listed difference, no effect on the batches (the only finetune-collator change is a raise; a run that does
   not raise built the same batches), on resume (a LoRA compressor loads as before) or on `eval_loss`; the trainer's
@@ -209,18 +211,27 @@ redirect, not to finish.
   photos +19.8% (expected ≈ +28%: lower, a photo question is shorter than the 4× estimate assumed). Identity cell 199242
   (`scripts/qmem/identity2.sbatch`, stage identity3, 2026-12-15) FAILED on all 5 sets (photos 76, text 98, mixed 92,
   arm-Q documents 85, arm-Q text 96 of 100; inputs identical 100 / 100): the guard rows, the rate 2 − rate 8 rows and
-  the QC=0 text row are reported "not paired" (owner REQUEST 2026-12-15 20:02, answer A, 0 GPU-h). The documents row
-  pairs (196494). The owner then chose one more round (REQUEST 2026-12-15 19:59, option B): arm QR, gate 4.
+  the QC=0 text row are reported "not paired" (owner REQUEST 2026-12-15 20:02, answer A, 0 GPU-h; REQUEST 20:10 "not
+  paired, plus the control read": a fresh control read joins arm QR's reads job, gate 4). The documents row pairs (196494). The owner then chose one more round (REQUEST 2026-12-15 19:59, option B): arm QR, gate 4.
 - **Gate 4 (arm QR, restate-then-answer; written 2026-12-15 BEFORE its cells):** the same read as gate 3 (`QC=1
   QCR=2`, `eval_qr.sbatch`), the restatement removed by `restate_strip.py` before the unchanged judge, minus
   `ft_P_s42` plain. **Format check first:** the documents read restates on ≥ 90% of rows (`restated_share`), else
   gate 4 is NOT TESTED (the model did not learn the task; reported, nothing concluded about restate-then-answer).
-  **Same bar as gates 2 / 3:** documents CI lower bound above −3 pt → PASS on seed 42 → BLOCKED.md (seed 43 ≈ 13 GPU-h
-  + a fresh control read of photos / text / mixed ≈ 1.5 GPU-h so the guards pair; both need more cells than
-  CAMP_MAX_CELLS); [−4, −3] → PROMISING (one owner question, the repeat rule below); below −4 → arm QR closed and the
-  campaign closes (the owner's answer was "one more round"): final report, RETRO, stand-by. Guards (photos, text,
-  mixed): their control files predate merge 9ac6bf7 and failed the identity re-check → reported "not paired",
-  descriptive; a guard never licenses a pass, and a guard point estimate below −3 pt is named in the verdict.
+  **Guards pair (owner REQUEST 2026-12-15 20:10, written before the cells):** the reads job also reads the control
+  `ft_P_s42` fresh, question plain, on photos / text (CML 4096) / mixed (TOPK 8, CML 2048) — same code, job and node
+  as the arm's reads. Its health: n judged (1,500 / 1,500 / 500), `judge_unparseable` 0, question plain, `<MEM>` count
+  equal row for row to the recorded control (same inputs). Health PASS → that guard pairs with it and gate 2's guard
+  bar applies: no guard CI lower bound below −3 pt. Health FAIL or the read missing → that guard falls back to the
+  recorded pre-merge control, "not paired", descriptive (owner answer A). A photos or text GAIN is never a result
+  (slot-budget rule); a guard never licenses a pass.
+  **Same bar as gates 2 / 3:** documents CI lower bound above −3 pt and no paired guard below −3 pt → PASS on seed 42 →
+  BLOCKED.md (seed 43 ≈ 13 GPU-h + a fresh seed-43 control read ≈ 1 GPU-h; both need more cells than CAMP_MAX_CELLS);
+  documents above −3 pt (or in [−4, −3]) but a paired guard's lower bound below −3 pt → GUARD FAIL, not a pass: one
+  owner question (close, or seed 43); [−4, −3] with the guards clear → PROMISING (one owner question, the repeat rule
+  below); documents below −4 → arm QR closed and the campaign closes (the owner's answer was "one more round"): final
+  report, RETRO, stand-by. Beside the guards, deciding nothing: fresh − recorded control per set (run noise across
+  jobs / nodes, with the count of identical predictions: evidence on the untested "rounding between nodes" cause) and
+  arm Q2's gate-3 guard reads (198805) − the fresh control (today's code, another job).
   Known positive: uncompressed − control on documents ≥ +10 pt (recorded +17.4). Reported beside, deciding nothing:
   QR − Q2 on every set (same code, same inputs: the arm's one change, paired; a QC=1 read must carry EXACTLY Q2's
   `<MEM>` count on every row), word-for-word restatement share and content-word recall (D2's known positive: the
@@ -303,8 +314,8 @@ redirect, not to finish.
   4:44, job 195754) · probe R 0.5 · arm A 2 (qcomp read 6 sets in 2:00 h, job 195793 → 3 house sets ≈ 1 h per seed) ·
   gate-1 smoke 0.6 (qcomp 35:03, job 195755) · two finetunes 22 (10:54 / 10:55 h measured, jobs 195782 / 195783) ·
   arm Q evals 2 per seed = 4 · control, uncompressed and mixed-control reads 0 (read from longread / qcomp) ·
-  health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it** (16.7 spent with identity3). **Arm QR (restate, ≈ 15 for seed 42) is OUTSIDE it too** (owner REQUEST
-  2026-12-15 19:59). **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈ 25.5 spent by 2026-12-12).
+  health cells 0 · ≈ 10 slack. **Arm Q2 (rate 2, ≈ 15 for seed 42 incl. A2 and the preview; ≈ 13 more for seed 43 if earned) is OUTSIDE it** (16.7 spent with identity3). **Arm QR (restate, ≈ 16 for seed 42, incl. the
+  fresh control read ≈ 0.9 the owner added, REQUEST 20:10) is OUTSIDE it too** (owner REQUEST 2026-12-15 19:59). **Round 2 probes D1-D5 (≈ 5 GPU-h) are INSIDE it** (≈ 25.5 spent by 2026-12-12).
 - Cells ≤ 30, wakes ≈ 30. Over either: BLOCKED.md. Arm QR takes the last 3 cells (build, finetune, reads: 27 → 30):
   the owner's yes of 2026-12-15 covered a recommendation that asked to raise CAMP_MAX_CELLS to 36, but campaign.conf
   still says 30 and only the owner edits it, so QR is cut to fit 30 (no separate smoke cell; the reads launcher smokes
