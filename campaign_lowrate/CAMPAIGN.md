@@ -322,9 +322,13 @@ says the opposite: seed 43 (job 199324, COMPLETED 0:0) reads .3973 against the t
 length test the law defines (10 vs 40 pages, the same 1,407 questions, `length_effect.py --strip_bucket`) gives
 **Δ_len_rate = −6.9 pt [−9.6, −4.2]**, sign p 4.7e−07, n 1,407. Its two known-positive controls passed the same
 wake: campaign longdoc's arm-U dilution recovers at +3.34 pt (recorded +3.34, bar ±0.1) and a file paired with
-itself gives exactly +0.0000. The sign is therefore measured and it is NEGATIVE at seed 43: the extra slots help
-at 4 and 10 pages and hurt at 40. Seed 42's 40-page row (job 199323) is still running, so the gate is read at one
-seed only until it lands.
+itself gives exactly +0.0000. **Confirmed at the SECOND seed 2026-12-16** (job 199323, COMPLETED 0:0 at 08:09
+on its sixth attempt): seed 42 reads .3696 against the trained rate's .4193 = **−5.0 pt [−7.1, −2.9]**,
+McNemar 81 / 151, p < .001, n 1,407, and **Δ_len_rate = −8.4 pt [−11.1, −5.7]**, sign p 3.1e−09, with the same
+two controls passing at that seed (arm-U +0.0284 against the recorded +0.02843; self-pair +0.0000). So the
+prediction's second half is wrong at BOTH seeds, by the same sign and a similar size: the extra slots help at
+4 and 10 pages and hurt at 40. Gate G1 at 40 pages and gate G2 are closed on rate 4; only rate 2 at 40 pages
+(jobs 199776 / 199777) is still open.
 **Correction kept from the verifier pass:** the wording "the gain shrinks with length" was withdrawn as a reading
 ACROSS question sets (house documents are a DIFFERENT set from the 10-page set, CIs [+1.7,+5.5] vs [+1.5,+5.5] at
 seed 42). What is written above replaces it with the within-set test the law allows, on the same 1,407 questions.
