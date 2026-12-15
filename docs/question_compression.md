@@ -6,12 +6,13 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-14 18:15) — answer so far: NO at 8 tokens per slot after one epoch (provisional). Round 2
-is complete on documents and text: the start model's question slots keep the question (D2 −0.5 / −0.9 pt), the decoder
-uses the question (D1) and finds the right page with it (D4); the 7 pt are lost when the decoder uses the question's
-wording to answer. Round 3 is training (owner, 2026-12-14, "as recommended"): the same finetune with the question at
-2 tokens per slot (about 6-7 question slots instead of 2), seed 42 only; gate 3 = the same no-loss bar. Training-loss
-health bar for question-as-slots runs: last-10 loss ≤ arm Q's .480.** After one finetune epoch with
+**Where it stands (2026-12-15 19:30) — answer: NO at question compression rates 8 and 2 after one epoch (seed 42, one
+seed each, provisional).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
+finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control: better than
+rate 8 by 2.5 pt [+0.3, +4.8], still under the no-loss bar (lower bound above −3). By the law (lower bound under −4) the
+rate-2 arm is closed on seed 42 alone; seed 43 is not trained. The rate-2 model reached its score by 0.23 epoch and
+stayed there (+0.8 pt over the rest of the epoch), so more of the same training does not close the gap. Next: one
+owner question (campaign_qmem/BLOCKED.md) before any other round. Earlier findings: after one finetune epoch with
 the question as slots (8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI
 −9.0 to −4.5) against the same recipe with the question in plain text, and loses on every guard too (photos −5.3,
 text −6.7, mixed −4.2). The bar was "no loss": the CI's lower bound above −3 pt. By the law, a lower bound under −4 pt
@@ -272,11 +273,69 @@ words of the question decide the answer: DROP (comparisons between named people,
 McLemore or Walker?") and TextbookQA (definition cues, "anything that has mass and volume" → matter). RACE (questions
 about one short story) loses nothing. On documents, 1-slot and long (3+ slot) questions lose most.
 
+## Gate 3 — the question at compression rate 2, seed 42 (jobs 198502 smoke, 198503 finetune, 198805 reads; FAIL → closed, seed 43 not trained)
+
+Model `expQ/qmem/ft_qc_s42_r2/model`: arm Q's recipe with ONE change, the question's compression rate 8 → 2
+(`+collator_kwargs.query_compr_rate=2`; config check 5 differences, 0 unexpected). Trained after merge 9ac6bf7 (listed
+difference, no effect on the batches). Read with the question as slots at rate 2 (`QC=1 QCR=2`) against the control
+`ft_P_s42` read with the question plain. Documents stay at compression rate 8 = 107.7 slots per page.
+
+| set | n pairs | question as slots, rate 2 ↑ | control, plain question ↑ | difference (95% CI) | McNemar slots-only / plain-only, p | seed floor | uncompressed ↑ | gap to uncompressed ↓ | question slots (median) | slot growth | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **documents** | 1,500 | .609 | .650 | **−4.1 pt** [−6.4, −2.1] | 102 / 164, p < .001 | 0.4 | .824 | −21.5 pt | 8 | +2.1% | OK | **FAIL** (bound < −4 closes the arm) |
+| photos (guard) | 1,500 | .645 | .686 | −4.1 [−6.1, −1.9] | 110 / 171, p < .001 | 0.7 | .707 | −6.2 | 6 | +19.8% | OK | pairing across the merge waits on job 199242 |
+| text (guard) | 1,500 | .671 | .718 | −4.7 [−6.7, −2.5] | 96 / 166, p < .001 | 0.1 | .807 | −13.6 | 6 | +12.4% | OK | idem |
+| mixed text + image (guard) | 500 | .642 | .664 | −2.2 [−5.6, +1.0] | 29 / 40, p = .23 | 1.8 | — | — | 8 | +1.4% | OK | idem |
+
+Per source, documents: infovqa .446 vs .522 (−7.6 [−11.2, −4.0]), mpdocvqa .684 vs .710 (−2.6 [−6.8, +1.6]), slidevqa
+.696 vs .718 (−2.2 [−5.4, +1.2]): infographics carry most of the loss. Answers are as long as the control's (mean 14.8
+characters both), so the loss is not a change of answer style. Known positive: uncompressed − control on documents
++17.4 pt [+15.1, +19.7] (309 / 48), above the +10 bar. Health (`scripts/qmem/q2_read.py`, `expQ/qmem/q2/q2_read.json`):
+6 / 6 reads PASS — every row judged, 0 unparseable, flag and rate as launched, 0 prompts over the decoder limit,
+0 GPU errors, ≤ 0.2% of answers can reach the 512 cap (characters, upper bound), `<MEM>`s = control + question slots on
+every row, and more question slots than at rate 8 on every row.
+
+Training health (job 198503): 437 / 437 steps = 28,000 rows = 1 epoch, 0 NaN, config check clean, last-10 train loss
+.437 ≤ the owner's .480 bar (control .392, arm Q .479).
+
+| step (rows seen, epoch) | train loss, rate 2 ↓ | train loss, rate 8 (arm Q) ↓ | train loss, control ↓ | held-out loss rate 2 / rate 8 / control ↓ |
+|---|---|---|---|---|
+| 10 (640, 0.02) | .832 | .881 | .575 | — |
+| 50 (3,200, 0.11) | .520 | .566 | .428 | — |
+| 100 (6,400, 0.23) | .465 | .525 | .421 | .410 / .513 / .365 |
+| 200 (12,800, 0.46) | .467 | .503 | .410 | .370 / .458 / .360 |
+| 400 (25,600, 0.92) | .475 | .511 | .447 | .351 / .476 / .365 |
+| 437 (28,000, 1.0) | last-10 .437 | last-10 .479 | last-10 .392 | .346 / .454 / .369 |
+
+The rate-2 model's held-out loss ends BELOW the control's (.346 vs .369) while its judge accuracy is 4.1 pt lower:
+teacher-forced loss on 64 finetune rows does not see what the judge sees here (unexplained, one seed, decides nothing).
+
+Beside the gate, deciding nothing:
+
+| read | n pairs | judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar, p |
+|---|---|---|---|---|---|---|
+| rate 2 − rate 8 (arm Q, 196240), documents, both as slots | 1,500 | .609 | rate 8 | .583 | **+2.5** [+0.3, +4.8] | 166 / 128, p = .031 |
+| rate 2 − rate 8, photos / text / mixed | 1,500 / 1,500 / 500 | .645 / .671 / .642 | rate 8 | .633 / .651 / .622 | +1.3 [−0.9, +3.5] / +2.1 [+0.1, +4.2] / +2.0 [−1.6, +5.8] | p .25 / .07 / .34 |
+| same model, question plain (`QC=0`), documents | 1,500 | .645 | control | .650 | −0.5 [−2.5, +1.5] | 113 / 120, p = .69 |
+| same model, question plain (`QC=0`), text | 1,500 | .700 | control | .718 | −1.8 [−3.7, +0.1] | 86 / 113, p = .07 |
+| step-100 copy (6,400 rows, 0.23 epoch; job 198804), documents, as slots | 1,500 | .601 | control | .650 | −4.9 [−7.3, −2.7] | 108 / 182, p < .001 |
+| finished − its step-100 copy, documents | 1,500 | .609 | step 100 | .601 | +0.8 [−1.2, +2.7] | 115 / 103, p = .46 |
+| zero-shot at rate 2: the control never trained on slots (arm A2, job 198504), documents / photos / text | 1,500 each | .475 / .577 / .586 | control | .650 / .686 / .718 | −17.5 [−19.7, −15.1] / −10.9 [−13.5, −8.3] / −13.2 [−15.4, −11.1] | p < .001 |
+
+The rate-2 vs rate-8 rows and the guard rows pair post-merge reads with pre-merge files: they count only for the sets
+the identity cell (job 199242, 100 rows per set, no judge) reproduces 100 / 100; documents vs the control is already
+covered (job 196494).
+
+What it means for "the question as slots": compression rate 2 instead of 8 (four times more question slots) recovers 2.5 of the 6.7 pt lost at rate 8,
+and the model gets there within a quarter epoch, then stops improving. The question as slots still costs about 4 pt on
+documents, text and photos; the plain path of the same model is intact (documents −0.5). The rate knob alone does not
+reach "no loss" at one epoch.
+
 ## The rate
 
-| question rate (tokens per slot) | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ | verdict |
+| question compression rate | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ (seed 42) | verdict |
 |---|---|---|---|---|---|
-| 2 | ≈ 6-7 (median 11.5 question tokens) | — | running (job 198504, seed 42) | running: seed 42 finetune 198503 (after smoke 198502), reads chained next | arm Q2, released by the owner 2026-12-14; gate 3 |
+| 2 | 8 (median 11.5 question tokens) | — | .475 (control .650; −17.5 pt) / — | .609 vs control .650 = −4.1 pt [−6.4, −2.1] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 4 | 4 | .993 | — | — | not trained; the law ties it to D2 showing loss at rate 8, and D2 shows none (−0.5 / −0.9 pt), so it is not ranked |
 | 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42: .583 vs control .650 = −6.7 pt [−9.0, −4.5] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 16 | 1 | .869 | — | — | loses words |

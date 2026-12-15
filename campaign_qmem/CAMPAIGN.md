@@ -202,6 +202,11 @@ redirect, not to finish.
   is never a result, slot-budget rule above); the QC=0 reads. The answer to "at what rate" is the coarsest question
   rate whose PASS holds at both seeds; if rate 8 fails and a finer rate passes, that finer rate is the answer. A rate
   changed at inference only is a dead end (below).
+  **Outcome (gate 3, seed 42, 2026-12-15, jobs 198503 / 198805):** documents −4.1 pt [−6.4, −2.1] → arm Q2 CLOSED on
+  seed 42 alone; seed 43 is never trained; the owner question this bullet names is BLOCKED.md of 2026-12-15. Slot-growth
+  expectation: documents +2.1% (held), text +12.4% (≈ held), photos +19.8% (expected ≈ +28%: lower, a photo question is
+  shorter than the 4× estimate assumed). Guard rows and rate 2 − rate 8 pair across merge 9ac6bf7 only after identity
+  cell 199242 (`scripts/qmem/identity2.sbatch`, stage identity3).
 - **Arm Q2 mid-run (written 2026-12-14, before its launch):** when `expQ/qmem/ft_qc_s42_r2/checkpoint-100/` exists
   (6,400 rows, 0.23 epoch), the wake copies its model files to `expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100`
   (rotation deletes it at step 300) and reads documents with `QC=1 QCR=2` (one `eval_mm_4b.sh` cell, ≈ 0.5 GPU-h);

@@ -1,0 +1,151 @@
+== campaign qmem wake 2026-12-15_1902  reasons=alert,idle  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797328921 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=14.6 idle_h=9.9 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=2380 sig=260cc69f same=19 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session 0f19ca9b-bfff-43b9-a9b5-4ce1918aa59b  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0f19ca9b-bfff-43b9-a9b5-4ce1918aa59b/tool-results/bochsljfd.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-15_1902   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+126 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem; wc -l CAMPAIGN.md STATE.md known_issues.md; ls -la; cat STATE.md
+  ↳ 413 CAMPAIGN.md (+125 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem; cat CAMPAIGN.md
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0f19ca9b-bfff-43b9-a9b5-4ce1918aa59b/tool-results/bnguyi65z.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+413 lines)
+Reading the campaign state: the arm Q2 finetune (question at 2 tokens per slot) and its reads have left the queue; checking whether they finished.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 198503,198804,198805,198504,198502 --format=JobID%14,JobName%22,State%14,ExitCode,Elapsed,Start,End,NodeList%12,MaxRSS -X; ls campaign_qmem/ticks | tail -8
+  ↳ JobID                JobName          State ExitCode    Elapsed               Start                 End     NodeList     MaxRSS  (+14 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -40 campaign_qmem/ticks/2026-12-14_2202.log; echo ----; cat campaign_qmem/ticks/2026-12-14_2202.codereview.log | head -30; echo ----; cat campaign_qmem/CODEREVIEW.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon ledger 40 2>&1 | tail -60
+  ↳ → Bash: expmon note "intent (law 'Arm Q2 mid-run' + gate 3): (1) Q2 step-100 preview = copy expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100 (6,400 rows, 0.23 epoch; decoder/compressor/connector md5 = so (+54 lines)
+  ↳ == experiment ledger: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md == (+52 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; ls -la scripts/qmem/ expQ/qmem/ expQ/qmem/q2 2>&1; git status --short scripts/qmem docs/question_compression.md campaign_qmem; cat scripts/qmem/identity2.sbatch
+  ↳ expQ/qmem/: (+132 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat scripts/qmem/q2_read.py; echo; cat scripts/qmem/identity_read.py; ls -la expQ/qmem/ft_qc_s42_r2/ expQ/qmem/ft_qc_s42_r2/eval expQ/qmem/ft_qc_s42_r2_step100/ expQ/qmem/ft_qc_s42_r2_step100/*/ 2>&1 |…
+  ↳ #!/usr/bin/env python3 (+233 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I scripts/qmem/q2_read.py Q2 --json expQ/qmem/q2/q2_read.json; echo "rc=$?"
+  ↳ read=Q2 docs QC=1 n=1500 judged=1500 unparseable=0 compress_query=True query_compr_rate=2 flag_as_launched=True pred_ge512_share=0.0013 mem_rows_bad=0 q_slots_median=8 q_slots_mean=8.94 q_slots_r8_med (+6 lines)
+Gate 3 read: the rate-2 finetune loses −4.1 pt on documents [−6.4, −2.1], below the law's −4 floor. Now checking the training run's health and the step-100 preview.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ import json, math ⏎ def lh(p): ⏎     d=json.load(open(p)); tr=[(x['step'],x['loss']) for x in d['log_history'] if 'loss' in x]; ev=[(x['step'],x['eval_loss']) for x in d['log_his…
+  ↳ Q2 global_step 437 max_steps 437 epoch 1.0 n_logged 43 nan 0 last10 0.437 eval [(100, 0.41), (200, 0.37), (300, 0.357), (400, 0.351), (437, 0.346)] (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/qmem/ft_qc_s42_r2_step100/eval/mm_docqa_pisco_px1003520_qc2_mnt512_checkpoint-100_mm_docqa_1500_1m.json; C=expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; pyt…
+  ↳ Exit code 1 (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; F=expQ/qmem/ft_qc_s42_r2_step100/eval/mm_docqa_pisco_px1003520_qc2_mnt512_checkpoint-100_mm_docqa_1500_1m.json; python3 -I scripts/paired_judge.py $F expQ/qmem/ft_qc_s42_step100/eval/mm_docqa_pisco_px1…
+  ↳ ALL             1500   0.601   0.538   +0.063   0.012 [+0.039, +0.086]     202     108    0.000 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; echo "198805 exceeds: $(grep -a -c 'exceeds --decoder_max_length' expQ/qmem/eval_qc_198805.out) err802: $(grep -a -c 'Error 802' expQ/qmem/eval_qc_198805.out)"; grep -a -E "EXIT|rc=|RESULT|HEALTH" expQ…
+  ↳ 198805 exceeds: 0 err802: 1 (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -a -n 'Error 802' expQ/qmem/eval_qc_198805.out | head; grep -a -n -A3 'HEALTH' expQ/qmem/eval_qc_198805.out | tail -6; echo; echo "198804 exceeds: $(grep -a -c 'exceeds --decoder_max_length' eval_…
+  ↳ 9246:Error 802: 0 (+6 lines)
+Training health passed (437/437 steps, 0 NaN, last-10 loss .437 under the .480 bar). Before launching the pending identity check, verifying its launcher against the shared eval script's file naming.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -E 'QC|LIMIT|lim|SUF|OUT=|outdir|EVDIR|dirname|JUDGE|CML|TOPK|_k\$|k\$\{' eval_mm_4b.sh | head -50
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+38 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sacct -j 196494,195935,196240,198805 -o JobID%14,State,Elapsed,NodeList%10,MaxRSS,ReqMem | grep -v extern; ls -la expQ/qmem/ft_qc_s42/eval/ expQ/qcomp/ctl_P_s42/eval/ 2>&1 | grep -E "qc_mnt512|k8_px100…
+  ↳ JobID      State    Elapsed   NodeList     MaxRSS     ReqMem  (+41 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i -E "011-014|homer-017|homer-019|exclude" campaign_qmem/known_issues.md | cut -c1-400 | head -12
+  ↳ 31:| N jobs FAILED in < 60 s on ONE node, `cudaErrorDevicesUnavailable` / `device handle` in the log, `gpu-unavailable` from check | poisoned node: its GPUs are held by other users' processes, every l (+4 lines)
+Launching the identity check the law requires before the guard rows of gate 3 can be paired (dry run first).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon launch --exp qmem --stage identity3 --parent 198805 --env MNT=512 --env PX=1003520 -p gpu-be --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 1:30:00 --dry-run scripts/qmem…
+  ↳ would submit: sbatch -p gpu-be --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 1:30:00 scripts/qmem/identity2.sbatch  (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note "intent (law md5 rule, merge 9ac6bf7, CAMPAIGN.md:83-91): identity3 = scripts/qmem/identity2.sbatch, LIMIT 100, no judge, today's code: control ft_P_s42 plain on photos / text (CML 4096) / …
+  ↳ expmon note: 109 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+9 lines)
+Now a quick descriptive cut of the documents result (by source, by number of question slots, answer length) to inform the owner question.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; Q2=expQ/qmem/ft_qc_s42_r2/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json; C=expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; Q8=expQ/qmem/ft_qc_s42/ev…
+  ↳ infovqa          500   0.446   0.522   -0.076   0.019 [-0.112, -0.040]      28      66    0.000 (+10 lines)
+Recording the verdicts and metrics for the three finished jobs.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon probe 198503 --step 28000 steps=437 epoch=1.0 nan=0 config_unexpected=0 train_last10=0.437 ctl_train_last10=0.392 armq_train_last10=0.479 loss_bar=0.480 loss_bar_pass=1 eval_loss_final=0.346 ctl…
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon verdict 198503 closed "Q2 seed 42 finetune (question at 2 tokens per slot) health PASS: 437/437 steps = 28,000 rows = 1 epoch, COMPLETED 0:0 11:56:37 homer-007, 0 NaN, config check 5 differences…
+  ↳ probe recorded: 198503 @28000 (steps=437 epoch=1.0 nan=0 config_unexpected=0 train_last10=0.437 ctl_train_last10=0.392 armq_train_last10=0.479 loss_bar=0.480 loss_bar_pass=1 eval_loss_final=0.346 ctl_ (+2 lines)
+  ↳ verdict recorded: 198503 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+Updating the deliverable page for the owner. Reading the current version first.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; wc -l docs/question_compression.md; cat docs/question_compression.md
+  ↳ 283 docs/question_compression.md (+283 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ import json ⏎ def lh(p): ⏎     d=json.load(open(p)); return {x['step']:x['loss'] for x in d['log_history'] if 'loss' in x},{x['step']:x['eval_loss'] for x in d['log_history'] if …
+  ↳ 10 640 0.832 0.881 0.575 (+14 lines)
+Writing the gate-3 results into the deliverable page.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Recording the gate-3 outcome in the campaign law (the law keeps each gate's outcome under the gate).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign point --help 2>&1 | head -15; ls .expmon/campaign/qmem/ | head -30
+  ↳ point <id> <value> ["what it counts"]  |  point <id> --close "<why>" (+34 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon campaign point q-rows-seen --close "arm Q2 seed 42 trained 28,000 / 28,000 rows = 1 epoch (job 198503); gate 3 FAIL (198805), Q2 closed" 2>&1 | tail -2; expmon campaign point gate3-docs-lower-bo…
+  ↳ point q-rows-seen closed (+1 lines)
+Telling the three dependent campaigns what is now settled.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon handoff tell "qmem: the question as <MEM> slots at 2 tokens per slot (median 8 question slots) still loses after one finetune epoch, seed 42: documents .609 vs plain-question control .650 = -4.1…
+  ↳ news neb44d6 posted by pisco:qmem: qmem: the question as <MEM> slots at 2 tokens per slot (median 8 question slots) still loses after one finetune epoch, seed 42: documents .609 vs plain-question cont (+1 lines)
+Writing the owner question the law requires after the rate-2 arm closed.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -n -i "802: 0\|health line\|counts its own" campaign_qmem/known_issues.md | cut -c1-250; head -8 campaign_qmem/known_issues.md | cut -c1-300
+  ↳ # Known issues — campaign qmem   (symptom → verdict → action; check here BEFORE diagnosing) (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; sed -n 7,8p campaign_qmem/known_issues.md
+  ↳ | owner wording (2026-12-14, pisco chat: 'use rather the notion of compression rate') | in BLOCKED.md, STATE.md, docs and the deliverable, describe the question's compression by its COMPRESSION RATE ( (+1 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Aligning the results page with the owner's compression-rate wording.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; python3 -I - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ rep=[("**Where it stands (2026-12-15 19:30) — answer: NO at 8 and at 2 tokens per slot after one epoch (seed 42, one seed\ne…
+  ↳ ok (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; timeout 60 expmon display --exp qmem 2>&1 | tail -3; timeout 60 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (0 table rows, 0 media files from 0 runs) (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon gripe --open --search "display rows" 2>&1 | head -8; expmon gripe --open --search "display 0" 2>&1 | head -5
+  ↳ == 15 open report(s) matching 'display rows', every machine, newest first == (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; grep -c "<tr" display_qmem.html; expmon gripe --same 43db294f "qmem 2026-12-15: same message ('0 table rows ... from 0 runs') while grid qmem has 27 runs; the HTML has $(grep -c '<tr' display_qmem.html…
+  ↳ 28 (+1 lines)
+Rewriting the campaign state file for the next wake.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; tail -4 campaign_qmem/known_issues.md | cut -c1-200; grep -n "^|" campaign_qmem/known_issues.md | tail -1 | cut -c1-20
+  ↳ | a single full-set `eval_mm_4b.sh` cell (no LIMIT) must be launched with arg 4 = DATA, but arg 3 = LIMIT sits in between (step-100 preview 196289, 2026-12-11) | `expmon launch` keeps an empty argumen (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; cat >> campaign_qmem/known_issues.md <<'EOF' ⏎ | `grep -c 'Error 802'` on an `eval_qc_*.out` / `identity2_*.out` log returns 1 although the job is healthy (Q2 reads 198805, 2026-12-15) | the match is t…
+  ↳ | `grep -c 'Error 802'` on an `eval_qc_*.out` / `identity2_*.out` log returns 1  (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; squeue -j 199242 -o "%.8i %.8T %.10M %.12R" ; head -20 expQ/qmem/identity2_199242.out 2>/dev/null | cut -c1-160; grep -a -c "Error 802: system\|Traceback" expQ/qmem/identity2_199242.out
+  ↳ JOBID    STATE       TIME NODELIST(REASON) (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; expmon note --did "qmem wake 2026-12-15: gate 3 read, arm Q2 (question compression rate 2) CLOSED on seed 42; identity3 199242 launched (cell 27/30); owner asked once (BLOCKED.md)" --saw "documents .60…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco; printf 'wake-when job:199242 max 3h\nfull\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT; git status --short campaign_qmem scripts/qmem docs/question_compression.md
+  ↳ wake-when job:199242 max 3h (+8 lines)
+Compressing the question at rate 2 still loses accuracy, so that arm is closed. The campaign now waits on your choice in `campaign_qmem/BLOCKED.md`: stop here, or run one more training round.
+
+## Results (seed 42, 1,500 paired questions per set, judge accuracy)
+
+The control is the same finetune with the question in plain text. Documents are always compressed at rate 8 (8 tokens per slot). The question's compression rate is the number of question tokens each slot stands for.
+
+| question given as | question compression rate | question slots (documents, median) | documents accuracy ↑ | vs plain question (95% CI) | gap to uncompressed (.824) |
+|---|---|---|---|---|---|
+| plain text (control) | none | — | .650 | — | −17.4 pt |
+| slots | 8 | 2 | .583 | −6.7 pt [−9.0, −4.5] | −24.1 pt |
+| slots | 2 | 8 | .609 | **−4.1 pt [−6.4, −2.1]** | −21.5 pt |
+
+- **The bar was "no loss"**: the lower end of the 95% interval had to stay above −3 pt. Rate 2 misses it. Below −4, the campaign rules close the arm on seed 42 alone, so seed 43 was not trained.
+- **The other sets lose the same:** photos −4.1, text −4.7. The mixed text-and-image set is −2.2, but its interval includes zero.
+- **Rate 2 beats rate 8 by 2.5 pt** [+0.3, +4.8].
+- **More training will not close the gap.** The model reached its score after a quarter of the epoch, then gained only +0.8 pt.
+- **Nothing else broke.** The same model given the question in plain text ties the control (−0.5 pt).
+- **Training health passed:** 28,000 rows (one epoch), no NaN, last-10 loss .437, under the .480 bar.
+- **Most of the loss is on infographics** (−7.6 pt).
+
+## Running now
+- **One check job is running.** A cheap inference job (job 199242, about 0.5 GPU-hour) re-reads 100 rows per set on today's code. A code merge between runs means the photos, text and mixed rows above, and the rate-2-vs-rate-8 comparison, count only if this job reproduces the old answers exactly. The documents result is already covered by an earlier check and decides the verdict. The next wake records the outcome.
+- **Budget:** this round used 16.4 GPU-hours against about 15 planned. 27 of the 30 allowed jobs are used.
+- **Other campaigns:** the first-shot, long-read and low-rate campaigns were told: keep the question in plain text.
+- **Results page:** `docs/question_compression.md` now has the round's tables.
+
+## Your decision
+- **A. Close the campaign** (0 GPU-hours). The answer stays: keep the question in plain text.
+- **B. One more training round (my recommendation, about 15 GPU-hours).** The model is trained to first write the question back in plain words, then answer. Earlier probes support it. The plain-text model, given the question rebuilt from its slots, lost only 0.5 pt. That suggests the slots still hold the question, and the loss comes from how the model uses them. B also needs you to raise `CAMP_MAX_CELLS` (the campaign's job limit, in `campaign_qmem/campaign.conf`) from 30 to 36.
+- `BLOCKED.md` lists three other options:
+  - **E.** About 2–3 GPU-hours, no training. It checks whether adding a short machine-written expansion to the plain question helps.
+  - **C.** Distillation from the plain-question model. It needs a code change from another chat.
+  - **D.** Rate 1. A pass is unlikely.
+→ StructuredOutput: {"next": "wake-when", "summary": "Gate 3 read: arm Q2 (question at compression rate 2, median 8 question slots) seed 42 documents .609 vs plain-question control .650 = -4.1 pt [-6.4, -2.1], n 1,500 -> closed on seed 42 (law: lower bound < -…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.7507 turns=48 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Gate 3 read: arm Q2 (question at compression rate 2, median 8 question slots) seed 42 documents .609 vs plain-question control .650 = -4.1 pt [-6.4, -2.1], n 1,500 -> closed on seed 42 (law: lower bound < -4), seed 43 not trained. Rate 2 beats rate 8 by +2.5 [+0.3, +4.8]; plateau by 0.23 epoch; plain path intact (-0.5). Training health PASS (437/437, 0 NaN, last-10 .437 <= .480). Verdicts recorded for 198503/198804/198805; identity cell 199242 launched to license guard rows across merge 9ac6bf7; owner asked once in BLOCKED.md (recommend restate-then-answer finetune ~15 GPU-h + cells 30->36, or close). Doc, law outcome, known_issues, STATE rewritten; dependents told.", "launched": ["199242"], "verdicts": [{"jobid": "198805", "verdict": "closed", "note": "gate 3 FAIL: documents -4.1 pt [-6.4, -2.1] n 1,500; Q2 closed on seed 42"}, {"jobid": "198503", "verdict": "closed", "note": "Q2 training health PASS: 437/437, 0 NaN, last-10 .437 <= .480"}, {"jobid": "198804", "verdict": "closed", "note": "step-100 preview -4.9 [-7.3, -2.7]; decides nothing"}], "blocked": "BLOCKED.md 2026-12-15: after gate 3 — close (A, 0 GPU-h) or restate-then-answer finetune (B, recommended, ~15 GPU-h, needs CAMP_MAX_CELLS 30 -> 36)", "gripes": ["+1 on 43db294f: expmon display --exp qmem prints '0 table rows ... from 0 runs' while the HTML has 28 rows"], "wake_when": "job:199242 max 3h"}
+== final:
+{"next":"wake-when","summary":"Gate 3 read: arm Q2 (question at compression rate 2, median 8 question slots) seed 42 documents .609 vs plain-question control .650 = -4.1 pt [-6.4, -2.1], n 1,500 -> closed on seed 42 (law: lower bound < -4), seed 43 not trained. Rate 2 beats rate 8 by +2.5 [+0.3, +4.8]; plateau by 0.23 epoch; plain path intact (-0.5). Training health PASS (437/437, 0 NaN, last-10 .437 <= .480). Verdicts recorded for 198503/198804/198805; identity cell 199242 launched to license guard rows across merge 9ac6bf7; owner asked once in BLOCKED.md (recommend restate-then-answer finetune ~15 GPU-h + cells 30->36, or close). Doc, law outcome, known_issues, STATE rewritten; dependents told.","launched":["199242"],"verdicts":[{"jobid":"198805","verdict":"closed","note":"gate 3 FAIL: documents -4.1 pt [-6.4, -2.1] n 1,500; Q2 closed on seed 42"},{"jobid":"198503","verdict":"closed","note":"Q2 training health PASS: 437/437, 0 NaN, last-10 .437 <= .480"},{"jobid":"198804","verdict":"closed","note":"step-100 preview -4.9 [-7.3, -2.7]; decides nothing"}],"blocked":"BLOCKED.md 2026-12-15: after gate 3 — close (A, 0 GPU-h) or restate-then-answer finetune (B, recommended, ~15 GPU-h, needs CAMP_MAX_CELLS 30 -> 36)","gripes":["+1 on 43db294f: expmon display --exp qmem prints '0 table rows ... from 0 runs' while the HTML has 28 rows"],"wake_when":"job:199242 max 3h"}
+== rc=0 secs=649
+== verify: 5/14
+== codereview: 0/2

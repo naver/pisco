@@ -1,0 +1,25 @@
+== code review 2026-12-15_1902  model=claude-sonnet-5-5  files=2 (the wake's own: 2)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+== session 9e69a195-a0cb-4cea-9a9f-7a97a211f485  model claude-sonnet-5-5  tools 28
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qmem -- 2026-12-15_1902 (+210 lines)
+→ Grep: {"pattern": "QC|CML|_lim|LIMIT|OUT=|dirname|JUDGE|PX|MNT", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content"}
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+19 lines)
+→ Glob: {"pattern": "scripts/qmem/*", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh
+  ↳ 20	CKPT=${1:?model dir} (+47 lines)
+→ Grep: {"pattern": "ALL ", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py", "output_mode": "content", "-n": true}
+  ↳ No matches found
+→ Grep: {"pattern": "print|ALL|stdout|stderr", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py", "output_mode": "content", "-n": true}
+  ↳ 72:    # Checks on stderr, so the table on stdout keeps its format for the scripts that read it (code review 2026-12-11). (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/identity_read.py
+  ↳ 1	"""Campaign qmem, the identity cell of the law's md5 rule (campaign_qmem/CAMPAIGN.md, "One exception, earned by a (+50 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/paired_judge.py
+  ↳ 60	    ap = argparse.ArgumentParser() (+48 lines)
+→ StructuredOutput: {"summary": "The change adds an identity-check launcher (five 100-row reads of today's code against pre-merge result files) and a read-out script for the rate-2 arms. Both look safe to run: the output names the launcher expects match what e…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.2187 turns=10 is_error=False denials=0
+== declared: {"summary": "The change adds an identity-check launcher (five 100-row reads of today's code against pre-merge result files) and a read-out script for the rate-2 arms. Both look safe to run: the output names the launcher expects match what eval_mm_4b.sh writes, and q2_read.py parses the paired_judge.py table correctly. Two suggestions remain: the identity verdict ignores `<MEM>` counts, and the launcher can exit 0 when a read produced no file.", "findings": [{"file": "scripts/qmem/identity2.sbatch", "severity": "suggestion", "line": 55, "problem": "If an eval exits 0 but leaves no output file, `r` stays 0 and the identity step is skipped. No failure is recorded, so the job exits 0 with `identity_pass` below the number of reads. A caller that checks only the exit code would count that as a pass.", "fix": "Set `r=1` (or RC) when `r -eq 0` and `$NEW` is missing."}, {"file": "scripts/qmem/identity2.sbatch", "source": "scripts/qmem/identity_read.py", "severity": "suggestion", "line": 22, "problem": "The header says a read passes on 100/100 identical predictions and `<MEM>` counts. `identity_read.py` computes `ok = not diff`, which looks at predictions only, so a `mems_used` or prompt-token mismatch still gives PASS. That is the code change the identity check is meant to catch, for example extra question slots on a QC=0 read.", "fix": "Make `ok` also require `not mems` (and optionally `not toks`), or correct the header to say predictions only."}]}
+== final:
+{"summary":"The change adds an identity-check launcher (five 100-row reads of today's code against pre-merge result files) and a read-out script for the rate-2 arms. Both look safe to run: the output names the launcher expects match what eval_mm_4b.sh writes, and q2_read.py parses the paired_judge.py table correctly. Two suggestions remain: the identity verdict ignores `<MEM>` counts, and the launcher can exit 0 when a read produced no file.","findings":[{"file":"scripts/qmem/identity2.sbatch","severity":"suggestion","line":55,"problem":"If an eval exits 0 but leaves no output file, `r` stays 0 and the identity step is skipped. No failure is recorded, so the job exits 0 with `identity_pass` below the number of reads. A caller that checks only the exit code would count that as a pass.","fix":"Set `r=1` (or RC) when `r -eq 0` and `$NEW` is missing."},{"file":"scripts/qmem/identity2.sbatch","source":"scripts/qmem/identity_read.py","severity":"suggestion","line":22,"problem":"The header says a read passes on 100/100 identical predictions and `<MEM>` counts. `identity_read.py` computes `ok = not diff`, which looks at predictions only, so a `mems_used` or prompt-token mismatch still gives PASS. That is the code change the identity check is meant to catch, for example extra question slots on a QC=0 read.","fix":"Make `ok` also require `not mems` (and optionally `not toks`), or correct the header to say predictions only."}]}
+== rc=0
