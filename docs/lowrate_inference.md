@@ -4,10 +4,11 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-Status 2026-12-15 23:55: **the first full-set accuracy reads have landed.** Reading at 4 tokens per slot
-(twice the slots) is **better** than the trained rate on 4-page house documents at both seeds and on 10-page
-documents at both seeds; reading at 2 tokens per slot helps on house documents and does nothing on 10 pages.
-The 40-page rows — the ones the owner's question turns on — are still running. Sections 1-3 are the engineering
+Status 2026-12-16 00:40: **the first full-set accuracy reads have landed.** Reading at 4 tokens per slot
+(twice the slots) beats the trained rate on 4-page house documents at both seeds (+3.7 / +3.6 pt, both CIs above
+0, both clearing the owner's +3-pt bar) and on 10-page documents at both seeds (+3.4 pt, bar cleared, and +2.2 pt,
+0.8 pt under the bar = PROMISING by the law, not a pass). Reading at 2 tokens per slot helps on house documents
+and does nothing on 10 pages. The 40-page rows — the ones the owner's question turns on — are still running. Sections 1-3 are the engineering
 checks; section 4 holds the accuracy tables, section 5 what is still missing.
 
 ---
@@ -101,14 +102,24 @@ capped at 512 tokens.
 
 Health of every finished row: all 1 500 / 1 407 rows judged, `judge_unparseable` 0, **zero** prompts over the
 decoder limit, longest prompt 1 060 of 2 048 (house, rate 4), 2 023 of 3 072 (house, rate 2), 2 786 of 3 328
-(10 pages, rate 4), 5 196 of 6 144 (10 pages, rate 2). The share of answers at the 512-token cap is being
-measured on all ten files by job 199566 and is added here next wake; in the 20-question trials it was 0 %.
+(10 pages, rate 4), 5 196 of 6 144 (10 pages, rate 2). **Answers at the 512-token cap, measured on all ten files
+(job 199566, the six low-rate rows and their four trained-rate twins):** 0.13 % and 0.07 % on house documents at
+rate 4 / rate 2, 1.28 % and 2.06 % on 10 pages at rate 4 / rate 2, against 0.00 % and 1.14 % at the trained rate —
+every row far under the law's 5 % bar, so no score here is distorted by the cap.
+
+**Where the house-document gain comes from** (judge accuracy per source, 500 questions each, rate 4 vs the trained
+rate, seed 42 / seed 43): InfographicVQA .548 / .552 vs .522 / .502, MP-DocVQA .780 / .774 vs .710 / .696,
+SlideVQA .732 / .720 vs .718 / .740. The gain is in the dense printed pages; slides, which are already easy, do
+not move.
 
 **What the finished rows say.** More slots at inference help, and they help at both seeds. Giving the decoder
 twice as many slots per page, with no training at all, is worth about **+3.6 pt on 4-page house documents** and
-**+2.2 to +3.4 pt on 10-page documents**. Four times the slots (2 tokens per slot) buys nothing beyond that: it
-matches rate 4 on house documents and falls back to the trained rate on 10 pages, while costing a third more
-time per question. The price of rate 4 is small — 3 to 10 % more model time per question.
+**+2.2 to +3.4 pt on 10-page documents**. Four times the slots (2 tokens per slot) buys nothing beyond that, and
+on long documents it costs: read on the SAME model and the SAME questions (seed 42, jobs 199325 vs 199323),
+rate 2 − rate 4 = **−0.3 pt [−1.9, +1.4]**, McNemar p = .76 on house documents (n 1 500 pairs) and **−4.1 pt
+[−6.0, −2.1]**, 63 / 120 discordant, p < .001 on 10-page documents (n 1 407 pairs) — on top of a third more time
+per question. Twice the slots is the better of the two low rates, and the price of rate 4 is small: 3 to 10 %
+more model time per question.
 
 **What they do not say.** Nothing here answers the owner's question yet, because the owner's question is about
 **long** documents and the 40-page rows are still running. The campaign's own written prediction — a gain on
@@ -128,11 +139,14 @@ rate:
 
 | tokens per slot | Δ, 4-page house documents | Δ, 10-page documents | Δ, 40-page documents | reading |
 |---|---|---|---|---|
-| 4 | +3.7 (s42) / +3.6 (s43) | +3.4 (s42) / +2.2 (s43) | running | the gain is **not** bigger on longer documents so far |
-| 2 | +3.3 (s42) | −0.6 (s42) | not launched | four times the slots decays with length |
+| 4 | +3.7 (s42) / +3.6 (s43) | +3.4 (s42) / +2.2 (s43) | running | nothing is measured yet about length |
+| 2 | +3.3 (s42) | −0.6 (s42) | not launched | nothing is measured yet about length |
 
-Read with care: 4-page house documents are a different question set, so the three columns are three separate
-paired differences, never a paired difference of differences. The 40-page column uses the same 1 407 questions
+Read with care, and this is the correction the 2026-12-16 verifier pass forced: 4-page house documents are a
+**different question set** from the 10-page documents, so the first two columns are two separate paired
+differences — their intervals overlap ([+1.7, +5.5] against [+1.5, +5.5] at seed 42) and comparing them is not a
+test. **No length trend has been measured in this campaign**, in either direction. The only length test the law
+allows is 10 pages against 40 pages, which share the same 1 407 questions. The 40-page column uses the same 1 407 questions
 as the 10-page column and will be read with `scripts/longdoc/length_effect.py --strip_bucket`.
 
 ## 5. What is still missing before the owner's question is answered

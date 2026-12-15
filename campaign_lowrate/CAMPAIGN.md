@@ -294,16 +294,26 @@ deliberately unfinished names the properties the wake may not weaken while fixin
 **Prediction, written before any cell, kept and marked if wrong:** rate 4 gains on 40 pages and little or nothing on
 4-page house documents, so Δ_len_rate is positive; rate 2 is flat or worse than rate 4 everywhere (the trained rate-2
 chain bought nothing at 4× the slots, EXPERIMENTS.md:190, 194) and may not fit the position range at 40 pages.
-**Marked WRONG on its first half, 2026-12-16** (kept, not deleted): rate 4 gains MOST on 4-page house documents
-(+3.7 pt seed 42 / +3.6 pt seed 43, n 1,500, CI above 0 at both seeds, jobs 199323 / 199324) and less on 10 pages
-(+3.4 / +2.2 pt, n 1,407) — so the gain shrinks with length over the two lengths read so far, the opposite sign of
-the predicted Δ_len_rate. The 40-page rows decide whether that trend continues. The second half is on track: rate 2
-is at or below rate 4 everywhere read (house +3.3 pt, 10 pages −0.6 pt, job 199325), and the position range did fit.
-**A dead end of hard rule 7 is contradicted by these numbers and is NOT re-opened here:** campaign spread closed
-"a rate changed at inference only, on 4-page house documents" on job 172296 (.466 vs .488 judge = a LOSS); on the
-fp32 rebuild-P finetunes the same manoeuvre is a GAIN of +3.3 to +3.7 pt at both seeds and at both low rates.
-Different checkpoints, so this is an observation about today's models, not a licence for a house-document arm; it is
-reported in the deliverable and handed to the pisco chats, and no cell of this campaign is added for it.
+**Marked WRONG on its first half, 2026-12-16** (kept, not deleted): rate 4 gains on 4-page house documents, which
+the prediction said it would not (+3.7 pt seed 42 / +3.6 pt seed 43, n 1,500, CI above 0 at both seeds, jobs
+199323 / 199324), and gains on 10 pages too (+3.4 / +2.2 pt, n 1,407). **Corrected 2026-12-16 after the verifier:**
+the earlier wording "the gain shrinks with length" is NOT measured and is withdrawn — house documents are a
+DIFFERENT question set from the 10-page set, so those are two separate paired differences whose CIs overlap
+([+1.7,+5.5] vs [+1.5,+5.5] at seed 42), never a length trend. The ONE within-set length test the law defines
+(10 vs 40 pages, the same 1,407 questions, `length_effect.py --strip_bucket`) is still pending, so Δ_len_rate has
+no measured sign yet and the prediction's second clause is neither confirmed nor refuted. The second half is on
+track: rate 2 is at or below rate 4 everywhere read — paired on the SAME model and set at seed 42, rate 2 − rate 4
+= −0.3 pt [−1.9, +1.4] p = .76 on house documents (n 1,500) and **−4.1 pt [−6.0, −2.1]** p < .001 on 10 pages
+(n 1,407), jobs 199325 / 199323 — and the position range did fit.
+**What these numbers do and do NOT say about a dead end of hard rule 7 (corrected 2026-12-16; the dead end stays
+closed and no cell is added for it):** campaign spread's hard rule 7 lists "a rate changed at inference only" among
+its closed items, but the job quoted for it here until today, 172296 (.466 vs .488 judge, 500 questions), is the
+chain TRAINED at rate 2 (EXPERIMENTS.md:190, 194), not a rate changed at inference. The only inference-time rate
+change on record went the COARSER way — rate 16 read on a rate-8 model, −.070 judge, and the slot-dropping curve
+(EXPERIMENTS.md:478-479) — i.e. FEWER slots, the opposite manoeuvre. So the finer direction at inference was never
+measured on house documents, and this campaign's +3.3 to +3.7 pt there fills a gap in the record rather than
+contradicting a measured loss. It is reported in the deliverable and handed to the pisco chats; the house set stays
+the short-document guard and no house-document arm is opened.
 
 ## Hard rules
 1. Submissions only via `expmon launch --exp lowrate` / `expmon sweep --exp lowrate`; never raw sbatch (enforced).
@@ -318,8 +328,10 @@ reported in the deliverable and handed to the pisco chats, and no cell of this c
    with minutes-long cells running, `wake-when job:<their ids> max 60m` wakes you as they end, not on a guess.
 7. **Dead ends — do not retry (each with its source).**
    - **A rate changed at inference only, on 4-page house documents**, and a chain TRAINED at rate 2: closed
-     (`campaign_spread/CAMPAIGN.md:300-301`; job 172296, .466 vs .488 judge, "no gain for 4× MEM", EXPERIMENTS.md:190,
-     194). The owner re-opened the knob for LONG documents only (QUESTION.md:5-7); the house set is here as the
+     (`campaign_spread/CAMPAIGN.md:300-301`). **Citation corrected 2026-12-16:** job 172296 (.466 vs .488 judge,
+     500 questions, EXPERIMENTS.md:190, 194) backs the TRAINED rate-2 half only; the inference-time half rests on the
+     coarser-direction reads (rate 16 on a rate-8 model, −.070 judge; the slot-dropping curve, EXPERIMENTS.md:478-479).
+     The close itself is unchanged. The owner re-opened the knob for LONG documents only (QUESTION.md:5-7); the house set is here as the
      short-document guard, not to re-litigate that close, and a house-documents result that repeats it is the expected
      outcome, not a finding.
    - Chains TRAINED at rate 16 / 32: closed (documents −6.5 / −7.4 pt and −17.2 / −19.8 pt, EXPERIMENTS.md:508, 519).
