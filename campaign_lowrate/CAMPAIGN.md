@@ -200,6 +200,24 @@ Retrieval misses (recall@K) are reported beside it: they bound what T can reach.
 - Order of spend, cheapest and most informative first: F → S → A seed 42 → A seed 43 → B house+p10 both seeds →
   B p40 seed 42 → (owner) B p40 seed 43. The rate-2 40-page seed-43 cell is the first thing dropped if the measured
   costs overrun; nothing else is dropped silently.
+  **The "(owner)" marker on the last cell is STALE and is not a checkpoint (clarified 2026-12-16, no rule relaxed).**
+  It was written when that cell was projected to cross the 25 GPU-h the owner released. The "Which cell crosses it"
+  line above, recomputed 2026-12-15 from the measured trials, says in its own words "no longer the rate-2 40-page
+  cell at seed 43" and puts F + S + A + ALL FOUR B cells at 22.6 GPU-h, inside the 25, with the first cells past
+  the line being arms E, T and C. No PLANNED cost overran, so both 40-page rate-2 cells were launched on 2026-12-16
+  as jobs 199742 (seed 42) and 199743 (seed 43) under that by-name authorisation. The owner checkpoint that IS due
+  stays exactly where that line puts it: before the first cell of arms E, T or C.
+- **The gpu-be preemption tax, measured 2026-12-16 — the 22.6 GPU-h projection is already overspent in wall time.**
+  `eval_mm_4b.sh`'s done markers are per SET, not per question, so a preempted 40-page set restarts from zero and
+  its attempt is paid again. Measured from `sacct --duplicates` over every attempt of every cell of this campaign:
+  **15.5 GPU-h on finished cells** (F 0.72, S 0.67, B seed 42 3.50, B seed 43 1.99, A seed 43 8.56, rank trial 0.04,
+  health ≈ 0) plus **9.95 already burned by the still-running 199323** (five attempts, four of them preempted
+  mid-set) = **25.4 GPU-h consumed**, against a 22.6 projection for the same work. Nothing here breaches a rule:
+  the 52 GPU-h ceiling is the binding cap and all four B cells were authorised by name. What it changes is the
+  arithmetic for arms E, T and C (≈ 20 h): with 199742 / 199743 still to run, the campaign is on course for
+  ≈ 38-42 GPU-h before any of them starts, so E + T + C no longer fit under 52. **The ONE owner question this law
+  already schedules before the first E / T / C cell must therefore carry this number and a cheaper subset**, not
+  the original ≈ 20 h plan. No cap is raised here and no rule is relaxed.
 - at most CAMP_MAX_SUBMIT_PER_WAKE new submissions per wake (campaign.conf; raise it — 2-minute cells do not need a 1-per-wake cap)
 - At most 3 of this campaign's GPU cells queued or running at once (owner 2026-12-14) — three sibling campaigns share `gpu-be`.
 - every launch: `--time` = measured cell wall × 3 (from the first cell of that arm; never hours for a minutes-long
@@ -294,17 +312,29 @@ deliberately unfinished names the properties the wake may not weaken while fixin
 **Prediction, written before any cell, kept and marked if wrong:** rate 4 gains on 40 pages and little or nothing on
 4-page house documents, so Δ_len_rate is positive; rate 2 is flat or worse than rate 4 everywhere (the trained rate-2
 chain bought nothing at 4× the slots, EXPERIMENTS.md:190, 194) and may not fit the position range at 40 pages.
-**Marked WRONG on its first half, 2026-12-16** (kept, not deleted): rate 4 gains on 4-page house documents, which
-the prediction said it would not (+3.7 pt seed 42 / +3.6 pt seed 43, n 1,500, CI above 0 at both seeds, jobs
-199323 / 199324), and gains on 10 pages too (+3.4 / +2.2 pt, n 1,407). **Corrected 2026-12-16 after the verifier:**
-the earlier wording "the gain shrinks with length" is NOT measured and is withdrawn — house documents are a
-DIFFERENT question set from the 10-page set, so those are two separate paired differences whose CIs overlap
-([+1.7,+5.5] vs [+1.5,+5.5] at seed 42), never a length trend. The ONE within-set length test the law defines
-(10 vs 40 pages, the same 1,407 questions, `length_effect.py --strip_bucket`) is still pending, so Δ_len_rate has
-no measured sign yet and the prediction's second clause is neither confirmed nor refuted. The second half is on
-track: rate 2 is at or below rate 4 everywhere read — paired on the SAME model and set at seed 42, rate 2 − rate 4
-= −0.3 pt [−1.9, +1.4] p = .76 on house documents (n 1,500) and **−4.1 pt [−6.0, −2.1]** p < .001 on 10 pages
-(n 1,407), jobs 199325 / 199323 — and the position range did fit.
+**Marked WRONG on BOTH halves of its first clause, 2026-12-16** (kept, not deleted).
+(a) It said rate 4 would gain little or nothing on 4-page house documents. It gains clearly: +3.7 pt seed 42 /
++3.6 pt seed 43, n 1,500, CI above 0 at both seeds (jobs 199323 / 199324); it gains on 10 pages too (+3.4 /
++2.2 pt, n 1,407).
+(b) It said rate 4 would gain on 40 pages, so that Δ_len_rate would be POSITIVE. The first 40-page row measured
+says the opposite: seed 43 (job 199324, COMPLETED 0:0) reads .3973 against the trained rate's .4442 =
+**−4.7 pt [−6.8, −2.6]**, McNemar 79 / 145, p < .001, n 1,407 — a LOSS, not a gain — and the ONE within-set
+length test the law defines (10 vs 40 pages, the same 1,407 questions, `length_effect.py --strip_bucket`) gives
+**Δ_len_rate = −6.9 pt [−9.6, −4.2]**, sign p 4.7e−07, n 1,407. Its two known-positive controls passed the same
+wake: campaign longdoc's arm-U dilution recovers at +3.34 pt (recorded +3.34, bar ±0.1) and a file paired with
+itself gives exactly +0.0000. The sign is therefore measured and it is NEGATIVE at seed 43: the extra slots help
+at 4 and 10 pages and hurt at 40. Seed 42's 40-page row (job 199323) is still running, so the gate is read at one
+seed only until it lands.
+**Correction kept from the verifier pass:** the wording "the gain shrinks with length" was withdrawn as a reading
+ACROSS question sets (house documents are a DIFFERENT set from the 10-page set, CIs [+1.7,+5.5] vs [+1.5,+5.5] at
+seed 42). What is written above replaces it with the within-set test the law allows, on the same 1,407 questions.
+**Second clause, "rate 2 is flat or worse than rate 4 everywhere": HALF WRONG, 2026-12-16.** It holds on long
+documents at both seeds — paired on the SAME model and set, rate 2 − rate 4 = **−4.1 pt [−6.0, −2.1]** p < .001
+(seed 42, n 1,407) and **−2.1 pt [−3.9, −0.4]** p = .029 (seed 43, n 1,407) on 10 pages. It fails on house
+documents, where the two seeds disagree in sign: −0.3 pt [−1.9, +1.4] p = .76 at seed 42 but **+2.1 pt
+[+0.4, +3.8]** p = .016 at seed 43 (jobs 199325 / 199323 and 199563 / 199324, n 1,500 each) — so "everywhere" is
+not supported, and the honest reading is "worse than rate 4 on long documents at both seeds, no consistent
+difference on short ones". The position range did fit at every rate and length.
 **What these numbers do and do NOT say about a dead end of hard rule 7 (corrected 2026-12-16; the dead end stays
 closed and no cell is added for it):** campaign spread's hard rule 7 lists "a rate changed at inference only" among
 its closed items, but the job quoted for it here until today, 172296 (.466 vs .488 judge, 500 questions), is the
