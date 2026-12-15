@@ -1,0 +1,94 @@
+== campaign qmem wake 2026-12-15_2132  reasons=problems  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797337922 live=199392:PENDING running=0 pending=1 problems=2 problems_other=0 new=0 gpuh24=12.1 idle_h=0.4 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=5383 sig=ea173eb3 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:199392_max_24h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== session a5e97d70-baea-491c-a472-73632ebca628  model claude-opus-5-5  tools 51
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+16 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/a5e97d70-baea-491c-a472-73632ebca628/tool-results/br2c6juh8.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-15_2132   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+120 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && cat STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && cat CAMPAIGN.md
+  ↳ 463 CAMPAIGN.md (+118 lines)
+  ↳ <persisted-output> (+24 lines)
+→ Bash: grep -n "QR\|restate\|Pre-authorised\|## \|cell\b\|cells" CAMPAIGN.md | head -150
+  ↳ 5:## Mission (+80 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon logs 199391 80 2>&1 | tail -90
+→ Bash: cat known_issues.md | head -100
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/qmem/restate_build_199391.out (last 80) <== (+80 lines)
+  ↳ cat: known_issues.md: No such file or directory
+Checking the failed data-build job (199391): the data was written, but the build's own check crashed on a collator setting. Reading the build script now.
+→ Bash: cat campaign_qmem/known_issues.md | head -100; ls scripts/qmem/; grep -n "100000\|pad_to_multiple\|decoder_max_length\|MultimodalFineTuningCollator" scripts/qmem/restate_build.py
+  ↳ <persisted-output> (+13 lines)
+→ Bash: ls scripts/qmem/; grep -n "100000\|pad_to_multiple\|decoder_max_length\|Collator(\|def \|exit\|EXIT" scripts/qmem/restate_build.py | head -60; grep -c "" scripts/qmem/restate_build.py
+  ↳ attn_probe.py (+35 lines)
+→ Bash: sed -n 1,172p scripts/qmem/restate_build.py; cat scripts/qmem/restate_build.sbatch
+  ↳ """Campaign qmem, arm QR (restate-then-answer; campaign_qmem/CAMPAIGN.md gate 4, owner REQUEST 2026-12-15 19:59). (+206 lines)
+→ Bash: grep -n "\[copy\]\|\[build\]\|EXIT\|selftest\|^node\|FACTORS\|^[0-9a-f]\{8\} " expQ/qmem/restate_build_199391.out | head -30; grep -n "pad_to_multiple_of\|padding=" pisco/mm_collator.py pisco/collator.py pisco/collator_utils.py | head -20
+  ↳ 1:FACTORS kind=data_build arm=QR restate=1 query_rate=2 limit=all (+34 lines)
+→ ToolSearch: {"query": "select:WebSearch", "max_results": 1}
+→ Bash: expmon help 2>&1 | grep -in "cell\|MAX_CELLS" | head; grep -n "MAX_CELLS\|PATCH_LINES\|COMMIT_PATHS\|WRITE_ROOTS" campaign_qmem/campaign.conf 2>/dev/null
+  ↳ 31:                            they go to sbatch and stay OUT of the factor key, so --time never forks a grid cell. (+13 lines)
+→ WebSearch: {"query": "\"Truncation and padding are both activated but truncation length\" \"is not a multiple of pad_to_multiple_of\" transformers", "mode": "standard"}
+  ↳ Web search results for query: ""Truncation and padding are both activated but truncation length" "is not a multiple of pad_to_multiple_of" transformers" (+13 lines)
+The web search found only the general padding/truncation docs. I'll confirm the exact condition in the installed transformers source.
+→ Bash: f=$(ls .pixi/envs/default/lib/python3*/site-packages/transformers/tokenization_utils_base.py 2>/dev/null | head -1); echo $f; grep -n -B4 "is not a multiple of pad_to_multiple_of" "$f" | head -20; grep -m1 "^__version__" $(dirname $f)/__ini…
+  ↳ .pixi/envs/default/lib/python3.13/site-packages/transformers/tokenization_utils_base.py (+7 lines)
+→ Bash: sed -n 2370,2392p .pixi/envs/default/lib/python3.13/site-packages/transformers/tokenization_utils_base.py; sed -n 450,470p pisco/mm_collator.py; sed -n 700,720p pisco/mm_collator.py
+  ↳ max_length = self.model_max_length (+63 lines)
+→ Bash: sed -n 312,325p campaign_qmem/CAMPAIGN.md; sed -n 369,400p campaign_qmem/CAMPAIGN.md
+  ↳ ## Budget and caps (+45 lines)
+→ Bash: expmon ledger 40 2>&1 | grep -n "19939[12]\|QR_build\|ft_qr" | head; grep -rn "199391\|199392" EXPERIMENTS.md | cut -c1-900 | head -8
+  ↳ 48:- 2026-12-15 20:20 [job 199391] intent: ARM QR (restate-then-answer, owner REQUEST 2026-12-15 19:59, option B), cell 28 of 30: CPU data build, nothing trains. data/qmem_restate_{docpages,natural} = (+9 lines)
+→ Bash: sacct -j 199391 --format=JobID,State,ExitCode,Elapsed,MaxRSS,NodeList -P 2>&1 | head; ls .expmon/runs 2>/dev/null | grep -E "19939[12]" ; find .expmon -maxdepth 3 -name "*19939[12]*" 2>/dev/null | head
+  ↳ JobID|State|ExitCode|Elapsed|MaxRSS|NodeList (+2 lines)
+→ Bash: expmon runs 2>&1 | grep -E "^19939[12]" ; grep -rl "199392" .expmon 2>/dev/null | grep -v "campaign/qmem/brief\|BRIEF\|ticks" | head -5
+  ↳ 199391     ended     -           qmem           2f90d3a+dirty  restate_build.sbatch kind=data_build arm=QR restate=1 query_rate=2 limit=all | p=gpu-be,x=homer-[005-009],t=3:00:00 | /beegfs/scratch/use (+1 lines)
+→ Bash: ls campaign_qmem/ticks/ | tail -4; grep -h "expmon launch" campaign_qmem/ticks/2026-12-15_20*.log 2>/dev/null | grep -i "QR" | cut -c1-400 | head -6; head -20 scripts/qmem/ft_qr.sbatch | grep "^#SBATCH"
+  ↳ 2026-12-15_2003.verify.log (+18 lines)
+Now the one-line fix in the build's check (a file the law lets this campaign edit freely).
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py has been updated successfully.
+→ Bash: python3 -I -m py_compile scripts/qmem/restate_build.py && echo compile-ok; md5sum scripts/qmem/restate_build.py | cut -c1-8; git diff --stat scripts/qmem/restate_build.py; sed -n 96,100p scripts/qmem/restate_build.py
+  ↳ compile-ok (+8 lines)
+My edit put the comment before the rest of the line, which commented out two arguments (`image_compr_rate`, `topk_docs`). Fixing that now.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/scripts/qmem/restate_build.py has been updated successfully.
+→ Bash: python3 -I -m py_compile scripts/qmem/restate_build.py && echo compile-ok; md5sum scripts/qmem/restate_build.py | cut -c1-8; git diff scripts/qmem/restate_build.py
+  ↳ compile-ok (+14 lines)
+The fix is now one changed value, all arguments intact, and the file compiles. Checking the verifier's latest findings before recording anything.
+→ Bash: f=$(ls -t .expmon/campaign/qmem/VERIFY.md campaign_qmem/VERIFY.md 2>/dev/null | head -1); echo $f; grep -ic "unsupported" $f; grep -i "unsupported\|^verdict\|summary" $f | cut -c1-300 | head -8
+  ↳ campaign_qmem/VERIFY.md (+2 lines)
+The verifier marks 0 claims unsupported, so nothing there to fix. Recording the diagnosis and the build job's verdict.
+→ Bash: expmon note -j 199391 "result: FAILED exit 3 in 8:19 on homer-019 (MaxRSS 32.8 GB). The DATA is fine: data/qmem_restate_docpages (20,000 rows, 11G) and _natural (8,000 rows, 538M) written, copy check PASS on both (every column but mistral_l…
+  ↳ expmon note: 151 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+Now the owner question. The law says any relaunch of an arm-QR job needs the owner first, and 29 of the 30 allowed jobs are used. Writing BLOCKED.md with one recommendation and the exact commands.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/BLOCKED.md (file state is current in your context — no need to Read it back)
+Adding the new symptom to the known-issues table.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && grep -n "pad_to_multiple\|multiple of 64" known_issues.md | head -3; tail -3 known_issues.md | cut -c1-200; grep -n "^| " known_issues.md | tail -1 | cut -c1-20
+  ↳ | an identity re-read across a code update gives fewer than 100 / 100 identical predictions although every row's `<MEM>` count and prompt length are identical (199242, 2026-12-15, homer-018 vs refs fr (+3 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a measuring script builds a collator with `decoder_max_length` lifted to "no limit" (199391, 2026-12-15: 100000) and every row raises `ValueError: Truncation and padding are both activated but truncation l…
+  ↳ | a measuring script builds a collator with `decoder_max_length` lifted to "no limit" (199391, 2026-12-15: 100000) and e
+Now the deliverable page: checking whether it states the round's status, so it doesn't stay wrong.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "199391\|199392\|queued\|QR\b\|restate" docs/question_compression.md | cut -c1-250 | head -20
+  ↳ 10:42, one seed each, provisional). One more round runs: restate-then-answer (gate 4 below, results ≈ 2026-12-16 14:00).** With the question at compression rate 2 (median 8 question slots on documents (+11 lines)
+→ Bash: sed -n 8,11p docs/question_compression.md; sed -n 346,356p docs/question_compression.md
+  ↳ **Where it stands (2026-12-15 20:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed (+13 lines)
+→ Bash: python3 - <<'EOF' ⏎ p = "docs/question_compression.md" ⏎ s = open(p).read() ⏎ old1 = ("**Where it stands (2026-12-15 20:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed\n" ⏎         "42, one seed each, pro…
+  ↳ ok
+Now rewriting STATE.md in full.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && python3 - <<'EOF' ⏎ s = open("STATE.md").read() ⏎ i = s.index("**Settled**") ⏎ j = s.index("**Open, and queued**") ⏎ settled = s[i:j] ⏎ head = """# STATE — campaign qmem   (rewritten WH…
+  ↳ ok (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "decoder_inputs = self.decoder_tokenizer" pisco/mm_collator.py; sed -n 1,12p campaign_qmem/STATE.md | head -3; printf 'waiting-owner\n' > campaign_qmem/NEXT; cat campaign_qmem/NEXT
+  ↳ 456:        decoder_inputs = self.decoder_tokenizer( (+5 lines)
+→ Bash: sed -i 's/`pisco\/mm_collator.py:\n  708-717`/X/' campaign_qmem/STATE.md && grep -n "708-717" campaign_qmem/STATE.md && sed -i 's/708-717/707-716/' campaign_qmem/STATE.md && grep -c "707-716" campaign_qmem/STATE.md; expmon note --did "wake …
+  ↳ 82:  708-717`). The check's limit was 100000 (100000 % 64 = 32). The finetune's 1,024 % 64 = 0: training is not affected. (+2 lines)
+→ StructuredOutput: {"next": "waiting-owner", "summary": "The restate-then-answer round (arm QR) is paused until the owner answers. Its data build, job 199391, wrote both training sets correctly: 20,000 + 8,000 rows, and the copy check passed. Its second check…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.9883 turns=38 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "The restate-then-answer round (arm QR) is paused until the owner answers. Its data build, job 199391, wrote both training sets correctly: 20,000 + 8,000 rows, and the copy check passed. Its second check (every row through the finetune's collator) crashed on all 28,000 rows. The cause is a bug in the check itself: it set its length limit to 100000. The collator pads to a multiple of 64, and transfo…", "launched": [], "verdicts": [{"jobid": "199391", "verdict": "closed", "note": "health: copy check PASS on 28,000 rows, but the row check crashed on every row (its own limit 100000 is not a multiple of 64) and measured nothing; fixed in restate_build.py f3403f14; relaunch waits on the owner"}], "blocked": "Restart arm QR (restate-then-answer): it needs 2 jobs over the law's cap (30 → 32) and 0 extra GPU-hours. Steps: re-run the fixed CPU row check (about 10 min), kill and relaunch the stuck finetune chained on it, then the reads job. Recommendation A is in campaign_qmem/BLOCKED.md.", "gripes": []}
+== final:
+{"next":"waiting-owner","summary":"The restate-then-answer round (arm QR) is paused until the owner answers. Its data build, job 199391, wrote both training sets correctly: 20,000 + 8,000 rows, and the copy check passed. Its second check (every row through the finetune's collator) crashed on all 28,000 rows. The cause is a bug in the check itself: it set its length limit to 100000. The collator pads to a multiple of 64, and transformers 5.5.0 refuses a limit that is not a multiple of 64 (confirmed at tokenization_utils_base.py:2381-2391). The finetune's own limit of 1,024 is a multiple of 64, so training is not affected. Fixed with one line in scripts/qmem/restate_build.py (100000 → 131072; md5 f3403f14). The fix compiles but has not been run: any rerun is a relaunch, which needs the owner first. The chained finetune, job 199392, can never start; I left it in the queue because the law has no pre-authorised action to kill it. The law makes any relaunch of this round an owner question, and 29 of the 30 allowed jobs are used. BLOCKED.md asks to allow 32 jobs: re-run the check (CPU, about 10 min), kill and relaunch the finetune chained on it, then the reads job. That costs 0 GPU-hours beyond the approved ≈16. Also: known_issues row added, deliverable status set to paused, STATE.md rewritten, ledger noted, NEXT = waiting-owner.","launched":[],"verdicts":[{"jobid":"199391","verdict":"closed","note":"health: copy check PASS on 28,000 rows, but the row check crashed on every row (its own limit 100000 is not a multiple of 64) and measured nothing; fixed in restate_build.py f3403f14; relaunch waits on the owner"}],"blocked":"Restart arm QR (restate-then-answer): it needs 2 jobs over the law's cap (30 → 32) and 0 extra GPU-hours. Steps: re-run the fixed CPU row check (about 10 min), kill and relaunch the stuck finetune chained on it, then the reads job. Recommendation A is in campaign_qmem/BLOCKED.md.","gripes":[]}
+== rc=0 secs=331
+== verify: 5/14
+== codereview: 0/0

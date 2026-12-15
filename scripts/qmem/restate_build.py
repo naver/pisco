@@ -95,8 +95,8 @@ def _init():
     _W["dtok"] = dtok
     _W["coll"] = MultimodalFineTuningCollator(   # finetune_mm.yaml collator_kwargs + the arm's two; DML lifted to MEASURE
         compressor_tokenizer=ctok, decoder_tokenizer=dtok, compr_rate=cfg["compr_rate"], compressor_max_length=256,
-        decoder_max_length=100000, image_processor=proc, image_compr_rate=None, topk_docs=4,
-        compress_query=True, query_compr_rate=QCR)
+        decoder_max_length=131072, image_processor=proc, image_compr_rate=None, topk_docs=4,
+        compress_query=True, query_compr_rate=QCR)   # DML: a multiple of pad_to_multiple_of 64, else HF raises (199391)
     _W["sets"] = {name: load_split(dest) for name, _, dest, _ in SETS}
 
 
