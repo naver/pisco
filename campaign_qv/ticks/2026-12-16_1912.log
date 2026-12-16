@@ -1,0 +1,143 @@
+== campaign qv wake 2026-12-16_1912  reasons=first  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797415921 live=199964:RUNNING running=1 pending=0 problems=0 problems_other=7 new=0 gpuh24=0.4 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=4657 sig=d2189c11 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/hook.log
+== session c1dbfaa8-3f58-499e-8c30-42dd520309a6  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md
+  ↳ # Wake brief — campaign qv — 2026-12-16_1912   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+104 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qv && ls -la && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ total 54 (+148 lines)
+→ Bash: echo "=== STATE.md ===" && cat STATE.md && echo && echo "=== known_issues.md ===" && cat known_issues.md && echo && echo "=== QUESTION_REVIEW.md ===" && cat QUESTION_REVIEW.md
+  ↳ === STATE.md === (+65 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '1,80p' campaign_qv/campaign.conf
+  ↳ # campaign.conf — knobs for `expmon campaign` (sourced by preflight / tick / watchdog). Created 2026-12-16. (+78 lines)
+→ Bash: expmon logs 199964 40 2>&1 | tail -60
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/qgen/pt_qv_199964.out (last 40) <== (+68 lines)
+→ Bash: expmon note -j 199964 "QV stage 2 adopted by wake 1 (launched by the pisco chat 2026-12-16 18:46). Health at step 21/2489 (=1,344 of 159,289 rows, 0.008 epoch): loss 2.018 at step 20 (ce 1.45, kd 1.134), grad_norm 1.19, no NaN. Mix lines pr…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: ls expQ/firstshot/ft_D_s42/eval/ 2>/dev/null && echo "--- s43 ---" && ls expQ/firstshot/ft_D_s43/eval/ 2>/dev/null
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+12 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ for r in rows: ⏎     if r.get('exp')=='firstshot' and 'eval_seq' in str(r.get('launcher','')): ⏎         print(r.get('jobid'), r.get('stage'), r.get(…
+  ↳ 196714 ctl None scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/196714 {'kind': 'eval_mm', 'max_new_tokens': '512', 'mode': 'pisco', 'ckpt': 'ctl_P_s42', 'data': 'text_mrqa_ood (+9 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ for r in rows: ⏎     if r.get('jobid') in ('199747','199748') or r.get('jobid') in (199747,199748): ⏎         print(json.dumps(r, indent=1)[:2500]) ⏎…
+  ↳ { (+105 lines)
+→ Bash: for j in 199747 199748; do f=$(ls expQ/*${j}*.out expQ/**/*${j}*.out 2>/dev/null | head -1); echo "job $j log: $f"; done; echo "---- find logs ----"; find expQ -maxdepth 3 -name "*19974[78]*" 2>/dev/null | head -20
+  ↳ (eval):1: no matches found: expQ/*199747*.out (+6 lines)
+→ Bash: grep -iE "md5|sha" expQ/longdoc/eval_seq_199747.out | head -40
+  ↳ (Bash completed with no output)
+→ Bash: head -40 expQ/longdoc/eval_seq_199747.out && echo "..... size:" && wc -l expQ/longdoc/eval_seq_199747.out
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+45 lines)
+→ Bash: echo "=== md5 blocks in control log 199747 (unique) ===" && grep -E "^[0-9a-f]{32}  " expQ/longdoc/eval_seq_199747.out | sort -u && echo && echo "=== same for 199748 ===" && grep -E "^[0-9a-f]{32}  " expQ/longdoc/eval_seq_199748.out | sort …
+  ↳ === md5 blocks in control log 199747 (unique) === (+23 lines)
+→ Bash: echo "=== mm_collator.py at f15c672 vs working tree ===" && git show f15c672:pisco/mm_collator.py 2>/dev/null | md5sum && md5sum pisco/mm_collator.py && echo && echo "=== last commits touching mm_collator.py / model.py / eval path ===" && g…
+  ↳ === mm_collator.py at f15c672 vs working tree === (+11 lines)
+→ Bash: ls -la expQ/firstshot/gate2_tools/ 2>/dev/null && echo "=== recall dir ===" && ls -la expQ/firstshot/recall/ 2>/dev/null | head -30
+  ↳ total 10 (+22 lines)
+→ Bash: cat expQ/firstshot/gate2_tools/recall_vs_answer.txt && echo "================ SCRIPT ================" && cat expQ/firstshot/gate2_tools/recall_vs_answer.py
+  ↳ 360 gold pages of the gate-1 bar set: page word recall UP for 202, DOWN for 121, unchanged for 37; mean change +5.2 pt (+77 lines)
+→ Bash: ls scripts/qgen/ && echo "=== cpu.sbatch ===" && cat scripts/qgen/cpu.sbatch 2>/dev/null
+  ↳ build_number_lines.py (+45 lines)
+→ Bash: echo "=== eval json head ===" && head -c 1400 expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json && echo && echo "=== recall json head ===" && head -c 900 expQ/firstshot/recall/d_docqa.json
+  ↳ === eval json head === (+76 lines)
+→ Bash: sed -n '1,60p' scripts/analyze_mem_recall.py
+  ↳ """Join the transcription probe (scripts/probe_mem_recall.py) with judged QA evals: where is a doc answer lost? (+59 lines)
+→ Bash: sed -n '60,140p' scripts/analyze_mem_recall.py
+  ↳ pj, bj = judged(args.pisco), judged(args.base) (+35 lines)
+→ Bash: ls -la expQ/qgen/ | head -40 && echo "=== ref_docqa ===" && ls -la expQ/rebuild/recall/ 2>/dev/null | head && echo "=== base docqa eval ===" && ls expQ/base_qwen35_4b/eval/ | grep -E "mnt512.*mm_docqa_1500_1m|mnt512.*heldout" 
+  ↳ total 1543 (+55 lines)
+→ Bash: ls expQ/rebuild/recall/ && echo "=== k_docqa args (the known positive: model that has SEEN the page?) ===" && head -c 700 expQ/rebuild/recall/k_docqa.json
+  ↳ cued (+46 lines)
+→ Bash: ls expQ/slotcheck/ 2>/dev/null | head -20 && echo "--- recall subdir ---" && ls expQ/slotcheck/recall/ 2>/dev/null | head -20 && echo "--- grep overfit in slotcheck docs ---" && grep -rl "921" docs/*.md campaign_slotcheck/*.md 2>/dev/null |…
+  ↳ audit_ft_191663 (+36 lines)
+→ Bash: grep -n "921" docs/slot_checks.md | head -10 && echo "=== context ===" && grep -n -B3 -A6 "0\.921\|\.921" docs/slot_checks.md | head -40
+  ↳ 14:| 4 | can stage 2 memorise 100 dense pages (slot capacity vs training)? | **decided, one training: capacity is not the limit** (word recall .921 [.902, .938] after the overfit vs .702 before, 100 p (+45 lines)
+→ Bash: cat scripts/qgen/recall_by_class.py && echo "=== existing output ===" && cat expQ/qgen/recall_by_class.txt 2>/dev/null | head -30
+  ↳ """Page rebuild recall split by word class: numbers, name-like words, other words. Stdlib only, reads existing files. (+103 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ for r in rows[-40:]: ⏎     if 'cpu.sbatch' in str(r.get('launcher','')): ⏎         print(r.get('jobid'), r.get('exp'), r.get('launcher'), r.get('argv…
+  ↳ (Bash completed with no output)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ hits=[r for r in rows if 'cpu.sbatch' in str(r.get('launcher',''))] ⏎ print(len(hits)) ⏎ for r in hits[-4:]: ⏎     print(json.dumps({k:r.get(k) for k…
+  ↳ 36 (+4 lines)
+→ Bash: expmon launch --exp qv --stage CEIL --dry-run --time 0:15:00 scripts/qgen/cpu.sbatch scripts/analyze_mem_recall.py --ref expQ/rebuild/recall/ref_docqa.json --ae expQ/firstshot/recall/d_docqa.json --ae2 expQ/firstshot/recall/p2_docqa.json --…
+  ↳ would submit: sbatch --time 0:15:00 scripts/qgen/cpu.sbatch scripts/analyze_mem_recall.py --ref expQ/rebuild/recall/ref_docqa.json --ae expQ/firstshot/recall/d_docqa.json --ae2 expQ/firstshot/recall/p (+3 lines)
+→ Bash: expmon launch --exp qv --stage CEIL --time 0:15:00 scripts/qgen/cpu.sbatch scripts/analyze_mem_recall.py --ref expQ/rebuild/recall/ref_docqa.json --ae expQ/firstshot/recall/d_docqa.json --ae2 expQ/firstshot/recall/p2_docqa.json --pisco expQ…
+  ↳ job id:  200031 (+5 lines)
+→ Bash: expmon launch --exp qv --stage NUMKP --time 0:15:00 scripts/qgen/cpu.sbatch scripts/qgen/recall_by_class.py --ref expQ/slotcheck/recall/ref_dense100.json --ae start=expQ/slotcheck/recall/start_dense100.json overfit=expQ/slotcheck/recall/o_b…
+  ↳ job id:  200032 (+5 lines)
+→ Bash: expmon note -j 200031 "CEIL (0 GPU-h, CPU): the law's pre-finetune ceiling read. scripts/analyze_mem_recall.py, unchanged, joins the reference transcription (uncompressed backbone, expQ/rebuild/recall/ref_docqa.json) with the stage-2 rebuil…
+  ↳ noted
+→ Bash: ls eval_data/ && echo "=== sizes ===" && du -sh eval_data/* 2>/dev/null | sort -k2 | head -30
+  ↳ firstshot_recall_pages (+108 lines)
+→ Bash: grep -n "500\|sample\|seed\|test\|split" scripts/build_mm_eval.py | head -40
+  ↳ 3:Sources: the VisRAG retrieval test sets (openbmb/VisRAG-Ret-Test-*; ungated; each has `corpus` (+10 lines)
+→ Bash: sed -n '1,30p' scripts/build_mm_eval.py && echo "=== heldout sets: how were they built? ===" && grep -n "heldout_docs\|heldout_charts" docs/firstshot_dataset.md | head -20
+  ↳ """Build the multimodal document-QA EVAL set (same row schema as the finetune set). (+31 lines)
+→ Bash: expmon status 2>&1 | grep -E "20003|JOBID" ; echo "--- logs ---"; for j in 200031 200032; do echo "== $j =="; cat expQ/qgen/cpu_$j.out 2>/dev/null | tail -30; done
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+41 lines)
+→ Bash: sed -n '1,45p' scripts/longdoc/recall_pair.py && echo "... args:" && grep -n "add_argument" scripts/longdoc/recall_pair.py
+  ↳ """Pair two transcription-probe rebuilds per page against one reference (campaign longdoc, arm T). Stdlib only. (+48 lines)
+→ Bash: cp scripts/qgen/recall_by_class.py /tmp/rbc_before.py && python3 -I - <<'PY' ⏎ import re, pathlib ⏎ p = pathlib.Path("scripts/qgen/recall_by_class.py") ⏎ s = p.read_text() ⏎  ⏎ # 1. import math ⏎ old = "import argparse, collections, json, r…
+  ↳ patched (+3 lines)
+→ Bash: expmon launch --help 2>&1 | grep -iE "after-commit|dry-run|ok-exit" | head
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+5 lines)
+→ Bash: expmon launch --exp qv --stage NUMKP --after-commit --time 0:15:00 scripts/qgen/cpu.sbatch scripts/qgen/recall_by_class.py --ref expQ/slotcheck/recall/ref_dense100.json --ae start=expQ/slotcheck/recall/start_dense100.json overfit=expQ/slotc…
+  ↳ Submitted batch job 200036 (+7 lines)
+→ Bash: expmon note -j 200031 "result: CEILING READ, n 360 gold pages (120 per source) of mm_docqa_1500_1m, exit 0, 0 GPU-h. Of the 360, ft_D_s42 answers 90 WRONG while the gold answer IS in the reference transcription; of those 90, 51 (57%) have t…
+  ↳ ok
+→ Bash: expmon verdict 200031 best "CEILING before the finetunes (the law's pre-finetune read, 0 GPU-h, CPU job 200031, exit 0). n 360 gold pages of mm_docqa_1500_1m, ft_D_s42 answers: 90 questions wrong with the gold answer present in the uncompre…
+  ↳ verdict recorded: 200031 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: head -40 expQ/qgen/free_probes.txt 2>/dev/null && echo "=== build_probe docstring ===" && head -20 scripts/qgen/build_probe.py
+  ↳ == 1. generated questions, by answer type (+49 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ for r in rows: ⏎     if 'qgen_probe' in str(r.get('argv','')): ⏎         print(r.get('jobid'), r.get('exp'), r.get('launcher'), r.get('slurm',{}).get…
+  ↳ 199545 qgen scripts/qgen/cpu.sbatch 0:30:00 ['build_probe.py', '--qa', 'qa.jsonl', '--out'] (+15 lines)
+→ Bash: sacct -j 199546,199547 -o JobID,State,Elapsed,Start,End -X 2>/dev/null; echo "=== which model was read? ==="; python3 -I -c " ⏎ import json ⏎ rows=[json.loads(l) for l in open('.expmon/runs.jsonl')] ⏎ for r in rows: ⏎     if r.get('jobid') …
+  ↳ JobID             State    Elapsed               Start                 End  (+6 lines)
+→ Bash: cp campaign_qv/CAMPAIGN.md /tmp/CAMPAIGN_before.md && python3 -I - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path("campaign_qv/CAMPAIGN.md") ⏎ s = p.read_text() ⏎  ⏎ # (a) md5 pairing settled -> control re-reads released ⏎ old = """If they diff…
+  ↳ ok (+1 lines)
+→ Bash: tail -c 3000 expQ/qgen/pt_qv_199964.out | tr '\r' '\n' | grep -E "^\s*[0-9]+%|loss" | tail -6; echo "=== grid ==="; expmon grid qv 2>&1 | tail -10
+  ↳ {'loss': '1.96', 'grad_norm': '2.76', 'learning_rate': '6.96e-06', 'ce': '1.478', 'kd': '0.9645', 'epoch': '0.01205'} (+11 lines)
+→ Bash: expmon probe 199964 --step 0.012 loss=1.96 2>&1 | tail -2; expmon probe 199964 --step 0.012 ce=1.478 2>&1 | tail -1; expmon probe 199964 --step 0.012 kd=0.9645 2>&1 | tail -1
+  ↳ probe recorded: 199964 @0.012 (loss=1.96)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+2 lines)
+Now the deliverable file and STATE.
+→ Bash: cat > docs/qv_results.md <<'MD' ⏎ # Campaign qv — a stage 2 that also answers detail questions and writes a page's values ⏎  ⏎ **Question.** Today's compress-then-answer model turns each page into about 100 `<MEM>` slots. Does a stage-2 ⏎ t…
+  ↳ written (+1 lines)
+→ Bash: sed -i 's/^\*\*Status 2026-12-16 19:xx (wake 1).\*\*/**Status 2026-12-16 19:30 (wake 1).**/' docs/qv_results.md && grep -n "Status 2026" docs/qv_results.md
+  ↳ 8:**Status 2026-12-16 19:30 (wake 1).** The one training arm is running (job 199964, 1% of one pass over 159,289 pages).
+→ Bash: cat > campaign_qv/STATE.md <<'MD' ⏎ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ ## TL;DR — where this leaves the question (readable as an email) ⏎ **Settled** ⏎ - Arm F can be paired straight against t…
+  ↳ ok
+→ Bash: expmon gripe --open --search "md5 pair" 2>&1 | head -20; echo "=== search 2 ==="; expmon gripe --open --search "code md5" 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'md5 pair', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe --same 4f3a3b49 "qv wake 1: the check itself is still hand work. To learn whether arm F may pair against the recorded ft_D reads I had to grep the md5 block out of two old job logs (199747/199748), run md5sum on six files in th…
+  ↳ logged as a +1 of 4f3a3b49 (entry b67f2d62) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon handoff tell "Head-room for any stage-2 change, measured on ft_D_s42 over the 360 gold pages of mm_docqa_1500_1m that have a transcription record: 90 questions are answered wrong with the gold answer present in the uncompressed refer…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 502): the detail belongs in your STATE.md (+1 lines)
+→ Bash: expmon handoff tell "Head-room for a stage-2 change (ft_D_s42, 360 gold pages of mm_docqa_1500_1m): 90 questions wrong with the answer in the uncompressed reference; 51 of the 90 have it in the model's own page rebuild, only 39 do not. Judg…
+  ↳ news n4cadd5 posted by pisco:qv: Head-room for a stage-2 change (ft_D_s42, 360 gold pages of mm_docqa_1500_1m): 90 questions wrong with the answer in the uncompressed reference; 51 of the 90 have it i (+3 lines)
+→ Bash: expmon display --exp qv 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qv.html   (4 rows: 0 results + 4 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: sed -n '50,100p' scripts/qgen/recall_by_class.py
+  ↳ ap = argparse.ArgumentParser() (+50 lines)
+→ Bash: printf 'wake-when job:199964,200036 max 36h\nfull\n' > campaign_qv/NEXT && cat campaign_qv/NEXT && echo "--- final grid ---" && expmon grid qv 2>&1 | tail -6
+  ↳ wake-when job:199964,200036 max 36h (+7 lines)
+→ Bash: grep -n "Checked, wake 1\|Number recall now HAS\|Manipulation check BEFORE\|Which data the repeat\|manipulation-check probe read" campaign_qv/CAMPAIGN.md
+  ↳ 31:- Evals of arm F: the six sets the control finetunes were read on (`ls expQ/firstshot/ft_D_s42/eval/`): documents, photos (`mm_naturalqa_1500`), text (`text_mrqa_ood_1500`), HotpotQA, held-out docu (+4 lines)
+**Campaign qv, wake 1 — the training arm is healthy and two 0-GPU-hour reads are in; nothing is decided yet.**
+
+## Done this wake
+- **Adopted the running stage-2 training** (job 199964, launched by the pisco chat just before the wake). At 34 of 2,489 steps (~2,200 of 159,289 pages, 49 s/step, ~34 h to go): loss 2.33 → 1.96, no NaN, and the start-up lines confirm the new task mix is exactly what the law specifies — detail questions 0.20 + page values 0.10, over 129,285 pages with questions and 73,216 with a value target.
+- **Settled that the new finetunes can be compared with the existing control finetunes directly.** Every evaluation file the law names is byte-identical today to the version the control's reads logged. **5 GPU-hours earmarked for re-reading the controls are released.**
+- **Measured the head-room** (CPU, 0 GPU-h, n 360 document pages): of the 90 questions the control finetune gets wrong while the answer is visible on the page, **51 already have the answer inside the model's own page rebuild** and only 39 lost it to compression. Judge accuracy is 74.9% when the answer is rebuilt vs 41.8% when it is not. So "keep more of the page" can buy at most ~11 points here; the bigger half is the model failing to *use* what it kept.
+- **Gave "number recall" a known positive** (CPU, 0 GPU-h), which the pre-arm question review demanded: on 100 pages a model had memorised, number recall reads 60.7% → 92.2% and the numbers-vs-ordinary-words deficit collapses from −11.0 to −0.6 points. The metric is now allowed to carry a reported claim.
+- **Answered all three question-review gaps in the law**: a wiring check before the 22-GPU-hour finetunes (~1 GPU-h, with a stop condition), the number-recall known positive, and the repeat data named — there is no adequate unseen document set, so a repeat would be one owner question, never a wake launch.
+- Code: `scripts/qgen/recall_by_class.py` +35 lines, one optional `--pair` flag for paired per-page recall with a CI and sign test (gate 1 needs it; the tool that pairs may not be edited). Its smoke test is held until the tick commits.
+
+## Your action
+Nothing. Next wake fires when the stage-2 training leaves the queue (~34 h), or earlier on a failure.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199964,200036 max 36h", "summary": "First wake of campaign qv. Adopted the running stage-2 arm QV (job 199964, 34/2,489 steps = ~2,200 of 159,289 pages, loss 2.33->1.96, no NaN, task mix qa 0.300 = qu…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1450 turns=60 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199964,200036 max 36h", "summary": "First wake of campaign qv. Adopted the running stage-2 arm QV (job 199964, 34/2,489 steps = ~2,200 of 159,289 pages, los…", "launched": ["200031 — CEIL, CPU 0 GPU-h, the pre-finetune ceiling read (analyze_mem_recall.py), COMPLETED exit 0", "200032 — NUMKP, CPU 0 GPU-h, the number-recall known positive (recall_by_class.py), COMPLETED exit 0", "200036 — NUMKP paired, CPU 0 GPU-h, smoke of the --pair option, held by --after-commit until the tick commits"], "verdicts": [{"jobid": "200031", "verdict": "best", "note": "Ceiling before the finetunes, n 360 gold pages: 90 questions wrong with the answer in the uncompressed reference; 51 of …"}, {"jobid": "200032", "verdict": "best", "note": "Number recall has its known positive: .607 (start) -> .922 (overfit) on the 100 dense pages the overfit trained on; numb…"}], "gripes": ["+1 on 4f3a3b49 (entry b67f2d62): checking whether a new arm may pair against a recorded read is still hand work — grep t…"]}
+== final:
+{"next":"wake-when","wake_when":"job:199964,200036 max 36h","summary":"First wake of campaign qv. Adopted the running stage-2 arm QV (job 199964, 34/2,489 steps = ~2,200 of 159,289 pages, loss 2.33->1.96, no NaN, task mix qa 0.300 = questions 0.2 + values 0.1 confirmed in the start-up lines, ETA ~34 h inside a 48 h wall). Ran the law's two pre-finetune checks at 0 GPU-h on SLURM CPU: (1) the ceiling read (job 200031) — of the 360 gold document pages with a transcription record, ft_D_s42 gets 90 wrong with the gold answer present in the uncompressed reference, 51 of those have the answer in the model's own page rebuild and 39 do not; judge .749 when rebuilt (n 203) vs .418 when not (n 67), so keeping more of the page can repair at most 10.8 pt; (2) the number-recall known positive the question review demanded (job 200032) — .607 -> .922 on the 100 dense pages the slotcheck overfit trained on, number-minus-other deficit -11.0 pt [-15.5,-6.6] -> -0.6 pt [-2.5,+1.1], n 98, so the metric registers a known difference. Verified the eval code pairs with the control finetune reads: all six law-named files are byte-identical to what jobs 199747/199748 logged, so no control re-read is needed and its 5 GPU-h are released. Patched scripts/qgen/recall_by_class.py (+35 lines, optional --pair flag giving the paired per-page difference per word class with a bootstrap CI and sign test; gate 1 needs a paired number-recall read and scripts/longdoc/recall_pair.py may not be edited); its smoke (job 200036) is held by --after-commit. Tightened CAMPAIGN.md with all three question-review gaps answered: a manipulation check before the 22-GPU-h finetunes (~1 GPU-h, with a mis-wiring stop condition), number recall now allowed to carry a reported claim, and the one allowed repeat named (no adequate unseen document set exists; it becomes one owner question only if arm F lands promising). Wrote the deliverable docs/qv_results.md, refreshed the display, posted two news lines to the sibling campaigns. No blockers.","launched":["200031 — CEIL, CPU 0 GPU-h, the pre-finetune ceiling read (analyze_mem_recall.py), COMPLETED exit 0","200032 — NUMKP, CPU 0 GPU-h, the number-recall known positive (recall_by_class.py), COMPLETED exit 0","200036 — NUMKP paired, CPU 0 GPU-h, smoke of the --pair option, held by --after-commit until the tick commits"],"verdicts":[{"jobid":"200031","verdict":"best","note":"Ceiling before the finetunes, n 360 gold pages: 90 questions wrong with the answer in the uncompressed reference; 51 of the 90 have it in the slots' rebuild, 39 do not. Judge .749 when rebuilt (n 203) vs .418 when not (n 67). At most 10.8 pt of the 360-question set is buyable by keeping more of the page."},{"jobid":"200032","verdict":"best","note":"Number recall has its known positive: .607 (start) -> .922 (overfit) on the 100 dense pages the overfit trained on; number-minus-other deficit -11.0 pt [-15.5,-6.6] -> -0.6 pt [-2.5,+1.1], n 98. Unpaired means; the paired CI and sign test are job
+== rc=0 secs=858
+== verify: 4/6
+== codereview: none

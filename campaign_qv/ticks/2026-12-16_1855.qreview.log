@@ -1,0 +1,60 @@
+== question review 2026-12-16_1855  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 0dfd19aa-c872-48bc-ba35-523fd44198a6  model claude-opus-5  tools 29
+I'll start by reading the review input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign qv (law sha e34b80cf8df863aa) (+287 lines)
+Let me verify the key artifacts the law depends on.
+→ Glob: {"pattern": "expQ/firstshot/ft_D_s4*/eval/*.json"}
+→ Glob: {"pattern": "expQ/base_qwen35_4b/eval/*mnt512*.json"}
+→ Glob: {"pattern": "scripts/qgen/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+Glob is timing out on this filesystem. Let me target narrower paths.
+→ Glob: {"pattern": "*.json", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_D_s42/eval"}
+  ↳ expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+5 lines)
+→ Glob: {"pattern": "*.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qgen"}
+  ↳ scripts/qgen/check.sbatch (+5 lines)
+→ Glob: {"pattern": "*.json", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_D_s43/eval"}
+  ↳ expQ/firstshot/ft_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qgen/pt_qv.sbatch
+  ↳ 1	#!/bin/bash (+80 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qgen/ft_qv.sbatch
+  ↳ 1	#!/bin/bash (+72 lines)
+→ Glob: {"pattern": "*.jsonl", "path": "/beegfs/scratch/user/hdejean/pisco/data/qgen/targets"}
+  ↳ data/qgen/targets/pdfa_numbers.jsonl (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/ft_fs.sbatch
+  ↳ 1	#!/bin/bash (+73 lines)
+→ Grep: {"pattern": "overlap|page_hash|dedup|leak", "path": "/beegfs/scratch/user/hdejean/pisco/docs/firstshot_dataset.md", "output_mode": "content", "-C": 3}
+  ↳ 1-# First-shot dataset: one new stage 2 (design, checks, state) (+24 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_dataset.md
+  ↳ 60	- fp32 raised page word recall by 8.6 pt on PDF pages but 1.5 pt on eval-type pages: the missing data is scans, (+44 lines)
+→ Glob: {"pattern": "*mnt512*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval"}
+  ↳ expQ/base_qwen35_4b/eval/.done/mm_docqa_base_k0_px1003520_mnt512_longdoc_closedbook.json.191776.gen (+71 lines)
+→ Glob: {"pattern": "recall*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc"}
+  ↳ scripts/longdoc/recall_pair.py
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/qgen"}
+  ↳ expQ/qgen/qgen_198681.out (+100 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qgen/recall_by_class.txt
+  ↳ 1	== ref expQ/rebuild/recall/ref_docqa.json (+33 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/qgen/free_probes.txt
+  ↳ 1	== 1. generated questions, by answer type (+29 lines)
+I've read the law, verified both launchers, and checked that the control and uncompressed reads exist on disk.
+
+**What I verified**
+
+- The finetune launcher for the new arm (`scripts/qgen/ft_qv.sbatch`) is the control's launcher (`scripts/firstshot/ft_fs.sbatch`) with only the start model and output path changed — same data, 28,000 rows, bs 1 × accum 64, lr 2e-5, same reference configs for seeds 42/43.
+- The stage-2 launcher (`scripts/qgen/pt_qv.sbatch`) keeps the control's argv and adds only the collator keys, with a config check against the control's resolved config on an allow-list.
+- The control finetunes `ft_D_s42` / `ft_D_s43` each already have judged reads on all six sets, and the uncompressed decoder has cap-512 reads on the same sets — so the deciding comparison and its blocking known positive can be read without spending GPU-hours first.
+- Training pages were deduplicated against the eval and held-out sets before the first-shot stage 2, so the added questions and value targets sit on already-cleaned pages.
+
+Submitting the review.
+→ StructuredOutput: {"decision": {"text": "Adopt a stage 2 that also trains the decoder to answer detail questions and to write a page's values (chart tables, lines holding a number) as the recipe for the next stage 2, or keep the current first-shot stage 2 un…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.6373 turns=20 is_error=False denials=0
+== declared: {"decision": {"text": "Adopt a stage 2 that also trains the decoder to answer detai…", "evidence": "A passing chain reaches the pisco chat as a candidate stage-…", "file": ""}, "decisive": {"answer": "yes", "why": "The deciding read is judge accuracy on 1,500 document questi…", "evidence": "PASS = documents >= +3 pt with the CI above 0 at BOTH seeds", "file": ""}, "missing": [{"what": "Before the two finetunes are launched, read the new stage-2 …", "why": "Nothing in the law shows, before 22 GPU-hours of finetuning,…", "blocks": false, "evidence": "The generated-question probe set `eval_data/qgen_probe_2400`…", "file": ""}, {"what": "Give the number-recall read a known positive it must recover…", "why": "The question has two halves: do the slots keep more exact de…", "blocks": false, "evidence": "Number recall is a NEW metric with no known-positive control…", "file": ""}, {"what": "Name before the finetunes which evaluation data the one allo…", "why": "Past stage-2 changes in this project landed at +3.3 and +2.1…", "blocks": false, "evidence": "`eval_data/heldout_docs_1m` 365 questions (InfoVQA 218, MP-D…", "file": "docs/firstshot_dataset.md"}], "summary": "The campaign decides whether to adopt a stage 2 that also tr…"}
+== final:
+{"decision":{"text":"Adopt a stage 2 that also trains the decoder to answer detail questions and to write a page's values (chart tables, lines holding a number) as the recipe for the next stage 2, or keep the current first-shot stage 2 unchanged.","evidence":"A passing chain reaches the pisco chat as a candidate stage-2 recipe and the owner as ONE question","file":""},"decisive":{"answer":"yes","why":"The deciding read is judge accuracy on 1,500 document questions, paired per question, at both seeds, between a finetune started from the new stage 2 and the existing finetune started from the control stage 2. I checked the two launchers: scripts/qgen/ft_qv.sbatch is scripts/firstshot/ft_fs.sbatch with only the start model and output path changed (same 28,000 rows, bs 1 x accum 64, lr 2e-5, same reference config per seed), and scripts/qgen/pt_qv.sbatch keeps the control's argv with only the collator keys added under a config check, so the compared models differ by the thing the decision is about. The control's judged reads on all six sets and the uncompressed decoder's cap-512 reads already exist on disk, so the blocking known positive is readable before any eval is paid for, and the measured noise (half-width about 2.0 pt at n 1,500) sits below the 3-pt bar. A clear gain at both seeds sends a candidate recipe to the owner; a null or a guard loss keeps the current stage 2 - two different owner actions.","evidence":"PASS = documents >= +3 pt with the CI above 0 at BOTH seeds","file":""},"missing":[{"what":"Before the two finetunes are launched, read the new stage-2 model and the control stage-2 model on the generated detail questions the new one trained on and report the difference as a manipulation check that the new tasks were learned, so that a flat document result later can be told apart from an arm whose new tasks never took.","why":"Nothing in the law shows, before 22 GPU-hours of finetuning, that the added tasks changed the model: the training loss is declared not comparable with the control's, the start-up lines only count how often the new tasks were drawn, and the page-recall guard only tests for a loss of general content. Without it, a null at the deciding read cannot be separated from a mis-wired arm - the failure mode where a model that was never trained for the task is judged on it.","blocks":false,"evidence":"The generated-question probe set `eval_data/qgen_probe_2400` holds questions the QV stage 2 TRAINED on: it may be reported as a seen-data sanity read, never as evidence.","file":""},{"what":"Give the number-recall read a known positive it must recover - for instance the word-recall known positive already used by the earlier recall gate (a model that has seen the page, recall .921), restricted to number words - so that a move in number recall can close something.","why":"The question has two halves: do the slots keep more exact detail, and does that reach the document score. The law gates only the second. By its own rule the detail 
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)
