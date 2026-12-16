@@ -1,0 +1,129 @@
+== campaign firstshot wake 2026-12-17_0209  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797440941 live=200476:RUNNING,200477:PENDING running=1 pending=1 problems=0 problems_other=3 new=0 gpuh24=12.6 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=4211 sig=cb3519f9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:200475_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:200475 (ended)   (NEXT was: wake-when job:200475 max 3h)
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-17 02:30 -> trying claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== session d9fef634-e881-4a7a-90a7-da0bd2dda6c0  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-17_0209   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+124 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: wc -l CAMPAIGN.md && grep -n '^## \|^### ' CAMPAIGN.md
+  ↳ 172 CAMPAIGN.md (+13 lines)
+→ Bash: sed -n '17,130p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '36,80p' CAMPAIGN.md
+  ↳ ## Decision gates (+44 lines)
+→ Bash: sed -n '90,172p' CAMPAIGN.md
+  ↳ ## Budget and caps (+82 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+192 lines)
+→ Bash: cat known_issues.md | head -80
+  ↳ <persisted-output> (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n -i 'smoke\|CML\|1024\|checkpoint-100\|oom' campaign_firstshot/known_issues.md | tail -30
+  ↳ 17:| `Killed` / cgroup OOM in .err, no `CUDA out of memory` | HOST-RAM OOM (data prep), not GPU | raise `--mem`, not a smaller batch | (+12 lines)
+→ Bash: expmon logs 200475 40 2>&1 | tail -50
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_T_200475.out (last 40) <== (+64 lines)
+→ Bash: f=expQ/firstshot/ft_T_200475.out; ls -la $f; grep -n -i 'config_check\|unexpected\|out of memory\|OOM\|nan\|compressor_max_length\|samples\|FACTORS\|md5' $f | grep -v '^.*it/s' | head -40
+  ↳ -rw-r--r-- 1 hdejean hdejean 217689 Dec 17 01:40 expQ/firstshot/ft_T_200475.out (+16 lines)
+→ Bash: sed -n '80,95p' expQ/firstshot/ft_T_200475.out; echo '--- err ---'; ls expQ/firstshot/ft_T_200475.err 2>/dev/null && grep -i -c 'error\|Traceback\|out of memory' expQ/firstshot/ft_T_200475.err
+  ↳ Exit code 2 (+17 lines)
+→ Bash: ls -la expQ/firstshot/ft_T_200476.out 2>/dev/null; tail -c 3000 expQ/firstshot/ft_T_200476.out 2>/dev/null | tr '\r' '\n' | tail -20
+  ↳ -rw-r--r-- 1 hdejean hdejean 213844 Dec 17 02:10 expQ/firstshot/ft_T_200476.out (+20 lines)
+→ Bash: ls -d expQ/firstshot/*/ 2>/dev/null | head -40; echo '--- step100 dirs anywhere ---'; ls -d expQ/*/*step100* expQ/*step100* 2>/dev/null | head
+  ↳ expQ/firstshot/ctl_P_s42/ (+20 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s42/ 2>/dev/null; echo '--- arm A s42 dir ---'; ls expQ/firstshot/ft_D_s42/ 2>/dev/null | head; echo '--- save_total_limit ---'; grep -n 'save_total_limit\|save_steps' expQ/firstshot/ft_Tfull_s42/training_config.y…
+  ↳ runs (+13 lines)
+→ Bash: expmon runs 2>/dev/null | head -5; echo '=== 200477 meta ==='; cat .expmon/runs/200477/meta.json 2>/dev/null | head -40 || ls .expmon/runs/ | tail -5
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+5 lines)
+→ Bash: scontrol show job 200477 2>/dev/null | tr ' ' '\n' | grep -i 'Command\|Dependency\|JobName\|TimeLimit\|Partition' ; echo '--- submit record ---'; grep -rl '200477' .expmon/ 2>/dev/null | head -5
+  ↳ JobName=eval_seq.sbatch (+7 lines)
+→ Bash: scontrol show job 200477 2>/dev/null | sed -n '1,40p' | grep -i 'Command\|WorkDir\|StdOut\|Comment'; echo '=== env ==='; scontrol show job 200477 2>/dev/null | grep -o 'MNT=[^ ]*\|TOPK=[^ ]*\|CML=[^ ]*\|PX=[^ ]*'
+  ↳ Command=/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch (+5 lines)
+→ Bash: cat scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: scontrol show job 200477 | grep -A2 -i 'command'
+  ↳ Command=/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch (+2 lines)
+→ Bash: echo "=== arm A s42 (199247) first loss points ==="; tr '\r' '\n' < expQ/firstshot/ft_D_s42/train.log 2>/dev/null | grep -o "{'loss'[^}]*}" | head -12; echo; echo "=== T-full 200476 so far ==="; tr '\r' '\n' < expQ/firstshot/ft_Tfull_s42/tr…
+  ↳ === arm A s42 (199247) first loss points === (+2 lines)
+→ Bash: ls -la expQ/firstshot/ft_D_s42/train.log expQ/firstshot/ft_Tfull_s42/train.log; echo '--- A out file ---'; ls expQ/firstshot/*199247* 2>/dev/null; tr '\r' '\n' < expQ/firstshot/ft_fs_199247.out 2>/dev/null | grep -o "{'loss': '[0-9.]*', 'gr…
+  ↳ -rw-rw-r-- 1 hdejean hdejean 5971 Dec 15 19:15 expQ/firstshot/ft_D_s42/train.log (+15 lines)
+→ Bash: sacct -j 200475 --format=JobID,JobName%18,State,ExitCode,Elapsed,Start,End,NodeList -n 2>/dev/null
+  ↳ 200475              ft_T.sbatch  COMPLETED      0:0   00:34:11 2026-12-17T01:06:26 2026-12-17T01:40:37       homer-005  (+1 lines)
+→ Bash: sacct -j 200476 --format=JobID,State,Elapsed,Start,NodeList -n 2>/dev/null | head -2; date
+  ↳ 200476          RUNNING   00:33:43 2026-12-17T01:40:37       homer-005  (+2 lines)
+→ Bash: expmon handoff 2>&1 | tail -30
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+27 lines)
+→ Bash: expmon handoff news pisco 2>&1 | tail -20
+  ↳ n8b1af1  qmem         30h ago: qmem: same model + inputs re-read on another node is NOT bit-identical: control photos 76/100, mixed 92, text 98 identical answers; question-slot model docs 85, text 96; (+19 lines)
+→ Bash: expmon note -j 200475 "result: arm T gate-3 step 1 SMOKE PASS (plumbing, decides nothing). COMPLETED 0:0, 34:11 wall = 0.57 GPU-h, homer-005. 20 steps = 1,280 of the 32,000 rows. Config check vs the reference finetune: 7 difference(s), 0 un…
+  ↳ expmon note: 99 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 200475 closed "smoke PASS (plumbing, decides nothing): 20 steps = 1,280 rows, COMPLETED 0:0 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418->.5233, grad norm finite, 0 NaN, no OOM at compressor_max_len…
+  ↳ verdict recorded: 200475 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 200476 --step 1152 loss=0.5857 grad_norm=0.2695 s_per_step=86 2>&1 | tail -3
+  ↳ probe recorded: 200476 @1152 (loss=0.5857 grad_norm=0.2695 s_per_step=86)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+→ Bash: expmon probe 200476 --step 640 loss=0.5857 ref_armA_same_rows=0.5542 2>&1 | tail -2
+  ↳ probe recorded: 200476 @640 (loss=0.5857 ref_armA_same_rows=0.5542)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+→ Bash: expmon note -j 200476 "intent: T-full seed 42 is RUNNING (started 01:40:37 homer-005, step 18 of 499 at 02:14). Measured 86 s/step -> 500 steps = 32,000 rows = 1 epoch lands about 13:45, inside the 16:00:00 wall. First logged loss (640 rows…
+  ↳ expmon note: 88 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: grep -n '^#\|^##' docs/firstshot_results.md | tail -20; wc -l docs/firstshot_results.md
+  ↳ 1:# First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+9 lines)
+→ Bash: sed -n '204,252p' docs/firstshot_results.md
+  ↳ ## Gate 3 / arm T — step 1 is RUNNING (launched 2026-12-17) (+48 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p = 'docs/firstshot_results.md' ⏎ s = io.open(p, encoding='utf-8').read() ⏎  ⏎ old_head = "## Gate 3 / arm T — step 1 is RUNNING (launched 2026-12-17)" ⏎ new_head = "## Gate 3 / arm T — step 1: the smoke pa…
+  ↳ ok 26110
+→ Bash: sed -n '200,240p' docs/firstshot_results.md
+  ↳ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and photos **1.6 / 2.6**, the only (+40 lines)
+→ Bash: expmon gripe --open --search "submit line" 2>&1 | tail -15; echo '=== 2 ==='; expmon gripe --open --search "command args" 2>&1 | tail -10
+  ↳ c74774a3 2026-11-17 nle/nle_sim (gap) launch/brief: the per-wake submission cap is enforced, but a law's in-flight cap (defects: <= 8 campaign cells running+PENDING, chained ones (+23 lines)
+→ Bash: expmon gripe --same 9a16487b "ncp/pisco campaign firstshot, wake 11: same gap on a PENDING cell. 200477 is eval_seq.sbatch with its arms in POSITIONAL args (model, mode, CML=4096, the MRQA set, TOPK=10, the HotpotQA set). expmon runs / grid…
+  ↳ logged as a +1 of 9a16487b (entry 064e8ef5) -> /home/hdejean/.claude/feedback/ncp.log
+Now the known-issues rows for the two new symptoms:
+→ Bash: tail -4 campaign_firstshot/known_issues.md
+  ↳ | `expmon launch … -o <path> -e <path> <script> …` prints the whole usage text and submits NOTHING, with no line naming `-o` (wake 10, 2026-12-17, the arm-T eval) | `-o` / `-e` are not in expmon's for (+3 lines)
+→ Bash: cat >> campaign_firstshot/known_issues.md <<'EOF' ⏎ | a 20-step smoke's config check prints **7** differences where the CPU config-only cell of the same arm printed **6** (arm T, jobs 200368 vs 200475, wake 11) | not a launcher change: the …
+  ↳ | a 20-step smoke's config check prints **7** differences where the CPU config-only cell of the same arm printed **6** ( (+1 lines)
+→ Bash: timeout 180 expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (64 rows: 0 results + 64 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: ls -la expQ/firstshot/ft_D_s42/checkpoint-400/ | head -20; echo '--- du ---'; du -sh expQ/firstshot/ft_D_s42/checkpoint-400 2>/dev/null; df -h /beegfs/scratch/user/hdejean/pisco | tail -1
+  ↳ total 2706882 (+17 lines)
+→ Bash: grep -n 'output_dir\|save_steps\|save_total_limit\|eval_steps\|num_train_epochs\|max_steps' expQ/firstshot/ft_Tfull_s42/training_config.yaml | head
+  ↳ 1:output_dir: ./outputs/run (+4 lines)
+→ Bash: grep -n 'output_dir\|FT_OUT\|hf_training.output_dir' scripts/firstshot/ft_T.sbatch | head -10
+  ↳ 50:  FT_DATA=$DATA FT_OUT=$OUT bash $R/ft_mm_4b.sh "$START" $ROWS 1 64 "${BASE[@]}" --cfg job > "$OUT/cfg_stdout.txt" 2>&1 (+2 lines)
+→ Bash: sed -n '20,50p' scripts/firstshot/ft_T.sbatch | grep -n 'OUT=\|DATA=' ; echo '--- ft_mm_4b.sh out ---'; grep -n 'FT_OUT\|output_dir' ft_mm_4b.sh | head
+  ↳ 13:DATA=$R/data/mm_ft_docpages_20k_1m_teacher:20000,$R/data/mm_ft_natural_8k_teacher:8000,$R/data/firstshot_text_ft_4k_teacher:4000 (+4 lines)
+→ Bash: grep -n 'OUT=' scripts/firstshot/ft_T.sbatch | head; echo '--- hydra output_dir in ft_mm_4b ---'; grep -n 'hf_training.output_dir\|OUT' ft_mm_4b.sh | sed -n '1,12p'
+  ↳ 49:  OUT=$R/expQ/firstshot/ft_${ARM}_s${SEED}_cfg; mkdir -p "$OUT" (+7 lines)
+→ Bash: sed -n '30,45p' ft_mm_4b.sh
+  ↳ echo "FACTORS kind=ft_mm init=$(basename $(dirname $CKPT)) samples=$SAMPLES bs=$BS accum=$ACCUM topk=$TOPKF max_pixels=$PXF ft_data=$(basename $DATA)" (+10 lines)
+→ Bash: cat > campaign_firstshot/STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 11 — 2026-12-17 02:15, woken because the arm-T **smoke ended**. **It passed on every bar, so the ⏎ 16…
+  ↳ 203 campaign_firstshot/STATE.md
+→ Bash: printf 'wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h\n' > campaign_firstshot/NEXT && cat campaign_firstshot/NEXT && git status --short campaign_firstshot docs/firstshot_results.md | hea…
+  ↳ wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h (+5 lines)
+Wake complete. Summary of what happened:
+
+**The arm-T smoke passed and the 16-hour finetune it gates is now training.**
+
+- **Smoke (job 200475) — PASS, closed.** 20 steps = 1,280 of 32,000 rows, exit 0 in 34 min (0.57 GPU-h). Config check vs the reference finetune: 7 differences, **0 unexpected** (the 7th is the smoke's own `max_steps=20`; the CPU config cell showed 6). Loss .5418 → .5233, gradient norm finite, 0 NaN, **no out-of-memory with 1,024-token text chunks** — the one memory-relevant change in this arm.
+- **T-full seed 42 (job 200476) — running** since 01:40 on one A100, 18 of 500 steps at 02:14, measured 86 s/step → 1 epoch (32,000 rows) finishes ≈ 13:45, about 2 h inside its 16-hour wall. First loss .586 at 640 rows seen vs arm A's .554 at the same point (different row streams), no NaN.
+- **Its two text reads (job 200477) — queued and verified before any GPU hour:** MRQA at 4 passages, HotpotQA at **10** passages (the regime every recorded HotpotQA number uses), 512-token cap, 1,500 questions each.
+- Launched nothing (0 of 3 submissions), spent no GPU-hours, killed nothing, needs nothing from the owner.
+- Recorded: smoke verdict + two notes + two probes; rewrote the gate-3 section of `docs/firstshot_results.md`; two new `known_issues.md` rows; one gripe (+1).
+
+One judgement call worth flagging: the law asks for a judge-scored preview read at step 100. Arm A — the baseline this would pair against — kept only its step-400 and step-437 checkpoints, so a step-100 score could only sit beside a fully trained one. I am preserving arm T's step-100 model files (the Trainer deletes them at ≈ 08:55) so the owner can still ask for that read, and using the matched, free check instead: the two training-loss curves at the same rows seen.
+
+Next wake fires when step 200 lands (≈ 06:35, max 07:15): copy the step-100 checkpoint, read the loss curve, then wait for the text reads (≈ 16:00).
+→ StructuredOutput: {"jobid": "{\"next\": \"wake-when\", \"wake_when\": \"file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h\", \"summary\": \"Arm T gate-3 step 1: the 20-step smoke (200475) passed every health bar and is…
+  ↳ Output does not match required schema: root: must have required property 'next', root: must have required property 'summary'
+→ StructuredOutput: {"next": "wake-when", "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h", "summary": "Arm T gate-3 step 1: the 20-step smoke (200475) passed every health bar and is closed; the T-full se…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.0251 turns=51 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h", "summary": "Arm T gate-3 step 1: the 20-step smoke (200475) passed every health bar and is closed; the T-full seed-42 finetune (200476) it gates is training at 86 s/step and finishes 1 epoch (32,000 rows) about 13:45, inside its 16-hour wall; its two text reads (200477) are queued and their command line was verified (MRQA 4 passages, HotpotQA 10 passages, CML 4096, MNT 512). Nothing launched, no GPU-hour spent by the wake, nothing needs the owner. Deliverable, STATE.md and known_issues.md updated; the next wake copies the step-100 checkpoint before the Trainer rotates it away at step 300 and reads the mid-run loss curve against arm A.", "launched": [], "verdicts": [{"jobid": "200475", "verdict": "closed", "note": "smoke PASS (plumbing, decides nothing): 1,280 of 32,000 rows, COMPLETED 0:0 in 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418 -> .5233; grad norm .1982/.1279; 0 NaN; no OOM at compressor_max_length 1024; 84-96 s/step"}], "gripes": ["+1 of 9a16487b (gap): a PENDING cell's positional launcher arguments (model, sets, TOPK per set) are invisible in expmon runs / grid, so the setting that decides whether a queued read is valid can only be checked via sacct/scontrol SubmitLine; suggestion: record the full submitted argv in the run manifest and print it in expmon runs <id>"]}
+== final:
+{"next":"wake-when","wake_when":"file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h","summary":"Arm T gate-3 step 1: the 20-step smoke (200475) passed every health bar and is closed; the T-full seed-42 finetune (200476) it gates is training at 86 s/step and finishes 1 epoch (32,000 rows) about 13:45, inside its 16-hour wall; its two text reads (200477) are queued and their command line was verified (MRQA 4 passages, HotpotQA 10 passages, CML 4096, MNT 512). Nothing launched, no GPU-hour spent by the wake, nothing needs the owner. Deliverable, STATE.md and known_issues.md updated; the next wake copies the step-100 checkpoint before the Trainer rotates it away at step 300 and reads the mid-run loss curve against arm A.","launched":[],"verdicts":[{"jobid":"200475","verdict":"closed","note":"smoke PASS (plumbing, decides nothing): 1,280 of 32,000 rows, COMPLETED 0:0 in 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418 -> .5233; grad norm .1982/.1279; 0 NaN; no OOM at compressor_max_length 1024; 84-96 s/step"}],"gripes":["+1 of 9a16487b (gap): a PENDING cell's positional launcher arguments (model, sets, TOPK per set) are invisible in expmon runs / grid, so the setting that decides whether a queued read is valid can only be checked via sacct/scontrol SubmitLine; suggestion: record the full submitted argv in the run manifest and print it in expmon runs <id>"]}
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-17 02:30 => ran on claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0 secs=609
+== verify: fail
+== codereview: none

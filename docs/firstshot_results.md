@@ -201,7 +201,7 @@ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and pho
 set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
-## Gate 3 / arm T — step 1 is RUNNING (launched 2026-12-17)
+## Gate 3 / arm T — step 1: the smoke passed, the finetune is training (2026-12-17)
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
 task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
@@ -216,14 +216,22 @@ recommended staging:
 If step 1 shows the extra text rows move text nothing, gate 3 closes there as *no training effect to
 transfer* and ≈ 41 GPU-h are saved.
 
-**Step 1 as submitted**, one chain of three jobs so no wake is needed between them (each starts only if
-the one before it exited 0):
+**Step 1 as it stands at 02:15 on 2026-12-17**, one chain of three jobs so no wake is needed between
+them (each starts only if the one before it exited 0):
 
-| job | what it is | wall asked | why that number |
+| job | what it is | wall asked, and why that number | state at 02:15 |
 |---|---|---|---|
-| 200475 | 20-step smoke (1,280 of the 32,000 rows) | 1 h 15 | 20 × the measured 89.9 s/step + 10 min model load, × 1.25 |
-| 200476 | T-full seed 42, 500 steps = 32,000 rows = 1 epoch | 16 h | 500 × 89.9 s = 12.5 h, × 1.25 |
-| 200477 | its two text reads: MRQA (4 passages) then HotpotQA (10 passages), 512-token answer cap, 1,500 questions each | 2 h 15 | the same two sets took 38 min inside arm A's six-set read (job 199747), × 3 |
+| 200475 | 20-step smoke (1,280 of the 32,000 rows) | 1 h 15 = 20 × the measured 89.9 s/step + 10 min model load, × 1.25 | **PASS** — COMPLETED, exit 0, 34 min = 0.57 GPU-h. Config check against the reference finetune: 7 differences, **0 unexpected**. Training loss .5418 → .5233, gradient norm .20 / .13, **0 NaN**, **no out-of-memory** with text chunks up to 1,024 tokens (the one memory-relevant change). Held-out eval ran: Rouge-L .690 |
+| 200476 | T-full seed 42, 500 steps = 32,000 rows = 1 epoch | 16 h = 500 × 89.9 s = 12.5 h, × 1.25 | **training** since 01:40 on one A100; 18 steps done at 02:14, measured **86 s/step**, so 1 epoch finishes ≈ 13:45 — about 2 h inside the wall. First logged training loss (640 rows seen) **.586**, against arm A seed 42's **.554** at the same rows seen; gradient norm .27, no NaN. The two runs read different row streams (arm T interleaves the 4,000 text rows), so a small gap here is row difficulty, not learning |
+| 200477 | its two text reads: MRQA (4 passages) then HotpotQA (10 passages), 512-token answer cap, 1,500 questions each | 2 h 15 = the 38 min those two sets took inside arm A's six-set read (job 199747), × 3 | queued behind the finetune |
+
+**Why there is no judge-scored preview at step 100.** The campaign's reporting rule asks for a preview read
+of a finetune past step 100. Arm T's step-100 checkpoint is being kept (the Trainer deletes it at step 300,
+so its model files are copied out before then), but a judge score read from it would have nothing to pair
+with: arm A, the baseline of this comparison, kept only its step-400 and step-437 checkpoints, so a
+step-100 arm-T score could only be set beside a fully trained arm-A score — less training on one side, which
+is exactly the confound the campaign's own notes warn about. The matched mid-run check that *is* available
+is free: the two training-loss curves at the same number of rows seen, reported above and again at step 100.
 
 **The checks the law demands before any arm-T GPU hour are done and clean.** The resolved training config
 differs from the reference finetune in 6 keys for T-full and 7 for T-frozen, all of them this arm's
