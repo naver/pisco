@@ -27,9 +27,9 @@ decides, FAILS**: the two finetunes started from that stage 2 answer document qu
 both seeds**. Photos and the main text set are unchanged, so nothing was broken; HotpotQA loses about
 2.4 pt at both seeds. **The finding worth keeping is why**: rebuilding a page better and answering a
 question about it better are not the same thing, and this round separates them for the first time with
-both known-positive controls in place (below, "the headline"). **Open for the owner:** arm T, the second
-half of the question and the larger half of the budget (≈ 55 GPU-h), is at its checkpoint — see
-`campaign_firstshot/BLOCKED.md`.
+both known-positive controls in place (below, "the headline"). **The owner answered the arm-T checkpoint
+"yes" on 2026-12-16 20:14**, so the second half of the campaign (arm T: does a *frozen* compressor still
+serve text questions?) now runs, starting with one finetune at one seed — see "Gate 3 / arm T" below.
 
 ## Arm D — the new stage 2, as it ran
 
@@ -168,10 +168,17 @@ by question (`expQ/firstshot/gate2_tools/recall_vs_answer.txt`, zero GPU, stdlib
 | the other 1,140 document questions (no recall read) | 1,140 | +0.1 pt [−2.2, +2.5], p 1.000 | −0.3 pt [−2.4, +2.2], p .882 |
 
 This is a metric this campaign built, so the law requires it to recover a known positive before it says
-anything. **Two do, on exactly these 360 questions:** the uncompressed decoder beats the control by
-**+15.6 pt** [+10.8, +20.3] (the subset registers real differences), and inside the control model alone
-the 180 pages it rebuilds best are answered **+11.7 pt** better than the 180 it rebuilds worst (so page
-recall does predict answerability — the split is not measuring noise).
+anything. **Two do, on exactly these 360 questions:**
+
+| known positive the split must recover | n | measured | reading |
+|---|---|---|---|
+| the uncompressed decoder − the control, paired per question | 360 | **+15.6 pt** [+10.8, +20.3] | the subset registers real differences |
+| inside the control model alone: pages it rebuilds best − pages it rebuilds worst (median split of its own page word recall) | 180 vs 180 | **+11.7 pt** [+2.2, +21.7] bootstrap 95 % CI, label-permutation p **.027** | page recall does predict answerability |
+| the same control without any split: correlation between the control's page word recall and its answer being right | 360 | **r = +0.145**, permutation p **.0025** | same conclusion, no threshold chosen by hand |
+
+The two halves of the median split are *different questions*, so no paired per-question test exists for
+it; that is why it carries a two-sample interval and a permutation p, and why the split-free correlation
+over all 360 is reported beside it (both added 2026-12-16 after a read-only check asked for an interval).
 
 **What both seeds support, and only that:** on the 202 pages whose rebuilding improved, the answer
 difference is −0.5 and +3.0 pt, the interval straddling 0 at both seeds. At n 202 the interval is about
@@ -194,14 +201,28 @@ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and pho
 set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
-## Gate 3 / arm T — not started, at its owner checkpoint
+## Gate 3 / arm T — authorised by the owner on 2026-12-16, first cell not yet launched
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
-task that compressor was never finetuned on (text questions)? It costs ≈ 55 GPU-h, the larger half of the
-budget, and the law puts an owner checkpoint in front of it. Gate 2's failure changes what that decision
-is about — the start model arm T is specified to use is the stage 2 that just failed to help. The question,
-the options and one recommendation are in `campaign_firstshot/BLOCKED.md`. Spent so far: **≈ 69 of round
-1's 85 GPU-h**; nothing is running.
+task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
+**yes** (REQUEST 2026-12-16 20:14). It runs in the order the law already fixed, which is also the
+recommended staging:
+
+| step | what runs | cost | what decides whether the next step runs |
+|---|---|---|---|
+| 1 (now) | **T-full, seed 42**: the arm-A recipe plus 4,000 text-question rows (32,000 rows = 1 epoch) and text chunks up to 1,024 tokens instead of 256, started from the new stage 2 | ≈ 13 GPU-h + 1 for its two text reads | T-full − arm A seed 42 on MRQA **or** HotpotQA, paired, n 1,500: above 0 with the interval above 0 |
+| 2 | T-frozen seed 42 (same recipe, compressor + connector frozen, only the decoder adapter trains) and both arms at seed 43 | ≈ 41 GPU-h | gate 3: T-frozen − T-full ≥ −2 pt on MRQA **and** HotpotQA, no interval wholly below 0, both seeds |
+
+If step 1 shows the extra text rows move text nothing, gate 3 closes there as *no training effect to
+transfer* and ≈ 41 GPU-h are saved.
+
+**What step 1 waits on (not the owner).** The two launchers the law names "to write"
+(`scripts/firstshot/ft_T.sbatch`, `scripts/firstshot/build_init_fs.sbatch`) are 53 and 69 lines against
+the campaign's 40-line patch cap, so the loop may not write them; the same thing happened before arming
+and the project's chat wrote the first two launchers. They are handed to that chat as hand-off `aedef7`,
+together with the law's zero-GPU pre-check (do any of the 32,000 arm-T rows produce a decoder prompt over
+1,024 tokens once text chunks are allowed 1,024? one such row would raise an error mid-finetune). Spent so
+far: **≈ 69 of round 1's 85 GPU-h**, arm T's 55 is on top; nothing is running.
 
 ## Two things reported next to the headline (promised in advance)
 

@@ -1,0 +1,144 @@
+== campaign firstshot wake 2026-12-16_2039  reasons=gate,request  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797421142 live=- running=0 pending=0 problems=0 problems_other=7 new=0 gpuh24=22.5 idle_h=11.9 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=4544 sig=3f0317b9 same=22 behind=0 upstream=0 upfiles=0 upmine=0 upsib=7 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 21:30 -> trying claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== session 73474335-f3ef-40da-b426-ecea2a41431f  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Bash: sed -n '1,160p' /mnt/ncp/home/hdejean/.claude-51/projects/-beegfs-scratch-user-hdejean-pisco/73474335-f3ef-40da-b426-ecea2a41431f/tool-results/b4yl8vfhj.txt
+  ↳ # Wake brief — campaign firstshot — 2026-12-16_2039   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+159 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && echo "=== GATE ==="; cat GATE; echo "=== REQUEST ==="; cat REQUEST; echo "=== BLOCKED.md ==="; cat BLOCKED.md
+  ↳ === GATE === (+89 lines)
+→ Bash: wc -l CAMPAIGN.md STATE.md known_issues.md && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,120p' /mnt/ncp/home/hdejean/.claude-51/projects/-beegfs-scratch-user-hdejean-pisco/73474335-f3ef-40da-b426-ecea2a41431f/tool-results/bq1caswoe.txt
+  ↳ <persisted-output> (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ 1	# STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+176 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la scripts/firstshot/ && echo "=== handoffs ===" && expmon handoff list 2>&1 | head -40
+  ↳ total 71 (+57 lines)
+→ Bash: cat -n scripts/firstshot/ft_fs.sbatch
+  ↳ 1	#!/bin/bash (+72 lines)
+→ Bash: cat -n scripts/qafreeze/ft_qafreeze.sbatch
+  ↳ 1	#!/bin/bash (+52 lines)
+→ Bash: cat -n scripts/qafreeze/build_init.sbatch | head -75; echo "=== known_issues ==="; cat campaign_firstshot/known_issues.md
+  ↳ <persisted-output> (+40 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/known_issues.md
+  ↳ 1	# Known issues — campaign firstshot   (symptom → verdict → action; check here BEFORE diagnosing) (+90 lines)
+→ Bash: grep -rn "196455" --include=*.md --include=*.jsonl . 2>/dev/null | head -20
+  ↳ (eval):1: no matches found: --include=*.md
+→ Bash: grep -rn "196455" EXPERIMENTS.md .expmon/runs.jsonl docs/ campaign_firstshot/ 2>/dev/null | head -10
+  ↳ EXPERIMENTS.md:2114:- 2026-12-11 18:57 [job 196455] verdict: closed — prompt-length audit PASS: 28,000 finetune rows, max 658 / 1,024 tokens (605 with compress_query), 0 over; torch_call ran on 50 rea (+5 lines)
+→ Bash: ls -la scripts/audit_prompt_lengths.py 2>&1; sed -n '1,60p' scripts/audit_prompt_lengths.py 2>/dev/null
+  ↳ -rw-rw-r-- 1 hdejean hdejean 5166 Dec 11 19:53 scripts/audit_prompt_lengths.py (+60 lines)
+→ Bash: cat .expmon/campaign/firstshot/campaign.conf 2>/dev/null | grep -vE '^\s*#' | grep -v '^$'
+  ↳ (Bash completed with no output)
+→ Bash: find . -name campaign.conf -path "*firstshot*" 2>/dev/null; ls .expmon/campaign/firstshot/ 2>/dev/null | head
+  ↳ ./campaign_firstshot/campaign.conf (+10 lines)
+→ Bash: grep -E '^(CAMP_|EXP_)' campaign_firstshot/campaign.conf | head -40
+  ↳ CAMP_LABEL='firstshot'            # the expmon --exp label every campaign run carries (grid/sweep/verdict key) (+39 lines)
+→ Bash: ls -la expQ/firstshot/gate2_tools/ expQ/firstshot/gate1_tools/ 2>/dev/null; echo "=== gate file mtime ==="; ls -la campaign_firstshot/GATE campaign_firstshot/REQUEST campaign_firstshot/BLOCKED.md
+  ↳ expQ/firstshot/gate1_tools/: (+25 lines)
+→ Bash: ls -la campaign_lowrate/ | grep -iE 'gate|request|blocked'; echo "---"; grep -rn "GATE" campaign_lowrate/STATE.md | head -5; echo "--- expmon campaign help ---"; expmon campaign 2>&1 | grep -iE "gate|resolve" | head -15
+  ↳ -rw-r--r--  1 hdejean hdejean   792 Dec 16 17:56 BLOCKED.md (+11 lines)
+→ Bash: cat expQ/firstshot/gate2_tools/recall_vs_answer.txt; echo "=== PY ==="; cat -n expQ/firstshot/gate2_tools/recall_vs_answer.py
+  ↳ 360 gold pages of the gate-1 bar set: page word recall UP for 202, DOWN for 121, unchanged for 37; mean change +5.2 pt (+77 lines)
+→ Bash: du -sh expQ/rebuild/recall/ref_docqa.json expQ/firstshot/recall/p2_docqa.json expQ/firstshot/recall/d_docqa.json expQ/firstshot/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json 2>&1
+  ↳ 575K	expQ/rebuild/recall/ref_docqa.json (+3 lines)
+→ Bash: cat -n scripts/rebuild/config_check.py
+  ↳ 1	#!/usr/bin/env python (+47 lines)
+→ Bash: grep -nE "^(data|collator_kwargs|model_name_or_path)" -A6 expQ/rebuild/ft_P_s42/training_config.yaml | head -40; echo "=== ft_mm_4b.sh ==="; cat -n ft_mm_4b.sh | head -40
+  ↳ 24:data: (+53 lines)
+→ Bash: expmon handoff 2>&1 | head -30
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+27 lines)
+→ Bash: cat > /tmp/ho_detail.txt <<'EOF' ⏎ WHY: the owner answered the arm-T owner checkpoint "yes" (REQUEST 2026-12-16 20:14/20:15), so campaign ⏎ firstshot must now run gate 3. Its law gives the order: T-full seed 42 ALONE first, read on MRQA and…
+  ↳ hand-off aedef7 filed: pisco:firstshot -> pisco (its chats): Campaign firstshot needs its two arm-T launchers written (scripts/firstshot/ft_T.sbatch, scripts/firstshot/build_init_fs.sbatch) and one ze (+1 lines)
+→ Bash: expmon note 2>&1 | head -12
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --exp firstshot --did "executed the owner REQUEST of 2026-12-16 20:14/20:15 on the arm-T checkpoint: the owner's word is 'yes'" --saw "the law's gate-3 order already fixes what 'yes' means in practice: T-full seed 42 runs ALONE …
+  ↳ expmon note: 89 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && rm -f REQUEST BLOCKED.md && ls | head -20 && echo "--- REQUEST/BLOCKED gone ---"
+  ↳ campaign.conf (+12 lines)
+→ Bash: cat VERIFY.md
+  ↳ # VERIFY — campaign firstshot — 2026-12-16_0909   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+22 lines)
+→ Bash: cat DECISIONS.md
+  ↳ # DECISIONS -- campaign firstshot   (generated by `expmon campaign lawcheck`; rewritten each run, do not edit) (+34 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/firstshot/ && ls expQ/firstshot/baseline_kept 2>/dev/null | head -5
+  ↳ build_pages_196236.out (+71 lines)
+Now I'll strengthen the headline's known positive (the verifier's one fixable finding) with an interval and a permutation test.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate2_tools/recall_vs_answer.py
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate2_tools/recall_vs_answer.py has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: time python3 -I expQ/firstshot/gate2_tools/recall_vs_answer.py 2>&1 | tail -12
+  ↳ pages the new slots rebuild BETTER     n= 202  ctl=0.629 armA=0.624  armA-ctl= -0.5 pt [ -5.9,  +5.0]  p=1.000 (+13 lines)
+→ Bash: python3 -I expQ/firstshot/gate2_tools/recall_vs_answer.py > expQ/firstshot/gate2_tools/recall_vs_answer.txt 2>&1 && head -3 expQ/firstshot/gate2_tools/recall_vs_answer.txt && echo "... saved $(wc -l < expQ/firstshot/gate2_tools/recall_vs_an…
+  ↳ 360 gold pages of the gate-1 bar set: page word recall UP for 202, DOWN for 121, unchanged for 37; mean change +5.2 pt (+3 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat >> known_issues.md <<'EOF' ⏎ | the owner answers a BLOCKED question with one word ("yes") while the question offered options A / B / C (REQUEST 2026-12-16 20:14 + an identical …
+  ↳ | a launcher the law names "to write" is longer than CAMP_PATCH_LINES (wake 8: `ft_T.sbatch` 53 lines, `build_init_fs.sb (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "" docs/firstshot_results.md | sed -n '1,60p'
+  ↳ 1:# First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+59 lines)
+→ Bash: grep -n "" docs/firstshot_results.md | sed -n '60,220p'
+  ↳ 60: (+157 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Bash: expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (61 rows: 0 results + 61 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: ls -la data/firstshot_text_ft_4k_teacher/ 2>&1 | head -10; python3 -I -c " ⏎ import json,glob ⏎ for f in sorted(glob.glob('data/firstshot_text_ft_4k_teacher/**/state.json',recursive=True))+sorted(glob.glob('data/firstshot_text_ft_4k_teacher…
+  ↳ total 3 (+9 lines)
+→ Bash: tail -12 expQ/firstshot/relabel_text_196440.out 2>&1; ls -la data/firstshot_text_ft_4k_teacher/train/
+  ↳ Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation. (+23 lines)
+→ Bash: ls -la expQ/firstshot/ft_D_s42/eval/ | grep -E "mrqa|hotpot"; echo "--- base ceilings ---"; ls -la expQ/base_qwen35_4b/eval/ | grep -E "mnt512.*(mrqa|hotpot)"
+  ↳ -rw-rw-r-- 1 hdejean hdejean 817236 Dec 16 08:41 mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+5 lines)
+→ Bash: timeout 110 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'wake-when handoff:aedef7 max 24h\nfull\n' > NEXT && cat NEXT && echo "--- git status (after last write) ---" && cd /beegfs/scratch/user/hdejean/pisco && git status --short …
+  ↳ wake-when handoff:aedef7 max 24h (+22 lines)
+→ Bash: git status --short | tail -25; echo "=== last ledger entry ==="; expmon ledger 2 2>&1 | tail -6
+  ↳ ?? display_slotcheck.html (+30 lines)
+→ Bash: ls -la .expmon/campaign/firstshot/ | grep -iE "codereview|CODER"; echo "---"; [ -f campaign_firstshot/CODEREVIEW.md ] && head -30 campaign_firstshot/CODEREVIEW.md || echo "no CODEREVIEW.md in campaign dir"
+  ↳ -rw-r--r--  1 hdejean hdejean      0 Dec 11 23:09 codereview.err (+4 lines)
+→ Bash: grep -n -A3 "^data:" expQ/ft_mm_4b_184778/training_config.yaml | head -6; grep -n "compressor_max_length" expQ/ft_mm_4b_184778/training_config.yaml
+  ↳ 24:data: (+4 lines)
+→ Bash: expmon handoff note aedef7 "Checked both candidate reference configs so the allow list is unambiguous: scripts/firstshot/ft_fs.sbatch checks the run against expQ/ft_mm_4b_184778/training_config.yaml (R's) while CAMPAIGN.md names expQ/rebuil…
+  ↳ note added to hand-off aedef7; both sides see it in show and in their next brief
+**Campaign firstshot — wake 9 (2026-12-16 20:40).** The owner's `yes` at the arm-T checkpoint is executed; nothing was launched because the launcher arm T needs does not exist yet and the loop may not write it.
+
+## Done
+- **Owner REQUEST executed** (two identical blocks, 20:14 and 20:15): `yes` to "Should arm T run — and is it still worth 55 GPU-hours?". Recorded in the ledger and in the law's Owner-checkpoint line; `REQUEST` and the answered `BLOCKED.md` deleted; the empty `GATE` file of the same minute left alone (it carries no instruction).
+- **What "yes" means was read from the law, not re-asked.** Gate 3 already fixes the order: **T-full seed 42 runs alone first** (≈ 13 GPU-h + 1 for its two text reads), and the frozen twin plus seed 43 (≈ 41 GPU-h) run only if those 4,000 extra text-question rows moved text at all. That is the staging the recommended option described, inside the 55 GPU-h the owner granted.
+- **Hand-off `aedef7` to the project's chat** — the two arm-T launchers (`scripts/firstshot/ft_T.sbatch`, `build_init_fs.sbatch`; their frozen originals are 53 and 69 lines against a 40-line patch cap) and the law's zero-GPU pre-check of the 32,000 arm-T rows at 1,024-token text chunks. It carries the full recipe, output paths and the config-check allow list.
+- **Law amended in one place, a clarification:** arm T's config-check allow list now names `data.samples` (28,000 → 32,000, a factor the arms table already declares). Without it the check would kill every T cell minutes after start. No cap raised, no bar moved.
+- **Repaired the read-only checker's one fixable finding.** The headline's second known positive — "pages the model rebuilds best are answered better" — was a bare +11.7 pt with no interval. It now reads **+11.7 pt [+2.2, +21.7]** (two-sample bootstrap), **permutation p .027**, plus a split-free form (**correlation r = +0.145, p .0025**, n 360). Both exclude 0, so the headline (page rebuilding improved, answers did not) rests on a subset that demonstrably registers real differences.
+- Checked on disk for the first cell: start model present, `data/firstshot_text_ft_4k_teacher` = 4,000 rows with teacher labels (build job 196440, exit 0), and arm A seed 42's two text baselines already read under today's code. **Only the launcher is missing.**
+
+## Running now
+Nothing of this campaign. 0 of 3 submissions used, 0 GPU-h spent this wake; round 1 stands at ≈ 69 of its 85 GPU-h.
+
+## Next
+Sleep until the chat closes hand-off `aedef7` (`wake-when handoff:aedef7 max 24h`, then the pinned model). On its return: 20-step smoke of `ft_T.sbatch` (≈ 0.4 GPU-h), then the T-full seed 42 cell chained `afterok` with `--time` ≈ 16 h, then its MRQA and HotpotQA reads against arm A seed 42.
+
+## Your action
+Nothing needed from you. The arm-T checkpoint is spent; the next owner question would only be a re-run of a finished cell or a spend past the budget.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "handoff:aedef7 max 24h", "summary": "Executed the owner's REQUEST (\"yes\") at the arm-T checkpoint: arm T is authorised up to its 55 GPU-h and runs in the law's gate-3 order — T-full seed 42 alone first …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.0466 turns=56 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "handoff:aedef7 max 24h", "summary": "Executed the owner's REQUEST (\"yes\") at the arm-T checkpoint: arm T is authorised up to its 55 GPU-h and runs in the law's gate-3 order — T-full seed 42 alone first (~13 GPU-h + 1 for its two text reads), the frozen twin and seed 43 (~41 GPU-h) only if the 4,000 extra text rows move text. Nothing launched (0 of 3 submissions, 0 GPU-h): the two arm-T launchers (53 and 69 lines vs the 40-line patch cap) and the shared prompt-length audit script are beyond what the wake may write, so they went to the pisco chat as hand-off aedef7 with the full recipe, paths and config-check allow list. Deleted REQUEST and the answered BLOCKED.md; left the empty GATE file alone. Amended CAMPAIGN.md twice: the Owner-checkpoint line records the yes and the order it implies, and arm T's config-check allow list now names data.samples (28,000 -> 32,000, a factor the arms table already declares; without it config_check.py kills every T cell). Repaired the verifier's one fixable provisional: the headline's known …", "launched": [], "verdicts": [], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"handoff:aedef7 max 24h","summary":"Executed the owner's REQUEST (\"yes\") at the arm-T checkpoint: arm T is authorised up to its 55 GPU-h and runs in the law's gate-3 order — T-full seed 42 alone first (~13 GPU-h + 1 for its two text reads), the frozen twin and seed 43 (~41 GPU-h) only if the 4,000 extra text rows move text. Nothing launched (0 of 3 submissions, 0 GPU-h): the two arm-T launchers (53 and 69 lines vs the 40-line patch cap) and the shared prompt-length audit script are beyond what the wake may write, so they went to the pisco chat as hand-off aedef7 with the full recipe, paths and config-check allow list. Deleted REQUEST and the answered BLOCKED.md; left the empty GATE file alone. Amended CAMPAIGN.md twice: the Owner-checkpoint line records the yes and the order it implies, and arm T's config-check allow list now names data.samples (28,000 -> 32,000, a factor the arms table already declares; without it config_check.py kills every T cell). Repaired the verifier's one fixable provisional: the headline's known positive (best-rebuilt vs worst-rebuilt pages) now carries +11.7 pt [+2.2, +21.7] bootstrap CI, permutation p .027, plus a split-free point-biserial r = +0.145, p .0025 (n 360), saved in expQ/firstshot/gate2_tools/recall_vs_answer.txt. The photos/text uncompressed ceilings stay provisional permanently: CAMPAIGN.md:32 forbids a twin read of the house sets. Verified on disk that only the launcher blocks the first cell: start model present, data/firstshot_text_ft_4k_teacher = 4,000 teacher-labelled rows (job 196440), arm A seed 42's MRQA and HotpotQA baselines already read under today's code. Rewrote STATE.md and the three affected sections of docs/firstshot_results.md; added two known_issues rows; refreshed the display page.","launched":[],"verdicts":[],"gripes":[]}
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 21:30 => ran on claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0 secs=795
+== verify: 12/15
+== news n091a24 posted for pisco:firstshot by its tick: Decided this wake — Owner checkpoint PASSED: arm T runs. The owner's word is `yes` (REQUEST 20:14 + an identical block 20:15); authorised: arm T's 55 GPU-h, executed in the law's gate-3 order — step 1 T-full seed 42 alone (≈ 13 GPU-h + ≈ 1 for its two text reads), step 2 (frozen twin and seed 43, ≈ 41 GPU-h) only if T-full − arm A seed 42 is above 0 with its CI above 0 on MRQA or HotpotQA.
+== codereview: none
