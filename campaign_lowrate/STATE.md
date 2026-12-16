@@ -1,13 +1,12 @@
 # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 10 — 2026-12-16 12:48. **The owner answered and the last cell is running.** The REQUEST of 12:48
-(standing auto-accept of this wake's own recommendation) chose option A of `BLOCKED.md`: the single arm-M
-cell — does page-transcription recall rise as slots are added? Launched as **job 199782** (RUNNING on
-homer-010, 1 of 3 submissions, cell 18 of 36). `REQUEST` and `BLOCKED.md` are deleted: no question is open.
-Two things were corrected before launching, both written into the law and `known_issues.md`: the cell costs
-**≈ 4.6 GPU-h, not the ≈ 2.5 the option table quoted** (still inside the owner's 5-GPU-h auto-accept and the
-≈ 16.3 h left), and its known positive is **exact, not ±1 pt** — a zero-GPU pairing of two finished files
-shows this read is bit-exact across jobs, nodes and the 2026-12-11 code merge.
+Wake 11 — 2026-12-16 17:30. **The campaign is measured out.** The last cell, arm M (job 199782), landed
+COMPLETED 0:0 on its FIRST attempt (4:16:38 on homer-010, 4.28 GPU-h against the 4.6 projected) and its known
+positive passed EXACTLY. Every arm that fits the budget is now decided; 18 of 36 cells and **39.9 of 52
+GPU-hours** are spent. Nothing is running and nothing is queued. One question is open and it is the owner's:
+`BLOCKED.md` — is a chain TRAINED at 4 tokens per slot worth ≈ 60 GPU-h, and may ≈ 2.7 of the 12.1 GPU-h left
+buy the one cheap raw-page check that could veto it? The training half of that question also went to the pisco
+chats as hand-off `ac979a`.
 
 ## TL;DR — Settled / Open (readable as an email)
 
@@ -15,6 +14,21 @@ shows this read is bit-exact across jobs, nodes and the 2026-12-11 code merge.
 of 8 tokens per slot; judge = Qwen3-8B rubric, answers capped at 512 tokens; 95 % paired bootstrap interval +
 exact McNemar; `scripts/paired_judge.py`, md5 b1b5135d)
 
+- **NEW, the last cell — the extra slots DO hold more of the page, and the content saturates at 4 tokens per
+  slot.** Arm M, job 199782, verdict `best`, n **360 pages** paired one by one
+  (`scripts/longdoc/recall_pair.py`, md5 ea4a6bcd): page word recall **.697** at the trained rate → **.739 at
+  rate 4 = +4.1 pt [+1.8, +6.3]**, 205 pages better / 103 worse, sign p 6.4e−09 → **.734 at rate 2 = +3.7 pt
+  [+1.5, +5.9]**, 199 / 112, p 9.2e−07. Paired against each other, **rate 2 − rate 4 = −0.4 pt [−2.5, +1.6]**,
+  128 / 166 — inside the 1.2-pt noise band, so four times the slots hold no more page than twice. Per source at
+  rate 4: MP-DocVQA **+7.1 [+3.6, +11.0]** p 1.5e−10, SlideVQA +2.6 [−1.8, +6.7], InfographicVQA +2.7
+  [−1.2, +6.6] — the same ordering as the answer gains. **Known positive EXACT:** the rate-8 pass reproduced
+  the recorded `expQ/rebuild/recall/p_docqa.json` (job 194828, 2026-12-02, other node, pre-merge code) on
+  **360 / 360 pages**, +0.000 [+0.000, +0.000] in every source, .529 / .782 / .781, 198 answers found, 39,140
+  slots to the unit. Health: slots 39,140 → 77,994 (**×1.9927**) → 155,910 (**×3.9834**), bars 2.00 ± .02 and
+  3.99 ± .02; stride 8 on every page at every rate; 360 / 360 pages rebuilt in all three passes.
+  **Scope, as the fifth question review required:** measured on the STAGE-2 model `expQ/rebuild/P/model` (page
+  transcription is a stage-2 task) and on single 4-page-corpus gold pages — not on the finetunes and not on
+  40-page documents.
 - **Four times the slots (2 tokens per slot) LOSES heavily on 40-page documents, at BOTH seeds.** Seed 42:
   judge **.3085 vs .4193 = −11.1 pt [−13.3, −8.9]**, McNemar 65 / 221, p < .001, n 1,407 (job 199776, verdict
   `best`, COMPLETED 0:0 first attempt, 4:04:24; twin `expQ/longread/ctl_P_s42/eval/…_p40.json`, pre-merge,
@@ -55,10 +69,10 @@ exact McNemar; `scripts/paired_judge.py`, md5 b1b5135d)
   **2.49 %** (seed 43) against the trained-rate twins' **2.91 %** / **2.49 %**; rate 4 3.27 % / 1.85 %. All
   under the law's 5 % bar and at most 0.5 pt apart. This rules out the OUTPUT cap only.
 - **Health passes on every landed row.** Slot ratios ×1.9953 / ×1.9954 at rate 4 and ×3.9834 / ×3.9871 at
-  rate 2 (law bars 2.00 ± .02 and 3.99 ± .02; the 40-page rate-2 rows read 26,941,595 slots against the twin's
-  6,757,206 = 19,148 per question); 1,407 / 1,407 and 1,500 / 1,500 rows judged everywhere; `judge_unparseable`
-  0 everywhere; **zero** `exceeds --decoder_max_length` in every job log (positive control on 199776's log);
-  longest decoder prompt of the campaign 19,962 of DML 21,504.
+  rate 2 on the answer cells (law bars 2.00 ± .02 and 3.99 ± .02; the 40-page rate-2 rows read 26,941,595 slots
+  against the twin's 6,757,206 = 19,148 per question); 1,407 / 1,407 and 1,500 / 1,500 rows judged everywhere;
+  `judge_unparseable` 0 everywhere; **zero** `exceeds --decoder_max_length` in every job log (positive control
+  on 199776's log); longest decoder prompt of the campaign 19,962 of DML 21,504.
 - **The price of the extra slots stays inside the owner's 3× bar even at the extreme.** Model time per
   question at 40 pages: 6.09 s at the trained rate → 6.81 s at rate 4 (×1.12) → **8.10 s at rate 2 (×1.33)**
   at seed 42, and 6.06 → 6.30 → 7.70 (×1.27) at seed 43.
@@ -66,19 +80,12 @@ exact McNemar; `scripts/paired_judge.py`, md5 b1b5135d)
   40-page gap is −24.0 / −21.5 pt at the trained rate, −28.9 / −26.2 at rate 4 and **−35.0 / −33.5 at rate 2**.
   Known-positive for the pairing on that set: uncompressed − trained-rate control = +24.0 / +21.5 pt, past the
   ≥ +10 pt the law requires.
-- **NEW this wake, 0 GPU-h — the page-transcription read is BIT-EXACT across jobs, nodes and the 2026-12-11
-  merge.** `scripts/longdoc/recall_pair.py` (md5 ea4a6bcd) on the recorded `expQ/rebuild/recall/p_docqa.json`
-  (job 194828, homer-013, 2026-12-02) against the independent re-read `expQ/firstshot/recall/p2_docqa.json`
-  (job 198524, 2026-12-14, post-merge code): **+0.000 [+0.000, +0.000] on 360 / 360 pages**, per source
-  infovqa .529, mpdocvqa .782, slidevqa .781, **ALL .697**, answer-in-rebuild 198 / 360 on both. Recorded at
-  rate 8: **39,140 slots** over those 360 pages (mean 108.7, max 123). Probe on 199782
-  (`kp_reread_spread_pt=0.0`, `kp_reread_pages_identical=360`, `kp_r8_recall_recorded=0.697`,
-  `kp_r8_mems_total=39140`). This turns arm M's ±1-pt known positive into an exact one.
 - **The owner's SECOND pre-registered reading is the one the evidence supports**: *a gain at 10 pages but a
-  loss at 40 → the decoder must first be trained to read many slots.* *(provisional on "at both rates": at
-  rate 2 the 10-page rows are flat, −0.6 and +0.1, so the short-document gain at that rate is carried by the
-  4-page house set.)* The campaign's own pre-registered prediction said the opposite on 40 pages; it is marked
-  WRONG in the law and kept.
+  loss at 40 → the decoder must first be trained to read many slots.* Arm M strengthens it: the slots are not
+  empty (recall +4.1 pt at rate 4), so the decoder, not the compressor, is the bottleneck. *(provisional on
+  "at both rates": at rate 2 the 10-page rows are flat, −0.6 and +0.1, so the short-document gain at that rate
+  is carried by the 4-page house set.)* The campaign's own pre-registered prediction said the opposite on
+  40 pages; it is marked WRONG in the law and kept.
 
 **Carried from earlier wakes**
 - **provisional: arm F (feasibility, jobs 198703 / 198725 / 198726, verdict `best`)** — the rate knob reaches
@@ -93,10 +100,8 @@ exact McNemar; `scripts/paired_judge.py`, md5 b1b5135d)
   moves the seed-43 rate-4 Δ between +2.2 and +3.1 pt, across the owner's +3-pt bar. Every seed-43 long row
   names its file.
 
-**Open, and running — ONE cell: arm M, job 199782** (RUNNING on homer-010 since 12:57, 1 of 3 GPU cells
-allowed in flight). Three transcription passes of `expQ/rebuild/P/model` over the same 360 gold pages of
-`eval_data/mm_docqa_1500_1m` (120 per source) at 8 → 4 → 2 tokens per slot, one job, one node. Expected wall
-≈ 4:33 (measured basis: 5,098 s for one 360-page pass, job 198524's log), `--time 13:40:00`, `--mem 17G`.
+**Open, and running — NOTHING.** No cell of this campaign is queued or running. The only open item is the
+owner question in `BLOCKED.md`.
 
 ## Owned jobs (jobid | arm | state | elapsed | step | eta | note)
 | 198703 | F (10 pages, s42) | COMPLETED 0:0, `best` | 12:43 | 3/3 rates | — | feasibility gate, MaxRSS 6.2 GB |
@@ -115,12 +120,13 @@ allowed in flight). Three transcription passes of `expQ/rebuild/P/model` over th
 | 199777 | B (rate 2, s43, 40 pages) | COMPLETED 0:0, `best` | 3:56:11 | 1/1 set | — | −12.1 pt, ONE attempt, homer-018 |
 | 199778 | H (health round 3, CPU) | COMPLETED 0:0, `best` | 0:02 | 2/2 files | — | cap share 3.27 % vs 2.91 %, s42 |
 | 199781 | H (health round 4, CPU) | COMPLETED 0:0, `best` | 0:02 | 2/2 files | — | cap share 3.41 % / 2.49 %, rate 2 |
-| **199782** | **M (slot content by rate)** | **RUNNING** | 0:03 at 13:00 | plumbing → 3 passes | ≈ 17:35 | **launched this wake**, homer-010 |
+| **199782** | **M (slot content by rate)** | **COMPLETED 0:0, `best`** | **4:16:38** | **3/3 passes** | — | **recall +4.1 pt at rate 4, flat to rate 2; homer-010, ONE attempt** |
 | 198682 | T tool trial (pre-wake) | COMPLETED, `closed` | 2:35 | — | — | proves the ColQwen2 path runs |
 
 ## Adopted jobs (found running, not launched by the campaign — never killed, never duplicated)
 - none. The other pisco jobs belong to the live siblings (199780, a qmem `eval_qr` cell), to the expmon daemon
-  (195708) and to a Reranking chat (198427) — all untouched.
+  (195708), to campaign firstshot / a depth probe (199813, 199814, 199815, 199804, 199805) and to a Reranking
+  chat (198427) — all untouched.
 
 ## Open arms and the next decision for each
 | arm | what it varies | status | next decision |
@@ -131,59 +137,49 @@ allowed in flight). Three transcription passes of `expQ/rebuild/P/model` over th
 | A rate 4 (2 cells) | 8 → 4 tokens per slot | **DONE — DECIDED at both seeds**: gain on 4 and 10 pages, LOSS on 40 | nothing |
 | B rate 2 (4 cells) | 8 → 2 tokens per slot | **DONE — DECIDED at both seeds**: gain on 4 pages, flat on 10, heavy LOSS on 40 | nothing |
 | H health (4 cells) | nothing | **DONE for every landed row** | nothing |
-| **M slot-content recall by rate (1)** | the rate, on page transcription | **RUNNING, job 199782** | when it ends: known positive first (m_r8 must reproduce .697 EXACTLY and 39,140 slots), then `recall_pair.py` m_r4 / m_r2 against the same reference; verdict, deliverable, then close |
-| E equal-token raw baseline (3) | the pixel budget of a raw page | **NOT RUN — does not fit** | none; a separate campaign if the owner wants it |
-| T retrieval, top-K pages as slots (2 rank + 3 eval) | which pages are read | **NOT RUN — does not fit** (tool trial 198682 done) | same |
+| M slot-content recall by rate (1) | the rate, on page transcription | **DONE — DECIDED**: recall +4.1 pt at rate 4, saturating (rate 2 − rate 4 = −0.4) | nothing |
+| E equal-token raw baseline (3) | the pixel budget of a raw page | **NOT RUN — ≈ 6 h, does not fit in full** | a 2.7-h 10-page-only subset is OPTION A of `BLOCKED.md`, waiting on the owner |
+| T retrieval, top-K pages as slots (2 rank + 3 eval) | which pages are read | **NOT RUN — does not fit** (tool trial 198682 done) | a separate campaign if the owner wants it |
 | C missing control reads (2) | new sets for the fp32 control | **NOT RUN — does not fit** | same |
 | A20 / A4s / AT (5) | 20 pages · position step 4 · text rate 4 | **NOT RUN — does not fit** | same |
 
-## Owner REQUEST executed this wake (2026-12-16 12:48)
-- The REQUEST applied the owner's standing auto-accept (2026-11-12 "i accept all recommended actions") to this
-  campaign's own recommendation: **option A — the single arm-M cell**. Executed exactly and nothing wider:
-  job 199782, one cell, three passes, no judge / guard / rule touched, fully undoable (it writes only new files
-  under `expQ/lowrate/recall/`). `REQUEST` deleted; the `BLOCKED.md` section deleted with it. **No question is
-  open.**
-- **Price corrected before launching, and the correction is recorded in the law:** the option table quoted
-  ≈ 2.5 GPU-h; the measured basis (5,098 s for one 360-page pass of that exact model and set, job 198524's log
-  `[360/360] 5098s`) makes three passes **≈ 4.6 GPU-h**. Still under `CAMP_AUTO_ACCEPT_GPU_H=5` and inside the
-  ≈ 16.3 h left, so the auto-accept holds; had it been over 5 the REQUEST itself says not to act.
-- The non-blocking training question that rode inside that BLOCKED section ("is a chain TRAINED at 4 tokens per
-  slot worth ≈ 60 GPU-h?") is **not** lost: by the law's "On acceptance" rule it is put ONCE, at the close of
-  the campaign, with the complete tables beside it, and goes to the pisco chats as a hand-off. It is carried in
-  `docs/lowrate_inference.md` §5 item 3 meanwhile. It is NOT re-opened as a blocker while arm M runs.
-
-## Law amended this wake (tightened only)
-- `CAMPAIGN.md`, Budget and caps: **arm M re-priced from a measured wall** (≈ 4.6 GPU-h, not ≈ 2.5), with the
-  standing rule that every future `BLOCKED.md` option table prices each option from a measured wall of the same
-  shape × the number of passes and prints that basis in the option row. After arm M ≈ 11.7 GPU-h remain; arms
-  E / T / C (≈ 20 h) still do not fit. **No cap raised, no bar moved, no gate changed, no arm opened.**
-- `known_issues.md` gains two rows: (1) an option-table price that is not a measured wall (arm M was 1.8× its
-  quote); (2) how to calibrate a known positive from finished files at 0 GPU-h before the cell runs — the
-  page-transcription read is bit-exact, so its ±1-pt bar is really an exact bar.
+## Law amended this wake (recorded facts only; nothing relaxed)
+- `CAMPAIGN.md`, after the "Fixed reading of arms E, M and T" paragraph: **arm M's result written in**, naming
+  which of the two pre-registered branches fired (recall UP), the exact known positive, the slot-health ratios,
+  the scope limitation the fifth question review demanded, and the third fact neither branch named (the page
+  content saturates at 4 tokens per slot). **No cap raised, no bar moved, no gate changed, no arm opened.**
+- `known_issues.md` gains two rows: (1) a two-branch pre-registered reading does not cover a saturation
+  question — pre-register the adjacent contrast too, and pair the two low settings directly rather than
+  differencing two deltas; (2) the measured-wall pricing rule held (4.6 h projected, 4.28 h actual, 0.93×).
 
 ## Health evidence this wake (numbers, not adjectives)
-- Submissions: **1 of 3 allowed** (199782, GPU). Cells used: **18 of 36**. GPU cells in flight: **1 of 3**.
-- **GPU-hours, measured over EVERY attempt** (`sacct --duplicates`, 1 A100 per cell): **35.66 consumed** of the
-  52 ceiling before this wake; arm M adds ≈ 4.6 projected, leaving **≈ 11.7 h**. Nothing else will be launched.
-- Capacity at launch: 52 GPUs free in `gpu-be`, 4.8 TB free under the project root (floor 200 GB).
-- Pinned code md5s verified this wake, `git status --porcelain` clean on each: `recall_rate.sbatch` b5e887ba,
-  `mem_recall.py` 9f241620, `recall_pair.py` ea4a6bcd, `analyze_mem_recall.py` cdcded44, `model.py` 2a1cc007,
-  `mm_collator.py` 5a8bb256; also `paired_judge.py` b1b5135d, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py`
-  02bc8748, `eval_mm_4b.sh` b46cb720, `eval_rate.sbatch` 45f94e82, `health.sbatch` 5d648624, `cell_health.py`
-  981c0764, `length_effect.py` 2ef82f2c. **No code was written or changed this wake**, HEAD 140feb3, so no
-  `--after-commit` was owed.
-- `CODEREVIEW.md` (2026-12-15 23:48, `health.sbatch`): **0 findings, 0 critical** — nothing to fix.
-- Verifier: the newest pass (`VERIFY.md`, 2026-12-16 12:18) reads **17 claims — 11 supported, 6 provisional,
-  0 unsupported**. The standing `ALERT` still quotes the OLDER 2026-12-15 23:48 pass ("1 claim not backed");
-  that claim is gone — every provisional claim above carries the `provisional:` marking the verifier asked for,
-  and the three it would not raise higher (arm F's n 20, the seed-43 10-page twin, the equal-slot side-by-side)
-  are written as such. Nothing is claimed here that the grid does not back.
-- Deliverable `docs/lowrate_inference.md` rewritten (not appended): new §3 table with the bit-exact
-  transcription re-read, new §5.1 with arm M's two possible readings fixed in advance, §5 item 2 now says the
-  other side arms will not run, §6's stale "about one GPU-hour" corrected to 4.6.
-  `expmon display --exp lowrate` refreshed (18 rows).
+- Submissions: **0 of 3 allowed** — nothing was launched; nothing is queued or running. Cells used: **18 of 36**.
+- **GPU-hours, measured over EVERY attempt** (`sacct --duplicates` on all 18 job ids, 1 A100 per GPU cell):
+  **39.94 consumed** of the 52 ceiling, **≈ 12.1 left**. Arm M came in at 4.28 h against 4.6 projected (0.93×).
+  Arms E / T / C in full (≈ 20 h) still do not fit; the 2.7-h subset in `BLOCKED.md` does.
+- Pinned code md5s verified this wake against the job log, `git status --porcelain` clean on each:
+  `recall_rate.sbatch` b5e887ba, `mem_recall.py` 9f241620, `recall_pair.py` ea4a6bcd, `model.py` 2a1cc007,
+  `mm_collator.py` 5a8bb256, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py` 02bc8748, `eval_mm_4b.sh`
+  b46cb720, `paired_judge.py` b1b5135d. **No code was written or changed this wake**, so no `--after-commit`
+  was owed and no new `CODEREVIEW.md` is due.
+- ALERT of 2026-12-16 13:10 quotes the OLDER verifier pass of 2026-12-15 23:48 ("1 claim not backed").
+  Addressed: the newest pass (2026-12-16 12:18) found **0 unsupported** and 4 provisional claims; all four are
+  carried above with the `provisional:` marking it asked for, and the grid now also backs arm M's numbers as
+  probes on 199782 (`recall_r8/r4/r2`, `d_r4_pt`, `d_r2_pt`, `d_r2_vs_r4_pt`, `n_pages`, `mems_r8/r4/r2`,
+  `ratio_r4/r2`, `kp_identical_pages`). Nothing is claimed here that the grid does not back.
+- Deliverable `docs/lowrate_inference.md` rewritten (not appended): §5.1 is now arm M's result table instead
+  of "running now", §5 item 1 says every cell is finished, the budget line reads 39.9 / 52 with ≈ 12.1 left,
+  §6 ends on "train at 4 tokens per slot, not finer", and a new **§7** states the single owner decision with
+  the veto cell priced. `expmon display --exp lowrate` refreshed (18 rows).
+- Campaign points: `rate-reads-landed` and `provisional-arm-f-feasibility-jobs` CLOSED (both answered);
+  `slot-content-by-rate = +4.1pt@r4` recorded.
+- Hand-off `ac979a` filed to the pisco chats (the training decision and the rate-4 saturation finding).
+  News `na10561` posted to the sibling campaigns (slot content saturates at 4 tokens per slot).
 
 ## Blockers / needs the owner
-- **None. `BLOCKED.md` does not exist and no question is open.** The one remaining owner question (a chain
-  *trained* at a low rate, ≈ 60 GPU-h) is scheduled by the law for the close of the campaign, after arm M, and
-  is carried in the deliverable until then.
+- **`BLOCKED.md` holds ONE question** (written this wake, the one the law schedules at the close): is a chain
+  TRAINED at 4 tokens per slot worth ≈ 60 GPU-h, and may ≈ 2.7 of the 12.1 GPU-h left buy the raw-page
+  equal-token check (option A) that could veto it before it is funded? The recommendation is option A, costs
+  under `CAMP_AUTO_ACCEPT_GPU_H=5`, weakens nothing, trains nothing and is undoable, so the owner's standing
+  rule may return it as a REQUEST; the 60-GPU-h training decision itself is a choice of direction and is NOT
+  auto-acceptable. Until a REQUEST or an answer arrives, nothing else in this law is left to run.

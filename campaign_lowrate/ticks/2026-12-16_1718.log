@@ -1,0 +1,145 @@
+== campaign lowrate wake 2026-12-16_1718  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797409081 live=- running=0 pending=0 problems=0 problems_other=1 new=0 gpuh24=22.8 idle_h=0.1 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=4749 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:199782_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/hook.log
+== wait condition met: job:199782 (ended)   (NEXT was: wake-when job:199782 max 8h)
+== session 58b3951c-18f3-4a97-8b76-15fa1fa60368  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ # Wake brief — campaign lowrate — 2026-12-16_1718   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+106 lines)
+→ Bash: cat campaign_lowrate/CAMPAIGN.md
+  ↳ <persisted-output> (+27 lines)
+→ Bash: sed -n '1,120p' campaign_lowrate/CAMPAIGN.md
+  ↳ # CAMPAIGN lowrate — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Bash: sed -n '120,260p' campaign_lowrate/CAMPAIGN.md
+  ↳ been run (mixed 40 pages, `docs/longdoc_diagnosis.md:296`), rate 2 at 40 pages needs ≈ 157,000 — check it against the (+140 lines)
+→ Bash: sed -n '260,420p' campaign_lowrate/CAMPAIGN.md
+  ↳ sources, window to 2027-01-15, 140 GPU-h, trainings on `-p gpu` (1 A100 each, ≤ 2 in flight) and evals/recall on (+160 lines)
+→ Bash: cat campaign_lowrate/STATE.md
+  ↳ # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) (+188 lines)
+→ Bash: cat campaign_lowrate/known_issues.md 2>/dev/null | head -80; echo "=== VERIFY ==="; cat .expmon/campaign/lowrate/VERIFY.md 2>/dev/null | head -60
+  ↳ # Known issues — campaign lowrate   (symptom → verdict → action; check here BEFORE diagnosing) (+44 lines)
+→ Bash: sacct -j 199782 --format=JobID,JobName%20,State,Elapsed,ExitCode,NodeList,MaxRSS -P --duplicates 2>/dev/null; echo "=== outdir ==="; ls -lt expQ/lowrate/recall/ 2>/dev/null | head -20
+  ↳ JobID|JobName|State|Elapsed|ExitCode|NodeList|MaxRSS (+14 lines)
+→ Bash: expmon logs 199782 60 2>/dev/null | tail -60
+  ↳ Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+59 lines)
+→ Bash: expmon logs 199782 100000 2>/dev/null | grep -v "pad_token_id" | grep -Ev "^\[[0-9]+/360\] " | head -80
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/recall_rate_199782.out (last 100000) <== (+91 lines)
+→ Bash: head -40 scripts/longdoc/recall_pair.py; echo "=== md5 ==="; md5sum scripts/longdoc/recall_pair.py scripts/longdoc/mem_recall.py scripts/lowrate/recall_rate.sbatch | cut -c1-8,33-
+  ↳ """Pair two transcription-probe rebuilds per page against one reference (campaign longdoc, arm T). Stdlib only. (+43 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for f in ['expQ/rebuild/recall/p_docqa.json','expQ/lowrate/recall/m_r8.json','expQ/lowrate/recall/m_r4.json','expQ/lowrate/recall/m_r2.json']: ⏎     d=json.load(open(f)) ⏎     k=[x for x in d.keys() if x!='re…
+  ↳ expQ/rebuild/recall/p_docqa.json nrec 360 topkeys ['args'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for f in ['expQ/rebuild/recall/p_docqa.json','expQ/lowrate/recall/m_r8.json','expQ/lowrate/recall/m_r4.json','expQ/lowrate/recall/m_r2.json']: ⏎     d=json.load(open(f)); r=d['records'] ⏎     tot=sum(x['mems'…
+  ↳ p_docqa.json n 360 mems_total 39140 mean 108.7 min 27 max 123 stride {8} (+7 lines)
+→ Bash: echo "### KNOWN POSITIVE: recorded p_docqa vs this job's m_r8 (must be +0.000 on 360/360)" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_docqa.json --a expQ/rebuild/recall/p_docqa.json --b expQ/lowrate/recall/m_…
+  ↳ ### KNOWN POSITIVE: recorded p_docqa vs this job's m_r8 (must be +0.000 on 360/360) (+6 lines)
+→ Bash: echo "### ARM M: rate 4 vs rate 8 (A=r8, B=r4)" && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_docqa.json --a expQ/lowrate/recall/m_r8.json --b expQ/lowrate/recall/m_r4.json 2>&1 | tail -10 && echo && echo "### A…
+  ↳ ### ARM M: rate 4 vs rate 8 (A=r8, B=r4) (+22 lines)
+→ Bash: cat scripts/lowrate/eval_rate.sbatch
+  ↳ #!/bin/bash (+35 lines)
+→ Bash: expmon note -j 199782 "result: ARM M (do the extra slots hold more of the page?) COMPLETED 0:0 on the FIRST attempt, 4:16:38 on homer-010, 4.28 GPU-h measured against the 4.6 projected. Three transcription passes of the stage-2 control expQ…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note -j 199782 --long "result: ARM M (do the extra slots hold more of the page?) COMPLETED 0:0 FIRST attempt, 4:16:38 homer-010, 4.28 GPU-h measured vs 4.6 projected. Three transcription passes of the stage-2 control expQ/rebuild/P/m…
+  ↳ expmon note: 327 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon probe 199782 recall_r8=0.697 recall_r4=0.739 recall_r2=0.734 d_r4_pt=+4.1 d_r4_lo=+1.8 d_r4_hi=+6.3 d_r4_signp=6.4e-09 d_r2_pt=+3.7 d_r2_lo=+1.5 d_r2_hi=+5.9 d_r2_signp=9.2e-07 d_r2_vs_r4_pt=-0.4 d_r2_vs_r4_lo=-2.5 d_r2_vs_r4_hi=+1.6…
+  ↳ probe recorded: 199782 (recall_r8=0.697 recall_r4=0.739 recall_r2=0.734 d_r4_pt=+4.1 d_r4_lo=+1.8 d_r4_hi=+6.3 d_r4_signp=6.4e-09 d_r2_pt=+3.7 d_r2_lo=+1.5 d_r2_hi=+5.9 d_r2_signp=9.2e-07 d_r2_vs_r4_p
+→ Bash: expmon verdict 199782 best "arm M, slot content by rate: the extra slots DO hold more of the page. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0.000 CI [+0.000,+0.000], 39,140 slots). Page word …
+  ↳ verdict recorded: 199782 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: sacct -j 198682,198703,198725,198726,198727,199323,199324,199325,199563,199566,199742,199743,199744,199776,199777,199778,199781,199782 --format=JobID,State,Elapsed,AllocTRES%40 -P --duplicates 2>/dev/null | grep -v '\.' | awk -F'|' 'NR>1{sp…
+  ↳ 198682     COMPLETED    00:02:35   gpu=1 0.04 (+29 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ 2>/dev/null | head -20; echo "=== longread doc lines 20-35 ==="; sed -n '18,32p' docs/longread.md
+  ↳ mm_docqa_base.json (+35 lines)
+→ Bash: grep -n "base" EXPERIMENTS.md | grep -iE "p10|10 pages|longdoc_pages" | tail -8
+  ↳ 1190:- 2026-11-17 16:04 [job 191390] longdoc arm L intent: R s43 (184780 via expQ/longdoc/l_r43) on 10-page documents, 1,500 Q (XD=6 TOPK=10 PX=1003520 DML=1578), the seed repeat of 191378 (s42 Delta_ (+7 lines)
+→ Bash: grep -n "MINPX\|PX\b\|min_pixels\|max_pixels" eval_mm_4b.sh | head -20
+  ↳ 25:PX=${PX:-451584}    # image pixel budget (env); eval sets built at another budget need the matching PX (+5 lines)
+→ Bash: sed -n '20,45p' eval_mm_4b.sh
+  ↳ CKPT=${1:?model dir} (+25 lines)
+→ Bash: wc -l docs/lowrate_inference.md && sed -n '1,60p' docs/lowrate_inference.md
+  ↳ 294 docs/lowrate_inference.md (+60 lines)
+→ Bash: sed -n '60,294p' docs/lowrate_inference.md
+  ↳ ## 2. Does the rate change the answers at all? (direction check, same three jobs) (+234 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/lowrate_inference.md') ⏎ t = p.read_text() ⏎  ⏎ old_status = """**Status 2026-12-16 13:00 — the rate ladder is COMPLETE at both seeds, the answer is clear, and the last ⏎ meas…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib, re ⏎ p = pathlib.Path('docs/lowrate_inference.md') ⏎ t = p.read_text() ⏎  ⏎ start = t.index("### 5.1 Running now:") ⏎ end = t.index("2. **The other side arms will NOT run**") ⏎ new = """### 5.1 Do th…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/lowrate_inference.md') ⏎ t = p.read_text() ⏎  ⏎ old = """   campaign has consumed **35.7 GPU-hours** of wall time (measured over every attempt, `sacct --duplicates`) ⏎    agai…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/lowrate_inference.md') ⏎ t = p.read_text() ⏎  ⏎ old = """That is the signature of a decoder that was never trained to read that many slots, not of slots that carry ⏎ nothing: …
+  ↳ ok
+→ Bash: grep -rn "MINPX" EXPERIMENTS.md docs/*.md campaign_*/CAMPAIGN.md 2>/dev/null | head -10; echo "=== base model dir ==="; ls expQ/base_qwen35_4b/ 2>/dev/null; echo "=== how base was launched ==="; grep -n "eval_mnt.sbatch\|eval_seq.sbatch" EX…
+  ↳ docs/code_review_2026-12-11.md:27:| 7 | low | `eval_mm_4b.sh`: `MINPX` had no file suffix, every `CFG` the same `_cfg` | **fixed**: `_minpx<N>`, `_cfg<hash6>` (stub-tested; default runs give the same  (+9 lines)
+→ Bash: grep -n "image_min_pixels\|min_pixels" scripts/eval_mm_docqa.py | head -10; echo "=== config ==="; python3 -I -c " ⏎ import json;c=json.load(open('expQ/rebuild/ft_P_s42/model/config.json'));print({k:v for k,v in c.items() if 'pixel' in k or…
+  ↳ 587:    ap.add_argument("--image_min_pixels", type=int, default=None, (+5 lines)
+→ Bash: cat > campaign_lowrate/BLOCKED.md <<'EOF' ⏎ # BLOCKED — campaign lowrate ⏎  ⏎ ## Is a model TRAINED at 4 tokens per slot worth about 60 GPU-hours — and may we spend 2.7 of the 12 hours left to test the one thing that could veto it? ⏎  ⏎ **I…
+  ↳ 72 campaign_lowrate/BLOCKED.md
+→ Bash: expmon handoff add --to pisco "Campaign lowrate is measured out: decide whether a chain TRAINED at 4 tokens per slot (not finer) is worth ~60 GPU-h, and carry the result into the training plan" --detail "All 18 cells done, 39.9 of 52 GPU-h.…
+  ↳ hand-off ac979a filed: pisco:lowrate -> pisco (its chats): Campaign lowrate is measured out: decide whether a chain TRAINED at 4 tokens per slot (not finer) is worth ~60 GPU-h, and carry the result in (+1 lines)
+→ Bash: expmon handoff tell "Page content carried by the MEM slots SATURATES at 4 tokens per slot: transcription word recall over 360 gold pages of mm_docqa_1500_1m reads .697 at the trained rate 8, .739 at rate 4 (+4.1 pt [+1.8,+6.3], paired per p…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 430): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "MEM-slot page content SATURATES at 4 tokens per slot: transcription word recall on 360 gold pages reads .697 at rate 8, .739 at rate 4 (+4.1 pt [+1.8,+6.3] paired per page), .734 at rate 2 (no further gain). Measured at…
+  ↳ news na10561 posted by pisco:lowrate: MEM-slot page content SATURATES at 4 tokens per slot: transcription word recall on 360 gold pages reads .697 at rate 8, .739 at rate 4 (+4.1 pt [+1.8,+6.3] paired (+1 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('campaign_lowrate/CAMPAIGN.md') ⏎ t = p.read_text() ⏎ anchor = """Retrieval misses (recall@K) are reported beside it: they bound what T can reach.""" ⏎ assert anchor in t ⏎ add = an…
+  ↳ law updated (+1 lines)
+→ Bash: expmon display --exp lowrate 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_lowrate.html   (18 rows: 0 results + 18 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g
+→ Bash: expmon campaign point rate-reads-landed --close "the 12 full-set rate reads all landed (12/12) and every arm inside the budget is decided; the campaign is measured out" 2>&1 | tail -2; expmon campaign point provisional-arm-f-feasibility-job…
+  ↳ point rate-reads-landed closed (+1 lines)
+→ Bash: expmon campaign point slot-content-by-rate "+4.1pt@r4" "arm M: page word recall rises .697 -> .739 at 4 tokens per slot (n 360 pages) and stops there (.734 at rate 2); job 199782" 2>&1 | tail -2
+  ↳ point slot-content-by-rate = +4.1pt@r4
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cat > campaign_lowrate/STATE.md <<'EOF' ⏎ # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 11 — 2026-12-16 17:30. **The campaign is measured out.** The last cell, arm M (job 199782), landed ⏎ COMP…
+  ↳ STATE written (+1 lines)
+→ Bash: expmon gripe --open --search "new result" 2>&1 | head -20; echo "=== spend ==="; expmon gripe --open --search "gpu-hours attempts" 2>&1 | head -20
+  ↳ == 26 open report(s) matching 'new result', every machine, newest first == (+22 lines)
+→ Bash: expmon gripe --same e2119a5d "Again today on the last wake: arm M's three result files (expQ/lowrate/recall/m_r8.json 14:21, m_r4.json 15:48, m_r2.json 17:11, job 199782) all landed inside the tick window and the brief still printed '(none)…
+  ↳ logged as a +1 of e2119a5d (entry ae4dc6c1) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe -c gap "A campaign has no command for 'what have I actually spent': the law's budget is in GPU-hours over EVERY attempt, but expmon reports only per-run elapsed, so every wake of campaign lowrate re-derived it by hand with 'sac…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: grep -n "^## \|^### " docs/lowrate_inference.md && echo "=== check no stale 'running now' ===" && grep -n "running now\|is running\|Running now" docs/lowrate_inference.md | head
+  ↳ 27:## 1. Does the knob reach the model, and can we afford it? (feasibility trials, jobs 198703 / 198725 / 198726) (+12 lines)
+→ Bash: sed -i '228s|.*|## 5. What is finished, and what stays missing|' docs/lowrate_inference.md && sed -n '226,236p' docs/lowrate_inference.md && printf 'waiting-owner\n' > campaign_lowrate/NEXT && cat campaign_lowrate/NEXT
+  ↳ −16.7 → −13.3 pt) and still leave 12–14 points. (+11 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/lowrate_inference.md') ⏎ t = p.read_text() ⏎ old = "1. **Nothing. Every cell this campaign planned inside its budget has finished.**" ⏎ new = "1. **Nothing is still running: e…
+  ↳ ok
+→ Bash: expmon note --long "lowrate wake 2026-12-16 17:18: THE CAMPAIGN IS MEASURED OUT. The last cell, arm M (job 199782, COMPLETED 0:0 on its FIRST attempt, 4:16:38 homer-010, 4.28 GPU-h against 4.6 projected), answers the question the accuracy t…
+  ↳ expmon note: 290 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls -la campaign_lowrate/{NEXT,BLOCKED.md,STATE.md} && echo "--- NEXT ---" && cat campaign_lowrate/NEXT && echo "--- campaign jobs in queue ---" && squeue -u hdejean -o "%i %j %T" | grep -E "eval_rate|recall_rate|health" || echo "none of thi…
+  ↳ -rw-r--r-- 1 hdejean hdejean  5387 Dec 16 17:26 campaign_lowrate/BLOCKED.md (+6 lines)
+The campaign is measured out. Here is the wake.
+
+## Done this wake
+
+**The last cell landed and it answers the "why".** Arm M (job 199782) finished first try, 4 h 17 m, 4.28 GPU-hours against the 4.6 projected. It made the model transcribe 360 pages from its compressed slots alone, at three compression rates, and paired the pages one by one:
+
+| Tokens per slot (compression) | Slots per page (mean, n 360 pages) | Page word recall (share of the page's words recovered, ↑) | Change vs the trained rate (pt, 95% CI) | Pages better / worse, sign p |
+|---|---|---|---|---|
+| 8 (what the model was trained at) | 108.7 | .697 | — reference | — |
+| 4 | 216.7 | **.739** | **+4.1 [+1.8, +6.3]** | 205 / 103, p 6.4e−09 |
+| 2 | 433.1 | .734 | +3.7 [+1.5, +5.9] | 199 / 112, p 9.2e−07 |
+
+Two readings follow. **The extra slots are not empty** — they hold 4 points more of the page — so the decoder, not the compressor, is what fails on long documents. And **the page content runs out at 4 tokens per slot**: going to 2 adds 78,000 slots and recovers no more page (−0.4 pt [−2.5, +1.6], inside the noise band).
+
+The built-in check passed exactly: the trained-rate pass reproduced the recorded transcription read on 360 / 360 pages (+0.000 [+0.000, +0.000], 39,140 slots to the unit), so the rate knob is the only thing that moved. Slot-count health ×1.9927 and ×3.9834 against bars of 2.00 ± .02 and 3.99 ± .02.
+
+**Scope stated, not hidden:** measured on the stage-2 model and on single pages from the 4-page corpus — not on the finetunes, not on 40-page documents.
+
+Also recorded: verdict `best` plus 25 probes on the grid, `docs/lowrate_inference.md` rewritten (new slot-content section, new closing section with the owner decision), display refreshed, two campaign points closed and one opened, hand-off `ac979a` to the pisco chats, news posted to the sibling campaigns, two rows added to `known_issues.md`, one new gripe (no command reports a campaign's real GPU-hour spend) and a +1 on the brief's file-attribution gap.
+
+## Running now
+
+Nothing. 18 of 36 cells, **39.94 of 52 GPU-hours** spent over every attempt, ≈ 12.1 left.
+
+## Your decision
+
+`campaign_lowrate/BLOCKED.md` holds one question: **is a model trained at 4 tokens per slot (not finer) worth about 60 GPU-hours?** That is a direction call and it is yours alone.
+
+Riding with it is a recommendation that your standing rule can accept without you: spend **≈ 2.7 of the 12.1 GPU-hours left** on one job that compares the compressed page against a raw page shrunk to the same token count. It is the only remaining measurement that could *veto* the 60-hour training before it is funded, and it trains nothing and can be undone.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Campaign lowrate is measured out. The last cell, arm M (job 199782), finished COMPLETED 0:0 on its first attempt (4:16:38 on homer-010, 4.28 GPU-h against 4.6 projected) and answers what the accuracy ta…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1583 turns=53 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Campaign lowrate is measured out. The last cell, arm M (job 199782), finished COMPLETED 0:0 on its first attempt (4:16:3…", "launched": [], "verdicts": [{"jobid": "199782", "verdict": "best", "note": "Arm M, slot content by rate. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0…"}], "blocked": "campaign_lowrate/BLOCKED.md, one question: is a chain TRAINED at 4 tokens per slot worth about 60 GPU-h (a choice of dir…", "gripes": ["+1 on e2119a5d (gap): the wake brief printed 'new result files of THIS campaign (none)' while arm M's three files landed…", "new (gap): a campaign has no command for its real spend. The law budgets GPU-hours over EVERY attempt but expmon reports…"]}
+== final:
+{"next":"waiting-owner","summary":"Campaign lowrate is measured out. The last cell, arm M (job 199782), finished COMPLETED 0:0 on its first attempt (4:16:38 on homer-010, 4.28 GPU-h against 4.6 projected) and answers what the accuracy tables could not: the extra MEM slots really do hold more of the page. Page word recall over 360 gold pages, paired page by page (scripts/longdoc/recall_pair.py, md5 ea4a6bcd): .697 at the trained rate of 8 tokens per slot -> .739 at rate 4 = +4.1 pt [+1.8,+6.3], 205 pages better / 103 worse, sign p 6.4e-09 -> .734 at rate 2 = +3.7 pt [+1.5,+5.9]. Known positive passed EXACTLY: the rate-8 pass reproduced the recorded expQ/rebuild/recall/p_docqa.json on 360/360 pages (+0.000 [+0.000,+0.000] in every source, 39,140 slots to the unit). Slot health x1.9927 and x3.9834 against bars 2.00 +/- .02 and 3.99 +/- .02. A third fact neither pre-registered branch named: rate 2 - rate 4 = -0.4 pt [-2.5,+1.6], 128/166 - page content SATURATES at 4 tokens per slot, so a trained low-rate chain should use 4 and never 2. Scope stated: stage-2 model expQ/rebuild/P/model, single 4-page-corpus gold pages, not the finetunes and not 40-page documents. Nothing is queued or running; 18 of 36 cells and 39.94 of 52 GPU-h spent (sacct --duplicates over every attempt of all 18 job ids), ~12.1 h left, so arms E/T/C (~20 h) still do not fit. Recorded: verdict best + 25 probes on 199782, docs/lowrate_inference.md rewritten (new 5.1 with arm M's tables, new 7 with the single owner decision, budget line 39.9/52), expmon display refreshed (18 rows), CAMPAIGN.md annotated with arm M's outcome (recorded fact only, nothing relaxed), two known_issues rows, two points closed and slot-content-by-rate opened, hand-off ac979a to the pisco chats, news na10561 to the siblings. BLOCKED.md holds the one question the law schedules at the close.","launched":[],"verdicts":[{"jobid":"199782","verdict":"best","note":"Arm M, slot content by rate. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0.000 [+0.000,+0.000], 39,140 slots). Page word recall .697 (rate 8) -> .739 (rate 4) = +4.1 pt [+1.8,+6.3] sign p 6.4e-09 -> .734 (rate 2) = +3.7 pt [+1.5,+5.9]; rate 2 - rate 4 = -0.4 pt [-2.5,+1.6], so content saturates at rate 4. n 360 pages paired per page. Slot ratios x1.9927 / x3.9834. COMPLETED 0:0 first attempt, 4:16:38, 4.28 GPU-h"}],"blocked":"campaign_lowrate/BLOCKED.md, one question: is a chain TRAINED at 4 tokens per slot worth about 60 GPU-h (a choice of direction, the owner's alone, NOT auto-acceptable), and may about 2.7 of the 12.1 GPU-h left buy the equal-token raw-page check that could veto it before it is funded? Recommendation is option A: one job, uncompressed decoder, 10-page documents, two pixel budgets (125,952 px = a page's slots at the trained rate, 251,904 px = at rate 4), priced from job 192287's measured 1 h 22 m wall of the same shape. It weakens no judge, guard or rule, trains nothing, writes only two new r
+== rc=0 secs=756
+== verify: 12/17
+== codereview: none

@@ -194,6 +194,18 @@ low-rate chain is then the open question, not closed). T — if top-4 (or top-8)
 documents (≈ 10× fewer slots for the decoder); the owner decides whether it becomes the long-document setting.
 Retrieval misses (recall@K) are reported beside it: they bound what T can reach.
 
+**Arm M ANSWERED 2026-12-16 (job 199782, COMPLETED 0:0 first attempt, 4:16:38 = 4.28 GPU-h against the 4.6
+projected; verdict `best`).** The branch that fired is **recall UP**, not recall flat: page word recall over
+the same 360 gold pages reads **.697 at rate 8 → .739 at rate 4 (+4.1 pt [+1.8, +6.3], 205 up / 103 down,
+sign p 6.4e−09) → .734 at rate 2 (+3.7 pt [+1.5, +5.9])**, paired per page by `scripts/longdoc/recall_pair.py`
+(ea4a6bcd), n 360. Its known positive passed EXACTLY: the rate-8 pass reproduced the recorded
+`expQ/rebuild/recall/p_docqa.json` on 360 / 360 pages (+0.000 [+0.000, +0.000] in every source, 39,140 slots
+to the unit). Slot health ×1.9927 and ×3.9834 (bars 2.00 ± .02, 3.99 ± .02). **A third fact the two branches
+did not name:** rate 2 − rate 4 = **−0.4 pt [−2.5, +1.6]** (128 up / 166 down), inside the 1.2-pt noise band —
+the page content SATURATES at 4 tokens per slot, so a chain trained at a low rate should use 4 and not 2.
+Scope, as the fifth question review required: measured on the STAGE-2 model and on single 4-page-corpus gold
+pages, never on the finetunes and never on 40-page documents.
+
 ## Budget and caps
 - cells for the whole campaign: **≤ 36** · GPU-hours: **52** (owner's go 2026-12-14 for 25, raised the same day by "prepare all" with arms E, T, C: E ≈ 6, T ≈ 6 incl. ranking, C ≈ 8). **Rewritten 2026-12-15 from the measured
   trials, as this line required.** Rate-8 full-set walls (jobs 194990 / 193607 / 193608: house documents 28:37 = 0.48 h,
