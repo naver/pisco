@@ -4,7 +4,7 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-**Status 2026-12-16 17:30 — EVERY measurement of this campaign is finished.** More slots
+**Status 2026-12-16 17:56 — every RATE measurement is finished; one last cell is running (job 199851, section 7).** More slots
 help on short and medium documents and **hurt on long ones, more the more you add**. At 4 tokens per slot
 (twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than their own trained
 rate (seed 42 / seed 43), 10-page documents **+3.4 / +2.2** better, and 40-page documents **−5.0 / −4.7 points
@@ -16,10 +16,14 @@ the owner chose on 2026-12-16 12:48, has now landed too (job 199782, section 5.1
 hold more of the page** — page word recall rises from .697 at the trained rate to **.739 at 4 tokens per slot**
 (+4.1 points, n 360 pages, interval above zero) — but it **stops rising there**: at 2 tokens per slot it reads
 .734, i.e. four times the slots buy no more page content than twice the slots. So the slots are not empty; the
-decoder cannot use them once the prompt gets long. The other side arms (raw pages shrunk to the same token
-count, retrieval of the top pages, the missing control reads) are **not** run — they no longer fit under the
-52-hour ceiling. Sections 1–3 are the engineering checks; section 4 holds the accuracy tables, section 5 the
-slot-content result and what stays missing, section 6 the reading for the owner.
+decoder cannot use them once the prompt gets long. The owner accepted, on 2026-12-16 17:48, the one cheap
+check that could still veto a trained low-rate chain before it is funded: **job 199851 is reading the same
+10-page documents with the plain uncompressed decoder on pages shrunk to the same number of tokens a page gets
+as slots** (123 and 246 visual tokens per page). Until it lands, nothing in sections 1–6 changes. The other
+side arms (retrieval of the top pages, the missing control reads) are **not** run — they no longer fit under
+the 52-hour ceiling. Sections 1–3 are the engineering checks; section 4 holds the accuracy tables, section 5
+the slot-content result and what stays missing, section 6 the reading for the owner, section 7 the one
+decision left.
 
 
 ---
@@ -227,10 +231,12 @@ documents extra slots close about a quarter of the gap (house documents −17.4 
 
 ## 5. What is finished, and what stays missing
 
-1. **Nothing is still running: every cell this campaign planned inside its budget has finished.** The twelve full-set accuracy
+1. **Every rate measurement has finished; ONE cell is running.** The twelve full-set accuracy
    reads (three document lengths × two low rates × two seeds, each paired against the same model read at its
    trained rate), their four health cells, the feasibility and same-code checks, and the slot-content cell of
-   section 5.1 — all COMPLETED exit 0, every health bar read and passed.
+   section 5.1 — all COMPLETED exit 0, every health bar read and passed. Running since 2026-12-16 17:54:
+   **job 199851**, the equal-token raw-page baseline of section 7 (two pixel budgets, 10-page documents,
+   uncompressed decoder; ≈ 2.7 GPU-hours projected, `--time` 8 h 15 m).
 
 ### 5.1 Do the extra slots actually HOLD more of the page? (job 199782, finished)
 
@@ -339,10 +345,28 @@ What argues against it: at 40 pages the same manoeuvre loses 5 points, the decod
 to change, and a sibling campaign has just shown that better page rebuilding does not automatically become
 better answers.
 
-**One cheap measurement could still veto the proposal before it is funded** (the law's arm E, never run):
-compare the compressed page at 4 tokens per slot against the **raw page shrunk to the same number of tokens**
-(251 904 pixels ≈ 246 visual tokens per page, read by the plain uncompressed decoder). If simply shrinking the
-page already matches the compressed read, compression at that rate is not worth training whatever the gains
-above. One job, two pixel budgets (the trained-rate calibration row at 125 952 pixels and the rate-4 row at
-251 904), 10-page documents, priced from a measured wall of the same shape (job 192287, 1 h 22 m) at
-**≈ 2.7 GPU-hours** of the ≈ 12.1 left. It is offered to the owner in `campaign_lowrate/BLOCKED.md`.
+**One cheap measurement that could veto the proposal before it is funded is now RUNNING** (the law's arm E;
+owner-accepted 2026-12-16 17:48, launched the same evening as **job 199851**). It compares the compressed page
+against the **raw page shrunk to the same number of tokens**, read by the plain uncompressed decoder, on the
+same 1,407 ten-page questions:
+
+| pixel budget per page | visual tokens per page | what it is the equal-token twin of | why it is in the job |
+|---|---|---|---|
+| 125,952 px | ≈ 123 | a page's slots at the **trained** rate (8 tokens per slot) | the calibration row the law requires FIRST |
+| 251,904 px | ≈ 246 | a page's slots at **4 tokens per slot** | the row that can veto |
+
+How it is read, fixed by the law before the cell ran (`CAMPAIGN.md`, "Fixed reading of arms E, M and T"):
+
+- **If the raw page at 123 tokens already beats today's compressed read at the trained rate**, arm E says
+  nothing about the rate and **vetoes nothing** — the two models differ (plain backbone vs finetuned chain),
+  so the comparison would not be about compression at all.
+- **Otherwise, if the compressed read at 4 tokens per slot does not beat the raw page at 246 tokens**, a model
+  trained at that rate is not worth proposing, whatever sections 4 and 5 gained.
+
+Cost: one job, two passes, priced from a measured wall of the same shape (job 192287, 1 h 22 m for this model,
+mode and set at full resolution) at **≈ 2.7 GPU-hours** of the ≈ 12.1 left; the real wall should be lower,
+these pages carrying 1/8 and 1/4 of the pixels. The 40-page half of the same comparison is **not** funded
+(≈ 3 hours more) and stays untested.
+
+**The 60-GPU-hour decision itself is not taken here.** It is a choice of direction, it belongs to the owner,
+and it is with the pisco chats as hand-off `ac979a`.
