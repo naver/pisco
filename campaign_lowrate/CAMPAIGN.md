@@ -227,6 +227,15 @@ Retrieval misses (recall@K) are reported beside it: they bound what T can reach.
   ≈ 38-42 GPU-h before any of them starts, so E + T + C no longer fit under 52. **The ONE owner question this law
   already schedules before the first E / T / C cell must therefore carry this number and a cheaper subset**, not
   the original ≈ 20 h plan. No cap is raised here and no rule is relaxed.
+- **Arm M re-priced from a measured wall, 2026-12-16 (no cap raised, no rule relaxed).** `BLOCKED.md` offered arm M
+  at ≈ 2.5 GPU-h; the measured basis is **5,098 s for ONE 360-page transcription pass of `expQ/rebuild/P/model` on
+  `mm_docqa_1500_1m` at 120 per source** (job 198524's log, same model, same set, post-merge code), so the three
+  passes (rates 8 / 4 / 2) of the single arm-M cell cost **≈ 4.6 GPU-h**, not 2.5. Still inside
+  `CAMP_AUTO_ACCEPT_GPU_H=5` and inside the ≈ 16.3 GPU-h left of the 52 ceiling, so the owner's standing
+  auto-accept of that recommendation holds; job 199782 was launched under it. **Any future option table in
+  `BLOCKED.md` prices each option from a measured wall of the same shape × the number of passes, and prints that
+  basis in the option row.** After arm M the campaign has ≈ 11.7 GPU-h left and arms E / T / C (≈ 20 h) still do
+  not fit.
 - at most CAMP_MAX_SUBMIT_PER_WAKE new submissions per wake (campaign.conf; raise it — 2-minute cells do not need a 1-per-wake cap)
 - At most 3 of this campaign's GPU cells queued or running at once (owner 2026-12-14) — three sibling campaigns share `gpu-be`.
 - every launch: `--time` = measured cell wall × 3 (from the first cell of that arm; never hours for a minutes-long

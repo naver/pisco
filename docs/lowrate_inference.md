@@ -4,17 +4,21 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-**Status 2026-12-16 12:30 — the rate ladder is COMPLETE at both seeds, and the answer is clear.** More slots
+**Status 2026-12-16 13:00 — the rate ladder is COMPLETE at both seeds, the answer is clear, and the last
+measurement is running.** More slots
 help on short and medium documents and **hurt on long ones, more the more you add**. At 4 tokens per slot
 (twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than their own trained
 rate (seed 42 / seed 43), 10-page documents **+3.4 / +2.2** better, and 40-page documents **−5.0 / −4.7 points
 WORSE**. At 2 tokens per slot (four times the slots) the 40-page loss doubles: **−11.1 / −12.1 points**
 (n 1,407 questions per seed, every interval entirely below zero, p < .001). On the same 1,407 questions the
 swing from 10 pages to 40 pages is **−8.4 / −6.9 points** at 4 tokens per slot and **−10.5 / −12.2** at 2 —
-same sign at every seed and rate, all far outside the ±2.5-point noise of that contrast. **Every cell inside
-the budget the owner released is now finished**; the side arms (raw pages at equal tokens, retrieval, the
-missing control reads) wait on one owner question. Sections 1–3 are the engineering checks; section 4 holds the
-accuracy tables, section 5 what is still missing, section 6 the reading for the owner.
+same sign at every seed and rate, all far outside the ±2.5-point noise of that contrast. **Every accuracy cell
+of the ladder is finished.** The owner's answer on how to spend the last hours arrived on 2026-12-16 12:48 and
+chose the cheapest side measurement: **do the extra slots actually hold more of the page?** That one cell is
+running now (job 199782, ≈ 4.6 GPU-hours, section 5.1); the other side arms (raw pages shrunk to the same token
+count, retrieval of the top pages, the missing control reads) are **not** run — they no longer fit under the
+52-hour ceiling. Sections 1–3 are the engineering checks; section 4 holds the accuracy tables, section 5 what is
+running and what stays missing, section 6 the reading for the owner.
 
 
 ---
@@ -81,6 +85,22 @@ recorded questions of each long set:
 Exact reproduction. The campaign may pair its rate-4 and rate-2 cells directly against the recorded
 trained-rate files, and the contingency re-read (arm R, ≈ 1.2 GPU-h) is closed unused. Seed 43 needed no such
 check — its reference was already produced by today's code.
+
+The **page-transcription** read (the one section 5.1 uses) was checked the same way and is even tighter — it is
+bit-exact. The same stage-2 model transcribing the same 360 gold pages, recorded on 2026-12-02 (job 194828, one
+node) and read again on 2026-12-14 (job 198524, another node, after the 2026-12-11 code merge), gives:
+
+| page source | pages | word recall, 2026-12-02 ↑ | word recall, 2026-12-14 ↑ | difference (pt, 95 % CI) | pages that differ ↓ |
+|---|---|---|---|---|---|
+| InfographicVQA | 120 | .529 | .529 | +0.000 [+0.000, +0.000] | 0 |
+| MP-DocVQA | 120 | .782 | .782 | +0.000 [+0.000, +0.000] | 0 |
+| SlideVQA | 120 | .781 | .781 | +0.000 [+0.000, +0.000] | 0 |
+| all | 360 | **.697** | **.697** | **+0.000 [+0.000, +0.000]** | **0 / 360** |
+
+Word recall = the share of the uncompressed decoder's own transcription of that page whose words reappear in
+the page rebuilt from the `<MEM>` slots. The read is greedy, so it repeats exactly; this costs no GPU time
+(it pairs two finished files) and it turns the ±1-point known-positive bar of section 5.1 into "any deviation
+at all means the rate knob changed the trained-rate path".
 
 ---
 
@@ -204,22 +224,40 @@ to **−28.9 / −26.2 pt** at twice the slots and to **−35.0 / −33.5 pt** a
 documents extra slots close about a quarter of the gap (house documents −17.4 → −13.7 pt; 10 pages
 −16.7 → −13.3 pt) and still leave 12–14 points.
 
-## 5. What is still missing before the question is fully answered
+## 5. What is running, and what stays missing
 
 1. **Nothing in the rate ladder.** All twelve full-set reads planned inside the budget the owner released are
    finished: three document lengths × two low rates × two seeds, each paired against the same model read at its
    trained rate, and every health bar on every row is read and passes (job 199781 closed the last one).
-2. **The side arms the owner asked to prepare have not started** — raw pages shrunk to the same token count,
-   retrieval of the top pages, the missing control reads, slot-content recall by rate, 20 pages, position
-   step 4, text at rate 4. They were priced at about 20 GPU-hours and sit past the 25 the owner released, so
-   **one question reaches the owner before the first of them** (`campaign_lowrate/BLOCKED.md`). That question
-   carries a second number: preemption on the best-effort queue restarts a 40-page set from scratch, so the
+
+### 5.1 Running now: do the extra slots actually HOLD more of the page? (job 199782)
+
+The accuracy tables say more slots help short documents and hurt long ones. They cannot say *why*. This cell
+asks the slots directly: the same stage-2 model is made to **transcribe** each of the same 360 gold pages from
+its slots alone, at 8, then 4, then 2 tokens per slot, in one job on one node. The score is word recall against
+the uncompressed decoder's own transcription of that page.
+
+| what comes back | what it means |
+|---|---|
+| recall flat across the three rates | the extra slots hold nothing new — more slots is not the lever at all, trained or not |
+| recall rises while the answers stay flat | the slots **do** hold more and a decoder trained at 8 tokens per slot cannot read them. This is the case for *training* a low-rate chain — it is **not** a prediction that training will pay (campaign firstshot settled on 2026-12-16, jobs 199747 / 199748, that better page rebuilding did **not** become better answers) |
+
+Built-in checks: the trained-rate pass must reproduce the recorded .697 word recall exactly (section 3), and
+the slot counts must read ×2.00 and ×3.99 of the recorded 39 140 slots over those 360 pages. Cost ≈ 4.6
+GPU-hours (three passes × a measured 5 098 s per 360-page pass), launched under the owner's reply of
+2026-12-16 12:48.
+
+2. **The other side arms will NOT run** — raw pages shrunk to the same token count, retrieval of the top pages,
+   the missing control reads, 20 pages, position step 4, text at rate 4. They were priced at about 20
+   GPU-hours and do not fit: preemption on the best-effort queue restarts a 40-page set from scratch, so the
    campaign has consumed **35.7 GPU-hours** of wall time (measured over every attempt, `sacct --duplicates`)
    against a 22.6-hour projection for the same cells — the seed-42 40-page read at twice the slots alone took
-   **12.1 hours** across six attempts for work priced at 3.9. That leaves **≈ 16 hours** under the 52-hour
-   ceiling, so the side arms cannot all run and a cheaper subset is recommended.
+   **12.1 hours** across six attempts for work priced at 3.9. After the cell above, **≈ 11.7 hours** remain
+   under the 52-hour ceiling. They are a separate campaign if the owner wants them.
 3. **What no cell here can settle.** Whether a chain *trained* at 4 tokens per slot would hold up on long
-   documents. This campaign changes the rate only at inference; training is out of its scope by law.
+   documents. This campaign changes the rate only at inference; training is out of its scope by law. **This is
+   the one question left for the owner** and it is put once, at the close of the campaign, with the tables
+   above beside it: is a chain trained at 4 tokens per slot worth about 60 GPU-hours?
 
 **Known limitation, named in advance:** only the rate of the **image** slots can be changed at inference
 (`eval_mm_4b.sh`'s `--image_compr_rate`). A text slot rate would need a change inside the evaluation or model
@@ -245,10 +283,11 @@ That is the signature of a decoder that was never trained to read that many slot
 nothing: the same manoeuvre helps when there are fewer of them, and at an equal slot budget ten pages read
 finely beat forty pages read coarsely by about 8 points (section 4.3). A chain **trained** at a lower rate is
 therefore still an open question, and the honest version of it is "train the decoder to read many slots", not
-"read more slots at inference". One measurement would sharpen that question for about one GPU-hour: whether the
-extra slots actually hold more of the page (arm M, page-transcription recall at each rate). If recall is flat,
-more slots is not the lever at all, trained or not; if recall rises while answers do not, the decoder is the
-bottleneck and training is the open route.
+"read more slots at inference". One measurement sharpens that question and is running now (job 199782, about
+4.6 GPU-hours): whether the extra slots actually hold more of the page. If recall is flat, more slots is not
+the lever at all, trained or not; if recall rises while answers do not, the decoder is the bottleneck and
+training is the open route — an open route, not a promise, because a sibling campaign measured this month that
+better page rebuilding did not become better answers.
 
 **The caution that has not moved.** None of these reads comes near the owner's "good enough" bar of within
 2 points of the uncompressed decoder. The best of them is 12.7 points below it, and at 40 pages the reads are
