@@ -6,25 +6,29 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-16 11:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed
-42, one seed each, provisional). The last approved round, restate-then-answer (gate 4 below), is TRAINED and healthy
-(1 epoch = 28,000 rows, 0 NaN, job 199517); its answer scores are being read now (job 199780, ≈ 4-5 h).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
-finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control, under the
-no-loss bar (lower bound above −3). Beside it, not paired across the code update of 2026-12-11 (identity re-check, job
-199242, below): rate 2 − rate 8 +2.5 pt [+0.3, +4.8] on documents, and the photos / text / mixed rows. By the law (lower bound under −4) the
-rate-2 arm is closed on seed 42 alone; seed 43 is not trained. The rate-2 model reached its score by 0.23 epoch and
-stayed there (+0.8 pt over the rest of the epoch), so more of the same training does not close the gap. The owner
-chose one more round (2026-12-15): the same rate-2 finetune where the model first writes the question back in plain
-words, then answers (gate 4). The rows "not paired" across the code update stay reported that way (owner, 2026-12-15).
-Earlier findings: after one finetune epoch with
-the question as slots (8 tokens per slot, about 2 slots per question), seed 42 loses **6.7 pt on documents** (95% CI
-−9.0 to −4.5) against the same recipe with the question in plain text, and loses on every guard too (photos −5.3,
-text −6.7, mixed −4.2). The bar was "no loss": the CI's lower bound above −3 pt. By the law, a lower bound under −4 pt
-closes the trained arm on seed 42 alone, so seed 43 is not trained. The same trained model, given the question back in
-plain text, ties the control (documents +0.7 pt), so the finetune did not damage the plain path: the 7 pt are the cost
-of reading the question from slots. Training won back 13 of the 19.5 pt an untrained decoder loses.
-The owner did not close the question (2026-12-11): "I would love a version with query compression. Should we change the
-training task? The model?" Round 2 (below) ran inference-only probes to find where the 7 pt go.
+**Final answer (campaign closed 2026-12-16): NO, not at no loss, after one finetune epoch, at any recipe tried (seed
+42, one seed per recipe; each closed on seed 42 by the law).** Documents judge accuracy, question as slots − the same
+recipe with the question in plain text (control .650), n 1,500 paired:
+
+| recipe (one change at a time) | question compression rate (tokens per slot) | question slots (median, documents) | documents judge accuracy ↑ | difference vs plain-question control (95% CI) | gap to the uncompressed decoder (.824) ↓ | bar: lower bound above −3 pt |
+|---|---|---|---|---|---|---|
+| control: question in plain text | — | 0 | .650 | — | −17.4 pt | reference |
+| untrained decoder (zero-shot) | 8 | 2 | .455 | −19.5 pt [−21.9, −17.1] | −36.9 pt | decides nothing |
+| finetune, question as slots (gate 2) | 8 | 2 | .583 | −6.7 pt [−9.0, −4.5] | −24.1 pt | FAIL |
+| same, 4× more question slots (gate 3) | 2 | 8 | .609 | −4.1 pt [−6.4, −2.1] | −21.5 pt | FAIL |
+| same, the model first writes the question back in words, then answers (gate 4) | 2 | 8 | .618 | **−3.2 pt [−5.3, −1.3]** | −20.6 pt | FAIL |
+
+Documents themselves stay at compression rate 8 (107.7 slots per page) in every row.
+
+Every step helped a little (rate 8 → 2: +2.5 pt, a row not paired across the 2026-12-11 code update; restating:
++0.9 [−1.3, +3.1], same code, not significant) but none reached the bar. The loss sits mostly on infographics (infovqa −6.6 pt with restating; multi-page and slide documents −1.6 / −1.4).
+The guards (photos, text, mixed) also lose 2-3 pt with restating, paired on a fresh control read. The question's words
+are in the slots (a plain-question decoder given the slots' readback loses only 0.5 pt, Round 2 D2), and the
+restating model writes them back word for word on 98.5% of documents questions — yet it still answers 3.2 pt worse.
+So the remaining loss is not in losing the question's words; where it is was not isolated. Untried candidates,
+for a later round if the owner wants one (each one change): distillation from the plain-question model, question-as-slots
+rows in stage 2, the question's first words kept plain, a marker telling question slots from document slots (needs
+`pisco/**` code).
 
 Judge accuracy everywhere = Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`), in [0, 1], ↑ better, pt = .01;
 answer cap 512 tokens; differences paired per question by `scripts/paired_judge.py` (bootstrap 95% CI, McNemar).
@@ -287,9 +291,9 @@ difference, no effect on the batches). Read with the question as slots at rate 2
 | set | n pairs | question as slots, rate 2 ↑ | control, plain question ↑ | difference (95% CI) | McNemar slots-only / plain-only, p | seed floor | uncompressed ↑ | gap to uncompressed ↓ | question slots (median) | slot growth | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **documents** | 1,500 | .609 | .650 | **−4.1 pt** [−6.4, −2.1] | 102 / 164, p < .001 | 0.4 | .824 | −21.5 pt | 8 | +2.1% | OK | **FAIL** (bound < −4 closes the arm) |
-| photos (guard) | 1,500 | .645 | .686 | −4.1 [−6.1, −1.9] | 110 / 171, p < .001 | 0.7 | .707 | −6.2 | 6 | +19.8% | OK | **not paired** (identity 76 / 100) |
-| text (guard) | 1,500 | .671 | .718 | −4.7 [−6.7, −2.5] | 96 / 166, p < .001 | 0.1 | .807 | −13.6 | 6 | +12.4% | OK | **not paired** (identity 98 / 100) |
-| mixed text + image (guard) | 500 | .642 | .664 | −2.2 [−5.6, +1.0] | 29 / 40, p = .23 | 1.8 | — | — | 8 | +1.4% | OK | **not paired** (identity 92 / 100) |
+| photos (guard) | 1,500 | .645 | .686 | −4.1 [−6.1, −1.9] | 110 / 171, p < .001 | 0.7 | .707 | −6.2 | 6 | +19.8% | OK | not paired at the gate (identity 76 / 100); same number against the fresh control read of job 199780 |
+| text (guard) | 1,500 | .671 | .718 | −4.7 [−6.7, −2.5] | 96 / 166, p < .001 | 0.1 | .807 | −13.6 | 6 | +12.4% | OK | not paired at the gate (identity 98 / 100); same number against the fresh control read |
+| mixed text + image (guard) | 500 | .642 | .664 | −2.2 [−5.6, +1.0] | 29 / 40, p = .23 | 1.8 | — | — | 8 | +1.4% | OK | not paired at the gate (identity 92 / 100); same number against the fresh control read |
 
 Per source, documents: infovqa .446 vs .522 (−7.6 [−11.2, −4.0]), mpdocvqa .684 vs .710 (−2.6 [−6.8, +1.6]), slidevqa
 .696 vs .718 (−2.2 [−5.4, +1.2]): infographics carry most of the loss. Answers are as long as the control's (mean 14.8
@@ -332,11 +336,12 @@ text / mixed files and arm Q's reads ran before it. The law pairs a set across t
 per set, no judge; `scripts/qmem/identity2.sbatch`): control with the question plain — photos **76 / 100**, text
 **98 / 100**, mixed **92 / 100**; arm Q with question slots — documents **85 / 100**, text **96 / 100**. Every read had
 the same `<MEM>` count and the same prompt length on all 100 rows, so the inputs did not change. Documents with the
-question plain gave 100 / 100 twice (jobs 195935, 196494): the gate-3 documents row stands. Every other set is
-reported **not paired** (law). Likely cause, untested: rounding differences between runs on different machines (the
-reference files came from homer-016 and homer-010), not the update — it did not touch `pisco/model.py` or
-`scripts/eval_mm_docqa.py`, and its collator change only raises on an over-long prompt. Differing answers are small
-wording changes ("60" vs "60%", a 4-item vs 5-item list) or long photo descriptions.
+question plain gave 100 / 100 twice (jobs 195935, 196494): the gate-3 documents row stands. Every other set was
+reported **not paired** (law). **Later evidence (job 199780, 2026-12-16):** the control read again in full on today's
+code (homer-010) gives predictions identical to its recorded files on 1,500 / 1,500 photos, 1,500 / 1,500 text and
+500 / 500 mixed questions. So the update does not change the control's reads, and the identity cell's mismatches came
+from that cell itself (it ran on homer-018, 100-row limit); the cause inside it stays untested. Differing answers there
+were small wording changes ("60" vs "60%", a 4-item vs 5-item list) or long photo descriptions.
 
 What it means for "the question as slots": compression rate 2 instead of 8 (four times more question slots) costs 4.1 pt
 on documents instead of 6.7 (the paired rate-2 − rate-8 row is not licensed across the code update), and the model gets
@@ -344,13 +349,7 @@ there within a quarter epoch, then stops improving. Photos and text lose about a
 the same model is intact on documents (−0.5). The rate knob alone does not
 reach "no loss" at one epoch.
 
-## Gate 4 — restate-then-answer at compression rate 2, seed 42 (trained 2026-12-16, job 199517; reads running, job 199780)
-
-**Training health (job 199517, 2026-12-16).** Data check first (job 199516): all 28,000 rows pass through the
-finetune's own collator, longest prompt 697 decoder tokens (limit 1,024), every label restated. Finetune: 437 / 437
-steps = 28,000 rows = 1 epoch in 12:00 h, 0 NaN, config check 0 unexpected differences, last-10 training loss .160
-(bar ≤ .480; this loss includes the easy restated tokens, so it is never compared with rate 2's .437), held-out loss
-.179 → .167 over the epoch, step-100 snapshot kept for the preview.
+## Gate 4 — restate-then-answer at compression rate 2, seed 42 (jobs 199516 data check, 199517 finetune, 199780 reads; FAIL → closed, campaign closed)
 
 **Why (owner's choice, 2026-12-15).** Round 2 showed the slots still hold the question: the plain-question control,
 given the question rebuilt as text from the start model's rate-8 slots, lost only 0.5 pt [−1.1, +0.1] on documents
@@ -361,36 +360,56 @@ first gets a plain copy of it in its own output, then answers from that copy.
 **The one change vs gate 3.** The training target becomes `Question: <the question>\nAnswer: <the original answer>`
 instead of `<the original answer>`: same 28,000 rows in the same order, every other column byte-identical
 (`data/qmem_restate_{docpages,natural}`, `scripts/qmem/restate_build.py`). Question at compression rate 2, documents at
-rate 8, seed 42, start model, learning rate, batch, pixel budget and code: all as gate 3. At eval the restatement is cut
-off (`scripts/qmem/restate_strip.py`) before the unchanged judge, which sees only the original question and the answer.
+rate 8 (107.7 slots per page), seed 42, start model, learning rate, batch, pixel budget and code: all as gate 3. At eval
+the restatement is cut off (`scripts/qmem/restate_strip.py`) before the unchanged judge, which sees only the original
+question and the answer. Photos / text / mixed pair against the control read fresh in the same job, same code and
+machine (owner, 2026-12-15 20:10); documents pair against the recorded control file (identity 196494, 100 / 100).
 
-**Bar, written before the cells.** Documents restate − control (question plain), n 1,500 paired: 95% lower bound above
-−3 pt, and no photos / text / mixed lower bound below −3 pt → PASS on seed 42 (then an owner question: seed 43);
-documents clear but a guard below → guard fail, one owner question; between −4 and −3 → promising (one owner
-question); below −4 → closed, and the campaign closes. First, the model must restate on ≥ 90% of documents questions,
-else the round tests nothing. **Photos / text / mixed now pair** (owner, 2026-12-15 20:10: "not paired, plus the
-control read"): the same job reads the control fresh on those three sets, on the same code and machine as the arm's
-reads (≈ 0.9 GPU-h). If that read fails its health check, those rows fall back to "not paired". Beside: restate − rate 2
-without restating (same code: the cleanest view of the one change), the word-for-word restatement share, the step-100
-preview, the question-plain reads, fresh − recorded control (run-to-run noise) and gate 3's rate-2 guards against the
-fresh control.
+| set | n pairs | restated ↑ / word for word ↑ | restate judge accuracy ↑ | control judge accuracy ↑ | difference (95% CI) | McNemar restate-only / control-only, p | seed floor | uncompressed ↑ | gap to uncompressed ↓ | vs rate 2 without restating (95% CI) | slot growth | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **documents** | 1,500 | 100.0% / 98.5% | .618 | .650 | **−3.2 pt** [−5.3, −1.3] | 89 / 137, p = .002 | 0.4 | .824 | −20.6 pt | +0.9 [−1.3, +3.1] | +2.1% | OK | **FAIL** (bound < −4: arm closed, campaign closes) |
+| photos (guard) | 1,500 | 98.8% / 84.3% | .665 | .686 (fresh) | −2.1 [−3.9, −0.3] | 81 / 113, p = .026 | 0.7 | .707 | −4.2 | +1.9 [−0.3, +4.1] | +19.8% | OK | FAIL (bound < −3) |
+| text (guard) | 1,500 | 100.0% / 98.9% | .689 | .718 (fresh) | −2.9 [−4.9, −0.7] | 109 / 152, p = .009 | 0.1 | .807 | −11.8 | +1.8 [−0.7, +4.1] | +12.4% | OK | FAIL (bound < −3) |
+| mixed text + image (guard) | 500 | 100.0% / 98.4% | .644 | .664 (fresh) | −2.0 [−5.2, +1.2] | 29 / 39, p = .28 | 1.8 | — | — | +0.2 [−3.2, +3.8] | +1.4% | OK | FAIL (bound < −3) |
 
-**Prediction, written before the cells:** restating is learned (≥ 95% of rows, ≥ 85% word for word); documents ≈ −2 pt
-vs the control with the lower bound near −4, so a miss of the −3 bar is more likely than a pass; ≈ +2 pt vs rate 2
-without restating.
+Per source, documents: infovqa .456 vs .522 (−6.6), mpdocvqa .694 vs .710 (−1.6), slidevqa .704 vs .718 (−1.4) —
+the same shape as gate 3 (infographics carry the loss). Known positive: uncompressed − control on documents +17.4 pt
+[+15.1, +19.7] (309 / 48), above the +10 bar. Read health (`scripts/qmem/restate_read.py`,
+`expQ/qmem/ft_qr_s42/eval/restate_read.json`): 10 / 10 reads PASS — every row judged, 0 unparseable, flags as launched,
+restatement cut on every arm read, ≤ 0.53% of raw generations reach 512 characters, `<MEM>` counts equal arm Q2's row
+for row, 0 prompts over the decoder limit, 0 GPU errors. Answers after the cut average 13.8 characters (rate 2 without
+restating: 14.8), so the restatement did not change the answer style. Training health (job 199517): 437 / 437 steps =
+28,000 rows = 1 epoch in 12:00 h, 0 NaN, config check 0 unexpected, last-10 training loss .160 (bar ≤ .480; it includes
+the easy restated tokens, so it is never compared with rate 2's .437), held-out loss .179 → .167.
 
-| read | n pairs | restated ↑ / word for word ↑ | restate judge accuracy ↑ | control judge accuracy ↑ | difference (95% CI) | vs rate 2 without restating (95% CI) | compression rate (question / documents) | health | verdict |
-|---|---|---|---|---|---|---|---|---|---|
-| documents | 1,500 | — | — | .650 | — | — | 2 / 8 | — | running |
-| photos (control read fresh, same job) | 1,500 | — | — | — | — | — | 2 / 8 | — | running |
-| text (control read fresh, same job) | 1,500 | — | — | — | — | — | 2 / 8 | — | running |
-| mixed (control read fresh, same job) | 500 | — | — | — | — | — | 2 / 8 | — | running |
+Beside the gate, deciding nothing:
+
+| read | n pairs | judge accuracy ↑ | compared with | its judge accuracy ↑ | difference (95% CI) | McNemar, p |
+|---|---|---|---|---|---|---|
+| documents, restated word for word / altered (cut after the result) | 1,478 / 22 | .618 / .591 | control | .652 / .545 | −3.3 / +4.5 (no CI; 22 rows) | — |
+| step-100 copy (6,400 rows, 0.23 epoch), documents, as slots | 1,500 | .601 | control | .650 | −4.9 [−7.2, −2.9] | 93 / 167, p < .001 |
+| same model, question plain (`QC=0`), documents | 1,500 | .639 | control | .650 | −1.1 [−3.1, +0.7] | 99 / 116, p = .28 |
+| same model, question plain (`QC=0`), text | 1,500 | .684 | control (fresh) | .718 | −3.4 [−5.3, −1.4] | 85 / 136, p = .001 |
+| fresh control − recorded control, photos / text / mixed | 1,500 / 1,500 / 500 | .686 / .718 / .664 | recorded | same | 0.0 (identical predictions on every row) | — |
+
+**Prediction (written before the cells), marked:** restating learned (≥ 95% of rows, ≥ 85% word for word) — HELD
+(100% / 98.5% on documents). Documents ≈ −2 pt with the lower bound near −4 — WRONG on the low side: −3.2 with the bound
+at −5.3. "A miss of the −3 bar is more likely than a pass" — HELD. ≈ +2 pt over rate 2 without restating — WRONG:
++0.9, not significant.
+
+What it means for "the question as slots": the model learns to write the question back almost perfectly from its 8
+slots, and still answers 3.2 pt worse than with the question in plain text. Restating closes about a fifth of the
+rate-2 gap at most (+0.9, CI includes 0). With the question plain, the same model keeps documents (−1.1, inside the
+±3 no-effect band) but loses text (−3.4): training with restated targets costs a little on the plain path too. The
+loss is therefore not "the words did not survive compression": with the words written out in the model's own output,
+the answer is still worse. One seed; the cause is not isolated.
 
 ## The rate
 
 | question compression rate | question slots, documents (median) | readback, documents word recall ↑ | zero-shot documents ↑ (s42 / s43) | trained documents ↑ (seed 42) | verdict |
 |---|---|---|---|---|---|
 | 2 | 8 (median 11.5 question tokens) | — | .475 (control .650; −17.5 pt) / — | .609 vs control .650 = −4.1 pt [−6.4, −2.1] | **FAIL** at seed 42; closed, seed 43 not trained |
+| 2, restate-then-answer | 8 | written back by the trained model: 98.5% word for word, word recall .998 | — | .618 vs control .650 = −3.2 pt [−5.3, −1.3] | **FAIL** at seed 42; closed, campaign closed |
 | 4 | 4 | .993 | — | — | not trained; the law ties it to D2 showing loss at rate 8, and D2 shows none (−0.5 / −0.9 pt), so it is not ranked |
 | 8 | 2 | .988 | .455 / .439 (control .650 / .646) | seed 42: .583 vs control .650 = −6.7 pt [−9.0, −4.5] | **FAIL** at seed 42; closed, seed 43 not trained |
 | 16 | 1 | .869 | — | — | loses words |

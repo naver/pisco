@@ -247,6 +247,13 @@ redirect, not to finish.
   **Prediction (written before the cells, to be kept and marked):** the restatement is learned (≥ 95% of documents
   rows restated, ≥ 85% word for word); documents QR − control ≈ −2 pt with the CI lower bound near −4 (between D2's
   −0.5 and Q2's −4.1): more likely a miss of the −3 bar than a pass; QR − Q2 ≈ +2 pt.
+  **Marked 2026-12-16 (job 199780):** restatement learned — HELD (documents 100% restated, 98.5% word for word);
+  documents −3.2 [−5.3, −1.3] — WRONG on the low side (bound −5.3, not ≈ −4); a miss more likely than a pass — HELD;
+  QR − Q2 +0.9 [−1.3, +3.1] — WRONG (smaller, not significant).
+  **Outcome (gate 4, seed 42, 2026-12-16, jobs 199517 / 199780):** format check PASS; documents −3.2 pt [−5.3, −1.3]
+  (89 / 137, p .002, n 1,500) → arm QR CLOSED and the campaign CLOSES (final report, RETRO, stand-by). Guards paired on
+  the fresh control read (health PASS, predictions identical to the recorded control on 1,500 / 1,500 / 500 rows):
+  photos −2.1 [−3.9, −0.3], text −2.9 [−4.9, −0.7], mixed −2.0 [−5.2, +1.2] — every guard bound below −3 too.
 - **Arm Q2 mid-run (written 2026-12-14, before its launch):** when `expQ/qmem/ft_qc_s42_r2/checkpoint-100/` exists
   (6,400 rows, 0.23 epoch), the wake copies its model files to `expQ/qmem/ft_qc_s42_r2_step100/checkpoint-100`
   (rotation deletes it at step 300) and reads documents with `QC=1 QCR=2` (one `eval_mm_4b.sh` cell, ≈ 0.5 GPU-h);

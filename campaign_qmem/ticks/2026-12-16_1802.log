@@ -1,0 +1,193 @@
+== campaign qmem wake 2026-12-16_1802  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797411721 live=- running=0 pending=0 problems=0 problems_other=5 new=0 gpuh24=18.7 idle_h=0.1 min_util=- alert=1 unpushed=1 cron=12 daemon=1 disk_gb=4734 sig=db96a1cc same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_job:199780_max_14h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:199780 (ended)   (NEXT was: wake-when job:199780 max 14h)
+== session 3b9a3345-571d-4380-b218-7ed33ccbb6e7  model claude-opus-5-5  tools 52
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tool-results/bf2k2ao27.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-16_1802   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+117 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && ls -la && wc -l CAMPAIGN.md STATE.md known_issues.md && cat CAMPAIGN.md
+  ↳ <persisted-output> (+35 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+465 lines)
+→ Bash: cat STATE.md && echo ---- && cat VERIFY.md && echo ---- && cat CODEREVIEW.md && echo ---- && cat ALERT && ls ticks | tail -5
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+154 lines)
+Job 199780 (the last reads job) has ended; I'm checking its exit state and log before reading gate 4.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 199780 --format=JobID,State,ExitCode,Elapsed,NodeList,MaxRSS -P 2>/dev/null | head; ls -la expQ/qmem/ | grep -i 199780; ls expQ/qmem/ft_qr_s42/eval/ 2>/dev/null; expmon ledger 40 2>/dev/null…
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|MaxRSS (+21 lines)
+→ Bash: tail -80 expQ/qmem/eval_qr_199780.out | cut -c1-600
+  ↳ [1490/1500] em=0.000 f1=0.141 anls=0.003 match=0.573  3171s (+81 lines)
+→ Bash: grep '^RESULT' expQ/qmem/eval_qr_199780.out | tr ' ' '\n' | tail -40; python3 -c " ⏎ import json;d=json.load(open('expQ/qmem/ft_qr_s42/eval/restate_read.json'));print(list(d.keys()) if isinstance(d,dict) else type(d)) ⏎ " 
+  ↳ gate4=FAIL (+40 lines)
+→ Bash: python3 -c " ⏎ import json;d=json.load(open('expQ/qmem/ft_qr_s42/eval/restate_read.json')) ⏎ for r in d['reads']: ⏎     print({k:v for k,v in r.items() if k not in ()}) ⏎     print() ⏎ " | cut -c1-2500
+  ↳ {'read': 'QR docs QC=1', 'n': 1500, 'judged': 1500, 'unparseable': 0, 'flag_as_launched': True, 'stripped': True, 'raw_ge512_share': 0.0013, 'mem_rows_bad': 0, 'slot_growth_pct': 2.075, 'restated_shar (+18 lines)
+→ Bash: grep -n "=== eval_qr set\|requeue\|^wrote \|ctl_qr\|FACTORS\|^\[1500/1500\]\|^\[500/500\]\|recorded" expQ/qmem/eval_qr_199780.out | cut -c1-330 | head -80
+  ↳ 1:FACTORS kind=eval_qr arm=QR model=ft_qr_s42 mnt=512 px=1003520 qcr=2 restate_strip=1 sets=10 (+79 lines)
+→ Bash: grep -n "recorded\|REC_\|rec_file\|ctl_P_s42" scripts/qmem/restate_read.py | head -20; for f in expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_cml409…
+  ↳ 12:    2026-12-15 20:10 "plus the control read", when that read passes health; else they fall back to the recorded (+19 lines)
+Gate 4 is read: the restate arm fails (documents −3.2 pt, lower bound −5.3). I'm checking one side finding (the control re-reads exactly) and then closing the campaign as the law says.
+→ Bash: sacct -j 195760,195853,195763,199242,199780,198805 --format=JobID,JobName%20,Start,NodeList,State -X -P 2>/dev/null; grep -n "photos\|naturalqa" expQ/longread/eval_seq_195760.out | grep -i "wrote" | head -3; grep -n "wrote" expQ/longread/ev…
+  ↳ JobID|JobName|Start|NodeList|State (+10 lines)
+→ Bash: grep -l "wrote .*ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json" expQ/longread/*.out expQ/*.out 2>/dev/null | head -3
+  ↳ (eval):1: no matches found: expQ/*.out
+→ Bash: grep -rl --include='*.out' "wrote .*longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json" expQ/longread 2>/dev/null | head -3; ls expQ/longread/*.out | head -30
+  ↳ expQ/longread/audit_long_rows_195786.out (+24 lines)
+→ Bash: grep -l "mm_naturalqa_1500" expQ/longread/eval_mnt_195857.out expQ/longread/eval_seq_1957*.out 2>/dev/null; grep -n "ctl_P_s42.*naturalqa\|^wrote" expQ/longread/eval_mnt_195857.out | head -8; sacct -j 195857 --format=JobID,Start,End,NodeLis…
+  ↳ 1571:wrote /beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10_lim1407.json (+2 lines)
+→ Bash: sacct -S 2026-12-10T12:00 -E 2026-12-10T18:30 -X --format=JobID,JobName%22,Start,End,NodeList,State -P 2>/dev/null | awk -F'|' '$4>="2026-12-10T18:10" && $4<="2026-12-10T18:40"'
+  ↳ 195855|eval_seq.sbatch|2026-12-10T17:24:38|2026-12-10T18:22:31|homer-016|COMPLETED (+1 lines)
+→ Bash: for j in 195853 195854 195855; do echo "== $j $(sacct -j $j -X -n --format=NodeList,Start -P)"; grep -n "^wrote" expQ/longread/eval_seq_$j.out | grep "ctl_P_s42" | grep -v longdoc | head -4; done
+  ↳ == 195853 homer-010|2026-12-11T05:24:18 (+2 lines)
+Fresh control reads were truly re-generated and match the recorded files exactly. Now recording the gate-4 verdict.
+→ Bash: expmon note -j 199780 "result: COMPLETED 0:0 6:22:32 homer-010, 10/10 reads rc 0, 0 exceeds, 0 Error 802, every read health PASS. GATE 4 FAIL (seed 42): restate-then-answer at question rate 2, documents .618 vs control .650 = -3.2 pt [-5.3,…
+  ↳ expmon note: 159 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: wc -l docs/question_compression.md && cat docs/question_compression.md
+  ↳ <persisted-output> (+26 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tool-results/b1pj1wjqk.txt
+  ↳ 1	397 docs/question_compression.md (+398 lines)
+Writing the final report now. First a per-source split of the gate-4 documents read (small JSON, stdlib only).
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ def load(p): ⏎     d=json.load(open(p)) ⏎     rows=d['results'] if isinstance(d,dict) and 'results' in d else d ⏎     return d,rows ⏎ p='expQ/qmem/ft_qr_s42/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_do…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,collections ⏎ def recs(p): return {r['query_id']:r for r in json.load(open(p))['records']} ⏎ qr=recs('expQ/qmem/ft_qr_s42/eval/mm_docqa_pisco_px1003520_qc2_mnt512_mm_docqa_1500_1m.json') ⏎ ct=recs('expQ/lo…
+  ↳ ['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'prediction', 'prediction_restate_raw', 'query', 'query_id', 'restate', 'restate_exact' (+4 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Now the gate-4 section and the rate table.
+→ Bash: python3 -I - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ a=s.index('## Gate 4 — restate-then-answer') ⏎ b=s.index('## The rate') ⏎ new='''## Gate 4 — restate-then-answer at compression rate 2, seed 42 (jobs 199516 data c…
+  ↳ 33:## Gate G0 — feasibility (job 195934, PASS; decides nothing about accuracy) (+11 lines)
+Now the law: record the gate-4 outcome and mark its prediction.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+11 lines)
+Posting the result to the two dependent campaigns.
+→ Bash: expmon handoff tell "qmem CLOSED: the question as MEM slots does not reach 'no loss' after one finetune epoch at any recipe tried (seed 42 each). Documents judge accuracy vs plain-question control (.650, n 1,500 paired): rate 8 -6.7 pt [-9.…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 563): the detail belongs in your STATE.md (+8 lines)
+→ Bash: expmon handoff tell "qmem CLOSED: question as MEM slots misses 'no loss' at every recipe (seed 42): docs vs plain-question control .650, n 1,500 paired: rate 8 -6.7 pt, rate 2 -4.1, rate 2 + restate-then-answer -3.2 [-5.3,-1.3]. Also: contr…
+  ↳ news nb6026f posted by pisco:qmem: qmem CLOSED: question as MEM slots misses 'no loss' at every recipe (seed 42): docs vs plain-question control .650, n 1,500 paired: rate 8 -6.7 pt, rate 2 -4.1, rate (+2 lines)
+Adding the one new symptom to known_issues.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && head -8 known_issues.md | cut -c1-300; echo ...; grep -n "199242\|identity" known_issues.md | cut -c1-400
+  ↳ # Known issues — campaign qmem   (symptom → verdict → action; check here BEFORE diagnosing) (+14 lines)
+→ Bash: sed -n '96p' known_issues.md
+  ↳ | an identity re-read across a code update gives fewer than 100 / 100 identical predictions although every row's `<MEM>` count and prompt length are identical (199242, 2026-12-15, homer-018 vs refs fr
+→ Bash: python3 -I - <<'EOF' ⏎ p='known_issues.md' ⏎ L=open(p).read().split('\n') ⏎ i=95 ⏎ assert L[i].startswith('| an identity re-read across a code update') ⏎ L[i]=("| an identity re-read across a code update gives fewer than 100 / 100 identical…
+  ↳ | an identity re-read across a code update gives fewer than 100 / 100 identical predictions although every row's `<MEM>` count and prompt length are identical (199242, 2026-12-15, homer-018, 100-row l
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign point gate-docs-lower-bound -0.053 "gate 4 documents CI lower bound, restate-then-answer rate 2 vs control (bar > -0.03), job 199780" 2>&1 | tail -2; expmon campaign point gate-docs-l…
+  ↳ point gate-docs-lower-bound = -0.053 (+1 lines)
+Refreshing the results page, then the final report and retro.
+→ Bash: expmon display --exp qmem 2>&1 | tail -3; expmon campaign report 2>&1 | tail -25
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qmem.html   (32 rows: 0 results + 32 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid (+25 lines)
+→ Bash: expmon campaign report 2>&1 | head -30; ls -la campaign_qmem/ | grep -i "report\|retro\|sync"; expmon campaign retro --help 2>&1 | head -15
+  ↳ # Campaign report — qmem (2026-12-16 18:08) (+32 lines)
+→ Bash: expmon campaign retro 2>&1 | tail -8; ls -la campaign_qmem/ | grep -i "retro\|sync"; grep -n "Lessons" -A 12 campaign_qmem/RETRO.md | head -30
+  ↳ Command did not complete within its 120s timeout and was moved to the background (ID: b5hoenrte). Output is being written to: /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-43
+While the retro runs, I rewrite STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output | tail -10; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ | grep -i "retro\|sync"
+  ↳ -rw-r--r--  1 hdejean hdejean 62540 Dec 16 18:08 RETRO.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && grep -n "^#\|Lessons" RETRO.md | head -40
+  ↳ 1:# Campaign retro — qmem (2026-12-16) (+12 lines)
+→ Bash: sed -n '1,20p;66,160p' RETRO.md | cut -c1-500
+  ↳ <persisted-output> (+37 lines)
+→ Bash: sed -n '80,100p' RETRO.md | cut -c1-700; echo ....; awk 'NR>=89' RETRO.md | grep -n "^## " | head
+  ↳ ## Review (campreview.py: fixed checks by code) (+22 lines)
+Writing the Lessons section of RETRO.md (replacing the TODO template).
+→ Bash: python3 -I - <<'EOF' ⏎ p='RETRO.md' ⏎ s=open(p).read() ⏎ h='## Lessons (rewrite this section — what would you tell the next campaign?)' ⏎ i=s.index(h) ⏎ rest=s[i+len(h):] ⏎ j=rest.find('\n## ') ⏎ tail=rest[j:] if j>=0 else '' ⏎ lessons=''' …
+  ↳ 6:## Numbers (+8 lines)
+→ Bash: sed -i 's/Written by the closing wake, 2026-12-16 18:xx\./Written by the closing wake, 2026-12-16 18:15./' RETRO.md && grep -n "closing wake" RETRO.md; cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7e…
+  ↳ 91:Written by the closing wake, 2026-12-16 18:15. Each lesson names the record it rests on.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe -c retro "RETRO qmem: WENT OK: every gate was written before its cells and read paired at n 1,500 with a blocking known positive (+17.4); round-2 inference probes located the loss (words…
+  ↳ logged (retro) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_qmem/RETRO.md /beegfs/scratch/user/hdejean/pisco/campaign_qmem/SYN…
+  ↳ Exit code 2 (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && grep -c "closing wake" RETRO.md; date; ps -ef | grep -v grep | grep -c "campaign retro"
+  ↳ 1 (+2 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/question_compression.md has been updated successfully.
+Waiting for the retro reviewer (started by `expmon campaign retro`) to finish before standing the campaign down.
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output; ps -ef | grep -v grep | grep "campaign retro\|campreview" | cut -c1-200 | head -5
+  ↳ hdejean   138261  138260  0 18:08 ?        00:00:00 /bin/bash /home/hdejean/.local/bin/expmon campaign retro (+2 lines)
+→ Bash: pstree -a -p 138805 2>/dev/null | cut -c1-200 | head -10
+  ↳ expmon,138805 /home/hdejean/.local/bin/expmon campaign retro (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo done > campaign_qmem/NEXT && cat campaign_qmem/NEXT && sed -n '8,32p' docs/question_compression.md
+  ↳ done (+24 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ old_start='| recipe (one change at a time) | question tokens per slot |' ⏎ a=s.index(old_start); b=s.index('\n\nEvery step helped', a) ⏎ new='''| recipe (one chang…
+  ↳ | recipe (one change at a time) | question compression rate (tokens per slot) | question slots (median, documents) | documents judge accuracy ↑ | difference vs plain-question control (95% CI) | gap to (+8 lines)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output; ps -ef | grep -v grep | grep -c "expmon campaign retro"; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_qmem/ | g…
+  ↳ 3 (+1 lines)
+→ Bash: expmon help 2>&1 | grep -i "standby" | head -3
+  ↳ (Bash completed with no output)
+→ Bash: expmon campaign 2>&1 | grep -i "standby\|stand" | head -5; cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output | tail -5; ls /beegfs/scratch/user/hdejean/pisco/campaign_q…
+  ↳ (Bash completed with no output)
+Still waiting on the retro reviewer; then I put the campaign on stand-by.
+→ Bash: expmon campaign help 2>&1 | grep -n -i "standby" | head -5; ps -ef | grep -v grep | grep -c "expmon campaign retro"
+  ↳ 46:                          arm / disarm / standby each append who (user@host; the chat's project, a terminal, the watch page (+4 lines)
+→ Bash: date; ps -ef | grep -v grep | grep "expmon campaign retro" | wc -l; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_qmem/RETRO.md
+  ↳ Wed Dec 16 06:12:30 PM KST 2026 (+2 lines)
+→ Bash: expmon campaign standby "qmem closed by its law at gate 4 (2026-12-16): restate-then-answer at question rate 2, documents -3.2 pt [-5.3,-1.3] vs the plain-question control, n 1,500, job 199780; all arms decided (rate 8 -6.7, rate 2 -4.1, re…
+  ↳ standby: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STAND-DOWN written. The crontab is UNTOUCHED (still 1 line(s)); every tick (+2 lines)
+The campaign is on stand-by. I'm waiting for the retro reviewer to finish so I can check that it left the Lessons section intact.
+→ Bash: ps -ef | grep -v grep | grep "expmon campaign retro" | wc -l; date
+  ↳ 0 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && tail -5 /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/3b9a3345-571d-4380-b218-7ed33ccbb6e7/tasks/b5hoenrte.output | cut -c1-300; grep -c "closing wake" RETRO.md; grep -n "^#…
+  ↳ 99- (+16 lines)
+The question-as-slots campaign (qmem) is closed. Its last recipe also failed the "no loss" bar, so by the campaign's own rules it shuts down. This wake launched nothing and needs nothing from you now.
+
+## What was tested
+Can the question reach the model as compressed slots, built from the question alone with the documents still compressed without it? Slots are the compressed vectors that stand in for text. The bar was "no loss": the lower end of the 95% confidence interval must stay above −3 points, measured against the same model given the question as plain text.
+
+The score is judge accuracy on 1,500 document questions. Each question is compared one-to-one between the two models. Each recipe was trained once (seed 42).
+
+| Recipe | Question compression (tokens per slot) | Documents judge accuracy (%, higher is better) | Difference vs plain question (pt, 95% CI) | Gap to uncompressed model (pt) | Bar |
+|---|---|---|---|---|---|
+| Plain question (reference) | — | 65.0 | — | −17.4 | — |
+| Question as slots | 8 | 58.3 | −6.7 [−9.0, −4.5] | −24.1 | FAIL |
+| More question slots | 2 | 60.9 | −4.1 [−6.4, −2.1] | −21.5 | FAIL |
+| Same, but the model first writes the question back, then answers | 2 | 61.8 | **−3.2 [−5.3, −1.3]** | −20.6 | FAIL |
+
+## What this last result shows
+- **The model learned the new format.** It wrote the question back on every document question, word for word on 98.5% of them, and still answered 3.2 points worse.
+- **The question's words are not what gets lost.** Writing the question back helped only +0.9 points over the previous recipe, which is not significant.
+- **Infographics carry most of the loss:** −6.6 points there, against −1.6 and −1.4 on multi-page and slide documents.
+- **The other modalities lose too:** photos −2.1, text −2.9, mixed text and image −2.0. These are now properly compared against a fresh plain-question read in the same job.
+- **Side finding:** that fresh plain-question read gave exactly the same answers as the stored results on every photo, text and mixed question. So the stored results stay valid after the 2026-12-11 code update. The earlier 100-question check that flagged a mismatch was wrong about the cause.
+
+## Cost
+- About 57 GPU-hours in total.
+- The last recipe used 18.4 GPU-hours against about 16 planned. Its scoring took 6.4 hours instead of 4–5, because writing the question back makes every answer longer.
+
+## Not tried
+These are the bigger options for a future round, each one change: distillation (training the slots model to match the plain-question model's outputs), question-as-slots rows in the earlier pretraining stage, keeping the question's first words plain, or a marker that tells question slots from document slots. The marker needs model code changes.
+
+## Housekeeping done this wake
+- Rewrote the final report and the campaign state file.
+- Recorded the final result and marked the prediction made before the run.
+- Wrote the retrospective, refreshed the results page, and told the two dependent campaigns.
+- Put the campaign on stand-by.
+
+I could not update my saved notes: the guard blocks writes under `~/.claude`. They still say the next try is about 6–7 question slots.
+
+Nothing needed from you now. When convenient:
+- Run `expmon campaign disarm` to remove the campaign's cron line.
+- Paste `campaign_qmem/SYNC.md` into `~/.claude/SYNC.md`.
+
+Files are in `/beegfs/scratch/user/hdejean/pisco`:
+- `docs/question_compression.md`
+- `campaign_qmem/STATE.md`
+- `campaign_qmem/RETRO.md`
+- `campaign_qmem/SYNC.md`
+→ StructuredOutput: {"next": "done", "summary": "Campaign qmem CLOSED by its law at gate 4. Reads job 199780 COMPLETED 0:0 (6:22 h, homer-010, 10/10 reads health PASS, 0 exceeds, 0 Error 802). Restate-then-answer at question rate 2 (seed 42): documents judge a…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.0586 turns=62 is_error=False denials=0
+== declared: {"next": "done", "summary": "Campaign qmem CLOSED by its law at gate 4. Reads job 199780 COMPLETED 0:0 (6:22 h, homer-010, 10/10 reads health PASS, 0 exceeds, 0 Error 802). Restate-then-answer at question rate 2 (seed 42): documents judge accuracy .618 vs plain-question control .650 = -3.2 pt [-5.3,-1.3] (89/137, p .002), n 1,500; format learned (restated 100%, word for word 98.5%); lower bound below -4 -> arm closed, campaign closes. Guards paired on a fresh control read: photos -2.1 [-3.9,-0.3], text -2.9 [-4.9,-0.7], mixed -2.0 [-5.2,+1.2]. Restate minus rate 2 without restating: documents +0.9 [-1.3,+3.1]. Fresh control predictions identical to the recorded files on 1500/1500/500 rows, so the code update does not change control reads. Final answer, seed 42 each, provisional: no recipe reaches no-loss (rate 8 -6.7, rate 2 -4.1, rate 2 + restate -3.2). Updated docs/question_compression.md (final table with gap to uncompressed), CAMPAIGN.md (outcome + marked prediction), known_issues.md (identity row), STATE.md; …", "launched": [], "verdicts": [{"jobid": "199780", "verdict": "closed", "note": "gate 4 FAIL seed 42: documents -3.2 pt [-5.3,-1.3] n 1,500; guards photos -2.1, text -2.9, mixed -2.0 (all lower bounds < -3); arm QR closed, campaign closed"}], "gripes": ["+1 of 63e2afb4: stale verifier ALERT (2026-12-15_1902) not cleared after a later clean verifier pass (2026-12-16_1132, 0 unsupported)", "retro: RETRO qmem one-line verdict journaled"]}
+== final:
+{"next":"done","summary":"Campaign qmem CLOSED by its law at gate 4. Reads job 199780 COMPLETED 0:0 (6:22 h, homer-010, 10/10 reads health PASS, 0 exceeds, 0 Error 802). Restate-then-answer at question rate 2 (seed 42): documents judge accuracy .618 vs plain-question control .650 = -3.2 pt [-5.3,-1.3] (89/137, p .002), n 1,500; format learned (restated 100%, word for word 98.5%); lower bound below -4 -> arm closed, campaign closes. Guards paired on a fresh control read: photos -2.1 [-3.9,-0.3], text -2.9 [-4.9,-0.7], mixed -2.0 [-5.2,+1.2]. Restate minus rate 2 without restating: documents +0.9 [-1.3,+3.1]. Fresh control predictions identical to the recorded files on 1500/1500/500 rows, so the code update does not change control reads. Final answer, seed 42 each, provisional: no recipe reaches no-loss (rate 8 -6.7, rate 2 -4.1, rate 2 + restate -3.2). Updated docs/question_compression.md (final table with gap to uncompressed), CAMPAIGN.md (outcome + marked prediction), known_issues.md (identity row), STATE.md; point closed; display refreshed; news posted; RETRO.md Lessons written; retro gripe journaled; NEXT=done; expmon campaign standby written.","launched":[],"verdicts":[{"jobid":"199780","verdict":"closed","note":"gate 4 FAIL seed 42: documents -3.2 pt [-5.3,-1.3] n 1,500; guards photos -2.1, text -2.9, mixed -2.0 (all lower bounds < -3); arm QR closed, campaign closed"}],"gripes":["+1 of 63e2afb4: stale verifier ALERT (2026-12-15_1902) not cleared after a later clean verifier pass (2026-12-16_1132, 0 unsupported)","retro: RETRO qmem one-line verdict journaled"]}
+== rc=0 secs=614
+== verify: 6/11
+== codereview: none
