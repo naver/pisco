@@ -1,0 +1,127 @@
+== campaign qmem wake 2026-12-16_1132  reasons=condition  tier=full  model=claude-opus-5-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797388322 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=12.3 idle_h=0.1 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=4900 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=7 uplaw=0 push_rc=0 next=wake-when_job:199517_max_20h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/hook.log
+== wait condition met: job:199517 (ended)   (NEXT was: wake-when job:199517 max 20h)
+== session 0694fe52-5b85-4b6b-abc0-832f1fd7f2cd  model claude-opus-5-5  tools 52
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qmem/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0694fe52-5b85-4b6b-abc0-832f1fd7f2cd/tool-results/b7sgnikif.txt
+  ↳ 1	# Wake brief — campaign qmem — 2026-12-16_1132   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+124 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qmem && wc -l CAMPAIGN.md STATE.md known_issues.md && ls -la
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/campaign_qmem/CAMPAIGN.md
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ <persisted-output> (+24 lines)
+  ↳ 465 CAMPAIGN.md (+18 lines)
+  ↳ # STATE — campaign qmem   (rewritten WHOLESALE by every LLM wake; never append) (+100 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0694fe52-5b85-4b6b-abc0-832f1fd7f2cd/tool-results/b0c07l5cw.txt
+  ↳ 1	# CAMPAIGN qmem — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+465 lines)
+→ Bash: cat VERIFY.md && echo ---- && cat CODEREVIEW.md && echo ---- && cat ALERT && ls ticks/ | tail
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs 2>/dev/null | head -5; sacct -j 199517,199516 --format=JobID,JobName%20,State,ExitCode,Elapsed,Start,End,NodeList -X
+  ↳ # VERIFY — campaign qmem — 2026-12-15_2232   (written by the tick from a READ-ONLY verifier wake on claude-opus-5-5; the wake may not edit this file) — FALLBACK: claude-opus-5-5 via /mnt/ncp/home/hdej (+45 lines)
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+8 lines)
+Both arm-QR jobs finished cleanly (data check 7 min, finetune 12 h, exit 0). I'm now checking the finetune's health before launching its evaluation job.
+→ Bash: cat campaign_qmem/known_issues.md | head -120
+→ Bash: expmon ledger 40 2>/dev/null | grep -iE "qmem|199516|199517|QR|restate" | tail -30
+  ↳ <persisted-output> (+13 lines)
+  ↳ - 2026-12-15 22:35 [job 199516] intent: arm QR data CHECK relaunch (cell 30 of 32, owner REQUEST 2026-12-15 22:28 answer A). Reuses data/qmem_restate_{docpages,natural} written by 199391 (copy check P (+3 lines)
+→ Bash: grep -iE "restate|QR|eval_qr|stuck|multiple of 64|requeue|checkpoint rotation|step100" /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0694fe52-5b85-4b6b-abc0-832f1fd7f2cd/tool-results/bmwxqqdo5.txt | cut -c1-600
+  ↳ | gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action | (+6 lines)
+→ Bash: ls -la expQ/qmem/ | grep -iE "qr|restate" ; ls expQ/qmem/ft_qr_s42/ 2>/dev/null; ls expQ/qmem/ft_qr_s42_step100/ 2>/dev/null; ls expQ/199517 expQ/199516 2>/dev/null
+  ↳ Exit code 2 (+14 lines)
+→ Bash: tail -40 expQ/qmem/restate_build_199516.out
+→ Bash: grep -nE "config_check|unexpected|difference|compress_query|query_compr_rate|training_dataset|first collated|label|NaN|nan|step100|snapshot|EXPMON|Error|Traceback|error" expQ/qmem/ft_qr_199517.out | grep -v "'loss'" | head -50; echo; tail -…
+  ↳ [mm] image processor loaded from /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model/compressorDecoder max length in collator 131072 (+38 lines)
+  ↳ 1:FACTORS kind=ft arm=QR restate=1 compress_query=1 query_rate=2 seed=42 max_steps=full start=rebuild_P rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 ft_data=qmem_restate (+54 lines)
+→ Bash: sed -n 85,100p expQ/qmem/ft_qr_199517.out | cut -c1-300; sed -n 4410,4440p expQ/qmem/ft_qr_199517.out | cut -c1-400; grep -oE "'eval_loss': '[0-9.]+'" expQ/qmem/ft_qr_199517.out; ls -la expQ/qmem/ft_qr_s42/model expQ/qmem/ft_qr_s42_step100/…
+  ↳ Applying model_config_overrides: {'connector_out_norm': True, 'connector_out_norm_init': 0.461, 'image_max_pixels': 1003520, 'torch_dtype': 'bfloat16', 'frozen_base_dtype': None} (+169 lines)
+→ Bash: ls campaign_qmem/ticks/ | grep -i codereview; grep -l "eval_qr\|restate_read\|restate_strip" campaign_qmem/ticks/*.codereview.log 2>/dev/null; ls .expmon/campaign/qmem/ | head -50
+  ↳ 2026-12-10_1832.codereview.log (+58 lines)
+→ Bash: for f in campaign_qmem/ticks/2026-12-15_1902.codereview.log campaign_qmem/ticks/2026-12-15_2003.codereview.log; do echo "== $f"; grep -E "Files reviewed|finding|critical|eval_qr|restate_" $f | head -20 | cut -c1-500; done
+  ↳ == campaign_qmem/ticks/2026-12-15_1902.codereview.log (+6 lines)
+→ Bash: git log --format="%h %ci %s" -5 -- scripts/qmem/eval_qr.sbatch scripts/qmem/restate_read.py scripts/qmem/restate_strip.py; git status --short scripts/qmem/ docs/question_compression.md; md5sum scripts/qmem/eval_qr.sbatch scripts/qmem/restat…
+  ↳ e77f031 2026-12-15 20:45:43 +0900 campaign qmem: wake 2026-12-15_2032 (rc=0, gate) (+12 lines)
+→ Bash: git show e77f031 --stat | head; git show e77f031 -- scripts/qmem/eval_qr.sbatch scripts/qmem/restate_read.py | head -150
+  ↳ commit e77f0312ff32f85f9323ffcf00b83834f7717f61 (+159 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/qmem/eval_qr.sbatch
+  ↳ 1	#!/bin/bash (+109 lines)
+→ Bash: grep -nE "OUT|realpath|readlink|dirname|basename|LIMIT|lim|checkpoint|QCR|done|\.gen" eval_mm_4b.sh | head -60; ls -la expQ/qmem/ctl_qr_P_s42/
+  ↳ 12:#   expmon launch --exp mmpisco --stage eval --parent <jid> eval_mm_4b.sh <CKPT_MODEL_DIR> [MODE=pisco] [LIMIT] [DATA] [IMAGE_RATE] (+29 lines)
+Reads launcher checked: the fresh control read writes into this campaign's own folder (no realpath), so no recorded result gets overwritten. Now sizing the wall time from the measured rate-2 reads.
+→ Bash: sacct -j 198805,198804,199242 --format=JobID,JobName%20,State,ExitCode,Elapsed,MaxRSS,NodeList -X; sacct -j 198805 --format=JobID,MaxRSS,Elapsed | head; grep -nE "=== eval_qc set|rc=|real|Elapsed|elapsed" expQ/qmem/eval_qc_198805.out 2>/dev…
+  ↳ JobID                     JobName      State ExitCode    Elapsed     MaxRSS        NodeList  (+28 lines)
+→ Bash: grep -nE "\[job 198503\] verdict|\[job 198502\] verdict|\[job 199391\] verdict|\[job 196239\] verdict" EXPERIMENTS.md | cut -c1-400
+  ↳ 2075:- 2026-12-11 14:37 [job 196239] verdict: closed — training health PASS (arm Q seed 42, question as slots at rate 8): 437/437 steps = 28,000 rows = 1 epoch, COMPLETED 0:0 11:59:18 homer-009, 0 NaN (+4 lines)
+→ Bash: python3 -c " ⏎ import json;s=json.load(open('expQ/qmem/ft_qr_s42/checkpoint-437/trainer_state.json')) ⏎ L=[(h['step'],h['loss']) for h in s['log_history'] if 'loss' in h];print(L[:4]); print(L[-1])"; grep -c "Error 802" expQ/qmem/ft_qr_1995…
+  ↳ [(10, 0.7128513813018799), (20, 0.3058500289916992), (30, 0.20907387733459473), (40, 0.21028482913970947)] (+17 lines)
+Finetune health passes on every bar. Recording verdicts, then launching the reads job (the last cell).
+→ Bash: expmon verdict 199516 closed "QR data check PASS (relaunch, cell 30): COMPLETED 0:0 6:56 homer-019; copy check + all 28,000 rows through the finetune's own collator (compress_query, question rate 2): docpages 20,000 rows prompt median 579 m…
+  ↳ verdict recorded: 199516 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: expmon launch --dry-run --exp qmem --stage QR_read --parent 199517 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model 2>&1 | tail -25
+  ↳ would submit: sbatch -p gpu-be -x homer-[005-009] --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model (+4 lines)
+→ Bash: expmon launch --exp qmem --stage QR_read --parent 199517 --env MNT=512 --env PX=1003520 --env QCR=2 -p gpu-be -x 'homer-[005-009]' --mem 16G -t 11:30:00 scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model 2>&1 | tail -10
+  ↳ Submitted batch job 199780 (+7 lines)
+→ Bash: expmon note -j 199780 "intent: arm QR reads (cell 32 of 32, the last), gate 4: scripts/qmem/eval_qr.sbatch expQ/qmem/ft_qr_s42/model, env MNT=512 PX=1003520 QCR=2. One job, one node: 20-row smoke of the whole chain first (exit 5 if not judg…
+  ↳ Exit code 1 (+6 lines)
+→ Bash: expmon note -j 199780 "intent: arm QR reads, cell 32 of 32 (gate 4). eval_qr.sbatch on expQ/qmem/ft_qr_s42/model, MNT=512 PX=1003520 QCR=2: 20-row smoke, then QR docs/photos/text/mixed at question rate 2 (restatement stripped before the jud…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: squeue -j 199780 -o "%i %T %R %M" ; grep -nE "199516|199517|restarted|Gate 4|gate 4|QR" docs/question_compression.md | head -30; wc -l docs/question_compression.md
+  ↳ JOBID STATE NODELIST(REASON) TIME (+5 lines)
+→ Bash: sed -n 1,30p docs/question_compression.md; echo ......; sed -n 340,391p docs/question_compression.md
+  ↳ # The question as `<MEM>` slots — campaign qmem (+82 lines)
+Updating the deliverable's status lines and the gate-4 heading.
+→ Bash: python3 - <<'EOF' ⏎ p='docs/question_compression.md' ⏎ s=open(p).read() ⏎ old="""**Where it stands (2026-12-15 22:40) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed ⏎ 42, one seed each, provisional). One mor…
+  ↳ 9:**Where it stands (2026-12-16 11:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+11 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qmem/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: squeue -j 199780 -o "%i %T %R %M"; head -30 expQ/qmem/eval_qr_199780.out | cut -c1-200
+  ↳ JOBID STATE NODELIST(REASON) TIME (+32 lines)
+→ Bash: grep -iE "codereview|code review|review" campaign_qmem/ticks/2026-12-15_2032.log | head -10; grep -iE "codereview|code review" campaign_qmem/ticks/2026-12-15_2132.log | head -5; expmon gripe --open --search "code review" 2>&1 | head -10
+  ↳ → Bash: cat CODEREVIEW.md && echo ---- && cat VERIFY.md && echo ---- && cat ALERT && ls ticks (+12 lines)
+→ Bash: expmon gripe --open --search "73fcb685" 2>&1 | head -3; expmon gripe --show 73fcb685 2>&1 | head -12
+  ↳ == 0 open report(s) matching '73fcb685', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe --same 73fcb685 "pisco/qmem: wake 2026-12-15_2032 changed scripts/qmem/eval_qr.sbatch + restate_read.py (commit e77f031, added a fresh control read) and the tick logged '== codereview: none' (2032.log); the 2132 review then cov…
+  ↳ logged as a +1 of 73fcb685 (entry 7fddebc4) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon note --did "qmem wake 2026-12-16 11:32: arm QR data check 199516 PASS and finetune 199517 health PASS (1 epoch = 28,000 rows, 0 NaN, config 0 unexpected, last-10 .160 <= .480); reads job 199780 launched (cell 32 of 32)" --saw "held-o…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+The last approved round (the model writes the question back, then answers) is trained and healthy. Its answer-scoring job is now running and should take about 5 hours.
+
+**Done this wake**
+- **Data check (job 199516): passed.** All 28,000 training rows went through the training batch builder. The longest prompt is 697 tokens, under the 1,024 limit. Every target starts with the question written back.
+- **Finetune (job 199517): healthy on every check.**
+  - It trained for 1 epoch (28,000 rows) in 12 h, with no NaN (not-a-number) losses.
+  - The config check found no unexpected settings.
+  - The training loss over its last 10 logged points is .160, under the owner's .480 bar. That loss includes the easy copied-question tokens, so it is not compared with the earlier rate-2 run's .437.
+  - A copy of the model at step 100 (6,400 rows) was kept for a preview score.
+- **Scoring job (job 199780) launched.** This is cell 32 of 32, the last one the owner allowed. It runs 10 reads:
+  - the new model on documents, photos, text and mixed, with the question as slots at rate 2 (2 tokens per slot);
+  - the plain-question baseline model, read fresh on photos, text and mixed in the same job, so those sets can be paired per question;
+  - the new model with the question in plain text, on documents and text;
+  - the step-100 copy on documents.
+- **Results page** (`docs/question_compression.md`) and `STATE.md` are updated.
+
+**One thing to know:** the latest change to the scoring script (adding the fresh baseline read) never got the automatic code review. I read it myself before launching. The baseline's results go to the campaign's own folder, so no recorded result can be overwritten. I added a +1 to the existing tool complaint about skipped reviews.
+
+**Next:** I wake when job 199780 ends.
+- First check: does the model write the question back on at least 90% of document questions? If not, this round tests nothing.
+- Then the decision on documents, against the plain-question baseline:
+
+| Lower end of the 95% interval (documents) | What happens |
+|---|---|
+| Above −3 points, and no photo/text/mixed set below −3 | Pass on seed 42. I ask you about a second seed (needs more than 32 cells). |
+| Between −4 and −3, or a photo/text/mixed set below −3 | I ask you one question. |
+| Below −4 | The arm closes and the campaign closes. |
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199780 max 14h", "summary": "Arm QR (restate-then-answer, question rate 2, seed 42): data check 199516 PASS (28,000 rows, max prompt 697 ≤ 1,024, all labels restated); finetune 199517 health PASS on e…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5743 turns=41 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199780 max 14h", "summary": "Arm QR (restate-then-answer, question rate 2, seed 42): data check 199516 PASS (28,000 rows, max prompt 697 ≤ 1,024, all labels restated); finetune 199517 health PASS on every bar (437/437 steps = 28,000 rows = 1 epoch, 0 NaN, config 0 unexpected, last-10 loss .160 ≤ .480, held-out .179→.167, step-100 snapshot kept). Launched the gate-4 reads job 199780 (cell 32 of 32): 20-row smoke, QR on documents/photos/text/mixed at question rate 2 with the restatement stripped before the judge, fresh control reads on photos/text/mixed, QC=0 reads, step-100 preview, restate_read.py. Reviewed the unreviewed eval_qr.sbatch change myself (control writes under expQ/qmem, no recorded dir touched). Deliverable and STATE.md updated. Gate 4 is read when 199780 ends.", "launched": ["199780"], "verdicts": [{"jobid": "199516", "verdict": "closed", "note": "QR data check PASS: 28,000 rows, max prompt 697, label_bad 0"}, {"jobid": "199517", "verdict": "closed", "note": "QR finetune s42 health PASS: 1 epoch, 0 NaN, config 0 unexpected, last-10 .160 <= .480; gate 4 decides from reads 199780"}], "gripes": ["+1 on 73fcb685: wake 2026-12-15_2032 changed eval_qr.sbatch/restate_read.py but the tick logged 'codereview: none', so the last cell's launcher reached launch unreviewed"]}
+== final:
+{"next":"wake-when","wake_when":"job:199780 max 14h","summary":"Arm QR (restate-then-answer, question rate 2, seed 42): data check 199516 PASS (28,000 rows, max prompt 697 ≤ 1,024, all labels restated); finetune 199517 health PASS on every bar (437/437 steps = 28,000 rows = 1 epoch, 0 NaN, config 0 unexpected, last-10 loss .160 ≤ .480, held-out .179→.167, step-100 snapshot kept). Launched the gate-4 reads job 199780 (cell 32 of 32): 20-row smoke, QR on documents/photos/text/mixed at question rate 2 with the restatement stripped before the judge, fresh control reads on photos/text/mixed, QC=0 reads, step-100 preview, restate_read.py. Reviewed the unreviewed eval_qr.sbatch change myself (control writes under expQ/qmem, no recorded dir touched). Deliverable and STATE.md updated. Gate 4 is read when 199780 ends.","launched":["199780"],"verdicts":[{"jobid":"199516","verdict":"closed","note":"QR data check PASS: 28,000 rows, max prompt 697, label_bad 0"},{"jobid":"199517","verdict":"closed","note":"QR finetune s42 health PASS: 1 epoch, 0 NaN, config 0 unexpected, last-10 .160 <= .480; gate 4 decides from reads 199780"}],"gripes":["+1 on 73fcb685: wake 2026-12-15_2032 changed eval_qr.sbatch/restate_read.py but the tick logged 'codereview: none', so the last cell's launcher reached launch unreviewed"]}
+== rc=0 secs=362
+== verify: 7/16
+== news n40204f posted for pisco:qmem by its tick: QR data check — job 199516, closed: PASS. All 28,000 rows through the finetune's own collator (question as slots, rate 2): documents 20,000 rows, prompt median 579 / max 697 (limit 1,024), 0 over, 0 not restated; photos 8,000 rows, median 131 / max 253, 0 over, 0 not restated.
+== news nabb19d posted for pisco:qmem by its tick: QR finetune seed 42 — job 199517: 437/437 steps = 28,000 rows, COMPLETED 0:0, 0 NaN in 43 logged loss points, config check 6 differences 0 unexpected, compress_query true, query_compr_rate 2, first label 'Question: <q>\nAnswer: <label>', last-10 loss .160 ≤ .480, held-out .179/.182/.169/.167/.167, step-100 snapshot present.
+== codereview: none

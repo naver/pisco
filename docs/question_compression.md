@@ -6,9 +6,9 @@ Rewritten (never appended) whenever a gate decides. Law: `campaign_qmem/CAMPAIGN
 alone, the documents still compressed WITHOUT it — at no loss of judge accuracy against today's plain-text question,
 and at what question rate (tokens per slot)? Only the chat template and the answer instruction stay plain text.
 
-**Where it stands (2026-12-15 22:40) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed
-42, one seed each, provisional). One more round is approved: restate-then-answer (gate 4 below). It RESTARTED on the
-owner's yes (2026-12-15 22:28): the data check re-runs (CPU, ≈ 10 min), the finetune (≈ 12.5 h) is chained on it.** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
+**Where it stands (2026-12-16 11:45) — answer so far: NO at question compression rates 8 and 2 after one epoch (seed
+42, one seed each, provisional). The last approved round, restate-then-answer (gate 4 below), is TRAINED and healthy
+(1 epoch = 28,000 rows, 0 NaN, job 199517); its answer scores are being read now (job 199780, ≈ 4-5 h).** With the question at compression rate 2 (median 8 question slots on documents instead of 2), the
 finetune loses **4.1 pt on documents** (95% CI −6.4 to −2.1, n 1,500) against the plain-question control, under the
 no-loss bar (lower bound above −3). Beside it, not paired across the code update of 2026-12-11 (identity re-check, job
 199242, below): rate 2 − rate 8 +2.5 pt [+0.3, +4.8] on documents, and the photos / text / mixed rows. By the law (lower bound under −4) the
@@ -344,7 +344,13 @@ there within a quarter epoch, then stops improving. Photos and text lose about a
 the same model is intact on documents (−0.5). The rate knob alone does not
 reach "no loss" at one epoch.
 
-## Gate 4 — restate-then-answer at compression rate 2, seed 42 (RESTARTED 2026-12-15 22:40: data check job 199516, then finetune job 199517)
+## Gate 4 — restate-then-answer at compression rate 2, seed 42 (trained 2026-12-16, job 199517; reads running, job 199780)
+
+**Training health (job 199517, 2026-12-16).** Data check first (job 199516): all 28,000 rows pass through the
+finetune's own collator, longest prompt 697 decoder tokens (limit 1,024), every label restated. Finetune: 437 / 437
+steps = 28,000 rows = 1 epoch in 12:00 h, 0 NaN, config check 0 unexpected differences, last-10 training loss .160
+(bar ≤ .480; this loss includes the easy restated tokens, so it is never compared with rate 2's .437), held-out loss
+.179 → .167 over the epoch, step-100 snapshot kept for the preview.
 
 **Why (owner's choice, 2026-12-15).** Round 2 showed the slots still hold the question: the plain-question control,
 given the question rebuilt as text from the start model's rate-8 slots, lost only 0.5 pt [−1.1, +0.1] on documents
