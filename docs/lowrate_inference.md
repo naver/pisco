@@ -4,15 +4,17 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-**Status 2026-12-16 08:30 — the 40-page loss now reads at BOTH seeds; the reversal is settled.** More slots
-help on short and medium documents and **hurt on long ones**. At 4 tokens per slot (twice the slots), the models
-read 4-page house documents **+3.7 / +3.6 points** better than their own trained rate (seed 42 / seed 43),
-10-page documents **+3.4 / +2.2** better, and 40-page documents **−5.0 / −4.7 points WORSE** (n 1,407 questions
-per seed, both intervals entirely below zero, p < .001). Measured on the same 1,407 questions, the swing from 10
-pages to 40 pages is **−8.4 points** [−11.1, −5.7] at seed 42 and **−6.9** [−9.6, −4.2] at seed 43 — same sign,
-both far outside the ±2.5-point noise of that contrast. The two 40-page reads at 2 tokens per slot are still
-running (jobs 199776 / 199777). Sections 1–3 are the engineering checks; section 4 holds the accuracy tables,
-section 5 what is still missing, section 6 the reading for the owner.
+**Status 2026-12-16 12:30 — the rate ladder is COMPLETE at both seeds, and the answer is clear.** More slots
+help on short and medium documents and **hurt on long ones, more the more you add**. At 4 tokens per slot
+(twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than their own trained
+rate (seed 42 / seed 43), 10-page documents **+3.4 / +2.2** better, and 40-page documents **−5.0 / −4.7 points
+WORSE**. At 2 tokens per slot (four times the slots) the 40-page loss doubles: **−11.1 / −12.1 points**
+(n 1,407 questions per seed, every interval entirely below zero, p < .001). On the same 1,407 questions the
+swing from 10 pages to 40 pages is **−8.4 / −6.9 points** at 4 tokens per slot and **−10.5 / −12.2** at 2 —
+same sign at every seed and rate, all far outside the ±2.5-point noise of that contrast. **Every cell inside
+the budget the owner released is now finished**; the side arms (raw pages at equal tokens, retrieval, the
+missing control reads) wait on one owner question. Sections 1–3 are the engineering checks; section 4 holds the
+accuracy tables, section 5 what is still missing, section 6 the reading for the owner.
 
 
 ---
@@ -103,8 +105,8 @@ capped at 512 tokens.
 | 2 | 479 | 4 787 | 43 | 10-page documents | 10 | 1 407 | .524 | .523 | +0.1 [−2.1, +2.1] | 118 / 117, p = 1.0 | .672 | −14.9 | 2.90 (×1.28) | ×3.9871 ✓ | no effect |
 | 4 | 240 | 9 583 | 43 | **40-page documents** | 40 | 1 407 | **.397** | .444 | **−4.7 [−6.8, −2.6]** | 79 / 145, p < .001 | .659 | −26.2 | 6.30 (×1.04) | ×1.9954 ✓ | **LOSS** |
 | 4 | 240 | 9 583 | 42 | **40-page documents** | 40 | 1 407 | **.370** | .419 | **−5.0 [−7.1, −2.9]** | 81 / 151, p < .001 | .659 | −28.9 | 6.81 (×1.12) | ×1.9954 ✓ | **LOSS** |
-| 2 | 479 | ≈ 19 140 | 42 | 40-page documents | 40 | 1 407 | running (job 199776) | .419 | — | — | .659 | — | — | — | — |
-| 2 | 479 | ≈ 19 140 | 43 | 40-page documents | 40 | 1 407 | running (job 199777) | .444 | — | — | .659 | — | — | — | — |
+| 2 | 479 | 19 148 | 42 | **40-page documents** | 40 | 1 407 | **.309** | .419 | **−11.1 [−13.3, −8.9]** | 65 / 221, p < .001 | .659 | −35.0 | 8.10 (×1.33) | ×3.9871 ✓ | **LOSS** |
+| 2 | 479 | 19 148 | 43 | **40-page documents** | 40 | 1 407 | **.323** | .444 | **−12.1 [−14.3, −9.8]** | 61 / 231, p < .001 | .659 | −33.5 | 7.70 (×1.27) | ×3.9871 ✓ | **LOSS** |
 
 Health of every finished row: all 1 500 / 1 407 rows judged, `judge_unparseable` 0, **zero** prompts over the
 decoder limit, longest prompt 1 060 of 2 048 (house, rate 4), 2 023 of 3 072 (house, rate 2), 2 786 of 3 328
@@ -117,6 +119,14 @@ exit 0): **3.27 %** at rate 4 against **2.91 %** at the trained rate — 0.4 poi
 5 % bar, nowhere near enough to make a 5-point accuracy loss. Every other health bar of that row passes too:
 slots ×1.99536 against the bar 2.00 ± .02, 1 407 / 1 407 rows judged on both sides, `judge_unparseable` 0,
 zero prompts over the limit (longest 10 196 of 11 264).
+The two **40-page reads at 2 tokens per slot** (jobs 199776 / 199777, both COMPLETED exit 0 on the first
+attempt, 4 h 04 m and 3 h 56 m) pass every bar that can be read from the files and the logs: slots ×3.98709
+against the bar 3.99 ± .02 (26 941 595 slots against the trained rate's 6 757 206, 19 148 per question),
+1 407 / 1 407 rows judged on both, `judge_unparseable` 0, **zero** prompts over the decoder limit (longest
+19 962 of the 21 504 allowed), one attempt each. Their share of answers at the 512-token cap (job 199781, CPU,
+exit 0) is **3.41 %** (seed 42) and **2.49 %** (seed 43), against **2.91 %** and **2.49 %** for the
+trained-rate twins of the same set — all four under the law's 5 % bar and at most 0.5 points apart, so the
+11- to 12-point accuracy loss is not an artefact of truncated answers.
 
 **Which of the two low rates is better** (read on the SAME model and the SAME questions, so this is a real test,
 not a subtraction of two differences):
@@ -127,10 +137,15 @@ not a subtraction of two differences):
 | house documents (4 pages) | 43 | 1 500 | **+2.1 [+0.4, +3.8]** | 99 / 67, p = .016 | rate 2 slightly ahead |
 | 10-page documents | 42 | 1 407 | **−4.1 [−6.0, −2.1]** | 63 / 120, p < .001 | rate 4 clearly ahead |
 | 10-page documents | 43 | 1 407 | **−2.1 [−3.9, −0.4]** | 74 / 104, p = .029 | rate 4 ahead |
+| 40-page documents | 42 | 1 407 | **−6.1 [−7.9, −4.3]** | 46 / 132, p < .001 | rate 4 clearly ahead |
+| 40-page documents | 43 | 1 407 | **−7.4 [−9.4, −5.5]** | 50 / 154, p < .001 | rate 4 clearly ahead |
 
-On long documents four times the slots is **worse** than twice the slots, at both seeds. On short documents the
+On long documents four times the slots is **worse** than twice the slots, at both seeds and both lengths, and
+the penalty grows with the document: −2 to −4 points at 10 pages, −6 to −7 points at 40. On short documents the
 two seeds disagree in sign, so there is no consistent difference there. **Twice the slots (4 tokens per slot) is
-the better of the two low rates.**
+the better of the two low rates.** At 40 pages the whole ladder runs one way — trained rate .419 / .444, twice
+the slots .370 / .397, four times the slots .309 / .323 — so on long documents accuracy falls monotonically as
+slots are added.
 
 **Where the short-document gain comes from** (4-page house documents, rate 4 vs the trained rate, paired,
 500 questions per source, both seeds):
@@ -151,18 +166,19 @@ clears, one does not.
 |---|---|---|---|---|---|
 | 4, seed 42 | +3.7 [+1.7, +5.5] | +3.4 [+1.5, +5.5] | **−5.0 [−7.1, −2.9]** | **−8.4 [−11.1, −5.7]**, n 1 407, sign p 3.1e−09 | the benefit of extra slots reverses as the document grows |
 | 4, seed 43 | +3.6 [+1.9, +5.5] | +2.2 [+0.3, +4.1] | **−4.7 [−6.8, −2.6]** | **−6.9 [−9.6, −4.2]**, n 1 407, sign p 4.7e−07 | same sign, same size — the reversal replicates |
-| 2, seed 42 | +3.3 [+1.4, +5.3] | −0.6 [−2.6, +1.4] | running (job 199776) | pending | pending |
-| 2, seed 43 | +5.7 [+3.7, +7.8] | +0.1 [−2.1, +2.1] | running (job 199777) | pending | pending |
+| 2, seed 42 | +3.3 [+1.4, +5.3] | −0.6 [−2.6, +1.4] | **−11.1 [−13.3, −8.9]** | **−10.5 [−13.2, −7.6]**, n 1 407, sign p 7.5e−13 | four times the slots: the reversal is bigger still |
+| 2, seed 43 | +5.7 [+3.7, +7.8] | +0.1 [−2.1, +2.1] | **−12.1 [−14.3, −9.8]** | **−12.2 [−15.1, −9.2]**, n 1 407, sign p 7.2e−16 | same sign, same size — it replicates |
 
 Only the **last column** is a length test. The first three columns are three separate question sets, so the
 house-document figure can never be differenced against the others; the 10-page and 40-page sets share the same
 1 407 questions, and only those two are compared, with `scripts/longdoc/length_effect.py --strip_bucket`.
 
-**Both control checks this contrast must pass were re-run at BOTH seeds and passed.** Campaign longdoc's
-recorded dilution effect comes back at **+2.84 pt** (seed 42) against a recorded +2.843 and at **+3.34 pt**
-(seed 43) against a recorded +3.340 — bar ±0.1 pt, n 1 407 each — and a file paired against itself gives
-exactly **+0.0000**, n 1 407. The uncompressed decoder beats the trained-rate control by **+21.5 pt**
-[+18.6, +24.6] on the 40-page set, far past the ≥ +10 pt the law requires before any pairing on that set counts.
+**Both control checks this contrast must pass were re-run for every row above, at BOTH seeds, and passed.**
+Campaign longdoc's recorded dilution effect comes back at **+2.84 pt** (seed 42) against a recorded +2.843 and
+at **+3.34 pt** (seed 43) against a recorded +3.340 — bar ±0.1 pt, n 1 407 each — and a file paired against
+itself gives exactly **+0.0000**, n 1 407, at both seeds and both rates. The uncompressed decoder beats the
+trained-rate control by **+21.5 pt** [+18.6, +24.6] on the 40-page set, far past the ≥ +10 pt the law requires
+before any pairing on that set counts.
 
 ### 4.3 Same number of slots, different document length (no new cell; read off the files above)
 
@@ -183,23 +199,27 @@ of these models belongs to arm C, which has not run.
 
 **Against the "good enough" bar.** The owner's bar is within 2 points of the uncompressed decoder on the same
 questions. Nothing here comes close, and at 40 pages more slots move the wrong way: the gap to the uncompressed
-decoder (.659 on those 1 407 questions) is −24.0 pt (seed 42) / −21.5 pt (seed 43) at the trained rate and
-widens to **−28.9 / −26.2 pt** at twice the slots. On shorter documents extra slots close about a quarter of
-the gap (house documents −17.4 → −13.7 pt; 10 pages −16.7 → −13.3 pt) and still leave 12–14 points.
+decoder (.659 on those 1 407 questions) is −24.0 pt (seed 42) / −21.5 pt (seed 43) at the trained rate, widens
+to **−28.9 / −26.2 pt** at twice the slots and to **−35.0 / −33.5 pt** at four times the slots. On shorter
+documents extra slots close about a quarter of the gap (house documents −17.4 → −13.7 pt; 10 pages
+−16.7 → −13.3 pt) and still leave 12–14 points.
 
 ## 5. What is still missing before the question is fully answered
 
-1. **40 pages at 2 tokens per slot, both seeds** (jobs 199776 / 199777, running since 2026-12-16 07:30).
-   They complete the rate ladder at the long end. Everything at 4 tokens per slot is now read at both seeds.
-2. The side arms the owner asked to prepare — raw pages shrunk to the same token count, retrieval of the top
-   pages, the missing control reads, slot-content recall by rate, 20 pages, position step 4, text at rate 4.
-   They were priced at about 20 GPU-hours and sit past the 25 the owner released, so **one question reaches the
-   owner before the first of them**. That question now has to carry a second number: preemption on the
-   best-effort queue restarts a 40-page set from scratch, so the campaign has consumed **28.9 GPU-hours** of
-   wall time (measured over every attempt, `sacct --duplicates`) against a 22.6-hour projection for the same
-   cells — the seed-42 40-page cell alone took **12.1 hours** across six attempts for work priced at 3.9. With
-   the two running cells it is on course for 38–42 hours before any side arm starts, against a 52-hour ceiling.
-   The side arms no longer fit as planned; a cheaper subset must be offered.
+1. **Nothing in the rate ladder.** All twelve full-set reads planned inside the budget the owner released are
+   finished: three document lengths × two low rates × two seeds, each paired against the same model read at its
+   trained rate, and every health bar on every row is read and passes (job 199781 closed the last one).
+2. **The side arms the owner asked to prepare have not started** — raw pages shrunk to the same token count,
+   retrieval of the top pages, the missing control reads, slot-content recall by rate, 20 pages, position
+   step 4, text at rate 4. They were priced at about 20 GPU-hours and sit past the 25 the owner released, so
+   **one question reaches the owner before the first of them** (`campaign_lowrate/BLOCKED.md`). That question
+   carries a second number: preemption on the best-effort queue restarts a 40-page set from scratch, so the
+   campaign has consumed **35.7 GPU-hours** of wall time (measured over every attempt, `sacct --duplicates`)
+   against a 22.6-hour projection for the same cells — the seed-42 40-page read at twice the slots alone took
+   **12.1 hours** across six attempts for work priced at 3.9. That leaves **≈ 16 hours** under the 52-hour
+   ceiling, so the side arms cannot all run and a cheaper subset is recommended.
+3. **What no cell here can settle.** Whether a chain *trained* at 4 tokens per slot would hold up on long
+   documents. This campaign changes the rate only at inference; training is out of its scope by law.
 
 **Known limitation, named in advance:** only the rate of the **image** slots can be changed at inference
 (`eval_mm_4b.sh`'s `--image_compr_rate`). A text slot rate would need a change inside the evaluation or model
@@ -208,21 +228,28 @@ separately.
 
 ## 6. What this means, in plain words
 
-The owner fixed three readings in advance. The numbers now point, at **both seeds**, at the **second** one:
+The owner fixed three readings in advance. The numbers now point, at **both seeds and both low rates**, at the
+**second** one:
 
 > *a gain at 10 pages but a loss at 40 → the decoder must first be trained to read many slots.*
 
-Giving a decoder trained at 8 tokens per slot twice as many slots, for free, at inference, makes it better on
-pages it can still hold in its head (4 pages: +3.7 / +3.6 points; 10 pages: +3.4 / +2.2) and worse once the
-prompt grows to roughly 9 600 slots (40 pages: −5.0 / −4.7). The two seeds agree in sign and in size at every
-length, and the within-set length test — the same 1 407 questions read at 10 and at 40 pages — gives −8.4 and
-−6.9 points. That is the signature of a decoder that was never trained to read that many slots, not of slots
-that carry nothing: the same manoeuvre helps when there are fewer of them, and at an equal slot budget ten
-pages read finely beat forty pages read coarsely (section 4.3). A chain **trained** at a lower rate is
-therefore still an open question, and the honest version of it is "train the decoder to read many slots", not
-"read more slots at inference".
+Giving a decoder trained at 8 tokens per slot more slots, for free, at inference, makes it better on pages it
+can still hold in its head (4 pages: +3.7 / +3.6 points; 10 pages: +3.4 / +2.2 at twice the slots) and worse
+once the prompt grows past roughly 9 600 slots (40 pages: −5.0 / −4.7 at twice the slots, −11.1 / −12.1 at four
+times). **The more slots are added at 40 pages, the worse it gets** — .419 / .444 at the trained rate, .370 /
+.397 at twice the slots, .309 / .323 at four times — and the within-set length test (the same 1 407 questions
+read at 10 and at 40 pages) is negative in all four readings: −8.4 / −6.9 points at twice the slots, −10.5 /
+−12.2 at four times.
 
-Two cautions before this is treated as settled. The rate ladder is not finished: four times the slots on
-40-page documents is still running at both seeds. And none of these reads comes near the owner's "good enough"
-bar of within 2 points of the uncompressed decoder — the best of them is 12.7 points below it, and the 40-page
-read is 28.9 points below it at seed 42 and 26.2 at seed 43.
+That is the signature of a decoder that was never trained to read that many slots, not of slots that carry
+nothing: the same manoeuvre helps when there are fewer of them, and at an equal slot budget ten pages read
+finely beat forty pages read coarsely by about 8 points (section 4.3). A chain **trained** at a lower rate is
+therefore still an open question, and the honest version of it is "train the decoder to read many slots", not
+"read more slots at inference". One measurement would sharpen that question for about one GPU-hour: whether the
+extra slots actually hold more of the page (arm M, page-transcription recall at each rate). If recall is flat,
+more slots is not the lever at all, trained or not; if recall rises while answers do not, the decoder is the
+bottleneck and training is the open route.
+
+**The caution that has not moved.** None of these reads comes near the owner's "good enough" bar of within
+2 points of the uncompressed decoder. The best of them is 12.7 points below it, and at 40 pages the reads are
+28.9 / 26.2 points below it at twice the slots and 35.0 / 33.5 below it at four times.

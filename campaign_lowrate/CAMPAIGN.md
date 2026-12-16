@@ -89,6 +89,15 @@ the repeat to be "adopted". Decide arms as soon as their cells complete — do n
   / +3.3 (s43) from `expQ/longdoc/length/U_D_pages_s4{2,3}_judge.json` within ±0.1 pt, and exactly 0 for a file paired
   with itself (the check campaign longread ran as job 195792). House documents (4 pages) are a different question set,
   so the 4 → 10 → 40 shape is read as three Δ with their CIs, never as a paired difference.
+- **G1b (REPORTED, never a gate; added 2026-12-16 after the verifier flagged it as a comparison the Arms table
+  did not list).** Rate R vs rate R' of the SAME model on the SAME set, paired per `query_id` by
+  `scripts/paired_judge.py` — the only difference is the one knob this campaign varies, so it is admissible,
+  but it decides no arm and no gate: it is reported next to G1 to say which low rate is better. n 1,407 (long
+  sets) / 1,500 (house). Its control is the same one G1 uses: a file paired with itself gives exactly +0.000
+  (run at both seeds), and the law's recorded re-read spread (0.0 pt at 40 pages and house, +0.9 pt at 10
+  pages) bounds what counts. Never computed by subtracting two Δ-against-the-trained-rate numbers — that
+  subtraction has no interval and no McNemar (known_issues row, 2026-12-16). Measured values are recorded as
+  probes on the rate-2 cells (199325 / 199563 / 199776 / 199777) so the grid backs them.
 - A NEW metric (one the wake designs itself) closes nothing until its row here states its n (cells or pairs) and
   a known-positive control it recovers (variety shipped a null built from one seed pair). Next to any threshold count, report the paired per-item test —
   navmem's count showed nothing where a paired sign test found the one real effect (98 closer / 59 farther, p=0.002; control p=0.22).
