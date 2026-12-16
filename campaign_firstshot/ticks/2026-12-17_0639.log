@@ -1,0 +1,80 @@
+== campaign firstshot wake 2026-12-17_0639  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797457141 live=200476:RUNNING,200477:PENDING running=1 pending=1 problems=0 problems_other=0 new=0 gpuh24=9.1 idle_h=0.0 min_util=53 alert=1 unpushed=0 cron=13 daemon=1 disk_gb=3853 sig=9783c4ef same=8 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200_max_5h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 (exists)   (NEXT was: wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/checkpoint-200 max 5h)
+== session bf5d0c4f-09f0-4c3b-b6c5-d21f3d9929c2  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-17_0639   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+129 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo ---- ; sed -n '1,200p' CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,172p' CAMPAIGN.md
+  ↳ ## Budget and caps (+82 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+202 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/firstshot/ft_Tfull_s42/ 2>/dev/null | head -30; echo "=== existing step100 copy? ==="; ls -la expQ/firstshot/ft_Tfull_s42_step100/ 2>/dev/null; echo "=== trainer_state of ckpt-200 ==="; l…
+  ↳ total 11 (+25 lines)
+→ Bash: du -sh expQ/firstshot/ft_Tfull_s42/checkpoint-100 && ls -la expQ/firstshot/ft_Tfull_s42/checkpoint-100/ && echo "=== logs ===" && ls -la expQ/200476/ 2>/dev/null | head -20
+  ↳ 4.1G	expQ/firstshot/ft_Tfull_s42/checkpoint-100 (+16 lines)
+→ Bash: mkdir -p expQ/firstshot/ft_Tfull_s42_step100/checkpoint-100 && time rsync -a --exclude optimizer.pt --exclude scheduler.pt --exclude training_args.bin expQ/firstshot/ft_Tfull_s42/checkpoint-100/ expQ/firstshot/ft_Tfull_s42_step100/checkpoin…
+  ↳ rsync -a --exclude optimizer.pt --exclude scheduler.pt --exclude     8.60s user 3.94s system 20% cpu 1:01.52 total (+19 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/ft_Tfull_s42/checkpoint-200/trainer_state.json')) ⏎ print('global_step',d['global_step'],'epoch',round(d.get('epoch',0),4)) ⏎ h=[e for e in d['log_history'] if 'loss' in e] ⏎ pri…
+  ↳ global_step 200 epoch 0.4008 (+23 lines)
+→ Bash: ls expQ/firstshot/ft_fs_199247.out 2>/dev/null || ls expQ/firstshot/ | head -30
+  ↳ expQ/firstshot/ft_fs_199247.out
+→ Bash: tr '\r' '\n' < expQ/firstshot/ft_fs_199247.out | grep -o "{'loss'[^}]*}" | head -20 | nl
+  ↳ 1	{'loss': '0.5542', 'grad_norm': '0.4434', 'learning_rate': '8.182e-06', 'epoch': '0.02291'} (+19 lines)
+→ Bash: ls -la scripts/firstshot/ && echo "=== ft_T modes ===" && grep -n "frozen\|MODE\|freeze_compressor" scripts/firstshot/ft_T.sbatch | head -30
+  ↳ total 83 (+40 lines)
+→ Bash: ls -d expQ/firstshot/init_T_s4* 2>/dev/null && ls expQ/firstshot/init_T_s42/ 2>/dev/null | head; echo "=== handoff list ==="; expmon handoff list 2>&1 | tail -20
+  ↳ expQ/firstshot/init_T_s42 (+30 lines)
+→ Bash: expmon handoff --help 2>&1 | head -30
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+27 lines)
+→ Bash: expmon handoff news pisco 2>&1 | head -40
+  ↳ n7040b0  qcomp        6d ago: qcomp: arm Q (query-dependent finetune, 28,000 rows, seeds 42/43) reads done at the 512 cap: same model with vs without the question, documents +15.1 / +7.9 pt, text +6.3 (+39 lines)
+→ Bash: expmon handoff news pisco 2>&1 | grep -c . ; echo "--- firstshot entries, newest ---"; expmon handoff news pisco 2>&1 | grep "firstshot" | tail -6 | cut -c1-260
+  ↳ 61 (+7 lines)
+→ Bash: ls -la expQ/firstshot/*200476* 2>/dev/null; ls -la expQ/firstshot/ | grep -i "T" | head
+  ↳ -rw-r--r-- 1 hdejean hdejean 235094 Dec 17 06:43 expQ/firstshot/ft_T_200476.out (+10 lines)
+→ Bash: f=expQ/firstshot/ft_T_200476.out; echo "nan: $(grep -ic 'nan' $f)"; echo "oom: $(grep -ic 'out of memory\|CUDA error' $f)"; echo "error: $(grep -ic 'Traceback\|Error:' $f)"; echo "=== last progress line ==="; tr '\r' '\n' < $f | grep -o "[0…
+  ↳ nan: 0 (+6 lines)
+→ Bash: expmon probe 200476 --step 12800 loss=0.3913 last10_loss=0.3911 ref_armA_last10_same_rows=0.4095 eval_loss=0.5473 eval_rougeL=0.7168 grad_norm=0.1992 s_per_step=86 nan=0 2>&1 | tail -3
+  ↳ probe recorded: 200476 @12800 (loss=0.3913 last10_loss=0.3911 ref_armA_last10_same_rows=0.4095 eval_loss=0.5473 eval_rougeL=0.7168 grad_norm=0.1992 s_per_step=86 nan=0)   (-> /beegfs/scratch/user/hdej
+→ Bash: expmon note -j 200476 "mid-run check at 12,800 of 31,936 rows (step 200 of 499 = 0.40 epoch, 06:30): loss .5857 -> .3913, last-10 mean .3911 against arm A seed 42's .4095 over the same rows seen (different row streams and a different LR sch…
+  ↳ expmon note: 121 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: timeout 120 expmon curves 200476 2>&1 | tail -25
+  ↳ expmon curves: EXP_CURVES_CMD not set in /beegfs/scratch/user/hdejean/pisco/.expmon.conf — author a series extractor (prints JSON {run: {metric: [[step,val],...]}}; the 'expmon' skill does this).
+→ Bash: expmon gripe --open --search curves extractor 2>&1 | head -20; echo "---"; expmon gripe --open --search EXP_CURVES_CMD 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'curves extractor', every machine, newest first == (+12 lines)
+→ Bash: expmon gripe --same c83e537c "firstshot wake 12, 2026-12-17: hit again on a RUNNING finetune (job 200476). The mid-run gate in the law is a loss-curve comparison, so the wake had to read checkpoint-200/trainer_state.json with python3 and av…
+  ↳ logged as a +1 of c83e537c (entry 1a94f8fb) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'wake-when job:200477 max 14h\nfull\n' > NEXT && cat NEXT && echo "--- state dir ---" && ls
+  ↳ wake-when job:200477 max 14h (+14 lines)
+Done. Wake 12 was a bookkeeping wake: nothing launched, nothing decided, 0 GPU-h spent by the wake.
+
+**What happened**
+
+- **Saved the step-100 checkpoint** of the running arm-T finetune (job 200476) before the Trainer deletes it at step 300 (~08:55). Model files only (no optimizer) → `expQ/firstshot/ft_Tfull_s42_step100/checkpoint-100/`, 3.1 GB, disk 3.8 T free.
+- **Mid-run health gate: PASS.** At step 200 of 499 (12,800 of 31,936 rows = 0.40 epoch) training loss went .5857 → .3913; mean of the last 10 logged points .3911 against the reference finetune's .4095 over the same rows seen — health only, not a comparison (different row stream, different learning-rate schedule). 0 NaN in 20 loss points, gradient norm .20 with two ordinary spikes, held-out eval ran twice (loss .546 / .547, Rouge-L .728 / .717), 0 out-of-memory, 0 traceback. The law's collapse rule is not met, so it keeps running.
+- **It fits its wall:** 85.9 s/iteration measured → the one epoch ends ≈ 13:35, four hours inside the 16-hour limit. Its two text reads (job 200477, MRQA at 4 passages then HotpotQA at 10) are queued behind it and end ≈ 16:00.
+- Probe + ledger note recorded; STATE.md rewritten; one +1 filed on the open gripe that `expmon curves` has no extractor wired in this project (the mid-run curve had to be averaged by hand).
+
+**Still true, unchanged:** part 1 of the owner's question is answered "no" — the new stage 2 rebuilds eval gold pages +5.2 pt better (page word recall, n 360) but answers house documents no better (−0.9 / 0.0 pt, n 1,500 paired, both seeds).
+
+**Next, automatic:** the campaign wakes when job 200477 leaves the queue (`wake-when job:200477 max 14h`, `full`). That read decides whether the remaining three arm-T finetunes (≈ 41 GPU-h) run at all: they do only if the text-row effect is above 0 with its interval above 0 on MRQA or HotpotQA.
+
+**Your action: nothing.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:200477 max 14h", "summary": "Bookkeeping wake, nothing launched (0 of 3 submissions, 0 GPU-h spent by the wake), nothing decided, nothing needs the owner. Woken by the condition I set (checkpoint-200 …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.0651 turns=27 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:200477 max 14h", "summary": "Bookkeeping wake, nothing launched (0 of 3 submissions, 0 GPU-h spent by the wake), nothing decided, nothing needs the owner. Woken by the condition I set (checkpoint-200 of the arm-T finetune exists). Two acts: (1) copied the step-100 model files of T-full seed 42 out of the rotation path (save_total_limit 2 deletes checkpoint-100 at step 300, ~08:55) to expQ/firstshot/ft_Tfull_s42_step100/checkpoint-100 (3.1 GB, no optimizer); (2) ran the law's mid-run gate on job 200476 — at 12,800 of 31,936 rows (step 200 of 499 = 0.40 epoch) loss .5857 -> .3913, last-10 mean .3911 vs arm A seed 42's .4095 over the same rows (health, not a comparison: different row stream and LR schedule), 0 NaN in 20 points, grad norm .20, held-out eval loss .5464/.5473 Rouge-L .7276/.7168, 0 OOM, 0 traceback -> PASS, keeps running; 85.9 s/it so the epoch ends ~13:35, 4 h inside the 16 h wall. Probe @12800 and one ledger note recorded, STATE.md rewritten, +1 filed on the open gripe c83e537c (EXP_CURVES_CMD unwired…", "launched": [], "verdicts": [], "gripes": ["+1 of c83e537c (gap): expmon curves still unusable here — EXP_CURVES_CMD unset in the shared .expmon.conf a campaign wake may not edit, so the law's mid-run loss-curve gate was read by hand from checkpoint-200/trainer_state.json; suggestion: a built-in HF-Trainer fallback extractor (log_history / the {'loss': ...} lines in the job .out)"]}
+== final:
+{"next":"wake-when","wake_when":"job:200477 max 14h","summary":"Bookkeeping wake, nothing launched (0 of 3 submissions, 0 GPU-h spent by the wake), nothing decided, nothing needs the owner. Woken by the condition I set (checkpoint-200 of the arm-T finetune exists). Two acts: (1) copied the step-100 model files of T-full seed 42 out of the rotation path (save_total_limit 2 deletes checkpoint-100 at step 300, ~08:55) to expQ/firstshot/ft_Tfull_s42_step100/checkpoint-100 (3.1 GB, no optimizer); (2) ran the law's mid-run gate on job 200476 — at 12,800 of 31,936 rows (step 200 of 499 = 0.40 epoch) loss .5857 -> .3913, last-10 mean .3911 vs arm A seed 42's .4095 over the same rows (health, not a comparison: different row stream and LR schedule), 0 NaN in 20 points, grad norm .20, held-out eval loss .5464/.5473 Rouge-L .7276/.7168, 0 OOM, 0 traceback -> PASS, keeps running; 85.9 s/it so the epoch ends ~13:35, 4 h inside the 16 h wall. Probe @12800 and one ledger note recorded, STATE.md rewritten, +1 filed on the open gripe c83e537c (EXP_CURVES_CMD unwired, so the mid-run curve had to be read by hand from trainer_state.json). Its two text reads (job 200477, MRQA TOPK 4 then HotpotQA TOPK 10, cap 512) are queued afterok and end ~16:00; they decide whether the other three arm-T finetunes (~41 GPU-h) run at all.","launched":[],"verdicts":[],"gripes":["+1 of c83e537c (gap): expmon curves still unusable here — EXP_CURVES_CMD unset in the shared .expmon.conf a campaign wake may not edit, so the law's mid-run loss-curve gate was read by hand from checkpoint-200/trainer_state.json; suggestion: a built-in HF-Trainer fallback extractor (log_history / the {'loss': ...} lines in the job .out)"]}
+== rc=0 secs=419
+== verify: 11/15
+== news n51a9c9 posted for pisco:firstshot by its tick: Arm T step 1 is plumbed and clean (plumbing only — it decides nothing): smoke 200475 PASS — 20 steps = 1,280 rows, 7 config differences / 0 unexpected, loss .5418 → .5233, 0 NaN, no OOM at 1,024-token text chunks, 0.57 GPU-h.
+== codereview: none
