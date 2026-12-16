@@ -1,0 +1,86 @@
+== verifier 2026-12-16_2018  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/VERIFY_INPUT.md
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 21:30 -> trying claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== session aab3d427-1d8d-4020-806b-763bed8ff69e  model claude-opus-5  tools 29
+I'll start by reading the verifier input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign lowrate (+265 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/VERIFY_INPUT.md
+  ↳ 266	- **Still far from "good enough".** Against the uncompressed decoder at FULL resolution (.659 on the same 1,407 (+129 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/VERIFY_INPUT.md
+  ↳ 395	  ef3c2b35, `judge_mm_docqa.py` 02bc8748, `model.py` 2a1cc007, `mm_collator.py` 5a8bb256; `paired_judge.py` (+99 lines)
+Now let me verify specific numbers against the files they cite. Starting with several independent checks.
+→ Glob: {"pattern": "expQ/lowrate/length/*"}
+→ Glob: {"pattern": "expQ/base_qwen35_4b/eval/*minpx65536*"}
+→ Grep: {"pattern": "0\\.659|\\+24\\.0|\\+17\\.4|\\+16\\.7", "path": "/beegfs/scratch/user/hdejean/pisco/docs/longread.md", "output_mode": "content", "-n": true}
+  ↳ No matches found
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/longread.md
+  ↳ 18	 (+59 lines)
+→ Grep: {"pattern": "0\\.028|0\\.033|arm.?U|self|control", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/length", "output_mode": "files_with_matches", "-i": true, "head_limit": 40}
+  ↳ No files found
+→ Grep: {"pattern": ".", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate", "output_mode": "files_with_matches", "head_limit": 60}
+  ↳ Found 36 files (+36 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/length/r2_s42_Dlen.json
+  ↳ 1	{ (+37 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/length_s43_r4_lenrate.json
+  ↳ 1	{ (+37 lines)
+→ Grep: {"pattern": "\"image_min_pixels\"|\"max_new_tokens\"|\"topk_docs\"|\"judge_accuracy\"|\"n_rows\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_150…
+  ↳ 14:  "topk_docs": 1000, (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json
+  ↳ 1	{ (+44 lines)
+→ Glob: {"pattern": "expQ/base_qwen35_4b/eval/*px125952*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "campaign_lowrate/ticks/2026-12-16*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "mm_docqa_base[a-z0-9_]*mm_docqa_1500_1m", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate", "output_mode": "content", "-o": true, "head_limit": 20}
+  ↳ campaign_lowrate/known_issues.md:49:mm_docqa_base_px251904_mm_docqa_1500_1m (+7 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval/mm_docqa_base_px251904_mm_docqa_1500_1m.json
+  ↳ 1	{ (+39 lines)
+→ Grep: {"pattern": "^  \"judge\":|^  \"n\":|^  \"image_min_pixels\":|^  \"image_max_pixels\":|^  \"judge_unparseable\":|^  \"topk_docs\":|max_new_tokens", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px1…
+  ↳ 11:  "n": 1407, (+5 lines)
+→ Grep: {"pattern": "time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "content", "head_limit": 5}
+  ↳ 33:  "time_decode_mean_s": 2.649089246750005, (+1 lines)
+→ Grep: {"pattern": "time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/eval/mm_docqa_pisco_r2_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "content", "head_limit": 5}
+  ↳ 33:  "time_decode_mean_s": 3.3942870195803128, (+1 lines)
+→ Grep: {"pattern": "6\\.81|8\\.10|6\\.09|7\\.70|model time|s/q", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ campaign_lowrate/CAMPAIGN.md:279:  caps (`CAMP_MAX_CELLS=30`, submit 3), login, binary and wake quota. It writes `scripts/qmem/**`, `expQ/qmem/**`, (+20 lines)
+→ Grep: {"pattern": "time_compress_mean_s|time_decode_mean_s", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/eval/mm_docqa_pisco_r2_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "content", "head_limit"…
+  ↳ 32:  "time_compress_mean_s": 4.704671883698607, (+1 lines)
+→ Grep: {"pattern": "time_compress_mean_s|time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "conten…
+  ↳ 32:  "time_compress_mean_s": 3.931548631460002, (+2 lines)
+→ Grep: {"pattern": "time_compress_mean_s|time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s43/eval/mm_docqa_pisco_r2_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "content"…
+  ↳ 32:  "time_compress_mean_s": 4.734583688995853, (+2 lines)
+→ Grep: {"pattern": "\"recall|\"n_pages|\"mems|\"page_word_recall|overall", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/recall/m_r4.json", "output_mode": "content", "head_limit": 15}
+  ↳ 24:   "mems": 193, (+16 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/recall/m_r4.json
+  ↳ 1	{ (+21 lines)
+→ Grep: {"pattern": "0\\.739|0\\.73[0-9]{2,}|summary|mean_recall|\"overall\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/recall/m_r4.json", "output_mode": "content", "-n": true, "head_limit": 10}
+  ↳ 2742:[Omitted long matching line] (+1 lines)
+→ Grep: {"pattern": "\"gold_page\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/recall/m_r4.json", "output_mode": "count"}
+  ↳ expQ/lowrate/recall/m_r4.json:360 (+2 lines)
+→ Grep: {"pattern": "recall|r4|r2|360", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate/ticks/2026-12-16_1718.log", "output_mode": "content", "-n": true, "head_limit": 25}
+  ↳ 16:  ↳ sources, window to 2027-01-15, 140 GPU-h, trainings on `-p gpu` (1 A100 each, ≤ 2 in flight) and evals/recall on (+160 lines) (+26 lines)
+→ Grep: {"pattern": "0\\.0284|0\\.0334|U_D_pages|self-pair|selfpair", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate/ticks", "output_mode": "content", "-n": true, "head_limit": 25}
+  ↳ campaign_lowrate/ticks/2026-12-16_1218.log:45:→ Bash: python3 -c " ⏎ import json ⏎ for s in (42,43): ⏎     d=json.load(open(f'expQ/longdoc/length/U_D_pages_s{s}_judge.json')) ⏎     print(s, {k:v for k (+26 lines)
+→ Grep: {"pattern": "200117|200118|200120|PX=125952|PX=251904|MINPX", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate/ticks/2026-12-16_2018.log", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ 22:  ↳ 10:=== eval_rate set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p10  (RATE= LIMIT= TOPK=1000 CML=1024 DML= PX=125952 MNT=512) (+16 lines) (+16 lines)
+→ Grep: {"pattern": "time_compress_mean_s|time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s43/eval/mm_docqa_pisco_r4_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "content"…
+  ↳ 32:  "time_compress_mean_s": 4.167697332878865, (+2 lines)
+→ Grep: {"pattern": "time_compress_mean_s|time_decode_mean_s|^  \"judge\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longread/ctl_P_s43_m2/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json", "output_mode": "con…
+  ↳ 32:  "time_compress_mean_s": 3.959580339649815, (+2 lines)
+→ Grep: {"pattern": "^  \"judge\":|^  \"n\":|^  \"topk_docs\":|^  \"image_max_pixels\":|^  \"image_min_pixels\":|image_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_px1003520_mnt512_mm_docqa_1500…
+  ↳ 19:  "n": 1500, (+5 lines)
+→ Grep: {"pattern": "^  \"judge\":|^  \"n\":|^  \"topk_docs\":|^  \"image_max_pixels\":|^  \"image_min_pixels\":|image_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s43/eval/mm_docqa_pisco_r2_px1003520_mnt512_mm_docqa_1500…
+  ↳ 19:  "n": 1500, (+5 lines)
+→ Grep: {"pattern": "mode == \\\"base\\\"|args\\.mode == .base|base_model_name|def load_base|AutoModelForImageTextToText", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "head_limit": 25…
+  ↳ 570:    ap.add_argument("--base_model_name", default=None, help="base mode: VLM to load (default: the ckpt's decoder)") (+7 lines)
+I have verified the numbers against the grid, probes, verdicts and the underlying result files. Submitting the structured verdict.
+→ StructuredOutput: {"claims": [{"claim": "NEW — the equal-token raw-page check, 10-page documents (arm E, job 199851): calibration = compression ahead +15.3 pt [+12.2,+18.1] (s42) and +17.1 pt [+14.2,+20.0] (s43) at the trained rate, so the veto branch is liv…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.3527 turns=38 is_error=False denials=0
+== declared: {"claims": [{"claim": "NEW — the equal-token raw-page check, 10-page documents (arm…", "status": "supported", "reason": "Re-read from the files themselves: expQ/base_qwen35_4b/eval/…"}, {"claim": "NEW — the same check on 4-page house documents: compression …", "status": "provisional", "reason": "The scores are real (expQ/lowrate/m_s42/eval/..._r4_px100352…"}, {"claim": "Arm A, rate 4, the whole ladder: house +3.7 [+1.7,+5.5] (133…", "status": "supported", "reason": "Every figure is a recorded probe on grid rows 199323 / 19932…"}, {"claim": "Four times the slots (2 tokens per slot) LOSES heavily on 40…", "status": "supported", "reason": "Verified in the result files: m_s42 rate-2 p40 judge .30846 …"}, "… +19 more"], "summary": "I re-derived the Settled numbers from the result files rathe…"}
+== final:
+{"claims":[{"claim":"NEW — the equal-token raw-page check, 10-page documents (arm E, job 199851): calibration = compression ahead +15.3 pt [+12.2,+18.1] (s42) and +17.1 pt [+14.2,+20.0] (s43) at the trained rate, so the veto branch is live; the veto row at rate 4 is a TIE (+0.4 [−2.5,+3.1], p=.84; +0.9 [−1.9,+3.7], p=.54), n 1,407, 111.8 / 227.3 visual tokens per page","status":"supported","reason":"Re-read from the files themselves: expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px125952_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json judge .35252, n 1407, judge_unparseable 0, and the px251904 twin judge .53589, same TOPK=1000/CML=1024/MNT=512/MINPX=65536 regime as the compressed cells; compressed sides .5053 (ctl_P_s42) / .5231 (ctl_P_s43_m2) and .5394 / .5451 (arm A) give exactly +15.3 / +17.1 and +0.4 / +0.9. Grid row 199851 carries every interval and McNemar p; base mode loads the plain Qwen3.5-4B (scripts/eval_mm_docqa.py:700), the base-vs-finetuned split is the reading the law fixes for arm E."},{"claim":"NEW — the same check on 4-page house documents: compression still wins at rate 4, +8.0 pt [+5.5,+10.5], McNemar 245/125, n 1,500 (compressed .687 vs raw .607); at the trained rate +24.7 pt [+22.2,+27.3] (.650 vs .403)","status":"provisional","reason":"The scores are real (expQ/lowrate/m_s42/eval/..._r4_px1003520_mnt512_mm_docqa_1500_1m.json judge .68667, n 1500; raw expQ/base_qwen35_4b/eval/mm_docqa_base_px251904_mm_docqa_1500_1m.json judge .60667, n 1500), but that raw file carries no max_new_tokens key (eval default 32, not the campaign's 512) and image_min_pixels 32768 instead of 65536 — a difference in a factor the Arms table lists as held constant (MNT), so the pair is cross-regime. The wake names it and job 200120 is re-reading both budgets; the direction argument is reasoning, not measurement."},{"claim":"Arm A, rate 4, the whole ladder: house +3.7 [+1.7,+5.5] (133/78) / +3.6 [+1.9,+5.5] (122/68), n 1,500; 10 pages +3.4 [+1.5,+5.5] p=.001 / +2.2 [+0.3,+4.1] p=.032 (PROMISING, 0.8 pt under the bar), n 1,407; 40 pages −5.0 [−7.1,−2.9] / −4.7 [−6.8,−2.6] (LOSS)","status":"supported","reason":"Every figure is a recorded probe on grid rows 199323 / 199324 (judge_house_r4=0.6867/0.6820, judge_p10_r4=0.5394/0.5451, judge_p40_r4=0.3696/0.3973 with CIs and McNemar counts) and the pairing files are the ones named: expQ/longread/ctl_P_s42 (.5053 / .4193) and ctl_P_s43_m2 (.5231 / .4442), both seen inside the length_effect outputs. The G1 readings follow the law literally: GAIN on house at both seeds, PROMISING (not a pass) at 10 pages, LOSS at 40."},{"claim":"Four times the slots (2 tokens per slot) LOSES heavily on 40-page documents at BOTH seeds: .3085 vs .4193 = −11.1 pt [−13.3,−8.9] (65/221) and .3234 vs .4442 = −12.1 pt [−14.3,−9.8] (61/231), n 1,407; gate G1 at 40 pages closed for both low rates","status":"supported","reason":"Verified in the result files: m_s42 rate-2 p40 judge .30846 and m_s43 .32338 against ctl_P_s42 .41933 and c
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude held until 2026-12-16 21:30 => ran on claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0

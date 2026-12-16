@@ -1,0 +1,204 @@
+== campaign lowrate wake 2026-12-16_2018  reasons=gate,request,condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797419881 live=- running=0 pending=0 problems=0 problems_other=7 new=0 gpuh24=24.2 idle_h=0.3 min_util=- alert=1 unpushed=0 cron=13 daemon=1 disk_gb=4598 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:199851_max_9h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/hook.log
+== wait condition met: job:199851 (ended)   (NEXT was: wake-when job:199851 max 9h)
+== session 60fc1532-7ea4-4ff6-92ca-ad94043b08dc  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ <persisted-output> (+21 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/60fc1532-7ea4-4ff6-92ca-ad94043b08dc/tool-results/bc6cqxw35.txt
+  ↳ <persisted-output> (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ 1	# Wake brief — campaign lowrate — 2026-12-16_2018   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+149 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ 150	- `qv` — Does a stage 2 that also trains the decoder to answer detail questions and to write a page's values (chart data — hand-off: `expmon handoff add --to pisco:qv "<what>"` (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && echo "=== REQUEST ===" && cat REQUEST && echo "=== GATE ===" && cat GATE && echo "=== ls ===" && ls -la
+  ↳ === REQUEST === (+23 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/STATE.md
+  ↳ 1	# STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) (+210 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon logs 199851 40 2>&1 | tail -60
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_199851.out (last 40) <== (+42 lines)
+→ Bash: grep -n "judge  \|judge/\|=== /beegfs\|eval_rate set\|EXIT CODE\|unparseable\|wrote /beegfs" expQ/lowrate/eval_rate_199851.out | head -60
+  ↳ 10:=== eval_rate set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p10  (RATE= LIMIT= TOPK=1000 CML=1024 DML= PX=125952 MNT=512) (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && grep -n "arm E\|Arm E\|ARM E\|equal-token\|125952\|251904\|raw page\|raw-page" CAMPAIGN.md | head -60
+  ↳ 33:**Headline score:** none: measures only — owner OK: "can you just try first with low compression rate (20 to see how it behave" and "yess and 20 means rate=2" (pisco chat, 2026-12-14); retrieval, e (+4 lines)
+→ Bash: sed -n '175,210p' CAMPAIGN.md
+  ↳ **opt-in** — the three readings reach the owner as ONE question ("is a chain TRAINED at rate 4 or 2 worth ≈ 60 (+35 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/lowrate/m_s42/eval/ expQ/lowrate/m_s43/eval/ 2>/dev/null | head -40; echo "=== ctl ==="; ls expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43_m2/eval/ 2>/dev/null | head -40; echo "=== ba…
+  ↳ expQ/lowrate/m_s42/eval/: (+46 lines)
+→ Bash: python3 scripts/paired_judge.py --help 2>&1 | head -40
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+15 lines)
+→ Bash: RAW8=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px125952_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json ⏎ RAW4=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json ⏎ C42=expQ/l…
+  ↳ ### CALIB raw@125952 vs compressed rate8 seed42 (+13 lines)
+→ Bash: RAW4=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json ⏎ R42=expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json ⏎ R43=expQ/lowrate/m…
+  ↳ ### rate4 s42 vs raw@251904 (+18 lines)
+→ Bash: sacct -j 199851 --duplicates -X -o JobID,State,Elapsed,ExitCode,AllocTRES%40 2>&1 | head -10
+  ↳ JobID             State    Elapsed ExitCode                                AllocTRES  (+4 lines)
+You've hit your 5-hour limit · resets 9:30pm (Asia/Seoul)
+== result: subtype=success cost=1.4951 turns=16 is_error=True denials=0
+== final:
+You've hit your 5-hour limit · resets 9:30pm (Asia/Seoul)
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude: usage-limit (5-hour limit · resets 9:30pm (Asia/Seoul)) -> trying claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== session 86cb7968-0f42-47df-94e4-e75152a507ac  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ <persisted-output> (+21 lines)
+→ Bash: sed -n '1,200p' /mnt/ncp/home/hdejean/.claude-51/projects/-beegfs-scratch-user-hdejean-pisco/86cb7968-0f42-47df-94e4-e75152a507ac/tool-results/bjw1ln4q9.txt
+  ↳ <persisted-output> (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/lowrate/BRIEF.md
+  ↳ 1	# Wake brief — campaign lowrate — 2026-12-16_2018   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+157 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && echo "=== REQUEST ===" && cat REQUEST && echo "=== GATE ===" && cat GATE && echo "=== ls ===" && ls -la
+  ↳ === REQUEST === (+23 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_lowrate/STATE.md
+  ↳ 1	# STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) (+210 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs --exp lowrate 2>/dev/null | tail -8 ; echo "=== sacct ==="; sacct -j 199851 --duplicates --format=JobID,JobName%20,State,ExitCode,Elapsed,Start,End,NodeList,MaxRSS 2>/dev/null
+  ↳ === sacct === (+9 lines)
+→ Bash: ls -la expQ/base_qwen35_4b/eval/ | grep -E 'px125952|px251904' ; echo "=== all base eval p10 ==="; ls -la expQ/base_qwen35_4b/eval/ | grep longdoc_pages_1500_p10
+  ↳ -rw-rw-r-- 1 hdejean hdejean 1114163 Dec 16 19:20 mm_docqa_base_k1000_px125952_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && grep -n -i "arm E" CAMPAIGN.md | head -60
+  ↳ 407:     arm E; `campaign_spread/CAMPAIGN.md:293-295`). Campaign longdoc's attended-eighth read (+2.5 / +3.8 pt,
+→ Bash: grep -n -iE "equal-token|raw.page|125952|251904|\bE \b|^### |^## " CAMPAIGN.md | head -80
+  ↳ 9:## Mission (+17 lines)
+→ Bash: sed -n '175,215p' CAMPAIGN.md
+  ↳ **opt-in** — the three readings reach the owner as ONE question ("is a chain TRAINED at rate 4 or 2 worth ≈ 60 (+40 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 -c " ⏎ import json ⏎ for px in ['125952','251904']: ⏎     p=f'expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px{px}_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json' ⏎     d=json.load(open…
+  ↳ 125952 <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for px in ['125952','251904']: ⏎     p=f'expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px{px}_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json' ⏎     d=json.load(open(p)) ⏎     s=d['summary']; r=d['records']…
+  ↳ == 125952 n 1407 (+5 lines)
+→ Bash: python3 -c " ⏎ import json,statistics ⏎ for px in ['125952','251904']: ⏎     p=f'expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px{px}_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json' ⏎     d=json.load(open(p)); r=d['records'] ⏎     j=[…
+  ↳ 125952 judge_mean=0.3525 n_judged 1407 unparseable 0 (+34 lines)
+→ Bash: ls expQ/longread/ctl_P_s42/eval/ expQ/longread/ctl_P_s43_m2/eval/ 2>/dev/null | head -40
+  ↳ expQ/longread/ctl_P_s42/eval/: (+14 lines)
+→ Bash: E8=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px125952_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json; E4=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json; C42=expQ/longrea…
+  ↳ ### CALIBRATION: raw@125952px (A) vs compressed rate8 s42 (B) (+6 lines)
+→ Bash: E4=expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json; R4_42=expQ/lowrate/m_s42/eval/mm_docqa_pisco_r4_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p10.json; R4_43=expQ/lowrate/m…
+  ↳ ### VETO TEST s42: compressed rate4 (A) vs raw@251904px (B) (+22 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && sed -n '209,240p' CAMPAIGN.md
+  ↳ ## Budget and caps (+31 lines)
+→ Bash: sed -n '240,262p' CAMPAIGN.md; echo "=== PRE-AUTH ==="; sed -n '301,340p' CAMPAIGN.md
+  ↳ already schedules before the first E / T / C cell must therefore carry this number and a cheaper subset**, not (+63 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/199851/ 2>/dev/null | head; expmon logs 199851 40 2>/dev/null | tail -45
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_199851.out (last 40) <== (+42 lines)
+→ Bash: ls -la expQ/base_qwen35_4b/eval/ | grep p40; echo "=== pass timings in 199851 log ==="; grep -nE "=== eval_rate set|wrote /beegfs|\[judge\] loading|EXIT CODE|time_decode_mean_s|RATE=|PX=|SET" expQ/lowrate/eval_rate_199851.out | head -40
+  ↳ -rw-rw-r-- 1 hdejean hdejean 1379567 Nov 19 21:43 mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json (+19 lines)
+→ Bash: grep -rln "px1003520_cml1024_mnt512_longdoc_pages_1500_p40" --include=*.out expQ/ 2>/dev/null | head -5
+  ↳ (eval):1: no matches found: --include=*.out
+→ Bash: grep -rl "mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json" expQ/ --include="*.out" 2>/dev/null | head -5; echo "---"; grep -rl "mm_docqa_base_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json" expQ/*/*.out …
+  ↳ expQ/longdoc/rejudge_192405.out (+6 lines)
+→ Bash: sacct -j 192267 --duplicates --format=JobID,JobName%18,State,ExitCode,Elapsed,NodeList 2>/dev/null | head -10; echo "=== what sets did 192267 run ==="; grep -E "^=== eval|wrote /beegfs" expQ/longdoc/eval_mnt_192267.out 2>/dev/null | head -2…
+  ↳ JobID                   JobName      State ExitCode    Elapsed        NodeList  (+9 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for px in ['125952','251904','1003520']: ⏎     import os ⏎     p=f'expQ/base_qwen35_4b/eval/mm_docqa_base_px{px}_mm_docqa_1500_1m.json' ⏎     if not os.path.exists(p): print(px,'MISSING'); continue ⏎     d=json.…
+  ↳ 125952 n 1500 judged 1500 judge_mean=0.4033 mnt None vt/page 109.7 (+2 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ p='expQ/base_qwen35_4b/eval/mm_docqa_base_px251904_mm_docqa_1500_1m.json' ⏎ d=json.load(open(p)); print(json.dumps(d['summary'],indent=0)[:1200]) ⏎ print('--- rec0 ---'); r=d['records'][0]; print({k:(str(v)[:120…
+  ↳ { (+39 lines)
+→ Bash: H8=expQ/base_qwen35_4b/eval/mm_docqa_base_px125952_mm_docqa_1500_1m.json; H4=expQ/base_qwen35_4b/eval/mm_docqa_base_px251904_mm_docqa_1500_1m.json; C42=expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json; R4=e…
+  ↳ ### house: raw@125952 vs compressed rate8 s42 (+8 lines)
+→ Bash: head -12 expQ/lowrate/eval_rate_199851.out; echo "=== launcher ==="; cat scripts/lowrate/eval_rate.sbatch
+  ↳ eval_rate: RATE=ckpt LIMIT=all MNT=512 PX= (+48 lines)
+→ Bash: expmon note --show 199851 2>/dev/null | head -30; echo "=== grep ledger ==="; grep -n "199851" EXPERIMENTS.md | head -10
+  ↳ === grep ledger === (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && grep -n -i "GATE" CAMPAIGN.md | grep -vi "gate G\|gate 1\|gate 2\|gate 4\|^7[0-9]" | head -20; echo "=== known_issues GATE ==="; grep -n -i "gate file\|empty GATE\|GATE file" known_i…
+  ↳ 51:| arm | cell launcher (committed) | factors (what varies) | held constant | baseline cell | gate (metric vs baseline) | cells | (+14 lines)
+→ Bash: cat ticks/2026-12-16_2018.log 2>/dev/null | head -40; echo "=== grep GATE in known_issues/STATE history ==="; grep -rn "GATE" known_issues.md | head -10
+  ↳ == campaign lowrate wake 2026-12-16_2018  reasons=gate,request,condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code) (+40 lines)
+→ Bash: date; cd /beegfs/scratch/user/hdejean/pisco && grep -n "minpx\|MINPX\|mnt\|MNT\|NAME=\|SUFF\|OUT=" eval_mm_4b.sh | head -40
+  ↳ Wed Dec 16 08:30:56 PM KST 2026 (+8 lines)
+→ Bash: sed -n '18,40p' eval_mm_4b.sh
+  ↳ nvidia-smi -L (+22 lines)
+→ Bash: expmon launch --exp lowrate --stage E --dry-run --time 5:15:00 --mem 16G --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --env MNT=512 --env TOPK=1000 --env CML=1024 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejea…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019
+→ Bash: expmon launch --exp lowrate --stage E --dry-run --time 5:15:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" --env MNT=512 --env TOPK=1000 --env CML=1024 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdej…
+  ↳ would submit: sbatch --time 5:15:00 --mem 16G --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/model (+4 lines)
+→ Bash: expmon launch --exp lowrate --stage E --time 5:15:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" --env MNT=512 --env TOPK=1000 --env CML=1024 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/…
+  ↳ env:     CML=1024 MNT=512 TOPK=1000   (recorded in the run row) (+4 lines)
+→ Bash: expmon launch --exp lowrate --stage E --time 5:15:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" --env MNT=512 --env TOPK=1000 --env CML=1024 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/…
+  ↳ Submitted batch job 200118 (+2 lines)
+→ Bash: expmon launch --exp lowrate --stage E --time 3:00:00 --mem 16G "--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019" --env MNT=512 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/m_s42/model base P…
+  ↳ job id:  200120 (+1 lines)
+→ Bash: expmon note -j 200117 "intent: ARM E cell 2 of 3 — the equal-token RAW-PAGE CALIBRATION row at 40 pages (submission 1 of 3 this wake, cell 20 of 36). Uncompressed decoder (MODE=base, Qwen3.5-4B via the PISCO config of expQ/lowrate/m_s42/mod…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note -j 200117 --long "intent: ARM E cell 2 of 3 — the equal-token RAW-PAGE CALIBRATION row at 40 pages (submission 1 of 3 this wake, cell 20 of 36). Uncompressed decoder (MODE=base, Qwen3.5-4B via the PISCO config of expQ/lowrate/m_…
+  ↳ expmon note: 235 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon note -j 200118 --long "intent: ARM E cell 3 of 3 — the equal-token RAW-PAGE VETO row at 40 pages (submission 2 of 3 this wake, cell 21 of 36). Same launcher, model, set and regime as 200117 but PX=251904 = 227 visual tokens per page …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon probe 199851 judge_raw_px125952_p10=0.3525 judge_raw_px251904_p10=0.5359 vistok_per_page_px125952=111.8 vistok_per_page_px251904=227.3 n_p10=1407 unparseable=0 calib_p10_s42_pt=-15.3 calib_p10_s42_lo=-18.1 calib_p10_s42_hi=-12.2 cali…
+  ↳ probe recorded: 199851 (judge_raw_px125952_p10=0.3525 judge_raw_px251904_p10=0.5359 vistok_per_page_px125952=111.8 vistok_per_page_px251904=227.3 n_p10=1407 unparseable=0 calib_p10_s42_pt=-15.3 calib_
+→ Bash: expmon probe 199851 judge_raw_px125952_house=0.4033 judge_raw_px251904_house=0.6067 vistok_per_page_px251904_house=228.7 n_house=1500 calib_house_s42_pt=-24.7 calib_house_s42_lo=-27.3 calib_house_s42_hi=-22.2 veto_house_r4_s42_pt=8.0 veto_h…
+  ↳ probe recorded: 199851 (judge_raw_px125952_house=0.4033 judge_raw_px251904_house=0.6067 vistok_per_page_px251904_house=228.7 n_house=1500 calib_house_s42_pt=-24.7 calib_house_s42_lo=-27.3 calib_house_
+→ Bash: expmon verdict 199851 best --long "ARM E, 10-page row LANDED and READ (job 199851, COMPLETED 0:0 on the third attempt after two gpu-be preemptions, 1:24:47 final, 1.88 GPU-h over all three attempts, homer-020; 0 judge_unparseable, n 1,407 b…
+  ↳ verdict recorded: 199851 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note --long "lowrate: the owner REQUEST of 2026-12-16 20:15 ('Answer to the open question BLOCKED — campaign lowrate: A') is a DUPLICATE relay of the REQUEST of 17:48, same question title, same answer A. BLOCKED.md has held no open q…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && cat CODEREVIEW.md
+  ↳ # CODE REVIEW — campaign lowrate — 2026-12-15_2348   (written by the tick from a READ-ONLY code review on claude-sonnet-5-5; the wake may not edit this file) (+9 lines)
+→ Bash: sed -n '290,301p' CAMPAIGN.md; echo "=== deliverable doc size ==="; wc -l ../docs/lowrate_inference.md
+  ↳ ## Deliverable — how results reach the owner (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "^#\|^##\|^###" docs/lowrate_inference.md | head -40
+  ↳ 1:# Reading today's models at a lower compression rate (campaign `lowrate`) (+11 lines)
+→ Bash: sed -n '1,30p' docs/lowrate_inference.md
+  ↳ # Reading today's models at a lower compression rate (campaign `lowrate`) (+28 lines)
+→ Bash: sed -n '232,250p' docs/lowrate_inference.md; echo "....."; sed -n '295,372p' docs/lowrate_inference.md
+  ↳ ## 5. What is finished, and what stays missing (+97 lines)
+→ Bash: python3 - <<'PY' ⏎ import io,re ⏎ p='docs/lowrate_inference.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎  ⏎ # --- 1. status paragraph in the header --- ⏎ old_start = "**Status 2026-12-16 17:56 — every RATE measurement is finished; one last …
+  ↳ header + section 5 rewritten
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/lowrate_inference.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ i=s.index("## 7. The one decision left for the owner") ⏎ new7 = """## 7. The equal-token raw-page check, and the one decision left for the…
+  ↳ section 7 rewritten; file lines: 404
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/lowrate_inference.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ s=s.replace("| 125,952 px | 111.8 (10 pages) · 228.7 → 109.7 (4 pages) |","| 125,952 px | 111.8 (10 pages) · 109.7 (4 pages) |") ⏎ old="""…
+  ↳ ok (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_lowrate && grep -n "^|" known_issues.md | sed -n '1,8p'; echo "..."; grep -c "^|" known_issues.md; echo "=== tail ==="; tail -12 known_issues.md
+  ↳ 5:| symptom | verdict | action | (+22 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a new owner `REQUEST` arrives answering a `BLOCKED.md` question that is already closed, with the same answer letter | it is a DUPLICATE relay, not a new instruction: `expmon campaign resolve` was run twice…
+  ↳ rows added (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff tell "Equal-token check, campaign lowrate: compressing a page is worth a lot at the TRAINED rate 8 but nothing extra at rate 4 on 10-page documents. Plain Qwen3.5-4B reading pages SHRU…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 571): the detail belongs in your STATE.md (+9 lines)
+→ Bash: expmon handoff tell "lowrate equal-token check: compressing a page is worth a lot at the TRAINED rate 8, nothing extra at rate 4 on 10-page docs. Plain 4B on pages shrunk to the same tokens/page: .3525 (rate-8 budget) vs compressed .505/.52…
+  ↳ news n57a7f6 posted by pisco:lowrate: lowrate equal-token check: compressing a page is worth a lot at the TRAINED rate 8, nothing extra at rate 4 on 10-page docs. Plain 4B on pages shrunk to the same  (+1 lines)
+→ Bash: expmon gripe --open --search "probe stdin" 2>&1 | tail -6; echo "---"; expmon gripe --open --search "copy by hand" 2>&1 | tail -6
+  ↳ == 0 open report(s) matching 'probe stdin', every machine, newest first == (+8 lines)
+→ Bash: expmon gripe --same 88d92467 "lowrate 2026-12-16, third wake in a row: every arm-E number (6 paired comparisons x point/lo/hi/McNemar) came out of scripts/paired_judge.py stdout and was retyped into 'expmon probe', then again into the verdi…
+  ↳ logged as a +1 of 88d92467 (entry 1c0b100e) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon display --exp lowrate 2>&1 | tail -4; echo "=== queue ==="; squeue -u hdejean -o "%.8i %.14j %.9T %.10M %.9P %R" 2>/dev/null | grep -E "200117|200118|200120|JOBID"
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_lowrate.html   (22 rows: 0 results + 22 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+5 lines)
+→ Bash: cat > campaign_lowrate/STATE.md <<'EOF' ⏎ # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 13 — 2026-12-16 20:30. **The raw-page veto check landed half-read, and its other half is now running.** ⏎…
+  ↳ 243 campaign_lowrate/STATE.md
+→ Bash: expmon note --long "lowrate wake 2026-12-16 20:30 (gate,request,condition). DID: read arm E's landed cell (job 199851, COMPLETED 0:0 on its third attempt after two gpu-be preemptions, 1.88 GPU-h over all attempts, 0 unparseable, n 1,407 per…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: squeue -u hdejean -o "%.8i %.9T %.8M %R" 2>/dev/null | grep -E "200117|200118|200120"; echo "=== early log check ==="; for j in 200117 200118; do echo "-- $j"; tail -3 expQ/lowrate/eval_rate_$j.out 2>/dev/null; done
+  ↳ 200120   PENDING     0:00 (Resources) (+11 lines)
+→ Bash: grep -E "^=== eval_rate set|^FACTORS" expQ/lowrate/eval_rate_200117.out expQ/lowrate/eval_rate_200118.out | head -6
+  ↳ expQ/lowrate/eval_rate_200118.out:=== eval_rate set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/longdoc_pages_1500_p40  (RATE= LIMIT= TOPK=1000 CML=1024 DML= PX=251904 MNT=512) (+3 lines)
+**Done — the raw-page veto check came back half-read, and the other half is now running.**
+
+## What landed (job 199851, arm E, 1.88 GPU-h over 3 attempts, exit 0, 0 unparseable)
+
+The check asks the fairest hostile question: instead of compressing a page into `<MEM>` slots, just **shrink the page image** until it costs the same number of tokens, and let the plain uncompressed Qwen3.5-4B read it.
+
+| Document length | Tokens per page, both sides (measured) | Compressed read — judge accuracy (%, higher better) | Raw shrunken page, plain decoder — judge accuracy (%) | Δ compressed − raw (pt, 95% CI) | n (questions) |
+|---|---|---|---|---|---|
+| 4 pages | ≈ 110 = slots at the **trained** rate | **65.0** (seed 42) | 40.3 | **+24.7 [+22.2, +27.3]** | 1,500 |
+| 10 pages | 111.8 = slots at the **trained** rate | **50.5** / **52.3** (seeds 42/43) | 35.3 | **+15.3 [+12.2, +18.1]** / **+17.1 [+14.2, +20.0]** | 1,407 |
+| 4 pages | ≈ 229 = slots at **4 tokens/slot** | **68.7** (seed 42) | 60.7 | **+8.0 [+5.5, +10.5]** | 1,500 |
+| 10 pages | 227.3 = slots at **4 tokens/slot** | 53.9 / 54.5 | 53.6 | **+0.4 [−2.5, +3.1]** / **+0.9 [−1.9, +3.7]** — a tie | 1,407 |
+
+**Reading, fixed by the law before the cell ran.** Calibration passes: the raw page does *not* beat compression at the trained rate, so the veto branch is live. Then the veto row: at 10 pages, reading at 4 tokens per slot buys **exactly what shrinking the image to the same token count buys for free**. Compression earns its keep at the rate the models were trained at, not at the finer rate.
+
+Measured tokens per page came out *under* the slot counts they stand in for (111.8 vs 123, 227.3 vs 246), so every row is conservative in favour of compression.
+
+## Running now (3 cells, ≈ 4.4 GPU-h of the 10.2 left)
+
+- **200117 / 200118** — the same check at **40 pages**, one pixel budget each. The law's veto needs 10 **and** 40 pages; 10 came back a tie, so these decide whether it fires.
+- **200120** — the 4-page row re-read at this campaign's own 512-token answer cap (the two 4-page raw files above are from 2026-10-20 and carry a different answer cap and pixel floor; both differences flatter compression, so +8.0 pt cannot flip, but the asterisk goes away).
+
+The owner REQUEST of 20:15 was a duplicate of the 17:48 one (same question, same answer "A", already carried by job 199851) — recorded as a no-op and deleted, not re-launched.
+
+**Nothing needed from you.** The one owner decision — fund ≈ 60 GPU-h for a chain *trained* at 4 tokens per slot — goes out once, with the complete tables, when the three cells land.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:200117,200118,200120 max 7h", "summary": "Arm E (equal-token raw-page check) landed its 10-page cell and was read against the law's fixed two-branch rule. Calibration passes at both lengths measured: …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.0147 turns=65 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:200117,200118,200120 max 7h", "summary": "Arm E (equal-token raw-page check) landed its 10-page cell and was read against the law's fixed two-branch rule. Calibra…", "launched": ["200117 — arm E, equal-token calibration row at 40 pages, PX=125952 MINPX=65536, MODE=base, longdoc_pages_1500_p40, --tim…", "200118 — arm E, equal-token veto row at 40 pages, PX=251904 MINPX=65536, MODE=base, longdoc_pages_1500_p40, --time 5:15:…", "200120 — arm E, 4-page house row at both budgets in the campaign regime (MNT=512, MINPX=65536), mm_docqa_1500_1m, --time…"], "verdicts": [{"jobid": "199851", "verdict": "best", "note": "Arm E 10-page cell: calibration passes (compression +15.3 [+12.2,+18.1] seed 42 and +17.1 [+14.2,+20.0] seed 43 over the…"}], "gripes": ["+1 on 88d92467 (wish): every paired-judge number is retyped by hand into expmon probe, the verdict note, STATE.md and th…"]}
+== final:
+{"next":"wake-when","wake_when":"job:200117,200118,200120 max 7h","summary":"Arm E (equal-token raw-page check) landed its 10-page cell and was read against the law's fixed two-branch rule. Calibration passes at both lengths measured: compression beats an equal-token shrunken page by +24.7 pt on 4-page documents and +15.3/+17.1 pt on 10-page documents at the TRAINED rate 8 (raw .3525 vs compressed .505/.523, n 1,407, McNemar p<.001), so the veto branch is live. The veto row is a TIE: compressed at 4 tokens per slot .539/.545 vs the raw page at the same tokens .5359 = +0.4 [-2.5,+3.1] p .84 and +0.9 [-1.9,+3.7] p .54 — at 10 pages the finer rate buys exactly what shrinking the image buys for free. On 4-page documents compression still wins at rate 4 (+8.0 [+5.5,+10.5], n 1,500), with a named caveat on the 2026-10-20 raw files (answer cap not recorded, min_pixels 32768 — both flatter compression). Job 199851 COMPLETED 0:0 on its third attempt after two gpu-be preemptions, 1.88 GPU-h over all attempts, 0 judge_unparseable. Launched the three cells that complete arm E: 200117/200118 (the 40-page half, one pixel budget each, ~1.7 h each) and 200120 (the 4-page half re-read at MNT=512/MINPX=65536, ~1 h) — the veto needs 10 AND 40 pages, and the owner is being asked to fund ~60 GPU-h on this reading. Authority: the law's single owner checkpoint for arms E/T/C was taken on 2026-12-16 17:48; these are further cells of the same listed arm under the pre-authorised \"missing cell of a listed arm\" row. 22 of 36 cells, 41.82 of 52 GPU-h consumed, 3 of 3 submissions, 3 of 3 concurrent GPU cells. The owner REQUEST of 20:15 was a duplicate of the 17:48 one (same question, same answer A, already carried by job 199851) — recorded as a no-op and deleted; the empty GATE left alone. Deliverable docs/lowrate_inference.md rewritten (new status, section 5 item 1, new section 7 with the equal-token table, one new paragraph in section 6); display refreshed; two known_issues rows added; news posted to the sibling campaigns. No code written, no cap raised, no rule relaxed. BLOCKED.md holds no open question; the close-out direction question goes to the owner once, with the complete tables, when the three cells land.","launched":["200117 — arm E, equal-token calibration row at 40 pages, PX=125952 MINPX=65536, MODE=base, longdoc_pages_1500_p40, --time 5:15:00","200118 — arm E, equal-token veto row at 40 pages, PX=251904 MINPX=65536, MODE=base, longdoc_pages_1500_p40, --time 5:15:00","200120 — arm E, 4-page house row at both budgets in the campaign regime (MNT=512, MINPX=65536), mm_docqa_1500_1m, --time 3:00:00"],"verdicts":[{"jobid":"199851","verdict":"best","note":"Arm E 10-page cell: calibration passes (compression +15.3 [+12.2,+18.1] seed 42 and +17.1 [+14.2,+20.0] seed 43 over the equal-token raw page at the trained rate, n 1,407, McNemar 334/119 and 346/106, p<.001), so the veto branch is live; the veto row is a TIE (compressed rate 4 .539/.545 vs raw .5359 = +0.4 [-2.5,+
+== backup: claude-opus-5 via /mnt/ncp/home/hdejean/.claude: usage-limit (5-hour limit · resets 9:30pm (Asia/Seoul)) => ran on claude-opus-5 via /mnt/ncp/home/hdejean/.claude-51
+== rc=0 secs=1241
+== verify: 17/23
+== codereview: none
