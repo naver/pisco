@@ -1,118 +1,110 @@
 # STATE — campaign lowrate   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 13 — 2026-12-16 20:30. **The raw-page veto check landed half-read, and its other half is now running.**
-Job 199851 (arm E, 10-page documents, two pixel budgets) COMPLETED 0:0 after two gpu-be preemptions — **1.88
-GPU-h over three attempts**, final 1:24:47 on homer-020, 0 judge_unparseable, n 1,407 on both budgets. Read as
-the law fixes it, it says compression is worth **+15.3 / +17.1 pt** over an equal-token shrunken page at the
-TRAINED rate but **+0.4 / +0.9 pt (a tie)** at 4 tokens per slot. Three cells launched this wake complete the
-check: **200117 / 200118** (the 40-page half, one pixel budget each) and **200120** (the 4-page half re-read in
-this campaign's own 512-token answer cap). The owner REQUEST of 20:15 was a duplicate of the one already
-executed on 17:48 and was recorded as a no-op and deleted. 22 of 36 cells; **41.82 of 52 GPU-hours** measured
-over every attempt (`sacct --duplicates`), ≈ 10.2 left, ≈ 4.4 committed to the three running cells.
+Wake 14 — 2026-12-16 22:48. **The campaign is measured out and its pre-registered veto FIRED.** The last three
+cells (200117 / 200118 / 200120) all COMPLETED 0:0 on the FIRST attempt — 1:16:43 + 1:33:18 + 0:37:46 = **3.46
+GPU-h** — and completed the equal-token raw-page check. Reading it as the law fixes it: compression beats a raw
+page shrunk to the same visual-token count at the TRAINED rate 8 at every length (+23.4 / +23.0 pt on 4-page
+house documents, +15.3 / +17.1 at 10 pages, +9.2 / +11.7 at 40), but at 4 tokens per slot it is +6.6 / +6.1
+(4 pages), a TIE (10 pages) and **−13.6 / −10.9 (40 pages)**. The law: *compressed at rate 4 must beat the
+equal-token raw page on 10 AND 40 pages, else a model trained at that rate is not worth proposing.* It does not.
+**23 of 36 cells; 45.28 of 52 GPU-hours** measured over every attempt (`sacct --duplicates -X`, every campaign
+job id), ≈ 6.7 left, **nothing running**. One owner question is open in `BLOCKED.md`; NEXT is `waiting-owner`.
 
 ## TL;DR — Settled / Open (readable as an email)
 
-**Settled** (unless a row says otherwise, every Δ is the SAME model and the SAME questions read at a lower rate
-minus its own trained rate of 8 tokens per slot; judge = Qwen3-8B rubric, answers capped at 512 tokens; 95 %
-paired bootstrap interval + exact McNemar; `scripts/paired_judge.py`, md5 b1b5135d)
+**Settled** (unless a row says otherwise, every Δ is the SAME questions answered two ways; judge = Qwen3-8B
+rubric accuracy in [0, 1], 1 pt = .01, answers capped at 512 tokens; 95 % paired bootstrap + exact McNemar;
+`scripts/paired_judge.py`, md5 b1b5135d)
 
-- **NEW — the equal-token raw-page check, 10-page documents (arm E, job 199851, verdict `best`).** Measured
-  visual tokens per page: **111.8** at PX=125,952 and **227.3** at PX=251,904 — slightly UNDER the 123 / 246
-  slots a page gets at rate 8 / rate 4, so every row below is conservative in favour of compression.
-  **Calibration first, as the law requires:** the raw page shrunk to the rate-8 budget scores **.3525** against
-  the compressed rate-8 read **.505** (seed 42) and **.523** (seed 43) — compression ahead by **+15.3 pt
-  [+12.2, +18.1]** (McNemar 334 / 119) and **+17.1 pt [+14.2, +20.0]** (346 / 106), p < .001, n 1,407. The raw
-  page does NOT beat compressed at the trained rate, so **the veto branch is LIVE**. **The veto row:** compressed
-  at rate 4 **.539** (seed 42) / **.545** (seed 43) against the raw page at the rate-4 budget **.5359** =
-  **+0.4 pt [−2.5, +3.1]**, 204 / 199, p = .84 and **+0.9 pt [−1.9, +3.7]**, 200 / 187, p = .54 — **a TIE at
-  both seeds.** At 10 pages, reading at 4 tokens per slot buys exactly what shrinking the page image to the same
-  token count buys for free. Probes on 199851; files
-  `expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px{125952,251904}_minpx65536_cml1024_mnt512_longdoc_pages_1500_p10.json`.
-- **NEW — the same check on 4-page house documents: compression still wins at rate 4, +8.0 pt [+5.5, +10.5]**,
-  McNemar 245 / 125, p < .001, n 1,500 (compressed rate 4 .687 vs raw at the rate-4 budget .607); at the trained
-  rate the margin is **+24.7 pt [+22.2, +27.3]**, 440 / 70 (.650 vs .403). **Caveat, named:** the two raw files
-  are recorded base reads of 2026-10-20 whose summary carries no `max_new_tokens` (the eval default is 32) and
-  `image_min_pixels` 32768, not this campaign's 512 / 65536. Both differences push the RAW score down, so they
-  cannot turn +8.0 into a loss (those predictions average 3.9 words; 1.4 % exceed 25 words), but job **200120**
-  re-reads both budgets in the campaign's regime so the row needs no asterisk.
-- **Arm A, rate 4, the whole ladder — backed in the grid, interval by interval** (rate 4 − rate 8, seed 42 /
-  seed 43; probes on 199323 / 199324). 4-page house documents **+3.7 [+1.7, +5.5]**, McNemar 133 / 78, p < .001
-  / **+3.6 [+1.9, +5.5]**, 122 / 68, p < .001, n 1,500 — both clear the owner's +3-pt bar. 10-page documents
-  **+3.4 [+1.5, +5.5]**, 126 / 78, p = .001 (clears) / **+2.2 [+0.3, +4.1]**, 114 / 83, p = .032 (0.8 pt under
-  the bar = PROMISING by the law, never a pass and never a fail), n 1,407. 40-page documents **−5.0 [−7.1, −2.9]**
-  / **−4.7 [−6.8, −2.6]** (LOSS). Files paired: `expQ/lowrate/m_s4X/eval/…_r4_…` against
-  `expQ/longread/ctl_P_s42/eval/…` (pre-merge, licensed by arm S) and `ctl_P_s43_m2/eval/…` (post-merge).
-- **Four times the slots (2 tokens per slot) LOSES heavily on 40-page documents, at BOTH seeds.** Seed 42:
-  **.3085 vs .4193 = −11.1 pt [−13.3, −8.9]**, McNemar 65 / 221, p < .001, n 1,407 (job 199776, verdict `best`,
-  COMPLETED 0:0 first attempt, 4:04:24). Seed 43: **.3234 vs .4442 = −12.1 pt [−14.3, −9.8]**, 61 / 231,
-  p < .001 (job 199777, COMPLETED 0:0, 3:56:11; twin `ctl_P_s43_m2`). **Gate G1 at 40 pages is closed for BOTH
-  low rates.**
-- **At 40 pages the ladder is monotone DOWN**, paired on the same model and the same 1,407 questions: rate 2 −
-  rate 4 = **−6.1 pt [−7.9, −4.3]** (seed 42) and **−7.4 pt [−9.4, −5.5]** (seed 43), both p < .001. Judge
-  accuracy: trained rate .419 / .444 → twice the slots .370 / .397 → four times the slots .309 / .323.
-  (Reported contrast G1b of the law: it decides no arm, no gate.)
-- **Gate G2 (the length pattern) is negative in all FOUR readings.** Rate 4: Δ_len_rate = −8.4 pt [−11.1, −5.7],
-  sign p 3.1e−09 (seed 42) and −6.9 pt [−9.6, −4.2], p 4.7e−07 (seed 43). Rate 2: **−10.5 pt [−13.2, −7.6]**,
-  +120 / −259, p 7.5e−13 (seed 42) and **−12.2 pt [−15.1, −9.2]**, +112 / −268, p 7.2e−16 (seed 43), n 1,407
-  each, `scripts/longdoc/length_effect.py` (md5 2ef82f2c) `--strip_bucket`, outputs in `expQ/lowrate/length/`.
-  **Both known-positive controls pass at both seeds:** campaign longdoc's arm-U dilution recovers **+0.0284**
-  and **+0.0334** (bar ±0.1 pt); a file paired with itself gives exactly **+0.0000**. **G2 is closed for both
-  rates.**
+- **NEW — THE VETO FIRED: at 40 pages, 4 tokens per slot loses to a plain shrunken page at the same token cost**
+  (arm E, job 200118, verdict `best`, COMPLETED 0:0 one attempt, 1.56 GPU-h). Raw page at **227.3 measured
+  visual tokens/page** (a page's slots at rate 4 would be ≈ 246, so the raw side is given FEWER tokens) scores
+  judge **.5060**, n 1,407, 0 unparseable, against the compressed rate-4 read **.3696** (seed 42) / **.3973**
+  (seed 43) = **−13.6 pt [−16.7, −10.7]** (McNemar 147 compressed-only / 339 raw-only) and **−10.9 pt
+  [−13.8, −8.0]** (167 / 320), p < .001 both. File
+  `expQ/base_qwen35_4b/eval/mm_docqa_base_k1000_px251904_minpx65536_cml1024_mnt512_longdoc_pages_1500_p40.json`.
+- **NEW — the calibration the law requires FIRST passes at 40 pages too** (job 200117, verdict `best`,
+  COMPLETED 0:0, 1.28 GPU-h). Raw page at **111.8** visual tokens/page (≈ 123 slots at the trained rate) scores
+  **.3269** against the compressed trained-rate read .4193 / .4442 = **+9.2 pt [+6.5, +11.9]** (276 / 146) and
+  **+11.7 pt [+8.9, +14.5]** (302 / 137), p < .001, n 1,407. The raw page does not beat compressed at the
+  trained rate at any length, so the veto branch was live everywhere and the veto reading is admissible.
+- **NEW — the house-document rows re-read in the campaign's own regime, caveat REMOVED** (job 200120, verdict
+  `best`, COMPLETED 0:0, 0.63 GPU-h, MNT=512 MINPX=65536, two budgets in one job, n 1,500). Raw **.4160** at
+  109.7 tokens/page and **.6207** at 228.7. Compression ahead by **+23.4 pt [+20.9, +26.0]** / **+23.0
+  [+20.3, +25.6]** at the trained rate (424 / 73 · 427 / 82) and **+6.6 pt [+4.2, +9.1]** / **+6.1
+  [+3.8, +8.6]** at rate 4 (232 / 133 · 216 / 124), p < .001. The 2026-10-20 raw files were handicapped exactly
+  as predicted (.4033 → .4160 and .6067 → .6207), so the rate-4 house margin is **+6.6 / +6.1, not +8.0** —
+  same sign, same reading, no asterisk left in the deliverable.
+- **NEW — one operating point, REPORTED, decides no gate (not an equal-token comparison: the raw side gets
+  2.0× the tokens of a rate-8 slot budget).** At 40 pages the raw page at 227.3 tokens/page (.5060) beats the
+  finetuned chain at its own trained rate (.419 / .444) by **+8.7 pt [+5.8, +11.6]** (288 / 166) and **+6.2
+  [+3.3, +9.2]** (274 / 187), p < .001, n 1,407. Compression's win at 40 pages is a win **per token**, not at a
+  comparable prompt size.
+- **The 10-page half of the same check (job 199851, verdict `best`).** Calibration: raw .3525 vs compressed
+  trained-rate .505 / .523 = **+15.3 pt [+12.2, +18.1]** (334 / 119) and **+17.1 pt [+14.2, +20.0]**
+  (346 / 106). Veto row: compressed rate 4 .539 / .545 vs raw .5359 = **+0.4 pt [−2.5, +3.1]** p = .84 and
+  **+0.9 pt [−1.9, +3.7]** p = .54 — a TIE at both seeds, n 1,407.
+- **Arm A, rate 4, the whole ladder** (rate 4 − rate 8, seed 42 / seed 43; probes on 199323 / 199324). 4-page
+  house documents **+3.7 [+1.7, +5.5]** (133 / 78) / **+3.6 [+1.9, +5.5]** (122 / 68), n 1,500 — both clear the
+  owner's +3-pt bar. 10 pages **+3.4 [+1.5, +5.5]** p = .001 (clears) / **+2.2 [+0.3, +4.1]** p = .032 (0.8 pt
+  under the bar = PROMISING by the law, never a pass and never a fail), n 1,407. 40 pages **−5.0 [−7.1, −2.9]**
+  / **−4.7 [−6.8, −2.6]** (LOSS).
 - **Arm B, rate 2, the whole ladder** (jobs 199325 / 199563 / 199776 / 199777, all COMPLETED 0:0): house
-  documents **+3.3 [+1.4, +5.3]** / **+5.7 [+3.7, +7.8]**, n 1,500; 10 pages −0.6 [−2.6, +1.4] / +0.1
-  [−2.1, +2.1], n 1,407 (flat at both seeds); 40 pages **−11.1** / **−12.1** (LOSS).
-- **Twice the slots is the better low rate on LONG documents**: rate 2 − rate 4 = −6.1 and −7.4 pt at 40 pages
-  (both seeds, CI wholly below 0). At 10 pages the same contrast reads −4.1 [−6.0, −2.1] (seed 42) and
-  *provisional:* −2.1 [−3.9, −0.4] (seed 43) — the seed-43 figure sits inside the law's own 10-page
-  read-to-read envelope (+0.9 pt [−0.3, +2.2]) with a CI bound of −0.4, so only the 40-page half is settled.
-  On 4-page house documents the two seeds disagree in sign (−0.3 [−1.9, +1.4] p = .76 at seed 42; +2.1
-  [+0.4, +3.8] p = .016 at seed 43, n 1,500) — no consistent short-document difference.
+  **+3.3 [+1.4, +5.3]** / **+5.7 [+3.7, +7.8]**, n 1,500; 10 pages −0.6 [−2.6, +1.4] / +0.1 [−2.1, +2.1]
+  (flat at both seeds); 40 pages **−11.1 [−13.3, −8.9]** (65 / 221) / **−12.1 [−14.3, −9.8]** (61 / 231),
+  n 1,407. **Gate G1 at 40 pages is closed for BOTH low rates.**
+- **At 40 pages the ladder is monotone DOWN**, paired on the same model and the same 1,407 questions: rate 2 −
+  rate 4 = **−6.1 pt [−7.9, −4.3]** (seed 42) and **−7.4 pt [−9.4, −5.5]** (seed 43), p < .001. Judge accuracy
+  .419 / .444 → .370 / .397 → .309 / .323. (Reported contrast G1b: it decides no arm, no gate.)
+- **Gate G2 (the length pattern) is negative in all FOUR readings.** Rate 4: Δ_len_rate = −8.4 pt [−11.1, −5.7]
+  p 3.1e−09 (s42) and −6.9 pt [−9.6, −4.2] p 4.7e−07 (s43). Rate 2: −10.5 pt [−13.2, −7.6] (+120 / −259)
+  p 7.5e−13 (s42) and −12.2 pt [−15.1, −9.2] (+112 / −268) p 7.2e−16 (s43), n 1,407 each,
+  `scripts/longdoc/length_effect.py` (md5 2ef82f2c) `--strip_bucket`, outputs in `expQ/lowrate/length/`.
+  **Both known positives pass at both seeds:** campaign longdoc's arm-U dilution recovers +0.0284 and +0.0334
+  (bar ±0.1 pt); a file paired with itself gives exactly +0.0000. **G2 is closed for both rates.**
 - **The extra slots DO hold more of the page.** Arm M, job 199782, verdict `best`, n **360 pages** paired one by
   one (`scripts/longdoc/recall_pair.py`, md5 ea4a6bcd): page word recall **.697** at the trained rate → **.739
-  at rate 4 = +4.1 pt [+1.8, +6.3]**, 205 up / 103 down, sign p 6.4e−09; **.734 at rate 2 = +3.7 pt
-  [+1.5, +5.9]**, 199 / 112, p 9.2e−07. Per source at rate 4: MP-DocVQA **+7.1 [+3.6, +11.0]** p 1.5e−10,
-  SlideVQA +2.6 [−1.8, +6.7], InfographicVQA +2.7 [−1.2, +6.6]. **Known positive EXACT:** the rate-8 pass
-  reproduced the recorded `expQ/rebuild/recall/p_docqa.json` (job 194828) on **360 / 360 pages**, +0.000
-  [+0.000, +0.000] in every source, .529 / .782 / .781, 198 answers found, 39,140 slots to the unit. Health:
-  slots 39,140 → 77,994 (**×1.9927**) → 155,910 (**×3.9834**), bars 2.00 ± .02 and 3.99 ± .02. **Scope:**
-  measured on the STAGE-2 model `expQ/rebuild/P/model` and on single 4-page-corpus gold pages — not on the
-  finetunes and not on 40-page documents.
+  at rate 4 = +4.1 pt [+1.8, +6.3]** (205 up / 103 down, sign p 6.4e−09); **.734 at rate 2 = +3.7 pt
+  [+1.5, +5.9]**. Per source at rate 4: MP-DocVQA **+7.1 [+3.6, +11.0]**, SlideVQA +2.6 [−1.8, +6.7],
+  InfographicVQA +2.7 [−1.2, +6.6]. **Known positive EXACT:** the rate-8 pass reproduced the recorded
+  `expQ/rebuild/recall/p_docqa.json` on **360 / 360 pages**, +0.000 in every source, 39,140 slots to the unit.
+  Health: slots ×1.9927 and ×3.9834 (bars 2.00 ± .02, 3.99 ± .02). **Scope:** the STAGE-2 model
+  `expQ/rebuild/P/model` on single 4-page-corpus gold pages — not the finetunes, not 40 pages.
 - **Where the short-document gain lives, at both seeds** (rate 4 vs trained rate, paired, 500 questions per
-  source, probes on 199323 / 199324): MP-DocVQA (dense printed pages) **+7.0** / **+7.8**; InfographicVQA
-  +2.6 / +5.0; SlideVQA +1.4 / −2.0. Only MP-DocVQA replicates with the interval above 0 at both seeds.
-- **The 40-page loss is not a truncation artefact at any rate or seed.** Answers at the 512-token cap
-  (`scripts/longdoc/cell_health.py`, jobs 199744 / 199778 / 199781, CPU): rate 2 **3.41 %** (seed 42) and
-  **2.49 %** (seed 43) against the trained-rate twins' **2.91 %** / **2.49 %**; rate 4 3.27 % / 1.85 %. All
-  under the law's 5 % bar and at most 0.5 pt apart. This rules out the OUTPUT cap only.
+  source, probes on 199323 / 199324): MP-DocVQA **+7.0** / **+7.8**; InfographicVQA +2.6 / +5.0; SlideVQA
+  +1.4 / −2.0. Only MP-DocVQA replicates with the interval above 0 at both seeds.
+- **No row of this campaign is an output-truncation artefact.** Answers at the 512-token cap
+  (`scripts/longdoc/cell_health.py`, jobs 199744 / 199778 / 199781 / **200344**, CPU): compressed rate 2 3.41 %
+  / 2.49 %, rate 4 3.27 % / 1.85 %, trained rate 2.91 % / 2.49 %; the four new raw-page files 3.27 % and 1.99 %
+  at 40 pages, 0.40 % and 0.20 % on house documents. All under the law's 5 % bar, at most 0.5 pt apart.
 - **Health passes on every landed row.** Slot ratios ×1.9953 / ×1.9954 at rate 4 and ×3.9834 / ×3.9871 at rate 2
-  on the answer cells (law bars 2.00 ± .02 and 3.99 ± .02; the 40-page rate-2 rows read 26,941,595 slots against
-  the twin's 6,757,206 = 19,148 per question); 1,407 / 1,407 and 1,500 / 1,500 rows judged everywhere;
-  `judge_unparseable` 0 everywhere, including both arm-E budgets; **zero** `exceeds --decoder_max_length` in
-  every job log; longest decoder prompt of the campaign 19,962 of DML 21,504.
+  on the answer cells; 1,407 / 1,407 and 1,500 / 1,500 rows judged everywhere; `judge_unparseable` **0**
+  everywhere including all four arm-E budgets; **zero** `exceeds --decoder_max_length` in every job log;
+  longest decoder prompt of the campaign 19,962 of DML 21,504 (10,077 on the arm-E rows).
 - **The price of the extra slots stays inside the owner's 3× bar even at the extreme.** Model time per question
-  at 40 pages: 6.09 s at the trained rate → 6.81 s at rate 4 (×1.12) → **8.10 s at rate 2 (×1.33)** at seed 42,
-  and 6.06 → 6.30 → 7.70 (×1.27) at seed 43.
-- **Still far from "good enough".** Against the uncompressed decoder at FULL resolution (.659 on the same 1,407
-  questions), the 40-page gap is −24.0 / −21.5 pt at the trained rate, −28.9 / −26.2 at rate 4 and **−35.0 /
-  −33.5 at rate 2**. Known-positive for the pairing on that set: uncompressed − trained-rate control = +24.0 /
-  +21.5 pt, past the ≥ +10 pt the law requires.
+  at 40 pages: 6.09 s at the trained rate → 6.81 s at rate 4 (×1.12) → **8.10 s at rate 2 (×1.33)** at seed 42;
+  6.06 → 6.30 → 7.70 (×1.27) at seed 43.
+- **Still far from "good enough".** Against the uncompressed decoder at FULL resolution (.824 house / .672 at
+  10 pages / .659 at 40), the gap at rate 4 is −13.7 / −14.2 (house), −13.3 / −12.7 (10 pages) and −28.9 /
+  −26.2 (40 pages); at rate 2 at 40 pages −35.0 / −33.5. Known positive for that pairing: uncompressed −
+  trained-rate control = +24.0 / +21.5 pt at 40 pages, past the ≥ +10 pt the law requires.
 - Arm S (job 198727, verdict `best`): today's code reproduces the pre-merge seed-42 reference exactly — 100 of
   100 predictions, judge verdicts and slot counts on BOTH long sets. The pre- and post-merge **house** reads are
-  identical answer for answer at both seeds (+0.000, n 1,500), so a house row pairs the same against either.
+  identical answer for answer at both seeds (+0.000, n 1,500).
+- **One cell of arm E was dropped with its reason:** the third pixel budget the law lists (501,760 px ≈ 490
+  tokens/page, the equal-token twin of rate 2) was not run — rate 2 already loses 11.1 / 12.1 pt to the trained
+  rate at 40 pages and is flat at 10, so its raw twin cannot change any decision. Saves ≈ 2.5 GPU-h.
 
-**Marked provisional (the verifier's four, carried with the marking it asked for)**
+**Marked provisional (carried unchanged with the marking the verifier asked for)**
 - **provisional: the page content "saturates" at 4 tokens per slot.** Rate 2 − rate 4 on page word recall is
-  −0.4 pt [−2.5, +1.6], 128 pages up / 166 down (arm M, n 360). It is a post-hoc null whose interval is wider
-  than the law's 1.2-pt noise band, so it bounds the extra content rather than showing there is none. The
-  recall-UP half of the same cell is fully backed (above). Reading kept: if a low-rate chain is ever trained,
-  4 tokens per slot and not finer.
-- **provisional: "the decoder, not the compressor, is the bottleneck".** The ANSWER pattern is settled (gain on
-  4- and 10-page sets at rate 4, LOSS at 40 pages at both seeds), and the owner's SECOND pre-registered reading
-  — *a gain at 10 pages but a loss at 40 → the decoder must first be trained to read many slots* — is the one
-  the evidence supports. The causal half leans on arm M, which measured a DIFFERENT model (the stage-2
-  `expQ/rebuild/P/model`) on DIFFERENT items (single gold pages of the 4-page corpus), never on the finetunes
-  and never at 40 pages. The campaign's own pre-registered prediction said the opposite on 40 pages; it is
-  marked WRONG in the law and kept.
+  −0.4 pt [−2.5, +1.6], 128 pages up / 166 down (arm M, n 360). A post-hoc null whose interval is wider than the
+  law's 1.2-pt noise band: it bounds the extra content rather than showing there is none. Reading kept: if a
+  low-rate chain is ever trained, 4 tokens per slot and not finer.
+- **provisional: "the decoder, not the compressor, is the bottleneck".** The ANSWER pattern is settled (gain at
+  4 and 10 pages at rate 4, LOSS at 40 at both seeds), and the owner's SECOND pre-registered reading — *a gain
+  at 10 pages but a loss at 40 → the decoder must first be trained to read many slots* — is the one the evidence
+  supports. The causal half leans on arm M, measured on a DIFFERENT model (`expQ/rebuild/P/model`) and DIFFERENT
+  items (single gold pages), never on the finetunes and never at 40 pages.
 - **provisional: arm F (feasibility, jobs 198703 / 198725 / 198726, verdict `best`)** — the rate knob reaches
   the model at every length (slot ratios 1.9958 / 3.9875, 1.9959 / 3.9876, 1.9895 / 3.9789), nothing over the
   decoder limit, affordable. Provisional because every cell is **n 20**. Its 157,440 is a POSITION-ID count
@@ -120,24 +112,17 @@ paired bootstrap interval + exact McNemar; `scripts/paired_judge.py`, md5 b1b513
 - **provisional: seed 43's trained-rate twin on the LONG sets is the POST-merge `ctl_P_s43_m2`** (10 pages
   .5231, 40 pages .4442), not the pre-merge `ctl_P_s43` (.5139 / .4442). It matters only on 10 pages, where it
   moves the seed-43 rate-4 Δ between +2.2 and +3.1 pt, across the owner's +3-pt bar. Every seed-43 long row
-  names its file.
+  names its file. (`docs/longread.md:28` records the pre-merge .514; `length_effect` used `ctl_P_s43_m2`.)
 
-**Open, and running — THREE cells, all arm E, all launched this wake.**
-- **job 200117** — the equal-token **calibration** row at **40 pages**, PX=125,952 MINPX=65,536 (≈ 112 visual
-  tokens per page = a page's slots at the trained rate). RUNNING on homer-010. Why it is not skipped: the
-  calibration can differ by length — at 40 pages the compressed rate-8 read is much weaker (.419 / .444), so
-  the raw page could win that row and arm E would then veto nothing at that length.
-- **job 200118** — the equal-token **veto** row at **40 pages**, PX=251,904 MINPX=65,536 (≈ 227 tokens per page
-  = a page's slots at rate 4), read against arm A's rate-4 answer (.369 seed 42 / .397 seed 43). RUNNING on
-  homer-010. The law's veto needs 10 **AND** 40 pages; 10 pages came back a tie, so this row decides whether it
-  fires.
-- **job 200120** — the **4-page house** row at both budgets in the campaign's own regime (MNT=512,
-  MINPX=65,536), one job, two sets. PENDING (Resources). It removes the 2026-10-20 regime caveat above.
-- All three: `scripts/lowrate/eval_rate.sbatch`, MODE=base, model `expQ/lowrate/m_s42/model`, `--mem 16G`,
-  `--exclude=homer-[005-009],homer-[011-014],homer-017,homer-019`; `--time 5:15:00` for the two 40-page cells
-  (job 192267's measured 3:22:07 full-resolution 40-page base pass × the measured 0.51 reduced-pixel factor =
-  1.7 h projected, × 3) and `3:00:00` for the house cell (job 199851's measured 42-minute reduced pass × 2
-  sets, × 3). Outputs are NEW names under `expQ/base_qwen35_4b/eval/`; nothing recorded is touched.
+**Open — one owner question, nothing running, nothing left to launch under this law.**
+- `BLOCKED.md`, one section: *the rate question is answered and the veto fired — what, if anything, gets funded
+  next?* Options: **A (recommended, 0 GPU-h)** close the campaign on the tables; **B (≈ 6.7 GPU-h, the whole
+  remainder)** run arm T (retrieval: ColQwen2 picks the top 4 / 8 pages, read as slots at the trained rate,
+  nothing raw) — the law requires an owner checkpoint before its first cell, and it sits close to the standing
+  "no picked-page tricks" rule of 2026-11-18, which is why it is asked and not launched; **C (≈ 60 GPU-h,
+  outside this campaign)** train the rate-4 chain anyway for short documents. The ~60 GPU-h half is a choice of
+  direction, is NOT auto-acceptable, and is already with the pisco chats as hand-off `ac979a` (updated this wake
+  with the veto numbers).
 
 ## Owned jobs (jobid | arm | state | elapsed | step | eta | note)
 | 198703 | F (10 pages, s42) | COMPLETED 0:0, `best` | 12:43 | 3/3 rates | — | feasibility gate, MaxRSS 6.2 GB |
@@ -157,15 +142,16 @@ paired bootstrap interval + exact McNemar; `scripts/paired_judge.py`, md5 b1b513
 | 199778 | H (health round 3, CPU) | COMPLETED 0:0, `best` | 0:02 | 2/2 files | — | cap share 3.27 % vs 2.91 %, s42 |
 | 199781 | H (health round 4, CPU) | COMPLETED 0:0, `best` | 0:02 | 2/2 files | — | cap share 3.41 % / 2.49 %, rate 2 |
 | 199782 | M (slot content by rate) | COMPLETED 0:0, `best` | 4:16:38 | 3/3 passes | — | recall +4.1 pt at rate 4; ONE attempt |
-| 199851 | E (equal-token raw pages, 10 pages) | COMPLETED 0:0, `best` | 1:24:47 (1.88 h over 3 attempts) | 2/2 budgets | — | 2 gpu-be preemptions; calibration +15.3/+17.1, veto row a TIE |
-| **200117** | **E (equal-token, 40 pages, rate-8 budget)** | **RUNNING** homer-010 | 4 min at 20:34 | 0/1 set | ≈ 1.7 h | launched this wake |
-| **200118** | **E (equal-token, 40 pages, rate-4 budget)** | **RUNNING** homer-010 | 2 min at 20:34 | 0/1 set | ≈ 1.7 h | the row that decides the veto |
-| **200120** | **E (equal-token, 4 pages, both budgets, MNT=512)** | **PENDING** (Resources) | — | 0/2 sets | ≈ 1.0 h | removes the 2026-10-20 regime caveat |
+| 199851 | E (equal-token, 10 pages) | COMPLETED 0:0, `best` | 1:24:47 (1.88 h over 3) | 2/2 budgets | — | calibration +15.3/+17.1; veto row a TIE |
+| 200117 | E (equal-token, 40 pages, rate-8 budget) | COMPLETED 0:0, `best` | 1:16:43 | 1/1 set | — | raw .3269; compression +9.2/+11.7 |
+| 200118 | E (equal-token, 40 pages, rate-4 budget) | COMPLETED 0:0, `best` | 1:33:18 | 1/1 set | — | raw .5060; **the veto FIRES**, −13.6/−10.9 |
+| 200120 | E (equal-token, 4 pages, both budgets) | COMPLETED 0:0, `best` | 0:37:46 | 2/2 sets | — | homer-016; removes the 2026-10-20 caveat |
+| 200344 | H (health round 5, CPU) | COMPLETED 0:0, `best` | 0:03 | 4/4 files | — | at-cap 3.27 / 1.99 / 0.40 / 0.20 % |
 | 198682 | T tool trial (pre-wake) | COMPLETED, `closed` | 2:35 | — | — | proves the ColQwen2 path runs |
 
 ## Adopted jobs (found running, not launched by the campaign — never killed, never duplicated)
-- none. The other pisco jobs belong to the live siblings and other chats (199950 a `nested` NLL probe, 199964 the
-  `qv` stage-2 finetune, 200057-200067 `mm_rrk_data`, 200090-200098 `mm_bench`, 198427 a Reranking chat) and to
+- none. The other pisco jobs belong to the live siblings and other chats (199964 the `qv` stage-2 finetune,
+  200214-200260 `mm_bench` / `mm_rrk_data`, 200334-200342 the `nested` evals, 198427 a Reranking chat) and to
   the expmon daemon (195708) — all untouched.
 
 ## Open arms and the next decision for each
@@ -176,68 +162,51 @@ paired bootstrap interval + exact McNemar; `scripts/paired_judge.py`, md5 b1b513
 | R reference re-read | — | **CLOSED UNUSED** | nothing; 1.2 GPU-h returned |
 | A rate 4 (2 cells) | 8 → 4 tokens per slot | **DONE — DECIDED at both seeds**: gain on 4 and 10 pages, LOSS on 40 | nothing |
 | B rate 2 (4 cells) | 8 → 2 tokens per slot | **DONE — DECIDED at both seeds**: gain on 4 pages, flat on 10, heavy LOSS on 40 | nothing |
-| H health (4 cells) | nothing | **DONE for every landed row** | nothing |
+| H health (5 cells) | nothing | **DONE for every landed row** | nothing |
 | M slot-content recall by rate (1) | the rate, on page transcription | **DONE — DECIDED**: recall +4.1 pt at rate 4 | nothing |
-| E equal-token raw baseline (4 cells) | the pixel budget of a raw page | **10 pages DONE (tie at rate 4, compression +15.3/+17.1 at rate 8); 3 cells RUNNING** | when 200117 / 200118 land: calibrate on the 40-page rate-8 row FIRST, then read the veto; then the law's close-out question to the owner, ONCE, with the complete tables |
-| T retrieval, top-K pages as slots (2 rank + 3 eval) | which pages are read | **NOT RUN — does not fit** (tool trial 198682 done) | a separate campaign if the owner wants it |
-| C missing control reads (2) | new sets for the fp32 control | **NOT RUN — does not fit** | same |
+| E equal-token raw baseline (4 cells) | the pixel budget of a raw page | **DONE — THE VETO FIRED**: compression wins at the trained rate at every length (+23.4/+23.0, +15.3/+17.1, +9.2/+11.7) and at rate 4 it is +6.6/+6.1, a tie, and −13.6/−10.9 | nothing; the owner question is in `BLOCKED.md` |
+| T retrieval, top-K pages as slots (2 rank + 3 eval) | which pages are read | **NOT RUN — owner checkpoint due, ≈ 6.7 GPU-h left** (tool trial 198682 done) | option B of `BLOCKED.md` |
+| C missing control reads (2) | new sets for the fp32 control | **NOT RUN — does not fit** | a separate campaign if the owner wants it |
 | A20 / A4s / AT (5) | 20 pages · position step 4 · text rate 4 | **NOT RUN — does not fit** | same |
 
 ## Law amended this wake (recorded facts only; nothing relaxed)
-- Nothing in `CAMPAIGN.md`: no cap raised, no bar moved, no gate changed, no arm opened. Two rows were added to
-  `known_issues.md`: (1) a duplicate owner REQUEST answering an already-closed question is a no-op, never a
-  second launch; (2) before pairing with a recorded baseline file you did not launch, diff its `summary`
-  settings (`max_new_tokens`, `image_min_pixels`, `topk_docs`) against your own — `paired_judge.py` guards only
-  the judge fields.
+- Nothing in `CAMPAIGN.md`: no cap raised, no bar moved, no gate changed, no arm opened. The pre-registered
+  prediction's two WRONG clauses stay marked in the law as the previous wakes wrote them.
+- No new row in `known_issues.md`: no new symptom appeared — all four cells of this wake COMPLETED 0:0 on the
+  first attempt with the pinned md5s.
 
 ## Health evidence this wake (numbers, not adjectives)
-- Submissions: **3 of 3 allowed** (200117, 200118, 200120). Cells used: **22 of 36**. Campaign GPU cells in
-  flight: **3 of the 3 the law allows**. Free GPUs at launch: 13; disk 4.5 T free against the 200 G floor.
-- **GPU-hours, measured over EVERY attempt** (`sacct --duplicates`): **41.82 consumed** of the 52 ceiling
-  (39.94 before this wake + 1.88 for job 199851 over its three attempts), **≈ 10.2 left**, of which ≈ 4.4 is
-  committed to the three cells now running, leaving ≈ 5.8. Arms T and C (≈ 14 h) still do not fit and stay
-  closed.
-- **Authority for the three launches, checked before submitting.** The law's one owner checkpoint for arms
-  E / T / C is "before the first cell of arms E, T or C"; it was taken and answered on 2026-12-16 17:48
-  (job 199851). These are further cells of the SAME listed arm E ("house + p10 + p40", 3 cells in the Arms
-  table, ≈ 6 GPU-h budgeted, 1.88 spent), so they fall under the pre-authorised row "a grid cell of a listed
-  arm is missing → `expmon launch --exp lowrate …`, within CAMP_MAX_SUBMIT_PER_WAKE". Nothing was relaxed, no
-  cap raised: 3 of 3 submissions, 3 of 3 concurrent GPU cells, 22 of 36 cells, 46.2 of 52 GPU-h if all three
-  run to their projection.
-- **Why the 40-page half, which the last wake recorded as "not funded", is funded now.** That line was written
-  when 199851 was projected at 2.7 GPU-h of 12.1 left (≈ 9.4 after it). It cost **1.88**, so ≈ 10.2 remain and
-  the ≈ 3.4 GPU-h of the two 40-page rows fit. The reason to spend it rather than close: the law's veto needs
-  10 **AND** 40 pages, the 10-page row came back a TIE, and the owner is being asked to fund ≈ 60 GPU-h on this
-  reading — 3.4 hours to complete the pre-registered test is the cheapest evidence this campaign can still buy.
-- **The owner REQUEST of 2026-12-16 20:15 was a DUPLICATE and was executed as a no-op.** Same question title,
-  same answer "A" as the REQUEST of 17:48; `BLOCKED.md` has held no open question since 17:56 and option A was
-  already carried by job 199851, now COMPLETED. Re-running it would have duplicated a finished cell. Recorded in
-  the ledger, `REQUEST` deleted. The empty `GATE` file of the same minute carries no instruction and was left
-  alone.
-- **Verifier.** The four claims the last pass marked `provisional:` are carried above with that marking,
-  unchanged; the verifier's own note says each "stays provisional as marked". The `ALERT` on disk quotes the
-  older pass of 2026-12-15 23:48 ("1 claim not backed"); that claim is among the four. Nothing was downgraded or
-  promoted this wake.
+- Submissions: **1 of 3 allowed** (200344, a CPU health cell, 0 GPU-h). Cells used: **23 of 36**. Campaign GPU
+  cells in flight: **0**. Disk 4.4 T free against the 200 G floor.
+- **GPU-hours, measured over EVERY attempt** (`sacct --duplicates -X` over all 23 campaign job ids, re-derived
+  this wake, not carried): **45.28 consumed** of the 52 ceiling, **≈ 6.7 left**, none committed. The three cells
+  of this wake cost 3.46 GPU-h against the 4.4 projected (all three landed on the FIRST attempt — no gpu-be
+  preemption for the first time in the campaign).
+- **Authority for the one launch.** A CPU health cell of the listed arm H, under the pre-authorised row "a grid
+  cell of a listed arm is missing". No GPU, no owner checkpoint owed.
 - **No code was written or changed this wake**, so no `--after-commit` was owed and no new `CODEREVIEW.md` is
-  due; the standing one (2026-12-15_2348, `scripts/lowrate/health.sbatch`) reports 0 findings. Pinned md5s as
-  printed by job 199851's own log: `eval_rate.sbatch` 45f94e82, `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py`
-  ef3c2b35, `judge_mm_docqa.py` 02bc8748, `model.py` 2a1cc007, `mm_collator.py` 5a8bb256; `paired_judge.py`
-  b1b5135d.
+  due. md5s as printed by the three jobs' own logs, identical to the campaign pin: `eval_rate.sbatch` 45f94e82,
+  `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py` ef3c2b35, `judge_mm_docqa.py` 02bc8748, `model.py` 2a1cc007,
+  `mm_collator.py` 5a8bb256; `paired_judge.py` b1b5135d, `cell_health.py` 981c0764.
+- **Verifier.** The four claims the last pass marked `provisional:` are carried above with that marking. One of
+  them — the +8.0 pt house row whose raw file carried no `max_new_tokens` — is now **retired**: job 200120
+  re-read both house budgets in the campaign's own MNT=512 / MINPX=65536 regime, giving +6.6 / +6.1 pt, so the
+  claim no longer rests on a 2026-10-20 file. The `ALERT` on disk quotes that older pass.
 - **Where arm E's results land.** `eval_mm_4b.sh` sends every `MODE=base` result to the shared
-  `expQ/base_qwen35_4b/eval/`, not to `expQ/lowrate/**` — the launcher's own behaviour (a "never" path). Every
-  new file carries the `_minpx65536_…_mnt512_` infixes, which no recorded file of that directory uses, so the
-  2026-10-20 house baselines and the full-resolution references are not overwritten.
-- **The previous wake (session 60fc1532, 20:18) hit the account's 5-hour usage limit after 16 turns and
-  recorded nothing** — it had reached the same paired-judge numbers. Everything it computed is recorded here.
-- Deliverable `docs/lowrate_inference.md` rewritten (not appended): new status paragraph, section 5 item 1, a
-  new section 7 built around the equal-token table, and one new paragraph in section 6.
-  `expmon display --exp lowrate` refreshed (22 rows).
-- Journal: one `+1` on gripe 88d92467 (every paired-judge number is retyped by hand into probe, verdict, STATE
-  and the deliverable; suggestion: `expmon probe --from-stdout` / a `--probe-line` flag on `paired_judge.py`).
+  `expQ/base_qwen35_4b/eval/` (a "never" path, its own behaviour). All four new files carry the
+  `_minpx65536_…_mnt512_` infixes, which no recorded file of that directory uses, so nothing recorded was
+  overwritten. Side effect, gripe `e2119a5d` (+1 this wake): the brief's "new result files of THIS campaign"
+  printed `(none)` because the job-id filter only looks under the run's outdir.
+- Deliverable `docs/lowrate_inference.md` rewritten (not appended): new status, section 5 item 1, the
+  equal-token paragraph of section 6, a complete section 7 (the veto) and a new section 8 (the one decision
+  left). `expmon display --exp lowrate` refreshed (23 rows).
+- Journal: +1 on `e2119a5d` (brief misses result files written outside the run's outdir) and on `af99bb93`
+  (10 `paired_judge.py` runs by hand this wake, ~40 numbers retyped into probes, verdicts, STATE and tables;
+  ask: `expmon pair <jidA> <jidB> --metric judge`).
+- News posted to the project's other campaigns (`n777b13`): compression beats an equal-token shrunken page only
+  at the trained rate.
 
 ## Blockers / needs the owner
-- **None right now.** `BLOCKED.md` holds no open question.
-- **Next time the owner is needed:** when 200117 / 200118 / 200120 land, the law's close-out question goes to
-  the owner ONCE, with the complete tables — *is a chain TRAINED at 4 tokens per slot worth ≈ 60 GPU-h?* That
-  half is a choice of direction, is NOT auto-acceptable, and is already with the pisco chats as hand-off
-  `ac979a`.
+- **One open question, `BLOCKED.md`:** what, if anything, gets funded next — A close (recommended, 0 GPU-h),
+  B arm T retrieval (≈ 6.7 GPU-h, needs the law's owner checkpoint), C the ≈ 60 GPU-h rate-4 chain. Until it is
+  answered, `NEXT` is `waiting-owner`: nothing else in this law is left to launch or decide.

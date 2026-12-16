@@ -4,27 +4,33 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-**Status 2026-12-16 20:30 — every RATE measurement is finished; the equal-token raw-page check is half read, three
-cells running (section 7).** More slots help on short and medium documents and **hurt on long ones, more the more you
-add**. At 4 tokens per slot (twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than
-their own trained rate (seed 42 / seed 43), 10-page documents **+3.4 / +2.2** better, and 40-page documents **-5.0 /
--4.7 points WORSE**. At 2 tokens per slot (four times the slots) the 40-page loss doubles: **-11.1 / -12.1 points**
-(n 1,407 questions per seed, every interval entirely below zero, p < .001). On the same 1,407 questions the swing from
-10 pages to 40 pages is **-8.4 / -6.9 points** at 4 tokens per slot and **-10.5 / -12.2** at 2 — same sign at every
-seed and rate, all far outside the +/-2.5-point noise of that contrast. The extra slots really do hold more of the page
-(job 199782, section 5.1): page word recall rises from .697 at the trained rate to **.739 at 4 tokens per slot**
-(+4.1 points, n 360 pages, interval above zero) and **stops rising there** (.734 at 2 tokens per slot). So the slots
-are not empty; the decoder cannot use them once the prompt gets long.
+**Status 2026-12-16 22:30 — the campaign is measured out, and the last check VETOES the idea it was testing.**
+Every rate read is finished, and so is the equal-token raw-page check (section 7): at 40 pages, reading at 4 tokens
+per slot is **13.6 / 10.9 points WORSE** than letting the plain decoder read the same pages shrunk to the same number
+of tokens. The law fixed that reading before the first cell ran, and it says a chain **trained** at 4 tokens per slot
+is not worth proposing for long documents.
 
-**What is new on 2026-12-16 evening (job 199851, section 7):** the campaign now has the first half of the one check
-that can veto a trained low-rate chain — the same questions answered by the plain uncompressed decoder from pages
-**shrunk to the same number of tokens a page gets as slots**. Compression is worth a great deal at the rate the models
-were trained at (**+24.7 points** on 4-page documents, **+15.3 / +17.1** on 10-page documents, over the raw page at the
-same tokens) and **worth nothing extra at 4 tokens per slot on 10-page documents** (+0.4 / +0.9 points, interval across
-zero) while still winning on 4-page documents (+8.0 points). The 40-page half is running (jobs 200117 / 200118) and the
-4-page half is being re-read in the campaign's own answer-cap regime (job 200120). The other side arms (retrieval of
-the top pages, the missing control reads) are **not** run — they no longer fit under the 52-hour ceiling. Sections 1-3
-are the engineering checks; section 4 holds the accuracy tables, section 5 the slot-content result and what stays
+More slots help on short and medium documents and **hurt on long ones, more the more you add**. At 4 tokens per slot
+(twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than their own trained rate
+(seed 42 / seed 43), 10-page documents **+3.4 / +2.2** better, and 40-page documents **-5.0 / -4.7 points WORSE**. At
+2 tokens per slot (four times the slots) the 40-page loss doubles: **-11.1 / -12.1 points** (n 1,407 questions per
+seed, every interval entirely below zero, p < .001). On the same 1,407 questions the swing from 10 pages to 40 pages
+is **-8.4 / -6.9 points** at 4 tokens per slot and **-10.5 / -12.2** at 2 — same sign at every seed and rate, all far
+outside the +/-2.5-point noise of that contrast. The extra slots really do hold more of the page (job 199782,
+section 5.1): page word recall rises from .697 at the trained rate to **.739 at 4 tokens per slot** (+4.1 points,
+n 360 pages, interval above zero) and **stops rising there** (.734 at 2 tokens per slot). So the slots are not empty;
+the decoder cannot use them once the prompt gets long.
+
+**What the equal-token check adds (jobs 199851 / 200117 / 200118 / 200120, section 7).** Compression is worth a great
+deal at the rate the models were trained at — **+23.4 / +23.0 points** on 4-page documents, **+15.3 / +17.1** on
+10-page documents and **+9.2 / +11.7** on 40-page documents over a raw page shrunk to the same token count. Spend the
+extra tokens on a finer rate instead, and that advantage disappears: **+6.6 / +6.1 points** at 4 pages, **a tie**
+(+0.4 / +0.9) at 10 pages, and a **13.6 / 10.9-point loss** at 40 pages. The arms the owner also asked to prepare
+(retrieval of the top pages, the missing control reads) are **not** run — 45.3 of the 52 GPU-hours are spent and they
+no longer fit. Sections 1-3 are the engineering checks; section 4 holds the accuracy tables, section 5 the
+slot-content result and what stays missing, section 6 the reading for the owner, section 7 the equal-token check and
+the one decision left.
+
 missing, section 6 the reading for the owner, section 7 the equal-token check and the one decision left.
 
 ---
@@ -232,13 +238,11 @@ documents extra slots close about a quarter of the gap (house documents −17.4 
 
 ## 5. What is finished, and what stays missing
 
-1. **Every rate measurement has finished; three equal-token cells are running.** The twelve full-set accuracy
-   reads (three document lengths x two low rates x two seeds, each paired against the same model read at its
-   trained rate), their four health cells, the feasibility and same-code checks, the slot-content cell of
-   section 5.1 and the 10-page equal-token raw-page cell of section 7 — all COMPLETED exit 0, every health bar read
-   and passed. Launched 2026-12-16 20:30 and still running: **jobs 200117 / 200118** (the 40-page half of the
-   equal-token check, one pixel budget each) and **job 200120** (its 4-page half, re-read at the campaign's own
-   512-token answer cap). Together about 4.4 GPU-hours of the 10.2 left.
+1. **Everything this campaign set out to measure has finished — nothing is running.** The twelve full-set
+   accuracy reads (three document lengths x two low rates x two seeds, each paired against the same model read at
+   its trained rate), their five health cells, the feasibility and same-code checks, the slot-content cell of
+   section 5.1 and all four equal-token raw-page cells of section 7 (jobs 199851 / 200117 / 200118 / 200120) —
+   all COMPLETED exit 0, every health bar read and passed. 45.3 of the 52 GPU-hours are spent, 23 of 36 cells used.
 
 ### 5.1 Do the extra slots actually HOLD more of the page? (job 199782, finished)
 
@@ -283,18 +287,20 @@ transcription is a stage-2 task, the finetunes were not trained to transcribe) a
 4-page house corpus, not on 10- or 40-page documents. It says what one page's slots contain; it does not say how
 a decoder behaves with 19 000 of them.
 
-2. **The other side arms will NOT run** — raw pages shrunk to the same token count, retrieval of the top pages,
-   the missing control reads, 20 pages, position step 4, text at rate 4. They were priced at about 20
-   GPU-hours and do not fit: preemption on the best-effort queue restarts a 40-page set from scratch, so the
-   campaign has consumed **39.9 GPU-hours** of wall time (measured over every attempt of every cell,
-   `sacct --duplicates`, 2026-12-16 17:30) against a 22.6-hour projection for the same cells — the seed-42
-   40-page read at twice the slots alone took **12.1 hours** across six attempts for work priced at 3.9.
-   **≈ 12.1 hours** remain under the 52-hour ceiling, so at most one of them could be started, and section 6
-   says which one would be worth it.
-3. **What no cell here can settle.** Whether a chain *trained* at 4 tokens per slot would hold up on long
-   documents. This campaign changes the rate only at inference; training is out of its scope by law. **This is
-   the one question left for the owner** and it is put once, at the close of the campaign, with the tables
-   above beside it: is a chain trained at 4 tokens per slot worth about 60 GPU-hours?
+2. **One side arm ran, the rest will not.** The raw-page check (section 7) was the one the owner released, and
+   it is the one that decided the campaign. The others — retrieval of the top pages, the missing control reads,
+   20 pages, position step 4, text at rate 4 — were priced at about 20 GPU-hours and do not fit: preemption on
+   the best-effort queue restarts a 40-page set from scratch, so the campaign has consumed **45.3 GPU-hours** of
+   wall time (measured over every attempt of every cell, `sacct --duplicates -X`, 2026-12-16 22:45) against a
+   22.6-hour projection for the same cells — the seed-42 40-page read at twice the slots alone took **12.1
+   hours** across six attempts for work priced at 3.9. **≈ 6.7 hours** remain under the 52-hour ceiling: enough
+   for retrieval (arm T) and nothing else, which is why that is an option the owner is asked about (section 8)
+   rather than a cell this wake launched.
+3. **What no cell here can settle, and what the last cell settled anyway.** No inference-time read can prove how
+   a chain *trained* at 4 tokens per slot would behave; training is out of this campaign's scope by law. What
+   the equal-token check does settle is whether such a chain is worth proposing for long documents, and the
+   answer fixed in advance is **no**: at 40 pages the finer rate loses by 13.6 / 10.9 points to a plain page
+   shrunk to the same token cost (section 7). The funding decision itself is the owner's (section 8).
 
 **Known limitation, named in advance:** only the rate of the **image** slots can be changed at inference
 (`eval_mm_4b.sh`'s `--image_compr_rate`). A text slot rate would need a change inside the evaluation or model
@@ -321,89 +327,120 @@ nothing — and the last cell shows it directly rather than by inference. Made t
 slots alone, the compressor recovers **.697 of the page at the trained rate and .739 at twice the slots**
 (+4.1 points, n 360 pages, interval above zero, section 5.1). The extra slots are **not** empty. The same
 manoeuvre helps when there are few of them, and at an equal slot budget ten pages read finely beat forty pages
-read coarsely by about 8 points (section 4.3). So the bottleneck is the decoder, not the slot content, and a
-chain **trained** at a lower rate is still an open question — the honest version of it being "train the
-decoder to read many slots", not "read more slots at inference". It is an open route, not a promise: a sibling
-campaign measured this month that better page rebuilding did not become better answers.
+read coarsely by about 8 points (section 4.3). So the bottleneck is the decoder, not the slot content. The
+honest version of a low-rate chain was therefore never "read more slots at inference" but "train the decoder to
+read many slots" — and section 7 now says that even that is not worth funding for long documents: at 40 pages
+the finer rate loses to plain image shrinking at the same token cost. It was an open route; the equal-token check
+closed it. (A sibling campaign measured this month, in the same direction, that better page rebuilding does not
+automatically become better answers.)
 
 **And if such a chain is ever trained, train it at 4 tokens per slot, not finer.** Going from 4 to 2 adds
 78 000 slots over those 360 pages and recovers no more of the page (−0.4 points [−2.5, +1.6]), while costing
 accuracy on every long-document read. Four tokens per slot is where this compressor's page content runs out.
 
-**One sentence the equal-token check adds (section 7).** On 10-page documents the whole gain of reading at 4 tokens
-per slot is exactly what the plain decoder gets from a page shrunk to the same number of tokens (+0.4 / +0.9 points,
-interval across zero) — so at that length the finer rate buys nothing a less aggressive image budget would not have
-bought for free. Compression still earns its keep at the rate the models were trained at (+15.3 / +17.1 points over the
-equal-token raw page at 10 pages, +24.7 at 4 pages) and at 4 pages at twice the slots (+8.0).
+**What the equal-token check adds (section 7), and it is the sentence that matters.** The question behind the rate
+knob is whether extra tokens are better spent on more slots or on a less shrunken image. Measured: at 10 pages the
+whole gain of 4 tokens per slot is exactly what the plain decoder gets from a page shrunk to the same token count
+(+0.4 / +0.9 points, interval across zero), and **at 40 pages the finer rate loses to plain shrinking by 13.6 / 10.9
+points** (interval wholly below zero, p < .001, n 1,407). Compression still earns its keep at the rate the models were
+trained at, at every length (+23.4 / +23.0 points at 4 pages, +15.3 / +17.1 at 10, +9.2 / +11.7 at 40) and at 4 pages
+at twice the slots (+6.6 / +6.1). So the compressor is worth its training — at the rate it was trained at. Asking it
+for more slots is not.
 
 **The caution that has not moved.** None of these reads comes near the owner's "good enough" bar of within
 2 points of the uncompressed decoder. The best of them is 12.7 points below it, and at 40 pages the reads are
 28.9 / 26.2 points below it at twice the slots and 35.0 / 33.5 below it at four times.
 
-## 7. The equal-token raw-page check, and the one decision left for the owner
+## 7. The equal-token raw-page check: the veto FIRED
 
-Everything this campaign can measure about the *rate knob* is measured. One question remains and it is the owner's,
-not the wake's (this campaign trains nothing, by law):
+Everything this campaign can measure about the *rate knob* is measured. Before a chain **trained** at 4 tokens per
+slot could be proposed, the law ran one hostile check (arm E, owner-accepted 2026-12-16 17:48): **instead of
+compressing a page into slots, just shrink the page image until it costs the same number of tokens, and let the plain
+uncompressed decoder read it.** If plain shrinking matches compression, the compressor is not earning the tokens.
 
-> **Is a chain *trained* at 4 tokens per slot worth about 60 GPU-hours** (a new chain from stage 1)?
-
-Before that is funded, the law runs one cheap check that can veto it (arm E, owner-accepted 2026-12-16 17:48). It asks
-the fairest hostile question: **instead of compressing a page into slots, just shrink the page image until it costs the
-same number of tokens, and let the plain uncompressed decoder read it.** If plain shrinking matches compression, the
-compressor is not earning its training.
-
-| pixel budget per page | visual tokens per page (measured) | the equal-token twin of | status |
+| pixel budget per page | visual tokens per page (measured) | the equal-token twin of | role |
 |---|---|---|---|
-| 125,952 px | 111.8 (10 pages) · 109.7 (4 pages) | a page's slots at the **trained** rate (8 tokens per slot) | the calibration row the law requires FIRST |
-| 251,904 px | 227.3 (10 pages) · 228.7 (4 pages) | a page's slots at **4 tokens per slot** | the row that can veto |
+| 125,952 px | 111.8 (40 and 10 pages) · 109.7 (4 pages) | a page's slots at the **trained** rate (8 tokens per slot, ≈ 123 slots) | the calibration row the law requires FIRST |
+| 251,904 px | 227.3 (40 and 10 pages) · 228.7 (4 pages) | a page's slots at **4 tokens per slot** (≈ 246 slots) | the row that can veto |
 
 Measured tokens per page come out slightly **under** the slot counts they stand in for (111.8 against 123, 227.3
 against 246), so every row below is conservative **in favour of** compression.
 
-**Result so far** (judge = Qwen3-8B rubric, answers capped at 512 tokens, paired per question with
-`scripts/paired_judge.py`; Δ is **compressed minus raw**, so positive = compression wins):
+**Result, complete** (judge = Qwen3-8B rubric accuracy in [0, 1], 1 point = .01; answers capped at 512 tokens; both
+sides answer the same questions and are paired per question by `scripts/paired_judge.py`; Δ is **compressed minus
+raw**, so positive = compression wins; two seeds of the same finetune recipe):
 
-| document length | tokens per page both sides get | compressed read, judge accuracy ↑ (model) | raw shrunken page, plain decoder, judge accuracy ↑ | Δ compressed − raw (pt, 95 % CI) | McNemar (compressed-only / raw-only, p) | n pairs | job |
-|---|---|---|---|---|---|---|---|
-| 4 pages (house) | ≈ 110, the **trained** rate | **.650** (seed 42, trained rate 8) | .403 | **+24.7 [+22.2, +27.3]** | 440 / 70, p < .001 | 1,500 | 199851 reading, raw file 2026-10-20 |
-| 10 pages | 111.8, the **trained** rate | **.505** (seed 42) · **.523** (seed 43) | .3525 | **+15.3 [+12.2, +18.1]** · **+17.1 [+14.2, +20.0]** | 334 / 119 · 346 / 106, p < .001 | 1,407 | 199851 |
-| 40 pages | ≈ 112, the **trained** rate | .419 (seed 42) · .444 (seed 43) | running | running | — | 1,407 | **200117** |
-| 4 pages (house) | ≈ 229, **4 tokens per slot** | **.687** (seed 42, rate 4) | .607 | **+8.0 [+5.5, +10.5]** | 245 / 125, p < .001 | 1,500 | 199851 reading, raw file 2026-10-20 |
-| 10 pages | 227.3, **4 tokens per slot** | .539 (seed 42) · .545 (seed 43) | .5359 | **+0.4 [−2.5, +3.1]** · **+0.9 [−1.9, +3.7]** | 204 / 199, p = .84 · 200 / 187, p = .54 | 1,407 | 199851 |
-| 40 pages | ≈ 227, **4 tokens per slot** | .369 (seed 42) · .397 (seed 43) | running | running | — | 1,407 | **200118** |
+| document length (pages) | tokens per page, both sides | compression (tokens per slot) | compressed read, judge accuracy ↑ (seed 42 / seed 43) | raw shrunken page, plain decoder, judge accuracy ↑ | Δ compressed − raw (points, 95 % CI) seed 42 | Δ seed 43 | McNemar compressed-only / raw-only (p) | n pairs | job |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 (house) | ≈ 110 | 8 = trained | **.650 / .646** | .4160 | **+23.4 [+20.9, +26.0]** | **+23.0 [+20.3, +25.6]** | 424/73 · 427/82, p < .001 | 1,500 | 200120 |
+| 10 | 111.8 | 8 = trained | **.505 / .523** | .3525 | **+15.3 [+12.2, +18.1]** | **+17.1 [+14.2, +20.0]** | 334/119 · 346/106, p < .001 | 1,407 | 199851 |
+| 40 | 111.8 | 8 = trained | **.419 / .444** | .3269 | **+9.2 [+6.5, +11.9]** | **+11.7 [+8.9, +14.5]** | 276/146 · 302/137, p < .001 | 1,407 | 200117 |
+| 4 (house) | ≈ 229 | 4 | **.687 / .682** | .6207 | **+6.6 [+4.2, +9.1]** | **+6.1 [+3.8, +8.6]** | 232/133 · 216/124, p < .001 | 1,500 | 200120 |
+| 10 | 227.3 | 4 | .539 / .545 | .5359 | **+0.4 [−2.5, +3.1]** (tie) | **+0.9 [−1.9, +3.7]** (tie) | 204/199 p = .84 · 200/187 p = .54 | 1,407 | 199851 |
+| 40 | 227.3 | 4 | .370 / .397 | .5060 | **−13.6 [−16.7, −10.7]** | **−10.9 [−13.8, −8.0]** | 147/339 · 167/320, p < .001 | 1,407 | 200118 |
 
-*Caveat on the two 4-page raw rows, and what is being done about it:* they come from base reads recorded on
-2026-10-20, which were produced before this campaign's regime — their answer cap is not recorded (the evaluation
-default is 32 tokens, which cuts long sentences) and their lower pixel bound was 32,768 instead of 65,536. Both would
-push the raw score **down**, i.e. flatter the compressed side. The effect is small here (those answers average 3.9
-words, only 1.4 % run past 25 words) and cannot turn +8.0 points into a loss, but **job 200120 re-reads both budgets at
-the campaign's own 512-token cap** so the table needs no asterisk.
+The two 4-page raw rows no longer carry the 2026-10-20 caveat: job 200120 re-read both budgets in this campaign's own
+regime (512-token answer cap, lower pixel bound 65,536). As predicted, the old files were slightly handicapped — the
+raw score rises from .4033 to .4160 and from .6067 to .6207 — so the house margin at 4 tokens per slot is **+6.6 /
++6.1 points, not +8.0**. Same sign, same reading, no asterisk.
 
 **How the table is read, fixed by the law before any cell ran** (`CAMPAIGN.md`, "Fixed reading of arms E, M and T"):
 
 - **Calibration first.** If the raw page at the trained-rate budget already beat today's compressed read, arm E would
-  say nothing about the rate and veto nothing (the two sides differ — plain backbone vs finetuned chain). It does not:
-  compression wins that row by **+24.7** points at 4 pages and **+15.3 / +17.1** at 10 pages. **The veto branch is
-  live** at both lengths read so far.
+  say nothing about the rate and veto nothing (the two sides differ — plain backbone vs finetuned chain). It does not,
+  at any length: compression wins that row by **+23.4 / +23.0** points at 4 pages, **+15.3 / +17.1** at 10 and
+  **+9.2 / +11.7** at 40. **The veto branch is live at all three lengths.**
 - **Then the veto.** If the compressed read at 4 tokens per slot does **not** beat the raw page at the same tokens on
   **10 AND 40 pages**, a model trained at that rate is not worth proposing, whatever sections 4 and 5 gained. At
-  10 pages it does **not** beat it — a tie at both seeds. The 40-page row (job 200118) is the other half; until it
-  lands the veto has not fired.
+  10 pages it does not beat it (a tie at both seeds); at 40 pages it **loses by 13.6 / 10.9 points**, every interval
+  wholly below zero, p < .001. **The veto has fired.**
 
-**What the finished half already says, in plain words.** The value of compressing a page, rather than simply shrinking
-it, is large at the rate these models were trained at and shrinks as the pages get more slots and the document gets
-longer: **+24.7 points at 4 pages and +15.3 / +17.1 at 10 pages at the trained rate, +8.0 at 4 pages and 0 at 10 pages
-at twice the slots.** Spending the extra tokens on a finer compression rate buys, on 10-page documents, exactly what
-spending them on a less shrunken image would have bought for free.
+**One operating point the table makes visible** (reported, decides no gate — it is **not** an equal-token comparison:
+the raw side gets 2.0× the tokens of a rate-8 slot budget). At 40 pages, 227 tokens per page of shrunken raw image
+scores .5060, against .419 / .444 for the finetuned chain at its trained rate: **+8.7 [+5.8, +11.6]** and
+**+6.2 [+3.3, +9.2]** points for the raw page, McNemar 288/166 and 274/187, p < .001, n 1,407. For a 40-page document
+today, spending about 9,100 prompt tokens on shrunken page images beats spending about 4,900 on slots — and also
+beats spending 9,800 on twice as many slots. Compression's win at 40 pages is a win **per token**, not a win in
+absolute accuracy at a comparable prompt size.
 
-Cost and budget: job 199851 cost **1.88 GPU-hours** over three attempts (two gpu-be preemptions) against the 2.7
-projected; the three cells launched on 2026-12-16 evening are priced at about **4.4 GPU-hours** (from job 192267's
-measured 3 h 22 m full-resolution 40-page base pass x the measured 0.51 reduced-pixel factor, and job 199851's measured
-42-minute pass for the 4-page cell) of the **10.2** left under the 52-hour ceiling.
+**Health of the four arm-E cells** (job 200344, CPU): 1,407/1,407 and 1,500/1,500 rows judged, `judge_unparseable` 0
+everywhere, answers at the 512-token cap 3.27 % and 1.99 % at 40 pages, 0.40 % and 0.20 % on house documents — all
+under the law's 5 % bar and within 0.5 points of the compressed twins (3.27 % / 1.85 % at 4 tokens per slot), so no
+row of this table is an output-truncation artefact. Longest decoder prompt 10,077 tokens. All three evaluation jobs
+COMPLETED exit 0 on the first attempt with the campaign's pinned code (`eval_mm_4b.sh` b46cb720,
+`scripts/eval_mm_docqa.py` ef3c2b35, `scripts/judge_mm_docqa.py` 02bc8748, `pisco/model.py` 2a1cc007,
+`pisco/mm_collator.py` 5a8bb256, `scripts/paired_judge.py` b1b5135d).
 
-**The 60-GPU-hour decision itself is not taken here.** It is a choice of direction, it belongs to the owner, and it is
-with the pisco chats as hand-off `ac979a`. What argues for it: the slots hold 4.1 points more of the page at 4 tokens
-per slot, and the free inference-time version already gains +3.7 / +3.6 points on 4-page documents and +3.4 / +2.2 on
-10-page documents at both seeds. What argues against it: at 40 pages the same manoeuvre loses 5 points; on 10-page
-documents the gain is exactly what plain image shrinking gives for free; the decoder is the part that would have to
-change; and a sibling campaign has just shown that better page rebuilding does not automatically become better answers.
+**Not run, with the reason.** The third budget the arm lists (501,760 px ≈ 490 tokens per page, the twin of 2 tokens
+per slot) was dropped: reading at 2 tokens per slot already loses 11.1 / 12.1 points to the trained rate at 40 pages
+and is flat at 10, so its equal-token row cannot change any decision. It saves about 2.5 GPU-hours.
+
+## 8. The one decision left, and it is the owner's
+
+> **Is a chain *trained* at 4 tokens per slot worth about 60 GPU-hours** (a new chain from stage 1)?
+
+This campaign trains nothing, by law, so it does not take that decision; it reports. **Its own recommendation is no,
+for long documents**, and the reason is the pre-registered veto above, not a judgement made after seeing the numbers.
+
+What argues **against** funding it:
+- At 40 pages, 4 tokens per slot loses **13.6 / 10.9 points** to a plain shrunken page at the same token cost, and
+  loses **5.0 / 4.7 points** to the model's own trained rate.
+- At 10 pages the gain over the trained rate (+3.4 / +2.2) is **exactly** what shrinking the image less buys for free
+  (+0.4 / +0.9 against the raw page, interval across zero).
+- No read in this campaign comes near the owner's "good enough" bar of within 2 points of the uncompressed decoder:
+  the best 40-page read is 21.5 points below it, the rate-4 read 26.2-28.9 points below.
+
+What argues **for** it:
+- The slots do hold more of the page at 4 tokens per slot (+4.1 points of page word recall, n 360, interval above
+  zero), so the loss at 40 pages is a decoder that was never trained to read 9,600 slots, not empty slots. Scope: that
+  measurement is on the stage-2 model and on single pages, never on the finetunes and never at 40 pages.
+- On short documents the free inference-time version already gains **+3.7 / +3.6 points** (4 pages) at both seeds, and
+  still beats the equal-token raw page there by +6.6 / +6.1.
+
+If such a chain is ever trained, the campaign's measurements say: **4 tokens per slot, not finer** (going to 2 adds
+78,000 slots over 360 pages and recovers no more of the page, −0.4 points [−2.5, +1.6]), and **the decoder is the part
+that must change**, not the compressor.
+
+**Also open, and cheaper:** about 6.7 of the 52 GPU-hours are left, enough for arm T — retrieval, keep only the top-4
+or top-8 pages of a document and compress those (≈ 10× fewer slots for the decoder, no raw pages anywhere). The law
+requires one owner checkpoint before the first cell of that arm; it has not been asked for and has not been spent.
