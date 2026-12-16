@@ -19,14 +19,17 @@ Compression rate throughout: **8 tokens per slot, 107.7 slots per document page*
 photos 52.9, text 53.3. The owner's "good enough" bar (2026-12-14), reporting only: compressed question
 answering counts as *there* only within **2 pt** of the uncompressed decoder on the same questions.
 
-**Status 2026-12-16 06:45.** Gate 0 **passed in full**. The new stage 2 (**arm D**) finished healthy on
-2026-12-13. **Gate 1 is read, and it is a trade, not a clean win:** the new slots keep clearly more of
-the pages the document evaluation actually uses (**+5.2 pt**, the bar was +3), they keep far more of an app
-screen (+19.8 pt), and they keep clearly **less** of a dense PDF page (**−7.8 pt**, which breaks the guard)
-and of a chart (−15.7 pt). **Both gate-2 finetunes are now trained and healthy** (jobs 199247 / 199248,
-finished 2026-12-16 06:06 and 06:10, 1 epoch each, 0 NaN, loss beside the control's). Their six answer
-reads are queued (jobs 199747 seed 42 / 199748 seed 43) and take about two hours each once a GPU frees.
-**Nothing is decided for the owner yet: gate 2 is the decision, and no gate-2 answer has been scored.**
+**Status 2026-12-16 09:10 — the campaign's first part is ANSWERED, and the answer is no.**
+Gate 0 passed in full. The new stage 2 (**arm D**) finished healthy. **Gate 1 passed its bar**: the new
+slots rebuild the pages the document evaluation uses **+5.2 pt** more completely. **Gate 2, the gate that
+decides, FAILS**: the two finetunes started from that stage 2 answer document questions **−0.9 pt** (seed
+42) and **0.0 pt** (seed 43) against their controls, where the bar was **+3 pt with the interval above 0 at
+both seeds**. Photos and the main text set are unchanged, so nothing was broken; HotpotQA loses about
+2.4 pt at both seeds. **The finding worth keeping is why**: rebuilding a page better and answering a
+question about it better are not the same thing, and this round separates them for the first time with
+both known-positive controls in place (below, "the headline"). **Open for the owner:** arm T, the second
+half of the question and the larger half of the budget (≈ 55 GPU-h), is at its checkpoint — see
+`campaign_firstshot/BLOCKED.md`.
 
 ## Arm D — the new stage 2, as it ran
 
@@ -102,77 +105,113 @@ is a question about answers, not about rebuilt words, and only gate 2 answers it
 is a real warning: it says the new recipe gives something up, and the held-out document question set at
 gate 2 is where that would show.
 
-**Prediction for gate 2, written now, before the finetunes report:** house documents (infographics, slides,
-scanned pages) gain; **held-out documents, which are dense PDF pages, gain less or lose**; charts do not
-gain on recall evidence and may fall. The one that decides is house documents at both seeds.
+**Prediction for gate 2, written before the finetunes reported, and how it came out.** It said: house
+documents gain; held-out documents (dense PDF pages) gain less or lose; charts do not gain. **Half right.**
+Held-out documents did come out below house documents (−3.0 / −0.3 pt against −0.9 / 0.0 pt), and the
+direction of the recall trade carried into the answers. But **house documents did not gain at all**, so the
+prediction's main clause is wrong and is kept here marked. Charts were predicted not to gain and gained
+slightly (+3.2 pt at seed 42, +1.4 pt at seed 43) — also wrong, in the harmless direction.
 
-## Gates 2 and 3 — do the new slots answer more questions?
+## Gate 2 — do the new slots answer more questions?   **READ 2026-12-16: FAIL at both seeds**
 
-**Trained, not yet scored.** The two first-shot finetunes are done: job **199247** (seed 42, COMPLETED
-0:0 in 10 h 56 m) and **199248** (seed 43, 10 h 53 m), 28,000 rows = **1 epoch** each on one A100. They
-differ from the recorded control finetunes `expQ/rebuild/ft_P_s42` / `ft_P_s43` in **one** setting: the
-start model is the new stage 2 instead of the control stage 2 (the launcher's config check printed
-"3 difference(s), **0 unexpected**", and the saved `config.json` of each new model differs from its
-control's in exactly one key, the path of its own start model).
+Jobs **199747** (seed 42) and **199748** (seed 43), each reading its model on all six sets in **one** job,
+COMPLETED 0:0 in 1 h 46 m and 1 h 47 m on homer-018. Same wrapper, answer cap, page budget, node pool and
+the same eight code checksums as every control read, so every set pairs file for file with its control.
 
-| finetune health check | bar | seed 42 | seed 43 | verdict |
-|---|---|---|---|---|
-| rows seen | 28,000 = 1 epoch (437 steps × 64) | 437 / 437, exit 0 | 437 / 437, exit 0 | **PASS** |
-| numerical health | no NaN | 0 NaN in 63 logged loss points | 0 NaN in 63 | **PASS** |
-| last-10 training loss, beside the control's | read beside, not a bar | **.3848** vs control .392 | **.3892** vs control .400 | as expected |
-| settings that vary | only the start model | 3 differences, 0 unexpected | 3 differences, 0 unexpected | **PASS** |
+**Health, both jobs:** every row judged on every set (1,500 / 1,500 / 365 / 500 / 1,500 / 1,500),
+`judge_unparseable` **0** on all twelve files, **0** `exceeds` in either log, and at most 2 of 1,500
+answers longer than 1,200 characters (**≤ 0.13 %** anywhere near the 512-token cap; the bar is 5 %). The
+answers are short — 10 to 36 characters on average per set — so the cap is not shaping any score here.
 
-**Reading them (queued).** Job **199747** (seed 42) and **199748** (seed 43) each read their model on all
-six sets in one job, in this order: house documents, photos, held-out documents, held-out charts, text,
-then HotpotQA at 10 paragraphs per question. Same wrapper, same answer cap, same page budget, same node
-pool and the same eight code checksums as every control read above, so every set pairs file for file.
+**Blocking known positive, recovered:** on the same 1,500 document questions the uncompressed decoder
+beats the control by **+17.4 pt** [+15.1, +19.7], McNemar p 0.000 (bar ≥ +10 pt). The pairing registers
+real differences, so this gate decides.
 
-| arm | seed | set | n pairs | judge accuracy ↑ | control ↑ | difference (95% CI, McNemar p) | finetune floor | uncompressed decoder ↑ on the same questions | gap to uncompressed (pt) ↓, 2-pt bar | compression rate | answers at the cap ↓ | health | verdict |
+| arm | seed | set | n pairs | judge accuracy ↑ | control ↑ | arm A − control (95 % CI, McNemar p) | finetune floor | uncompressed decoder ↑ on the same questions | gap to uncompressed (pt) ↓, 2-pt bar | compression rate | answers at the cap ↓ | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A (new stage 2 → finetune) | 42 | documents `mm_docqa_1500_1m` | 1,500 | finetuning | **.6500** (re-read, today's code) | — (bar ≥ +3 pt, CI above 0) | 0.6 pt | .824 | control **17.4** — bar not met | 8 tok/slot, 107.7 slots/page | — | — | not read |
-| A | 43 | documents | 1,500 | finetuning | **.6460** (re-read, today's code) | — | 0.9 pt | .824 | control **17.8** — bar not met | same | — | — | not read |
-| A | 42 / 43 | photos `mm_naturalqa_1500` (guard) | 1,500 | finetuning | **.6860 / .6793** (re-read = recorded) | — (breaks if ≤ −1 pt, CI wholly below 0) | 1.5 / 3.3 pt | .7073 | control **2.1 / 2.8** — bar not met | 52.9 slots | — | — | not read |
-| A | 42 / 43 | text `text_mrqa_ood_1500` (guard) | 1,500 | finetuning | **.7180 / .7187** (re-read = recorded) | — | 0.4 / 1.0 pt | .8067 | control **8.9 / 8.8** — bar not met | 53.3 slots | — | — | not read |
-| A | 42 / 43 | **held-out documents**, never scored before (jobs 196756 / 196757) | 365 | finetuning | **.6301 / .6055** | — (reported, decides nothing alone) | — | **.7918** (job 196773) | control **16.2 / 18.6** — bar not met | 107.7 slots/page | 0 unparseable | COMPLETED 0:0 | baseline ready |
-| A | 42 / 43 | **held-out charts**, never scored before (jobs 196756 / 196757) | 500 | finetuning | **.3340 / .3460** | — (a chart gain alone never turns a document miss into a pass) | — | **.5420** (job 196773) | control **20.8 / 19.6** — bar not met | 107.7 slots/page | 0 unparseable | COMPLETED 0:0 | baseline ready |
-| control / ceiling | 42 / 43 | HotpotQA `text_hotpotqa_1500`, **10 paragraphs per question** (jobs 198529 / 198530 / 198531) | 1,500 | — | **.6027 / .6087** | uncompressed − control s42 **+20.9 pt** [+18.3, +23.7], McNemar p 0.000, 396 base-only vs 82 control-only | — | **.8120** | control **20.9 / 20.3** — bar not met | 53.3 slots | 0 unparseable, 0 exceeds | COMPLETED 0:0 | baseline ready; HotpotQA registers a large known gap |
+| A | 42 | **documents** `mm_docqa_1500_1m` — **the gate** | 1,500 | .6407 | .6500 | **−0.9 pt** [−2.9, +1.0], p .391 | 0.6 pt | .8240 | **18.3** — bar not met | 8 tok/slot, 107.7 slots/page | 0 / 1,500 | 0 unparseable, 0 exceeds | **MISS** (bar ≥ +3 pt, CI above 0) |
+| A | 43 | **documents** — **the gate** | 1,500 | .6460 | .6460 | **0.0 pt** [−1.9, +2.0], p 1.000, 115 won / 115 lost | 0.9 pt | .8240 | **17.8** — bar not met | same | 0 / 1,500 | 0 unparseable, 0 exceeds | **MISS** |
+| A | 42 | photos `mm_naturalqa_1500` (guard) | 1,500 | .6913 | .6860 | +0.5 pt [−1.1, +2.2], p .596 | 1.5 pt | .7073 *(provisional)* | 1.6 — **bar met** | 52.9 slots | 2 / 1,500 | 0 unparseable | guard **holds** |
+| A | 43 | photos (guard) | 1,500 | .6813 | .6793 | +0.2 pt [−1.6, +1.9], p .881 | 3.3 pt | .7073 *(provisional)* | 2.6 — bar not met | 52.9 slots | 0 / 1,500 | 0 unparseable | guard **holds** |
+| A | 42 | text `text_mrqa_ood_1500` (guard) | 1,500 | .7120 | .7180 | −0.6 pt [−2.3, +1.1], p .569 | 0.4 pt | .8067 *(provisional)* | 9.5 — bar not met | 53.3 slots | 0 / 1,500 | 0 unparseable | guard **holds** |
+| A | 43 | text (guard) | 1,500 | .7147 | .7187 | −0.4 pt [−2.1, +1.2], p .693 | 1.0 pt | .8067 *(provisional)* | 9.2 — bar not met | 53.3 slots | 1 / 1,500 | 0 unparseable | guard **holds** |
+| A | 42 | held-out documents `heldout_docs_1m` (reported) | 365 | .6000 | .6301 | −3.0 pt [−7.4, +1.6], p .242 | — | .7918 | 19.2 — bar not met | 107.7 slots/page | 0 / 365 | 0 unparseable | reported |
+| A | 43 | held-out documents (reported) | 365 | .6027 | .6055 | −0.3 pt [−4.7, +3.8], p 1.000 | — | .7918 | 18.9 — bar not met | 107.7 slots/page | 0 / 365 | 0 unparseable | reported |
+| A | 42 | held-out charts `heldout_charts_1m` (reported) | 500 | .3660 | .3340 | **+3.2 pt** [+0.6, +5.8], p .020 | — | .5420 | 17.6 — bar not met | 107.7 slots/page | 0 / 500 | 0 unparseable | reported |
+| A | 43 | held-out charts (reported) | 500 | .3600 | .3460 | +1.4 pt [−1.4, +4.2], p .427 | — | .5420 | 18.2 — bar not met | 107.7 slots/page | 0 / 500 | 0 unparseable | reported |
+| A | 42 | HotpotQA `text_hotpotqa_1500`, 10 paragraphs/question | 1,500 | .5780 | .6027 | **−2.5 pt** [−4.3, −0.7], p .013 | — | .8120 | 23.4 — bar not met | 53.3 slots | 0 / 1,500 | 0 unparseable | **loses** |
+| A | 43 | HotpotQA, 10 paragraphs/question | 1,500 | .5847 | .6087 | **−2.4 pt** [−4.2, −0.6], p .011 | — | .8120 | 22.7 — bar not met | 53.3 slots | 0 / 1,500 | 0 unparseable | **loses** |
 
-The control numbers are **this campaign's own re-reads** with today's code, not the recorded ones. On all
-three house sets, at both seeds, the two agree answer for answer and verdict for verdict, and on the
-no-compression path all 100 probed verdicts agree, so the 2026-12-11 merge does not split the comparison.
+**Verdict: gate 2 FAILS.** The bar was documents ≥ +3 pt with the interval above 0 **at both seeds**;
+measured −0.9 and 0.0. The law's fallback reading, PARTIAL (*wider coverage, no document gain*), is not
+available either: it requires held-out charts ≥ +3 pt with the interval above 0 at **both** seeds and no
+guard broken — charts clear it at seed 42 (+3.2) but not at seed 43 (+1.4), and HotpotQA, a text set,
+loses with its interval wholly below 0 at both seeds. The two named guards, photos and MRQA text, hold.
 
-**Where compression stands today against the owner's 2-pt bar.** Nowhere near it except on photos. Today's
-control sits 17.4 pt below the uncompressed decoder on house documents, 16.2 pt on held-out documents,
-20.9 pt on HotpotQA, 20.8 pt on charts — and 2.1 pt on photos, the only set within shouting distance. The
-+3-pt bar this campaign is trying to clear would close about one sixth of the document gap.
+**The second cut the law required** (`expQ/firstshot/gate2_tools/cut_overlap.txt`). Setting aside the
+document questions whose gold page has a near-identical page among the finetune's training pages — 5 of
+1,500 house questions, 4 of 365 held-out questions — moves every difference by **at most 0.3 pt**: house
+documents −0.9 → −0.9 (seed 42) and 0.0 → −0.1 (seed 43). Page overlap explains nothing here.
 
-**Charts: the weakest set, and the new data gives charts little weight.** .334 / .346 is the lowest score
-of any set scored here and sits 20.8 pt below the uncompressed decoder. Against that, charts with captions
-are **9,674 of the 159,353 new rows = 6.1 %**; counting every chart-like page type (charts + rendered
-tables 3,500 + diagrams 2,246 + infographics 2,118) gives **17,538 = 11.0 %**. (The "a third" figure in the
-campaign law means something different: **31.0 %** of the rows come from sources the control never saw —
-new page types 24,700 + charts 9,674 + navigation frames 5,000 + short texts 10,000 = 49,374. Charts are
-one fifth of that third. Correction of an earlier reading of this line: those rows are **not** all without
-a deciding evaluation set — 12,118 of them, the 10,000 scans and the 2,118 infographics, are exactly the
-sources of the gate-1 bar set and of the document question set. The rows with no deciding set are the
-other ~37,000: charts, app screens, rendered tables, diagrams, web pages, navigation frames, short texts.) Gate 1 now adds that
-chart *recall* actually fell 15.7 pt. So no chart gain should be expected from this round.
+## The headline — better page rebuilding did not become better answers
 
-**A regime mistake, corrected and closed (owner, 2026-12-14).** The first HotpotQA reads used 4 paragraphs
-per question. That set carries **10**, so 4 cuts the paragraph holding the answer: the uncompressed decoder
-scored .383 instead of .812, and the controls .446 / .451. Those three files are **invalid regime, not a
-finding**. The re-reads at 10 paragraphs are in the table above and every later HotpotQA read of this
-campaign uses 10. The held-out document and chart sets really do carry 4 pages per question and are right
-as read.
+This is what the round actually bought, and it is worth more than the failed gate. Gate 1 measured the new
+slots rebuilding **+5.2 pt** more of the very pages the document questions are asked about. Gate 2
+measures no answer gain on those questions. The two yardsticks come apart. Joining the two reads question
+by question (`expQ/firstshot/gate2_tools/recall_vs_answer.txt`, zero GPU, stdlib only):
+
+| the 360 gold pages gate 1 scored | n pairs | arm A − control, judge accuracy (95 % CI, McNemar p), seed 42 | seed 43 |
+|---|---|---|---|
+| **pages the new slots rebuild BETTER** (recall up) | 202 | −0.5 pt [−5.9, +5.0], p 1.000 | +3.0 pt [−2.0, +7.9], p .345 |
+| pages the new slots rebuild WORSE (recall down) | 121 | −10.7 pt [−18.2, −4.1], p .007 | −0.8 pt [−7.4, +5.0], p 1.000 |
+| all 360 scored pages | 360 | −4.2 pt [−8.1, −0.3], p .053 | +0.8 pt [−3.1, +4.4], p .775 |
+| the other 1,140 document questions (no recall read) | 1,140 | +0.1 pt [−2.2, +2.5], p 1.000 | −0.3 pt [−2.4, +2.2], p .882 |
+
+This is a metric this campaign built, so the law requires it to recover a known positive before it says
+anything. **Two do, on exactly these 360 questions:** the uncompressed decoder beats the control by
+**+15.6 pt** [+10.8, +20.3] (the subset registers real differences), and inside the control model alone
+the 180 pages it rebuilds best are answered **+11.7 pt** better than the 180 it rebuilds worst (so page
+recall does predict answerability — the split is not measuring noise).
+
+**What both seeds support, and only that:** on the 202 pages whose rebuilding improved, the answer
+difference is −0.5 and +3.0 pt, the interval straddling 0 at both seeds. At n 202 the interval is about
+±5 pt, so a gain of 2–3 pt could still be hiding; what is excluded is a gain of the size the recall gain
+would suggest. The −10.7 pt on worse-rebuilt pages at seed 42 is **one seed only** (seed 43 gives −0.8)
+and is not claimed as a result.
+
+**In plain words.** The compressed slots now carry more of a page's words, and they still answer no more
+questions about it. Writing more of the page into the slots is not the bottleneck. Whatever limits
+compressed document question answering — 17 to 19 pt below reading the page uncompressed — is not how much
+text survives compression, so it will not be fixed by feeding the page-pretraining stage better or broader
+page images. That closes the cheapest remaining hypothesis about the training data, which is exactly what
+the owner bought with this one shot.
+
+## Where compression stands against the owner's 2-pt bar
+
+Unchanged by this round, and the new chain does not change it. Gap to the uncompressed decoder on the same
+questions, arm A seed 42 / 43: house documents **18.3 / 17.8 pt**, held-out documents **19.2 / 18.9**,
+HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and photos **1.6 / 2.6**, the only
+set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
+never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
+
+## Gate 3 / arm T — not started, at its owner checkpoint
+
+Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
+task that compressor was never finetuned on (text questions)? It costs ≈ 55 GPU-h, the larger half of the
+budget, and the law puts an owner checkpoint in front of it. Gate 2's failure changes what that decision
+is about — the start model arm T is specified to use is the stage 2 that just failed to help. The question,
+the options and one recommendation are in `campaign_firstshot/BLOCKED.md`. Spent so far: **≈ 69 of round
+1's 85 GPU-h**; nothing is running.
 
 ## Two things reported next to the headline (promised in advance)
 
-1. **Scanned-document overlap.** 10,000 of the new training pages are scanned documents from the same
-   collection family as part of the document eval questions; the page-image check only catches near-identical
-   pages, not sibling pages of the same source document. The document result will be reported twice: all
-   questions, and with those questions set aside.
+1. **Scanned-document overlap — done, and it changes nothing.** The 5 house-document and 4 held-out
+   document questions whose page has a near-identical page in the finetune's training pages are set aside
+   above; every difference moves by at most 0.3 pt. Both chains train on those same rows, so the cut was
+   always a robustness check rather than a correction.
 2. **The gain belongs to the whole data bundle, not to the page types alone.** The new sets give every page
    a written description, so the "describe" task actually ran at its planned share (.137) where the control
    fell back to transcription (.096, and only .071 on PDF pages) and auto-encoded more instead (.283 vs
-   .208). Both realised mixes are printed in the arm-D table above. No claim here will name the new page
-   types as the sole cause.
+   .208). Both realised mixes are printed in the arm-D table above. No claim here names the new page types
+   as the sole cause of the recall movement — and no claim needs to, since the recall movement bought no
+   answers.

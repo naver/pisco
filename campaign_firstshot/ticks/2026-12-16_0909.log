@@ -1,0 +1,169 @@
+== campaign firstshot wake 2026-12-16_0909  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797379742 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=25.4 idle_h=0.4 min_util=- alert=1 unpushed=0 cron=12 daemon=1 disk_gb=4997 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:199747,199748_max_10h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:199747,199748 (ended)   (NEXT was: wake-when job:199747,199748 max 10h)
+== session b2faa479-fd8b-45a5-834d-de342fe15ef8  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-16_0909   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+109 lines)
+The wait is over — both gate-2 reads ended. Reading the law, state, and known issues.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo "=== CAMPAIGN.md ==="; cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,170p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n '^## ' CAMPAIGN.md
+  ↳ 5:## Mission (+12 lines)
+→ Bash: sed -n '17,101p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+84 lines)
+→ Bash: sed -n '101,170p' CAMPAIGN.md
+  ↳ ## Deliverable — how results reach the owner (+69 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+187 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_firstshot/known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: sacct -j 199747,199748 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList -X 2>/dev/null; echo "=== outdirs ==="; ls -la expQ/199747 expQ/199748 2>/dev/null | head -40
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList  (+4 lines)
+→ Bash: expmon logs 199747 5 2>/dev/null | head -5; echo "---- find logs"; ls -la expQ/firstshot/ft_D_s42/ 2>/dev/null; find . -name "*199747*" -newermt "2026-12-15" 2>/dev/null | head -20
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_199747.out (last 5) <== (+30 lines)
+→ Bash: for j in 199747 199748; do echo "=== $j ==="; grep -nE '^=== (eval_seq set|EXIT)|data_path|judge |^  judge|unparseable|exceeds|n:|^  n ' expQ/longdoc/eval_seq_$j.out | head -80; done
+  ↳ === 199747 === (+101 lines)
+Gate 2 has its answers. Both jobs COMPLETED 0:0, all six sets, 0 unparseable. Now the paired reads against the controls.
+→ Bash: echo "=== ctl s42 eval dir ==="; ls expQ/rebuild/ft_P_s42/eval/*mnt512* 2>/dev/null; echo "=== ctl s43 ==="; ls expQ/rebuild/ft_P_s43/eval/*mnt512* 2>/dev/null; echo "=== armA s42 ==="; ls expQ/firstshot/ft_D_s42/eval/; echo "=== armA s43 =…
+  ↳ === ctl s42 eval dir === (+17 lines)
+→ Bash: ls expQ/firstshot/; echo "=== ctl dirs ==="; for d in expQ/firstshot/ctl_P_s42 expQ/firstshot/ctl_P_s43 expQ/firstshot/base_qwen35_4b; do echo "-- $d"; ls $d/eval/ 2>/dev/null; done
+  ↳ Exit code 2 (+89 lines)
+→ Bash: head -40 scripts/paired_judge.py | grep -nE 'add_argument|def main|usage' ; echo "---"; grep -nE 'add_argument' scripts/paired_judge.py
+  ↳ --- (+6 lines)
+→ Bash: mkdir -p expQ/firstshot/gate2_tools && for s in 42 43; do ⏎ A=expQ/firstshot/ft_D_s$s/eval; C=expQ/firstshot/ctl_P_s$s/eval ⏎ for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.j…
+  ↳ ##### s42 mm_docqa_1500_1m (+109 lines)
+Sign note: `paired_judge` prints `A − B` = control − arm A. Now the blocking known-positive and the health bars.
+→ Bash: echo "=== uncompressed files ==="; ls expQ/base_qwen35_4b/eval/ 2>/dev/null | grep mnt512; echo "=== longread ctl ==="; ls expQ/longread/ctl_P_s42/eval/ 2>/dev/null | grep mnt512 | head
+  ↳ === uncompressed files === (+32 lines)
+→ Bash: B=expQ/base_qwen35_4b/eval ⏎ echo "### KNOWN POSITIVE: uncompressed vs control re-read, house documents, s42" ⏎ python3 scripts/paired_judge.py $B/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json expQ/firstshot/ctl_P_s42/eval/mm_docqa_p…
+  ↳ ### KNOWN POSITIVE: uncompressed vs control re-read, house documents, s42 (+24 lines)
+→ Bash: for j in 199747 199748; do echo "=== $j: exceeds in LOG ==="; grep -ci 'exceed' expQ/longdoc/eval_seq_$j.out; grep -iE 'exceed|error|Traceback|OOM' expQ/longdoc/eval_seq_$j.out | sort | uniq -c | head -10; done
+  ↳ === 199747: exceeds in LOG === (+3 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,glob,os ⏎ MNT=512 ⏎ for s in (42,43): ⏎     d=f"expQ/firstshot/ft_D_s{s}/eval" ⏎     for f in sorted(os.listdir(d)): ⏎         p=os.path.join(d,f) ⏎         if not f.endswith('.json'): continue ⏎         o=js…
+  ↳ s42 mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_15 n=1500 keys=['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'predictio
+→ Bash: grep -rn "at the cap\|at_cap\|share of answers" docs/firstshot_results.md campaign_firstshot/known_issues.md 2>/dev/null | head -10
+  ↳ docs/firstshot_results.md:14:Judge accuracy = share of answers a Qwen3-8B rubric judge marks correct, in [0, 1]; **pt = .01**; answer (+1 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json,os ⏎ def rows(p): ⏎     o=json.load(open(p)) ⏎     if isinstance(o,dict): ⏎         for k in ('results','rows','data'): ⏎             if k in o and isinstance(o[k],list): return o[k] ⏎         for v in o.valu…
+  ↳ s42 armA  pisco_k10_cml4096_mnt512_text_hotpotqa_1500.json     n= 1500 maxchar=  476 meanchar=  25.3 >1200ch=0 (+23 lines)
+Health passes. Now the law's second cut: the same reads without the questions touched by train/eval page overlap.
+→ Bash: ls expQ/dedup/run_196450/ 2>/dev/null; echo "---"; python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/dedup/run_196450/dedup.json')) ⏎ print(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d)) ⏎ " 2>&1 | head
+  ↳ dedup.json (+9 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/dedup/run_196450/dedup.json')) ⏎ pairs=d['pairs'] ⏎ print("n pairs", len(pairs)) ⏎ print("sample", json.dumps(pairs[0], indent=1)[:600]) ⏎ from collections import Counter ⏎ c=Counter(…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/dedup/run_196450/dedup.json')) ⏎ pairs=d['pairs'] ⏎ ks=list(pairs.keys()) ⏎ print(ks) ⏎ for k in ks: ⏎     if 'ft_docpages' in k: print(k, len(pairs[k]), json.dumps(pairs[k][:1])[:500…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/dedup/run_196450/dedup.json')) ⏎ p=d['pairs'] ⏎ for k in ('ft_docpages x docs_1500','ft_docpages x heldout_docs','ft_docpages x heldout_charts','ft_docpages x photos_1500'): ⏎     v=p…
+  ↳ == ft_docpages x docs_1500 <class 'dict'> ['train_images', 'hash_matches', 'train_images_matching_eval', 'eval_hubs_ge5', 'exact_hash', 'train_rows_touched', 'eval_rows_touched', 'eval_rows', 'long_qu (+131 lines)
+→ Bash: sed -n '1,60p' scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+59 lines)
+→ Bash: cat > expQ/firstshot/gate2_tools/cut_overlap.py <<'EOF' ⏎ """Gate-2 second cut: the same paired judge difference with the eval questions whose page has a ⏎ pixel match in the finetune's training pages removed (list from expQ/dedup/run_19645…
+  ↳ house documents s42                all questions          n= 1500  ctl=0.6500 armA=0.6407  armA-ctl=-0.0093 [-0.0293, +0.0100]  p=0.391 (+11 lines)
+Gate 2 is read at both seeds. Recording verdicts first.
+→ Bash: expmon verdict 199747 closed "GATE 2, arm A seed 42, six sets in one job, COMPLETED 0:0 1:46:03 homer-018. Health PASS: all rows judged on every set (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, long…
+  ↳ verdict recorded: 199747 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 199748 closed "GATE 2, arm A seed 43, six sets in one job, COMPLETED 0:0 1:47:26 homer-018. Health PASS: all rows judged (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, 1 of 1500 answers…
+  ↳ verdict recorded: 199748 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+Now a zero-GPU diagnostic the owner's decision needs: did the pages whose rebuilding improved also get answered better?
+→ Bash: ls expQ/firstshot/recall/; echo "---"; python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/recall/d_docqa.json')) if __import__('os').path.exists('expQ/firstshot/recall/d_docqa.json') else None ⏎ print(type(d)) ⏎ " 2>&1 | head -3
+  ↳ d_docqa.json (+13 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ for f in ('d_docqa','p2_docqa'): ⏎     d=json.load(open(f'expQ/firstshot/recall/{f}.json')) ⏎     print(f, list(d.keys())) ⏎     for k,v in d.items(): ⏎         if isinstance(v,list): ⏎             print(" …
+  ↳ d_docqa ['args', 'records'] (+5 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ d=json.load(open('expQ/firstshot/recall/d_docqa.json')) ⏎ r=d['records'][0] ⏎ print({k:(type(v).__name__, (str(v)[:60] if not isinstance(v,(list,dict)) else len(v))) for k,v in r.items()}) ⏎ ids_r={x['query…
+  ↳ {'query_id': ('str', 'presentation-140726083339-phpapp01_95__global-sustainable-en'), 'source': ('str', 'slidevqa'), 'query': ('str', 'Which renewable energy was most produced in Germany in 2011?'), ' (+1 lines)
+→ Bash: ls scripts/longdoc/ | head -20; echo "---"; find . -name "recall_pair.py" 2>/dev/null; echo "---"; grep -n "def \|recall" scripts/longdoc/recall_pair.py 2>/dev/null | head -20
+  ↳ ae_nll.py (+36 lines)
+→ Bash: grep -nE "recall_pair|--ref|--a |--b |python" expQ/firstshot/recall_198524.out | head -20; echo "=== tail ==="; tail -25 expQ/firstshot/recall_198524.out
+  ↳ === tail === (+25 lines)
+→ Bash: ls expQ/firstshot/gate1_tools/; echo "=== how the gate-1 number was produced ==="; grep -rn "d_docqa\|p2_docqa" expQ/firstshot/gate1_tools/* 2>/dev/null | head -10
+  ↳ armD_health.txt (+9 lines)
+→ Bash: head -8 expQ/firstshot/gate1_tools/gate1_docqa_d_minus_p.txt
+  ↳ ref 360 / A 360 / B 360 pages; paired on 360 (+5 lines)
+→ Bash: for f in $(ls expQ/*/recall/*.json expQ/firstshot/recall/*.json 2>/dev/null | sort -u); do n=$(python3 -c " ⏎ import json,sys ⏎ try: ⏎   d=json.load(open('$f')) ⏎   print(len(d.get('records',[])), d.get('args',{}).get('arm','?'), d.get('arg…
+  ↳ 360 ae ?  expQ/archq/recall/ae_ftcomp.json (+11 lines)
+→ Bash: cat > expQ/firstshot/gate2_tools/recall_vs_answer.py <<'PYEOF' ⏎ """Zero-GPU diagnostic for gate 2: on the 360 gold pages gate 1 scored, does a page the new ⏎ stage 2 rebuilds BETTER also get its question answered better?  Joins the gate-1 …
+  ↳ 360 gold pages of the gate-1 bar set: page word recall UP for 202, DOWN for 121, unchanged for 37; mean change +5.2 pt (+10 lines)
+Adding the two controls the law requires before a wake-designed metric says anything.
+→ Bash: cat >> expQ/firstshot/gate2_tools/recall_vs_answer.py <<'PYEOF' ⏎  ⏎ # --- known-positive controls for this wake-designed split (the law: a new metric states its n and ⏎ # --- recovers a known positive before it says anything) --- ⏎ print()…
+  ↳ pages the new slots rebuild BETTER     n= 202  ctl=0.609 armA=0.639  armA-ctl= +3.0 pt [ -2.0,  +7.9]  p=0.345 (+5 lines)
+Both controls pass, so the diagnostic stands. Recording it and telling the sibling campaign.
+→ Bash: expmon note "GATE 2 FAILS, and the reason is the campaign's real finding: better page rebuilding did not become better answers. Arm A (finetune from the new stage 2) MINUS control, paired per question, judge accuracy: house documents -0.9 p…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long "GATE 2 FAILS, and the reason is the campaign's real finding: better page rebuilding did not become better answers. Arm A (finetune from the new stage 2) MINUS control, paired per question, judge accuracy: house documents…
+  ↳ expmon note: 231 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon handoff tell "firstshot GATE 2 FAILS and it matters for lowrate's question: a stage 2 rebuilt on new image sources rebuilds the eval gold pages +5.2 pt better by page word recall (n 360) yet answers document questions no better - hou…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 781): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "firstshot gate 2 FAILS: a stage 2 on new image sources rebuilds eval gold pages +5.2 pt better (page word recall, n 360) yet answers documents no better (-0.9 / 0.0 pt, n 1500 paired, both seeds). Page word recall is NO…
+  ↳ news nfe5f01 posted by pisco:firstshot: firstshot gate 2 FAILS: a stage 2 on new image sources rebuilds eval gold pages +5.2 pt better (page word recall, n 360) yet answers documents no better (-0.9 / (+1 lines)
+→ Bash: wc -l docs/firstshot_results.md && sed -n '1,60p' docs/firstshot_results.md
+  ↳ 178 docs/firstshot_results.md (+60 lines)
+→ Bash: sed -n '60,178p' docs/firstshot_results.md
+  ↳ and give exactly 0.0 when a file is paired with itself. The code merge of 2026-12-11 is inert on **both** (+118 lines)
+→ Bash: python3 - <<'EOF' ⏎ import json ⏎ for f in ("mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json", ⏎           "mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json", ⏎           "mm_docqa_base_px1003520_mnt512_heldout_docs_1m.json", ⏎   …
+  ↳ mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json           n=1500 judge=0.8240 unparse=0 (+5 lines)
+Now rewriting the deliverable with gate 2 read.
+→ Bash: python3 - <<'PYEOF' ⏎ import io ⏎ p = "docs/firstshot_results.md" ⏎ t = open(p).read() ⏎  ⏎ # 1. status paragraph ⏎ old_start = t.index("**Status 2026-12-16 06:45.**") ⏎ old_end = t.index("## Arm D — the new stage 2, as it ran") ⏎ new_statu…
+  ↳ status and prediction rewritten; 184 lines
+→ Bash: python3 - <<'PYEOF' ⏎ p = "docs/firstshot_results.md" ⏎ t = open(p).read() ⏎ i = t.index("## Gates 2 and 3") ⏎ head = t[:i] ⏎  ⏎ new = """## Gate 2 — do the new slots answer more questions?   **READ 2026-12-16: FAIL at both seeds** ⏎  ⏎ Job…
+  ↳ 217 lines (+3 lines)
+→ Bash: wc -l scripts/qafreeze/build_init.sbatch scripts/qafreeze/ft_qafreeze.sbatch scripts/firstshot/ft_fs.sbatch 2>/dev/null; echo "--- conf"; grep -E 'PATCH_LINES|MAX_SUBMIT|MAX_CELLS|CAMP_UNTIL|AUTO_ACCEPT|RETRY' .expmon/campaign/firstshot/cam…
+  ↳ 69 scripts/qafreeze/build_init.sbatch (+5 lines)
+→ Bash: grep -E 'PATCH_LINES|MAX_SUBMIT|MAX_CELLS|UNTIL|AUTO_ACCEPT|RETRY|WRITE_ROOTS' campaign_firstshot/campaign.conf
+  ↳ CAMP_UNTIL='2027-01-15'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+7 lines)
+Writing the owner checkpoint. First, the exact spend figure.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+→ Bash: cat > campaign_firstshot/BLOCKED.md <<'EOF' ⏎ # Owner checkpoint — campaign firstshot, 2026-12-16 ⏎  ⏎ Round 1 is finished and its question is answered. One decision is needed before the second half of the ⏎ budget is spent. Nothing is runn…
+  ↳ 81 campaign_firstshot/BLOCKED.md
+→ Bash: expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (61 rows: 0 results + 61 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: expmon gripe --open --search "display results" 2>&1 | head -20
+  ↳ == 10 open report(s) matching 'display results', every machine, newest first == (+15 lines)
+→ Bash: expmon gripe --same a95163a1 "campaign firstshot, wake 8: the gate that DECIDES the campaign was read this wake (gate 2, judge accuracy at two seeds on six sets, 12 paired comparisons) and 'expmon display --exp firstshot' still writes '61 r…
+  ↳ logged as a +1 of a95163a1 (entry 9f4dd84f) -> /home/hdejean/.claude/feedback/ncp.log (+9 lines)
+→ Bash: expmon gripe --same dfeb99ba "campaign firstshot, wake 8, same cluster, same repo: the law's pre-authorised action says 'a gate needs one of the four launchers this law names to write -> write it under scripts/firstshot/ as a copy of the fr…
+  ↳ logged as a +1 of dfeb99ba (entry e07d1275) -> /home/hdejean/.claude/feedback/ncp.log
+Now a known-issues row for the new symptom, then STATE.md.
+→ Bash: tail -6 campaign_firstshot/known_issues.md
+  ↳ | a base-mode (uncompressed) re-read under new code reproduces the recorded judge accuracy exactly but not every answer string (196772: 100/100 judge verdicts and .7900 = .7900, 95/100 predictions byt (+5 lines)
+→ Bash: cat >> campaign_firstshot/known_issues.md <<'EOF' ⏎ | gate 1's page word recall rises clearly while gate 2's judge accuracy does not move at all on the SAME pages (wake 8, 2026-12-16: +5.2 pt recall n 360 vs -0.9 / 0.0 pt answers n 1500) | …
+  ↳ 90 campaign_firstshot/known_issues.md
+→ Bash: cat > campaign_firstshot/STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 8 — 2026-12-16 09:10 (the declared wait `job:199747,199748` was met: both gate-2 reads ended ⏎ COMPLE…
+  ↳ 176 campaign_firstshot/STATE.md (+1 lines)
+→ Bash: expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"
+→ Bash: grep -o 'gate-documents[a-z-]*' .expmon/campaign/firstshot/*.json .expmon/campaign/firstshot/* 2>/dev/null | sort -u | head -5
+  ↳ .expmon/campaign/firstshot/BRIEF.md:gate-documents-arm-minus-contro (+3 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for l in open('.expmon/campaign/firstshot/points.jsonl'): ⏎     d=json.loads(l); print(d.get('id'), '|', d.get('value'), '|', str(d.get('what'))[:80]) ⏎ " | tail -5
+  ↳ control-reads-three-sets-nobody-has | 196756/196757 | None (+4 lines)
+→ Bash: expmon campaign point gate-documents-arm-minus-contro "-0.9/0.0 pt" "arm A minus control, house document judge accuracy, paired n 1500 per seed: -0.9 pt [-2.9,+1.0] s42 and 0.0 pt [-1.9,+2.0] s43 (jobs 199747/199748). Bar was +3 pt with the…
+  ↳ point gate-documents-arm-minus-contro = -0.9/0.0 pt (+1 lines)
+→ Bash: sed -n '135,140p' campaign_firstshot/CAMPAIGN.md
+  ↳ this law when the evidence refutes it — a wrong prediction is kept and marked, never quietly deleted. A campaign seeded (+4 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p = "campaign_firstshot/CAMPAIGN.md" ⏎ t = open(p).read() ⏎ old = "Gate 2's prediction stands unread; a second prediction is now on record beside it (`docs/firstshot_results.md`): house documents gain, held-out documen…
+  ↳ law updated (+3 lines)
+→ Bash: grep -c "gate-2 half is ALSO WRONG" campaign_firstshot/CAMPAIGN.md; sed -n '138p' campaign_firstshot/CAMPAIGN.md | tail -c 400
+  ↳ 1 (+1 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p = "campaign_firstshot/CAMPAIGN.md" ⏎ t = open(p).read() ⏎ t = t.replace("BREAKS the gate-1 guard. **→ the gate-2 half is ALSO WRONG", ⏎               "BREAKS the gate-1 guard.\n**→ the gate-2 half is ALSO WRONG") ⏎ o…
+  ↳ **Prediction, written before any cell, kept and marked if wrong:** gate 1 shows D − P ≥ +5 (+4 lines)
+→ Bash: echo "=== NEXT ==="; cat campaign_firstshot/NEXT; echo "=== files written this wake ==="; ls -la campaign_firstshot/BLOCKED.md campaign_firstshot/STATE.md docs/firstshot_results.md expQ/firstshot/gate2_tools/; echo "=== campaign jobs runnin…
+  ↳ === NEXT === (+20 lines)
+Wake complete. Gate 2 is decided and the campaign is at its owner checkpoint.
+
+**Gate 2 fails: the new training data answers no more document questions.** Both reads finished clean (jobs 199747/199748, exit 0, every row judged, 0 unparseable, under 0.2 % of answers near the length cap). Arm A minus its control, paired per question, judge accuracy on documents: **−0.9 pt** [−2.9, +1.0] at seed 42 and **0.0 pt** [−1.9, +2.0] at seed 43, n 1,500 each, against a bar of +3 pt with the interval above 0 at both seeds. Photos and the main text set are unchanged (guards hold); HotpotQA loses 2.4–2.5 pt. The gate's blocking sanity check passed (reading pages uncompressed beats the compressed chain by +17.4 pt on the same questions), so the comparison was live.
+
+**The finding worth more than the gate: page rebuilding and question answering came apart.** The same slots rebuild +5.2 pt more of the very pages those questions ask about, yet on the 202 of 360 pages whose rebuilding improved, the answer difference is −0.5 / +3.0 pt with the interval straddling 0 at both seeds. Two known-positive controls recover on those same 360 questions (uncompressed +15.6 pt; inside the control alone, best-rebuilt half +11.7 pt over worst-rebuilt), so the split registers real differences. Conclusion: how much text survives compression is not what limits compressed document QA — better or broader page images in the page-pretraining stage will not close the 17–19 pt gap.
+
+Everything was recorded (verdicts, ledger note, campaign point closed), the deliverable `docs/firstshot_results.md` was rewritten whole, the result was posted to the sibling campaigns, and the law's wrong predictions were marked rather than deleted.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Gate 2 read at both seeds and FAILED: the finetunes started from the new stage 2 answer document questions -0.9 pt [-2.9,+1.0] (seed 42) and 0.0 pt [-1.9,+2.0] (seed 43), paired n 1500 each, against a b…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.3586 turns=70 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Gate 2 read at both seeds and FAILED: the finetunes started from the new stage 2 answer document questions -0.9 pt [-2.9…", "blocked": "campaign_firstshot/BLOCKED.md — should arm T (the frozen-compressor half of the question) run now that the data question…", "gripes": ["+1 on a95163a1 (defect): the gate that decides the campaign was read this wake and `expmon display --exp firstshot` stil…", "+1 on dfeb99ba (gap): the law's pre-authorised action 'write the launcher this law names to write, as a copy of the froz…"], "verdicts": [{"jobid": "199747", "verdict": "closed", "note": "GATE 2, arm A seed 42, six sets in one job, COMPLETED 0:0 1:46:03. Documents -0.9 pt [-2.9,+1.0] p .391 (.6407 vs .6500,…"}, {"jobid": "199748", "verdict": "closed", "note": "GATE 2, arm A seed 43, COMPLETED 0:0 1:47:26. Documents 0.0 pt [-1.9,+2.0] p 1.000 (115 won / 115 lost, n 1500) — MISSES…"}]}
+== final:
+{"next":"waiting-owner","summary":"Gate 2 read at both seeds and FAILED: the finetunes started from the new stage 2 answer document questions -0.9 pt [-2.9,+1.0] (seed 42) and 0.0 pt [-1.9,+2.0] (seed 43), paired n 1500 each, against a bar of +3 pt with the CI above 0 at both seeds. Jobs 199747/199748 COMPLETED 0:0, health PASS on all twelve files (every row judged, judge_unparseable 0, 0 exceeds, <=0.13% of answers near the 512-token cap). Guards hold (photos +0.5/+0.2, MRQA text -0.6/-0.4); HotpotQA at 10 paragraphs loses -2.5/-2.4 with the CI wholly below 0 at both seeds; held-out documents -3.0/-0.3; held-out charts +3.2/+1.4 (so the law's PARTIAL reading is also unavailable). Blocking known positive recovered: uncompressed - control = +17.4 pt [+15.1,+19.7] on the same 1500 questions. The law's dedup second cut moves every difference by <=0.3 pt. Headline finding, built this wake at zero GPU with both required known-positive controls: page word recall and judge accuracy come apart - gate 1 measured +5.2 pt more of those same 360 gold pages rebuilt, yet on the 202 pages whose rebuilding improved the answer difference is -0.5 / +3.0 pt, CI straddling 0 at both seeds (controls: uncompressed +15.6 pt on those questions; inside the control alone the best-rebuilt half is answered +11.7 pt better than the worst-rebuilt). Part 1 of the owner's question is answered 'no'. Round 1 complete at 68.6 of 85 GPU-h; nothing running; no submissions this wake (0 of 3), cells still 19 of 35. Rewrote docs/firstshot_results.md whole, rewrote STATE.md, added 3 known_issues rows, marked both wrong predictions in CAMPAIGN.md, posted news nfe5f01 to the siblings, recorded and closed the campaign point, refreshed the display.","blocked":"campaign_firstshot/BLOCKED.md — should arm T (the frozen-compressor half of the question) run now that the data question is answered 'no'? It costs ~55 GPU-h, past the 5 GPU-h a recommendation may take on its own, and the law puts an owner checkpoint in front of it. Three options given with gate 1's and gate 2's tables; recommendation is option A: run only gate 3's own first step (one T-full finetune at seed 42 from the new stage 2 plus its two text reads against arm A seed 42), ~14 GPU-h, which closes arm T there if the 4,000 extra text rows move text nothing. Noted in the file: the checkpoint carries no T-launcher smoke numbers because the two launchers the law names 'to write' are 53- and 69-line copies against CAMP_PATCH_LINES=40, so a yes starts with a hand-off to the pisco chat for those files.","gripes":["+1 on a95163a1 (defect): the gate that decides the campaign was read this wake and `expmon display --exp firstshot` still writes '61 rows: 0 results + 61 runs' — the page the law names as the owner's default deliverable carries not one judge number. Suggestion: when EXP_RESULTS_CMD yields nothing, fall back to rendering the grid's RESULT/probe column as the results table instead of an empty one.","+1 on dfeb99ba (gap): the law
+== rc=0 secs=998
+== verify: 12/15
+== codereview: none
