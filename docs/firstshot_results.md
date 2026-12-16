@@ -201,7 +201,7 @@ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and pho
 set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
-## Gate 3 / arm T — authorised by the owner on 2026-12-16, first cell not yet launched
+## Gate 3 / arm T — step 1 is RUNNING (launched 2026-12-17)
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
 task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
@@ -210,19 +210,33 @@ recommended staging:
 
 | step | what runs | cost | what decides whether the next step runs |
 |---|---|---|---|
-| 1 (now) | **T-full, seed 42**: the arm-A recipe plus 4,000 text-question rows (32,000 rows = 1 epoch) and text chunks up to 1,024 tokens instead of 256, started from the new stage 2 | ≈ 13 GPU-h + 1 for its two text reads | T-full − arm A seed 42 on MRQA **or** HotpotQA, paired, n 1,500: above 0 with the interval above 0 |
-| 2 | T-frozen seed 42 (same recipe, compressor + connector frozen, only the decoder adapter trains) and both arms at seed 43 | ≈ 41 GPU-h | gate 3: T-frozen − T-full ≥ −2 pt on MRQA **and** HotpotQA, no interval wholly below 0, both seeds |
+| 1 (**running**) | **T-full, seed 42**: the arm-A recipe plus 4,000 text-question rows (32,000 rows = 1 epoch) and text chunks up to 1,024 tokens instead of 256, started from the new stage 2 | ≈ 13 GPU-h + 1 for its two text reads | T-full − arm A seed 42 on MRQA **or** HotpotQA, paired, n 1,500: above 0 with the interval above 0 |
+| 2 (not authorised yet) | T-frozen seed 42 (same recipe, compressor + connector frozen, only the decoder adapter trains) and both arms at seed 43 | ≈ 41 GPU-h | gate 3: T-frozen − T-full ≥ −2 pt on MRQA **and** HotpotQA, no interval wholly below 0, both seeds |
 
 If step 1 shows the extra text rows move text nothing, gate 3 closes there as *no training effect to
 transfer* and ≈ 41 GPU-h are saved.
 
-**What step 1 waits on (not the owner).** The two launchers the law names "to write"
-(`scripts/firstshot/ft_T.sbatch`, `scripts/firstshot/build_init_fs.sbatch`) are 53 and 69 lines against
-the campaign's 40-line patch cap, so the loop may not write them; the same thing happened before arming
-and the project's chat wrote the first two launchers. They are handed to that chat as hand-off `aedef7`,
-together with the law's zero-GPU pre-check (do any of the 32,000 arm-T rows produce a decoder prompt over
-1,024 tokens once text chunks are allowed 1,024? one such row would raise an error mid-finetune). Spent so
-far: **≈ 69 of round 1's 85 GPU-h**, arm T's 55 is on top; nothing is running.
+**Step 1 as submitted**, one chain of three jobs so no wake is needed between them (each starts only if
+the one before it exited 0):
+
+| job | what it is | wall asked | why that number |
+|---|---|---|---|
+| 200475 | 20-step smoke (1,280 of the 32,000 rows) | 1 h 15 | 20 × the measured 89.9 s/step + 10 min model load, × 1.25 |
+| 200476 | T-full seed 42, 500 steps = 32,000 rows = 1 epoch | 16 h | 500 × 89.9 s = 12.5 h, × 1.25 |
+| 200477 | its two text reads: MRQA (4 passages) then HotpotQA (10 passages), 512-token answer cap, 1,500 questions each | 2 h 15 | the same two sets took 38 min inside arm A's six-set read (job 199747), × 3 |
+
+**The checks the law demands before any arm-T GPU hour are done and clean.** The resolved training config
+differs from the reference finetune in 6 keys for T-full and 7 for T-frozen, all of them this arm's
+declared factors and nothing else (jobs 200368-200371, `config_check.py`, "0 unexpected"). The prompt-length
+pre-check — would letting a text chunk reach 1,024 tokens push any row's decoder prompt over the 1,024
+limit, which raises an error mid-finetune? — ran on all 32,000 rows: longest prompt **658** tokens, 99th
+percentile 617, **0 rows over** (job 200381), so no limit had to be raised. The launcher itself is arm A's
+finetune launcher with only the declared changes (`diff -u scripts/firstshot/ft_fs.sbatch
+scripts/firstshot/ft_T.sbatch`), and every shared training and eval file has the same checksum as arm A's
+cells, so T's reads pair with arm A's. Both were written by the project's chat (hand-off `aedef7`, closed
+2026-12-17, 0 GPU-h): they are 53 and 69 lines against this campaign's 40-line patch cap.
+
+Spent so far: **≈ 69 of round 1's 85 GPU-h**; arm T's 55 is on top of that, of which this chain asks ≈ 16.
 
 ## Two things reported next to the headline (promised in advance)
 

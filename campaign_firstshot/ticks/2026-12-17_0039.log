@@ -1,0 +1,151 @@
+== campaign firstshot wake 2026-12-17_0039  reasons=handoff-done,idle,condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797435542 live=- running=0 pending=0 problems=0 problems_other=3 new=0 gpuh24=14.5 idle_h=15.9 min_util=- alert=0 unpushed=1 cron=13 daemon=1 disk_gb=4309 sig=ba6a75f0 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_handoff:aedef7_max_24h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: handoff:aedef7 (done)   (NEXT was: wake-when handoff:aedef7 max 24h)
+== session 91a530b1-a900-4905-b8b5-d7d0f7a33f31  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-17_0039   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+123 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo ---; cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,172p' CAMPAIGN.md
+  ↳ ## Budget and caps (+82 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+193 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff show aedef7 2>&1 | head -100
+  ↳ hand-off aedef7 · pisco:firstshot -> pisco (its chats) · filed 3h ago (2026-12-16 20:46) (+58 lines)
+→ Bash: expmon handoff show aedef7 2>&1 | tail -20
+  ↳ please write it while in context. Copy scripts/qafreeze/build_init.sbatch with the new chain's paths: (+19 lines)
+→ Bash: ls -la scripts/firstshot/ && echo "=== audit job 200381 ===" && find . -name "*200381*" -newermt "2026-12-16" 2>/dev/null | head; echo "---"; expmon logs 200381 60 2>&1 | tail -50
+  ↳ total 83 (+81 lines)
+→ Bash: cat scripts/firstshot/audit_T.py; echo "=== LOG HEAD ==="; head -60 expQ/firstshot/cpu_200381.out
+  ↳ """Arm T prompt-length check (campaign firstshot, gate 3; hand-off aedef7), CPU only: the 32,000 arm-T rows through (+94 lines)
+→ Bash: grep -n "compressor_max_length" pisco/mm_collator.py | head -30; echo "=== audit_prompt_lengths _collator ==="; sed -n '1,80p' scripts/audit_prompt_lengths.py
+  ↳ 89:    The image is one atomic compressor chunk; `compressor_max_length` only bounds text chunks. (+89 lines)
+→ Bash: cat scripts/firstshot/ft_T.sbatch
+  ↳ #!/bin/bash (+86 lines)
+→ Bash: diff -u scripts/firstshot/ft_fs.sbatch scripts/firstshot/ft_T.sbatch
+  ↳ --- scripts/firstshot/ft_fs.sbatch	2026-12-11 22:50:13.000000000 +0900 (+86 lines)
+→ Bash: git status --short scripts/firstshot/ && echo "=== last commits ===" && git log --oneline -5 && echo "=== cfg job 200368 tail ===" && tail -25 expQ/firstshot/ft_Tfull_s42_cfg/cfg_stdout.txt 2>/dev/null; ls expQ/firstshot/ | head -40
+  ↳ ?? scripts/firstshot/audit_T.py (+74 lines)
+→ Bash: cat campaign_firstshot/known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: grep -n -i -E "smoke|after-commit|eval_mm_4b|hotpot|CML|dependency" campaign_firstshot/known_issues.md | head -40
+  ↳ 26:| gpu-be job shows CANCELLED / PREEMPTED then PENDING or RUNNING again (`scontrol show job J` → Restarts>0); `expmon check` prints `✗ slurm-cancelled` on the PENDING id; the tick may wake on it as  (+16 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     try: r=json.loads(line) ⏎     except: continue ⏎     if str(r.get('jobid')) in ('199747','199248','199247'): ⏎         print(json.dumps(r, indent=1)[:2500]); prin…
+  ↳ { (+113 lines)
+→ Bash: expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: sacct -j 199247,199248,199747 -X -o JobID,JobName%20,State,Elapsed,NodeList 2>/dev/null; echo "=== eval log sets ==="; ls -la eval_mm_4b_199747.out 2>/dev/null || find . -maxdepth 2 -name "*199747*" 2>/dev/null | head
+  ↳ JobID                     JobName      State    Elapsed        NodeList  (+5 lines)
+→ Bash: ls expQ/firstshot/*199747* expQ/199747 2>/dev/null; find . -maxdepth 3 -name "*199747*" -newermt "2026-12-15" 2>/dev/null | head -10; echo "=== eval_seq header ==="; head -40 scripts/longdoc/eval_seq.sbatch
+  ↳ (eval):1: no matches found: expQ/firstshot/*199747* (+33 lines)
+→ Bash: grep -n "eval_seq set\|wrote \|=== EXIT" expQ/longdoc/eval_seq_199747.out | head -40
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+24 lines)
+→ Bash: ls -la --time-style=+%H:%M expQ/firstshot/ft_D_s42/eval/ | grep mnt512
+  ↳ -rw-rw-r-- 1 hdejean hdejean 817236 08:41 mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+5 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -20; echo "=== free ==="; gpucap free 2>&1 | tail -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+17 lines)
+→ Bash: ls -d expQ/firstshot/D/model expQ/firstshot/init_T_s42 expQ/firstshot/init_T_s43 expQ/firstshot/ft_Tfull_s42 2>&1; echo "---"; ls expQ/firstshot/ | grep -i "^ft_T\|init_T"
+  ↳ ls: cannot access 'expQ/firstshot/ft_Tfull_s42': No such file or directory (+14 lines)
+→ Bash: for j in 200368 200369 200370 200371; do echo "=== $j ==="; grep -a -A20 "difference" expQ/firstshot/ft_T_${j}.out | head -25; done
+  ↳ === 200368 === (+11 lines)
+→ Bash: echo "=== NOW ===" && md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py ft_mm_4b.sh pisco/train.py pisco/mm_utils.py | cut -c1-8…
+  ↳ === NOW === (+50 lines)
+→ Bash: expmon launch --exp firstshot --stage T_smoke --parent 196755 --after-commit --time 1:15:00 --dry-run scripts/firstshot/ft_T.sbatch full 42 20 2>&1 | tail -20
+  ↳ would submit: sbatch --time 1:15:00 --hold scripts/firstshot/ft_T.sbatch full 42 20 (+3 lines)
+→ Bash: expmon note --exp firstshot "ARM T, gate-3 step 1, cell 1 of 3 this wake: 20-step GPU smoke of scripts/firstshot/ft_T.sbatch full 42 (= 1,280 of the 32,000 rows, ~160 of them the new text rows). Why: hand-off aedef7 delivered the launcher w…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp firstshot "x" 2>&1 | head -20
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: tail -3 EXPERIMENTS.md; echo "=== note help ==="; expmon note --help 2>&1 | head -30
+  ↳ - 2026-12-17 00:06 [exp nested] Matryoshka cheap test, JUDGE (1,500 document questions, paired, 60-step finetunes ctl 199944 / nested 199949; evals 200334, 200338-200342): every slot .585 vs .610 = -2 (+9 lines)
+→ Bash: expmon launch --exp firstshot --stage T_smoke --parent 196755 --after-commit --time 1:15:00 scripts/firstshot/ft_T.sbatch full 42 20 2>&1 | tail -8
+  ↳ Submitted batch job 200475 (+7 lines)
+→ Bash: expmon note -j 200475 --did "arm T gate-3 step 1: 20-step GPU smoke of ft_T.sbatch full 42 (1,280 of 32,000 rows), the smoke hand-off aedef7 did not run" --saw "config-only jobs 200368-200371 clean (6/7 diffs, 0 unexpected); prompt-length p…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp firstshot --stage T --parent 196755 --time 16:00:00 --dependency afterok:200475 --dry-run scripts/firstshot/ft_T.sbatch full 42 2>&1 | tail -8
+  ↳ would submit: sbatch --time 16:00:00 --dependency afterok:200475 scripts/firstshot/ft_T.sbatch full 42 (+3 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 196755 --time 16:00:00 --dependency afterok:200475 scripts/firstshot/ft_T.sbatch full 42 2>&1 | tail -6
+  ↳ job id:  200476 (+5 lines)
+→ Bash: expmon note -j 200476 --did "arm T, T-full seed 42, the ONE finetune gate 3 allows first: 32,000 rows = 500 steps = 1 epoch from expQ/firstshot/D/model, CML 1024, afterok on smoke 200475" --saw "arm A measured 89.9 s/step (199247: 437 steps…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp firstshot --stage T --parent 200476 --env MNT=512 --env PX=1003520 --time 2:15:00 -p gpu-be --exclude=homer-[005-009] -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e /beegfs/scratch/user/hdejean/p…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009]
+→ Bash: expmon launch --exp firstshot --stage T --parent 200476 --env MNT=512 --env PX=1003520 --time 2:15:00 -p gpu-be --exclude='homer-[005-009]' -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e /beegfs/scratch/user/hdejean…
+  ↳ line (PX=0.3 expmon launch ...). A recorded env tells two cells apart for the closed-arm refusal. (+9 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 200476 --env MNT=512 --env PX=1003520 --time 2:15:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:200476 --dry-run -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_…
+  ↳ would submit: sbatch --time 2:15:00 -p gpu-be --exclude=homer-[005-009] --dependency afterok:200476 -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e /beegfs/scratch/user/hdejean (+4 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 200476 --env MNT=512 --env PX=1003520 --time 2:15:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:200476 -o /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_%j.out -e …
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:15:00 (+5 lines)
+→ Bash: expmon note -j 200477 --did "gate-3 step 1 read, chained afterok on T-full s42 (200476): MRQA then HotpotQA, MNT=512 PX=1003520 CML=4096, TOPK 4 then 10, same eval code md5s as arm A seed 42 (job 199747)" --saw "arm A s42 text baselines alr…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon handoff --help 2>&1 | head -20; echo "=== tells ==="; expmon handoff list 2>&1 | tail -25
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+45 lines)
+→ Bash: ls .expmon/ | head -20; grep -rl "firstshot" .expmon/news* 2>/dev/null; cat .expmon/news.jsonl 2>/dev/null | python3 -I -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     try: r=json.loads(l) ⏎     except: continue ⏎     print(r.get('from')…
+  ↳ Exit code 1 (+21 lines)
+→ Bash: find ~/.expmon /beegfs/scratch/user/hdejean/pisco/.expmon -name "*tell*" -o -name "*news*" 2>/dev/null | head; echo "---"; grep -c . .expmon/handoffs.jsonl 2>/dev/null; python3 -I -c " ⏎ import json,os ⏎ p='/home/hdejean/.expmon/handoffs.js…
+  ↳ /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/instr/news.seen (+11 lines)
+→ Bash: find / -maxdepth 6 -name "news.jsonl" -path "*expmon*" 2>/dev/null | head -3; echo "---seen---"; cat .expmon/campaign/lowrate/news.seen 2>/dev/null | head -5
+  ↳ PreToolUse:Bash hook error: campaign guard: `find`: a search over / would read the protected path /home/hdejean/.ssh: search a narrower folder that does not hold it. Do not look for another spelling: 
+→ Bash: find .expmon /home/hdejean/.expmon -name "news*" 2>/dev/null | head -20; echo "--- firstshot news.seen ---"; head -5 .expmon/campaign/firstshot/news.seen 2>/dev/null
+  ↳ .expmon/campaign/instr/news.seen (+13 lines)
+→ Bash: grep -rn "GATE 2" .expmon/campaign/*/news.auto.json 2>/dev/null | head -3; echo "---"; python3 -I -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/firstshot/news.auto.json')) ⏎ print(json.dumps(d)[:1500]) ⏎ "
+  ↳ --- (+1 lines)
+→ Bash: ls -la .expmon/campaign/firstshot/ | head -25; echo "=== CODEREVIEW ==="; ls -la .expmon/campaign/firstshot/CODEREVIEW.md campaign_firstshot/CODEREVIEW.md 2>&1 | head -3
+  ↳ total 871 (+27 lines)
+→ Bash: expmon gripe --open --search "sbatch flag" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "usage help" 2>&1 | head -15
+  ↳ == 29 open report(s) matching 'sbatch flag', every machine, newest first == (+34 lines)
+→ Bash: expmon gripe --same 4043073a "Same gap on the CLI, not only the MCP tool: 'expmon launch --exp firstshot ... -o PATH -e PATH script.sh args' (wake 2026-12-17) printed the whole usage text and submitted NOTHING, with no line naming -o as the…
+  ↳ logged as a +1 of 4043073a (entry cdf4218a) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: tail -6 campaign_firstshot/known_issues.md | cut -c1-200
+  ↳ | a shell `for s in "tag path"; set -- $s` loop silently does not split the words (wake 6: tee wrote a file literally named "gate1_docqa expQ/.../ref_docqa.json_d_minus_p.txt" and every run failed on  (+5 lines)
+→ Bash: cat >> campaign_firstshot/known_issues.md <<'EOF' ⏎ | `expmon launch … -o <path> -e <path> <script> …` prints the whole usage text and submits NOTHING, with no line naming `-o` (wake 10, 2026-12-17, the arm-T eval) | `-o` / `-e` are not in …
+  ↳ | `expmon note --exp <label> "<a launch-intent paragraph>"` is refused with a us (+1 lines)
+→ Bash: grep -n "^#\|^##\|arm T\|Arm T\|gate 3\|Gate 3" docs/firstshot_results.md | head -40; echo "---"; wc -l docs/firstshot_results.md
+  ↳ 1:# First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+17 lines)
+→ Bash: sed -n '204,226p' docs/firstshot_results.md
+  ↳ ## Gate 3 / arm T — authorised by the owner on 2026-12-16, first cell not yet launched (+21 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p = "docs/firstshot_results.md" ⏎ lines = open(p, encoding="utf-8").read().split("\n") ⏎ # lines are 0-indexed; replace original lines 204..225 (1-indexed) inclusive ⏎ start, end = 204, 225 ⏎ new = """## Ga…
+  ↳ set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were (+11 lines)
+→ Bash: sed -i 's/launched 2026-12-17 00:5x/launched 2026-12-17/' docs/firstshot_results.md && sed -n '225,245p' docs/firstshot_results.md
+  ↳ | 200476 | T-full seed 42, 500 steps = 32,000 rows = 1 epoch | 16 h | 500 × 89.9 s = 12.5 h, × 1.25 | (+20 lines)
+→ Bash: expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (64 rows: 0 results + 64 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: cat > campaign_firstshot/STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 10 — 2026-12-17 00:50, woken because hand-off `aedef7` came back **done**. **The two arm-T ⏎ launcher…
+  ↳ 193 campaign_firstshot/STATE.md
+→ Bash: squeue -u hdejean -j 200475,200476,200477 -o "%.10i %.14j %.9T %.10M %.20R" 2>&1
+  ↳ JOBID           NAME     STATE       TIME     NODELIST(REASON) (+3 lines)
+→ Bash: printf 'wake-when job:200475 max 3h\nfull\n' > campaign_firstshot/NEXT && cat campaign_firstshot/NEXT
+  ↳ wake-when job:200475 max 3h (+1 lines)
+→ Bash: expmon note --exp firstshot --did "wake 10: hand-off aedef7 came back done; checked its three deliverables and launched arm T step 1 as one chain 200475 (20-step smoke, held --after-commit) -> 200476 (T-full s42, 500 steps = 1 epoch) -> 200…
+  ↳ expmon note: 93 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Arm T's first cell is launched. Summary of the wake:
+
+**Done**
+- Hand-off `aedef7` came back **done** — the two arm-T launchers and the prompt-length audit exist. I checked all three rather than taking the note on trust: `ft_T.sbatch` diffs from arm A's finetune launcher **only** in the declared factors (third dataset, 28,000 → 32,000 rows, text chunk limit 256 → 1,024, the full/frozen start switch); config-only jobs 200368-200371 print "0 unexpected"; the 32,000-row prompt audit (job 200381) gives a longest decoder prompt of **658 of 1,024, 0 rows over**, so no limit had to be raised; every shared training/eval file has the same checksum as arm A's cells, so T's reads will pair with arm A's.
+
+**Launched** — one chain, no wake needed between its links (3 of 3 submissions):
+| job | what | wall asked | basis |
+|---|---|---|---|
+| 200475 | 20-step smoke (1,280 of 32,000 rows), held until the tick commits the untracked launchers | 1 h 15 | 20 × measured 89.9 s/step + load, × 1.25 |
+| 200476 | T-full seed 42, 500 steps = 32,000 rows = 1 epoch | 16 h | 500 × 89.9 s = 12.5 h, × 1.25 |
+| 200477 | its MRQA + HotpotQA reads, 512-token answer cap, n 1,500 each | 2 h 15 | the same two sets took 38 min in job 199747, × 3 |
+
+≈ 16 GPU-h of arm T's authorised 55. The reads decide whether step 2 (frozen twin + seed 43, ≈ 41 GPU-h) runs at all: arm A seed 42's baselines are MRQA .7120, HotpotQA .5780.
+
+**Also:** 4 rows added to `known_issues.md`, 2 gripes filed as +1s (expmon's `-o/-e` needing a literal `--`; the note length cap), the deliverable's gate-3 section rewritten, display refreshed, STATE.md rewritten.
+
+**Your action: nothing.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:200475 max 3h", "summary": "Hand-off aedef7 returned done, so arm T (gate 3, step 1) is launched as one chain: 20-step smoke 200475 (held --after-commit, the launchers are still untracked) -> T-full s…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.5749 turns=61 is_error=False denials=1
+== declared: {"next": "wake-when", "wake_when": "job:200475 max 3h", "summary": "Hand-off aedef7 returned done, so arm T (gate 3, step 1) is launched as one chain: 20-step smoke 200475 (held --after-commit, the launchers are still untracked) -> T-full seed 42 200476 (32,000 rows = 500 steps = 1 epoch, 16 h from the measured 89.9 s/step) -> its MRQA + HotpotQA read 200477 (MNT=512 PX=1003520 CML=4096, TOPK 4 then 10). Before launching I verified the chat's deliverables myself: …", "launched": ["200475 — arm T 20-step GPU smoke, ft_T.sbatch full 42, held until the tick commits (--after-commit), --time 1:15:00", "200476 — T-full seed 42, 32,000 rows = 500 steps = 1 epoch from expQ/firstshot/D/model, afterok:200475, --time 16:00:00", "200477 — MRQA then HotpotQA read of T-full seed 42 (eval_seq.sbatch, MNT=512 PX=1003520 CML=4096, TOPK 4 then 10), afterok:200476, --time 2:15:00"], "verdicts": [], "gripes": ["+1 of 4043073a (gap): expmon launch on the CLI prints the whole usage text and submits nothing when -o/-e appear before the script path; they must sit before a literal '--', with no error line naming them", "+1 of 2a79f514 (gap): expmon note refuses an over-length note with a usage dump whose hint is 10 lines down, and probing the limit writes an unremovable junk ledger line"]}
+== final:
+{"next":"wake-when","wake_when":"job:200475 max 3h","summary":"Hand-off aedef7 returned done, so arm T (gate 3, step 1) is launched as one chain: 20-step smoke 200475 (held --after-commit, the launchers are still untracked) -> T-full seed 42 200476 (32,000 rows = 500 steps = 1 epoch, 16 h from the measured 89.9 s/step) -> its MRQA + HotpotQA read 200477 (MNT=512 PX=1003520 CML=4096, TOPK 4 then 10). Before launching I verified the chat's deliverables myself: ft_T.sbatch diffs from arm A's launcher only in the declared factors; config jobs 200368-200371 print 0 unexpected; the prompt-length pre-check (job 200381, all 32,000 rows at compressor_max_length 1024) gives max 658 of 1024, p99 617, 0 over, so no decoder_max_length change; every shared training/eval md5 matches arm A's cells, so T pairs with arm A. ~16 of arm T's authorised 55 GPU-h committed; 3 of 3 submissions used; 22 of 35 cells. No result decided this wake; gate 2 stays FAILED at both seeds. Nothing needs the owner. Waking at the smoke to record its health (loss finite, no OOM at the 1,024-token chunk limit) and to copy checkpoint-100 before Trainer rotation deletes it at step 300.","launched":["200475 — arm T 20-step GPU smoke, ft_T.sbatch full 42, held until the tick commits (--after-commit), --time 1:15:00","200476 — T-full seed 42, 32,000 rows = 500 steps = 1 epoch from expQ/firstshot/D/model, afterok:200475, --time 16:00:00","200477 — MRQA then HotpotQA read of T-full seed 42 (eval_seq.sbatch, MNT=512 PX=1003520 CML=4096, TOPK 4 then 10), afterok:200476, --time 2:15:00"],"verdicts":[],"gripes":["+1 of 4043073a (gap): expmon launch on the CLI prints the whole usage text and submits nothing when -o/-e appear before the script path; they must sit before a literal '--', with no error line naming them","+1 of 2a79f514 (gap): expmon note refuses an over-length note with a usage dump whose hint is 10 lines down, and probing the limit writes an unremovable junk ledger line"]}
+== rc=0 secs=748
+== verify: 13/16
+== news nd834b7 posted for pisco:firstshot by its tick: The two named guards hold. Photos +0.5 [−1.1, +2.2] / +0.2 [−1.6, +1.9]; text MRQA at CML 4096 −0.6 [−2.3, +1.1] / −0.4 [−2.1, +1.2] (n 1,500 each). One set loses: HotpotQA at 10 paragraphs, −2.5 [−4.3, −0.7] p .013 and −2.4 [−4.2, −0.6] p .011 — recorded as a loss beside the gate, since the law names MRQA as the text guard.
+== codereview: none

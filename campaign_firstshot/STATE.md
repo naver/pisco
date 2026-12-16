@@ -1,34 +1,36 @@
 # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 9 — 2026-12-16 20:40, woken by the owner (`gate,request`). **The owner answered the arm-T
-checkpoint: "yes". Arm T is authorised (up to its 55 GPU-h) and starts with ONE finetune — T-full at
-seed 42 — exactly as the law's gate-3 order already fixed. Nothing was launched this wake: the two arm-T
-launchers do not exist and the loop may not write them (53 and 69 lines against a 40-line patch cap), so
-they went to the project's chat as hand-off `aedef7`.** No GPU spent, 0 of 3 submissions used.
-Everything below is re-derivable from `expmon grid firstshot`, the jobs named and the saved files named.
+Wake 10 — 2026-12-17 00:50, woken because hand-off `aedef7` came back **done**. **The two arm-T
+launchers now exist, their pre-checks are clean, and arm T step 1 is LAUNCHED as one three-job chain:
+20-step smoke → the T-full seed-42 finetune → its two text reads.** 3 of 3 submissions used, ≈ 16 GPU-h
+committed out of arm T's authorised 55. Nothing needs the owner. Everything below is re-derivable from
+`expmon grid firstshot`, the jobs named and the files named.
 
 ## What this wake did
-1. **Executed the owner REQUEST** of 2026-12-16 20:14 and 20:15 (two blocks, the same answer twice:
-   `yes` to "Should arm T run — and is it still worth 55 GPU-hours?"). Recorded in the ledger
-   (`expmon note --exp firstshot`), in `CAMPAIGN.md` ("Owner checkpoint" now reads PASSED with the date
-   and the reading), and here; then deleted `REQUEST` and the answered `BLOCKED.md`. The empty `GATE`
-   file of the same minute carries no instruction and is left in place (same as sibling lowrate).
-2. **Read what "yes" means from the law, not from the options list.** Gate 3 already prescribes the
-   order: *T-full seed 42 runs ALONE first* and the other three T finetunes run only if the 4,000 extra
-   text rows moved text at all. That is the staging the checkpoint's recommended option A described, so
-   there is nothing left to ask: arm T runs, staged, inside 55 GPU-h.
-3. **Filed hand-off `aedef7` to the pisco chat** — `scripts/firstshot/ft_T.sbatch`,
-   `scripts/firstshot/build_init_fs.sbatch` and the law's zero-GPU prompt-length pre-check of the 32,000
-   arm-T rows at `compressor_max_length` 1,024 (the audit script is shared and the campaign may not edit
-   it). The hand-off carries the full recipe, the output paths and the config-check allow list.
-4. **Amended the law in one place (a clarification, not a relaxation):** the T config-check allow list
-   now names `data.samples`. Arm T trains 32,000 rows against the control's 28,000 — a factor the arms
-   table already declares — and without the key `config_check.py` would kill every T cell as UNEXPECTED
-   minutes after it starts. No other key added.
-5. **Repaired the one verifier finding that could be repaired this wake** (see "Verifier" below): the
-   headline's second known positive now has an interval and a test, plus a split-free form.
-6. Added two rows to `known_issues.md`; rewrote the three affected sections of the deliverable
-   `docs/firstshot_results.md`; refreshed `expmon display --exp firstshot`.
+1. **Read the closed hand-off `aedef7`** (done by the pisco chat, 0 GPU-h) and checked its three deliverables
+   myself rather than on its word:
+   - `scripts/firstshot/ft_T.sbatch` — reviewed as `diff -u scripts/firstshot/ft_fs.sbatch
+     scripts/firstshot/ft_T.sbatch`: it is arm A's finetune launcher with **only** the declared factors
+     (the third dataset + `data.samples` 28,000 → 32,000, `collator_kwargs.compressor_max_length` 256 →
+     1,024, the `full|frozen` start-model switch, the output/log names). No bar, guard or config check is
+     weakened; the overwrite guard, the FACTORS line, the md5 block and the in-run config check are intact.
+   - config-only proof: jobs **200368-200371** (full / frozen × s42 / s43) exit 0, `[config_check] 6
+     difference(s), 0 unexpected` (full) and `7 … 0 unexpected` (frozen) — i.e. every difference from the
+     reference finetune is one of this arm's allow-list keys.
+   - the law's zero-GPU prompt-length pre-check: job **200381**, all 32,000 rows through the training
+     collator at `compressor_max_length` 1,024 → longest decoder prompt **658** of 1,024, p99 617, median
+     566, **0 rows over**. So `decoder_max_length` did NOT have to be raised and both T arms keep 1,024.
+   - `expQ/firstshot/init_T_s42` and `init_T_s43` (the frozen twin's start model) are already built and
+     checked (job 200382, md5 OK ×4 each, 696 keys, 0 shape mismatch). Needed only at step 2.
+2. **Checked that T will pair with arm A**: every shared file has the md5 arm A's cells recorded —
+   `ft_mm_4b.sh 2b2a9f00`, `pisco/train.py 6edaec6d`, `pisco/model.py 2a1cc007`, `pisco/mm_collator.py
+   5a8bb256`, `pisco/mm_utils.py c3ddfd97`, `eval_mm_4b.sh b46cb720`, `scripts/eval_mm_docqa.py ef3c2b35`,
+   `scripts/judge_mm_docqa.py 02bc8748`, `scripts/paired_judge.py b1b5135d`. Git 309a1f8.
+3. **Launched the chain** (below). The smoke carries `--after-commit` because the three new files are still
+   untracked: it waits on hold until the tick commits them, so no GPU hour runs code that is not in git.
+4. Added four rows to `known_issues.md`, filed two gripes (+1 of `4043073a`, +1 of `2a79f514`), rewrote the
+   "Gate 3 / arm T" section of the deliverable `docs/firstshot_results.md`, refreshed
+   `expmon display --exp firstshot`.
 
 ## TL;DR — where the campaign stands (readable as an email)
 
@@ -56,87 +58,85 @@ Everything below is re-derivable from `expmon grid firstshot`, the jobs named an
 - **The law's dedup second cut changes nothing** (`expQ/firstshot/gate2_tools/cut_overlap.txt`): setting
   aside the 5 house-document and 4 held-out-document questions whose gold page has a pixel match among
   the finetune's training pages moves every difference by ≤ 0.3 pt.
-- **THE HEADLINE — better page rebuilding did not become better answers, and its two known positives are
-  now both properly backed.** Gate 1 measured the new slots rebuilding **+5.2 pt** more of the very 360
-  gold pages these questions ask about; gate 2 measures no answer gain on them. Split by the sign of the
-  per-page recall change (`expQ/firstshot/gate2_tools/recall_vs_answer.txt`, re-run this wake): on the
-  **202 pages rebuilt BETTER** the answer difference is **−0.5 pt [−5.9, +5.0] p 1.000** (s42) and
-  **+3.0 pt [−2.0, +7.9] p .345** (s43) — straddling 0 at both seeds. Known positives on exactly these
-  360 questions: (1) the uncompressed decoder scores **+15.6 pt [+10.8, +20.3]** higher; (2) inside the
-  control model alone the 180 best-rebuilt pages are answered **+11.7 pt** better than the 180
-  worst-rebuilt, now with **[+2.2, +21.7]** (two-sample bootstrap, 2,000 draws) and **permutation
-  p .027**; (3) the same control without any hand-chosen split: **r = +0.145, permutation p .0025**
-  (point-biserial, page word recall vs the answer being right, n 360). At n 202 the interval is ≈ ±5 pt,
-  so a 2–3 pt gain could hide; what is excluded is a gain of the size the recall gain would suggest.
+- **THE HEADLINE — better page rebuilding did not become better answers.** Gate 1 measured the new slots
+  rebuilding **+5.2 pt** more of the very 360 gold pages these questions ask about; gate 2 measures no
+  answer gain on them. Split by the sign of the per-page recall change
+  (`expQ/firstshot/gate2_tools/recall_vs_answer.txt`): on the **202 pages rebuilt BETTER** the answer
+  difference is **−0.5 pt [−5.9, +5.0] p 1.000** (s42) and **+3.0 pt [−2.0, +7.9] p .345** (s43) —
+  straddling 0 at both seeds. Known positives on exactly these 360 questions: (1) the uncompressed
+  decoder scores **+15.6 pt [+10.8, +20.3]** higher; (2) inside the control model alone the 180
+  best-rebuilt pages are answered **+11.7 pt** better than the 180 worst-rebuilt, **[+2.2, +21.7]**
+  (two-sample bootstrap, 2,000 draws), **permutation p .027**; (3) the same control without any
+  hand-chosen split: **r = +0.145, permutation p .0025** (point-biserial, page word recall vs the answer
+  being right, n 360). At n 202 the interval is ≈ ±5 pt, so a 2–3 pt gain could hide; what is excluded is
+  a gain of the size the recall gain would suggest.
 - `provisional:` the **−10.7 pt [−18.2, −4.1] p .007** on the 121 pages rebuilt *worse* is **one seed
   only** (seed 43: −0.8 pt [−7.4, +5.0]) and is not claimed as a result.
-- **Gate 1 (read 2026-12-15, unchanged).** Bar **PASSED**: eval gold pages **.749 vs .697 = +5.2 pt
-  [+2.8, +7.6]**, 202 up / 121 down, sign p 7.7e-06, n 360 (198524, `best`). Guard **BROKEN**: held-out
-  dense PDF pages **.699 vs .777 = −7.8 pt [−11.9, −3.6]**, n 100 (198525). New page types, reported
-  only, n 267: pooled **+3.7 pt [−0.4, +7.7]**; app screens +19.8; charts −15.7 (198526).
+- **Gate 1 (read 2026-12-15).** Bar **PASSED**: eval gold pages **.749 vs .697 = +5.2 pt [+2.8, +7.6]**,
+  202 up / 121 down, sign p 7.7e-06, n 360 (198524, `best`). Guard **BROKEN**: held-out dense PDF pages
+  **.699 vs .777 = −7.8 pt [−11.9, −3.6]**, n 100 (198525). New page types, reported only, n 267: pooled
+  **+3.7 pt [−0.4, +7.7]**; app screens +19.8; charts −15.7 (198526).
 - **Arm D and arm A are healthy; the failure is the data's, not the run's.** D (196755, `best`):
   2,489/2,489 steps = 159,296 rows = 1 epoch, 0 NaN in 278 loss points, last-10 loss .856 vs the
   control's .840, task mix within 1.7 pt of plan. Arm A (199247 / 199248, both `best`): 437/437 steps =
   28,000 rows = 1 epoch each, 0 NaN, last-10 loss .3848 / .3892 vs the controls' .392 / .400, config
-  check `3 difference(s), 0 unexpected`.
+  check `3 difference(s), 0 unexpected`, 10:55:48 and 10:52:31 wall = **89.9 s/step**.
 - **Against the owner's "good enough" bar** (within 2 pt of the uncompressed decoder), arm A seed 42/43
   gap: house documents **18.3 / 17.8 pt**, held-out documents **19.2 / 18.9**, HotpotQA **23.4 / 22.7**,
   charts **17.6 / 18.2**, text **9.5 / 9.2**, photos **1.6 / 2.6** — photos is the only set at or near
   the bar. `provisional:` the photos (.7073) and text (.8067) ceilings come from job 195855 and were
   never re-read under this campaign's code; **they cannot be upgraded by this campaign** — CAMPAIGN.md:32
-  forbids launching an uncompressed twin on the three house sets (the file name carries no job id, so a
-  re-read would overwrite the recorded file campaign longread cites). The document ceiling (.8240) was
+  forbids launching an uncompressed twin on the three house sets. The document ceiling (.8240) was
   checked verdict-for-verdict on 100 of 1,500 rows (196772).
 
-**Decided this wake**
-- **Owner checkpoint PASSED: arm T runs.** The owner's word is `yes` (REQUEST 20:14 + an identical block
-  20:15). Authorised: arm T's 55 GPU-h, on top of round 1's spent ≈ 69 of 85. Executed in the law's
-  gate-3 order: step 1 = **T-full seed 42 alone** (≈ 13 GPU-h + ≈ 1 for its two text reads); step 2 (the
-  frozen twin and seed 43, ≈ 41 GPU-h) only if T-full − arm A seed 42 is above 0 with its CI above 0 on
-  MRQA **or** HotpotQA. If not, gate 3 closes as "no training effect to transfer" and ≈ 41 GPU-h are
-  saved.
-
-**Open, and waiting on the project's chat (not on the owner)**
-- **Hand-off `aedef7`** — `scripts/firstshot/ft_T.sbatch` (blocking: step 1 cannot start without it),
-  `scripts/firstshot/build_init_fs.sbatch` (needed only at step 2) and the law's zero-GPU prompt-length
-  pre-check of the 32,000 arm-T rows at CML 1,024. Why not the loop: the frozen originals are 53 and 69
-  lines against `CAMP_PATCH_LINES=40` (known_issues row; gripe `dfeb99ba`), and
-  `scripts/audit_prompt_lengths.py` is a shared file the law forbids editing.
-- **What is already on disk for step 1, checked this wake** (so only the launcher is missing): the start
-  model `expQ/firstshot/D/model`; the extra rows `data/firstshot_text_ft_4k_teacher` = **4,000 rows with
-  teacher labels**, exit 0 (`expQ/firstshot/relabel_text_196440.out`, "merged 1 shards … 4000 rows");
-  arm A seed 42's two text baselines, read in job 199747 under today's code
-  (`expQ/firstshot/ft_D_s42/eval/…text_mrqa_ood_1500.json` .7120 and `…k10…text_hotpotqa_1500.json`
-  .5780). Gate 3's known positive has a today's-code form on HotpotQA (uncompressed .8120 vs control
-  .6027 = **+20.9 pt [+18.3, +23.7]**, job 198531, `best`); its MRQA form (.8067) rests on the older
-  file and is quoted `provisional:` for that reason.
+**Open and running now — arm T, gate 3, step 1 (one chain, no wake needed between its links)**
+- **200475 — the 20-step smoke** of `ft_T.sbatch full 42` (1,280 of the 32,000 rows, of which ≈ 160 are
+  the new text rows). Held until the tick commits (`--after-commit`); `--time 1:15:00` = 20 × 89.9 s +
+  10 min model load, × 1.25. It must show: config check lists only arm T's allow-list keys, loss finite,
+  no NaN, **no OOM at `compressor_max_length` 1,024** (the one memory-relevant change — a long text
+  passage now yields ≈ 129 `<MEM>`s instead of 33).
+- **200476 — T-full seed 42**, `--dependency afterok:200475`: 32,000 rows = 500 steps = 1 epoch from
+  `expQ/firstshot/D/model`. `--time 16:00:00` = 500 × the measured 89.9 s/step (12.5 h) × 1.25.
+- **200477 — its two text reads**, `--dependency afterok:200476`: MRQA then HotpotQA through
+  `scripts/longdoc/eval_seq.sbatch`, `MNT=512 PX=1003520 CML=4096`, TOPK 4 then 10, `-p gpu-be
+  --exclude=homer-[005-009]`, log redirected into `expQ/firstshot/`. `--time 2:15:00` = the 38 min those
+  two sets took inside arm A's six-set read (199747) × 3.
+- **What those reads decide.** Arm A seed 42's baselines are already on disk under today's code: MRQA
+  **.7120**, HotpotQA **.5780** (job 199747). Step 2 — the frozen twin and both arms at seed 43, ≈ 41
+  GPU-h — runs **only if** T-full − arm A is above 0 with its CI above 0 on MRQA **or** HotpotQA.
+  Otherwise gate 3 closes as *no training effect to transfer* and those 41 GPU-h are saved.
 
 ## Owned jobs (jobid | arm | state | note)
 | job | arm / cell | state | note |
 |---|---|---|---|
-| 199747 | **gate 2 — arm A seed 42, six sets** | COMPLETED 0:0 `closed` | documents **−0.9 pt** [−2.9, +1.0] — MISS; health PASS |
-| 199748 | **gate 2 — arm A seed 43, six sets** | COMPLETED 0:0 `closed` | documents **0.0 pt** [−1.9, +2.0] — MISS; **gate 2 FAILS** |
-| 199247 | A — first-shot finetune, seed 42 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, loss .3848 vs .392 |
-| 199248 | A — first-shot finetune, seed 43 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, loss .3892 vs .400 |
+| **200475** | **T_smoke — 20 steps, T-full s42** | submitted, **held** until the tick commits | proves the CML-1024 GPU path before the 16-h cell |
+| **200476** | **T — T-full seed 42, 500 steps = 1 epoch** | submitted, `afterok:200475` | the one finetune gate 3 allows first |
+| **200477** | **T — MRQA + HotpotQA read of T-full s42** | submitted, `afterok:200476` | paired against arm A seed 42 (.7120 / .5780) |
+| 199747 | gate 2 — arm A seed 42, six sets | COMPLETED 0:0 `closed` | documents **−0.9 pt** [−2.9, +1.0] — MISS; health PASS |
+| 199748 | gate 2 — arm A seed 43, six sets | COMPLETED 0:0 `closed` | documents **0.0 pt** [−1.9, +2.0] — **gate 2 FAILS** |
+| 199247 | A — first-shot finetune, seed 42 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, loss .3848 vs .392, 10:55:48 |
+| 199248 | A — first-shot finetune, seed 43 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, loss .3892 vs .400, 10:52:31 |
 | 198524 | gate 1, bar set, n 360 | COMPLETED 0:0 `best` | **+5.2 pt [+2.8, +7.6]** — PASS |
 | 198525 | gate 1, guard, n 100 | COMPLETED 0:0 `closed` | **−7.8 pt [−11.9, −3.6]** — guard BROKEN |
 | 198526 | gate 1, new page types, n 267 | COMPLETED 0:0 `closed` | pooled +3.7 [−0.4, +7.7], not above 0 |
 | 198529 / 198530 | ctl `ft_P_s42` / `ft_P_s43`, HotpotQA TOPK=10 | COMPLETED 0:0 `closed` | judge **.6027** / **.6087**, n 1,500, 0 unparseable |
 | 198531 | uncompressed decoder, HotpotQA TOPK=10 | COMPLETED 0:0 `best` | judge **.8120**; gate 3's known positive under today's code |
-| 196755 | **D — the new stage 2** | COMPLETED 0:0 `best` | 2,489/2,489 steps, health PASS on every bar |
+| 196755 | D — the new stage 2 | COMPLETED 0:0 `best` | 2,489/2,489 steps, health PASS on every bar |
 | 196772 | no-compression identity probe, 100 document questions | closed | 100/100 verdicts identical, .7900 = .7900 |
 | 196756 / 196757 / 196773 | ctl + uncompressed, held-out documents + charts | closed | ctl .6301/.6055 and .3340/.3460; ceilings .7918 / .5420 |
 | 196714 / 196715 | ctl re-reads, three house sets, both seeds | closed | identity PASS, 9,000 / 9,000 answers and verdicts |
 | 196713 | D_smoke — gate 0(d) | closed | PASS |
 | 196767 | first submission of the identity probe | CANCELLED unstarted, `closed` | no GPU spent; resubmitted as 196772 |
 
-**This campaign's own cells: 19 of CAMP_MAX_CELLS 35** (unchanged — this wake launched nothing). The
-brief's "61 runs under `--exp firstshot`" counts the pisco chat's 42 adopted data-build cells.
+**This campaign's own cells: 22 of CAMP_MAX_CELLS 35** (19 before this wake + the three above). The
+brief's "61 runs under `--exp firstshot`" counts the pisco chat's 42 adopted data-build cells as well.
 
 ## Adopted jobs (found in this project, not launched by the campaign — never killed, never duplicated)
-- 42 closed data-build cells of the pisco chat under this label (196098 … 196583). None running.
-- Live sibling jobs, never touched: `qv` 199964, `lowrate` 200117 / 200118 / 200120, another chat's
-  198427 and the `mm_rrk_data` / `mm_bench` cells, daemon 195708.
+- 42 closed data-build cells of the pisco chat under this label (196098 … 196583), none running, plus the
+  four arm-T config cells **200368-200371**, the init build **200382** and the prompt audit **200381** it
+  ran tonight for hand-off `aedef7` (all CPU/config, exit 0, 0 GPU-h).
+- Live sibling jobs, never touched: `qv` 199964, another chat's 198427 / `pisco_yesno` / `mm_bench` /
+  `bright_eval` cells, daemon 195708.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
@@ -148,47 +148,46 @@ brief's "61 runs under `--exp firstshot`" counts the pisco chat's 42 adopted dat
 | **gate 2 — the decision for part 1** | **READ at both seeds: FAIL** | none. Part 1 is answered "no"; the new stage 2 is **not** a candidate recipe for the pisco chats |
 | control reads | **done**, every set including HotpotQA at the right regime | none |
 | no-compression ceiling | documents settled (.824); photos .7073 / text .8067 stay `provisional:` by law (no twin allowed) | none — not upgradable here |
-| **T-full seed 42 (gate 3 step 1)** | **authorised, blocked on hand-off `aedef7`** | when `ft_T.sbatch` lands: 20-step smoke (≈ 0.4 GPU-h), then the full cell `--dependency afterok`, `--time` from 500 steps × the measured 89.9 s/step × 1.25 ≈ 16 h, then its MRQA + HotpotQA reads vs arm A seed 42 |
+| **T-full seed 42 (gate 3 step 1)** | **RUNNING as 200475 → 200476 → 200477** | at the smoke: read config check / loss / memory, verdict the smoke cell, and copy `checkpoint-100` out of the finetune before Trainer rotation deletes it at step 300 (the law's preview read). At the end: paired MRQA + HotpotQA vs arm A seed 42 |
 | T-frozen / seed 43 (gate 3 step 2) | **not authorised to launch yet** — behind step 1's precondition | read T-full − arm A on text first |
 
 ## Health evidence this wake (numbers, not adjectives)
-- **No job submitted, none killed, no GPU spent.** Submissions 0 of 3; trainings in flight 0 of 2.
-  Disk 4.5 T free (floor 200 G); 8 GPUs free. No guard refusal this wake.
-- **Re-run of the headline diagnostic** (`python3 -I expQ/firstshot/gate2_tools/recall_vs_answer.py`,
-  login node, stdlib only, 3.4 s, output saved to `…/recall_vs_answer.txt`): every previously reported
-  number reproduced unchanged (202 up / 121 down / 37 flat, mean +5.2 pt; −0.5 / +3.0 on the better
-  half), and the two new control lines are the ones quoted above. `random.seed(0)`, 2,000 draws per
-  resampling, so the file re-derives exactly.
-- **Data check for arm T:** `data/firstshot_text_ft_4k_teacher` exists with one 10.1 MB arrow shard and
-  the collator's schema (`docs`, `doc_images`, `query`, `mistral_label`, `query_id`); its build log
-  (job 196440) ends "4000 rows", exit 0.
-- **Law edits this wake, both in `campaign_firstshot/CAMPAIGN.md`:** the Owner-checkpoint bullet records
-  the `yes` and the order it implies; the config-check line adds `data.samples` to arm T's allow list
-  with the reason. Nothing was weakened: no cap raised, no bar moved, no guard dropped.
-- Code written this wake: `expQ/firstshot/gate2_tools/recall_vs_answer.py` only (+30 lines, inside
-  "## Patchable"); nothing under `scripts/`, `pisco/`, a sibling campaign's dir or `~/.claude`.
+- **3 of 3 submissions used; 0 jobs killed; 0 GPU-h burned so far this wake** (all three are queued or
+  held). Trainings in flight 1 of CAMP_MAX_TRAIN 2 once 200476 starts. `gpucap land a100 1` before
+  submitting: **9 free nodes**, personal `gpu` cap 8 with 3 in use by other chats, so the training fits.
+  Disk 4.3 T free (floor 200 G).
+- **Budget:** round 1 ≈ 69 of 85 GPU-h spent; this chain commits ≈ 16 of arm T's authorised 55. Nothing
+  is over its estimate.
+- **No guard refusal this wake.** One command was rejected by the shell, not the guard
+  (`--exclude=homer-[005-009]` unquoted: zsh read the brackets as a glob) — fixed by quoting, recorded in
+  `known_issues.md`.
+- **Code written this wake:** none under `scripts/`, `pisco/`, a sibling campaign's dir or `~/.claude`.
+  Edited: `campaign_firstshot/STATE.md`, `campaign_firstshot/known_issues.md`,
+  `docs/firstshot_results.md` (all inside "## Patchable" / CAMP_COMMIT_PATHS). The three new files the
+  chain runs (`scripts/firstshot/ft_T.sbatch`, `build_init_fs.sbatch`, `audit_T.py`) were written by the
+  pisco chat and are untracked; `--after-commit` on the first job holds the chain until the tick commits
+  them.
+- **No CODEREVIEW.md this wake** (the previous wake changed no code under review). The launcher review
+  was done here by diff against the frozen original it copies.
 
-## Verifier (VERIFY.md 2026-12-16_0909: 12 supported, 3 provisional) — what this wake did about each
-1. **The recall-versus-answer headline** — the complaint was its second known positive (+11.7 pt) being
-   "an unpaired median split with no interval and no paired per-item test". **Fixed**: the split now
-   carries a two-sample bootstrap CI **[+2.2, +21.7]** and a label-permutation **p .027**, and a
-   split-free form (**r = +0.145, p .0025**, n 360) is reported beside it. A *paired* test does not
-   exist for this control by construction — the two halves are different questions — and the file now
-   says so in that line. Both controls exclude 0, so the headline's null at n 202 rests on a subset
-   that demonstrably registers real differences.
-2. **The one-seed −10.7 pt** — stays `provisional:`, as the verifier agreed; nothing can upgrade it but
-   a second seed, and seed 43 already contradicts it.
+## Verifier (VERIFY.md 2026-12-16_0909: 12 supported, 3 provisional) — unchanged, and why
+1. **The recall-versus-answer headline** — repaired at wake 9: the +11.7 pt split now carries a two-sample
+   bootstrap CI [+2.2, +21.7] and a permutation p .027, and a split-free form (r = +0.145, p .0025,
+   n 360) sits beside it. A *paired* test does not exist for that control by construction (the two halves
+   are different questions). Nothing further is available; it stays flagged as a wake-designed metric.
+2. **The one-seed −10.7 pt** — stays `provisional:`; only a second seed could upgrade it and seed 43
+   already contradicts it.
 3. **The "good enough" gap table** — the photos and text ceilings stay `provisional:` **permanently for
    this campaign**: re-reading them is forbidden by CAMPAIGN.md:32 (never a twin of the uncompressed
-   house reads; the file name carries no job id, so it would overwrite campaign longread's recorded
-   file). Recorded here so the next verifier pass stops re-opening it.
+   house reads; the file name carries no job id, so a re-read would overwrite the recorded file campaign
+   longread cites). Recorded here so later verifier passes stop re-opening it.
 
 ## Blockers / needs the owner
-- **Nothing needs the owner.** The arm-T checkpoint is spent (`yes`), `BLOCKED.md` is deleted, and the
-  next owner checkpoint in the law is only a re-run of a finished cell or a spend past the budget.
-- Blocked on another chat: hand-off **`aedef7`** (the two arm-T launchers + the CML-1024 prompt-length
-  audit). `NEXT` is `wake-when handoff:aedef7 max 24h`, so the loop sleeps until that chat is done.
-- Still open from before, neither blocking: hand-off **`fec1e9`** (this loop lost 18 of 24 h to the
-  shared login's usage limit; only a chat may move a login slot — hard rule 3 forbids the wake touching
-  `~/.claude`), and gripes `a95163a1` (display renders 0 result rows), `dfeb99ba` (a launcher the law
-  tells the wake to write is longer than the patch cap), `2608fddf`, `ce8db7f9`.
+- **Nothing needs the owner.** The arm-T checkpoint is spent (`yes`); the next checkpoint in the law is a
+  re-run of a finished cell or a spend past the budget, and neither is due.
+- Hand-off **`aedef7` is closed** (all three deliverables checked above).
+- Still open, neither blocking: hand-off **`fec1e9`** (this loop lost 18 of 24 h to the shared login's
+  usage limit; only a chat may move a login slot — hard rule 3 forbids the wake touching `~/.claude`),
+  and gripes `a95163a1` (display renders 0 result rows — still true tonight: "0 results + 64 runs"),
+  `dfeb99ba` (a launcher the law tells the wake to write is longer than the patch cap — the cause of
+  `aedef7`), `2608fddf`, `ce8db7f9`, plus this wake's two +1s (`4043073a`, `2a79f514`).

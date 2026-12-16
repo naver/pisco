@@ -2469,3 +2469,16 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
   - next: No rate-4 chain proposed for long documents; one owner question in BLOCKED.md, tables in docs/lowrate_inference.md sections 7-8
 - 2026-12-17 00:06 [exp nested] Matryoshka cheap test, JUDGE (1,500 document questions, paired, 60-step finetunes ctl 199944 / nested 199949; evals 200334, 200338-200342): every slot .585 vs .610 = -2.5 pt [-4.6,-0.5]; every 2nd .521 vs .476 = +4.5 [+2.1,+6.9]; every 4th .417 vs .357 = +6.0 [+3.5,+8.5]. Uncompressed .809. One seed, old stage-2 model.
 - 2026-12-17 00:06 [exp widthprobe] Compressor width probe (MatFormer premise, no training; reference ft_P_s42 .649, 1,500 document questions, judge, paired): top 75% of feed-forward neurons .627 = -2.1 pt [-3.9,-0.3]; top 50% .544 = -10.5; top 25% .402 = -24.7; first 50% .504 = -14.5 (jobs 200398-200401). No free width; 2%/20-question control (200402) did not collapse cleanly (12/20 vs 17/20).
+- 2026-12-17 00:45 [exp firstshot] x
+- 2026-12-17 00:46 [job 200475] did: arm T gate-3 step 1: 20-step GPU smoke of ft_T.sbatch full 42 (1,280 of 32,000 rows), the smoke hand-off aedef7 did not run
+  - saw: config-only jobs 200368-200371 clean (6/7 diffs, 0 unexpected); prompt-length pre-check job 200381 CML 1024: max 658 of 1024, p99 617, 0 over, so no DML override
+  - next: if loss finite and no OOM at CML 1024, the full 500-step cell runs on afterok
+- 2026-12-17 00:46 [job 200476] did: arm T, T-full seed 42, the ONE finetune gate 3 allows first: 32,000 rows = 500 steps = 1 epoch from expQ/firstshot/D/model, CML 1024, afterok on smoke 200475
+  - saw: arm A measured 89.9 s/step (199247: 437 steps in 10:55:48), so 500 steps = 12.5 h; --time 16:00:00 = that x1.25
+  - next: its MRQA + HotpotQA read vs arm A seed 42 decides whether the other three T finetunes run at all (~41 GPU-h)
+- 2026-12-17 00:47 [job 200477] did: gate-3 step 1 read, chained afterok on T-full s42 (200476): MRQA then HotpotQA, MNT=512 PX=1003520 CML=4096, TOPK 4 then 10, same eval code md5s as arm A seed 42 (job 199747)
+  - saw: arm A s42 text baselines already on disk: MRQA .7120, HotpotQA .5780
+  - next: T-full - arm A above 0 with CI above 0 on either set = the other three T finetunes run; else gate 3 closes as no training effect to transfer
+- 2026-12-17 00:52 [exp firstshot] did: wake 10: hand-off aedef7 came back done; checked its three deliverables and launched arm T step 1 as one chain 200475 (20-step smoke, held --after-commit) -> 200476 (T-full s42, 500 steps = 1 epoch) -> 200477 (MRQA + HotpotQA read)
+  - saw: config jobs 200368-200371 0 unexpected; prompt audit 200381 max 658 of 1024, 0 over, so no decoder_max_length change; ft_T.sbatch diffs from arm A only in the declared factors; all shared md5s match arm A
+  - next: wake at the smoke to record its health and copy checkpoint-100 before step 300 deletes it
