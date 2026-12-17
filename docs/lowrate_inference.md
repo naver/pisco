@@ -4,11 +4,14 @@
 8 tokens per slot. We re-read them, **without training anything**, at 4 and 2 tokens per slot — 2× and 4× more
 slots for the same page — and watch what happens as the document gets longer.
 
-**Status 2026-12-16 22:30 — the campaign is measured out, and the last check VETOES the idea it was testing.**
-Every rate read is finished, and so is the equal-token raw-page check (section 7): at 40 pages, reading at 4 tokens
-per slot is **13.6 / 10.9 points WORSE** than letting the plain decoder read the same pages shrunk to the same number
-of tokens. The law fixed that reading before the first cell ran, and it says a chain **trained** at 4 tokens per slot
-is not worth proposing for long documents.
+**Status 2026-12-17 — CLOSED by the owner.** The campaign is measured out, its last check VETOED the idea it was
+testing, and on 2026-12-17 the owner answered the one open question with **option A: close on these tables**. Nothing
+further is funded: no chain is trained at 4 tokens per slot (≈ 60 GPU-hours not spent), the retrieval arm is not run,
+and 6.7 of the 52 GPU-hours go back unused. 23 of 36 planned cells ran, **45.3 GPU-hours** measured over every
+attempt, every cell COMPLETED exit 0. What fired the veto (section 7): at 40 pages, reading at 4 tokens per slot is
+**13.6 / 10.9 points WORSE** than letting the plain decoder read the same pages shrunk to the same number of tokens.
+The law fixed that reading before the first cell ran, and it says a chain **trained** at 4 tokens per slot is not
+worth proposing for long documents.
 
 More slots help on short and medium documents and **hurt on long ones, more the more you add**. At 4 tokens per slot
 (twice the slots) the models read 4-page house documents **+3.7 / +3.6 points** better than their own trained rate
@@ -29,9 +32,7 @@ extra tokens on a finer rate instead, and that advantage disappears: **+6.6 / +6
 (retrieval of the top pages, the missing control reads) are **not** run — 45.3 of the 52 GPU-hours are spent and they
 no longer fit. Sections 1-3 are the engineering checks; section 4 holds the accuracy tables, section 5 the
 slot-content result and what stays missing, section 6 the reading for the owner, section 7 the equal-token check and
-the one decision left.
-
-missing, section 6 the reading for the owner, section 7 the equal-token check and the one decision left.
+section 8 the owner's decision.
 
 ---
 
@@ -139,6 +140,16 @@ capped at 512 tokens.
 | 4 | 240 | 9 583 | 42 | **40-page documents** | 40 | 1 407 | **.370** | .419 | **−5.0 [−7.1, −2.9]** | 81 / 151, p < .001 | .659 | −28.9 | 6.81 (×1.12) | ×1.9954 ✓ | **LOSS** |
 | 2 | 479 | 19 148 | 42 | **40-page documents** | 40 | 1 407 | **.309** | .419 | **−11.1 [−13.3, −8.9]** | 65 / 221, p < .001 | .659 | −35.0 | 8.10 (×1.33) | ×3.9871 ✓ | **LOSS** |
 | 2 | 479 | 19 148 | 43 | **40-page documents** | 40 | 1 407 | **.323** | .444 | **−12.1 [−14.3, −9.8]** | 61 / 231, p < .001 | .659 | −33.5 | 7.70 (×1.27) | ×3.9871 ✓ | **LOSS** |
+
+**Where the "model time per question" column comes from** (the campaign's price check against the owner's
+"no worse than 3×" rule): each evaluation json's `summary.time_compress_mean_s + summary.time_decode_mean_s`, i.e.
+compressing the pages plus generating the answer, excluding data loading and judging. At 40 pages the three rates
+read **6.09 → 6.81 → 8.10 s** per question at seed 42 (×1.12 and ×1.33 over the trained rate) and
+**6.06 → 6.30 → 7.70 s** at seed 43 (×1.04, ×1.27) — the most expensive row of the whole campaign is 1.33× the
+trained rate, well inside the bar. Trained-rate files: `expQ/longread/ctl_P_s42/eval/` and
+`expQ/longread/ctl_P_s43_m2/eval/mm_docqa_pisco_k1000_px1003520_cml1024_mnt512_longdoc_pages_1500_p40.json`;
+rate-4 and rate-2 files: the same name with the `_r4_` / `_r2_` infix under `expQ/lowrate/m_s42/eval/` and
+`expQ/lowrate/m_s43/eval/`. Recorded as probes on jobs 199323 / 199324 (rate 4) and 199776 / 199777 (rate 2).
 
 Health of every finished row: all 1 500 / 1 407 rows judged, `judge_unparseable` 0, **zero** prompts over the
 decoder limit, longest prompt 1 060 of 2 048 (house, rate 4), 2 023 of 3 072 (house, rate 2), 2 786 of 3 328
@@ -294,13 +305,13 @@ a decoder behaves with 19 000 of them.
    wall time (measured over every attempt of every cell, `sacct --duplicates -X`, 2026-12-16 22:45) against a
    22.6-hour projection for the same cells — the seed-42 40-page read at twice the slots alone took **12.1
    hours** across six attempts for work priced at 3.9. **≈ 6.7 hours** remain under the 52-hour ceiling: enough
-   for retrieval (arm T) and nothing else, which is why that is an option the owner is asked about (section 8)
-   rather than a cell this wake launched.
+   for retrieval (arm T) and nothing else. That was put to the owner as an option; the owner chose to close
+   instead (section 8), so those hours go back unspent.
 3. **What no cell here can settle, and what the last cell settled anyway.** No inference-time read can prove how
    a chain *trained* at 4 tokens per slot would behave; training is out of this campaign's scope by law. What
    the equal-token check does settle is whether such a chain is worth proposing for long documents, and the
    answer fixed in advance is **no**: at 40 pages the finer rate loses by 13.6 / 10.9 points to a plain page
-   shrunk to the same token cost (section 7). The funding decision itself is the owner's (section 8).
+   shrunk to the same token cost (section 7). The funding decision was the owner's, and it is **no** (section 8).
 
 **Known limitation, named in advance:** only the rate of the **image** slots can be changed at inference
 (`eval_mm_4b.sh`'s `--image_compr_rate`). A text slot rate would need a change inside the evaluation or model
@@ -415,14 +426,17 @@ COMPLETED exit 0 on the first attempt with the campaign's pinned code (`eval_mm_
 per slot) was dropped: reading at 2 tokens per slot already loses 11.1 / 12.1 points to the trained rate at 40 pages
 and is flat at 10, so its equal-token row cannot change any decision. It saves about 2.5 GPU-hours.
 
-## 8. The one decision left, and it is the owner's
+## 8. The decision, taken by the owner on 2026-12-17: close
 
-> **Is a chain *trained* at 4 tokens per slot worth about 60 GPU-hours** (a new chain from stage 1)?
+> **Was a chain *trained* at 4 tokens per slot worth about 60 GPU-hours?** **No — not now.** The owner answered the
+> campaign's question with **option A: close on these tables.** No training round is funded at a lower compression
+> rate, the retrieval arm below is **not** run, and the 6.7 GPU-hours still unspent go back.
 
-This campaign trains nothing, by law, so it does not take that decision; it reports. **Its own recommendation is no,
-for long documents**, and the reason is the pre-registered veto above, not a judgement made after seeing the numbers.
+The campaign trains nothing, by law; it reported, and its own recommendation was the same no, for long documents,
+because of the pre-registered veto in section 7 — a reading fixed before the first cell, not a judgement made after
+seeing the numbers.
 
-What argues **against** funding it:
+**What argued against funding it**
 - At 40 pages, 4 tokens per slot loses **13.6 / 10.9 points** to a plain shrunken page at the same token cost, and
   loses **5.0 / 4.7 points** to the model's own trained rate.
 - At 10 pages the gain over the trained rate (+3.4 / +2.2) is **exactly** what shrinking the image less buys for free
@@ -430,17 +444,24 @@ What argues **against** funding it:
 - No read in this campaign comes near the owner's "good enough" bar of within 2 points of the uncompressed decoder:
   the best 40-page read is 21.5 points below it, the rate-4 read 26.2-28.9 points below.
 
-What argues **for** it:
+**What argued for it, and is kept as a finding**
 - The slots do hold more of the page at 4 tokens per slot (+4.1 points of page word recall, n 360, interval above
-  zero), so the loss at 40 pages is a decoder that was never trained to read 9,600 slots, not empty slots. Scope: that
-  measurement is on the stage-2 model and on single pages, never on the finetunes and never at 40 pages.
-- On short documents the free inference-time version already gains **+3.7 / +3.6 points** (4 pages) at both seeds, and
-  still beats the equal-token raw page there by +6.6 / +6.1.
+  zero), so the loss at 40 pages is a decoder that was never trained to read 9,600 slots, not empty slots. Scope:
+  that measurement is on the stage-2 model and on single pages, never on the finetunes and never at 40 pages.
+- On short documents the free inference-time version already gains **+3.7 / +3.6 points** (4 pages) at both seeds,
+  and still beats the equal-token raw page there by +6.6 / +6.1.
 
-If such a chain is ever trained, the campaign's measurements say: **4 tokens per slot, not finer** (going to 2 adds
-78,000 slots over 360 pages and recovers no more of the page, −0.4 points [−2.5, +1.6]), and **the decoder is the part
-that must change**, not the compressor.
+**What carries forward** (hand-off `ac979a` to the pisco chats, for `docs/training_plan.md`)
+1. Compression earns its keep **at the rate it was trained at**: +23.4 / +23.0, +15.3 / +17.1 and +9.2 / +11.7 points
+   over an equal-token shrunken page at 4, 10 and 40 pages. Asking it for more slots is what does not pay.
+2. If a low-rate chain is ever trained: **4 tokens per slot, never 2** (going to 2 adds 78,000 slots over 360 pages
+   and recovers no more of the page, −0.4 points [−2.5, +1.6]), and **the decoder is the part that must change**.
+3. Reading an existing checkpoint at 4 tokens per slot is a free gain on **short** documents (+3.7 / +3.6) and a loss
+   on long ones — it is an inference-time switch, not a default.
 
-**Also open, and cheaper:** about 6.7 of the 52 GPU-hours are left, enough for arm T — retrieval, keep only the top-4
-or top-8 pages of a document and compress those (≈ 10× fewer slots for the decoder, no raw pages anywhere). The law
-requires one owner checkpoint before the first cell of that arm; it has not been asked for and has not been spent.
+**Not run, and why.** Arm T (retrieval: ColQwen2 ranks a question's own pages, keep the top 4 or top 8 and read them
+as slots at the trained rate, nothing raw) was prepared and costed at ≈ 6.7 GPU-hours — the whole remainder. The law
+required an owner checkpoint before its first cell, because it sits close to the standing "no picked-page tricks"
+rule of 2026-11-18. The owner chose A, so the checkpoint was never passed and no cell of arm T ran. The tool trial
+(job 198682) that proved the ranking path works is on disk if the arm is ever revived. Arm C (two missing control
+reads) and the 20-page / position-step variants did not fit the budget and were closed unrun.

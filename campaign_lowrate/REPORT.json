@@ -1,0 +1,474 @@
+{
+ "label": "lowrate",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_lowrate",
+ "generated": "2026-12-17 22:26",
+ "mission": "**Question (owner 2026-12-14, `campaign_lowrate/QUESTION.md`):** for long documents, do more `<MEM>` slots help? Read today's finetunes at a LOWER compression rate \u2014 4 and 2 tokens per slot instead of the trained 8, so 2\u00d7 and 4\u00d7 more slots \u2014 **at inference only, no training**, and see how accuracy behaves with document length. Lower rates were",
+ "window": [
+  "2026-12-14",
+  "2026-12-17"
+ ],
+ "until": "2026-12-31",
+ "over": false,
+ "ticks": 147,
+ "wakes": 14,
+ "wakes_bad": 0,
+ "gpu_h": 28.7,
+ "card_h": 0,
+ "idle_max_h": 22.9,
+ "idle_flag": true,
+ "settled": [
+  {
+   "jobid": "200344",
+   "verdict": "best",
+   "arm": "kind=health arm=H name=E_round5_p40_house cap=512 n_files=4",
+   "note": "ARM E health round 5 (CPU, 0 GPU-h, 3 s, exit 0) over the four files of jobs 200117/200118/200120. Every row judged (1,407/1,407 on both 40-page budgets, 1,500/1,500 on both house budgets), judge_unparseable 0 everywhere, answers at the 512-token cap 3.27 % and 1.99 % at 40 pages and 0.40 % / 0.20 % on house documents \u2014 all under the law's 5 % bar and within 0.5 pt of the compressed twins (rate 4 at 40 pages: 3.27 % s42 / 1.85 % s43). So the 40-page raw-page win is not an output-cap artefact on either side. Longest decoder prompt 10,077 tokens.",
+   "text": "ARM E health round 5 (CPU, 0 GPU-h, 3 s, exit 0) over the four files of jobs 200117/200118/200120. Every row judged (1,407/1,407 on both 40-page budgets, 1,500/1,500 on both house budgets), judge_unparseable 0 everywhere, answers at the 512-token cap 3.27 % and 1.99 % at 40 pages and 0.40 % / 0.20 % on house documents \u2014 all under the law's 5 % bar and within 0.5 pt of the compressed twins (rate 4 at 40 pages: 3.27 % s42 / 1.85 % s43). So the 40-page raw-page win is not an output-cap artefact on either side. Longest decoder prompt 10,077 tokens. \u2014 job 200344, best",
+   "jobs": [
+    "200344"
+   ]
+  },
+  {
+   "jobid": "200120",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "note": "ARM E house documents re-read in the campaign's own regime (COMPLETED 0:0, one attempt, 0:37:46 = 0.63 GPU-h, homer-016, MNT=512 MINPX=65536, two budgets in one job). Raw page judge .4160 at 109.7 visual tokens/page and .6207 at 228.7, n 1,500, 0 unparseable. Compression ahead at the trained rate by +23.4 pt [+20.9,+26.0] (s42) / +23.0 [+20.3,+25.6] (s43) and still ahead at rate 4 by +6.6 pt [+4.2,+9.1] (McNemar 232/133) / +6.1 [+3.8,+8.6] (216/124), p<.001. This removes the 2026-10-20 regime caveat (the old raw files had no max_new_tokens and image_min_pixels 32768): the house margin at rate 4 is +6.6/+6.1, not +8.0, same sign and the same reading.",
+   "text": "ARM E house documents re-read in the campaign's own regime (COMPLETED 0:0, one attempt, 0:37:46 = 0.63 GPU-h, homer-016, MNT=512 MINPX=65536, two budgets in one job). Raw page judge .4160 at 109.7 visual tokens/page and .6207 at 228.7, n 1,500, 0 unparseable. Compression ahead at the trained rate by +23.4 pt [+20.9,+26.0] (s42) / +23.0 [+20.3,+25.6] (s43) and still ahead at rate 4 by +6.6 pt [+4.2,+9.1] (McNemar 232/133) / +6.1 [+3.8,+8.6] (216/124), p<.001. This removes the 2026-10-20 regime caveat (the old raw files had no max_new_tokens and image_min_pixels 32768): the house margin at rate 4 is +6.6/+6.1, not +8.0, same sign and the same reading. \u2014 job 200120, best",
+   "jobs": [
+    "200120"
+   ]
+  },
+  {
+   "jobid": "200118",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "note": "ARM E veto row at 40 pages \u2014 THE VETO FIRES (COMPLETED 0:0, one attempt, 1:33:18 = 1.56 GPU-h, homer-010). Raw page shrunk to 227.3 visual tokens/page (a page's slots at rate 4) scores judge .5060, n 1,407, 0 unparseable, against the compressed rate-4 read .3696 (seed 42) / .3973 (seed 43): compression BEHIND by -13.6 pt [-16.7,-10.7] (McNemar 147 comp-only / 339 raw-only) and -10.9 pt [-13.8,-8.0] (167/320), p<.001 both. The law's pre-registered reading: compressed at rate 4 must beat the equal-token raw page on 10 AND 40 pages; 10 pages was a tie (+0.4/+0.9) and 40 pages is a clear loss, so a model TRAINED at rate 4 is not worth proposing for long documents whatever arms A/B gained.",
+   "text": "ARM E veto row at 40 pages \u2014 THE VETO FIRES (COMPLETED 0:0, one attempt, 1:33:18 = 1.56 GPU-h, homer-010). Raw page shrunk to 227.3 visual tokens/page (a page's slots at rate 4) scores judge .5060, n 1,407, 0 unparseable, against the compressed rate-4 read .3696 (seed 42) / .3973 (seed 43): compression BEHIND by -13.6 pt [-16.7,-10.7] (McNemar 147 comp-only / 339 raw-only) and -10.9 pt [-13.8,-8.0] (167/320), p<.001 both. The law's pre-registered reading: compressed at rate 4 must beat the equal-token raw page on 10 AND 40 pages; 10 pages was a tie (+0.4/+0.9) and 40 pages is a clear loss, so a model TRAINED at rate 4 is not worth proposing for long documents whatever arms A/B gained. \u2014 job 200118, best",
+   "jobs": [
+    "200118"
+   ]
+  },
+  {
+   "jobid": "200117",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=125952 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "note": "ARM E calibration at 40 pages (COMPLETED 0:0, one attempt, 1:16:43 = 1.28 GPU-h, homer-010). Raw page shrunk to 111.8 visual tokens/page (the slots a page gets at the trained rate 8) scores judge .3269, n 1,407, 0 unparseable, against the compressed trained-rate read .4193 (seed 42) / .4442 (seed 43): compression ahead by +9.2 pt [+6.5,+11.9] and +11.7 pt [+8.9,+14.5], McNemar p<.001 both. The raw page does NOT beat compressed at the trained rate at 40 pages either, so the law's veto branch is LIVE at this length (it was already live at 10 pages).",
+   "text": "ARM E calibration at 40 pages (COMPLETED 0:0, one attempt, 1:16:43 = 1.28 GPU-h, homer-010). Raw page shrunk to 111.8 visual tokens/page (the slots a page gets at the trained rate 8) scores judge .3269, n 1,407, 0 unparseable, against the compressed trained-rate read .4193 (seed 42) / .4442 (seed 43): compression ahead by +9.2 pt [+6.5,+11.9] and +11.7 pt [+8.9,+14.5], McNemar p<.001 both. The raw page does NOT beat compressed at the trained rate at 40 pages either, so the law's veto branch is LIVE at this length (it was already live at 10 pages). \u2014 job 200117, best",
+   "jobs": [
+    "200117"
+   ]
+  },
+  {
+   "jobid": "199851",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p10 limit=all image_rate=ckpt topk=1000 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "note": "--long ARM E, 10-page row LANDED and READ (job 199851, COMPLETED 0:0 on the third attempt after two gpu-be preemptions, 1:24:47 final, 1.88 GPU-h over all three attempts, homer-020; 0 judge_unparseable, n 1,407 both budgets). Measured tokens per page: 111.8 at PX=125952 and 227.3 at PX=251904, i.e. slightly UNDER the 123 / 246 slots a page gets at rate 8 / rate 4, so the comparison is conservative in favour of compression. CALIBRATION FIRST, as the law fixes: the raw page shrunk to the rate-8 budget scores .3525 against the compressed rate-8 read .505 (seed 42) and .523 (seed 43) = -15.3 pt [-18.1,-12.2] and -17.1 pt [-20.0,-14.2], McNemar 119/334 and 106/346, p<.001 \u2014 the raw page does NOT beat compressed at the rate-8 budget, so the veto branch is LIVE at 10 pages. VETO ROW: compressed at rate 4 .539 (seed 42) / .545 (seed 43) against the raw page at the rate-4 budget .5359 = +0.4 pt [-2.5,+3.1] p .84 and +0.9 pt [-1.9,+3.7] p .54, n 1,407 \u2014 a TIE at both seeds, so at 10 pages compressed-at-rate-4 does NOT beat simply downscaling the page to the same tokens. On 4-page house documents the same pair reads +8.0 pt [+5.5,+10.5], 245/125, p<.001 (n 1,500) from the 2026-10-20 base files, which carry a regime caveat (answer cap not recorded, eval default 32; image_min_pixels 32768) \u2014 cell 200120 re-reads them at MNT=512 / MINPX=65536. The 40-page rows are cells 200117 / 200118, launched this wake; the veto needs 10 AND 40 pages to fire.",
+   "text": "--long ARM E, 10-page row LANDED and READ (job 199851, COMPLETED 0:0 on the third attempt after two gpu-be preemptions, 1:24:47 final, 1.88 GPU-h over all three attempts, homer-020; 0 judge_unparseable, n 1,407 both budgets). Measured tokens per page: 111.8 at PX=125952 and 227.3 at PX=251904, i.e. slightly UNDER the 123 / 246 slots a page gets at rate 8 / rate 4, so the comparison is conservative in favour of compression. CALIBRATION FIRST, as the law fixes: the raw page shrunk to the rate-8 budget scores .3525 against the compressed rate-8 read .505 (seed 42) and .523 (seed 43) = -15.3 pt [-18.1,-12.2] and -17.1 pt [-20.0,-14.2], McNemar 119/334 and 106/346, p<.001 \u2014 the raw page does NOT beat compressed at the rate-8 budget, so the veto branch is LIVE at 10 pages. VETO ROW: compressed at rate 4 .539 (seed 42) / .545 (seed 43) against the raw page at the rate-4 budget .5359 = +0.4 pt [-2.5,+3.1] p .84 and +0.9 pt [-1.9,+3.7] p .54, n 1,407 \u2014 a TIE at both seeds, so at 10 pages compressed-at-rate-4 does NOT beat simply downscaling the page to the same tokens. On 4-page house documents the same pair reads +8.0 pt [+5.5,+10.5], 245/125, p<.001 (n 1,500) from the 2026-10-20 base files, which carry a regime caveat (answer cap not recorded, eval default 32; image_min_pixels 32768) \u2014 cell 200120 re-reads them at MNT=512 / MINPX=65536. The 40-page rows are cells 200117 / 200118, launched this wake; the veto needs 10 AND 40 pages to fire. \u2014 job 199851, best",
+   "jobs": [
+    "199851"
+   ]
+  },
+  {
+   "jobid": "199782",
+   "verdict": "best",
+   "arm": "kind=recall passes=m_r8:/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model:mm_docqa_1500_1m:120:8 px=1003520",
+   "note": "arm M, slot content by rate: the extra slots DO hold more of the page. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0.000 CI [+0.000,+0.000], 39,140 slots). Page word recall .697 (rate 8) -> .739 (rate 4) = +4.1 pt [+1.8,+6.3] sign p 6.4e-09 -> .734 (rate 2) = +3.7 pt [+1.5,+5.9]; rate 2 - rate 4 = -0.4 pt [-2.5,+1.6], so content saturates at rate 4. n 360 pages, paired per page, recall_pair.py ea4a6bcd. Slot ratios x1.9927 / x3.9834. COMPLETED 0:0 first attempt, 4:16:38, 4.28 GPU-h",
+   "text": "arm M, slot content by rate: the extra slots DO hold more of the page. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0.000 CI [+0.000,+0.000], 39,140 slots). Page word recall .697 (rate 8) -> .739 (rate 4) = +4.1 pt [+1.8,+6.3] sign p 6.4e-09 -> .734 (rate 2) = +3.7 pt [+1.5,+5.9]; rate 2 - rate 4 = -0.4 pt [-2.5,+1.6], so content saturates at rate 4. n 360 pages, paired per page, recall_pair.py ea4a6bcd. Slot ratios x1.9927 / x3.9834. COMPLETED 0:0 first attempt, 4:16:38, 4.28 GPU-h \u2014 job 199782, best",
+   "jobs": [
+    "199782"
+   ]
+  },
+  {
+   "jobid": "199781",
+   "verdict": "best",
+   "arm": "kind=health arm=H name=B_r2_p40_round4 cap=512 n_files=2",
+   "note": "health round 4 (CPU, 0 GPU-h): the two 40-page rate-2 rows. Answers at the 512-token cap 3.41 pct (seed 42) and 2.49 pct (seed 43), against the trained-rate twins' 2.91 / 2.49 - all four under the law's 5 pct bar, so the -11 / -12 pt loss is not truncation. 1407/1407 judged, unparseable 0, max prompt 19,962 of DML 21,504, mems_used 26,941,595 = x3.9871 the twin",
+   "text": "health round 4 (CPU, 0 GPU-h): the two 40-page rate-2 rows. Answers at the 512-token cap 3.41 pct (seed 42) and 2.49 pct (seed 43), against the trained-rate twins' 2.91 / 2.49 - all four under the law's 5 pct bar, so the -11 / -12 pt loss is not truncation. 1407/1407 judged, unparseable 0, max prompt 19,962 of DML 21,504, mems_used 26,941,595 = x3.9871 the twin \u2014 job 199781, best",
+   "jobs": [
+    "199781"
+   ]
+  },
+  {
+   "jobid": "199777",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "arm B rate 2 seed 43 40 pages, COMPLETED 0:0 first attempt. .3234 vs trained rate .4442 = -12.1 pt [-14.3,-9.8] McNemar 61/231 p<.001 n 1,407; vs rate 4 -7.4 pt [-9.4,-5.5]. G2 Delta_len_rate2 -12.2 pt [-15.1,-9.2] sign p 7.2e-16, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds. Replicates seed 42: more slots lose at 40 pages at every rate tried",
+   "text": "arm B rate 2 seed 43 40 pages, COMPLETED 0:0 first attempt. .3234 vs trained rate .4442 = -12.1 pt [-14.3,-9.8] McNemar 61/231 p<.001 n 1,407; vs rate 4 -7.4 pt [-9.4,-5.5]. G2 Delta_len_rate2 -12.2 pt [-15.1,-9.2] sign p 7.2e-16, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds. Replicates seed 42: more slots lose at 40 pages at every rate tried \u2014 job 199777, best",
+   "jobs": [
+    "199777"
+   ]
+  },
+  {
+   "jobid": "199776",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "arm B rate 2 seed 42 40 pages, COMPLETED 0:0 first attempt. .3085 vs trained rate .4193 = -11.1 pt [-13.3,-8.9] McNemar 65/221 p<.001 n 1,407; vs rate 4 of the same model -6.1 pt [-7.9,-4.3]. G2 Delta_len_rate2 -10.5 pt [-13.2,-7.6] sign p 7.5e-13, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds, max prompt 19,962 of DML 21,504",
+   "text": "arm B rate 2 seed 42 40 pages, COMPLETED 0:0 first attempt. .3085 vs trained rate .4193 = -11.1 pt [-13.3,-8.9] McNemar 65/221 p<.001 n 1,407; vs rate 4 of the same model -6.1 pt [-7.9,-4.3]. G2 Delta_len_rate2 -10.5 pt [-13.2,-7.6] sign p 7.5e-13, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds, max prompt 19,962 of DML 21,504 \u2014 job 199776, best",
+   "jobs": [
+    "199776"
+   ]
+  },
+  {
+   "jobid": "199778",
+   "verdict": "best",
+   "arm": "kind=health arm=H name=A_s42_p40_round3 cap=512 n_files=2",
+   "note": "health round 3 (CPU, 0:02, exit 0) on the seed-42 40-page pair: answers at the 512-token cap 3.27 pct at rate 4 against 2.91 pct at the trained rate, both far under the law's 5 pct bar, so the -5.0 pt loss is not a truncation artefact; 1407/1407 judged on both sides, judge_unparseable 0, longest decoder prompt 10,196 of DML 11,264, mems_used 13,483,068 vs 6,757,206 = x1.99536 (bar 2.00 +/- .02)",
+   "text": "health round 3 (CPU, 0:02, exit 0) on the seed-42 40-page pair: answers at the 512-token cap 3.27 pct at rate 4 against 2.91 pct at the trained rate, both far under the law's 5 pct bar, so the -5.0 pt loss is not a truncation artefact; 1407/1407 judged on both sides, judge_unparseable 0, longest decoder prompt 10,196 of DML 11,264, mems_used 13,483,068 vs 6,757,206 = x1.99536 (bar 2.00 +/- .02) \u2014 job 199778, best",
+   "jobs": [
+    "199778"
+   ]
+  },
+  {
+   "jobid": "199323",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=4 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=4",
+   "note": "arm A seed 42 complete, 3/3 sets. 40 pages: judge .3696 vs trained rate .4193 = -5.0 pt [-7.1,-2.9] McNemar 81/151 p<.001 n 1,407 - the same LOSS as seed 43 (-4.7). G2 length pattern at seed 42: Delta_len_rate -8.4 pt [-11.1,-5.7] sign p 3.1e-09, both known-positive controls pass (arm-U +0.0284 vs recorded +0.02843; self-pair +0.0000). mems ratio x1.9954, 1407/1407 judged, 0 unparseable, 0 exceeds",
+   "text": "arm A seed 42 complete, 3/3 sets. 40 pages: judge .3696 vs trained rate .4193 = -5.0 pt [-7.1,-2.9] McNemar 81/151 p<.001 n 1,407 - the same LOSS as seed 43 (-4.7). G2 length pattern at seed 42: Delta_len_rate -8.4 pt [-11.1,-5.7] sign p 3.1e-09, both known-positive controls pass (arm-U +0.0284 vs recorded +0.02843; self-pair +0.0000). mems ratio x1.9954, 1407/1407 judged, 0 unparseable, 0 exceeds \u2014 job 199323, best",
+   "jobs": [
+    "199323"
+   ]
+  },
+  {
+   "jobid": "199743",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "same launch typo as 199742 (its seed-43 twin), zero GPU burned: bare set name 'longdoc_pages_1500_p40' instead of the absolute path -> FileNotFoundError at scripts/eval_mm_docqa.py:665 within seconds of model load. Relaunched this wake with the absolute path",
+   "text": "same launch typo as 199742 (its seed-43 twin), zero GPU burned: bare set name 'longdoc_pages_1500_p40' instead of the absolute path -> FileNotFoundError at scripts/eval_mm_docqa.py:665 within seconds of model load. Relaunched this wake with the absolute path \u2014 job 199743, closed",
+   "jobs": [
+    "199743"
+   ]
+  },
+  {
+   "jobid": "199742",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "launch typo, zero GPU burned: the set was passed as the bare name 'longdoc_pages_1500_p40' instead of the absolute path, so eval_mm_4b.sh handed it to --data_path unchanged and datasets.load_from_disk died in seconds (FileNotFoundError: Directory longdoc_pages_1500_p40 not found, scripts/eval_mm_docqa.py:665). Every cell that worked (199323/199324/199563) passed /beegfs/scratch/user/hdejean/pisco/eval_data/<set>. Not a code fault, not a node fault: nothing in a 'never' path is wrong, the launcher resolves no prefix by design (eval_rate.sbatch:32 forwards $a verbatim). Relaunched this wake with the absolute path, same regime otherwise",
+   "text": "launch typo, zero GPU burned: the set was passed as the bare name 'longdoc_pages_1500_p40' instead of the absolute path, so eval_mm_4b.sh handed it to --data_path unchanged and datasets.load_from_disk died in seconds (FileNotFoundError: Directory longdoc_pages_1500_p40 not found, scripts/eval_mm_docqa.py:665). Every cell that worked (199323/199324/199563) passed /beegfs/scratch/user/hdejean/pisco/eval_data/<set>. Not a code fault, not a node fault: nothing in a 'never' path is wrong, the launcher resolves no prefix by design (eval_rate.sbatch:32 forwards $a verbatim). Relaunched this wake with the absolute path, same regime otherwise \u2014 job 199742, closed",
+   "jobs": [
+    "199742"
+   ]
+  },
+  {
+   "jobid": "199744",
+   "verdict": "best",
+   "arm": "kind=health arm=H name=A_B_round2 cap=512 n_files=4",
+   "note": "health round 2 (CPU, 0:02, exit 0) over the four files that landed since round 1: every bar passes. Answers at the 512-token cap 1.85 % (seed 43 rate 4, 40 pages), 0.00 % (seed 43 rate 2, house), 1.42 % (seed 43 rate 2, 10 pages) against 2.49 % at the trained rate on 40 pages - all far under the law's 5 % bar. 1407/1407 and 1500/1500 rows judged, judge_unparseable 0 in all four, max decoder prompt 10,196 (DML 11,264) / 2,023 (3,072) / 5,196 (6,144), mems_used 13,483,068 vs the trained-rate twin's 6,757,206 = x1.9953 (bar 2.00 +/- .02)",
+   "text": "health round 2 (CPU, 0:02, exit 0) over the four files that landed since round 1: every bar passes. Answers at the 512-token cap 1.85 % (seed 43 rate 4, 40 pages), 0.00 % (seed 43 rate 2, house), 1.42 % (seed 43 rate 2, 10 pages) against 2.49 % at the trained rate on 40 pages - all far under the law's 5 % bar. 1407/1407 and 1500/1500 rows judged, judge_unparseable 0 in all four, max decoder prompt 10,196 (DML 11,264) / 2,023 (3,072) / 5,196 (6,144), mems_used 13,483,068 vs the trained-rate twin's 6,757,206 = x1.9953 (bar 2.00 +/- .02) \u2014 job 199744, best",
+   "jobs": [
+    "199744"
+   ]
+  },
+  {
+   "jobid": "199563",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p10 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "arm B rate 2 seed 43, COMPLETED 0:0, both sets, one attempt, no preemption. House documents judge .7033 vs trained-rate twin .6460 = +5.7 pt [+3.7,+7.8] McNemar 162/76 p<.001 (n 1,500); 10 pages .5238 vs .5231 = +0.1 pt [-2.1,+2.1] p=1.0 (n 1,407) - flat. Paired against rate 4 of the SAME model and set: house +2.1 pt [+0.4,+3.8] p=.016, 10 pages -2.1 pt [-3.9,-0.4] p=.029 (so rate 2 is worse than rate 4 on long documents at BOTH seeds: -4.1 s42, -2.1 s43). Health: mems ratios 3.9834 / 3.9871 (bar 3.99+/-.02), 1500/1500 and 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 2,023/3,072 and 5,196/6,144, MaxRSS 5.9 GB, wall 1:58",
+   "text": "arm B rate 2 seed 43, COMPLETED 0:0, both sets, one attempt, no preemption. House documents judge .7033 vs trained-rate twin .6460 = +5.7 pt [+3.7,+7.8] McNemar 162/76 p<.001 (n 1,500); 10 pages .5238 vs .5231 = +0.1 pt [-2.1,+2.1] p=1.0 (n 1,407) - flat. Paired against rate 4 of the SAME model and set: house +2.1 pt [+0.4,+3.8] p=.016, 10 pages -2.1 pt [-3.9,-0.4] p=.029 (so rate 2 is worse than rate 4 on long documents at BOTH seeds: -4.1 s42, -2.1 s43). Health: mems ratios 3.9834 / 3.9871 (bar 3.99+/-.02), 1500/1500 and 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 2,023/3,072 and 5,196/6,144, MaxRSS 5.9 GB, wall 1:58 \u2014 job 199563, best",
+   "jobs": [
+    "199563"
+   ]
+  },
+  {
+   "jobid": "199324",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=4 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=4",
+   "note": "arm A rate 4 seed 43, COMPLETED 0:0, all three sets. House documents judge .6820 vs trained-rate twin .6460 = +3.6 pt [+1.9,+5.5] p<.001 (n 1,500); 10 pages .5451 vs .5231 = +2.2 pt [+0.3,+4.1] p=.032 (n 1,407); 40 pages .3973 vs .4442 = -4.7 pt [-6.8,-2.6] McNemar 79/145 p<.001 (n 1,407) - a LOSS. Length contrast (length_effect.py --strip_bucket, same 1,407 questions): Delta_len_rate = -6.9 pt [-9.6,-4.2] sign p 4.7e-07. Health: mems ratio 1.9954 (bar 2.00+/-.02), 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 10,196 of DML 11,264, 6.30 s/q vs the trained rate's 6.06 (x1.04)",
+   "text": "arm A rate 4 seed 43, COMPLETED 0:0, all three sets. House documents judge .6820 vs trained-rate twin .6460 = +3.6 pt [+1.9,+5.5] p<.001 (n 1,500); 10 pages .5451 vs .5231 = +2.2 pt [+0.3,+4.1] p=.032 (n 1,407); 40 pages .3973 vs .4442 = -4.7 pt [-6.8,-2.6] McNemar 79/145 p<.001 (n 1,407) - a LOSS. Length contrast (length_effect.py --strip_bucket, same 1,407 questions): Delta_len_rate = -6.9 pt [-9.6,-4.2] sign p 4.7e-07. Health: mems ratio 1.9954 (bar 2.00+/-.02), 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 10,196 of DML 11,264, 6.30 s/q vs the trained rate's 6.06 (x1.04) \u2014 job 199324, best",
+   "jobs": [
+    "199324"
+   ]
+  },
+  {
+   "jobid": "199566",
+   "verdict": "best",
+   "arm": "kind=health arm=H name=A_B_round1 cap=512 n_files=10",
+   "note": "arm H health cell, COMPLETED 0:0 in 2 s (CPU): the ONE bar the wake cannot compute itself, the share of answers at the 512-token cap, measured on all ten files (six lowrate cells + four trained-rate twins) by scripts/longdoc/cell_health.py. Max 2.06 % (10 pages, rate 2), then 1.28 % (10 pages, rate 4), 1.14 / 0.85 % at the trained rate, <= 0.13 % on house documents - all far under the law's 5 % bar, and the cap share RISES with the slot count, so no row is cap-distorted. Re-derived beside it: n 1500/1407 judged per file, unparseable 0, prompt_max 1060/2023/2786/5196 and judge .6867/.6833/.5394/.4989/.6820/.5451 vs twins .650/.6460/.5053/.5231 - identical to the wake's own reads",
+   "text": "arm H health cell, COMPLETED 0:0 in 2 s (CPU): the ONE bar the wake cannot compute itself, the share of answers at the 512-token cap, measured on all ten files (six lowrate cells + four trained-rate twins) by scripts/longdoc/cell_health.py. Max 2.06 % (10 pages, rate 2), then 1.28 % (10 pages, rate 4), 1.14 / 0.85 % at the trained rate, <= 0.13 % on house documents - all far under the law's 5 % bar, and the cap share RISES with the slot count, so no row is cap-distorted. Re-derived beside it: n 1500/1407 judged per file, unparseable 0, prompt_max 1060/2023/2786/5196 and judge .6867/.6833/.5394/.4989/.6820/.5451 vs twins .650/.6460/.5053/.5231 - identical to the wake's own reads \u2014 job 199566, best",
+   "jobs": [
+    "199566"
+   ]
+  },
+  {
+   "jobid": "199325",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p10 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "note": "arm B rate 2 seed 42, COMPLETED 0:0 (1 preemption + requeue, resumed from the done marker): house documents judge .6833 vs the rate-8 twin .6500 = +3.3 pt [+1.4,+5.3] McNemar p .001 (n 1500); 10 pages .4989 vs .5053 = -0.6 pt [-2.6,+1.4] p .58 (n 1407). Health all bars: mems/q ratio 3.9834 / 3.9871 (bar 3.99 +/- .02), every row judged, unparseable 0, 0 exceeds, max prompt 2023/3072 and 5196/6144",
+   "text": "arm B rate 2 seed 42, COMPLETED 0:0 (1 preemption + requeue, resumed from the done marker): house documents judge .6833 vs the rate-8 twin .6500 = +3.3 pt [+1.4,+5.3] McNemar p .001 (n 1500); 10 pages .4989 vs .5053 = -0.6 pt [-2.6,+1.4] p .58 (n 1407). Health all bars: mems/q ratio 3.9834 / 3.9871 (bar 3.99 +/- .02), every row judged, unparseable 0, 0 exceeds, max prompt 2023/3072 and 5196/6144 \u2014 job 199325, best",
+   "jobs": [
+    "199325"
+   ]
+  },
+  {
+   "jobid": "198727",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=100 image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=100 MNT=512 PX=1003520",
+   "note": "arm S same-code check PASSED PERFECTLY, both long sets, seed 42 (COMPLETED 0:0, 17:56, homer-018, MaxRSS 5.8 GB; one preemption+requeue, set 1 resumed from its done marker - benign, known_issues). Today's post-merge code at rate 8 on the first 100 recorded questions of longdoc_pages_1500_p10 and _p40, TOPK=1000 CML=1024 DML=5612 MNT=512 PX=1003520. Against the PRE-merge recorded reference expQ/longread/ctl_P_s42/eval/: 10 pages 100/100 identical predictions, 100/100 identical judge verdicts, 100/100 identical mems_used (judge .5100 both sides); 40 pages 100/100 / 100/100 / 100/100 (judge .4600 both sides). CONSEQUENCE: the seed-42 pre-merge rate-8 references may be paired directly with this campaign's rate-4 / rate-2 cells; arm R (the full rate-8 re-read contingency, ~1.2 GPU-h) is NOT needed and is closed unused. Seed 43 needs no arm-S cell: its twin ctl_P_s43_m2 (job 196490) is already post-merge. n 200 pairs total",
+   "text": "arm S same-code check PASSED PERFECTLY, both long sets, seed 42 (COMPLETED 0:0, 17:56, homer-018, MaxRSS 5.8 GB; one preemption+requeue, set 1 resumed from its done marker - benign, known_issues). Today's post-merge code at rate 8 on the first 100 recorded questions of longdoc_pages_1500_p10 and _p40, TOPK=1000 CML=1024 DML=5612 MNT=512 PX=1003520. Against the PRE-merge recorded reference expQ/longread/ctl_P_s42/eval/: 10 pages 100/100 identical predictions, 100/100 identical judge verdicts, 100/100 identical mems_used (judge .5100 both sides); 40 pages 100/100 / 100/100 / 100/100 (judge .4600 both sides). CONSEQUENCE: the seed-42 pre-merge rate-8 references may be paired directly with this campaign's rate-4 / rate-2 cells; arm R (the full rate-8 re-read contingency, ~1.2 GPU-h) is NOT needed and is closed unused. Seed 43 needs no arm-S cell: its twin ctl_P_s43_m2 (job 196490) is already post-merge. n 200 pairs total \u2014 job 198727, best",
+   "jobs": [
+    "198727"
+   ]
+  },
+  {
+   "jobid": "198726",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=mm_docqa_1500_1m limit=20 image_rate=2 topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "note": "arm F house-document feasibility PASSED and the DIRECTION CHECK (fifth question review) PASSED (COMPLETED 0:0, 11:17, homer-010, MaxRSS 6.2 GB, one attempt). 20 questions of mm_docqa_1500_1m (4 pages) at 8/4/2 tokens per slot in one job; rate-8 and rate-4 rows on eval_mm_4b.sh defaults (TOPK=4, CML 256, DML 2048) = the regime the house reference was recorded in, rate-2 row DML=3072. (a) slots per question 379.8 / 755.6 / 1511.2 = ratio 1.9895 and 3.9789, inside the bars. (b) no OOM, zero exceeds, 20/20 judged at every rate, unparseable 0, max prompt 494/878/1650. (c) wall per question 4.5 / 1.4 / 2.2 s. DIRECTION CHECK: the rate CHANGES the answers everywhere - identical-to-rate-8 predictions 16/20 at rate 4 and 14/20 at rate 2 on house documents, 10/20 and 10/20 on 10 pages, 9/20 and 6/20 on 40 pages. A difference of exactly 0 would have voided this round's long-document rows; it did not happen. Trial judge .85/.80/.80 is n 20 and decides nothing (house documents are the short-document guard, hard rule 7: a rate change at inference on 4-page house documents is already closed)",
+   "text": "arm F house-document feasibility PASSED and the DIRECTION CHECK (fifth question review) PASSED (COMPLETED 0:0, 11:17, homer-010, MaxRSS 6.2 GB, one attempt). 20 questions of mm_docqa_1500_1m (4 pages) at 8/4/2 tokens per slot in one job; rate-8 and rate-4 rows on eval_mm_4b.sh defaults (TOPK=4, CML 256, DML 2048) = the regime the house reference was recorded in, rate-2 row DML=3072. (a) slots per question 379.8 / 755.6 / 1511.2 = ratio 1.9895 and 3.9789, inside the bars. (b) no OOM, zero exceeds, 20/20 judged at every rate, unparseable 0, max prompt 494/878/1650. (c) wall per question 4.5 / 1.4 / 2.2 s. DIRECTION CHECK: the rate CHANGES the answers everywhere - identical-to-rate-8 predictions 16/20 at rate 4 and 14/20 at rate 2 on house documents, 10/20 and 10/20 on 10 pages, 9/20 and 6/20 on 40 pages. A difference of exactly 0 would have voided this round's long-document rows; it did not happen. Trial judge .85/.80/.80 is n 20 and decides nothing (house documents are the short-document guard, hard rule 7: a rate change at inference on 4-page house documents is already closed) \u2014 job 198726, best",
+   "jobs": [
+    "198726"
+   ]
+  },
+  {
+   "jobid": "198725",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=20 image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "note": "arm F 40-page feasibility PASSED (COMPLETED 0:0, 19:01, homer-016, MaxRSS 6.3 GB, one attempt). Same 20 questions of longdoc_pages_1500_p40 read at 8/4/2 tokens per slot in ONE job. (a) rate knob reaches the model: slots per question 4798.9 / 9578.2 / 19136.0 = ratio 1.9959 and 3.9876 (bars 2.00+-.02, 3.99+-.02). (b) it runs: no OOM, ZERO 'exceeds --decoder_max_length', 20/20 judged at every rate, judge_unparseable 0, max decoder prompt 5200/10040/19680 vs DML 5612/11264/21504. (c) affordable: wall per question 12.6 s at rate 8 (first set, carries the job warm-up), 9.5 s at rate 4 (0.75x), 12.0 s at rate 2 (0.95x) - far under the owner's 3x bar; steady-state (last 10 rows) 7.5 s at rate 8, 7.5 s at rate 4, 8.7 s at rate 2, so rate 4 costs ~1.0x and rate 2 ~1.2x the trained rate on 40 pages. (d) positions: exact max 19,680 slots x stride 8 = 157,440 < 262,144 max_position_embeddings. THE 40-PAGE RATE-2 CELL IS RELEASED. Trial judge .55/.40/.35 is n 20 and decides nothing",
+   "text": "arm F 40-page feasibility PASSED (COMPLETED 0:0, 19:01, homer-016, MaxRSS 6.3 GB, one attempt). Same 20 questions of longdoc_pages_1500_p40 read at 8/4/2 tokens per slot in ONE job. (a) rate knob reaches the model: slots per question 4798.9 / 9578.2 / 19136.0 = ratio 1.9959 and 3.9876 (bars 2.00+-.02, 3.99+-.02). (b) it runs: no OOM, ZERO 'exceeds --decoder_max_length', 20/20 judged at every rate, judge_unparseable 0, max decoder prompt 5200/10040/19680 vs DML 5612/11264/21504. (c) affordable: wall per question 12.6 s at rate 8 (first set, carries the job warm-up), 9.5 s at rate 4 (0.75x), 12.0 s at rate 2 (0.95x) - far under the owner's 3x bar; steady-state (last 10 rows) 7.5 s at rate 8, 7.5 s at rate 4, 8.7 s at rate 2, so rate 4 costs ~1.0x and rate 2 ~1.2x the trained rate on 40 pages. (d) positions: exact max 19,680 slots x stride 8 = 157,440 < 262,144 max_position_embeddings. THE 40-PAGE RATE-2 CELL IS RELEASED. Trial judge .55/.40/.35 is n 20 and decides nothing \u2014 job 198725, best",
+   "jobs": [
+    "198725"
+   ]
+  },
+  {
+   "jobid": "198703",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p10 limit=20 image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "note": "arm F feasibility gate PASSED on 10 pages, seed 42, 20 questions read three times in one job (COMPLETED 0:0, 12m43, MaxRSS 6.2 GB). (a) the rate knob reaches the model: slots per question 1199.5 at rate 8, 2394.0 at rate 4 (ratio 1.9958, min 1.9915 max 2.0000, n 20) and 4783.0 at rate 2 (ratio 3.9875, min 3.9831 max 3.9917) - inside the law's 2.00+-.02 / 3.99+-.02 bars. (b) it runs: no OOM, zero 'exceeds --decoder_max_length' in the log, 20/20 rows judged at every rate, judge_unparseable 0, one attempt. (c) affordable: wall per question 5.9 s at rate 8 (118 s / 20), 3.2 s at rate 4 (64 s), 4.2 s at rate 2 (84 s) - rate 4 is 0.54x the rate-8 wall, far under the owner's 3x bar (the rate-8 row carries the CUDA warm-up of the job). (d) positions: Qwen3.5-4B max_position_embeddings 262144; rate 2 on 40 pages needs ~19,100 slots x stride 8 = ~155,000, inside the range, so no cell is dropped for positions. Judge on these 20 questions: .55 rate 8 / .65 rate 4 / .60 rate 2 - a trial, n 20, decides nothing. THE CAMPAIGN IS RELEASED",
+   "text": "arm F feasibility gate PASSED on 10 pages, seed 42, 20 questions read three times in one job (COMPLETED 0:0, 12m43, MaxRSS 6.2 GB). (a) the rate knob reaches the model: slots per question 1199.5 at rate 8, 2394.0 at rate 4 (ratio 1.9958, min 1.9915 max 2.0000, n 20) and 4783.0 at rate 2 (ratio 3.9875, min 3.9831 max 3.9917) - inside the law's 2.00+-.02 / 3.99+-.02 bars. (b) it runs: no OOM, zero 'exceeds --decoder_max_length' in the log, 20/20 rows judged at every rate, judge_unparseable 0, one attempt. (c) affordable: wall per question 5.9 s at rate 8 (118 s / 20), 3.2 s at rate 4 (64 s), 4.2 s at rate 2 (84 s) - rate 4 is 0.54x the rate-8 wall, far under the owner's 3x bar (the rate-8 row carries the CUDA warm-up of the job). (d) positions: Qwen3.5-4B max_position_embeddings 262144; rate 2 on 40 pages needs ~19,100 slots x stride 8 = ~155,000, inside the range, so no cell is dropped for positions. Judge on these 20 questions: .55 rate 8 / .65 rate 4 / .60 rate 2 - a trial, n 20, decides nothing. THE CAMPAIGN IS RELEASED \u2014 job 198703, best",
+   "jobs": [
+    "198703"
+   ]
+  },
+  {
+   "jobid": "198682",
+   "verdict": "closed",
+   "arm": "kind=rank_topk set=longdoc_pages_1500_p40 k=4,8 limit=20 retriever=colqwen2-v1.0-hf",
+   "note": "arm T tool trial (pre-wake, pisco chat): scripts/lowrate/rank_topk.py ranks 20 questions x 40 pages of longdoc_pages_1500_p40 with ColQwen2-v1.0-hf in 2m30, exit 0, scores.json holds 40 page scores per query_id (ids carry the __p40 bucket suffix). Proves the ranking path runs; decides nothing",
+   "text": "arm T tool trial (pre-wake, pisco chat): scripts/lowrate/rank_topk.py ranks 20 questions x 40 pages of longdoc_pages_1500_p40 with ColQwen2-v1.0-hf in 2m30, exit 0, scores.json holds 40 page scores per query_id (ids carry the __p40 bucket suffix). Proves the ranking path runs; decides nothing \u2014 job 198682, closed",
+   "jobs": [
+    "198682"
+   ]
+  }
+ ],
+ "open": [],
+ "void": [],
+ "findings": [
+  "ARM E health round 5 (CPU, 0 GPU-h, 3 s, exit 0) over the four files of jobs 200117/200118/200120. Every row judged (1,407/1,407 on both 40-page budgets, 1,500/1,500 on both house budgets), judge_unparseable 0 everywhere, answers at the 512-token cap 3.27 % and 1.99 % at 40 pages and 0.40 % / 0.20 % on house documents \u2014 all under the law's 5 % bar and within 0.5 pt of the compressed twins (rate 4 at 40 pages: 3.27 % s42 / 1.85 % s43). So the 40-page raw-page win is not an output-cap artefact on either side. Longest decoder prompt 10,077 tokens. (job 200344, best)",
+  "ARM E house documents re-read in the campaign's own regime (COMPLETED 0:0, one attempt, 0:37:46 = 0.63 GPU-h, homer-016, MNT=512 MINPX=65536, two budgets in one job). Raw page judge .4160 at 109.7 visual tokens/page and .6207 at 228.7, n 1,500, 0 unparseable. Compression ahead at the trained rate by +23.4 pt [+20.9,+26.0] (s42) / +23.0 [+20.3,+25.6] (s43) and still ahead at rate 4 by +6.6 pt [+4.2,+9.1] (McNemar 232/133) / +6.1 [+3.8,+8.6] (216/124), p<.001. This removes the 2026-10-20 regime caveat (the old raw files had no max_new_tokens and image_min_pixels 32768): the house margin at rate 4 is +6.6/+6.1, not +8.0, same sign and the same reading. (job 200120, best)",
+  "ARM E veto row at 40 pages \u2014 THE VETO FIRES (COMPLETED 0:0, one attempt, 1:33:18 = 1.56 GPU-h, homer-010). Raw page shrunk to 227.3 visual tokens/page (a page's slots at rate 4) scores judge .5060, n 1,407, 0 unparseable, against the compressed rate-4 read .3696 (seed 42) / .3973 (seed 43): compression BEHIND by -13.6 pt [-16.7,-10.7] (McNemar 147 comp-only / 339 raw-only) and -10.9 pt [-13.8,-8.0] (167/320), p<.001 both. The law's pre-registered reading: compressed at rate 4 must beat the equal-token raw page on 10 AND 40 pages; 10 pages was a tie (+0.4/+0.9) and 40 pages is a clear loss, so a model TRAINED at rate 4 is not worth proposing for long documents whatever arms A/B gained. (job 200118, best)",
+  "ARM E calibration at 40 pages (COMPLETED 0:0, one attempt, 1:16:43 = 1.28 GPU-h, homer-010). Raw page shrunk to 111.8 visual tokens/page (the slots a page gets at the trained rate 8) scores judge .3269, n 1,407, 0 unparseable, against the compressed trained-rate read .4193 (seed 42) / .4442 (seed 43): compression ahead by +9.2 pt [+6.5,+11.9] and +11.7 pt [+8.9,+14.5], McNemar p<.001 both. The raw page does NOT beat compressed at the trained rate at 40 pages either, so the law's veto branch is LIVE at this length (it was already live at 10 pages). (job 200117, best)",
+  "--long ARM E, 10-page row LANDED and READ (job 199851, COMPLETED 0:0 on the third attempt after two gpu-be preemptions, 1:24:47 final, 1.88 GPU-h over all three attempts, homer-020; 0 judge_unparseable, n 1,407 both budgets). Measured tokens per page: 111.8 at PX=125952 and 227.3 at PX=251904, i.e. slightly UNDER the 123 / 246 slots a page gets at rate 8 / rate 4, so the comparison is conservative in favour of compression. CALIBRATION FIRST, as the law fixes: the raw page shrunk to the rate-8 budget scores .3525 against the compressed rate-8 read .505 (seed 42) and .523 (seed 43) = -15.3 pt [-18.1,-12.2] and -17.1 pt [-20.0,-14.2], McNemar 119/334 and 106/346, p<.001 \u2014 the raw page does NOT beat compressed at the rate-8 budget, so the veto branch is LIVE at 10 pages. VETO ROW: compressed at rate 4 .539 (seed 42) / .545 (seed 43) against the raw page at the rate-4 budget .5359 = +0.4 pt [-2.5,+3.1] p .84 and +0.9 pt [-1.9,+3.7] p .54, n 1,407 \u2014 a TIE at both seeds, so at 10 pages compressed-at-rate-4 does NOT beat simply downscaling the page to the same tokens. On 4-page house documents the same pair reads +8.0 pt [+5.5,+10.5], 245/125, p<.001 (n 1,500) from the 2026-10-20 base files, which carry a regime caveat (answer cap not recorded, eval default 32; image_min_pixels 32768) \u2014 cell 200120 re-reads them at MNT=512 / MINPX=65536. The 40-page rows are cells 200117 / 200118, launched this wake; the veto needs 10 AND 40 pages to fire. (job 199851, best)"
+ ],
+ "wrong": [
+  "The campaign idled 22.9 h of its 73.5 h window (31%) \u2014 with work outstanding, that is the main operational fact.",
+  "2 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 199742 199743.",
+  "BLOCKED.md is standing: BLOCKED \u2014 campaign lowrate."
+ ],
+ "arms": [
+  {
+   "arm": "kind=rank_topk set=longdoc_pages_1500_p40 k=4,8 limit=20 retriever=colqwen2-v1.0-hf",
+   "jobid": "198682",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "arm T tool trial (pre-wake, pisco chat): scripts/lowrate/rank_topk.py ranks 20 questions x 40 pages of longdoc_pages_1500_p40 with ColQwen2-v1.0-hf in 2m30, exit 0, scores.json holds 40 page scores per query_id (ids carry the __p40 bucket suffix). Proves the ranking path runs; decides nothing"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p10 limit=20 image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "jobid": "198703",
+   "state": "COMPLETED",
+   "gpu_h": 0.2,
+   "verdict": "best",
+   "headline": "arm F feasibility gate PASSED on 10 pages, seed 42, 20 questions read three times in one job (COMPLETED 0:0, 12m43, MaxRSS 6.2 GB). (a) the rate knob reaches the model: slots per question 1199.5 at rate 8, 2394.0 at rate 4 (ratio 1.9958, min 1.9915 max 2.0000, n 20) and 4783.0 at rate 2 (ratio 3.9875, min 3.9831 max 3.9917) - inside the law's 2.00+-.02 / 3.99+-.02 bars. (b) it runs: no OOM, zero 'exceeds --decoder_max_length' in the log, 20/20 rows judged at every rate, judge_unparseable 0, one attempt. (c) affordable: wall per question 5.9 s at rate 8 (118 s / 20), 3.2 s at rate 4 (64 s), 4.2 s at rate 2 (84 s) - rate 4 is 0.54x the rate-8 wall, far under the owner's 3x bar (the rate-8 row carries the CUDA warm-up of the job). (d) positions: Qwen3.5-4B max_position_embeddings 262144; rate 2 on 40 pages needs ~19,100 slots x stride 8 = ~155,000, inside the range, so no cell is dropped for positions. Judge on these 20 questions: .55 rate 8 / .65 rate 4 / .60 rate 2 - a trial, n 20, decides nothing. THE CAMPAIGN IS RELEASED"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=20 image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "jobid": "198725",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "arm F 40-page feasibility PASSED (COMPLETED 0:0, 19:01, homer-016, MaxRSS 6.3 GB, one attempt). Same 20 questions of longdoc_pages_1500_p40 read at 8/4/2 tokens per slot in ONE job. (a) rate knob reaches the model: slots per question 4798.9 / 9578.2 / 19136.0 = ratio 1.9959 and 3.9876 (bars 2.00+-.02, 3.99+-.02). (b) it runs: no OOM, ZERO 'exceeds --decoder_max_length', 20/20 judged at every rate, judge_unparseable 0, max decoder prompt 5200/10040/19680 vs DML 5612/11264/21504. (c) affordable: wall per question 12.6 s at rate 8 (first set, carries the job warm-up), 9.5 s at rate 4 (0.75x), 12.0 s at rate 2 (0.95x) - far under the owner's 3x bar; steady-state (last 10 rows) 7.5 s at rate 8, 7.5 s at rate 4, 8.7 s at rate 2, so rate 4 costs ~1.0x and rate 2 ~1.2x the trained rate on 40 pages. (d) positions: exact max 19,680 slots x stride 8 = 157,440 < 262,144 max_position_embeddings. THE 40-PAGE RATE-2 CELL IS RELEASED. Trial judge .55/.40/.35 is n 20 and decides nothing"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=mm_docqa_1500_1m limit=20 image_rate=2 topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=20 MNT=512 PX=1003520",
+   "jobid": "198726",
+   "state": "COMPLETED",
+   "gpu_h": 0.2,
+   "verdict": "best",
+   "headline": "arm F house-document feasibility PASSED and the DIRECTION CHECK (fifth question review) PASSED (COMPLETED 0:0, 11:17, homer-010, MaxRSS 6.2 GB, one attempt). 20 questions of mm_docqa_1500_1m (4 pages) at 8/4/2 tokens per slot in one job; rate-8 and rate-4 rows on eval_mm_4b.sh defaults (TOPK=4, CML 256, DML 2048) = the regime the house reference was recorded in, rate-2 row DML=3072. (a) slots per question 379.8 / 755.6 / 1511.2 = ratio 1.9895 and 3.9789, inside the bars. (b) no OOM, zero exceeds, 20/20 judged at every rate, unparseable 0, max prompt 494/878/1650. (c) wall per question 4.5 / 1.4 / 2.2 s. DIRECTION CHECK: the rate CHANGES the answers everywhere - identical-to-rate-8 predictions 16/20 at rate 4 and 14/20 at rate 2 on house documents, 10/20 and 10/20 on 10 pages, 9/20 and 6/20 on 40 pages. A difference of exactly 0 would have voided this round's long-document rows; it did not happen. Trial judge .85/.80/.80 is n 20 and decides nothing (house documents are the short-document guard, hard rule 7: a rate change at inference on 4-page house documents is already closed)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=100 image_rate=ckpt topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=100 MNT=512 PX=1003520",
+   "jobid": "198727",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "arm S same-code check PASSED PERFECTLY, both long sets, seed 42 (COMPLETED 0:0, 17:56, homer-018, MaxRSS 5.8 GB; one preemption+requeue, set 1 resumed from its done marker - benign, known_issues). Today's post-merge code at rate 8 on the first 100 recorded questions of longdoc_pages_1500_p10 and _p40, TOPK=1000 CML=1024 DML=5612 MNT=512 PX=1003520. Against the PRE-merge recorded reference expQ/longread/ctl_P_s42/eval/: 10 pages 100/100 identical predictions, 100/100 identical judge verdicts, 100/100 identical mems_used (judge .5100 both sides); 40 pages 100/100 / 100/100 / 100/100 (judge .4600 both sides). CONSEQUENCE: the seed-42 pre-merge rate-8 references may be paired directly with this campaign's rate-4 / rate-2 cells; arm R (the full rate-8 re-read contingency, ~1.2 GPU-h) is NOT needed and is closed unused. Seed 43 needs no arm-S cell: its twin ctl_P_s43_m2 (job 196490) is already post-merge. n 200 pairs total"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=4 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=4",
+   "jobid": "199323",
+   "state": "COMPLETED",
+   "gpu_h": 3.6,
+   "verdict": "best",
+   "headline": "arm A seed 42 complete, 3/3 sets. 40 pages: judge .3696 vs trained rate .4193 = -5.0 pt [-7.1,-2.9] McNemar 81/151 p<.001 n 1,407 - the same LOSS as seed 43 (-4.7). G2 length pattern at seed 42: Delta_len_rate -8.4 pt [-11.1,-5.7] sign p 3.1e-09, both known-positive controls pass (arm-U +0.0284 vs recorded +0.02843; self-pair +0.0000). mems ratio x1.9954, 1407/1407 judged, 0 unparseable, 0 exceeds"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=4 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=4",
+   "jobid": "199324",
+   "state": "COMPLETED",
+   "gpu_h": 3.4,
+   "verdict": "best",
+   "headline": "arm A rate 4 seed 43, COMPLETED 0:0, all three sets. House documents judge .6820 vs trained-rate twin .6460 = +3.6 pt [+1.9,+5.5] p<.001 (n 1,500); 10 pages .5451 vs .5231 = +2.2 pt [+0.3,+4.1] p=.032 (n 1,407); 40 pages .3973 vs .4442 = -4.7 pt [-6.8,-2.6] McNemar 79/145 p<.001 (n 1,407) - a LOSS. Length contrast (length_effect.py --strip_bucket, same 1,407 questions): Delta_len_rate = -6.9 pt [-9.6,-4.2] sign p 4.7e-07. Health: mems ratio 1.9954 (bar 2.00+/-.02), 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 10,196 of DML 11,264, 6.30 s/q vs the trained rate's 6.06 (x1.04)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p10 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199325",
+   "state": "COMPLETED",
+   "gpu_h": 1.5,
+   "verdict": "best",
+   "headline": "arm B rate 2 seed 42, COMPLETED 0:0 (1 preemption + requeue, resumed from the done marker): house documents judge .6833 vs the rate-8 twin .6500 = +3.3 pt [+1.4,+5.3] McNemar p .001 (n 1500); 10 pages .4989 vs .5053 = -0.6 pt [-2.6,+1.4] p .58 (n 1407). Health all bars: mems/q ratio 3.9834 / 3.9871 (bar 3.99 +/- .02), every row judged, unparseable 0, 0 exceeds, max prompt 2023/3072 and 5196/6144"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p10 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199563",
+   "state": "COMPLETED",
+   "gpu_h": 2.0,
+   "verdict": "best",
+   "headline": "arm B rate 2 seed 43, COMPLETED 0:0, both sets, one attempt, no preemption. House documents judge .7033 vs trained-rate twin .6460 = +5.7 pt [+3.7,+7.8] McNemar 162/76 p<.001 (n 1,500); 10 pages .5238 vs .5231 = +0.1 pt [-2.1,+2.1] p=1.0 (n 1,407) - flat. Paired against rate 4 of the SAME model and set: house +2.1 pt [+0.4,+3.8] p=.016, 10 pages -2.1 pt [-3.9,-0.4] p=.029 (so rate 2 is worse than rate 4 on long documents at BOTH seeds: -4.1 s42, -2.1 s43). Health: mems ratios 3.9834 / 3.9871 (bar 3.99+/-.02), 1500/1500 and 1407/1407 judged, unparseable 0, 0 exceeds, max prompt 2,023/3,072 and 5,196/6,144, MaxRSS 5.9 GB, wall 1:58"
+  },
+  {
+   "arm": "kind=health arm=H name=A_B_round1 cap=512 n_files=10",
+   "jobid": "199566",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "arm H health cell, COMPLETED 0:0 in 2 s (CPU): the ONE bar the wake cannot compute itself, the share of answers at the 512-token cap, measured on all ten files (six lowrate cells + four trained-rate twins) by scripts/longdoc/cell_health.py. Max 2.06 % (10 pages, rate 2), then 1.28 % (10 pages, rate 4), 1.14 / 0.85 % at the trained rate, <= 0.13 % on house documents - all far under the law's 5 % bar, and the cap share RISES with the slot count, so no row is cap-distorted. Re-derived beside it: n 1500/1407 judged per file, unparseable 0, prompt_max 1060/2023/2786/5196 and judge .6867/.6833/.5394/.4989/.6820/.5451 vs twins .650/.6460/.5053/.5231 - identical to the wake's own reads"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199742",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "launch typo, zero GPU burned: the set was passed as the bare name 'longdoc_pages_1500_p40' instead of the absolute path, so eval_mm_4b.sh handed it to --data_path unchanged and datasets.load_from_disk died in seconds (FileNotFoundError: Directory longdoc_pages_1500_p40 not found, scripts/eval_mm_docqa.py:665). Every cell that worked (199323/199324/199563) passed /beegfs/scratch/user/hdejean/pisco/eval_data/<set>. Not a code fault, not a node fault: nothing in a 'never' path is wrong, the launcher resolves no prefix by design (eval_rate.sbatch:32 forwards $a verbatim). Relaunched this wake with the absolute path, same regime otherwise"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199743",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "same launch typo as 199742 (its seed-43 twin), zero GPU burned: bare set name 'longdoc_pages_1500_p40' instead of the absolute path -> FileNotFoundError at scripts/eval_mm_docqa.py:665 within seconds of model load. Relaunched this wake with the absolute path"
+  },
+  {
+   "arm": "kind=health arm=H name=A_B_round2 cap=512 n_files=4",
+   "jobid": "199744",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "health round 2 (CPU, 0:02, exit 0) over the four files that landed since round 1: every bar passes. Answers at the 512-token cap 1.85 % (seed 43 rate 4, 40 pages), 0.00 % (seed 43 rate 2, house), 1.42 % (seed 43 rate 2, 10 pages) against 2.49 % at the trained rate on 40 pages - all far under the law's 5 % bar. 1407/1407 and 1500/1500 rows judged, judge_unparseable 0 in all four, max decoder prompt 10,196 (DML 11,264) / 2,023 (3,072) / 5,196 (6,144), mems_used 13,483,068 vs the trained-rate twin's 6,757,206 = x1.9953 (bar 2.00 +/- .02)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s42 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199776",
+   "state": "COMPLETED",
+   "gpu_h": 4.1,
+   "verdict": "best",
+   "headline": "arm B rate 2 seed 42 40 pages, COMPLETED 0:0 first attempt. .3085 vs trained rate .4193 = -11.1 pt [-13.3,-8.9] McNemar 65/221 p<.001 n 1,407; vs rate 4 of the same model -6.1 pt [-7.9,-4.3]. G2 Delta_len_rate2 -10.5 pt [-13.2,-7.6] sign p 7.5e-13, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds, max prompt 19,962 of DML 21,504"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=m_s43 data=longdoc_pages_1500_p40 limit=all image_rate=2 topk=1000 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 RATE=2",
+   "jobid": "199777",
+   "state": "COMPLETED",
+   "gpu_h": 3.9,
+   "verdict": "best",
+   "headline": "arm B rate 2 seed 43 40 pages, COMPLETED 0:0 first attempt. .3234 vs trained rate .4442 = -12.1 pt [-14.3,-9.8] McNemar 61/231 p<.001 n 1,407; vs rate 4 -7.4 pt [-9.4,-5.5]. G2 Delta_len_rate2 -12.2 pt [-15.1,-9.2] sign p 7.2e-16, both controls pass. mems ratio x3.9871, 1407/1407 judged, 0 unparseable, 0 exceeds. Replicates seed 42: more slots lose at 40 pages at every rate tried"
+  },
+  {
+   "arm": "kind=health arm=H name=A_s42_p40_round3 cap=512 n_files=2",
+   "jobid": "199778",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "health round 3 (CPU, 0:02, exit 0) on the seed-42 40-page pair: answers at the 512-token cap 3.27 pct at rate 4 against 2.91 pct at the trained rate, both far under the law's 5 pct bar, so the -5.0 pt loss is not a truncation artefact; 1407/1407 judged on both sides, judge_unparseable 0, longest decoder prompt 10,196 of DML 11,264, mems_used 13,483,068 vs 6,757,206 = x1.99536 (bar 2.00 +/- .02)"
+  },
+  {
+   "arm": "kind=health arm=H name=B_r2_p40_round4 cap=512 n_files=2",
+   "jobid": "199781",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "health round 4 (CPU, 0 GPU-h): the two 40-page rate-2 rows. Answers at the 512-token cap 3.41 pct (seed 42) and 2.49 pct (seed 43), against the trained-rate twins' 2.91 / 2.49 - all four under the law's 5 pct bar, so the -11 / -12 pt loss is not truncation. 1407/1407 judged, unparseable 0, max prompt 19,962 of DML 21,504, mems_used 26,941,595 = x3.9871 the twin"
+  },
+  {
+   "arm": "kind=recall passes=m_r8:/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model:mm_docqa_1500_1m:120:8 px=1003520",
+   "jobid": "199782",
+   "state": "COMPLETED",
+   "gpu_h": 4.3,
+   "verdict": "best",
+   "headline": "arm M, slot content by rate: the extra slots DO hold more of the page. Known positive EXACT (rate-8 pass reproduces the recorded p_docqa.json on 360/360 pages, +0.000 CI [+0.000,+0.000], 39,140 slots). Page word recall .697 (rate 8) -> .739 (rate 4) = +4.1 pt [+1.8,+6.3] sign p 6.4e-09 -> .734 (rate 2) = +3.7 pt [+1.5,+5.9]; rate 2 - rate 4 = -0.4 pt [-2.5,+1.6], so content saturates at rate 4. n 360 pages, paired per page, recall_pair.py ea4a6bcd. Slot ratios x1.9927 / x3.9834. COMPLETED 0:0 first attempt, 4:16:38, 4.28 GPU-h"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p10 limit=all image_rate=ckpt topk=1000 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "jobid": "199851",
+   "state": "COMPLETED",
+   "gpu_h": 1.4,
+   "verdict": "best",
+   "headline": "--long ARM E, 10-page row LANDED and READ (job 199851, COMPLETED 0:0 on the third attempt after two gpu-be preemptions, 1:24:47 final, 1.88 GPU-h over all three attempts, homer-020; 0 judge_unparseable, n 1,407 both budgets). Measured tokens per page: 111.8 at PX=125952 and 227.3 at PX=251904, i.e. slightly UNDER the 123 / 246 slots a page gets at rate 8 / rate 4, so the comparison is conservative in favour of compression. CALIBRATION FIRST, as the law fixes: the raw page shrunk to the rate-8 budget scores .3525 against the compressed rate-8 read .505 (seed 42) and .523 (seed 43) = -15.3 pt [-18.1,-12.2] and -17.1 pt [-20.0,-14.2], McNemar 119/334 and 106/346, p<.001 \u2014 the raw page does NOT beat compressed at the rate-8 budget, so the veto branch is LIVE at 10 pages. VETO ROW: compressed at rate 4 .539 (seed 42) / .545 (seed 43) against the raw page at the rate-4 budget .5359 = +0.4 pt [-2.5,+3.1] p .84 and +0.9 pt [-1.9,+3.7] p .54, n 1,407 \u2014 a TIE at both seeds, so at 10 pages compressed-at-rate-4 does NOT beat simply downscaling the page to the same tokens. On 4-page house documents the same pair reads +8.0 pt [+5.5,+10.5], 245/125, p<.001 (n 1,500) from the 2026-10-20 base files, which carry a regime caveat (answer cap not recorded, eval default 32; image_min_pixels 32768) \u2014 cell 200120 re-reads them at MNT=512 / MINPX=65536. The 40-page rows are cells 200117 / 200118, launched this wake; the veto needs 10 AND 40 pages to fire."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=125952 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "jobid": "200117",
+   "state": "COMPLETED",
+   "gpu_h": 1.3,
+   "verdict": "best",
+   "headline": "ARM E calibration at 40 pages (COMPLETED 0:0, one attempt, 1:16:43 = 1.28 GPU-h, homer-010). Raw page shrunk to 111.8 visual tokens/page (the slots a page gets at the trained rate 8) scores judge .3269, n 1,407, 0 unparseable, against the compressed trained-rate read .4193 (seed 42) / .4442 (seed 43): compression ahead by +9.2 pt [+6.5,+11.9] and +11.7 pt [+8.9,+14.5], McNemar p<.001 both. The raw page does NOT beat compressed at the trained rate at 40 pages either, so the law's veto branch is LIVE at this length (it was already live at 10 pages)."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=longdoc_pages_1500_p40 limit=all image_rate=ckpt topk=1000 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 CML=1024 MNT=512 TOPK=1000",
+   "jobid": "200118",
+   "state": "COMPLETED",
+   "gpu_h": 1.6,
+   "verdict": "best",
+   "headline": "ARM E veto row at 40 pages \u2014 THE VETO FIRES (COMPLETED 0:0, one attempt, 1:33:18 = 1.56 GPU-h, homer-010). Raw page shrunk to 227.3 visual tokens/page (a page's slots at rate 4) scores judge .5060, n 1,407, 0 unparseable, against the compressed rate-4 read .3696 (seed 42) / .3973 (seed 43): compression BEHIND by -13.6 pt [-16.7,-10.7] (McNemar 147 comp-only / 339 raw-only) and -10.9 pt [-13.8,-8.0] (167/320), p<.001 both. The law's pre-registered reading: compressed at rate 4 must beat the equal-token raw page on 10 AND 40 pages; 10 pages was a tie (+0.4/+0.9) and 40 pages is a clear loss, so a model TRAINED at rate 4 is not worth proposing for long documents whatever arms A/B gained."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=all image_rate=ckpt topk=4 max_pixels=251904 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "jobid": "200120",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "best",
+   "headline": "ARM E house documents re-read in the campaign's own regime (COMPLETED 0:0, one attempt, 0:37:46 = 0.63 GPU-h, homer-016, MNT=512 MINPX=65536, two budgets in one job). Raw page judge .4160 at 109.7 visual tokens/page and .6207 at 228.7, n 1,500, 0 unparseable. Compression ahead at the trained rate by +23.4 pt [+20.9,+26.0] (s42) / +23.0 [+20.3,+25.6] (s43) and still ahead at rate 4 by +6.6 pt [+4.2,+9.1] (McNemar 232/133) / +6.1 [+3.8,+8.6] (216/124), p<.001. This removes the 2026-10-20 regime caveat (the old raw files had no max_new_tokens and image_min_pixels 32768): the house margin at rate 4 is +6.6/+6.1, not +8.0, same sign and the same reading."
+  },
+  {
+   "arm": "kind=health arm=H name=E_round5_p40_house cap=512 n_files=4",
+   "jobid": "200344",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "ARM E health round 5 (CPU, 0 GPU-h, 3 s, exit 0) over the four files of jobs 200117/200118/200120. Every row judged (1,407/1,407 on both 40-page budgets, 1,500/1,500 on both house budgets), judge_unparseable 0 everywhere, answers at the 512-token cap 3.27 % and 1.99 % at 40 pages and 0.40 % / 0.20 % on house documents \u2014 all under the law's 5 % bar and within 0.5 pt of the compressed twins (rate 4 at 40 pages: 3.27 % s42 / 1.85 % s43). So the 40-page raw-page win is not an output-cap artefact on either side. Longest decoder prompt 10,077 tokens."
+  }
+ ],
+ "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200344",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200120",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200118",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200117",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199851",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199782",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199781",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199777",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199776",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199778",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199323",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199744",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199563",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199324",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199566",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199325",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198727",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198726",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198725",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198703"
+ ],
+ "ledger_entries": 49
+}
