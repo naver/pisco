@@ -1,0 +1,140 @@
+== campaign qv wake 2026-12-17_1942  reasons=heartbeat,upstream,scheduled  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797504122 live=199964:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=24.0 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=13 daemon=1 disk_gb=3129 sig=d2189c11 same=37 behind=0 upstream=1 upfiles=12 upmine=1 upsib=7 uplaw=0 push_rc=0 next=wake-when_job:199964,200036_max_36h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/hook.log
+== session 1a27d03e-4d24-4bed-86fd-5c1c4c2fe5f0  model claude-opus-5  tools 52
+I'll start by reading the brief as instructed.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md
+  ↳ # Wake brief — campaign qv — 2026-12-17_1942   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+104 lines)
+→ Bash: cat campaign_qv/CAMPAIGN.md
+  ↳ # CAMPAIGN qv — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+162 lines)
+→ Bash: cat campaign_qv/STATE.md
+  ↳ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) (+69 lines)
+→ Bash: echo "=== VERIFY.md ===" && cat .expmon/campaign/qv/VERIFY.md 2>/dev/null || ls .expmon/campaign/qv/
+  ↳ === VERIFY.md === (+38 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/qv/verify.result.json')) ⏎ print(json.dumps(d,indent=1)[:6000]) ⏎ "
+  ↳ { (+90 lines)
+→ Bash: echo "=== known_issues ===" && cat campaign_qv/known_issues.md; echo; echo "=== files in campaign_qv ==="; ls -la campaign_qv/
+  ↳ === known_issues === (+33 lines)
+→ Bash: echo "=== 200036 state ===" && sacct -j 200036 --format=JobID,JobName%20,State,ExitCode,Elapsed,Start,End -X 2>/dev/null; echo "=== output ==="; ls -la expQ/qgen/ | head -40
+  ↳ === 200036 state === (+44 lines)
+→ Bash: ls -la expQ/qgen/cpu_2000*.out 2>/dev/null; echo "=== 200036 out ==="; cat expQ/qgen/cpu_200036.out 2>/dev/null | head -60
+  ↳ -rw-r--r-- 1 hdejean hdejean 1870 Dec 16 19:18 expQ/qgen/cpu_200031.out (+26 lines)
+→ Bash: ls -la expQ/199964/ 2>/dev/null | head; echo "=== log tail ==="; expmon logs 199964 25 2>&1 | tail -30
+  ↳ === log tail === (+138 lines)
+→ Bash: echo "=== pt_qv.sbatch ==="; cat scripts/qgen/pt_qv.sbatch; echo "=== ls scripts/qgen ==="; ls scripts/qgen/
+  ↳ === pt_qv.sbatch === (+106 lines)
+→ Bash: cat scripts/firstshot/recall.sbatch
+  ↳ #!/bin/bash (+56 lines)
+→ Bash: ls -la expQ/firstshot/recall/ && echo "=== eval_data dirs ===" && ls eval_data/ | head -40
+  ↳ total 2810 (+55 lines)
+→ Bash: ls eval_data/ | grep -iE "slotcheck|dense|qgen_probe"; echo "=== rebuild recall ==="; ls -la expQ/rebuild/recall/ 2>/dev/null; echo "=== slotcheck recall ==="; ls -la expQ/slotcheck/recall/ 2>/dev/null | head -20
+  ↳ qgen_probe_2400 (+56 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(ln) ⏎     except: continue ⏎     la=str(d.get('launcher','')) ⏎     if 'recall.sbatch' in la or 'recall' in la: ⏎         print(d.get('jobid'), d.…
+  ↳ 193567 rebuild None None scripts/rebuild/recall.sbatch  {'partition': 'gpu-be', 'exclude': 'homer-[005-009]', 'time': '1:55:00'} (+11 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(ln) ⏎     except: continue ⏎     if str(d.get('jobid')) in ('198524','198525','198526','196449'): ⏎         print(json.dumps(d)[:900]); print('---…
+  ↳ {"ts": "2026-12-11 18:38", "jobid": "196449", "launcher": "scripts/firstshot/recall.sbatch", "argv": ["ref_newtypes:ref:firstshot_recall_pages:60", "p_newtypes:/beegfs/scratch/user/hdejean/pisco/expQ/ (+13 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(ln) ⏎     except: continue ⏎     j=str(d.get('jobid')) ⏎     if j in ('199546','199547','199548','199545'): ⏎         print(json.dumps(d)[:1000]);…
+  ↳ {"ts": "2026-12-15 23:03", "jobid": "199545", "launcher": "scripts/qgen/cpu.sbatch", "argv": ["scripts/qgen/build_probe.py", "--qa", "/beegfs/scratch/user/hdejean/pisco/data/qgen/merged/qa.jsonl", "-- (+8 lines)
+→ Bash: expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ hits=0 ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: d=json.loads(ln) ⏎     except: continue ⏎     a=' '.join(map(str,d.get('argv',[]))) ⏎     if 'eval_mm_4b.sh' in str(d.get('launcher','')) and ('/D/mod…
+  ↳ 171565 mmpisco /beegfs/scratch/user/hdejean/pisco/expQ/pt_mm_4b_170810/model base None (+19 lines)
+→ Bash: echo "=== 198524 log header ==="; head -20 expQ/firstshot/recall_198524.out 2>/dev/null || ls expQ/firstshot/ | grep recall | head; echo; echo "=== today md5 ==="; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scri…
+  ↳ === 198524 log header === (+33 lines)
+→ Bash: L=expQ/qgen/pt_qv_199964.out; echo "size: $(du -h $L)"; echo "=== NaN/inf count ==="; grep -ac "nan" $L; grep -aoE "'loss': '?nan" $L | wc -l; echo "=== mix lines ==="; grep -a -E '\[mm-(qa|val)\]' $L | head -6; echo "=== task counts (last …
+  ↳ size: 413K	expQ/qgen/pt_qv_199964.out (+29 lines)
+→ Bash: sinfo -N -o "%N %P %G %f %t" 2>/dev/null | sort -u | head -30
+  ↳ debug debug gpu:L4:2(S:0) gpu_l4,gpu_16g,gpu_12g+,gpu_16g+,DS_25G,LOCAL_400,LOCAL_200,LOCAL_100,LOCAL_50,cudadriver_595,cuda_13.2 idle (+29 lines)
+→ Bash: grep -E "^CAMP_(WRITE_ROOTS|MAX_SUBMIT|MAX_CELLS|MAX_TRAIN|UNTIL|PATCH_LINES|DISK_FLOOR|RETRY_MIN|COMMIT_PATHS|IDLE_H|GPU_TYPE)" campaign_qv/campaign.conf
+  ↳ CAMP_UNTIL='2027-03-16'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+10 lines)
+→ Bash: sed -n 1,80p eval_mm_4b.sh
+  ↳ #!/bin/bash (+79 lines)
+→ Bash: expmon launch --exp qv --stage gate1 --dry-run --time 2:15:00 --exclude homer-[005-009] --dependency afterok:199964 scripts/firstshot/recall.sbatch qv_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/model:mm_docqa_1500_1m:120 qv_heldo…
+  ↳ (eval):1: no matches found: homer-[005-009]
+→ Bash: expmon launch --exp qv --stage gate1 --dry-run --time 2:15:00 --exclude 'homer-[005-009]' --dependency afterok:199964 scripts/firstshot/recall.sbatch qv_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/model:mm_docqa_1500_1m:120 qv_hel…
+  ↳ would submit: sbatch --time 2:15:00 --exclude homer-[005-009] --dependency afterok:199964 scripts/firstshot/recall.sbatch qv_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/model:mm_docqa_1500_1 (+3 lines)
+→ Bash: mkdir -p expQ/qgen/D_s2 && ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model expQ/qgen/D_s2/model && ls -la expQ/qgen/D_s2/ && ls expQ/qgen/D_s2/model/ | head -3
+  ↳ total 1 (+6 lines)
+→ Bash: expmon launch --exp qv --stage manip --dry-run --time 1:30:00 --constraint gpu_a100 --exclude 'homer-[005-009]' --env MNT=512 --env PX=1003520 --env TOPK=1 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qgen/D_s2/model pisco "" /beeg…
+  ↳ would submit: sbatch --time 1:30:00 --constraint gpu_a100 --exclude homer-[005-009] eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qgen/D_s2/model pisco  /beegfs/scratch/user/hdejean/pisco/eval (+4 lines)
+→ Bash: git status --short scripts/firstshot/recall.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/qgen/ scripts/longdoc/mem_recall.py pisco/ | head -20; echo "rc=$?"; echo "HEAD: $(git rev-parse --short HEAD)"
+  ↳ ?? pisco/mm_qa_collator.py (+3 lines)
+→ Bash: expmon launch --exp qv --stage manip --time 1:30:00 --constraint gpu_a100 --exclude 'homer-[005-009]' --env MNT=512 --env PX=1003520 --env TOPK=1 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qgen/D_s2/model pisco "" /beegfs/scratch…
+  ↳ env:     MNT=512 PX=1003520 TOPK=1   (recorded in the run row) (+4 lines)
+→ Bash: expmon note -j 200734 "intent: manipulation-check CONTROL read — the D stage-2 model (expQ/firstshot/D/model via the symlink expQ/qgen/D_s2) on eval_data/qgen_probe_2400 (2,400 generated detail questions), pisco mode, TOPK=1 MNT=512 PX=1003…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp qv --stage gate1 --time 2:15:00 --exclude 'homer-[005-009]' --dependency afterok:199964 scripts/firstshot/recall.sbatch qv_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/model:mm_docqa_1500_1m:120 qv_heldout:/beeg…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:15:00 (+4 lines)
+→ Bash: expmon launch --exp qv --stage manip --time 1:30:00 --constraint gpu_a100 --exclude 'homer-[005-009]' --dependency afterok:199964 --env MNT=512 --env PX=1003520 --env TOPK=1 eval_mm_4b.sh /beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/mode…
+  ↳ env:     MNT=512 PX=1003520 TOPK=1   (recorded in the run row) (+4 lines)
+→ Bash: expmon note -j 200735 "intent: GATE 1 — page word recall of the QV stage-2 model on the two gate sets, chained afterok on the arm (199964): qv_docqa = 120 pages per source of mm_docqa_1500_1m (n 360 eval gold pages) and qv_heldout = slotche…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon verdict 200036 best "paired form of the number-recall known positive, PASS (CPU, 0 GPU-h, exit 0): on the 100 dense pages the slotcheck overfit model trained on, overfit - start number recall = +31.5 pt [+26.8, +36.3], 87 pages up / …
+  ↳ verdict recorded: 200036 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: cat docs/qv_results.md
+  ↳ # Campaign qv — a stage 2 that also answers detail questions and writes a page's values (+61 lines)
+→ Bash: cat expQ/qgen/cpu_200031.out
+  ↳ FACTORS kind=qgen_cpu script=analyze_mem_recall.py args=--ref_expQ/rebuild/recall/ref_docqa.json_--ae_expQ/firstshot/recall/d_docqa.json_--ae2_expQ/firstshot/recall/p2_docqa.js (+25 lines)
+→ Bash: sed -n 1,45p scripts/qgen/ft_qv.sbatch
+  ↳ #!/bin/bash (+44 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/qv_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/qv_results.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40; echo "=== grid ==="; expmon grid qv 2>&1 | head -20
+  ↳ **Settled** (+18 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_qv/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qv/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_qv/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: head -12 campaign_qv/VERIFY.md
+  ↳ # VERIFY — campaign qv — 2026-12-16_1912   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+11 lines)
+→ Bash: grep -a -m3 -E "num_rows|Dataset.*rows" expQ/qgen/pt_qv_199964.out | head -5; echo "---"; expmon gripe --open --search verifier reason 2>&1 | head -20
+  ↳ num_rows: 159289 (+7 lines)
+→ Bash: sed -i 's/159,353 pages/159,289 pages/g; s/of 159,353/of 159,289/g' campaign_qv/STATE.md docs/qv_results.md && grep -n "159," campaign_qv/STATE.md docs/qv_results.md
+  ↳ docs/qv_results.md:9:pass over 159,289 pages, no NaN; it should finish early on 2026-12-18). **Nothing is decided.** The two reads below (+3 lines)
+→ Bash: expmon gripe --same 1a994491 "wake 2 of campaign qv, 2026-12-17: both downgraded claims in VERIFY.md stop mid-sentence exactly where the actionable half starts ('Missing one element the law itself names: t'), so the wake had to python-parse…
+  ↳ logged as a +1 of 1a994491 (entry 0da34c0e) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cat >> campaign_qv/known_issues.md <<'EOF' ⏎ | a stage-2 (not finetuned) model must be read with `eval_mm_4b.sh`, but its results would land outside `expQ/qgen/**` | `eval_mm_4b.sh` writes to `$(dirname <ckpt>)/eval/`, so the campaign's out…
+  ↳ | the same job shows `✗` for hours after you diagnosed and `verdict closed` it, then everything goes green at once | the check's 6 h sacct window aged out; green is not recovery | rely on verdicts and (+2 lines)
+→ Bash: squeue -j 200734,200735,200736 -o "%.8i %.9T %.10M %R" 2>/dev/null; echo "=== log tail ==="; tail -c 1200 eval_mm_4b_200734.out 2>/dev/null
+  ↳ JOBID     STATE       TIME NODELIST(REASON) (+21 lines)
+→ Bash: expmon display --exp qv 2>&1 | tail -4
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qv.html   (7 rows: 0 results + 7 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: printf 'wake-when job:199964,200734,200735,200736 max 16h\nfull\n' > campaign_qv/NEXT && cat campaign_qv/NEXT
+  ↳ wake-when job:199964,200734,200735,200736 max 16h (+1 lines)
+→ Bash: expmon note --exp qv "wake 2: fixed the two claims the verifier downgraded and chained everything that can run the moment the stage 2 ends | saw: arm QV healthy at 1,832 of 2,489 steps = ~117,000 of 159,289 pages (0.74 epoch, 24.9 GPU-h, 0 …
+  ↳ expmon note --long "..."   # writes it anyway
+→ Bash: expmon note --exp qv --long "wake 2: fixed the two claims the verifier downgraded and chained everything that can run the moment the stage 2 ends. saw: arm QV healthy at 1,832 of 2,489 steps = ~117,000 of 159,289 pages (0.74 epoch, 24.9 GPU…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon status 2>&1 | head -12; ls campaign_qv/
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+19 lines)
+**Campaign qv, wake 2 — the training is three quarters done and healthy; everything that can run the moment it ends is queued.**
+
+## Done this wake
+- **Fixed what the verifier downgraded.** The number-recall metric now has its complete known positive: the finished CPU job 200036 gives the *paired* form the last wake was missing — on 100 dense pages a memorising model beats the start model by **+31.5 points of number recall [+26.8, +36.3], 87 pages better / 6 worse, sign test p 1.65e-19, n 98**. Recorded as a verdict. The other claim (how much head-room there is before this arm) stays marked **provisional**: its rebuild comes from the stage-2 model, not from the finetune whose answers it judges, and it has no known-positive control. Both facts are now written into the state file and the owner-facing results doc.
+- **Verified the gate-1 comparison will be valid**: all nine code files that produce a page rebuild are byte-identical to the control's read of 2026-12-14, and the new read uses the same node exclusion.
+
+## Running now
+| Job | What it measures | State |
+|---|---|---|
+| 199964 | The new stage 2 (detail questions 20% + page values 10%) | 1,832 of 2,489 steps = ~117,000 of 159,289 pages, **0 NaN in 183 loss points**, held-out rebuild quality Rouge-L .675 → .773, ends ~05:00 tomorrow |
+| 200734 | Control side of the "did the tasks take at all" check | RUNNING, answering 2,400 detail questions |
+| 200735 | **Gate 1**: page recall of the new model on 360 gold pages + 100 dense pages | queued, starts the second the training ends |
+| 200736 | New-model side of the wiring check | queued the same way |
+
+Budget: 24.9 of the arm's 40 GPU-hours spent, 2.7 more committed by the three reads.
+
+## Next
+Next wake reads gate 1 (the finetunes go ahead unless page recall drops 3 points or more with its whole interval below zero) and the wiring check, then launches the two finetunes. **Nothing is decided yet, and nothing is needed from you.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:199964,200734,200735,200736 max 16h", "summary": "Arm QV (stage 2 with detail questions 0.2 + page values 0.1, job 199964) is at 1,832/2,489 steps = ~117,000 of 159,289 pages (0.74 epoch, 24.9 GPU-h),…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1118 turns=56 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:199964,200734,200735,200736 max 16h", "summary": "Arm QV (stage 2 with detail questions 0.2 + page values 0.1, job 199964) is at 1,832/2,489 steps = ~117,000 of 159,289 p…", "launched": ["200734 — control side of the wiring check: D stage-2 model (via symlink expQ/qgen/D_s2/model) on eval_data/qgen_probe_24…", "200735 — gate 1: page word recall of the QV stage-2 model on 360 eval gold pages (120/source) + 100 held-out dense PDF p…", "200736 — QV side of the wiring check: QV stage-2 model on eval_data/qgen_probe_2400, afterok:199964, same settings as 20…"], "verdicts": [{"jobid": "200036", "verdict": "best", "note": "paired number-recall known positive PASS (CPU, 0 GPU-h, exit 0): overfit - start = +31.5 pt [+26.8,+36.3] number recall,…"}], "gripes": ["+1 on open gripe 1a994491 (entry 0da34c0e): VERIFY.md and the wake brief cut each verifier reason mid-sentence exactly w…"]}
+== final:
+{"next":"wake-when","wake_when":"job:199964,200734,200735,200736 max 16h","summary":"Arm QV (stage 2 with detail questions 0.2 + page values 0.1, job 199964) is at 1,832/2,489 steps = ~117,000 of 159,289 pages (0.74 epoch, 24.9 GPU-h), 0 NaN in 183 loss points, task mix exactly as ordered (qa draw 28.7% of rows = the ordered 30% minus no-question fallbacks), held-out Rouge-L .675 -> .773; ends ~2026-12-18 05:00, well inside its 48-h wall. Fixed both claims the verifier downgraded: job 200036 supplies the paired known positive for number recall (+31.5 pt [+26.8,+36.3], 87/6 pages, sign test p 1.65e-19, n 98) so that claim is now complete and carries verdict best; the ceiling read (job 200031) is rewritten as provisional in STATE.md and docs/qv_results.md because its join is cross-checkpoint (finetune answers vs stage-2 rebuild) and has no known-positive control (the other rebuild gives 49/41 against 51/39). Checked that the nine code md5s printed by recall.sbatch are identical to control job 198524's header, so gate 1 pairs validly against the control rebuilds on disk. Launched three cells at the cap: 200734 (control wiring check, RUNNING, already answering — proves a non-finetuned stage-2 model reads through eval_mm_4b.sh), 200735 (gate-1 page recall, both sets in one job, afterok on the training) and 200736 (QV wiring check, afterok). No code edited; no owner action needed; nothing decided.","launched":["200734 — control side of the wiring check: D stage-2 model (via symlink expQ/qgen/D_s2/model) on eval_data/qgen_probe_2400, pisco mode TOPK=1 MNT=512 PX=1003520, --time 1:30:00","200735 — gate 1: page word recall of the QV stage-2 model on 360 eval gold pages (120/source) + 100 held-out dense PDF pages, one job, afterok:199964, --time 2:15:00, --exclude homer-[005-009]","200736 — QV side of the wiring check: QV stage-2 model on eval_data/qgen_probe_2400, afterok:199964, same settings as 200734"],"verdicts":[{"jobid":"200036","verdict":"best","note":"paired number-recall known positive PASS (CPU, 0 GPU-h, exit 0): overfit - start = +31.5 pt [+26.8,+36.3] number recall, 87 pages up / 6 down, sign test p 1.65e-19, n 98; name +23.3, other +21.0. Completes the claim the verifier called unpaired; number recall may now carry a reported claim at gate 1, it still gates nothing."}],"gripes":["+1 on open gripe 1a994491 (entry 0da34c0e): VERIFY.md and the wake brief cut each verifier reason mid-sentence exactly where the actionable half starts, so the wake had to python-parse verify.result.json; suggested a per-claim full-reason block under the table"]}
+== rc=0 secs=714
+== verify: fail
+== codereview: none

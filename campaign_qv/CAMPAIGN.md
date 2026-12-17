@@ -21,12 +21,20 @@ both seeds. Every table also gives the gap to the uncompressed decoder on the sa
 |---|---|---|---|---|---|
 | **QV. the stage 2 with questions and values** (launched 2026-12-16 by the pisco chat, job 199964) | `scripts/qgen/pt_qv.sbatch` | the collator ONLY: `pisco.mm_value_collator.MultimodalValuePretrainingCollator`, `p_qa` 0.2 (detail questions, `data/qgen/merged/qa.jsonl`), `p_val` 0.1 (verified chart tables + number lines, `data/qgen/targets/`); the five old tasks keep their proportions in the other 70% | everything of the first-shot stage 2 `expQ/firstshot/D` (data, start `pt_text_5M_spread`, 160,000 rows = 2,500 steps = 1 epoch, bs 8 x accum 8, lr 3e-5, KL .5 with teacher inputs, 1,003,520 px, fp32 trainable + bf16 frozen base, seed 43) | gate 1 (a guard) | 40 |
 | **F. finetunes from QV**, seeds 42 and 43 | `scripts/qgen/ft_qv.sbatch <42\|43>` | the start model ONLY (`expQ/qgen/QV/model`) | the recipe of `scripts/firstshot/ft_fs.sbatch` (28,000 rows = 437 steps = 1 epoch, bs 1 x accum 64, lr 2e-5, bf16, 1,003,520 px, seed) | gate 2 vs `expQ/firstshot/ft_D_s<same seed>` | 22 + 6 evals |
-| recall reads (QV and D in ONE job per set) | `scripts/firstshot/recall.sbatch` (run, never edited; outputs land in `expQ/firstshot/recall/` under names starting `qv_`) | the stage-2 model | sets, pages, pixel budget of the first-shot gate 1 | gate 1 | 2 |
+| recall reads (both gate sets in ONE job; D's reads are already on disk) | `scripts/firstshot/recall.sbatch` (run, never edited; outputs land in `expQ/firstshot/recall/` under names starting `qv_`) | the stage-2 model | sets, pages, pixel budget of the first-shot gate 1 | gate 1 | 2 |
 
 Rules: every arm is a committed recipe file, never raw overrides on the launch line. Before launching two arms
 that will be compared, diff their resolved configs and list EVERY difference in this table — a comparison with
 an unlisted difference is not a result (splare lost both headline claims this way). A relaunch repeats the
 original command exactly (a flag left at its default is not a factor, but a changed default is a confound).
+- **How the recall pairing is protected now that D's rebuilds predate this campaign (wake 2, 2026-12-17).** D's two
+  gate-set rebuilds were produced on 2026-12-14 by campaign firstshot (jobs 198524 / 198525), so "QV and D in one
+  job" is no longer possible. Instead: QV's two passes run in ONE job (200735) and the pairing is valid only while
+  the nine code md5s `recall.sbatch` prints match that job's header AND the node exclusion matches
+  (`--exclude homer-[005-009]`). Checked at launch, all nine identical: `mem_recall.py` 9f241620, `model.py`
+  2a1cc007, `mm_collator.py` 5a8bb256, `recall.sbatch` ca2c425b, `eval_mm_4b.sh` b46cb720, `eval_mm_docqa.py`
+  ef3c2b35, `judge_mm_docqa.py` 02bc8748, `paired_judge.py` b1b5135d, `probe_mem_recall.py` 14730fed. If any of
+  them differs at read time, the QV reads pair with nothing and D must be re-read in the same job.
 - Config checks (`scripts/rebuild/config_check.py`, run inside the launchers, never edited): QV against `expQ/firstshot/D/training_config.yaml`, allow only `collator_class, collator_kwargs.{p_qa,qa_path,p_val,val_paths}` (verified: CPU job 199931, 5 differences, 0 unexpected; 20-step smoke job 199942 exit 0, loss 2.41 then 1.73). F against the reference finetune's config exactly as `ft_fs.sbatch` does.
 - Evals of arm F: the six sets the control finetunes were read on (`ls expQ/firstshot/ft_D_s42/eval/`): documents, photos (`mm_naturalqa_1500`), text (`text_mrqa_ood_1500`), HotpotQA, held-out documents, held-out charts. Launch each exactly as the control's read was launched (the rows of exp `firstshot`, stage `A`, in `.expmon/runs.jsonl`: `scripts/longdoc/eval_seq.sbatch`, `--env MNT=512 --env PX=1003520`), with the model path changed and `-o/-e` under `expQ/qgen/`. Two files pair only when the md5s of `eval_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_mm_docqa.py`, `scripts/paired_judge.py`, `pisco/model.py`, `pisco/mm_collator.py` in their logs match. **Checked, wake 1 (2026-12-16): they match** — the control's read logs (jobs 199747 / 199748) carry `eval_mm_4b.sh` b46cb720, `scripts/eval_mm_docqa.py` ef3c2b35, `scripts/judge_mm_docqa.py` 02bc8748, `pisco/model.py` 2a1cc007 and the launcher `scripts/longdoc/eval_seq.sbatch` a0a2a212, all identical to the working tree today; `pisco/mm_collator.py` 5a8bb256 is the blob of commit f15c672 (the control read's commit) and is clean in git, and `scripts/paired_judge.py` b1b5135d is clean and is the same binary on both sides of any pairing. So arm F pairs straight against the recorded `ft_D` reads: **no control re-read is needed and its 5 GPU-h are released** (re-check this block if any of those files changes before arm F is read; the fallback stays: re-read `ft_D_s42` / `ft_D_s43` through a symlink under `expQ/qgen/`, <= 8 GPU-h, pre-authorised).
 - Outputs under `expQ/qgen/**` only (recall files excepted, see the table). Image answers move on homer-[005-009]: exclude them for evals.
@@ -94,7 +102,9 @@ Noise band 1.2 pt on the fast metric: below it nothing is a result.
 - GPU-hours for the whole campaign: **80** (stage 2 without the finetune 4, stage 2 40, finetunes 22, evals 6, recall 2, held-out detail questions 3,
   manipulation-check probe read 1; total 74 with margin). The 5 GPU-h once held for control re-reads are **released**:
   wake 1 showed the eval code is byte-identical to the control's reads (Config checks above). Past 75: owner checkpoint.
-  Spent so far: 0 GPU-h of eval/read (jobs 200031, 200032, 200036 are CPU, 0 GPU-h); arm QV is running against its 40.
+  Spent so far (wake 2, 2026-12-17 20:00): arm QV 24.9 of its 40 GPU-h (74% of one pass); reads 0.1 GPU-h running
+  (job 200734) and 2.6 GPU-h committed but not started (200735 recall ≈ 1.6, 200736 wiring check ≈ 1.0); jobs
+  200031 / 200032 / 200036 are CPU, 0 GPU-h.
 - at most CAMP_MAX_TRAIN trainings in flight; at most CAMP_MAX_SUBMIT_PER_WAKE new submissions per wake (campaign.conf)
 - every launch: `--time` from measured s/step × steps × 1.25; `--mem`/`--cpus` right-sized from a profile run
 - no launch below CAMP_DISK_FLOOR_GB free; nothing new after CAMP_UNTIL
