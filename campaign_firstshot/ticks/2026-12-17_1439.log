@@ -1,0 +1,157 @@
+== campaign firstshot wake 2026-12-17_1439  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797485941 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=13.4 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=3364 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:200477_max_14h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:200477 (ended)   (NEXT was: wake-when job:200477 max 14h)
+== session 268c9406-dd7f-4c14-863a-9669e45a6535  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-17_1439   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+109 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,172p' CAMPAIGN.md
+  ↳ ## Budget and caps (+82 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+204 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 200476,200477 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End -X 2>/dev/null; echo "=== expmon runs ==="; expmon runs --exp firstshot 2>/dev/null | tail -20
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList               Start                 End  (+4 lines)
+→ Bash: expmon logs 200476 40 2>&1 | tail -60
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_T_200476.out (last 40) <== (+50 lines)
+→ Bash: L=expQ/firstshot/ft_T_200476.out && echo "NaN count: $(grep -ci nan $L)"; echo "OOM: $(grep -ci 'out of memory' $L)"; echo "Traceback: $(grep -c 'Traceback' $L)"; echo "--- config check ---"; grep -n -i -A3 'difference' $L | head -30; echo …
+  ↳ NaN count: 0 (+11 lines)
+→ Bash: expmon logs 200477 30 2>&1 | tail -45
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/eval_seq_200477.out (last 30) <== (+32 lines)
+→ Bash: grep -n -E "^===|  judge  |  judge /|unparseable|wrote |exceeds" expQ/firstshot/eval_seq_200477.out | head -40; echo "=== files ==="; ls -la expQ/firstshot/ft_Tfull_s42/eval/
+  ↳ 4:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/text_mrqa_ood_1500  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+23 lines)
+→ Bash: ls expQ/firstshot/*/eval/*text_mrqa* expQ/firstshot/*/eval/*hotpotqa* 2>/dev/null; echo "---"; grep -c "exceeds" expQ/firstshot/eval_seq_200477.out
+  ↳ expQ/firstshot/ctl_P_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+13 lines)
+→ Bash: for f in expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json; do echo "== $f"; python3 -c " ⏎ import j…
+  ↳ == expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json (+5 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for f in ['expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json','expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json']: ⏎    …
+  ↳ ft_Tfull_s42 {'anls': 0.4867917092114543, 'anls/mrqa_BioASQ': 0.49967426891224564, 'anls/mrqa_DROP': 0.38859632674400246, 'anls/mrqa_DuoRC': 0.39762187914472913, 'anls/mrqa_RACE': 0.29912627294650734, (+1 lines)
+→ Bash: echo "=== MRQA: T-full s42 vs arm A s42 ===" && python3 scripts/paired_judge.py expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_m…
+  ↳ === MRQA: T-full s42 vs arm A s42 === (+11 lines)
+→ Bash: echo "=== HotpotQA TOPK=10: arm A s42 (A) vs T-full s42 (B) ===" && python3 scripts/paired_judge.py expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_p…
+  ↳ === HotpotQA TOPK=10: arm A s42 (A) vs T-full s42 (B) === (+7 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -iE "mrqa|hotpot"
+  ↳ mm_docqa_base_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+9 lines)
+→ Bash: echo "=== KNOWN POSITIVE MRQA: T-full s42 (A) vs uncompressed (B) ===" && python3 scripts/paired_judge.py expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json expQ/base_qwen35_4b/eval/mm_docqa_bas…
+  ↳ === KNOWN POSITIVE MRQA: T-full s42 (A) vs uncompressed (B) === (+7 lines)
+→ Bash: cat scripts/firstshot/ft_T.sbatch
+  ↳ #!/bin/bash (+86 lines)
+→ Bash: ls -d expQ/firstshot/ft_T*_cfg 2>/dev/null; echo "---"; for d in expQ/firstshot/ft_T*_cfg; do echo "== $d"; grep -aE "config_check|difference|UNEXPECTED|EXIT CODE" $d/cfg_stdout.txt 2>/dev/null | tail -3; done; echo "=== inits ==="; ls -d e…
+  ↳ expQ/firstshot/ft_Tfrozen_s42_cfg (+23 lines)
+→ Bash: cat expQ/firstshot/init_T_s42/PROVENANCE.txt; echo "=== build log tail ==="; ls expQ/firstshot/ | grep -i init | head; tail -25 expQ/firstshot/build_init_200373.out 2>/dev/null || ls expQ/firstshot/*.out | tail -20
+  ↳ built by job 200382 on homer-005.kr.europe.naverlabs.com 2026-12-16T23:24:16+09:00 (+27 lines)
+→ Bash: tail -30 expQ/firstshot/build_init_fs_200382.out
+  ↳ FACTORS kind=build_init seeds=42 43 decoder_from=firstshot_D (+16 lines)
+→ Bash: expmon runs 2>/dev/null | grep -E "20047[5-7]" ; echo "=== conf ==="; grep -E "CAMP_MAX_TRAIN|CAMP_MAX_SUBMIT|CAMP_MAX_CELLS|CAMP_UNTIL|CAMP_PARTITIONS|CAMP_GPU_TYPE|CAMP_WRITE" .expmon/campaign/firstshot/campaign.conf 2>/dev/null || find .…
+  ↳ 200475     ended     -           firstshot      309a1f8+dirty  ft_T.sbatch      kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000 | p=gp (+3 lines)
+→ Bash: find / -name "campaign.conf" -path "*firstshot*" 2>/dev/null | head -3; echo "---"; cat campaign_firstshot/campaign.conf 2>/dev/null | head -40
+  ↳ PreToolUse:Bash hook error: campaign guard: `find`: a search over / would read the protected path /home/hdejean/.ssh: search a narrower folder that does not hold it. Do not look for another spelling: 
+→ Bash: ls .expmon/campaign/firstshot/ && grep -E "MAX_TRAIN|MAX_SUBMIT|MAX_CELLS|UNTIL|PARTITION|GPU_TYPE|PATCH_LINES|COMMIT_PATHS|NOISE" .expmon/campaign/firstshot/*.conf 2>/dev/null
+  ↳ alerted (+52 lines)
+→ Bash: git status --short scripts/firstshot/ ; echo "rc=$?"; echo "--- log ---"; git log --oneline -1 -- scripts/firstshot/ft_T.sbatch; echo "--- eval launcher of 200477 ---"; grep -rn "eval_seq" scripts/firstshot/*.sbatch 2>/dev/null | head; ls s…
+  ↳ rc=0 (+29 lines)
+→ Bash: ls scripts/*/eval_seq.sbatch scripts/eval_seq.sbatch 2>/dev/null; echo "--- head of eval_seq ---"; head -45 $(ls scripts/*/eval_seq.sbatch scripts/eval_seq.sbatch 2>/dev/null | head -1)
+  ↳ scripts/longdoc/eval_seq.sbatch (+32 lines)
+→ Bash: head -8 expQ/firstshot/eval_seq_200477.out; echo "=== expmon run record ==="; cat expQ/200477/*.json 2>/dev/null | head -40 || ls expQ/200477/
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+9 lines)
+→ Bash: ls expQ/200477/ 2>/dev/null; echo "---"; cat expQ/200477/cmd 2>/dev/null; cat expQ/200477/meta* 2>/dev/null | head -30; echo "=== grep ledger for 200477 launch ==="; grep -n "200477" EXPERIMENTS.md | head -10
+  ↳ --- (+5 lines)
+→ Bash: gpucap free 2>&1 | head -20; echo "=== land ==="; gpucap land a100 1 2>&1 | head -15
+  ↳ NODE        TYPE                    FREE PARTITIONS                 CUDA (+19 lines)
+→ Bash: expmon launch --exp firstshot --stage T_smoke --parent 196755 --time 1:15:00 --dry-run scripts/firstshot/ft_T.sbatch frozen 42 20 2>&1 | tail -20
+  ↳ would submit: sbatch --time 1:15:00 scripts/firstshot/ft_T.sbatch frozen 42 20 (+3 lines)
+→ Bash: expmon note -j 200476 "result: T-full seed 42 COMPLETE and HEALTHY. COMPLETED 0:0, 11:53:38 wall = 11.9 GPU-h, homer-005, 499/499 steps = 31,936 rows = 1 epoch. 0 NaN in 69 loss points, 0 OOM, 0 traceback; config check '6 difference(s), 0 u…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: expmon verdict 200476 best "T-full seed 42, the gate-3 baseline: healthy 1-epoch finetune (499/499 steps = 31,936 rows, COMPLETED 0:0 11:53:38 = 11.9 GPU-h, 0 NaN, config check 0 unexpected, last-10 loss .3673)" 2>&1 | tail -2; expmon verdi…
+  ↳ verdict recorded: 200476 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+Now launching gate 3 step 2 — the frozen twin chain plus the seed-43 baseline.
+→ Bash: expmon launch --exp firstshot --stage T_smoke --parent 196755 --time 1:15:00 scripts/firstshot/ft_T.sbatch frozen 42 20 2>&1 | tail -6
+  ↳ job id:  200695 (+5 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 196755 --time 15:00:00 --dependency afterok:200695 scripts/firstshot/ft_T.sbatch frozen 42 2>&1 | tail -6
+  ↳ job id:  200696 (+5 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 196755 --time 15:00:00 scripts/firstshot/ft_T.sbatch full 43 2>&1 | tail -6
+  ↳ job id:  200697 (+5 lines)
+→ Bash: squeue -u hdejean -o "%.8i %.14j %.9T %.10M %.12R %.20E" 2>/dev/null
+  ↳ JOBID           NAME     STATE       TIME NODELIST(REASON)           DEPENDENCY (+6 lines)
+→ Bash: expmon note -j 200695 --did "20-step smoke of the FROZEN arm-T path (ft_T.sbatch frozen 42), the one code path no GPU has run" --saw "init_T_s42 built and md5-checked (job 200382) but never loaded; config cell ft_Tfrozen_s42_cfg exit 0" --n…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: expmon handoff 2>&1 | tail -25
+  ↳ <project> = a project folder, or its name (nle_sim, fmnav_train) as `expmon loops` shows it; <loop> = a campaign (+24 lines)
+→ Bash: expmon handoff news pisco 2>&1 | tail -20
+  ↳ ncbc4f6  qmem         42h ago: Settled — identity re-check across merge 9ac6bf7, job 199242: 0 / 5 sets at 100 / 100. Control with the question plain: photos 76, text 98, mixed 92. Arm Q at rate 8: do (+19 lines)
+→ Bash: expmon handoff tell "firstshot gate-3 precondition PASSES (seed 42): adding 4,000 text-question rows to the 28,000-row finetune AND raising the training text-chunk limit from 256 to 1,024 tokens (two changes together, both declared) gains +…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 485): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "firstshot: adding 4,000 text-question rows to the 28,000-row finetune AND raising the training text-chunk limit 256 -> 1,024 tokens (two changes together) gains +2.3 pt judge [+0.6,+3.9] on MRQA and +9.7 pt [+7.6,+11.7]…
+  ↳ news n94cf8e posted by pisco:firstshot: firstshot: adding 4,000 text-question rows to the 28,000-row finetune AND raising the training text-chunk limit 256 -> 1,024 tokens (two changes together) gains (+1 lines)
+→ Bash: wc -l docs/firstshot_results.md && grep -n "^#\|^##\|^###" docs/firstshot_results.md
+  ↳ 260 docs/firstshot_results.md (+9 lines)
+→ Bash: sed -n '1,33p;196,260p' docs/firstshot_results.md
+  ↳ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+97 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for name,f in [('MRQA','expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json'),('HotpotQA','expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt51…
+  ↳ MRQA n 1500 fields ['prediction'] answers over 1200 chars: 0 (0.00%) max chars 749 (+1 lines)
+→ Bash: cat > /tmp/gate3_section.md <<'EOF' ⏎ ## Gate 3 / arm T — step 1 is READ: the text rows worked, so step 2 runs (2026-12-17) ⏎  ⏎ Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a ⏎ ta…
+  ↳ replaced lines 204 to 248 -> new length 293
+→ Bash: python3 - <<'PY' ⏎ import re ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ old = """**The owner answered the arm-T checkpoint ⏎ "yes" on 2026-12-16 20:14**, so the second half of the campaign (arm T: does a *frozen* compressor still …
+  ↳ ok (+15 lines)
+→ Bash: tail -5 expQ/firstshot/ft_T_200695.out 2>/dev/null; echo "=== freeze line ==="; grep -a -iE "freeze|froze|config_check|difference|Error|Traceback" expQ/firstshot/ft_T_200695.out 2>/dev/null | head -10
+  ↳ ---- images (multimodal batch) ---- (+15 lines)
+→ Bash: grep -a -iE "froze|frozen .*param|trainable" expQ/firstshot/ft_T_200695.out | head -8; echo "---config check verdict---"; grep -a -E "difference\(s\)|unexpected" expQ/firstshot/ft_T_200695.out | head -3
+  ↳ FACTORS kind=ft data=firstshot arm=Tfrozen seed=42 max_steps=20 start=firstshot rows=32000 cml=1024 dml=1024 bs=1 accum=64 lr=2e-5 px=1003520 (+9 lines)
+→ Bash: grep -rn "freeze_compressor" pisco/*.py | head -10
+  ↳ pisco/model.py:96:        freeze_compressor: bool = False, (+9 lines)
+→ Bash: grep -a "pisco. freeze_compressor\|froze .* compressor" expQ/firstshot/ft_T_200695.out | head -3; echo "rc=$?"; echo "--- steps ---"; tr '\r' '\n' < expQ/firstshot/ft_T_200695.out | grep -aoE "[0-9]+/20 \[" | tail -2
+  ↳ [pisco] freeze_compressor=True: froze 506 compressor + connector tensors (eval mode kept) (+3 lines)
+→ Bash: expmon probe 200695 --step 0 freeze_froze_tensors=506 config_diffs=8 config_unexpected=0 model_load=ok 2>&1 | tail -2; expmon display --exp firstshot 2>&1 | tail -4
+  ↳ probe recorded: 200695 @0 (freeze_froze_tensors=506 config_diffs=8 config_unexpected=0 model_load=ok)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+1 lines)
+→ Bash: expmon probe 200477 --step 1500 judge_mrqa=0.7347 judge_hotpot_k10=0.6747 d_mrqa_vs_armA=+0.023 d_hotpot_vs_armA=+0.097 n=1500 2>&1 | tail -2; expmon probe 200476 --step 31936 last10_loss=0.3673 steps=499 nan=0 eval_rougeL=0.7639 2>&1 | tai…
+  ↳ probe recorded: 200477 @1500 (judge_mrqa=0.7347 judge_hotpot_k10=0.6747 d_mrqa_vs_armA=+0.023 d_hotpot_vs_armA=+0.097 n=1500)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+13 lines)
+→ Bash: expmon gripe --same a95163a1 "Still true on campaign firstshot at its deciding wake: 'expmon display --exp firstshot' writes '67 rows: 0 results + 67 runs' while the grid holds judged results (e.g. 200477 judge .7347 / .6747). The campaign'…
+  ↳ logged as a +1 of a95163a1 (entry 07b11167) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon campaign report --section leaves firstshot 2>&1 | head -40
+  ↳ **Settled** (+12 lines)
+Now writing STATE.md.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat > STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 13 — 2026-12-17 14:40, woken because **job 200477 left the q…
+  ↳ 233 STATE.md
+→ Bash: printf 'wake-when job:200696,200697 max 20h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:200696,200697 max 20h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --did "wake 13: read gate 3's precondition and opened step 2" --saw "T-full s42 (200476) healthy 1 epoch; its reads (200477) give T-full minus arm A = +2.3 pt [+0.6,+3.9] MRQA and +9.7 pt…
+  ↳ expmon note: 93 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+9 lines)
+→ Bash: grep -n "^## " docs/firstshot_results.md && echo "--- tail ---" && tail -5 docs/firstshot_results.md
+  ↳ 37:## Arm D — the new stage 2, as it ran (+13 lines)
+Gate 3's first result is in, and step 2 is running.
+
+## Done this wake
+
+**The seed-42 arm-T finetune finished clean and its text reads answered the question the law put before anything else: does adding a small slice of text-question training rows change text answers at all?** It does, clearly.
+
+| arm | seed | question set | n pairs | judge accuracy ↑ (%, full system) | baseline without the text rows ↑ (%) | difference (pt, 95% CI, McNemar p) | uncompressed decoder ↑ (%) same questions |
+|---|---|---|---|---|---|---|---|
+| T-full | 42 | MRQA out-of-domain, 4 passages | 1,500 | **73.5** | 71.2 | **+2.3** [+0.6, +3.9] p .014 | 80.7 |
+| T-full | 42 | HotpotQA, 10 paragraphs | 1,500 | **67.5** | 57.8 | **+9.7** [+7.6, +11.7] p .000 | 81.2 |
+
+Compression everywhere: 8 tokens per slot. Known positive recovered (uncompressed is +7.2 pt above T-full on MRQA, bar +5), so the pairing registers real differences. Health: 499/499 steps = 1 epoch, 0 NaN, config check 0 unexpected, every row judged, 0 parse failures.
+
+Two declared changes sit inside that gain, not one: 4,000 text-question rows **and** the training text-chunk limit raised 256 → 1,024 tokens. Both arms of the frozen-vs-trained comparison carry both, so the gate is unaffected — but nothing says which of the two bought the +9.7 pt.
+
+## Running now
+
+Three cells launched (all 3 submissions): a 20-step smoke of the frozen path (already past its two risky points — the hybrid start model loads and the log prints *froze 506 compressor + connector tensors*), the full frozen finetune at seed 42 chained behind it, and the seed-43 baseline finetune. Both finetunes land about 04:00 tomorrow.
+
+## One thing to watch
+
+Arm T's 55 GPU-h are now ≈ 53 committed. **There is no room to relaunch a failed finetune** — if one fails, the next wake writes a blocked note for you rather than spending past the budget.
+
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:200696,200697 max 20h", "summary": "Gate 3 step 1 is READ and PASSES its precondition: T-full seed 42 (job 200476, healthy 1 epoch, 499/499 steps, 0 NaN) minus arm A seed 42, paired per question, n 1,…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1568 turns=60 is_error=False denials=1
+== declared: {"next": "wake-when", "wake_when": "job:200696,200697 max 20h", "summary": "Gate 3 step 1 is READ and PASSES its precondition: T-full seed 42 (job 200476, healthy 1 epoch, 499/499 steps, 0 NaN) mi…", "launched": ["200695 — 20-step smoke of the FROZEN arm-T path, seed 42 (scripts/firstshot/ft_T.sbatch frozen 42 20), --time 1:15:00", "200696 — T-frozen seed 42, 500 steps = 32,000 rows = 1 epoch, --dependency afterok:200695, --time 15:00:00", "200697 — T-full seed 43, the seed-43 baseline, 500 steps = 32,000 rows = 1 epoch, --time 15:00:00"], "verdicts": [{"jobid": "200476", "verdict": "best", "note": "T-full seed 42, gate-3 baseline: COMPLETED 0:0, 11:53:38 = 11.9 GPU-h, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 6…"}, {"jobid": "200477", "verdict": "best", "note": "gate-3 precondition PASSES at seed 42: T-full minus arm A = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] …"}], "gripes": ["+1 to a95163a1 (entry 07b11167): 'expmon display --exp firstshot' still writes '0 results + 67 runs' at the campaign's d…"]}
+== final:
+{"next":"wake-when","wake_when":"job:200696,200697 max 20h","summary":"Gate 3 step 1 is READ and PASSES its precondition: T-full seed 42 (job 200476, healthy 1 epoch, 499/499 steps, 0 NaN) minus arm A seed 42, paired per question, n 1,500 each = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] p .000 on HotpotQA at 10 paragraphs (job 200477, all rows judged, 0 parse failures). Known positive recovered: uncompressed decoder +7.2 pt [+4.9,+9.4] above T-full on MRQA (bar +5). Two declared changes sit inside that gain (4,000 text rows AND training text-chunk limit 256->1024) — reported, not attributed. Step 2 therefore authorised and launched: frozen-path 20-step smoke 200695 (already prints 'froze 506 compressor + connector tensors', config check 8 diffs / 0 unexpected), T-frozen seed 42 200696 chained afterok, T-full seed 43 200697. Verdicts best on 200476 and 200477; news posted to siblings; docs/firstshot_results.md gate-3 section rewritten; display refreshed; STATE.md rewritten and the verifier's one rejected clause ('the failure is the data's, not the run's') fixed to provisional. Budget warning recorded: arm T is ~53 of 55 GPU-h committed, so a failed finetune goes to BLOCKED.md rather than the pre-authorised relaunch.","launched":["200695 — 20-step smoke of the FROZEN arm-T path, seed 42 (scripts/firstshot/ft_T.sbatch frozen 42 20), --time 1:15:00","200696 — T-frozen seed 42, 500 steps = 32,000 rows = 1 epoch, --dependency afterok:200695, --time 15:00:00","200697 — T-full seed 43, the seed-43 baseline, 500 steps = 32,000 rows = 1 epoch, --time 15:00:00"],"verdicts":[{"jobid":"200476","verdict":"best","note":"T-full seed 42, gate-3 baseline: COMPLETED 0:0, 11:53:38 = 11.9 GPU-h, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, config check 6 differences 0 unexpected, last-10 loss .3673 beside the control's .392, held-out Rouge-L .7639"},{"jobid":"200477","verdict":"best","note":"gate-3 precondition PASSES at seed 42: T-full minus arm A = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] p .000 on HotpotQA, n 1,500 paired each; known positive uncompressed minus T-full +7.2 pt on MRQA (bar +5); 1,500/1,500 judged on both sets, 0 unparseable, 0.07% of answers at the cap"}],"gripes":["+1 to a95163a1 (entry 07b11167): 'expmon display --exp firstshot' still writes '0 results + 67 runs' at the campaign's deciding wake, so its named deliverable page carries no results table; suggested falling back to recorded probes/verdicts when EXP_RESULTS_CMD yields nothing"]}
+== rc=0 secs=752
+== verify: 17/23
+== codereview: none
