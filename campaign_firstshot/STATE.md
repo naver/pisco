@@ -1,48 +1,58 @@
 # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 13 — 2026-12-17 14:40, woken because **job 200477 left the queue** (the condition this campaign
-asked for). **The wake that read gate 3's precondition and opened step 2.** The seed-42 arm-T finetune
-and its two text reads both finished clean; adding 4,000 text-question rows (with a wider training text
-chunk) gains **+2.3 pt on MRQA and +9.7 pt on HotpotQA**, so the frozen-vs-trained comparison has
-something to measure and the law authorises step 2. Three cells launched (all 3 submissions used,
-≈ 27 GPU-h committed). Nothing needs the owner.
+Wake 14 — 2026-12-18 03:09, woken because **jobs 200696 and 200697 left the queue** (the condition this
+campaign asked for). **The wake that health-checked the frozen twin and the seed-43 baseline, proved the
+freeze bit-for-bit, and launched the last finetune plus the first two reads.** Both finetunes finished
+clean. Three cells launched (all 3 submissions used, ≈ 11 GPU-h committed). Nothing needs the owner.
 
 ## What this wake did
-1. **Health-checked T-full seed 42 (job 200476) — PASS.** COMPLETED exit 0, 11:53:38 = 11.9 GPU-h on
+1. **Health-checked T-frozen seed 42 (job 200696) — PASS.** COMPLETED exit 0, 9:23:26 = **9.4 GPU-h** on
    homer-005, **499/499 steps = 31,936 rows = 1 epoch**, 0 NaN in 69 logged loss points, 0 OOM, 0
-   traceback, config check `6 difference(s), 0 unexpected`, last-10 training loss .3673 beside the
-   control finetune's .392 (health only: different row stream, 499-step schedule), final held-out eval
-   loss .4845 / Rouge-L .7639. Verdict `best`.
-2. **Read gate 3's precondition, paired, same judge and same eval code on both sides (job 200477).**
-   Verdict `best`. Numbers in the TL;DR below.
-3. **Launched step 2** — 3 submissions: a 20-step smoke of the frozen path (200695), the full T-frozen
-   seed 42 chained `afterok` on it (200696), and T-full seed 43 (200697).
-4. **Posted the result to the sibling campaigns** (`expmon handoff tell` → news `n94cf8e`), rewrote the
-   gate-3 section of `docs/firstshot_results.md`, refreshed `expmon display --exp firstshot`, and added a
-   +1 to gripe `a95163a1` (the display page still shows "0 results + 67 runs").
+   traceback, config check `7 difference(s), 0 unexpected`, last-10 training loss .3652 beside the control
+   finetune's .392 (health only), final held-out eval loss .5800 / Rouge-L .7526. Verdict `best`.
+2. **Proved the freeze three ways** (the law's extra health bar for the frozen arm, CAMPAIGN.md:55):
+   the log prints `freeze_compressor=True: froze 506 compressor + connector tensors`; the run reports
+   **Compressor trainable parameters 0** of 155,978,240 total; and the saved `compressor_state.pt`
+   (md5 `a5c6bb02…`) and `connector.pt` (md5 `6b8d9d23…`) are **bit-identical** to the start model
+   `expQ/firstshot/init_T_s42` — 2 of 2 files. The *unfrozen* T-full s42 connector has a different md5
+   (`f39807f0…`), so the check discriminates. Movement is exactly 0.0 %; the decoder did train (loss
+   .5187 → .3652 over the epoch, grad norms .03–.09). **See "What is left" — the law also names
+   `expQ/freeze/check_module_move.sh`; it is queued for the next wake, 0 GPU-h.**
+3. **Health-checked T-full seed 43 (job 200697) — PASS.** COMPLETED exit 0, 11:53:34 = 11.9 GPU-h on
+   homer-012 (T-full s42 took 11:53:38 on homer-005 — 4 s apart), 499/499 steps = 31,936 rows = 1 epoch,
+   0 NaN in 69 points, 0 OOM, 0 traceback, config check `6 difference(s), 0 unexpected`, last-10 loss
+   .3676 beside the control's .400, final held-out eval loss .5678 / Rouge-L .7481. Verdict `best`.
+   Closed the frozen smoke 200695 `closed` (PASS, 0.47 GPU-h).
+4. **Launched the three remaining cells** (3 of 3 submissions): T-frozen seed 43 (201138, the last
+   finetune), the read of T-frozen s42 (201139 = gate 3 at seed 42) and the read of T-full s43 (201140).
+5. Rewrote the gate-3 section of `docs/firstshot_results.md`, refreshed `expmon display --exp firstshot`,
+   added a +1 to gripe `551e2846` (no `expmon relaunch <jid>`: copying job 200477's launch line onto two
+   new checkpoints took three greps).
 
 ## TL;DR — where the campaign stands (readable as an email)
 
 **Settled this wake**
-- **Gate 3's precondition PASSES at seed 42 — the extra text rows did move text answers**, so the frozen
-  twin is worth training. T-full seed 42 minus arm A seed 42, paired per question, Qwen3-8B rubric judge,
-  n 1,500 each, 512-token answer cap: **MRQA .7347 vs .7120 = +2.3 pt [+0.6, +3.9], McNemar p .014**
-  (107 won / 73 lost); **HotpotQA at 10 paragraphs .6747 vs .5780 = +9.7 pt [+7.6, +11.7], p .000**
-  (204 / 59). Both intervals above 0; the law needed one (job 200477).
+- **Both finetunes are healthy 1-epoch runs** (numbers in "What this wake did" 1 and 3). Nothing in either
+  log looks like a bug: 0 NaN, 0 OOM, 0 traceback, config check 0 unexpected, 499/499 steps on both.
+- **The freeze works exactly as designed, proven bit-for-bit** (point 2 above): compressor and connector
+  moved **0.0 %** (2 of 2 weight files md5-identical to the start model), every trainable weight was in
+  the decoder (0 of 155,978,240 trainable parameters in the compressor).
+- **Freezing the compressor trains 21 % faster**: 9 h 23 m against 11 h 54 m for the identical 31,936
+  rows, because no gradient flows back through the compressor (jobs 200696 vs 200476/200697). Operational
+  number, gates nothing.
+- **No answer number is read yet at seed 42 or 43** — the three reads are queued/running. Gate 3 is still
+  open.
+
+**Settled earlier, unchanged (every figure re-derivable from `expmon grid firstshot`)**
+- **Gate 3's precondition PASSES at seed 42 — the extra text rows moved text answers.** T-full s42 minus
+  arm A s42, paired per question, Qwen3-8B rubric judge, n 1,500 each, 512-token answer cap: **MRQA
+  .7347 vs .7120 = +2.3 pt [+0.6, +3.9], McNemar p .014** (107 won / 73 lost); **HotpotQA at 10 paragraphs
+  .6747 vs .5780 = +9.7 pt [+7.6, +11.7], p .000** (204 / 59). Job 200477, `best`.
 - **Two declared changes sit inside that gain, not one**: 4,000 text-question training rows added
   (28,000 → 32,000 rows, 1 epoch either way) **and** the training text-chunk limit raised 256 → 1,024
   tokens. Both arms of gate 3 carry both, so gate 3 is unaffected; nothing says which bought the +9.7 pt.
 - **Gate 3's blocking known positive is recovered**: on the same 1,500 MRQA questions the uncompressed
-  decoder is **+7.2 pt [+4.9, +9.4]** above T-full (.8067 vs .7347), bar ≥ +5 pt. So the pairing registers
-  real differences.
-- **Health of the read (job 200477)**: COMPLETED exit 0, 54:08 on homer-010, 1,500/1,500 rows judged on
-  both sets, `judge_unparseable` 0 on both, 0 `exceeds` in the log, answers over 1,200 characters 0 of
-  1,500 (MRQA) and 1 of 1,500 = 0.07 % (HotpotQA) against a 5 % bar.
-- **Reported, not claimed:** on MRQA the string-overlap scores move the *other* way (ANLS .487 for T-full
-  against .558 for arm A) while the judge moves up — T-full writes longer, sentence-like answers. This is
-  why the campaign decides on the judge, never on ANLS or exact match.
-
-**Settled earlier, unchanged (every figure re-derivable from `expmon grid firstshot`)**
+  decoder is **+7.2 pt [+4.9, +9.4]** above T-full (.8067 vs .7347), bar ≥ +5 pt.
 - **Part 1 of the owner's question is answered "no" — GATE 2 FAILED at both seeds** (199747, 199748, both
   `closed`). Arm A minus its control on house documents (`mm_docqa_1500_1m`, n 1,500 per seed): **−0.9 pt
   [−2.9, +1.0] p .391** at seed 42 (.6407 vs .6500) and **0.0 pt [−1.9, +2.0] p 1.000** at seed 43
@@ -97,61 +107,68 @@ something to measure and the law authorises step 2. Three cells launched (all 3 
   launching an uncompressed twin on the three house sets. The document ceiling (.8240) was checked
   verdict-for-verdict on 100 of 1,500 rows (196772).
 
-**Open and running now — gate 3, step 2 (the frozen twin and seed 43)**
-- **200695 — 20-step smoke of the FROZEN path** (the one code path no GPU had run). RUNNING on homer-005
-  since 14:44. Already clean at the two places it could have failed: the hybrid start model
-  `expQ/firstshot/init_T_s42` loaded, and the log prints
-  `[pisco] freeze_compressor=True: froze 506 compressor + connector tensors (eval mode kept)`; config
-  check `8 difference(s), 0 unexpected`. Wall asked 1:15.
-- **200696 — T-frozen seed 42**, 500 steps = 32,000 rows = 1 epoch, PENDING `afterok:200695`. Wall asked
-  15:00:00 = the measured 11:53:38 of the same-size T-full run × 1.25.
-- **200697 — T-full seed 43**, the seed-43 baseline, RUNNING on homer-012 since 14:44. Identical recipe to
-  T-full seed 42 with the seed changed. Wall asked 15:00:00.
-- **What is left after these:** T-frozen seed 43, and three MRQA + HotpotQA reads (T-frozen s42, T-full
-  s43, T-frozen s43). **Gate 3 passes** if T-frozen − T-full ≥ −2 pt on MRQA **and** on HotpotQA, with no
-  interval wholly below 0, at **both** seeds.
+**Open and running now — gate 3, the last finetune and the first two reads**
+- **201138 — T-frozen seed 43**, the campaign's LAST finetune. RUNNING on homer-020 since 03:30, 500 steps
+  = 32,000 rows = 1 epoch from `expQ/firstshot/init_T_s43` with `freeze_compressor=true`. Wall asked
+  12:00:00 = the measured 9:23:26 of T-frozen s42 × 1.28 (law: measured × 1.25). Expected end ≈ 13:00.
+- **201139 — the read of T-frozen seed 42 = GATE 3 AT SEED 42.** PENDING on `gpu-be`. MRQA + HotpotQA
+  (TOPK 10), pisco mode, MNT 512 / PX 1003520 / CML 4096, launcher `scripts/longdoc/eval_seq.sbatch`,
+  `--exclude=homer-[005-009] --time 2:15:00` — job 200477's launch line with only the model path changed,
+  so the two files pair on identical eval-code md5s. Expect ≈ 55 min.
+- **201140 — the read of T-full seed 43**, gate 3's seed-43 baseline. PENDING, same launch line.
+- **What is left after these:** the read of T-frozen s43, and the 0-GPU-h module-move check. **Gate 3
+  passes** if T-frozen − T-full ≥ −2 pt on MRQA **and** on HotpotQA, with no interval wholly below 0, at
+  **both** seeds.
 
-## What the next wake must do, in order (woken when 200696 and 200697 leave the queue, ≈ 06:00 on 2026-12-18)
-1. **Health-check both finetunes** (`expmon logs 200696` / `200697`): 499/499 steps = 31,936 rows =
-   1 epoch, 0 NaN, config check 0 unexpected, last-10 loss beside the control's .392 / .400. For 200696
-   additionally, as the law's health bar demands: the `freeze_compressor=True: froze 506 …` line (already
-   seen in the smoke) and `expQ/freeze/check_module_move.sh` showing compressor + connector moved 0.0 %
-   and the decoder moved > 0. A finetune failing health is `closed "health"` and relaunched once — but
-   see the budget warning below before relaunching anything.
-2. **Launch, within the 3-submission cap**, in this order of value: (a) the read of T-frozen seed 42
-   (gate 3 at seed 42 — the campaign's remaining scientific question), (b) T-frozen seed 43, (c) the read
-   of T-full seed 43. The read command, copied from job 200477 (same eval code md5s as arm A, so the files
-   pair):
-   `expmon launch --exp firstshot --stage T --parent <train jid> --time 2:15:00 --dependency afterok:<train jid> scripts/longdoc/eval_seq.sbatch <MODEL_DIR>/model pisco CML=4096 $PWD/eval_data/text_mrqa_ood_1500 TOPK=10 $PWD/eval_data/text_hotpotqa_1500`
-   with `--env MNT=512 --env PX=1003520`.
-3. **Read gate 3 at seed 42 as soon as (a) lands**: `scripts/paired_judge.py` T-frozen s42 against T-full
-   s42 (.7347 MRQA / .6747 HotpotQA) on both sets, n 1,500 each. Bar: ≥ −2 pt, no CI wholly below 0.
-4. Then `expmon verdict`, one `expmon handoff tell`, rewrite the gate-3 table in
-   `docs/firstshot_results.md`, refresh `expmon display --exp firstshot`.
-5. **When gate 3 is read at both seeds the campaign's stop rule is met** (gate 2 read at both seeds, gate 3
-   read): run close-out — `expmon campaign report` → `expmon campaign retro` → fill RETRO.md Lessons →
-   `expmon gripe -c retro "RETRO firstshot: …"` → `expmon campaign standby "<why>"`.
+## What the next wake must do, in order (woken when 201138, 201139 and 201140 leave the queue, ≈ 13:00)
+1. **Read gate 3 at seed 42** — `scripts/paired_judge.py` on T-frozen s42 (201139's two files under
+   `expQ/firstshot/ft_Tfrozen_s42/eval/`) against T-full s42 (`expQ/firstshot/ft_Tfull_s42/eval/`,
+   .7347 MRQA / .6747 HotpotQA). Bar ≥ −2 pt on both, no CI wholly below 0, n 1,500 each. Health of the
+   read first: COMPLETED 0:0, 1,500/1,500 judged on both sets, `judge_unparseable` 0, 0 `exceeds` in the
+   LOG, ≤ 5 % of answers at the cap.
+2. **Read gate 3's precondition at seed 43** — T-full s43 (201140) against arm A s43
+   (`expQ/firstshot/ft_D_s43/eval/`, both files already on disk). The law needs the precondition above 0
+   with its CI above 0 on MRQA or HotpotQA at this seed too.
+3. **Health-check T-frozen s43 (201138)**: 499/499 steps = 31,936 rows = 1 epoch, 0 NaN, config check
+   `7 difference(s), 0 unexpected`, the `froze 506 …` line, last-10 loss beside the control's .400.
+4. **Launch, within the 3-submission cap**: (a) the read of T-frozen s43 — the same launch line as 201139
+   with the model path `expQ/firstshot/ft_Tfrozen_s43/model`; (b) and (c) the law's named module-move
+   check, 0 GPU-h, CPU on `gpu-be --gres=gpu:0`, one job per pair:
+   `expmon launch --exp firstshot --stage T --parent 200696 --time 0:20:00 expQ/freeze/check_module_move.sh $PWD/expQ/firstshot/init_T_s42 $PWD/expQ/firstshot/ft_Tfrozen_s42/model`
+   and the same for `init_T_s43` / `ft_Tfrozen_s43/model`. It must print compressor + connector moved
+   0.0 % and the decoder moved > 0. The md5 identity above already establishes the 0.0 % half; this closes
+   the letter of CAMPAIGN.md:55.
+5. Then `expmon verdict` on every cell, `expmon handoff tell` with gate 3's headline, rewrite the gate-3
+   tables in `docs/firstshot_results.md`, refresh `expmon display --exp firstshot`.
+6. **When gate 3 is read at both seeds the campaign's stop rule is met** (CAMPAIGN.md:96: gate 2 read at
+   both seeds, gate 3 read): run close-out — `expmon campaign report` → `expmon campaign retro` → fill
+   RETRO.md Lessons → `expmon gripe -c retro "RETRO firstshot: …"` → `expmon campaign standby "<why>"`.
 
-## Budget — the one thing that could bite
-Arm T is authorised **55 GPU-h** and the plan now commits essentially all of it:
+## Budget — comfortable again
+Arm T is authorised **55 GPU-h**. The frozen finetune costing 9.4 h instead of the budgeted ~12 returned
+about 5 h of head-room:
 
 | spent or committed | GPU-h |
 |---|---|
-| T-full s42 smoke + finetune + its two reads (200475 / 200476 / 200477, all finished) | 13.4 |
-| frozen smoke 200695 (asked 1:15) + T-frozen s42 200696 (≈ 12) + T-full s43 200697 (≈ 12) | ≈ 25 |
-| still to launch: T-frozen s43 (≈ 12) + three reads (≈ 1 each) | ≈ 15 |
-| **total** | **≈ 53 of 55** |
+| T-full s42 chain, finished (smoke 200475 0.57 + finetune 200476 11.9 + reads 200477 0.9) | 13.4 |
+| frozen smoke 200695 (0.47) + T-frozen s42 200696 (9.4) + T-full s43 200697 (11.9), all finished | 21.8 |
+| launched this wake: T-frozen s43 201138 (≈ 9.4) + two reads 201139 / 201140 (≈ 0.9 each) | ≈ 11.2 |
+| still to launch: the read of T-frozen s43 (≈ 0.9) + two CPU module-move checks (0) | ≈ 0.9 |
+| **total** | **≈ 47 of 55** |
 
-So **there is no room for a relaunch of a failed finetune**: if one fails for any cause, the next wake
-writes BLOCKED.md (a spend past the budget is an owner checkpoint by law) rather than relaunching, even
-though a transient relaunch is otherwise pre-authorised. Round 1 stands at ≈ 69 of its own 85 GPU-h.
+**Spent so far: 35.1 GPU-h.** There is now room for one failed *read* to be repeated. A failed *finetune*
+still cannot be relaunched inside the budget: that goes to BLOCKED.md as an owner checkpoint (a spend past
+the budget), as the law requires. Round 1 stands at ≈ 69 of its own 85 GPU-h.
 
 ## Owned jobs (jobid | arm | state | note)
 | job | arm / cell | state | note |
 |---|---|---|---|
-| **200695** | T — 20-step smoke of the FROZEN path, seed 42 | **RUNNING** since 14:44 | froze 506 compressor + connector tensors; config check 8 diffs / 0 unexpected; init model loaded |
-| **200696** | **T-frozen seed 42**, 499 steps = 31,936 rows = 1 epoch | PENDING `afterok:200695` | gate 3's own comparison at seed 42 |
-| **200697** | **T-full seed 43**, 499 steps = 31,936 rows = 1 epoch | **RUNNING** since 14:44 | the seed-43 baseline; recipe identical to 200476 |
+| **201138** | **T-frozen seed 43**, 500 steps = 32,000 rows = 1 epoch | **RUNNING** homer-020 since 03:30 | the campaign's last finetune; wall 12:00:00 from the measured 9:23:26 |
+| **201139** | **read of T-frozen s42 = gate 3 at seed 42**, MRQA + HotpotQA | PENDING `gpu-be` | 200477's launch line, model path changed; pairs on identical eval md5s |
+| **201140** | **read of T-full s43**, gate 3's seed-43 baseline | PENDING `gpu-be` | same launch line |
+| 200697 | T-full seed 43 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, 11:53:34 = 11.9 GPU-h, last-10 loss .3676 vs .400 |
+| 200696 | **T-frozen seed 42** | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, 9:23:26 = 9.4 GPU-h; freeze proven bit-for-bit (2 of 2 files md5-identical to init) |
+| 200695 | T_smoke — 20 steps of the frozen path | COMPLETED 0:0 `closed` | PASS, 0.47 GPU-h, froze 506 tensors, 7 diffs / 0 unexpected |
 | 200477 | T — MRQA + HotpotQA read of T-full s42 | COMPLETED 0:0 `best` | **+2.3 pt** MRQA, **+9.7 pt** HotpotQA vs arm A s42 — precondition PASS |
 | 200476 | T — T-full seed 42 | COMPLETED 0:0 `best` | 1 epoch, 0 NaN, 11:53:38 = 11.9 GPU-h, last-10 loss .3673 |
 | 200475 | T_smoke — 20 steps of T-full s42 | COMPLETED 0:0 `closed` | PASS: 7 config diffs / 0 unexpected, 0 NaN, no OOM at 1,024-token chunks, 0.57 GPU-h |
@@ -171,14 +188,14 @@ though a transient relaunch is otherwise pre-authorised. Round 1 stands at ≈ 6
 | 196713 | D_smoke — gate 0(d) | closed | PASS |
 | 196767 | first submission of the identity probe | CANCELLED unstarted, `closed` | no GPU spent; resubmitted as 196772 |
 
-**This campaign's own cells: 25 of CAMP_MAX_CELLS 35** (22 before this wake, +3 launched). The brief's
+**This campaign's own cells: 28 of CAMP_MAX_CELLS 35** (25 before this wake, +3 launched). The brief's
 "runs under `--exp firstshot`" count also includes the pisco chat's 42 adopted data-build cells.
 
 ## Adopted jobs (found in this project, not launched by the campaign — never killed, never duplicated)
 - 42 closed data-build cells of the pisco chat under this label (196098 … 196583), none running, plus the
   four arm-T config cells **200368-200371**, the two hybrid-init builds **200373 / 200382** and the prompt
   audit **200381** (all CPU/config, exit 0, 0 GPU-h).
-- Live sibling jobs, never touched: `qv` 199964, another chat's 198427, daemon 195708.
+- Live sibling jobs, never touched: `qv` 199964 / 200735 / 200736, another chat's 198427, daemon 195708.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
@@ -191,43 +208,44 @@ though a transient relaunch is otherwise pre-authorised. Round 1 stands at ≈ 6
 | control reads | **done**, every set including HotpotQA at the right regime | none |
 | no-compression ceiling | documents settled (.824); photos .7073 / text .8067 stay `provisional:` by law (no twin allowed) | none — not upgradable here |
 | **gate 3 step 1 — T-full seed 42** | **READ: precondition PASSES** (+2.3 MRQA, +9.7 HotpotQA) | none |
-| **gate 3 step 2 — T-frozen s42, T-full s43** | **smoke running, both finetunes launched** (200695 / 200696 / 200697) | health, then the paired read of T-frozen s42 vs T-full s42 |
-| gate 3 step 2 — T-frozen seed 43 | not launched (3-submission cap used) | launch next wake with the reads |
+| **gate 3 step 2 — T-frozen s42, T-full s43** | **trained, health PASS, freeze proven** (200696 / 200697) | the paired reads are running (201139 / 201140) |
+| **gate 3 step 2 — T-frozen seed 43** | **training** (201138) | health, then its read next wake |
+| gate 3 — the module-move check named by the law | not run; the md5 identity above covers its 0.0 % half | launch the two CPU cells next wake (0 GPU-h) |
 
 ## Health evidence this wake (numbers, not adjectives)
-- **3 of 3 submissions used; 0 jobs killed; 0 GPU-h spent by the wake itself**, ≈ 27 committed by the three
-  cells. Trainings in flight **2** of CAMP_MAX_TRAIN 2 (200695 running + 200697 running; 200696 is held on
-  a dependency and starts as the smoke ends). Free A100s at launch: 37 cluster-wide, `gpucap land a100 1`
-  VERDICT yes, 11 free nodes, personal `gpu` cap 8 with 1 in use by sibling `qv`.
-- Disk **3.3 T** free (floor 200 G). Date 2026-12-17, window open to 2027-01-15.
-- **No guard refusal that stopped anything.** One refusal, noted and not routed around: a `find /` for the
-  campaign.conf path was refused because the search would have read `~/.ssh`; the caps were taken from the
-  brief and CAMPAIGN.md instead (3 submissions, 40 patch lines, CAMP_MAX_TRAIN 2).
-- Written this wake: `campaign_firstshot/STATE.md`, `campaign_firstshot/NEXT`,
-  `docs/firstshot_results.md`, `display_firstshot.html` — all inside "## Patchable" / CAMP_COMMIT_PATHS.
-  No code under `pisco/`, `scripts/` (other than running them), a sibling campaign's dir or `~/.claude`
-  was touched, so no `--after-commit` was needed on any launch.
+- **3 of 3 submissions used; 0 jobs killed; 0 GPU-h spent by the wake itself**, ≈ 11.2 committed by the
+  three cells. Trainings in flight **1** of CAMP_MAX_TRAIN 2. `gpucap land a100 1` VERDICT **yes** before
+  the training launch: 6 free nodes, personal `gpu` cap 8 with 1 in use by sibling `qv`.
+- Disk **2.6 T** free (floor 200 G). Date 2026-12-18, window open to 2027-01-15.
+- **No guard refusal this wake.** Nothing outside "## Patchable" / CAMP_COMMIT_PATHS was written:
+  `campaign_firstshot/STATE.md`, `campaign_firstshot/NEXT`, `docs/firstshot_results.md`,
+  `display_firstshot.html`. No code under `pisco/` or `scripts/` was edited (only run), so no launch
+  needed `--after-commit`.
+- Two md5 reads on the login node (42 MB and 1.6 GB weight files, 33 s) — file hashing only, no python,
+  no model load, within hard rule 9.
 - **No CODEREVIEW.md** (no code changed this wake or the previous one).
 - **No new symptom for known_issues.md**: nothing failed this wake.
 
-## Verifier (VERIFY.md 2026-12-17_1439: 4 items marked provisional) — what changed
-1. **The recall-versus-answer headline** — stays `provisional:` by the law's own rule (a wake-designed
-   metric); every figure reproduces in `expQ/firstshot/gate2_tools/recall_vs_answer.txt` with its n and a
-   test, and two known positives fire. Unchanged.
-2. **The one-seed −10.7 pt** — stays `provisional:`; seed 43 contradicts it and only a replicate could
-   change that. Unchanged.
-3. **"the failure is the data's, not the run's"** — the verifier accepted the health half and rejected the
-   attribution clause. **Fixed this wake**: the bullet above now states the health as fact and marks the
-   attribution `provisional:`.
-4. **The "good enough" gap table** — every gap reproduces arithmetically from the recorded scores; the
-   photos and text ceilings stay `provisional:` **permanently for this campaign** (re-reading them is
-   forbidden by CAMPAIGN.md:32). Unchanged, and two gaps are now improved by T-full seed 42.
+## Verifier (VERIFY.md 2026-12-17_1439: 6 items marked provisional) — what changed
+1. **"the extra text rows did move text answers"** — the verifier noted T-full differs from arm A in TWO
+   declared factors (4,000 rows AND compressor_max_length 256 → 1,024), so the gain belongs to the pair.
+   **Already stated that way** in the TL;DR and in `docs/firstshot_results.md`; no claim separates them.
+   Unchanged.
+2. **The recall-versus-answer headline** — stays `provisional:` by the law's own rule (a wake-designed
+   metric). Unchanged.
+3. **The one-seed −10.7 pt** — stays `provisional:`; seed 43 contradicts it. Unchanged.
+4. **"the failure is the data's, not the run's"** — the attribution clause stays `provisional:`; the
+   health half is fact. Unchanged.
+5. **The "good enough" gap table** — the photos and text ceilings stay `provisional:` permanently for this
+   campaign (re-reading them is forbidden by CAMPAIGN.md:32). Unchanged.
+6. **"Arm T is ≈ 53 of its 55 GPU-h"** — the verifier was right that 25 + 15 were wall-asks, not
+   measurements. **Fixed this wake**: the budget table above is now measured for every finished cell
+   (35.1 spent) and the total is ≈ 47 of 55, not 53.
 
 ## Blockers / needs the owner
-- **Nothing needs the owner.** The arm-T checkpoint is spent (`yes`, 2026-12-16 20:14). The next checkpoint
-  in the law is a re-run of a finished cell or a spend past the budget — neither is due, but the budget
-  table above shows a failed finetune would trigger one.
+- **Nothing needs the owner.** The arm-T checkpoint is spent (`yes`, 2026-12-16 20:14). The next
+  checkpoint in the law is a re-run of a finished cell or a spend past the budget — neither is due.
 - Still open, neither blocking: hand-off **`fec1e9`** (this loop lost 18 of 24 h to the shared login's
   usage limit; only a chat may move a login slot — hard rule 3 forbids the wake touching `~/.claude`), and
-  gripes `a95163a1` (+1 added this wake: the display page still renders "0 results + 67 runs"), `dfeb99ba`,
-  `2608fddf`, `ce8db7f9`, `4043073a`, `2a79f514`, `9a16487b`.
+  gripes `551e2846` (+1 this wake: no `expmon relaunch <jid>`), `a95163a1` (the display page renders
+  "0 results + 70 runs"), `dfeb99ba`, `2608fddf`, `ce8db7f9`, `4043073a`, `2a79f514`, `9a16487b`.

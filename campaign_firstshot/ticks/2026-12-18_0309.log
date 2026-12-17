@@ -1,0 +1,158 @@
+== campaign firstshot wake 2026-12-18_0309  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797530942 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=33.1 idle_h=0.5 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=2611 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:200696,200697_max_20h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:200696,200697 (ended)   (NEXT was: wake-when job:200696,200697 max 20h)
+== session 9eaa4205-3d78-4224-ab43-7075a98c955d  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-18_0309   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+116 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,172p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ 1	# STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+233 lines)
+→ Bash: cat known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 200695,200696,200697 --format=JobID%14,JobName%20,State%18,ExitCode,Elapsed,NodeList%14,Start,End -X 2>/dev/null
+  ↳ JobID              JobName              State ExitCode    Elapsed       NodeList               Start                 End  (+4 lines)
+→ Bash: ls -la expQ/firstshot/*200696* expQ/firstshot/*200697* 2>/dev/null; echo "---"; ls expQ/firstshot/ | head -40
+  ↳ -rw-r--r-- 1 hdejean hdejean 272457 Dec 18 00:38 expQ/firstshot/ft_T_200696.out (+42 lines)
+→ Bash: for J in 200696 200697; do ⏎ echo "=========== $J ===========" ⏎ F=expQ/firstshot/ft_T_$J.out ⏎ grep -nE "difference\(s\)|unexpected|freeze_compressor|OOM|Traceback|Error|nan|NaN" $F | head -30 ⏎ echo "--- steps/epoch tail ---" ⏎ grep -oE "…
+  ↳ =========== 200696 =========== (+54 lines)
+→ Bash: for J in 200696 200697; do ⏎ echo "=========== $J ===========" ⏎ F=expQ/firstshot/ft_T_$J.out ⏎ echo "--- nan count in loss points:"; grep -oE "'loss': '[^']+'" $F | grep -ci nan ⏎ echo "--- last 10 losses mean:"; grep -oE "'loss': '[0-9.]+…
+  ↳ =========== 200696 =========== (+37 lines)
+→ Bash: for J in 200476 200696 200697; do ⏎ echo "=========== $J ===========" ⏎ F=expQ/firstshot/ft_T_$J.out ⏎ grep -E "eval_loss" $F | tail -3 ⏎ done
+  ↳ =========== 200476 =========== (+29 lines)
+→ Bash: ls -d expQ/firstshot/ft_T* 2>/dev/null; echo "---"; ls expQ/firstshot/ft_Tfrozen_s42/ expQ/firstshot/ft_Tfull_s43/ 2>/dev/null; echo "=== check_module_move.sh ==="; cat expQ/freeze/check_module_move.sh 2>/dev/null
+  ↳ expQ/firstshot/ft_T_200368.out (+83 lines)
+→ Bash: echo "=== init_T_s42 ==="; ls -la expQ/firstshot/init_T_s42/ 2>/dev/null | head -20; echo "=== ft_Tfrozen_s42/model ==="; ls -la expQ/firstshot/ft_Tfrozen_s42/model/ | head -20; echo "=== ft_Tfull_s43/model ==="; ls -la expQ/firstshot/ft_Tf…
+  ↳ === init_T_s42 === (+33 lines)
+→ Bash: ls -la expQ/firstshot/init_T_s42/compressor/ expQ/firstshot/ft_Tfrozen_s42/model/compressor/ && echo "=== md5 connector + compressor (frozen vs init) ===" && md5sum expQ/firstshot/init_T_s42/connector.pt expQ/firstshot/ft_Tfrozen_s42/model/…
+  ↳ expQ/firstshot/ft_Tfrozen_s42/model/compressor/: (+22 lines)
+→ Bash: time md5sum expQ/firstshot/init_T_s42/compressor/compressor_state.pt expQ/firstshot/ft_Tfrozen_s42/model/compressor/compressor_state.pt
+  ↳ a5c6bb02daa00d6f3a8989742958884e  expQ/firstshot/init_T_s42/compressor/compressor_state.pt (+2 lines)
+→ Bash: cat expQ/firstshot/init_T_s42/PROVENANCE.txt; echo "=== D/model ==="; ls -la expQ/firstshot/D/model/ | head; echo "=== config diff init vs frozen-trained ==="; diff <(python3 -c "import json;print(json.dumps(json.load(open('expQ/firstshot/i…
+  ↳ built by job 200382 on homer-005.kr.europe.naverlabs.com 2026-12-16T23:24:16+09:00 (+22 lines)
+→ Bash: for J in 200696 200697; do echo "== $J first 6 loss lines =="; grep -oE "\{'loss': '[0-9.]+', 'grad_norm': '[0-9.e+-]+'[^}]*'epoch': '[0-9.]+'\}" expQ/firstshot/ft_T_$J.out | head -6; done; echo "== trainable params lines =="; grep -inE "tr…
+  ↳ == 200696 first 6 loss lines == (+24 lines)
+→ Bash: expmon runs --exp firstshot 2>/dev/null | head -5; echo "=== 200477 record ==="; grep -rl "200477" .expmon/runs/ 2>/dev/null | head -3
+  ↳ === 200477 record ===
+→ Bash: expmon show 200477 2>/dev/null | head -40 || expmon runs 2>/dev/null | grep -E "200477|200476" 
+  ↳ expmon.sh — generic SLURM experiment monitor (project-agnostic; stdlib/bash + SLURM only). (+39 lines)
+→ Bash: ls expQ/firstshot/ | grep -iE "eval|seq" | head -20; echo "=== find log of 200477 ==="; ls -la expQ/*200477* expQ/firstshot/*200477* 2>/dev/null; find . -maxdepth 3 -name "*200477*" -mmin -4000 2>/dev/null | head
+  ↳ eval_mnt_196772.out (+12 lines)
+→ Bash: head -40 expQ/firstshot/eval_seq_200477.out
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+43 lines)
+→ Bash: ls -d expQ/firstshot/init_T_s4* 2>/dev/null; echo "--- provenance s43 ---"; cat expQ/firstshot/init_T_s43/PROVENANCE.txt 2>/dev/null; echo "--- build logs ---"; tail -5 expQ/firstshot/build_init_fs_200373.out expQ/firstshot/build_init_fs_20…
+  ↳ Exit code 1 (+8 lines)
+→ Bash: cat scripts/firstshot/ft_T.sbatch
+  ↳ #!/bin/bash (+86 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s42/eval/ 2>/dev/null; echo "--- tail of 200477 ---"; tail -15 expQ/firstshot/eval_seq_200477.out
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+17 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -20
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage T --parent 196755 --time 12:00:00 scripts/firstshot/ft_T.sbatch frozen 43 2>&1 | tail -20
+  ↳ would submit: sbatch --time 12:00:00 scripts/firstshot/ft_T.sbatch frozen 43 (+3 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage T --parent 200696 --time 2:15:00 --exclude=homer-[005-009] --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfrozen_s42/model pisco CML=4096 $PWD/eval_data…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009]
+→ Bash: grep -h "200477\|200696\|200697" .expmon/*.tsv .expmon/*.jsonl .expmon/manifest* 2>/dev/null | head -5; echo "---"; ls .expmon/ | head -20
+  ↳ (eval):1: no matches found: .expmon/manifest* (+21 lines)
+→ Bash: expmon runs 2>/dev/null | grep -E "^200477|^200696|^200697|^198529" | cut -c1-200
+  ↳ 198529     ended     -           firstshot      428feb5+dirty  eval_seq.sbatch  kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_ (+3 lines)
+→ Bash: expmon runs 2>/dev/null | grep -E "^200477|^198529" | grep -oE "\| p=[^|]*\|" 
+  ↳ | p=gpu-be,x=homer-[005-009],t=2:30:00 | (+1 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage T --parent 200696 --time 2:15:00 "--exclude=homer-[005-009]" --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfrozen_s42/model pisco CML=4096 $PWD/eval_da…
+  ↳ would submit: sbatch --time 2:15:00 --exclude=homer-[005-009] scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfrozen_s42/model pisco CML=4096 /beegfs/scratch/user (+4 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 196755 --time 12:00:00 scripts/firstshot/ft_T.sbatch frozen 43 2>&1 | tail -8
+  ↳ Submitted batch job 201138 (+6 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 200696 --time 2:15:00 "--exclude=homer-[005-009]" --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfrozen_s42/model pisco CML=4096 $PWD/eval_data/text_mr…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:15:00 (+5 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 200697 --time 2:15:00 "--exclude=homer-[005-009]" --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfull_s43/model pisco CML=4096 $PWD/eval_data/text_mrqa…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:15:00 (+5 lines)
+→ Bash: expmon verdict 200695 closed "20-step smoke of the FROZEN arm-T path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h homer-005, config check 7 diffs / 0 unexpected, 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor train…
+  ↳ verdict recorded: 200695 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon verdict 200696 best "T-frozen seed 42 COMPLETE and HEALTHY, gate 3's own comparison arm: COMPLETED 0:0 9:23:26 = 9.4 GPU-h homer-005, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config ch…
+  ↳ verdict recorded: 200696 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 200697 best "T-full seed 43 COMPLETE and HEALTHY, gate 3's seed-43 baseline: COMPLETED 0:0 11:53:34 = 11.9 GPU-h homer-012 (T-full s42 measured 11:53:38 on homer-005 — 4 s apart), 499/499 steps = 31,936 rows = 1 epoch, 0 NaN …
+  ↳ verdict recorded: 200697 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note -j 201138 "intent: T-frozen seed 43 — the LAST finetune of the campaign, 32,000 rows = 500 steps = 1 epoch from expQ/firstshot/init_T_s43 (arm A s43 compressor+connector with the decoder reset to stage-2 D, job 200382), +model_c…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon note -j 201139 "intent: GATE 3 AT SEED 42 — the read of T-frozen s42 (expQ/firstshot/ft_Tfrozen_s42/model) on eval_data/text_mrqa_ood_1500 and eval_data/text_hotpotqa_1500 (TOPK=10), pisco mode, MNT=512 PX=1003520 CML=4096, launcher …
+  ↳ expmon note: 84 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: ls expQ/firstshot/ft_D_s42/eval/ expQ/firstshot/ft_D_s43/eval/ 2>/dev/null
+  ↳ expQ/firstshot/ft_D_s42/eval/: (+14 lines)
+→ Bash: wc -l docs/firstshot_results.md && grep -n "^#\|^##" docs/firstshot_results.md
+  ↳ 295 docs/firstshot_results.md (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ 205	never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict). (+89 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ 1	# First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+35 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md has been updated successfully.
+→ Bash: timeout 300 expmon display --exp firstshot 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (70 rows: 0 results + 70 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: squeue -u hdejean -o "%.8i %.18j %.9T %.10M %.9P %R" 2>/dev/null
+  ↳ JOBID               NAME     STATE       TIME PARTITION NODELIST(REASON) (+8 lines)
+→ Bash: expmon gripe --open --search "launch line" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "relaunch command" 2>&1 | head -20
+  ↳ == 92 open report(s) matching 'launch line', every machine, newest first == (+29 lines)
+→ Bash: expmon gripe --same 551e2846 "firstshot wake 14: to copy job 200477's read onto two new checkpoints I had to (a) grep the job's .out header for the launcher args and (b) 'expmon runs | grep | grep -oE' to recover '| p=gpu-be,x=homer-[005-00…
+  ↳ logged as a +1 of 551e2846 (entry 0e84e547) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: timeout 180 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+12 lines)
+Now I'll rewrite STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'wake-when job:201138,201139,201140 max 16h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:201138,201139,201140 max 16h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note "wake 14: both step-2 finetunes healthy, freeze proven bit-for-bit, last finetune + first two reads launched" --saw "T-frozen s42 (200696) 499/499 steps = 31,936 rows = 1 epoch, COMPLETED…
+  ↳ expmon note: 145 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: sed -n '245,300p' docs/firstshot_results.md
+  ↳ .487 for T-full against .558 for arm A) while the judge moves up. T-full writes longer, more sentence-like (+54 lines)
+**Campaign firstshot, wake 14 — both arm-T finetunes finished clean, the freeze is proven bit-for-bit, and the last three cells are launched. Nothing needed from you.**
+
+## Done
+- **T-frozen seed 42 (job 200696) — health PASS.** 499/499 steps = 31,936 rows = 1 epoch, exit 0, 9 h 23 m = **9.4 GPU-h**, 0 NaN in 69 logged loss points, no out-of-memory, config check "7 differences, 0 unexpected", last-10 training loss .365 beside its control's .392. Verdict `best`.
+- **The freeze is proven, three ways, not assumed.** The log froze 506 compressor + connector tensors; the run reports **0 trainable parameters in the compressor** (all 155,978,240 are in the decoder); and the two saved weight files are **byte-identical** to the start model (md5 match, 2 of 2) while the unfrozen twin's connector md5 differs — so movement is exactly 0.0 % and the check discriminates.
+- **T-full seed 43 (job 200697) — health PASS.** Same 1 epoch, exit 0, 11 h 54 m = 11.9 GPU-h (its seed-42 twin took 11 h 54 m too, 4 seconds apart), 0 NaN, "6 differences, 0 unexpected". Verdict `best`.
+- Side fact worth keeping: **freezing the compressor trains 21 % faster** — 9 h 23 m vs 11 h 54 m for identical rows, because no gradient flows back through it.
+
+## Running now
+| job | what | expected |
+|---|---|---|
+| 201138 | T-frozen seed 43 — the campaign's last finetune | ends ≈ 13:00 today |
+| 201139 | scoring T-frozen seed 42 = **gate 3 at seed 42** | ≈ 55 min |
+| 201140 | scoring T-full seed 43 (the seed-43 baseline) | ≈ 55 min |
+
+All three use job 200477's exact launch line with only the model path changed, so the files pair on identical evaluation-code checksums.
+
+## Next
+One wake when all three leave the queue (≈ 13:00): read gate 3 at seed 42 (bar: frozen minus trained ≥ −2 points on both text sets, n 1,500 paired each), launch the seed-43 read plus two zero-GPU weight-movement checks, then the seed-43 read closes the campaign.
+
+**Budget is comfortable again**: arm T has spent 35.1 of its 55 GPU-hours, with ≈ 47 committed in total — the frozen run coming in at 9.4 h instead of ~12 returned about 5 hours of head-room.
+
+**Your decision: nothing needed.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:201138,201139,201140 max 16h", "summary": "Both arm-T step-2 finetunes finished healthy and the freeze was proven bit-for-bit. T-frozen seed 42 (200696): 499/499 steps = 31,936 rows = 1 epoch, COMPLET…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.2420 turns=60 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:201138,201139,201140 max 16h", "summary": "Both arm-T step-2 finetunes finished healthy and the freeze was proven bit-for-bit. T-frozen seed 42 (200696): 499/499 s…", "launched": ["201138 — T-frozen seed 43, the campaign's last finetune, 500 steps = 32,000 rows = 1 epoch from init_T_s43 with freeze_c…", "201139 — read of T-frozen seed 42 on MRQA + HotpotQA (TOPK 10), pisco mode, MNT=512 PX=1003520 CML=4096: this is gate 3 …", "201140 — read of T-full seed 43 on the same two text sets, gate 3's seed-43 baseline"], "verdicts": [{"jobid": "200696", "verdict": "best", "note": "T-frozen seed 42 complete and healthy: 499/499 steps = 31,936 rows = 1 epoch, COMPLETED 0:0 9:23:26 = 9.4 GPU-h, 0 NaN i…"}, {"jobid": "200697", "verdict": "best", "note": "T-full seed 43 complete and healthy, gate 3's seed-43 baseline: 499/499 steps = 31,936 rows = 1 epoch, COMPLETED 0:0 11:…"}, {"jobid": "200695", "verdict": "closed", "note": "20-step smoke of the frozen path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h, config check 7 differences / 0 unexpected, froz…"}], "gripes": ["+1 on 551e2846 (no `expmon relaunch <jid>`): copying job 200477's read onto two new checkpoints needed one grep of the j…"]}
+== final:
+{"next":"wake-when","wake_when":"job:201138,201139,201140 max 16h","summary":"Both arm-T step-2 finetunes finished healthy and the freeze was proven bit-for-bit. T-frozen seed 42 (200696): 499/499 steps = 31,936 rows = 1 epoch, COMPLETED 0:0 in 9:23:26 = 9.4 GPU-h, 0 NaN in 69 loss points, 0 OOM, config check 7 differences / 0 unexpected, last-10 loss .3652 vs control .392, final held-out eval loss .5800 / Rouge-L .7526. Freeze evidence: log 'froze 506 compressor + connector tensors', compressor trainable parameters 0 of 155,978,240, and compressor_state.pt (md5 a5c6bb02) + connector.pt (md5 6b8d9d23) bit-identical to init_T_s42 (2 of 2 files), while unfrozen T-full s42's connector md5 differs — so movement is 0.0% and the check discriminates. T-full seed 43 (200697): 499/499 steps, COMPLETED 0:0 in 11:53:34 = 11.9 GPU-h (its seed-42 twin 11:53:38), 0 NaN, 6 differences / 0 unexpected, last-10 loss .3676 vs control .400. Operational finding: freezing trains 21% faster for identical rows. Launched all 3 allowed cells: 201138 T-frozen seed 43 (last finetune, --time 12:00:00 from the measured 9:23:26 x 1.28), 201139 read of T-frozen s42 = gate 3 at seed 42, 201140 read of T-full s43 — the last two copy job 200477's launch line exactly (gpu-be, exclude homer-[005-009], 2:15:00, MNT=512 PX=1003520) so files pair on identical eval md5s. Arm T budget: 35.1 of 55 GPU-h spent, ~47 committed. Rewrote docs/firstshot_results.md gate-3 section, refreshed the display, rewrote STATE.md, fixed the verifier's budget item (the old '53 of 55' was wall-asks; now measured at ~47).","launched":["201138 — T-frozen seed 43, the campaign's last finetune, 500 steps = 32,000 rows = 1 epoch from init_T_s43 with freeze_compressor=true, --time 12:00:00","201139 — read of T-frozen seed 42 on MRQA + HotpotQA (TOPK 10), pisco mode, MNT=512 PX=1003520 CML=4096: this is gate 3 at seed 42","201140 — read of T-full seed 43 on the same two text sets, gate 3's seed-43 baseline"],"verdicts":[{"jobid":"200696","verdict":"best","note":"T-frozen seed 42 complete and healthy: 499/499 steps = 31,936 rows = 1 epoch, COMPLETED 0:0 9:23:26 = 9.4 GPU-h, 0 NaN in 69 of 69 loss points, config check 7 differences / 0 unexpected, last-10 loss .3652 vs control .392; freeze proven — 506 tensors frozen, 0 trainable compressor parameters, compressor + connector md5-identical to init (2 of 2 files)"},{"jobid":"200697","verdict":"best","note":"T-full seed 43 complete and healthy, gate 3's seed-43 baseline: 499/499 steps = 31,936 rows = 1 epoch, COMPLETED 0:0 11:53:34 = 11.9 GPU-h, 0 NaN in 69 of 69 loss points, config check 6 differences / 0 unexpected, last-10 loss .3676 vs control .400"},{"jobid":"200695","verdict":"closed","note":"20-step smoke of the frozen path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h, config check 7 differences / 0 unexpected, froze 506 compressor + connector tensors, 0 trainable compressor parameters, loss finite, no OOM"}],"gripes":["+1 on 551e2846 (no `expmon relaunch <jid>`): cop
+== rc=0 secs=699
+== verify: 18/24
+== news n967b8a posted for pisco:firstshot by its tick: Both finetunes (200696 T-frozen s42, 200697 T-full s43) are healthy 1-epoch runs: 0 NaN, 0 OOM, 0 traceback, config check 0 unexpected, 499/499 steps on both.
+== news n8f3e4d posted for pisco:firstshot by its tick: Freezing the compressor trains 21 % faster: 9 h 23 m against 11 h 54 m for the identical 31,936 rows (jobs 200696 vs 200476/200697). Operational number, gates nothing.
+== news n5befa3 posted for pisco:firstshot by its tick: No answer number is read yet at seed 42 or 43 — the three reads are queued/running. Gate 3 is still open.
+== codereview: none

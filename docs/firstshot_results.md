@@ -19,7 +19,7 @@ Compression rate throughout: **8 tokens per slot, 107.7 slots per document page*
 photos 52.9, text 53.3. The owner's "good enough" bar (2026-12-14), reporting only: compressed question
 answering counts as *there* only within **2 pt** of the uncompressed decoder on the same questions.
 
-**Status 2026-12-17 14:45 — the campaign's first part is ANSWERED, and the answer is no; the second part (arm T) is half-run.**
+**Status 2026-12-18 03:30 — the campaign's first part is ANSWERED, and the answer is no; the second part (arm T) has three of its four finetunes trained and the first comparison being scored.**
 Gate 0 passed in full. The new stage 2 (**arm D**) finished healthy. **Gate 1 passed its bar**: the new
 slots rebuild the pages the document evaluation uses **+5.2 pt** more completely. **Gate 2, the gate that
 decides, FAILS**: the two finetunes started from that stage 2 answer document questions **−0.9 pt** (seed
@@ -32,7 +32,9 @@ both known-positive controls in place (below, "the headline"). **The owner answe
 serve text questions?) is running. **Its step 1 is read (2026-12-17): adding 4,000 text-question rows and
 letting a training text chunk reach 1,024 tokens instead of 256 gains +2.3 pt on MRQA and +9.7 pt on
 HotpotQA against the same finetune without them** (n 1,500 paired each, seed 42), so there is an effect to
-transfer and the frozen twin is worth training — see "Gate 3 / arm T" below.
+transfer and the frozen twin is worth training. **Step 2 is now trained**: the frozen twin at seed 42 and
+the seed-43 baseline both finished clean (1 epoch each, 0 NaN, config check 0 unexpected), the freeze is
+proven bit-for-bit, and the last finetune (frozen, seed 43) is running — see "Gate 3 / arm T" below.
 
 ## Arm D — the new stage 2, as it ran
 
@@ -204,7 +206,7 @@ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and pho
 set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
-## Gate 3 / arm T — step 1 is READ: the text rows worked, so step 2 runs (2026-12-17)
+## Gate 3 / arm T — step 1 READ, step 2 trained and being scored (2026-12-18)
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
 task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
@@ -244,19 +246,39 @@ parse failures **0**, zero "exceeds" lines in the log.
 answers; the judge reads them as correct, a character-overlap metric does not. This is why the campaign
 decides on the judge and not on ANLS or exact match.
 
-**Step 2 — launched this wake (2026-12-17 14:45).** Gate 3's real question now runs: does freezing the
-compressor cost anything?
+**Step 2 — three of the four finetunes are trained; the answers are being scored (2026-12-18 03:30).**
+Gate 3's real question is: does freezing the compressor cost anything on text?
 
-| job | what it is | wall asked, and why | state |
+| job | what it is | trained | result |
 |---|---|---|---|
-| 200695 | 20-step smoke of the **frozen** path (1,280 of 32,000 rows) — the one code path no GPU has run: start model `init_T_s42` (arm A seed 42's compressor and connector, decoder reset to the new stage 2) with the compressor and connector frozen | 1 h 15 = 20 × 90 s + model load, × 1.25 | running |
-| 200696 | **T-frozen seed 42**, 500 steps = 32,000 rows = 1 epoch, starts only if the smoke exits 0 | 15 h = the measured 11 h 54 m of the same-size T-full run, × 1.25 | queued behind the smoke |
-| 200697 | **T-full seed 43**, the seed-43 baseline: the identical recipe to T-full seed 42, seed changed | 15 h, same measurement | running |
+| 200695 | 20-step smoke of the **frozen** path (1,280 of 32,000 rows) — the one code path no GPU had run | 28 min = 0.5 GPU-h | PASS: froze 506 compressor + connector tensors, config check 7 differences / 0 unexpected, loss finite |
+| 200696 | **T-frozen seed 42**, the arm gate 3 compares | 499/499 steps = 31,936 rows = 1 epoch, 9 h 23 m = **9.4 GPU-h** | HEALTH PASS (table below); its answers are being scored now (job 201139) |
+| 200697 | **T-full seed 43**, the seed-43 baseline | 499/499 steps = 31,936 rows = 1 epoch, 11 h 54 m = **11.9 GPU-h** | HEALTH PASS; its answers are being scored now (job 201140) |
+| 201138 | **T-frozen seed 43**, the last finetune of the campaign | launched 2026-12-18 03:30, wall asked 12 h = the measured 9 h 23 m × 1.28 | — |
 
-Still to launch after these: T-frozen seed 43, and the three MRQA + HotpotQA reads. **Gate 3 passes** if
-T-frozen − T-full ≥ **−2 pt** on MRQA **and** on HotpotQA, with no interval wholly below 0, at **both**
-seeds. Prior from the closest earlier test (campaign qafreeze, a compressor that had already seen
-question answering): 0.0 ± 1 pt.
+**Health of the two finetunes that just finished** (a number that looks like a result can be a bug):
+
+| run | steps / rows / epochs | exit | NaN in logged loss | out-of-memory, traceback | config check | last-10 training loss (vs its control finetune, health only) | final held-out eval loss / Rouge-L ↑ |
+|---|---|---|---|---|---|---|---|
+| T-frozen seed 42 | 499 / 499 steps = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 7 differences, **0 unexpected** | .365 vs .392 | .580 / .753 |
+| T-full seed 43 | 499 / 499 steps = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 6 differences, **0 unexpected** | .368 vs .400 | .568 / .748 |
+
+**The freeze is proven, not assumed** (the law's extra health bar for the frozen arm). Three independent
+checks on job 200696: the log prints `freeze_compressor=True: froze 506 compressor + connector tensors`;
+it reports **compressor trainable parameters 0** of 155,978,240 total (every trainable weight is in the
+decoder); and the two saved weight files are **bit-identical to the start model** — `compressor_state.pt`
+md5 `a5c6bb02…` and `connector.pt` md5 `6b8d9d23…` match `expQ/firstshot/init_T_s42` exactly (2 of 2
+files), while the *unfrozen* T-full seed 42 connector has a different md5, so the check discriminates.
+Movement in the compressor and connector is therefore exactly **0.0 %**, and the decoder did train (loss
+.519 → .365 over the epoch, gradient norms .03–.09 throughout).
+
+**Freezing is also 21 % cheaper to train**: 9 h 23 m against 11 h 54 m for the identical number of rows,
+because no gradient flows back through the compressor. (Operational note, not a gate.)
+
+Still to read: T-frozen seed 42 against T-full seed 42 (gate 3 at seed 42), and the seed-43 pair after
+201138 finishes. **Gate 3 passes** if T-frozen − T-full ≥ **−2 pt** on MRQA **and** on HotpotQA, with no
+interval wholly below 0, at **both** seeds. Prior from the closest earlier test (campaign qafreeze, a
+compressor that had already seen question answering): 0.0 ± 1 pt.
 
 **Why there is no judge-scored preview at step 100.** The campaign's reporting rule asks for a preview read
 of a finetune past step 100. Arm T's step-100 checkpoint is kept (`expQ/firstshot/ft_Tfull_s42_step100/`;
@@ -276,9 +298,11 @@ built and checksum-checked (jobs 200373 / 200382: 696 of 696 keys swapped, 0 sha
 tensors differ from the source finetune as intended). The launcher is arm A's finetune launcher with only
 the declared changes, and every shared training and eval file has the same checksum as arm A's cells.
 
-**Arm T's budget: 55 GPU-h authorised, ≈ 13.4 spent** (0.6 smoke + 11.9 finetune + 0.9 reads) and ≈ 37
-committed by the cells above plus the three reads still to come — ≈ 51 of 55, with no room for a repeat of
-a failed finetune. Round 1 spent ≈ 69 of its own 85.
+**Arm T's budget: 55 GPU-h authorised, 35.1 spent** (two smokes 1.0 + three finetunes 33.2 + one read 0.9)
+and ≈ 12.1 more committed (the last finetune 9.4 + three reads ≈ 0.9 each) = **≈ 47 of 55**. The frozen
+finetune costing 9.4 h instead of the budgeted 12 returned about 5 h of head-room, so one failed *read*
+could now be repeated; a failed *finetune* still could not, and would go to the owner as a budget question.
+Round 1 spent ≈ 69 of its own 85.
 
 
 ## Two things reported next to the headline (promised in advance)
