@@ -1,0 +1,126 @@
+== campaign qv wake 2026-12-18_1812  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797585121 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=36.6 idle_h=0.4 min_util=- alert=1 unpushed=0 cron=13 daemon=1 disk_gb=1948 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:201166,201167,201168_max_14h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/hook.log
+== wait condition met: job:201166,201167,201168 (ended)   (NEXT was: wake-when job:201166,201167,201168 max 14h)
+== session eee18ddb-f5d4-42d9-a123-9e65408fcaaf  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md
+  ↳ # Wake brief — campaign qv — 2026-12-18_1812   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+94 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qv && cat CAMPAIGN.md
+  ↳ # CAMPAIGN qv — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+→ Bash: cat STATE.md && echo "=== KNOWN ISSUES ===" && cat known_issues.md
+  ↳ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) (+144 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 201166,201167,201168 --format=JobID%20,JobName%24,State%16,ExitCode,Elapsed,NodeList%16,MaxRSS --units=G 2>&1 | head -40
+  ↳ JobID                  JobName            State ExitCode    Elapsed         NodeList     MaxRSS  (+39 lines)
+→ Bash: sacct -j 201168 --format=JobID%20,JobName%24,State%16,ExitCode,Elapsed,NodeList%16 2>&1 | head -8; echo "=== runs.jsonl rows ==="; python3 -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     r=json.loads(ln) ⏎     if str(r.get(…
+  ↳ JobID                  JobName            State ExitCode    Elapsed         NodeList  (+34 lines)
+→ Bash: ls -la expQ/qgen/ 2>/dev/null | head -30; echo "=== logs ==="; ls -la expQ/qgen/logs/ 2>/dev/null | tail -20; echo "=== find logs for 20116x ==="; find expQ -name "*20116*" -newermt "2026-12-17" 2>/dev/null | head -20
+  ↳ total 2365 (+42 lines)
+→ Bash: for j in 201166 201167; do ⏎ echo "########## $j ##########" ⏎ f=expQ/qgen/ft_qv_$j.out ⏎ echo "-- size: $(stat -c%s $f)" ⏎ grep -n "config_check\|difference(s)" $f | head -5 ⏎ echo "-- NaN/inf/OOM/Traceback counts:" ⏎ grep -c -i "nan" $f; …
+  ↳ ########## 201166 ########## (+59 lines)
+→ Bash: for j in 201166 201167; do ⏎ f=expQ/qgen/ft_qv_$j.out ⏎ echo "##### $j" ⏎ grep -n "train_runtime\|'train_" $f | tail -3 ⏎ echo "-- eval lines:" ⏎ grep -o "'eval_loss': '[0-9.]*'" $f | tail -3 ⏎ grep -o "'eval_rougeL': '[0-9.]*'" $f | tail -…
+  ↳ ##### 201166 (+57 lines)
+→ Bash: grep -o "'eval_[a-zA-Z_]*':" expQ/qgen/ft_qv_201166.out | sort -u | head; echo "=== control ft_D logs ==="; ls expQ/firstshot/*.out 2>/dev/null | head -20; ls expQ/firstshot/ft_D_s42/ 2>/dev/null
+  ↳ 'eval_loss': (+34 lines)
+→ Bash: ls expQ/firstshot/ | grep -i "ft_fs\|ft_D" | head; echo "---"; for f in $(ls expQ/firstshot/ft_fs_*.out 2>/dev/null); do echo "## $f"; grep -o "'loss': '[0-9.]*'" $f | tail -10 | sed "s/.*'\([0-9.]*\)'/\1/" | awk '{s+=$1;n++} END{printf "la…
+  ↳ ft_D_s42 (+14 lines)
+→ Bash: grep -l "seed=42\|seed: 42" expQ/firstshot/ft_fs_19924*.out 2>/dev/null; for f in expQ/firstshot/ft_fs_199247.out expQ/firstshot/ft_fs_199248.out; do echo "## $f"; grep -m2 -i "seed\|ft_D_s4" $f | head -4; done
+  ↳ expQ/firstshot/ft_fs_199247.out (+6 lines)
+→ Bash: f=expQ/longdoc/eval_seq_201168.out; echo "size $(stat -c%s $f)"; grep -c -i "exceeds" $f; grep -i "judge_unparseable" $f | tail -5; echo "--- tail 30 ---"; tail -30 $f; echo "=== result files ==="; ls -la expQ/qgen/QV/eval/*.json
+  ↳ size 369150 (+39 lines)
+→ Bash: grep -n "^=== /beegfs" -A14 expQ/longdoc/eval_seq_201168.out | grep -E "^[0-9]+[:-]=== /beegfs|judge  |em  |n_|anls " | head -40
+  ↳ 1715:=== /beegfs/scratch/user/hdejean/pisco/expQ/qgen/QV/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+11 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     r=json.loads(ln) ⏎     if str(r.get('jobid')) in ('201168','199747','199748'): ⏎         print('=====', r.get('jobid'), r.get('exp'), r.get('stage')) ⏎         for k,v…
+  ↳ ===== 199747 firstshot A (+17 lines)
+→ Bash: sacct -j 199747,199748 --format=JobID%14,State%12,Elapsed -X 2>&1 | head -6; echo "=== D_s2 pointer ==="; ls -la expQ/qgen/D_s2/ 2>&1; echo "=== current md5s ==="; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scri…
+  ↳ JobID        State    Elapsed  (+17 lines)
+→ Bash: grep -n "expmon launch" campaign_qv/ticks/2026-12-18_0642.log 2>/dev/null | head -20
+  ↳ 67:→ Bash: expmon launch --exp qv --stage F --parent 199964 --time 13:45:00 --dry-run scripts/qgen/ft_qv.sbatch 42 2>&1 | tail -20 (+4 lines)
+→ Bash: head -30 scripts/longdoc/eval_seq.sbatch; echo "=== launch help ==="; expmon launch --help 2>&1 | head -40
+  ↳ #!/bin/bash (+51 lines)
+→ Bash: expmon launch --exp qv --stage FE --parent 201166 --env MNT=512 --env PX=1003520 --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 2:15:00 --dry-run scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/exp…
+  ↳ would submit: sbatch --exclude homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qgen/ft_QV_s42/model pisco /be (+4 lines)
+→ Bash: expmon launch --exp qv --stage FE --parent 201166 --env MNT=512 --env PX=1003520 --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 2:15:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qgen/ft_…
+  ↳ env:     MNT=512 PX=1003520   (recorded in the run row) (+4 lines)
+→ Bash: expmon launch --exp qv --stage FE --parent 201167 --env MNT=512 --env PX=1003520 --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 2:15:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qgen/ft_…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_201220.out (+3 lines)
+→ Bash: expmon launch --exp qv --stage S2 --parent 199964 --env MNT=512 --env PX=1003520 --exclude 'homer-[005-009],homer-[011-014],homer-017,homer-019' --time 2:15:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/qgen/D_s…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_201221.out (+3 lines)
+→ Bash: \ ⏎ expmon note -j 201219 "arm F seed 42, the six evals the control finetune was read on, in ONE job exactly as the control's read (job 199747) was launched: scripts/longdoc/eval_seq.sbatch, pisco mode, MNT=512 PX=1003520, same set order (d…
+  ↳ expmon note: 115 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+3 lines)
+→ Bash: \ ⏎ expmon verdict 201166 best "Arm F seed 42 COMPLETE and HEALTHY: COMPLETED 0:0 10:55:14 homer-019 = 10.9 GPU-h, 437/437 steps = 28,000 rows = 1 epoch, 0 NaN / 0 inf in 63 logged loss points, 0 OOM, 0 traceback, config check 3 difference(…
+  ↳ verdict recorded: 201166 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon probe 201168 --step 1 judge_docs_qv_s2=0.6100 judge_photos_qv_s2=0.6747 judge_text_qv_s2=0.6940 em_docs_qv_s2=0.5013 anls_docs_qv_s2=0.6081 n_per_set=1500 unparseable=0 2>&1 | tail -3
+  ↳ probe recorded: 201168 @1 (judge_docs_qv_s2=0.6100 judge_photos_qv_s2=0.6747 judge_text_qv_s2=0.6940 em_docs_qv_s2=0.5013 anls_docs_qv_s2=0.6081 n_per_set=1500 unparseable=0)   (-> /beegfs/scratch/use
+→ Bash: expmon verdict 201168 best "Stage 2 WITHOUT the finetune, QV side, COMPLETE and HEALTHY (reported, gates nothing): COMPLETED 0:0 1:07:26 homer-010 = 1.1 GPU-h, 3 sets x 1,500 rows all judged, judge_unparseable 0 on all three, 0 'exceeds' in…
+  ↳ verdict recorded: 201168 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: sed -n 1,40p scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+39 lines)
+→ Bash: ls expQ/firstshot/ft_D_s42/eval/*.json | head -10; echo "=== base ==="; ls expQ/base_qwen35_4b/eval/*mnt512*.json 2>/dev/null | head -10
+  ↳ expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+16 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -E "mm_docqa_1500_1m|mm_naturalqa_1500|text_mrqa_ood_1500" | head
+  ↳ mm_docqa_base_k10_px1003520_xd6_mm_docqa_1500_1m.json (+9 lines)
+→ Bash: echo "###### QV stage2 vs ft_D_s42 — DOCUMENTS"; timeout 300 python3 scripts/paired_judge.py expQ/qgen/QV/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_…
+  ↳ ###### QV stage2 vs ft_D_s42 — DOCUMENTS (+8 lines)
+→ Bash: echo "###### PHOTOS"; timeout 300 python3 scripts/paired_judge.py expQ/qgen/QV/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json --names QVs2 ftD_…
+  ↳ ###### PHOTOS (+7 lines)
+→ Bash: expmon probe 201168 --step 2 qv_s2_minus_ftD_docs_pt=-3.1 qv_s2_docs_ci_lo=-5.3 qv_s2_docs_ci_hi=-0.8 qv_s2_minus_ftD_photos_pt=-1.7 qv_s2_minus_ftD_text_pt=-1.8 n_paired=1500 2>&1 | tail -2; echo "=== VERIFY.md ==="; cat campaign_qv/VERIFY…
+  ↳ probe recorded: 201168 @2 (qv_s2_minus_ftD_docs_pt=-3.1 qv_s2_docs_ci_lo=-5.3 qv_s2_docs_ci_hi=-0.8 qv_s2_minus_ftD_photos_pt=-1.7 qv_s2_minus_ftD_text_pt=-1.8 n_paired=1500)   (-> /beegfs/scratch/use (+15 lines)
+→ Bash: wc -l docs/qv_results.md && cat docs/qv_results.md
+  ↳ 142 docs/qv_results.md (+142 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep mnt512 | grep -vE "longdoc|needle|closedbook" | head -20
+  ↳ mm_docqa_base_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+10 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for p,label in [('expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json','documents'), ⏎                 ('expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json',…
+  ↳ documents        judge=0.824 n=1500 prompt=rubric model=Qwen/Qwen3-8B (+5 lines)
+→ Bash: timeout 300 python3 scripts/paired_judge.py expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json --names uncompressed ftD_s42 2>&1 |…
+  ↳ [paired_judge] n: A 1500, B 1500, paired 1500 (+2 lines)
+→ Bash: expmon probe 201219 --step 0 known_positive_uncompr_minus_ftD_s42_docs_pt=18.3 kp_ci_lo=15.9 kp_ci_hi=20.5 kp_n_paired=1500 kp_bar_pt=10 2>&1 | tail -1
+  ↳ probe recorded: 201219 @0 (known_positive_uncompr_minus_ftD_s42_docs_pt=18.3 kp_ci_lo=15.9 kp_ci_hi=20.5 kp_n_paired=1500 kp_bar_pt=10)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+→ Bash: python3 - <<'PY' ⏎ import re ⏎ p='docs/qv_results.md' ⏎ s=open(p).read() ⏎  ⏎ old_status_start = s.index("**Status 2026-12-18 07:00 (wake 3).**") ⏎ old_status_end = s.index("All judge numbers are") ⏎ new_status = """**Status 2026-12-18 18:3…
+  ↳ ok 176 lines
+→ Bash: python3 -c " ⏎ import json,glob ⏎ for p in sorted(glob.glob('expQ/firstshot/ft_D_s42/eval/*.json'))+sorted(glob.glob('expQ/firstshot/ft_D_s43/eval/*.json')): ⏎     s=json.load(open(p))['summary'] ⏎     print(f'{p.split(\"/\")[2]:10s} {p.spl…
+  ↳ ft_D_s42   mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json      judge=0.5780 (+11 lines)
+→ Bash: cat > campaign_qv/STATE.md <<'EOF' ⏎ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ ## TL;DR — where this leaves the question (readable as an email) ⏎ **Settled** ⏎ - **The new stage 2 trained to the end …
+  ↳ written: 129 lines
+→ Bash: squeue -u $USER -o "%.9i %.14j %.9T %.10M %.12R" 2>&1 | head -10; echo "=== display ==="; expmon display --exp qv 2>&1 | tail -5
+  ↳ JOBID           NAME     STATE       TIME NODELIST(REASON) (+7 lines)
+→ Bash: expmon note --did "wake 4: both deciding finetunes are trained and healthy; gate 2's reads are running" --saw "arm F seed 42 (201166) COMPLETED 0:0 10:55:14 and seed 43 (201167) 10:59:43 = 21.9 GPU-h, 437/437 steps = 28,000 rows = 1 epoch e…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --did "wake 4: both deciding finetunes are trained and healthy; gate 2's reads are running" --saw "arm F seed 42 (201166) COMPLETED 0:0 10:55:14 and seed 43 (201167) 10:59:43 = 21.9 GPU-h, 437/437 steps = 28,000 rows = 1 …
+  ↳ expmon note: 247 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:201219,201220,201221 max 4h\nfull\n' > campaign_qv/NEXT && cat campaign_qv/NEXT
+  ↳ wake-when job:201219,201220,201221 max 4h (+1 lines)
+→ Bash: grep -n "^#" docs/qv_results.md
+  ↳ 1:# Campaign qv — a stage 2 that also answers detail questions and writes a page's values (+8 lines)
+**Both deciding finetunes trained cleanly; their answer reads are running — gate 2 decides in about two hours.**
+
+## Done this wake
+- **Arm F, the two finetunes that decide the campaign, are trained and healthy** (jobs 201166 seed 42, 201167 seed 43). Each ran one full pass of 28,000 rows (437 of 437 steps) in 10 h 55 m / 10 h 59 m = 21.9 GPU-hours together, exit 0, no NaN in 63 logged loss points, no out-of-memory, configuration check 3 differences / 0 unexpected against the control finetune. Training loss over the last ten points sits beside the control's (0.386 vs 0.385; 0.395 vs 0.389) — health only, it decides nothing.
+- **Stage 2 read with no finetune at all** (job 201168, 1.1 GPU-h, 3 sets × 1,500 questions, 0 unparseable judgements). Judge accuracy (%, share of questions answered acceptably, higher is better), paired against the control finetune on the same questions:
+
+| Judge accuracy (%, same questions, n 1,500 each) | Documents | Photographs | Text (MRQA out-of-domain) |
+|---|---|---|---|
+| New stage 2, **no finetune** | 61.0 | 67.5 | 69.4 |
+| Control finetune (stage 2 + 28,000-row finetune) | 64.1 | 69.1 | 71.2 |
+| Difference (pt, 95% CI) | **−3.1 [−5.3, −0.8]** | −1.7 [−3.6, +0.3] | −1.8 [−3.7, +0.1] |
+
+  A model that never saw the finetuning set is within 2–3 points of a finetuned one. **This is not yet attributable to the two new tasks** — the control stage 2 has to be read the same way, and that job is running.
+- **Gate 2's blocking precondition is recovered** at zero cost: the uncompressed decoder beats the control finetune on documents by +18.3 pt [+15.9, +20.5] (n 1,500 paired); the law required at least +10. The six evaluation-code checksums were re-checked and are identical to the control's reads, so arm F pairs straight against them — no control re-read is paid for.
+
+## Running now
+Three jobs, all started: **201219** (seed 42) and **201220** (seed 43) read arm F on the six control sets, ~1 h 50 m each; **201221** reads the control stage 2 on the three house sets, ~1 h 10 m.
+
+## Next
+When those end, the next wake runs the paired comparisons in-session and decides **gate 2**: documents ≥ +3 points with the interval above zero at both seeds, no guard set (photographs, text) losing a point. Then the five-row no-finetune table, the report, and stand-down. Budget: 64.7 of 80 GPU-hours committed — the campaign closes under budget.
+
+## Your action
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "summary": "Arm F's two deciding finetunes (jobs 201166 seed 42, 201167 seed 43) finished COMPLETED 0:0 and healthy: 437/437 steps = 28,000 rows = one pass each, 21.9 GPU-h together, 0 NaN, config check 3 diffs / 0 une…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.3541 turns=46 is_error=False denials=0
+== declared: {"next": "wake-when", "summary": "Arm F's two deciding finetunes (jobs 201166 seed 42, 201167 seed 43) finished COMPLETED 0:0 and healthy: 437/437 steps =…", "launched": ["201219 — gate 2 seed 42: ft_QV_s42 on the six control sets, one eval_seq job, --time 2:15:00", "201220 — gate 2 seed 43: ft_QV_s43 on the same six sets", "201221 — control side of the no-finetune stage-2 read: expQ/qgen/D_s2/model on documents, photos, text"], "verdicts": [{"jobid": "201166", "verdict": "best", "note": "Arm F seed 42 complete and healthy: 10:55:14 = 10.9 GPU-h, 437/437 steps = 28,000 rows = 1 epoch, 0 NaN in 63 loss point…"}, {"jobid": "201167", "verdict": "best", "note": "Arm F seed 43 complete and healthy: 10:59:43 = 11.0 GPU-h, 437/437 steps = 1 epoch, 0 NaN, 3 diffs / 0 unexpected, last-…"}, {"jobid": "201168", "verdict": "best", "note": "Stage 2 without the finetune, QV side: 1:07:26 = 1.1 GPU-h, 3 sets x 1,500 rows all judged, unparseable 0, exit 0; judge…"}], "gripes": [], "wake_when": "job:201219,201220,201221 max 4h"}
+== final:
+{"next":"wake-when","summary":"Arm F's two deciding finetunes (jobs 201166 seed 42, 201167 seed 43) finished COMPLETED 0:0 and healthy: 437/437 steps = 28,000 rows = one pass each, 21.9 GPU-h together, 0 NaN, config check 3 diffs / 0 unexpected, last-10 loss .3862/.3953 beside the control finetunes' .3848/.3892. The no-finetune stage-2 read (201168, 1.1 GPU-h, 3x1500 rows, unparseable 0) gives judge documents .610 / photos .675 / text .694, which paired against the control FINETUNE ft_D_s42 is documents -3.1 pt [-5.3,-0.8] (114/160, McNemar p .006), photos -1.7 [-3.6,+0.3], text -1.8 [-3.7,+0.1] — a model that never saw the finetuning set is within 2-3 pt of a finetuned one, not yet attributable to the new tasks until the control stage 2 is read the same way. Gate 2's blocking known positive recovered on existing files at 0 GPU-h: uncompressed minus ft_D_s42 on documents +18.3 pt [+15.9,+20.5], bar was +10. The six eval-code md5s were re-checked identical to the control reads (199747/199748), so arm F pairs straight against them. Three jobs launched (cap 3): gate-2 six-set reads for both seeds and the control stage-2 read. docs/qv_results.md rewritten (sections 6 and 7), STATE.md rewritten, display refreshed. 64.7 of 80 GPU-h committed, 13 of 14 cells. No code edited, no blockers.","launched":["201219 — gate 2 seed 42: ft_QV_s42 on the six control sets, one eval_seq job, --time 2:15:00","201220 — gate 2 seed 43: ft_QV_s43 on the same six sets","201221 — control side of the no-finetune stage-2 read: expQ/qgen/D_s2/model on documents, photos, text"],"verdicts":[{"jobid":"201166","verdict":"best","note":"Arm F seed 42 complete and healthy: 10:55:14 = 10.9 GPU-h, 437/437 steps = 28,000 rows = 1 epoch, 0 NaN in 63 loss points, config check 3 diffs / 0 unexpected, last-10 loss .3862 vs control .3848, held-out eval loss .2996 vs .2966"},{"jobid":"201167","verdict":"best","note":"Arm F seed 43 complete and healthy: 10:59:43 = 11.0 GPU-h, 437/437 steps = 1 epoch, 0 NaN, 3 diffs / 0 unexpected, last-10 loss .3953 vs control .3892, held-out eval loss .3713 vs .3304"},{"jobid":"201168","verdict":"best","note":"Stage 2 without the finetune, QV side: 1:07:26 = 1.1 GPU-h, 3 sets x 1,500 rows all judged, unparseable 0, exit 0; judge documents .6100, photos .6747, text .6940 (reported, gates nothing)"}],"gripes":[],"wake_when":"job:201219,201220,201221 max 4h"}
+== rc=0 secs=542
+== verify: 9/13
+== codereview: none

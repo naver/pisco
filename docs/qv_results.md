@@ -5,11 +5,12 @@ training that *also* teaches the decoder to answer generated detail questions ab
 values (a chart's data as a table, the lines of a page that hold a number) from those slots make the slots keep more
 exact detail — and does that reach a higher answer score on documents?
 
-**Status 2026-12-18 07:00 (wake 3).** The one training arm **finished** (job 199964: 159,289 pages, one pass, no
-NaN). Its two guard reads are **read and both pass**: the slots did not lose their general content (gate 1) and the
-two new tasks were really learned (the wiring check). The two finetunes that decide the campaign started this
-morning (jobs 201166 seed 42, 201167 seed 43, about 11 hours each). **Nothing about the headline question is
-decided yet** — the document answer score comes with those finetunes.
+**Status 2026-12-18 18:30 (wake 4).** The one training arm **finished** (job 199964: 159,289 pages, one pass, no
+NaN) and both guard reads **pass**: the slots did not lose their general content (gate 1) and the two new tasks
+were really learned (the wiring check). The two finetunes that decide the campaign are now **trained and healthy**
+(jobs 201166 seed 42, 201167 seed 43: 28,000 rows each, one pass, 0 NaN, config check 0 unexpected). Their six
+evaluation sets are running (jobs 201219, 201220, about 2 h each). **The headline question is still undecided** —
+the document answer score arrives with those reads, section 6.
 
 All judge numbers are **Qwen3-8B rubric judge accuracy, share of questions answered acceptably, higher is better**.
 All recall numbers are **page word recall: the share of the uncompressed model's transcription of a page that the
@@ -122,17 +123,50 @@ as a question or value page plus 3.6% redrawn because the page has no question. 
 over the pass: Rouge-L 0.632 → 0.751. **Its loss is not comparable with the control's** (different tasks) — reported,
 decides nothing.
 
-## 6. Gate 2 — document answers, the two finetunes vs the control finetunes (running)
+## 6. Gate 2 — document answers, the two finetunes vs the control finetunes (reads running)
 
-Jobs 201166 (seed 42) and 201167 (seed 43), started 2026-12-18 07:00, about 11 hours each; one pass of 28,000 rows,
-the control finetune recipe with one change, the start model. The bar: documents **+3 points or more**, paired over
-1,500 questions, at both seeds, with no guard set (photos, text) losing a point. Control finetune `ft_D_s42` for
-reference, judge accuracy: documents 64.1%, photographs 69.1%, text 71.2%, HotpotQA 57.8%, held-out documents 60.0%,
-held-out charts 36.6%. Every table will carry the uncompressed decoder on the same questions and the gap to it
-(owner's bar, 2026-12-14: within 2 points of uncompressed at 8 tokens per slot or fewer).
+The two finetunes trained to the end and are healthy (both one pass of 28,000 rows, 437 of 437 steps, 10 h 55 m /
+10 h 59 m on one A100, exit 0, no NaN in 63 logged loss points, no out-of-memory, no traceback; configuration check
+against the control finetune: 3 differences, 0 unexpected — the start model and the two dtype settings that follow
+from it). Training loss over the last ten logged points sits beside the control's (0.386 vs 0.385 at seed 42,
+0.395 vs 0.389 at seed 43) and held-out loss likewise (0.300 vs 0.297; 0.371 vs 0.330) — health only, it decides
+nothing.
 
-Also running (job 201168, reported, decides nothing): the new stage-2 model read on documents, photographs and text
-**without any finetune**, to see whether the finetune still adds anything after this stage 2.
+Their answer reads were launched this wake (jobs 201219 seed 42, 201220 seed 43), six sets each, in the exact
+launch of the control's own reads. **The bar: documents +3 points or more, paired over 1,500 questions, at both
+seeds, with no guard set (photographs, text) losing a point with its whole interval below zero.**
+
+The pairing's blocking known positive is already recovered on files that exist: the uncompressed decoder beats the
+control finetune `ft_D_s42` on the same 1,500 document questions by **+18.3 points [+15.9, +20.5]** (319 questions
+won / 44 lost, McNemar p < 0.001); the law required at least +10.
+
+| Reference line (judge accuracy, %, higher is better) | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) | HotpotQA, 10 paragraphs (n 1,500) | Held-out documents (n 365) | Held-out charts (n 500) |
+|---|---|---|---|---|---|---|
+| Control finetune `ft_D_s42` (8 tokens per slot) | 64.1 | 69.1 | 71.2 | 57.8 | 60.0 | 36.6 |
+| Uncompressed decoder, same questions (no compression) | 82.4 | 70.7 | 80.7 | 81.2 | 79.2 | 54.2 |
+| Gap, control − uncompressed (pt) | −18.3 | −1.6 | −9.5 | −23.4 | −19.2 | −17.6 |
+
+The owner's good-enough bar (2026-12-14) is within 2 points of uncompressed on documents at 8 tokens per slot or
+fewer: on photographs it is already met, on documents it is 18 points away.
+
+## 7. Does the finetune still add anything after this stage 2? (reported, decides nothing)
+
+The new stage 2 trains detail questions in the finetune's own prompt format, so the finetune may add little. The
+new stage-2 model was read **with no finetune at all**, through arm F's own eval launcher and settings (job 201168,
+1.1 GPU-h, 3 sets × 1,500 questions, every row judged, 0 unparseable).
+
+| Judge accuracy (%, higher is better), same questions | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) |
+|---|---|---|---|
+| New stage 2, **no finetune** (job 201168) | 61.0 | 67.5 | 69.4 |
+| Control finetune `ft_D_s42` (stage 2 + 28,000-row finetune) | 64.1 | 69.1 | 71.2 |
+| Difference, no-finetune − control finetune (pt, 95% CI) | **−3.1 [−5.3, −0.8]** | −1.7 [−3.6, +0.3] | −1.8 [−3.7, +0.1] |
+| Questions won / lost, McNemar p | 114 / 160, p 0.006 | 102 / 127, p 0.11 | 91 / 118, p 0.07 |
+
+Read as: after this stage 2, a model that has never seen the finetuning set is already within 2 to 3 points of a
+finetuned model on all three sets. This is **not yet attributable to the two new tasks** — the control stage 2 has
+to be read the same way to tell whether it is the new tasks or simply this stage-2 recipe. That read is running
+(job 201221, same launcher, same three sets); the five-row table (new stage 2, control stage 2, new finetune,
+control finetune, uncompressed decoder) is completed next wake.
 
 ## Known limits of this arm (measured before it started, they apply to every reading above)
 
