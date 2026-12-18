@@ -1,0 +1,998 @@
+{
+ "label": "firstshot",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_firstshot",
+ "generated": "2026-12-18 14:14",
+ "mission": "Successor of campaign 'rebuild' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_rebuild/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner 2026-12-10 / 11, `campaign_firstshot/QUESTION.md`, background `docs/firstshot_dataset.md`), two parts:** (1) does a stage 2 rebuilt on **new image sources** \u2014 everything else exactly the fp32 control `expQ/rebuild/P/model` (its overrides `expQ/rebuild/P/.hydra/overrides.yaml`) \u2014 give slots that keep more of a page and answer more document questions, without losing photos or text? (2) **arm T:** do slots from a **frozen** compressor serve a task that compressor was not finetuned on (text questions)? The owner can afford very few dataset attempts: **this is the one shot**, and the ONE variable of part 1 is the data.",
+ "window": [
+  "2026-12-11",
+  "2026-12-18"
+ ],
+ "until": "2027-01-15",
+ "over": false,
+ "ticks": 318,
+ "wakes": 15,
+ "wakes_bad": 0,
+ "gpu_h": 121.4,
+ "card_h": 0,
+ "idle_max_h": 33.9,
+ "idle_flag": true,
+ "settled": [
+  {
+   "jobid": "201184",
+   "verdict": "closed",
+   "arm": "MNT=512 PX=1003520",
+   "note": "GATE 3 FAILS AT SEED 43 TOO \u2014 the campaign's last cell. T-frozen s43 minus T-full s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7127 vs .7247 = -1.2 pt [-2.7, +0.3] McNemar p .148 (60 won / 78 lost) \u2014 this set is INSIDE the bar at this seed; HotpotQA at 10 paragraphs .6313 vs .6760 = -4.5 pt [-6.3, -2.6] p .000 (66 / 133) \u2014 outside the bar, CI wholly below 0. The law needs >= -2 pt on BOTH sets at BOTH seeds with no CI wholly below 0: HotpotQA misses at both seeds (s42 -4.6, s43 -4.5), so gate 3 is FAILED and now read at both seeds. The bridge/comparison split REPLICATES exactly: bridge (n 1,197) -5.7 pt [-7.9,-3.5] p .000 at both seeds, comparison (n 303) -0.3 (s42) / +0.3 [-2.3,+3.0] p 1.000 (s43). Read healthy: COMPLETED 0:0 51:50 homer-010 = 0.86 GPU-h, 1,500/1,500 rows judged on both sets, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 above 1,200 characters (cap share << 5%)",
+   "text": "GATE 3 FAILS AT SEED 43 TOO \u2014 the campaign's last cell. T-frozen s43 minus T-full s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7127 vs .7247 = -1.2 pt [-2.7, +0.3] McNemar p .148 (60 won / 78 lost) \u2014 this set is INSIDE the bar at this seed; HotpotQA at 10 paragraphs .6313 vs .6760 = -4.5 pt [-6.3, -2.6] p .000 (66 / 133) \u2014 outside the bar, CI wholly below 0. The law needs >= -2 pt on BOTH sets at BOTH seeds with no CI wholly below 0: HotpotQA misses at both seeds (s42 -4.6, s43 -4.5), so gate 3 is FAILED and now read at both seeds. The bridge/comparison split REPLICATES exactly: bridge (n 1,197) -5.7 pt [-7.9,-3.5] p .000 at both seeds, comparison (n 303) -0.3 (s42) / +0.3 [-2.3,+3.0] p 1.000 (s43). Read healthy: COMPLETED 0:0 51:50 homer-010 = 0.86 GPU-h, 1,500/1,500 rows judged on both sets, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 above 1,200 characters (cap share << 5%) \u2014 job 201184, closed",
+   "jobs": [
+    "201184"
+   ]
+  },
+  {
+   "jobid": "201186",
+   "verdict": "best",
+   "arm": "kind=check_module_move init=firstshot trained=ft_Tfrozen_s43",
+   "note": "Module-move check PASSES at seed 43 too, CPU 0 GPU-h, COMPLETED 0:0: init_T_s43 vs ft_Tfrozen_s43/model \u2014 compressor and connector 0.0% of entries changed, 0.0000 of norm moved, in all five groups; decoder lora_A 83.3% / 0.0078 and lora_B 83.2% / 0.0739. With the md5 identity of compressor_state.pt + connector.pt at both seeds, the freeze is now proven three ways at both seeds",
+   "text": "Module-move check PASSES at seed 43 too, CPU 0 GPU-h, COMPLETED 0:0: init_T_s43 vs ft_Tfrozen_s43/model \u2014 compressor and connector 0.0% of entries changed, 0.0000 of norm moved, in all five groups; decoder lora_A 83.3% / 0.0078 and lora_B 83.2% / 0.0739. With the md5 identity of compressor_state.pt + connector.pt at both seeds, the freeze is now proven three ways at both seeds \u2014 job 201186, best",
+   "jobs": [
+    "201186"
+   ]
+  },
+  {
+   "jobid": "201185",
+   "verdict": "best",
+   "arm": "kind=check_module_move init=firstshot trained=ft_Tfrozen_s42",
+   "note": "Module-move check PASSES at seed 42 (the law's extra health bar for the frozen arm, CAMPAIGN.md:55), CPU 0 GPU-h, COMPLETED 0:0: init_T_s42 vs ft_Tfrozen_s42/model \u2014 compressor lora_A / lora_B / token_adapter and connector linear + norm_gain all changed 0.0% of their entries and moved 0.0000 of their norm; the decoder moved, lora_A 83.3% of entries / 0.0078 of its norm and lora_B 83.2% / 0.0738. Only the decoder adapter trained, as designed",
+   "text": "Module-move check PASSES at seed 42 (the law's extra health bar for the frozen arm, CAMPAIGN.md:55), CPU 0 GPU-h, COMPLETED 0:0: init_T_s42 vs ft_Tfrozen_s42/model \u2014 compressor lora_A / lora_B / token_adapter and connector linear + norm_gain all changed 0.0% of their entries and moved 0.0000 of their norm; the decoder moved, lora_A 83.3% of entries / 0.0078 of its norm and lora_B 83.2% / 0.0738. Only the decoder adapter trained, as designed \u2014 job 201185, best",
+   "jobs": [
+    "201185"
+   ]
+  },
+  {
+   "jobid": "201140",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "Gate 3's precondition PASSES at seed 43 as well, on HotpotQA: T-full s43 minus arm A s43, paired, n 1,500: HotpotQA at 10 paragraphs .6760 vs .5853 = +9.1 pt [+6.9, +11.2] McNemar p .000 (202 / 65; bridge +12.1, comparison -2.6); MRQA .7253 vs .7153 = +1.0 pt [-0.7, +2.7] p .284 \u2014 above 0 but its CI is not, so HotpotQA alone carries the precondition at this seed (the law needs MRQA OR HotpotQA). Seed 42 had +2.3 MRQA / +9.7 HotpotQA. Read healthy: COMPLETED 0:0 57:20 homer-019 = 1.0 GPU-h, 1,500/1,500 both sets, judge_unparseable 0, 0 'exceeds'",
+   "text": "Gate 3's precondition PASSES at seed 43 as well, on HotpotQA: T-full s43 minus arm A s43, paired, n 1,500: HotpotQA at 10 paragraphs .6760 vs .5853 = +9.1 pt [+6.9, +11.2] McNemar p .000 (202 / 65; bridge +12.1, comparison -2.6); MRQA .7253 vs .7153 = +1.0 pt [-0.7, +2.7] p .284 \u2014 above 0 but its CI is not, so HotpotQA alone carries the precondition at this seed (the law needs MRQA OR HotpotQA). Seed 42 had +2.3 MRQA / +9.7 HotpotQA. Read healthy: COMPLETED 0:0 57:20 homer-019 = 1.0 GPU-h, 1,500/1,500 both sets, judge_unparseable 0, 0 'exceeds' \u2014 job 201140, best",
+   "jobs": [
+    "201140"
+   ]
+  },
+  {
+   "jobid": "201139",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfrozen_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE 3 FAILS AT SEED 42 \u2014 a frozen compressor does NOT serve text questions as well as a trained one. T-frozen s42 minus T-full s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7113 vs .7347 = -2.3 pt [-3.9, -0.8] McNemar p .004 (54 won / 89 lost); HotpotQA at 10 paragraphs .6293 vs .6753 = -4.6 pt [-6.3, -2.8] p .000 (61 / 130, the loss is all in the bridge questions -5.7 pt, comparison -0.3). Bar was >= -2 pt on BOTH sets with no 95% CI wholly below 0: missed on both, both CIs wholly below 0. Read itself healthy: COMPLETED 0:0 55:21 homer-011 = 0.9 GPU-h, 1,500/1,500 rows on both sets, judge_unparseable 0, 0 'exceeds' in the log",
+   "text": "GATE 3 FAILS AT SEED 42 \u2014 a frozen compressor does NOT serve text questions as well as a trained one. T-frozen s42 minus T-full s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7113 vs .7347 = -2.3 pt [-3.9, -0.8] McNemar p .004 (54 won / 89 lost); HotpotQA at 10 paragraphs .6293 vs .6753 = -4.6 pt [-6.3, -2.8] p .000 (61 / 130, the loss is all in the bridge questions -5.7 pt, comparison -0.3). Bar was >= -2 pt on BOTH sets with no 95% CI wholly below 0: missed on both, both CIs wholly below 0. Read itself healthy: COMPLETED 0:0 55:21 homer-011 = 0.9 GPU-h, 1,500/1,500 rows on both sets, judge_unparseable 0, 0 'exceeds' in the log \u2014 job 201139, closed",
+   "jobs": [
+    "201139"
+   ]
+  },
+  {
+   "jobid": "201138",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "T-frozen seed 43 COMPLETE and HEALTHY, the campaign's last finetune: COMPLETED 0:0 9:27:29 = 9.5 GPU-h homer-020, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3682 beside the control finetune's .400 at this seed (health only), final held-out eval loss .5538 Rouge-L .7321. FREEZE PROVEN at seed 43 too: log 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240, and compressor/compressor_state.pt (md5 1843e73a) + connector.pt (f3bc774d) bit-identical to init_T_s43; T-full s43's connector differs (279d2fa7), so the check discriminates",
+   "text": "T-frozen seed 43 COMPLETE and HEALTHY, the campaign's last finetune: COMPLETED 0:0 9:27:29 = 9.5 GPU-h homer-020, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3682 beside the control finetune's .400 at this seed (health only), final held-out eval loss .5538 Rouge-L .7321. FREEZE PROVEN at seed 43 too: log 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240, and compressor/compressor_state.pt (md5 1843e73a) + connector.pt (f3bc774d) bit-identical to init_T_s43; T-full s43's connector differs (279d2fa7), so the check discriminates \u2014 job 201138, best",
+   "jobs": [
+    "201138"
+   ]
+  },
+  {
+   "jobid": "200697",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "T-full seed 43 COMPLETE and HEALTHY, gate 3's seed-43 baseline: COMPLETED 0:0 11:53:34 = 11.9 GPU-h homer-012 (T-full s42 measured 11:53:38 on homer-005 \u2014 4 s apart), 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected, last-10 training loss .3676 beside the control finetune's .400 at this seed (health only: different row stream, 499-step schedule), final held-out eval loss .5678 Rouge-L .7481",
+   "text": "T-full seed 43 COMPLETE and HEALTHY, gate 3's seed-43 baseline: COMPLETED 0:0 11:53:34 = 11.9 GPU-h homer-012 (T-full s42 measured 11:53:38 on homer-005 \u2014 4 s apart), 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected, last-10 training loss .3676 beside the control finetune's .400 at this seed (health only: different row stream, 499-step schedule), final held-out eval loss .5678 Rouge-L .7481 \u2014 job 200697, best",
+   "jobs": [
+    "200697"
+   ]
+  },
+  {
+   "jobid": "200696",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "T-frozen seed 42 COMPLETE and HEALTHY, gate 3's own comparison arm: COMPLETED 0:0 9:23:26 = 9.4 GPU-h homer-005, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3652 beside the control finetune's .392 (health only), final held-out eval loss .5800 Rouge-L .7526. FREEZE PROVEN: log 'froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240 total, and compressor_state.pt + connector.pt md5-identical to the init expQ/firstshot/init_T_s42 (2 of 2 files bit-identical; T-full s42's connector md5 differs, so the check discriminates)",
+   "text": "T-frozen seed 42 COMPLETE and HEALTHY, gate 3's own comparison arm: COMPLETED 0:0 9:23:26 = 9.4 GPU-h homer-005, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3652 beside the control finetune's .392 (health only), final held-out eval loss .5800 Rouge-L .7526. FREEZE PROVEN: log 'froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240 total, and compressor_state.pt + connector.pt md5-identical to the init expQ/firstshot/init_T_s42 (2 of 2 files bit-identical; T-full s42's connector md5 differs, so the check discriminates) \u2014 job 200696, best",
+   "jobs": [
+    "200696"
+   ]
+  },
+  {
+   "jobid": "200695",
+   "verdict": "closed",
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "20-step smoke of the FROZEN arm-T path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h homer-005, config check 7 diffs / 0 unexpected, 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 / Decoder 155,978,240, loss finite, no OOM",
+   "text": "20-step smoke of the FROZEN arm-T path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h homer-005, config check 7 diffs / 0 unexpected, 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 / Decoder 155,978,240, loss finite, no OOM \u2014 job 200695, closed",
+   "jobs": [
+    "200695"
+   ]
+  },
+  {
+   "jobid": "200477",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "gate-3 precondition PASSES at seed 42: T-full - arm A = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] p .000 on HotpotQA, n 1,500 paired each; known positive uncompressed - T-full +7.2 pt on MRQA (bar +5). Step 2 authorised.",
+   "text": "gate-3 precondition PASSES at seed 42: T-full - arm A = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] p .000 on HotpotQA, n 1,500 paired each; known positive uncompressed - T-full +7.2 pt on MRQA (bar +5). Step 2 authorised. \u2014 job 200477, best",
+   "jobs": [
+    "200477"
+   ]
+  },
+  {
+   "jobid": "200476",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "T-full seed 42, the gate-3 baseline: healthy 1-epoch finetune (499/499 steps = 31,936 rows, COMPLETED 0:0 11:53:38 = 11.9 GPU-h, 0 NaN, config check 0 unexpected, last-10 loss .3673)",
+   "text": "T-full seed 42, the gate-3 baseline: healthy 1-epoch finetune (499/499 steps = 31,936 rows, COMPLETED 0:0 11:53:38 = 11.9 GPU-h, 0 NaN, config check 0 unexpected, last-10 loss .3673) \u2014 job 200476, best",
+   "jobs": [
+    "200476"
+   ]
+  },
+  {
+   "jobid": "200475",
+   "verdict": "closed",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "smoke PASS (plumbing, decides nothing): 20 steps = 1,280 rows, COMPLETED 0:0 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418->.5233, grad norm finite, 0 NaN, no OOM at compressor_max_length 1024; 84-96 s/step",
+   "text": "smoke PASS (plumbing, decides nothing): 20 steps = 1,280 rows, COMPLETED 0:0 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418->.5233, grad norm finite, 0 NaN, no OOM at compressor_max_length 1024; 84-96 s/step \u2014 job 200475, closed",
+   "jobs": [
+    "200475"
+   ]
+  },
+  {
+   "jobid": "199748",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_D_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE 2, arm A seed 43, six sets in one job, COMPLETED 0:0 1:47:26 homer-018. Health PASS: all rows judged (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, 1 of 1500 answers over 1200 chars = 0.07% at the 512-token cap (bar 5%). Paired vs control ft_P_s43, arm A MINUS control: house documents 0.0 pt [-1.9,+2.0] p 1.000 (.6460 vs .6460, 115 won / 115 lost, n 1500); photos +0.2 [-1.6,+1.9] p .88; held-out documents -0.3 [-4.7,+3.8] p 1.000; held-out charts +1.4 [-1.4,+4.2] p .43; text MRQA CML4096 -0.4 [-2.1,+1.2] p .69; HotpotQA TOPK=10 -2.4 [-4.2,-0.6] p .011. Gate-2 bar (documents >= +3 pt, CI above 0, BOTH seeds): MISSED at this seed too, so GATE 2 FAILS. PARTIAL is not available either: it needs held-out charts >= +3 pt with the CI above 0 at BOTH seeds and no guard broken; charts clear it at s42 (+3.2) but not s43 (+1.4), and HotpotQA, a text set, loses with its CI wholly below 0 at both seeds. Second cut (law's dedup requirement, expQ/firstshot/gate2_tools/cut_overlap.txt): removing the 5 house-document and 4 held-out-document questions whose page has a pixel match in the finetune pages moves every difference by at most 0.3 pt",
+   "text": "GATE 2, arm A seed 43, six sets in one job, COMPLETED 0:0 1:47:26 homer-018. Health PASS: all rows judged (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, 1 of 1500 answers over 1200 chars = 0.07% at the 512-token cap (bar 5%). Paired vs control ft_P_s43, arm A MINUS control: house documents 0.0 pt [-1.9,+2.0] p 1.000 (.6460 vs .6460, 115 won / 115 lost, n 1500); photos +0.2 [-1.6,+1.9] p .88; held-out documents -0.3 [-4.7,+3.8] p 1.000; held-out charts +1.4 [-1.4,+4.2] p .43; text MRQA CML4096 -0.4 [-2.1,+1.2] p .69; HotpotQA TOPK=10 -2.4 [-4.2,-0.6] p .011. Gate-2 bar (documents >= +3 pt, CI above 0, BOTH seeds): MISSED at this seed too, so GATE 2 FAILS. PARTIAL is not available either: it needs held-out charts >= +3 pt with the CI above 0 at BOTH seeds and no guard broken; charts clear it at s42 (+3.2) but not s43 (+1.4), and HotpotQA, a text set, loses with its CI wholly below 0 at both seeds. Second cut (law's dedup requirement, expQ/firstshot/gate2_tools/cut_overlap.txt): removing the 5 house-document and 4 held-out-document questions whose page has a pixel match in the finetune pages moves every difference by at most 0.3 pt \u2014 job 199748, closed",
+   "jobs": [
+    "199748"
+   ]
+  },
+  {
+   "jobid": "199747",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_D_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE 2, arm A seed 42, six sets in one job, COMPLETED 0:0 1:46:03 homer-018. Health PASS: all rows judged on every set (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, longest answer 1938 chars with 2 of 1500 rows over 1200 chars = 0.13% at the 512-token cap (bar 5%). Paired vs control ft_P_s42 (same wrapper, env, node pool and the eight code md5s), arm A MINUS control: house documents -0.9 pt [-2.9,+1.0] p .391 (.6407 vs .6500, n 1500); photos +0.5 [-1.1,+2.2] p .60; held-out documents -3.0 [-7.4,+1.6] p .24 (n 365); held-out charts +3.2 [+0.6,+5.8] p .020 (n 500); text MRQA CML4096 -0.6 [-2.3,+1.1] p .57; HotpotQA TOPK=10 -2.5 [-4.3,-0.7] p .013. Gate-2 bar was documents >= +3 pt with the CI above 0: MISSED. Blocking known positive recovered on this seed's files: uncompressed - control = +17.4 pt [+15.1,+19.7] on the same 1500 document questions, bar +10",
+   "text": "GATE 2, arm A seed 42, six sets in one job, COMPLETED 0:0 1:46:03 homer-018. Health PASS: all rows judged on every set (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, longest answer 1938 chars with 2 of 1500 rows over 1200 chars = 0.13% at the 512-token cap (bar 5%). Paired vs control ft_P_s42 (same wrapper, env, node pool and the eight code md5s), arm A MINUS control: house documents -0.9 pt [-2.9,+1.0] p .391 (.6407 vs .6500, n 1500); photos +0.5 [-1.1,+2.2] p .60; held-out documents -3.0 [-7.4,+1.6] p .24 (n 365); held-out charts +3.2 [+0.6,+5.8] p .020 (n 500); text MRQA CML4096 -0.6 [-2.3,+1.1] p .57; HotpotQA TOPK=10 -2.5 [-4.3,-0.7] p .013. Gate-2 bar was documents >= +3 pt with the CI above 0: MISSED. Blocking known positive recovered on this seed's files: uncompressed - control = +17.4 pt [+15.1,+19.7] on the same 1500 document questions, bar +10 \u2014 job 199747, closed",
+   "jobs": [
+    "199747"
+   ]
+  },
+  {
+   "jobid": "199248",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=28000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=mm_ft_natural_8k_teacher:8000",
+   "note": "arm A first-shot finetune seed 43, COMPLETED 0:0 in 10:52:31 on homer-012. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3892 against the control ft_P_s43's recorded .400, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s43/model written whole; one config key differs from the control finetune, image_processor_source pointing at expQ/firstshot/D/model. Gate-2 read launched as 199748. Both seeds trained, so gate 2 can be read at both as the law requires.",
+   "text": "arm A first-shot finetune seed 43, COMPLETED 0:0 in 10:52:31 on homer-012. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3892 against the control ft_P_s43's recorded .400, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s43/model written whole; one config key differs from the control finetune, image_processor_source pointing at expQ/firstshot/D/model. Gate-2 read launched as 199748. Both seeds trained, so gate 2 can be read at both as the law requires. \u2014 job 199248, best",
+   "jobs": [
+    "199248"
+   ]
+  },
+  {
+   "jobid": "199247",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=28000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=mm_ft_natural_8k_teacher:8000",
+   "note": "arm A first-shot finetune seed 42, COMPLETED 0:0 in 10:55:48 on homer-008. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3848 against the control ft_P_s42's recorded .392, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s42/model written whole (decoder_state.pt 1.58 GB, connector.pt, compressor/); its config.json differs from the control finetune's in ONE key, image_processor_source, which points at its own start model expQ/firstshot/D/model \u2014 the campaign's single variable. Gate-2 read launched as 199747.",
+   "text": "arm A first-shot finetune seed 42, COMPLETED 0:0 in 10:55:48 on homer-008. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3848 against the control ft_P_s42's recorded .392, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s42/model written whole (decoder_state.pt 1.58 GB, connector.pt, compressor/); its config.json differs from the control finetune's in ONE key, image_processor_source, which points at its own start model expQ/firstshot/D/model \u2014 the campaign's single variable. Gate-2 read launched as 199747. \u2014 job 199247, best",
+   "jobs": [
+    "199247"
+   ]
+  },
+  {
+   "jobid": "196767",
+   "verdict": "closed",
+   "arm": "MNT=512 PX=1003520",
+   "note": "CANCELLED before it started (duplicate submission of the uncompressed-decoder identity probe); resubmitted as 196772, which carries the result. No GPU spent",
+   "text": "CANCELLED before it started (duplicate submission of the uncompressed-decoder identity probe); resubmitted as 196772, which carries the result. No GPU spent \u2014 job 196767, closed",
+   "jobs": [
+    "196767"
+   ]
+  },
+  {
+   "jobid": "198531",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "note": "uncompressed decoder on HotpotQA at TOPK=10: judge .8120 (bridge .8187, comparison .7855), n 1500, all judged, unparseable 0, COMPLETED 0:0 30:44 homer-013. Gate 3's known positive is recovered and then some: uncompressed - control s42 +20.9 pt [+18.3, +23.7] McNemar p 0.000, 396 base-only vs 82 control-only (paired_judge, expQ/firstshot/gate1_tools/hotpot_k10_ctl42_vs_base.txt). Replaces the invalid TOPK=4 read .3833 (196773)",
+   "text": "uncompressed decoder on HotpotQA at TOPK=10: judge .8120 (bridge .8187, comparison .7855), n 1500, all judged, unparseable 0, COMPLETED 0:0 30:44 homer-013. Gate 3's known positive is recovered and then some: uncompressed - control s42 +20.9 pt [+18.3, +23.7] McNemar p 0.000, 396 base-only vs 82 control-only (paired_judge, expQ/firstshot/gate1_tools/hotpot_k10_ctl42_vs_base.txt). Replaces the invalid TOPK=4 read .3833 (196773) \u2014 job 198531, best",
+   "jobs": [
+    "198531"
+   ]
+  },
+  {
+   "jobid": "198524",
+   "verdict": "best",
+   "arm": "kind=recall passes=d_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:mm_docqa_1500_1m:120 px=1003520",
+   "note": "gate 1 BAR PASSED: eval gold pages n 360, arm D - control P page word recall +5.2 pt [+2.8, +7.6], 202 pages up / 121 down, sign p 7.7e-06 (bar +3 pt with the CI above 0). Per source infovqa +7.6 [+3.5,+12.0], slidevqa +6.8 [+2.9,+10.7], mpdocvqa +1.1 [-3.2,+6.0]. D .749 vs P .697. COMPLETED 0:0 1:26:01 homer-013, both models in ONE job, stride 8, 360/360 pages",
+   "text": "gate 1 BAR PASSED: eval gold pages n 360, arm D - control P page word recall +5.2 pt [+2.8, +7.6], 202 pages up / 121 down, sign p 7.7e-06 (bar +3 pt with the CI above 0). Per source infovqa +7.6 [+3.5,+12.0], slidevqa +6.8 [+2.9,+10.7], mpdocvqa +1.1 [-3.2,+6.0]. D .749 vs P .697. COMPLETED 0:0 1:26:01 homer-013, both models in ONE job, stride 8, 360/360 pages \u2014 job 198524, best",
+   "jobs": [
+    "198524"
+   ]
+  },
+  {
+   "jobid": "198530",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "note": "control ft_P_s43 on HotpotQA at TOPK=10: judge .6087 (bridge .5756, comparison .7393), n 1500, all judged, unparseable 0, COMPLETED 0:0 22:25 homer-010. Replaces the invalid TOPK=4 read .4513 (196757)",
+   "text": "control ft_P_s43 on HotpotQA at TOPK=10: judge .6087 (bridge .5756, comparison .7393), n 1500, all judged, unparseable 0, COMPLETED 0:0 22:25 homer-010. Replaces the invalid TOPK=4 read .4513 (196757) \u2014 job 198530, closed",
+   "jobs": [
+    "198530"
+   ]
+  },
+  {
+   "jobid": "198529",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "note": "control ft_P_s42 on HotpotQA at the owner's regime TOPK=10 CML=4096 MNT=512: judge .6027 (bridge .5673, comparison .7426), n 1500, all judged, unparseable 0, 0 exceeds, 0 Error 802, COMPLETED 0:0 24:35 homer-012. Replaces the invalid TOPK=4 read .4460 (196756)",
+   "text": "control ft_P_s42 on HotpotQA at the owner's regime TOPK=10 CML=4096 MNT=512: judge .6027 (bridge .5673, comparison .7426), n 1500, all judged, unparseable 0, 0 exceeds, 0 Error 802, COMPLETED 0:0 24:35 homer-012. Replaces the invalid TOPK=4 read .4460 (196756) \u2014 job 198529, closed",
+   "jobs": [
+    "198529"
+   ]
+  },
+  {
+   "jobid": "198526",
+   "verdict": "closed",
+   "arm": "kind=recall passes=d_newtypes:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:firstshot_recall_pages:60 px=1003520",
+   "note": "gate 1 reported, never gating: new page types n 267, D - P pooled +3.7 pt [-0.4, +7.7] p .28. app screens +19.8 [+10.8,+30.3] p 1.3e-05, scans +6.2 [-0.4,+13.7], tables +6.0 [-1.7,+13.5], web pages -0.2, charts -15.7 [-22.8,-8.7] p .0078. COMPLETED 0:0 1:42:22 homer-012, 267/267 pages, stride 8",
+   "text": "gate 1 reported, never gating: new page types n 267, D - P pooled +3.7 pt [-0.4, +7.7] p .28. app screens +19.8 [+10.8,+30.3] p 1.3e-05, scans +6.2 [-0.4,+13.7], tables +6.0 [-1.7,+13.5], web pages -0.2, charts -15.7 [-22.8,-8.7] p .0078. COMPLETED 0:0 1:42:22 homer-012, 267/267 pages, stride 8 \u2014 job 198526, closed",
+   "jobs": [
+    "198526"
+   ]
+  },
+  {
+   "jobid": "198525",
+   "verdict": "closed",
+   "arm": "kind=recall passes=d_heldout:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:slotcheck_dense100_heldout px=1003520",
+   "note": "gate 1 GUARD BROKEN: held-out dense PDF pages n 100, D - P -7.8 pt [-11.9, -3.6], 30 up / 69 down, sign p 1.1e-04 (guard: broken at <= -2 pt with the CI wholly below 0 - both true). D .699 vs P .777. COMPLETED 0:0 1:27:27 homer-012, one job, stride 8, 100/100 pages. The law's written prediction (-0- on this set) is WRONG and kept marked",
+   "text": "gate 1 GUARD BROKEN: held-out dense PDF pages n 100, D - P -7.8 pt [-11.9, -3.6], 30 up / 69 down, sign p 1.1e-04 (guard: broken at <= -2 pt with the CI wholly below 0 - both true). D .699 vs P .777. COMPLETED 0:0 1:27:27 homer-012, one job, stride 8, 100/100 pages. The law's written prediction (-0- on this set) is WRONG and kept marked \u2014 job 198525, closed",
+   "jobs": [
+    "198525"
+   ]
+  },
+  {
+   "jobid": "196755",
+   "verdict": "best",
+   "arm": "kind=pt_mm backbone=qwen3.5-4b init=pt_text_5M_spread samples=160000 bs=8 accum=8 vision_lora=merger max_pixels=1003520 rate=8",
+   "note": "arm D health PASS: 2,489/2,489 steps = 159,296 rows = 1 epoch, COMPLETED 0:0 1-07:59:37 homer-013, exit 0, 0 NaN in 278 logged points, last-10 loss .856 vs the control P .840 (194580), train_loss .9327 vs P .9296. Realised task shares summed over the 4 workers at rows=35,002 each: text .517 / image-AE .208 / image-continuation .046 / describe .137 / find .092 vs the plan .50/.20/.05/.15/.10 - every task inside 1.7 pt, far inside the 5-pt bar. P's own describe->AE fallback is visible and absent here as designed (P describe .096, AE .283; on PDF pages P .071 vs D .142). Model at expQ/firstshot/D/model, config.json identical to P's. Derivation expQ/firstshot/gate1_tools/armD_health.txt",
+   "text": "arm D health PASS: 2,489/2,489 steps = 159,296 rows = 1 epoch, COMPLETED 0:0 1-07:59:37 homer-013, exit 0, 0 NaN in 278 logged points, last-10 loss .856 vs the control P .840 (194580), train_loss .9327 vs P .9296. Realised task shares summed over the 4 workers at rows=35,002 each: text .517 / image-AE .208 / image-continuation .046 / describe .137 / find .092 vs the plan .50/.20/.05/.15/.10 - every task inside 1.7 pt, far inside the 5-pt bar. P's own describe->AE fallback is visible and absent here as designed (P describe .096, AE .283; on PDF pages P .071 vs D .142). Model at expQ/firstshot/D/model, config.json identical to P's. Derivation expQ/firstshot/gate1_tools/armD_health.txt \u2014 job 196755, best",
+   "jobs": [
+    "196755"
+   ]
+  },
+  {
+   "jobid": "196773",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): the uncompressed decoder on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.7918, held-out charts (500 Q) 0.5420: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.3833 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign",
+   "text": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): the uncompressed decoder on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.7918, held-out charts (500 Q) 0.5420: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.3833 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign \u2014 job 196773, closed",
+   "jobs": [
+    "196773"
+   ]
+  },
+  {
+   "jobid": "196772",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=100 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "the recorded uncompressed ceiling STANDS under today's code, nothing to regenerate: first 100 document questions (all slidevqa) re-read in base mode, COMPLETED 0:0 4:31, judge .7900 = the recorded file's own first-100 .7900; 100/100 query ids aligned, 100/100 judge verdicts identical, 95/100 predictions byte-identical (the 5 that differ are greedy-generation jitter and none changed its verdict). So .824 documents / .707 photos / .807 text (job 195855) remain the ceiling for gate 2",
+   "text": "the recorded uncompressed ceiling STANDS under today's code, nothing to regenerate: first 100 document questions (all slidevqa) re-read in base mode, COMPLETED 0:0 4:31, judge .7900 = the recorded file's own first-100 .7900; 100/100 query ids aligned, 100/100 judge verdicts identical, 95/100 predictions byte-identical (the 5 that differ are greedy-generation jitter and none changed its verdict). So .824 documents / .707 photos / .807 text (job 195855) remain the ceiling for gate 2 \u2014 job 196772, closed",
+   "jobs": [
+    "196772"
+   ]
+  },
+  {
+   "jobid": "196757",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s43 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6055, held-out charts (500 Q) 0.3460: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4513 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign",
+   "text": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s43 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6055, held-out charts (500 Q) 0.3460: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4513 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign \u2014 job 196757, closed",
+   "jobs": [
+    "196757"
+   ]
+  },
+  {
+   "jobid": "196756",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s42 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6301, held-out charts (500 Q) 0.3340: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4460 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign",
+   "text": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s42 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6301, held-out charts (500 Q) 0.3340: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4460 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign \u2014 job 196756, closed",
+   "jobs": [
+    "196756"
+   ]
+  },
+  {
+   "jobid": "196715",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "control ft_P_s43 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:05:31 homer-010: documents .6460, photos .6793, text .7187 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts per set, 0 unparseable. With 196714 that is 9,000 answers and 9,000 verdicts identical across merge 9ac6bf7: the compressed read path is unchanged, gate 2 may pair with any pre-merge control file (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt).",
+   "text": "control ft_P_s43 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:05:31 homer-010: documents .6460, photos .6793, text .7187 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts per set, 0 unparseable. With 196714 that is 9,000 answers and 9,000 verdicts identical across merge 9ac6bf7: the compressed read path is unchanged, gate 2 may pair with any pre-merge control file (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt). \u2014 job 196715, closed",
+   "jobs": [
+    "196715"
+   ]
+  },
+  {
+   "jobid": "196714",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "control ft_P_s42 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:04:08 homer-010: documents .6500, photos .6860, text .7180 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts, 0 unparseable (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt). The 2026-12-11 merge 9ac6bf7 is inert on the compressed read path for all three house sets; gate 2's 'same code on both sides' no longer blocks pairing with the recorded control.",
+   "text": "control ft_P_s42 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:04:08 homer-010: documents .6500, photos .6860, text .7180 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts, 0 unparseable (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt). The 2026-12-11 merge 9ac6bf7 is inert on the compressed read path for all three house sets; gate 2's 'same code on both sides' no longer blocks pairing with the recorded control. \u2014 job 196714, closed",
+   "jobs": [
+    "196714"
+   ]
+  },
+  {
+   "jobid": "196713",
+   "verdict": "closed",
+   "arm": "kind=pt_mm backbone=qwen3.5-4b init=pt_text_5M_spread samples=160000 bs=8 accum=8 vision_lora=merger max_pixels=1003520 rate=8",
+   "note": "gate 0(d) PASS \u2014 20-step plumbing smoke of arm D's launcher, 1,280 rows, COMPLETED 0:0 25:15 homer-010. Config check vs expQ/rebuild/P/training_config.yaml: 2 differences, 0 unexpected (data.training_dataset + max_steps, both allowed). Loss 2.102 -> 1.673, ce 1.731 -> 1.377, kd .743 -> .591, grad_norm ~1.0, no NaN, no OOM (MaxRSS 34.2 G of 120 G). Start-up task mix {image_ae .2, text .5, image_cont .05, desc .15, find .1} = the plan exactly. TASK COUNTS section empty by design (known_issues: 5,000 rows per worker, the smoke gave each 320). Steady state 48.7 s/step (steps 11-20) -> arm D --time 43:00:00 for 2,490 steps. Gate 0 now PASS in full; arm D launched as 196755.",
+   "text": "gate 0(d) PASS \u2014 20-step plumbing smoke of arm D's launcher, 1,280 rows, COMPLETED 0:0 25:15 homer-010. Config check vs expQ/rebuild/P/training_config.yaml: 2 differences, 0 unexpected (data.training_dataset + max_steps, both allowed). Loss 2.102 -> 1.673, ce 1.731 -> 1.377, kd .743 -> .591, grad_norm ~1.0, no NaN, no OOM (MaxRSS 34.2 G of 120 G). Start-up task mix {image_ae .2, text .5, image_cont .05, desc .15, find .1} = the plan exactly. TASK COUNTS section empty by design (known_issues: 5,000 rows per worker, the smoke gave each 320). Steady state 48.7 s/step (steps 11-20) -> arm D --time 43:00:00 for 2,490 steps. Gate 0 now PASS in full; arm D launched as 196755. \u2014 job 196713, closed",
+   "jobs": [
+    "196713"
+   ]
+  },
+  {
+   "jobid": "196583",
+   "verdict": "closed",
+   "arm": "ft_fs.sbatch",
+   "note": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell",
+   "text": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell \u2014 jobs 196098, 196236, 196237 \u2026 196583 (42 cells), closed",
+   "jobs": [
+    "196583",
+    "196582",
+    "196546",
+    "196545",
+    "196544",
+    "196543",
+    "196459",
+    "196458",
+    "196457",
+    "196456",
+    "196454",
+    "196453",
+    "196452",
+    "196451",
+    "196449",
+    "196440",
+    "196439",
+    "196438",
+    "196437",
+    "196436",
+    "196434",
+    "196433",
+    "196432",
+    "196431",
+    "196429",
+    "196428",
+    "196427",
+    "196426",
+    "196425",
+    "196424",
+    "196360",
+    "196358",
+    "196357",
+    "196356",
+    "196338",
+    "196337",
+    "196336",
+    "196325",
+    "196324",
+    "196237",
+    "196236",
+    "196098"
+   ]
+  }
+ ],
+ "open": [],
+ "void": [],
+ "findings": [
+  "GATE 3 FAILS AT SEED 43 TOO \u2014 the campaign's last cell. T-frozen s43 minus T-full s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7127 vs .7247 = -1.2 pt [-2.7, +0.3] McNemar p .148 (60 won / 78 lost) \u2014 this set is INSIDE the bar at this seed; HotpotQA at 10 paragraphs .6313 vs .6760 = -4.5 pt [-6.3, -2.6] p .000 (66 / 133) \u2014 outside the bar, CI wholly below 0. The law needs >= -2 pt on BOTH sets at BOTH seeds with no CI wholly below 0: HotpotQA misses at both seeds (s42 -4.6, s43 -4.5), so gate 3 is FAILED and now read at both seeds. The bridge/comparison split REPLICATES exactly: bridge (n 1,197) -5.7 pt [-7.9,-3.5] p .000 at both seeds, comparison (n 303) -0.3 (s42) / +0.3 [-2.3,+3.0] p 1.000 (s43). Read healthy: COMPLETED 0:0 51:50 homer-010 = 0.86 GPU-h, 1,500/1,500 rows judged on both sets, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 above 1,200 characters (cap share << 5%) (job 201184, closed)",
+  "Module-move check PASSES at seed 43 too, CPU 0 GPU-h, COMPLETED 0:0: init_T_s43 vs ft_Tfrozen_s43/model \u2014 compressor and connector 0.0% of entries changed, 0.0000 of norm moved, in all five groups; decoder lora_A 83.3% / 0.0078 and lora_B 83.2% / 0.0739. With the md5 identity of compressor_state.pt + connector.pt at both seeds, the freeze is now proven three ways at both seeds (job 201186, best)",
+  "Module-move check PASSES at seed 42 (the law's extra health bar for the frozen arm, CAMPAIGN.md:55), CPU 0 GPU-h, COMPLETED 0:0: init_T_s42 vs ft_Tfrozen_s42/model \u2014 compressor lora_A / lora_B / token_adapter and connector linear + norm_gain all changed 0.0% of their entries and moved 0.0000 of their norm; the decoder moved, lora_A 83.3% of entries / 0.0078 of its norm and lora_B 83.2% / 0.0738. Only the decoder adapter trained, as designed (job 201185, best)",
+  "Gate 3's precondition PASSES at seed 43 as well, on HotpotQA: T-full s43 minus arm A s43, paired, n 1,500: HotpotQA at 10 paragraphs .6760 vs .5853 = +9.1 pt [+6.9, +11.2] McNemar p .000 (202 / 65; bridge +12.1, comparison -2.6); MRQA .7253 vs .7153 = +1.0 pt [-0.7, +2.7] p .284 \u2014 above 0 but its CI is not, so HotpotQA alone carries the precondition at this seed (the law needs MRQA OR HotpotQA). Seed 42 had +2.3 MRQA / +9.7 HotpotQA. Read healthy: COMPLETED 0:0 57:20 homer-019 = 1.0 GPU-h, 1,500/1,500 both sets, judge_unparseable 0, 0 'exceeds' (job 201140, best)",
+  "GATE 3 FAILS AT SEED 42 \u2014 a frozen compressor does NOT serve text questions as well as a trained one. T-frozen s42 minus T-full s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7113 vs .7347 = -2.3 pt [-3.9, -0.8] McNemar p .004 (54 won / 89 lost); HotpotQA at 10 paragraphs .6293 vs .6753 = -4.6 pt [-6.3, -2.8] p .000 (61 / 130, the loss is all in the bridge questions -5.7 pt, comparison -0.3). Bar was >= -2 pt on BOTH sets with no 95% CI wholly below 0: missed on both, both CIs wholly below 0. Read itself healthy: COMPLETED 0:0 55:21 homer-011 = 0.9 GPU-h, 1,500/1,500 rows on both sets, judge_unparseable 0, 0 'exceeds' in the log (job 201139, closed)"
+ ],
+ "wrong": [
+  "The campaign idled 33.9 h of its 158.5 h window (21%) \u2014 with work outstanding, that is the main operational fact.",
+  "Alert raised: no campaign job ran for .h (cap h) \u2014 held, not broken:  of i|2026-12-14.",
+  "3 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 196427 196428 196458."
+ ],
+ "arms": [
+  {
+   "arm": "kind=inventory",
+   "jobid": "196098",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=build what=firstshot_pages scale=0.01 tag=_smoke",
+   "jobid": "196236",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=build what=firstshot_short_texts n=200 tag=_smoke",
+   "jobid": "196237",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=build what=firstshot_pages scale=1.0 tag=none",
+   "jobid": "196324",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=build what=firstshot_short_texts n=10000 tag=none",
+   "jobid": "196325",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=transcribe data=firstshot_pages rows=0-200",
+   "jobid": "196336",
+   "state": "COMPLETED",
+   "gpu_h": 0.2,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=describe data=firstshot_pages rows=0-200",
+   "jobid": "196337",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=transcribe data=mm_pretrain_pdfa_1m_desc rows=0-200",
+   "jobid": "196338",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=check_transcription data=mm_pretrain_pdfa_1m_desc jsonl=check_pdfa_tr.jsonl",
+   "jobid": "196356",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=transcribe data=firstshot_pages rows=0-24864",
+   "jobid": "196357",
+   "state": "COMPLETED",
+   "gpu_h": 1.2,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=describe data=firstshot_pages rows=0-24864",
+   "jobid": "196358",
+   "state": "COMPLETED",
+   "gpu_h": 0.9,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=attach.py args=short_--data_data/firstshot_short_texts_--out_data/firstshot_short_texts_desc",
+   "jobid": "196360",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=describe data=mm_pretrain_pdfa_1m_desc rows=40000-50000",
+   "jobid": "196424",
+   "state": "COMPLETED",
+   "gpu_h": 0.5,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=teacher what=describe data=mm_pretrain_wiki_1m_desc rows=15000-20000",
+   "jobid": "196425",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=docs_--out_eval_data/heldout_docs_1m HF_HUB_OFFLINE=0",
+   "jobid": "196426",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=charts_--out_eval_data/heldout_charts_1m HF_HUB_OFFLINE=0",
+   "jobid": "196427",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=recall_--out_eval_data/firstshot_recall_pages HF_HUB_OFFLINE=0",
+   "jobid": "196428",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=recall_--out_eval_data/firstshot_recall_pages HF_HUB_OFFLINE=0",
+   "jobid": "196429",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=check_ids.py args=eval_data/heldout_docs_1m",
+   "jobid": "196431",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=charts_--out_eval_data/heldout_charts_1m HF_HUB_OFFLINE=0",
+   "jobid": "196432",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_heldout.py args=docs_--out_eval_data/heldout_docs_1m",
+   "jobid": "196433",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_text_ft.py args=--scale_0.02_--out_data/firstshot_text_ft_smoke HF_HUB_OFFLINE=0",
+   "jobid": "196434",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=build_text_ft.py args=--out_data/firstshot_text_ft_4k HF_HUB_OFFLINE=0",
+   "jobid": "196436",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=check_transcription data=firstshot_pages jsonl=pages_tr.jsonl ref=none",
+   "jobid": "196437",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=attach.py args=pages_--data_/beegfs/scratch/user/hdejean/pisco/data/firstshot_pages_--tr_/beegfs/scratch/user/hdejean/pisco/data/teache",
+   "jobid": "196438",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=attach.py args=pages_--data_/beegfs/scratch/user/hdejean/pisco/data/firstshot_pages_--tr_/beegfs/scratch/user/hdejean/pisco/data/teache",
+   "jobid": "196439",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=relabel what=firstshot_text src=firstshot_text_ft_4k",
+   "jobid": "196440",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=recall passes=ref_newtypes:ref:firstshot_recall_pages:60 px=1003520",
+   "jobid": "196449",
+   "state": "COMPLETED",
+   "gpu_h": 1.6,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_pdfa_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196451",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_pdfa_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196452",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_wiki_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196453",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_wiki_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196454",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_pdfa_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196456",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=../attach_teacher_text.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_wiki_1m_--jsonl_/beegfs/scratch/user/hdejean/pisco/data/teach",
+   "jobid": "196457",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=dryrun.py args=--new_pages_data/firstshot_pages_desc_nodrop_--out_expQ/firstshot/dryrun_nodrop.json",
+   "jobid": "196458",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=dryrun.py args=--new_pages_data/firstshot_pages_desc_nodrop_--out_expQ/firstshot/dryrun_nodrop.json",
+   "jobid": "196459",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=filter_drop.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/firstshot_pdfa_desc_--drop_/beegfs/scratch/user/hdejean/pisco/expQ/dedup/",
+   "jobid": "196543",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=filter_drop.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_natural_desc_--n_40000_--drop_/beegfs/scratch/user/hdejean/pi",
+   "jobid": "196544",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=filter_drop.py args=--data_/beegfs/scratch/user/hdejean/pisco/data/mm_pretrain_charts_desc_--n_10000_--drop_/beegfs/scratch/user/hdejean/pis",
+   "jobid": "196545",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=firstshot_cpu script=attach.py args=pages_--data_/beegfs/scratch/user/hdejean/pisco/data/firstshot_pages_--tr_/beegfs/scratch/user/hdejean/pisco/data/teache",
+   "jobid": "196546",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "pt_fs.sbatch",
+   "jobid": "196582",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "ft_fs.sbatch",
+   "jobid": "196583",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "data build of the pisco chat (docs/firstshot_dataset.md), done before arming; not a campaign cell"
+  },
+  {
+   "arm": "kind=pt_mm backbone=qwen3.5-4b init=pt_text_5M_spread samples=160000 bs=8 accum=8 vision_lora=merger max_pixels=1003520 rate=8",
+   "jobid": "196713",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "gate 0(d) PASS \u2014 20-step plumbing smoke of arm D's launcher, 1,280 rows, COMPLETED 0:0 25:15 homer-010. Config check vs expQ/rebuild/P/training_config.yaml: 2 differences, 0 unexpected (data.training_dataset + max_steps, both allowed). Loss 2.102 -> 1.673, ce 1.731 -> 1.377, kd .743 -> .591, grad_norm ~1.0, no NaN, no OOM (MaxRSS 34.2 G of 120 G). Start-up task mix {image_ae .2, text .5, image_cont .05, desc .15, find .1} = the plan exactly. TASK COUNTS section empty by design (known_issues: 5,000 rows per worker, the smoke gave each 320). Steady state 48.7 s/step (steps 11-20) -> arm D --time 43:00:00 for 2,490 steps. Gate 0 now PASS in full; arm D launched as 196755."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196714",
+   "state": "COMPLETED",
+   "gpu_h": 1.1,
+   "verdict": "closed",
+   "headline": "control ft_P_s42 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:04:08 homer-010: documents .6500, photos .6860, text .7180 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts, 0 unparseable (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt). The 2026-12-11 merge 9ac6bf7 is inert on the compressed read path for all three house sets; gate 2's 'same code on both sides' no longer blocks pairing with the recorded control."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196715",
+   "state": "COMPLETED",
+   "gpu_h": 1.1,
+   "verdict": "closed",
+   "headline": "control ft_P_s43 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:05:31 homer-010: documents .6460, photos .6793, text .7187 \u2014 each reproduces campaign longread's recorded file EXACTLY, 1500/1500 identical predictions AND 1500/1500 identical judge verdicts per set, 0 unparseable. With 196714 that is 9,000 answers and 9,000 verdicts identical across merge 9ac6bf7: the compressed read path is unchanged, gate 2 may pair with any pre-merge control file (expQ/firstshot/gate1_tools/ctl_rereads_vs_recorded.txt)."
+  },
+  {
+   "arm": "kind=pt_mm backbone=qwen3.5-4b init=pt_text_5M_spread samples=160000 bs=8 accum=8 vision_lora=merger max_pixels=1003520 rate=8",
+   "jobid": "196755",
+   "state": "COMPLETED",
+   "gpu_h": 32.0,
+   "verdict": "best",
+   "headline": "arm D health PASS: 2,489/2,489 steps = 159,296 rows = 1 epoch, COMPLETED 0:0 1-07:59:37 homer-013, exit 0, 0 NaN in 278 logged points, last-10 loss .856 vs the control P .840 (194580), train_loss .9327 vs P .9296. Realised task shares summed over the 4 workers at rows=35,002 each: text .517 / image-AE .208 / image-continuation .046 / describe .137 / find .092 vs the plan .50/.20/.05/.15/.10 - every task inside 1.7 pt, far inside the 5-pt bar. P's own describe->AE fallback is visible and absent here as designed (P describe .096, AE .283; on PDF pages P .071 vs D .142). Model at expQ/firstshot/D/model, config.json identical to P's. Derivation expQ/firstshot/gate1_tools/armD_health.txt"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196756",
+   "state": "COMPLETED",
+   "gpu_h": 0.7,
+   "verdict": "closed",
+   "headline": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s42 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6301, held-out charts (500 Q) 0.3340: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4460 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196757",
+   "state": "COMPLETED",
+   "gpu_h": 0.7,
+   "verdict": "closed",
+   "headline": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): ft_P_s43 on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.6055, held-out charts (500 Q) 0.3460: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.4513 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "196767",
+   "state": "CANCELLED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "CANCELLED before it started (duplicate submission of the uncompressed-decoder identity probe); resubmitted as 196772, which carries the result. No GPU spent"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=mm_docqa_1500_1m limit=100 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196772",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "closed",
+   "headline": "the recorded uncompressed ceiling STANDS under today's code, nothing to regenerate: first 100 document questions (all slidevqa) re-read in base mode, COMPLETED 0:0 4:31, judge .7900 = the recorded file's own first-100 .7900; 100/100 query ids aligned, 100/100 judge verdicts identical, 95/100 predictions byte-identical (the 5 that differ are greedy-generation jitter and none changed its verdict). So .824 documents / .707 photos / .807 text (job 195855) remain the ceiling for gate 2"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "196773",
+   "state": "COMPLETED",
+   "gpu_h": 1.2,
+   "verdict": "closed",
+   "headline": "health OK (COMPLETED 0:0, every row judged, judge_unparseable 0 on all three sets): the uncompressed decoder on the two sets nobody had scored at cap 512 - held-out documents (365 Q) 0.7918, held-out charts (500 Q) 0.5420: both VALID at TOPK=4 (4 pages per question) and they are gate 2's repeat set. The third set in the same job, HotpotQA, is INVALID REGIME and not a finding (owner REQUEST 2026-12-14 17:47): text_hotpotqa_1500 carries 10 paragraphs per question and the read used the law's TOPK=4, so the gold paragraph is often cut - 0.3833 here against .752 recorded for the uncompressed decoder at TOPK=10. Re-read at TOPK=10 launched this wake (198529/198530/198531); TOPK=10 is the regime for every HotpotQA read of this campaign"
+  },
+  {
+   "arm": "kind=recall passes=d_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:mm_docqa_1500_1m:120 px=1003520",
+   "jobid": "198524",
+   "state": "COMPLETED",
+   "gpu_h": 1.4,
+   "verdict": "best",
+   "headline": "gate 1 BAR PASSED: eval gold pages n 360, arm D - control P page word recall +5.2 pt [+2.8, +7.6], 202 pages up / 121 down, sign p 7.7e-06 (bar +3 pt with the CI above 0). Per source infovqa +7.6 [+3.5,+12.0], slidevqa +6.8 [+2.9,+10.7], mpdocvqa +1.1 [-3.2,+6.0]. D .749 vs P .697. COMPLETED 0:0 1:26:01 homer-013, both models in ONE job, stride 8, 360/360 pages"
+  },
+  {
+   "arm": "kind=recall passes=d_heldout:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:slotcheck_dense100_heldout px=1003520",
+   "jobid": "198525",
+   "state": "COMPLETED",
+   "gpu_h": 1.5,
+   "verdict": "closed",
+   "headline": "gate 1 GUARD BROKEN: held-out dense PDF pages n 100, D - P -7.8 pt [-11.9, -3.6], 30 up / 69 down, sign p 1.1e-04 (guard: broken at <= -2 pt with the CI wholly below 0 - both true). D .699 vs P .777. COMPLETED 0:0 1:27:27 homer-012, one job, stride 8, 100/100 pages. The law's written prediction (-0- on this set) is WRONG and kept marked"
+  },
+  {
+   "arm": "kind=recall passes=d_newtypes:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model:firstshot_recall_pages:60 px=1003520",
+   "jobid": "198526",
+   "state": "COMPLETED",
+   "gpu_h": 1.7,
+   "verdict": "closed",
+   "headline": "gate 1 reported, never gating: new page types n 267, D - P pooled +3.7 pt [-0.4, +7.7] p .28. app screens +19.8 [+10.8,+30.3] p 1.3e-05, scans +6.2 [-0.4,+13.7], tables +6.0 [-1.7,+13.5], web pages -0.2, charts -15.7 [-22.8,-8.7] p .0078. COMPLETED 0:0 1:42:22 homer-012, 267/267 pages, stride 8"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "jobid": "198529",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "control ft_P_s42 on HotpotQA at the owner's regime TOPK=10 CML=4096 MNT=512: judge .6027 (bridge .5673, comparison .7426), n 1500, all judged, unparseable 0, 0 exceeds, 0 Error 802, COMPLETED 0:0 24:35 homer-012. Replaces the invalid TOPK=4 read .4460 (196756)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ctl_P_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "jobid": "198530",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "closed",
+   "headline": "control ft_P_s43 on HotpotQA at TOPK=10: judge .6087 (bridge .5756, comparison .7393), n 1500, all judged, unparseable 0, COMPLETED 0:0 22:25 homer-010. Replaces the invalid TOPK=4 read .4513 (196757)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 TOPK=10",
+   "jobid": "198531",
+   "state": "COMPLETED",
+   "gpu_h": 0.5,
+   "verdict": "best",
+   "headline": "uncompressed decoder on HotpotQA at TOPK=10: judge .8120 (bridge .8187, comparison .7855), n 1500, all judged, unparseable 0, COMPLETED 0:0 30:44 homer-013. Gate 3's known positive is recovered and then some: uncompressed - control s42 +20.9 pt [+18.3, +23.7] McNemar p 0.000, 396 base-only vs 82 control-only (paired_judge, expQ/firstshot/gate1_tools/hotpot_k10_ctl42_vs_base.txt). Replaces the invalid TOPK=4 read .3833 (196773)"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=28000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=mm_ft_natural_8k_teacher:8000",
+   "jobid": "199247",
+   "state": "COMPLETED",
+   "gpu_h": 10.9,
+   "verdict": "best",
+   "headline": "arm A first-shot finetune seed 42, COMPLETED 0:0 in 10:55:48 on homer-008. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3848 against the control ft_P_s42's recorded .392, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s42/model written whole (decoder_state.pt 1.58 GB, connector.pt, compressor/); its config.json differs from the control finetune's in ONE key, image_processor_source, which points at its own start model expQ/firstshot/D/model \u2014 the campaign's single variable. Gate-2 read launched as 199747."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=28000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=mm_ft_natural_8k_teacher:8000",
+   "jobid": "199248",
+   "state": "COMPLETED",
+   "gpu_h": 10.9,
+   "verdict": "best",
+   "headline": "arm A first-shot finetune seed 43, COMPLETED 0:0 in 10:52:31 on homer-012. Health PASS on every bar: 437/437 steps = 28,000 rows = 1 epoch, exit 0, 0 NaN in 63 logged loss points, last-10 train loss .3892 against the control ft_P_s43's recorded .400, config check '3 difference(s), 0 unexpected -> OK'. Model expQ/firstshot/ft_D_s43/model written whole; one config key differs from the control finetune, image_processor_source pointing at expQ/firstshot/D/model. Gate-2 read launched as 199748. Both seeds trained, so gate 2 can be read at both as the law requires."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_D_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "199747",
+   "state": "COMPLETED",
+   "gpu_h": 1.8,
+   "verdict": "closed",
+   "headline": "GATE 2, arm A seed 42, six sets in one job, COMPLETED 0:0 1:46:03 homer-018. Health PASS: all rows judged on every set (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, longest answer 1938 chars with 2 of 1500 rows over 1200 chars = 0.13% at the 512-token cap (bar 5%). Paired vs control ft_P_s42 (same wrapper, env, node pool and the eight code md5s), arm A MINUS control: house documents -0.9 pt [-2.9,+1.0] p .391 (.6407 vs .6500, n 1500); photos +0.5 [-1.1,+2.2] p .60; held-out documents -3.0 [-7.4,+1.6] p .24 (n 365); held-out charts +3.2 [+0.6,+5.8] p .020 (n 500); text MRQA CML4096 -0.6 [-2.3,+1.1] p .57; HotpotQA TOPK=10 -2.5 [-4.3,-0.7] p .013. Gate-2 bar was documents >= +3 pt with the CI above 0: MISSED. Blocking known positive recovered on this seed's files: uncompressed - control = +17.4 pt [+15.1,+19.7] on the same 1500 document questions, bar +10"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_D_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "199748",
+   "state": "COMPLETED",
+   "gpu_h": 1.8,
+   "verdict": "closed",
+   "headline": "GATE 2, arm A seed 43, six sets in one job, COMPLETED 0:0 1:47:26 homer-018. Health PASS: all rows judged (1500/1500/365/500/1500/1500), judge_unparseable 0 on all six, 0 'exceeds' in the LOG, 1 of 1500 answers over 1200 chars = 0.07% at the 512-token cap (bar 5%). Paired vs control ft_P_s43, arm A MINUS control: house documents 0.0 pt [-1.9,+2.0] p 1.000 (.6460 vs .6460, 115 won / 115 lost, n 1500); photos +0.2 [-1.6,+1.9] p .88; held-out documents -0.3 [-4.7,+3.8] p 1.000; held-out charts +1.4 [-1.4,+4.2] p .43; text MRQA CML4096 -0.4 [-2.1,+1.2] p .69; HotpotQA TOPK=10 -2.4 [-4.2,-0.6] p .011. Gate-2 bar (documents >= +3 pt, CI above 0, BOTH seeds): MISSED at this seed too, so GATE 2 FAILS. PARTIAL is not available either: it needs held-out charts >= +3 pt with the CI above 0 at BOTH seeds and no guard broken; charts clear it at s42 (+3.2) but not s43 (+1.4), and HotpotQA, a text set, loses with its CI wholly below 0 at both seeds. Second cut (law's dedup requirement, expQ/firstshot/gate2_tools/cut_overlap.txt): removing the 5 house-document and 4 held-out-document questions whose page has a pixel match in the finetune pages moves every difference by at most 0.3 pt"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "200475",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "closed",
+   "headline": "smoke PASS (plumbing, decides nothing): 20 steps = 1,280 rows, COMPLETED 0:0 34:11 = 0.57 GPU-h; config check 7 differences 0 unexpected; loss .5418->.5233, grad norm finite, 0 NaN, no OOM at compressor_max_length 1024; 84-96 s/step"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "200476",
+   "state": "COMPLETED",
+   "gpu_h": 11.9,
+   "verdict": "best",
+   "headline": "T-full seed 42, the gate-3 baseline: healthy 1-epoch finetune (499/499 steps = 31,936 rows, COMPLETED 0:0 11:53:38 = 11.9 GPU-h, 0 NaN, config check 0 unexpected, last-10 loss .3673)"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "200477",
+   "state": "COMPLETED",
+   "gpu_h": 0.9,
+   "verdict": "best",
+   "headline": "gate-3 precondition PASSES at seed 42: T-full - arm A = +2.3 pt [+0.6,+3.9] p .014 on MRQA and +9.7 pt [+7.6,+11.7] p .000 on HotpotQA, n 1,500 paired each; known positive uncompressed - T-full +7.2 pt on MRQA (bar +5). Step 2 authorised."
+  },
+  {
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "200695",
+   "state": "COMPLETED",
+   "gpu_h": 0.5,
+   "verdict": "closed",
+   "headline": "20-step smoke of the FROZEN arm-T path PASS: COMPLETED 0:0 28:25 = 0.47 GPU-h homer-005, config check 7 diffs / 0 unexpected, 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 / Decoder 155,978,240, loss finite, no OOM"
+  },
+  {
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "200696",
+   "state": "COMPLETED",
+   "gpu_h": 9.4,
+   "verdict": "best",
+   "headline": "T-frozen seed 42 COMPLETE and HEALTHY, gate 3's own comparison arm: COMPLETED 0:0 9:23:26 = 9.4 GPU-h homer-005, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3652 beside the control finetune's .392 (health only), final held-out eval loss .5800 Rouge-L .7526. FREEZE PROVEN: log 'froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240 total, and compressor_state.pt + connector.pt md5-identical to the init expQ/firstshot/init_T_s42 (2 of 2 files bit-identical; T-full s42's connector md5 differs, so the check discriminates)"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "200697",
+   "state": "COMPLETED",
+   "gpu_h": 11.9,
+   "verdict": "best",
+   "headline": "T-full seed 43 COMPLETE and HEALTHY, gate 3's seed-43 baseline: COMPLETED 0:0 11:53:34 = 11.9 GPU-h homer-012 (T-full s42 measured 11:53:38 on homer-005 \u2014 4 s apart), 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 of 69 loss points, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected, last-10 training loss .3676 beside the control finetune's .400 at this seed (health only: different row stream, 499-step schedule), final held-out eval loss .5678 Rouge-L .7481"
+  },
+  {
+   "arm": "kind=ft_mm init=firstshot samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "201138",
+   "state": "COMPLETED",
+   "gpu_h": 9.5,
+   "verdict": "best",
+   "headline": "T-frozen seed 43 COMPLETE and HEALTHY, the campaign's last finetune: COMPLETED 0:0 9:27:29 = 9.5 GPU-h homer-020, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, 0 OOM, 0 traceback, config check 7 difference(s) / 0 unexpected, last-10 training loss .3682 beside the control finetune's .400 at this seed (health only), final held-out eval loss .5538 Rouge-L .7321. FREEZE PROVEN at seed 43 too: log 'freeze_compressor=True: froze 506 compressor + connector tensors', Compressor trainable parameters 0 of 155,978,240, and compressor/compressor_state.pt (md5 1843e73a) + connector.pt (f3bc774d) bit-identical to init_T_s43; T-full s43's connector differs (279d2fa7), so the check discriminates"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfrozen_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "201139",
+   "state": "COMPLETED",
+   "gpu_h": 0.9,
+   "verdict": "closed",
+   "headline": "GATE 3 FAILS AT SEED 42 \u2014 a frozen compressor does NOT serve text questions as well as a trained one. T-frozen s42 minus T-full s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7113 vs .7347 = -2.3 pt [-3.9, -0.8] McNemar p .004 (54 won / 89 lost); HotpotQA at 10 paragraphs .6293 vs .6753 = -4.6 pt [-6.3, -2.8] p .000 (61 / 130, the loss is all in the bridge questions -5.7 pt, comparison -0.3). Bar was >= -2 pt on BOTH sets with no 95% CI wholly below 0: missed on both, both CIs wholly below 0. Read itself healthy: COMPLETED 0:0 55:21 homer-011 = 0.9 GPU-h, 1,500/1,500 rows on both sets, judge_unparseable 0, 0 'exceeds' in the log"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "201140",
+   "state": "COMPLETED",
+   "gpu_h": 1.0,
+   "verdict": "best",
+   "headline": "Gate 3's precondition PASSES at seed 43 as well, on HotpotQA: T-full s43 minus arm A s43, paired, n 1,500: HotpotQA at 10 paragraphs .6760 vs .5853 = +9.1 pt [+6.9, +11.2] McNemar p .000 (202 / 65; bridge +12.1, comparison -2.6); MRQA .7253 vs .7153 = +1.0 pt [-0.7, +2.7] p .284 \u2014 above 0 but its CI is not, so HotpotQA alone carries the precondition at this seed (the law needs MRQA OR HotpotQA). Seed 42 had +2.3 MRQA / +9.7 HotpotQA. Read healthy: COMPLETED 0:0 57:20 homer-019 = 1.0 GPU-h, 1,500/1,500 both sets, judge_unparseable 0, 0 'exceeds'"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "201184",
+   "state": "COMPLETED",
+   "gpu_h": 0.9,
+   "verdict": "closed",
+   "headline": "GATE 3 FAILS AT SEED 43 TOO \u2014 the campaign's last cell. T-frozen s43 minus T-full s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7127 vs .7247 = -1.2 pt [-2.7, +0.3] McNemar p .148 (60 won / 78 lost) \u2014 this set is INSIDE the bar at this seed; HotpotQA at 10 paragraphs .6313 vs .6760 = -4.5 pt [-6.3, -2.6] p .000 (66 / 133) \u2014 outside the bar, CI wholly below 0. The law needs >= -2 pt on BOTH sets at BOTH seeds with no CI wholly below 0: HotpotQA misses at both seeds (s42 -4.6, s43 -4.5), so gate 3 is FAILED and now read at both seeds. The bridge/comparison split REPLICATES exactly: bridge (n 1,197) -5.7 pt [-7.9,-3.5] p .000 at both seeds, comparison (n 303) -0.3 (s42) / +0.3 [-2.3,+3.0] p 1.000 (s43). Read healthy: COMPLETED 0:0 51:50 homer-010 = 0.86 GPU-h, 1,500/1,500 rows judged on both sets, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 above 1,200 characters (cap share << 5%)"
+  },
+  {
+   "arm": "kind=check_module_move init=firstshot trained=ft_Tfrozen_s42",
+   "jobid": "201185",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "Module-move check PASSES at seed 42 (the law's extra health bar for the frozen arm, CAMPAIGN.md:55), CPU 0 GPU-h, COMPLETED 0:0: init_T_s42 vs ft_Tfrozen_s42/model \u2014 compressor lora_A / lora_B / token_adapter and connector linear + norm_gain all changed 0.0% of their entries and moved 0.0000 of their norm; the decoder moved, lora_A 83.3% of entries / 0.0078 of its norm and lora_B 83.2% / 0.0738. Only the decoder adapter trained, as designed"
+  },
+  {
+   "arm": "kind=check_module_move init=firstshot trained=ft_Tfrozen_s43",
+   "jobid": "201186",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "Module-move check PASSES at seed 43 too, CPU 0 GPU-h, COMPLETED 0:0: init_T_s43 vs ft_Tfrozen_s43/model \u2014 compressor and connector 0.0% of entries changed, 0.0000 of norm moved, in all five groups; decoder lora_A 83.3% / 0.0078 and lora_B 83.2% / 0.0739. With the md5 identity of compressor_state.pt + connector.pt at both seeds, the freeze is now proven three ways at both seeds"
+  }
+ ],
+ "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/201186",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/201185",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/201140",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/201138",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200697",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200696",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200477",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/200476",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199248",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/199247",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198531",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/198524",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/196755"
+ ],
+ "ledger_entries": 109
+}

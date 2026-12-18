@@ -1,0 +1,46 @@
+== verifier 2026-12-18_1409  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+== session e058a3e2-8819-4817-b42b-b4f43477a76d  model claude-opus-5  tools 29
+I'll start by reading the verifier input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign firstshot (+221 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+  ↳ File content (27473 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+  ↳ 223	| 196714 / 196715 | ctl re-reads, three house sets, both seeds | `closed` | identity PASS, 9,000 / 9,000 answers | (+119 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+  ↳ 343	200695     T_smoke 196755   ended     closed     -        ft_mm    -        -        -        -        -        -        -        -        -        -              -        -        -        -      (+59 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/VERIFY_INPUT.md
+  ↳ 403	{"ts": "2026-12-12 00:52", "jobid": "196715", "verdict": "closed", "note": "control ft_P_s43 re-read with TODAY's code on the three house sets, COMPLETED 0:0 1:05:31 homer-010: documents .6460, ph (+47 lines)
+Now let me check the backing files that the claims cite.
+→ Glob: {"pattern": "expQ/firstshot/gate*_tools/*"}
+→ Glob: {"pattern": "campaign_firstshot/*.md"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate3_tools/gate3_frozen_minus_full.txt
+  ↳ 1	# GATE 3 — frozen vs trained compressor on text, paired per question (judge: Qwen3-8B rubric, cap 512) (+47 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate2_tools/cut_overlap.txt
+  ↳ 1	house documents s42                all questions          n= 1500  ctl=0.6500 armA=0.6407  armA-ctl=-0.0093 [-0.0293, +0.0100]  p=0.391 (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate2_tools/recall_vs_answer.txt
+  ↳ 1	360 gold pages of the gate-1 bar set: page word recall UP for 202, DOWN for 121, unchanged for 37; mean change +5.2 pt (+15 lines)
+→ Grep: {"pattern": "8\\.6|self-pair|selfpair", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate1_tools", "output_mode": "content", "head_limit": 30}
+  ↳ No matches found
+→ Grep: {"pattern": "0\\.8067|\\.8067|8067", "path": "/beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 142:| A | 42 | text `text_mrqa_ood_1500` (guard) | 1,500 | .7120 | .7180 | −0.6 pt [−2.3, +1.1], p .569 | 0.4 pt | .8067 *(provisional)* | 9.5 — bar not met | 53.3 slots | 0 / 1,500 | 0 unparseable |  (+1 lines)
+→ Grep: {"pattern": "8\\.6 pt|\\+8\\.6|self-pair|paired with itself", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_firstshot", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ campaign_firstshot/known_issues.md:83:[Omitted long matching line] (+21 lines)
+→ Grep: {"pattern": "known positive|known-positive", "path": "/beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 32:both known-positive controls in place (below, "the headline"). **Part 2 (arm T, a FROZEN compressor) is (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/gate1_tools/armD_health.txt
+  ↳ 1	== D  196755: 278 logged loss points; last-10 mean 0.8559; min 0.7127 max 1.8990; NaN 0 (+16 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_results.md
+  ↳ 215	## Gate 3 / arm T — READ AT BOTH SEEDS: **a frozen compressor costs text accuracy. GATE 3 FAILS.** (2026-12-18) (+59 lines)
+→ Grep: {"pattern": "trainable|froze 506", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot", "glob": "*200696*", "output_mode": "content", "-i": true, "head_limit": 15}
+  ↳ expQ/firstshot/ft_T_200696.out:113:Decoder trainable parameters: 155978240 (+16 lines)
+I have checked every claim against the grid, the recorded verdicts, and the cited files.
+→ StructuredOutput: {"claims": [{"claim": "GATE 3 FAILS at both seeds — freezing the compressor costs text accuracy, even a compressor that had already been finetuned on question answering. HotpotQA −4.6 pt [−6.3, −2.8] p .000 (s42, job 201139) and −4.5 pt [−6…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.0178 turns=19 is_error=False denials=0
+== declared: {"claims": [{"claim": "GATE 3 FAILS at both seeds — freezing the compressor costs t…", "status": "supported", "reason": "Every figure is in the verdicts of 201139 / 201184 (both `cl…"}, {"claim": "Where the cost sits, replicated at both seeds: HotpotQA brid…", "status": "supported", "reason": "gate3_frozen_minus_full.txt lines 24, 25, 46, 47: bridge n 1…"}, {"claim": "Freezing is 21 % cheaper to train and that is all it buys: 9…", "status": "provisional", "reason": "The timings are exact in the verdicts (200696 9:23:26 = 9.4 …"}, {"claim": "Gap to the uncompressed decoder (owner's \"good enough\" bar =…", "status": "provisional", "reason": "The arithmetic reproduces (.8120 HotpotQA ceiling from the c…"}, "… +12 more"], "summary": "Of the 16 claims in STATE.md, 10 are supported — gate 3's fa…"}
+== final:
+{"claims":[{"claim":"GATE 3 FAILS at both seeds — freezing the compressor costs text accuracy, even a compressor that had already been finetuned on question answering. HotpotQA −4.6 pt [−6.3, −2.8] p .000 (s42, job 201139) and −4.5 pt [−6.3, −2.6] p .000 (s43, job 201184); MRQA −2.3 pt [−3.9, −0.8] p .004 (s42) and −1.2 pt [−2.7, +0.3] p .148 (s43), n 1,500 paired per set per seed.","status":"supported","reason":"Every figure is in the verdicts of 201139 / 201184 (both `closed`) and in the saved paired file expQ/firstshot/gate3_tools/gate3_frozen_minus_full.txt lines 10, 23, 32, 45 (MRQA .711/.735, .713/.725; HotpotQA .629/.675, .631/.676; n A 1500, B 1500, paired 1500 on each block). The law's bar (≥ −2 pt on MRQA AND HotpotQA at BOTH seeds, no CI wholly below 0) is the one applied, the precondition it depends on is met (200477, 201140), and the two arms' only differences — hybrid init from arm A's compressor/connector plus `freeze_compressor=true` — are the ones the Arms table lists, which the claim's own wording names."},{"claim":"Where the cost sits, replicated at both seeds: HotpotQA bridge questions −5.7 pt at both seeds (n 1,197, p .000); comparison questions −0.3 / +0.3 pt (n 303, p 1.000). A frozen compressor still writes slots a decoder can answer single-passage questions from; what it stops supplying is whatever lets the decoder join two passages.","status":"supported","reason":"gate3_frozen_minus_full.txt lines 24, 25, 46, 47: bridge n 1,197 −0.057 [−0.078, −0.035] p .000 (s42) and −0.057 [−0.079, −0.035] p .000 (s43); comparison n 303 −0.003 p 1.000 (s42) and +0.003 [−0.023, +0.030] p 1.000 (s43). These are paired_judge's native per-source rows, not a wake-invented metric, and the split replicates at both seeds with CI and McNemar — fixing the previous VERIFY's one actionable finding. The closing sentence is an interpretation of the split, not a separate measurement, and the comparison subgroup's ±2.6 pt interval cannot exclude a small cost there."},{"claim":"Freezing is 21 % cheaper to train and that is all it buys: 9 h 23 m (s42) / 9 h 27 m (s43) against 11 h 54 m for the identical 31,936 rows (jobs 200696 / 201138 vs 200476 / 200697).","status":"provisional","reason":"The timings are exact in the verdicts (200696 9:23:26 = 9.4 GPU-h; 201138 9:27:29 = 9.5; 200476 11:53:38 and 200697 11:53:34 = 11.9 each; 9.4/11.9 = 21 % less), and all four ran 499/499 steps = 31,936 rows. But \"that is all it buys\" rests on two text sets only: the T arms were read on MRQA and HotpotQA (201139 / 201140 / 201184 / 200477) and never on documents or photos, which the law itself says should be \"reported beside it\" — so no benefit outside text was measured, only unobserved."},{"claim":"Gap to the uncompressed decoder (owner's \"good enough\" bar = within 2 pt): T-frozen 9.5 / 9.4 pt below on MRQA and 18.3 / 18.1 pt below on HotpotQA, against T-full's 7.2 / 8.2 and 13.7 / 13.6 — freezing widens the gap on both sets at both seeds.","status":"provisional
+== rc=0

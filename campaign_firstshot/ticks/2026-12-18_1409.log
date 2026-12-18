@@ -1,0 +1,131 @@
+== campaign firstshot wake 2026-12-18_1409  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797570541 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=34.3 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=2078 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:201184_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:201184 (ended)   (NEXT was: wake-when job:201184 max 2h)
+== session a6bc57a8-f45a-4450-99a8-c63b8de115b5  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-18_1409   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+108 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,140p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n '^#\{1,3\} ' CAMPAIGN.md && wc -l CAMPAIGN.md
+  ↳ 1:# CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+14 lines)
+→ Bash: sed -n '17,105p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+87 lines)
+→ Bash: sed -n '106,172p' CAMPAIGN.md
+  ↳ ## Pre-authorised actions (the agent may do these without asking) and their loop guards (+66 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+248 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon logs 201184 15 2>&1 | tail -30; echo "=== runs ==="; expmon runs --exp firstshot 2>&1 | tail -8
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_201184.out (last 15) <== (+18 lines)
+→ Bash: sacct -j 201184 --format=JobID,State,ExitCode,Elapsed,NodeList%20,AllocTRES%40 -P 2>&1 | head -5; echo "=== exceeds/err ==="; LOG=expQ/longdoc/eval_seq_201184.out; grep -ci 'exceeds' $LOG; grep -ci 'traceback\|error' $LOG; echo "=== summari…
+  ↳ JobID|State|ExitCode|Elapsed|NodeList|AllocTRES (+21 lines)
+→ Bash: ls expQ/firstshot/ && echo "---gate3 tools---" && ls expQ/firstshot/gate3_tools/ 2>/dev/null | head -30
+  ↳ build_init_fs_200373.out (+103 lines)
+→ Bash: ls expQ/firstshot/gate2_tools/ && ls expQ/firstshot/ft_Tfrozen_s43/eval/ expQ/firstshot/ft_Tfull_s43/eval/
+  ↳ cut_overlap.py (+10 lines)
+→ Bash: for S in "px1003520_cml4096_mnt512_text_mrqa_ood_1500" "k10_px1003520_cml4096_mnt512_text_hotpotqa_1500"; do echo "##### $S"; python3 scripts/paired_judge.py expQ/firstshot/ft_Tfrozen_s43/eval/mm_docqa_pisco_${S}.json expQ/firstshot/ft_Tful…
+  ↳ ##### px1003520_cml4096_mnt512_text_mrqa_ood_1500 (+19 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/ft_Tfrozen_s43/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json')) ⏎ print(type(d), list(d.keys())[:20] if isinstance(d,dict) else len(d)) ⏎ r = d['results'] …
+  ↳ Exit code 1 (+5 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for f,lab in [('expQ/firstshot/ft_Tfrozen_s43/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json','MRQA'),('expQ/firstshot/ft_Tfrozen_s43/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_h…
+  ↳ MRQA n 1500 keys ['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'prediction', 'query', 'query_id', 'source'] (+3 lines)
+→ Bash: expmon verdict 201184 closed "GATE 3 FAILS AT SEED 43 TOO — the campaign's last cell. T-frozen s43 minus T-full s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7127 vs .7247 = -1.2 pt [-2.7, +0.3] McNemar p .14…
+  ↳ verdict recorded: 201184 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 201184 judge_mrqa_Tfrozen_s43=0.7127 judge_hotpot_k10_Tfrozen_s43=0.6313 gate3_s43_mrqa_diff_pt=-1.2 gate3_s43_hotpot_diff_pt=-4.5 n=1500 2>&1 | tail -3
+  ↳ probe recorded: 201184 (judge_mrqa_Tfrozen_s43=0.7127 judge_hotpot_k10_Tfrozen_s43=0.6313 gate3_s43_mrqa_diff_pt=-1.2 gate3_s43_hotpot_diff_pt=-4.5 n=1500)   (-> /beegfs/scratch/user/hdejean/pisco/.ex
+→ Bash: mkdir -p expQ/firstshot/gate3_tools && {  ⏎ echo "# GATE 3 — frozen vs trained compressor on text, paired per question (judge: Qwen3-8B rubric, cap 512)" ⏎ echo "# A = T-frozen, B = T-full, same seed, same eval code md5s. Generated $(date -…
+  ↳ ===== seed 42 — px1003520_cml4096_mnt512_text_mrqa_ood_1500 (+13 lines)
+→ Bash: wc -l docs/firstshot_results.md && grep -n '^#\{1,4\} \|^|' docs/firstshot_results.md | head -60
+  ↳ 335 docs/firstshot_results.md (+60 lines)
+→ Bash: sed -n '1,36p' docs/firstshot_results.md
+  ↳ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+34 lines)
+→ Bash: sed -n '190,335p' docs/firstshot_results.md
+  ↳ and is not claimed as a result. (+145 lines)
+→ Bash: python3 - <<'EOF' ⏎ import re,io ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ def rep(old,new): ⏎     global s ⏎     assert s.count(old)==1, (s.count(old), old[:70]) ⏎     s=s.replace(old,new) ⏎  ⏎ # 1. heading ⏎ rep("## Gate 3 / ar…
+  ↳ ok
+→ Bash: python3 - <<'EOF' ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ old = """**Status 2026-12-18 13:30 — BOTH PARTS OF THE OWNER'S QUESTION ARE ANSWERED, and both answers are no.**""" ⏎ assert s.count(old)==1 ⏎ s = s.replace(old, """**St…
+  ↳ ok (+20 lines)
+→ Bash: expmon handoff tell "GATE 3 is now READ AT BOTH SEEDS and FAILS: freezing a compressor that HAD already been finetuned on question answering still costs text accuracy. T-frozen minus T-full, paired per question, Qwen3-8B rubric judge, cap 5…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 878): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "GATE 3 read at BOTH seeds and FAILS: a compressor frozen AFTER question-answering finetuning still costs text accuracy - HotpotQA -4.6 / -4.5 pt (n 1,500 each, p .000), MRQA -2.3 / -1.2 pt; all of it in bridge questions…
+  ↳ news n717bdd posted by pisco:firstshot: GATE 3 read at BOTH seeds and FAILS: a compressor frozen AFTER question-answering finetuning still costs text accuracy - HotpotQA -4.6 / -4.5 pt (n 1,500 each,  (+1 lines)
+→ Bash: expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (73 rows: 0 results + 73 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Bash: expmon campaign report 2>&1 | tail -30
+  ↳ - Module-move check PASSES at seed 43 too, CPU 0 GPU-h, COMPLETED 0:0: init_T_s43 vs ft_Tfrozen_s43/model — compressor and connector 0.0% of entries changed, 0.0000 of norm moved, in all five groups;  (+29 lines)
+→ Bash: expmon campaign retro 2>&1 | tail -20
+  ↳ Command did not complete within its 120s timeout and was moved to the background (ID: bdtkyrpsg). Output is being written to: /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/a6bc57a8-f45a-44
+→ Bash: cat > /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STATE.md <<'MDEOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 16 — 2026-12-18 14:09, woken because **job 201184 left the queue…
+  ↳ written (+1 lines)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/a6bc57a8-f45a-4450-99a8-c63b8de115b5/tasks/bdtkyrpsg.output 2>/dev/null | tail -20; echo "=== files ==="; ls -la /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/ | grep -i …
+  ↳ === files === (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && grep -n '^#\{1,3\} ' RETRO.md | head -40; echo "=== tail ==="; tail -25 RETRO.md
+  ↳ 1:# Campaign retro — firstshot (2026-12-18) (+35 lines)
+→ Bash: sed -n '86,125p' RETRO.md
+  ↳ - /beegfs/scratch/user/hdejean/pisco/expQ/198524 (+39 lines)
+→ Bash: head -98 RETRO.md > /tmp/retro_head.md && cat /tmp/retro_head.md | tail -3 && wc -l /tmp/retro_head.md && sed -n '6,32p' RETRO.md
+  ↳ **Lessons, each with the line of the record it rests on** (+29 lines)
+→ Bash: cat /tmp/retro_head.md > RETRO.md && cat >> RETRO.md <<'MDEOF' ⏎ ## Lessons — what to tell the next campaign ⏎  ⏎ **1. Page word recall and judge accuracy come apart. Never spend a round on the first and expect the second.** ⏎ This campaign…
+  ↳ 166 RETRO.md (+1 lines)
+→ Bash: cat /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/a6bc57a8-f45a-4450-99a8-c63b8de115b5/tasks/bdtkyrpsg.output 2>/dev/null | tail -8; echo "---"; pgrep -af 'campaign retro' | head -5; echo "--- mtime"; ls -la /beegfs/scratch/user…
+  ↳ Exit code 2 (+9 lines)
+→ Bash: cp /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/RETRO.md /tmp/retro_with_lessons.md && sed -n '/^## Lessons/,$p' /tmp/retro_with_lessons.md > /tmp/retro_lessons_only.md && wc -l /tmp/retro_with_lessons.md /tmp/retro_lessons_only.md
+  ↳ 166 /tmp/retro_with_lessons.md (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "alert raised" 2>&1 | head -20; echo "=== retro slow ==="; expmon gripe --open --search "campaign retro" 2>&1 | head -20
+  ↳ == 5 open report(s) matching 'alert raised', every machine, newest first == (+29 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && ls -la RETRO.md SYNC.md 2>&1; grep -c 'TODO(owner)' RETRO.md; grep -n '^## Lessons' RETRO.md; tail -5 /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/a6bc57a8-f45a-4450-9…
+  ↳ -rw-r--r-- 1 hdejean hdejean 22396 Dec 18 14:19 RETRO.md (+7 lines)
+→ Bash: sed -n '90,112p' RETRO.md
+  ↳ ## Review (campreview.py: fixed checks by code, lessons by one read-only model run) (+21 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --same 62c21c9a "ncp/pisco firstshot close-out 2026-12-18: still live in campaign report AND RETRO.md 'What went wrong' — the line reads literally 'Alert raised: no campaign job ran for …
+  ↳ logged as a +1 of 62c21c9a (entry edd12131) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && tail -c 1200 known_issues.md && echo "=== lines: $(wc -l < known_issues.md)"
+  ↳ er as a diff against the frozen original it copies (`diff -u scripts/firstshot/ft_fs.sbatch scripts/firstshot/ft_T.sbatch` = only the declared factors) | (+3 lines)
+→ Bash: cat >> known_issues.md <<'MDEOF' ⏎ | `expmon campaign retro` prints nothing for over two minutes and the wake harness moves it to the background; it then REWRITES RETRO.md at the end (close-out wake 16, 2026-12-18) | by design: retro runs a…
+  ↳ 100 known_issues.md
+→ Bash: python3 - <<'EOF' ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ anchor = """**One variable per round (owner 2026-10-30):** no second change enters a running arm; park it for the next round.""" ⏎ assert s.count(anchor)==1 ⏎ add = """**→ the arm-T h…
+  ↳ ok (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --did "wake 16, the last: gate 3 read at seed 43, campaign closed" --saw "T-frozen s43 - T-full s43, n 1,500 paired each: MRQA -1.2 pt [-2.7,+0.3] p .148 (inside the bar), HotpotQA -4.5 p…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon gripe -c retro "RETRO firstshot: WENT OK: both halves of the owner's question were answered inside budget (116 of 140 GPU-h, 32 cells, 16 wakes) with every known-positive control recovered, and the round's real product is a finding t…
+  ↳ logged (retro) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && printf 'done\n' > NEXT && cat NEXT
+  ↳ done
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign standby "stop rule met (CAMPAIGN.md:96): gate 2 read at both seeds (FAIL, documents -0.9 / 0.0 pt) and gate 3 read at both seeds (FAIL, HotpotQA -4.6 / -4.5 pt). Every arm has a verdi…
+  ↳ standby: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/STAND-DOWN written. The crontab is UNTOUCHED (still 1 line(s)); every tick (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && python3 - <<'EOF' ⏎ p='STATE.md'; s=open(p).read() ⏎ old="""Cells: **32 of CAMP_MAX_CELLS 35**""" ⏎ assert s.count(old)==1 ⏎ s=s.replace(old,"""Cells: **31 of CAMP_MAX_CELLS 35** (…
+  ↳ ok (+1 lines)
+→ Bash: python3 - <<'EOF' ⏎ p='STATE.md'; s=open(p).read() ⏎ old="""`expmon campaign standby` was the last act of this wake, so every ⏎ later tick is a no-op.""" ⏎ assert s.count(old)==1 ⏎ s=s.replace(old,"""`expmon campaign standby` ran at the clo…
+  ↳ ok (+5 lines)
+→ Bash: sed -i 's/STAND-DOWN written 2026-12-18 14:2x/STAND-DOWN written 2026-12-18 14:21/' STATE.md && grep -n 'STAND-DOWN written' STATE.md
+  ↳ 121:(STAND-DOWN written 2026-12-18 14:21; the crontab is untouched, as hard rule 3 requires), so every later (+1 lines)
+**Campaign firstshot is finished and closed.** The last cell was read; both halves of the owner's question are answered, and both answers are "no".
+
+## What this wake did
+- **Read gate 3 at seed 43** (job 201184, healthy: exit 0, 51 min, 1,500/1,500 judged on both sets, 0 parse failures): frozen compressor minus trained compressor, paired per question — **MRQA −1.2 pt [−2.7, +0.3], p .148** (inside the ≥ −2 pt bar) and **HotpotQA −4.5 pt [−6.3, −2.6], p .000** (outside it). With seed 42 (−2.3 / −4.6 pt), **gate 3 FAILS at both seeds**.
+- **Fixed the verifier's one open item**: the bridge-vs-comparison split now has intervals, McNemar tests and a saved paired file at `expQ/firstshot/gate3_tools/gate3_frozen_minus_full.txt` — and it replicates exactly (bridge n 1,197: −5.7 pt at *both* seeds; comparison n 303: −0.3 / +0.3, p 1.000).
+- Finished the deliverable `docs/firstshot_results.md`, posted the result to the sibling campaigns (news `n717bdd`), marked the law's third wrong prediction, added two `known_issues.md` rows, wrote RETRO.md "Lessons", journalled the retro, and **closed the campaign** with `expmon campaign standby`. NEXT: `done`. No submissions, no GPU-hours spent by the wake.
+
+## The two findings worth keeping
+| finding | numbers (judge accuracy, paired, n 1,500 per set per seed) |
+|---|---|
+| **Better page rebuilding ≠ better answers** (gate 2 FAIL) | new stage-2 data rebuilt **+5.2 pt** more of the same 360 gold pages but answered **−0.9 / 0.0 pt** more questions; all three known-positive controls recovered |
+| **Freezing the compressor costs exactly the multi-hop joining** (gate 3 FAIL) | HotpotQA **−4.6 / −4.5 pt**, MRQA −2.3 / −1.2; the loss is bridge questions **−5.7 pt** at both seeds, comparison **−0.3 / +0.3**. Freezing trains 21 % faster (9 h 25 m vs 11 h 54 m) — that is all it buys |
+
+Final spend **≈ 116 of the owner's 140 GPU-hours**, 31 of 35 cells.
+
+**Your action:** nothing needed. Run `expmon campaign disarm` whenever convenient to stop the cron (the wake may not touch it), and paste `campaign_firstshot/SYNC.md` into `~/.claude/SYNC.md` if you want the cross-cluster note. One thing still open and not blocking: hand-off `fec1e9` — this loop lost 18 of 24 hours to the shared login's usage limit, which only a chat can move.
+→ StructuredOutput: {"next": "done", "summary": "Campaign firstshot CLOSED. Last cell (201184) read: gate 3 at seed 43 — T-frozen minus T-full, n 1,500 paired per set: MRQA -1.2 pt [-2.7,+0.3] p .148 (inside the >= -2 pt bar), HotpotQA -4.5 pt [-6.3,-2.6] p .0…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.4585 turns=52 is_error=False denials=0
+== declared: {"next": "done", "summary": "Campaign firstshot CLOSED. Last cell (201184) read: gate 3 at seed 43 — T-frozen minus T-full, n 1,500 paired per set: MRQA -1.2 pt [-2.7,+0.3] p .148 (inside the >= -2 pt bar), HotpotQA -4.5 pt [-6.3,-2.6] p .000 (outside, CI wholly below 0). With seed 42 (-2.3 / -4.6) GATE 3 FAILS at both seeds; read healthy (COMPLETED 0:0, 51:50, 1,500/1,500 judged both sets, 0 unparseable, 0 exceeds). Fixed th…", "launched": [], "verdicts": [{"jobid": "201184", "verdict": "closed", "note": "Gate 3 at seed 43: MRQA .7127 vs .7247 = -1.2 pt [-2.7,+0.3] p .148 (inside bar); HotpotQA .6313 vs .6760 = -4.5 pt [-6.3,-2.6] p .000 (outside). Gate 3 FAILS at both seeds. Read healthy, 0.86 GPU-h."}], "gripes": ["+1 of 62c21c9a (defect): campaign report / RETRO.md 'What went wrong' alert line loses its digits — printed literally 'no campaign job ran for .h (cap h) ... of i|2026-12-14'", "+1 of 0b480537 (gap): expmon campaign retro printed nothing for >120 s (its read-only model reviewer) and rewrites RETRO.md at the end, racing a wake that writes the Lessons section", "retro journal line logged (expmon gripe -c retro) for campaign firstshot"]}
+== final:
+{"next":"done","summary":"Campaign firstshot CLOSED. Last cell (201184) read: gate 3 at seed 43 — T-frozen minus T-full, n 1,500 paired per set: MRQA -1.2 pt [-2.7,+0.3] p .148 (inside the >= -2 pt bar), HotpotQA -4.5 pt [-6.3,-2.6] p .000 (outside, CI wholly below 0). With seed 42 (-2.3 / -4.6) GATE 3 FAILS at both seeds; read healthy (COMPLETED 0:0, 51:50, 1,500/1,500 judged both sets, 0 unparseable, 0 exceeds). Fixed the verifier's one open item by saving the paired tables for both seeds and both sets to expQ/firstshot/gate3_tools/gate3_frozen_minus_full.txt: the bridge/comparison split replicates (bridge n 1,197 -5.7 pt at both seeds p .000; comparison n 303 -0.3 / +0.3 p 1.000). Both halves of the owner's question are now answered no (gate 2 also failed at both seeds: documents -0.9 / 0.0 pt). Finished docs/firstshot_results.md, refreshed the display page, posted news n717bdd to the sibling campaigns, marked the law's third wrong prediction in CAMPAIGN.md, added 2 known_issues rows, wrote RETRO.md Lessons, journalled the retro gripe, and ran expmon campaign standby. 0 submissions, 0 GPU-h spent this wake; campaign total approx 116 of the owner's 140 GPU-h, 31 of 35 cells. Nothing needs the owner; disarm and the SYNC.md paste are his when convenient.","launched":[],"verdicts":[{"jobid":"201184","verdict":"closed","note":"Gate 3 at seed 43: MRQA .7127 vs .7247 = -1.2 pt [-2.7,+0.3] p .148 (inside bar); HotpotQA .6313 vs .6760 = -4.5 pt [-6.3,-2.6] p .000 (outside). Gate 3 FAILS at both seeds. Read healthy, 0.86 GPU-h."}],"gripes":["+1 of 62c21c9a (defect): campaign report / RETRO.md 'What went wrong' alert line loses its digits — printed literally 'no campaign job ran for .h (cap h) ... of i|2026-12-14'","+1 of 0b480537 (gap): expmon campaign retro printed nothing for >120 s (its read-only model reviewer) and rewrites RETRO.md at the end, racing a wake that writes the Lessons section","retro journal line logged (expmon gripe -c retro) for campaign firstshot"]}
+== rc=0 secs=756
+== verify: 10/16
+== codereview: none

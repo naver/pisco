@@ -19,7 +19,9 @@ Compression rate throughout: **8 tokens per slot, 107.7 slots per document page*
 photos 52.9, text 53.3. The owner's "good enough" bar (2026-12-14), reporting only: compressed question
 answering counts as *there* only within **2 pt** of the uncompressed decoder on the same questions.
 
-**Status 2026-12-18 13:30 — BOTH PARTS OF THE OWNER'S QUESTION ARE ANSWERED, and both answers are no.**
+**Status 2026-12-18 14:30 — CAMPAIGN COMPLETE AND CLOSED. BOTH PARTS OF THE OWNER'S QUESTION ARE
+ANSWERED, and both answers are no.** Every gate is read at both seeds; no cell is left to run; ≈ 116 of the
+140 authorised GPU-hours were spent.
 Gate 0 passed in full. The new stage 2 (**arm D**) finished healthy. **Gate 1 passed its bar**: the new
 slots rebuild the pages the document evaluation uses **+5.2 pt** more completely. **Gate 2, the gate that
 decides part 1, FAILS**: the two finetunes started from that stage 2 answer document questions **−0.9 pt**
@@ -28,11 +30,12 @@ above 0 at both seeds**. Photos and the main text set are unchanged, so nothing 
 about 2.4 pt at both seeds. **The finding worth keeping is why**: rebuilding a page better and answering a
 question about it better are not the same thing, and this round separates them for the first time with
 both known-positive controls in place (below, "the headline"). **Part 2 (arm T, a FROZEN compressor) is
-read at seed 42 and FAILS too**: with the compressor frozen, text answers lose **2.3 pt** on MRQA and
-**4.6 pt** on multi-hop HotpotQA against the identical finetune that let the compressor keep learning
-(n 1,500 paired each, both intervals wholly below 0, bar ≥ −2 pt). Freezing does train 21 % faster; that
-is what the 2-to-5 pt buys. The seed-43 read is running and completes the record — by the gate's own
-wording a pass needed both seeds, so it cannot change the verdict.
+read at BOTH seeds and FAILS too**: with the compressor frozen, multi-hop HotpotQA answers lose **4.6 pt**
+(seed 42) and **4.5 pt** (seed 43) against the identical finetune that let the compressor keep learning,
+both intervals wholly below 0 against a bar of ≥ −2 pt; single-passage MRQA loses **2.3 pt** at seed 42 and
+**1.2 pt** at seed 43 (n 1,500 paired per set per seed). What freezing costs is concentrated, at both
+seeds, in the questions that need two passages joined (**−5.7 pt**) and is absent in those that do not
+(**−0.3 / +0.3 pt**). Freezing does train 21 % faster; that is what those points buy.
 
 ## Arm D — the new stage 2, as it ran
 
@@ -205,11 +208,11 @@ set at or near the bar (photos and text ceilings are *provisional*: those two no
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
 Arm T narrows two of those gaps and freezing widens them again (same 1,500 questions, same judge):
-MRQA **7.2 pt** for T-full seed 42, **8.2 pt** at seed 43, **9.5 pt** for the frozen twin at seed 42;
-HotpotQA **13.7 / 13.6 pt** for T-full, **18.3 pt** frozen. Nothing in this campaign reaches the 2-pt bar
-except photos.
+MRQA **7.2 / 8.2 pt** for T-full (seeds 42 / 43) against **9.5 / 9.4 pt** for the frozen twin; HotpotQA
+**13.7 / 13.6 pt** for T-full against **18.3 / 18.1 pt** frozen. Nothing in this campaign reaches the 2-pt
+bar except photos.
 
-## Gate 3 / arm T — READ at seed 42: **a frozen compressor costs text accuracy. GATE 3 FAILS.** (2026-12-18)
+## Gate 3 / arm T — READ AT BOTH SEEDS: **a frozen compressor costs text accuracy. GATE 3 FAILS.** (2026-12-18)
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
 task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
@@ -241,25 +244,33 @@ bought the +9 pt on HotpotQA. Reported, not claimed apart.
 ### The gate-3 answer: freezing costs text accuracy
 
 **Bar (set before the cells ran): T-frozen − T-full ≥ −2 pt on MRQA *and* on HotpotQA, with no interval
-wholly below 0, at both seeds.** Seed 42 misses on both sets, with both intervals wholly below 0.
+wholly below 0, at both seeds.** Seed 42 misses on both sets, with both intervals wholly below 0. Seed 43
+misses on HotpotQA by the same margin (−4.5 pt, interval wholly below 0) and lands inside the bar on MRQA
+(−1.2 pt, interval straddling 0). A pass needed **both sets at both seeds**: HotpotQA fails at both.
+The paired tables behind every row: `expQ/firstshot/gate3_tools/gate3_frozen_minus_full.txt`.
 
 | comparison | seed | question set | n pairs | T-frozen judge accuracy ↑ (%) | T-full judge accuracy ↑ (%) | difference (pt, 95% CI, McNemar p) | bar | verdict |
 |---|---|---|---|---|---|---|---|---|
 | frozen vs trained compressor | 42 | MRQA out-of-domain, 4 passages | 1,500 | 71.1 | 73.5 | **−2.3** [−3.9, −0.8] p .004 (54 win / 89 lose) | ≥ −2 pt, interval not wholly below 0 | **MISS** |
 | frozen vs trained compressor | 42 | HotpotQA, 10 paragraphs | 1,500 | 62.9 | 67.5 | **−4.6** [−6.3, −2.8] p .000 (61 win / 130 lose) | ≥ −2 pt, interval not wholly below 0 | **MISS** |
-| frozen vs trained compressor | 43 | both sets | 1,500 each | being scored (job 201184) | 72.5 / 67.6 | — | — | reported next wake |
+| frozen vs trained compressor | 43 | MRQA out-of-domain, 4 passages | 1,500 | 71.3 | 72.5 | −1.2 [−2.7, +0.3] p .148 (60 win / 78 lose) | ≥ −2 pt, interval not wholly below 0 | **inside the bar at this seed** |
+| frozen vs trained compressor | 43 | HotpotQA, 10 paragraphs | 1,500 | 63.1 | 67.6 | **−4.5** [−6.3, −2.6] p .000 (66 win / 133 lose) | ≥ −2 pt, interval not wholly below 0 | **MISS** |
 
 **What it means in plain words.** The compressor that produced the slots was already finetuned on question
 answering before arm T started — the untested case the earlier freeze campaign could not reach. Even so,
-letting it keep learning during this finetune is worth about **2 pt on single-passage text questions and
-about 5 pt on multi-hop questions**. Freezing is not free here. The loss is concentrated where the task is
-hardest: on HotpotQA it is **−5.7 pt** on the 1,197 "bridge" questions (two paragraphs must be joined) and
-**−0.3 pt** on the 303 "comparison" questions. By the gate's own wording a pass needs **both** seeds, so
-seed 42 settles the fail; the seed-43 read is running and completes the record either way.
+letting it keep learning during this finetune is worth about **1 to 2 pt on single-passage text questions
+and about 4.5 pt on multi-hop questions**. Freezing is not free here. The loss is concentrated where the
+task is hardest, and **that split replicates at both seeds almost exactly**: on HotpotQA the frozen twin
+loses **−5.7 pt** [−7.9, −3.5] p .000 on the 1,197 "bridge" questions (two paragraphs must be joined) at
+*both* seeds, against **−0.3 pt** (seed 42) and **+0.3 pt** [−2.3, +3.0] p 1.000 (seed 43) on the 303
+"comparison" questions, which need no joining. Single-passage MRQA is the mild case: −2.3 pt at seed 42,
+−1.2 pt at seed 43. **Reading it as one sentence: a frozen compressor still writes slots a decoder can
+answer single-passage questions from; what it stops supplying is whatever lets the decoder join two
+passages.**
 
-**Gap to the uncompressed decoder** (the owner's "good enough" bar is within 2 pt): T-frozen seed 42 sits
-**9.5 pt** below on MRQA and **18.3 pt** below on HotpotQA, against T-full's 7.2 and 13.7 — freezing widens
-the gap on both.
+**Gap to the uncompressed decoder** (the owner's "good enough" bar is within 2 pt): T-frozen sits
+**9.5 pt** (seed 42) / **9.4 pt** (seed 43) below on MRQA and **18.3 / 18.1 pt** below on HotpotQA, against
+T-full's 7.2 / 8.2 and 13.7 / 13.6 — freezing widens the gap on both sets at both seeds.
 
 ### The frozen runs themselves are clean
 
@@ -287,10 +298,10 @@ moved**, while the decoder's LoRA-A changed 83.3 % of its entries (0.0078 of its
 rows, because no gradient flows back through the compressor. Operational note, not a gate — and the 2-to-5
 pt it costs on text is what that saving buys.
 
-**Health of the reads.** Jobs 200477 / 201139 / 201140: COMPLETED exit 0, 54–57 min each, **1,500 / 1,500
-rows judged on both sets**, judge parse failures **0**, zero "exceeds" lines in the log, at most 1 of 1,500
-answers over 1,200 characters (≤ 0.07 % against a 5 % bar). Every read used the same launch line and the
-same eval-code checksums, so the files pair question by question.
+**Health of the reads.** Jobs 200477 / 201139 / 201140 / 201184: COMPLETED exit 0, 52–57 min each,
+**1,500 / 1,500 rows judged on both sets**, judge parse failures **0**, zero "exceeds" lines in the log, at
+most 1 of 1,500 answers over 1,200 characters (≤ 0.07 % against a 5 % bar). Every read used the same launch
+line and the same eval-code checksums, so the files pair question by question.
 
 **A curiosity worth one line, not a claim:** on MRQA the string-overlap scores move the other way (ANLS
 .487 for T-full against .558 for arm A) while the judge moves up. T-full writes longer, more sentence-like
@@ -315,10 +326,10 @@ built and checksum-checked (jobs 200373 / 200382: 696 of 696 keys swapped, 0 sha
 tensors differ from the source finetune as intended). The launcher is arm A's finetune launcher with only
 the declared changes, and every shared training and eval file has the same checksum as arm A's cells.
 
-**Arm T's budget: 55 GPU-h authorised, 46.5 measured as spent** — two smokes 1.0 (0.57 + 0.47), four
-finetunes 42.7 (11.9 + 9.4 + 11.9 + 9.5), three reads 2.8 (0.90 + 0.92 + 0.96) — with ≈ 0.9 more committed
-(the last read, job 201184; the two module-move cells cost no GPU) = **≈ 47.4 of 55**. Round 1 spent ≈ 69
-of its own 85.
+**Arm T's budget: 55 GPU-h authorised, 47.4 measured as spent and nothing committed** — two smokes 1.0
+(0.57 + 0.47), four finetunes 42.7 (11.9 + 9.4 + 11.9 + 9.5), four reads 3.6 (0.90 + 0.92 + 0.96 + 0.86);
+the two module-move cells cost no GPU. Round 1 spent ≈ 69 of its own 85, so the campaign closes at
+**≈ 116 of its 140 GPU-h**.
 
 
 ## Two things reported next to the headline (promised in advance)
