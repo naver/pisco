@@ -5,12 +5,14 @@ training that *also* teaches the decoder to answer generated detail questions ab
 values (a chart's data as a table, the lines of a page that hold a number) from those slots make the slots keep more
 exact detail — and does that reach a higher answer score on documents?
 
-**Status 2026-12-18 18:30 (wake 4).** The one training arm **finished** (job 199964: 159,289 pages, one pass, no
-NaN) and both guard reads **pass**: the slots did not lose their general content (gate 1) and the two new tasks
-were really learned (the wiring check). The two finetunes that decide the campaign are now **trained and healthy**
-(jobs 201166 seed 42, 201167 seed 43: 28,000 rows each, one pass, 0 NaN, config check 0 unexpected). Their six
-evaluation sets are running (jobs 201219, 201220, about 2 h each). **The headline question is still undecided** —
-the document answer score arrives with those reads, section 6.
+**Status 2026-12-18 20:30 (wake 5) — the campaign is DECIDED and CLOSED. Gate 2 FAILS.**
+The one training arm finished healthy (job 199964: 159,289 pages, one pass, no NaN), both guard reads passed (the
+slots kept their general content; both new tasks were really learned), and the two deciding finetunes trained
+healthy (jobs 201166 / 201167). Their answer reads are now in (jobs 201219 / 201220, six sets each, every row
+judged): **documents +2.6 points at seed 42 and +0.7 points at seed 43 against the matched control finetunes.**
+The bar was +3 points or more at BOTH seeds with the interval above zero. Seed 42 gives a real but sub-bar gain;
+seed 43 is inside the noise. Written as the law requires: **no gain at this weight of the new tasks**, never "the
+tasks do not help". Nothing is switched on. Section 6 has the full table, section 7 the no-finetune reading.
 
 All judge numbers are **Qwen3-8B rubric judge accuracy, share of questions answered acceptably, higher is better**.
 All recall numbers are **page word recall: the share of the uncompressed model's transcription of a page that the
@@ -123,54 +125,95 @@ as a question or value page plus 3.6% redrawn because the page has no question. 
 over the pass: Rouge-L 0.632 → 0.751. **Its loss is not comparable with the control's** (different tasks) — reported,
 decides nothing.
 
-## 6. Gate 2 — document answers, the two finetunes vs the control finetunes (reads running)
+## 6. Gate 2 — the decision: document answers, the two finetunes vs the control finetunes
 
-The two finetunes trained to the end and are healthy (both one pass of 28,000 rows, 437 of 437 steps, 10 h 55 m /
-10 h 59 m on one A100, exit 0, no NaN in 63 logged loss points, no out-of-memory, no traceback; configuration check
-against the control finetune: 3 differences, 0 unexpected — the start model and the two dtype settings that follow
-from it). Training loss over the last ten logged points sits beside the control's (0.386 vs 0.385 at seed 42,
-0.395 vs 0.389 at seed 43) and held-out loss likewise (0.300 vs 0.297; 0.371 vs 0.330) — health only, it decides
-nothing.
+**Result: the bar is missed.** The two finetunes trained to the end and are healthy (one pass of 28,000 rows each,
+437 of 437 steps, 10 h 55 m / 10 h 59 m on one A100, exit 0, no NaN, no out-of-memory, configuration check 3
+differences / 0 unexpected). Their six answer sets were read in the exact launch of the control's own reads, with
+only the model path changed; all six eval-code checksums are identical on both sides, so the files pair directly.
+Both reads are healthy: 6 of 6 sets exit 0, every row judged, 0 unparseable, no "exceeds" line, 0.1% of answers
+over 1,200 characters (the 512-token cap is not biting).
 
-Their answer reads were launched this wake (jobs 201219 seed 42, 201220 seed 43), six sets each, in the exact
-launch of the control's own reads. **The bar: documents +3 points or more, paired over 1,500 questions, at both
-seeds, with no guard set (photographs, text) losing a point with its whole interval below zero.**
+**The bar was: documents +3 points or more, paired over 1,500 questions, at BOTH seeds, with the interval above
+zero, and no guard set (photographs, text) losing a point with its whole interval below zero.**
 
-The pairing's blocking known positive is already recovered on files that exist: the uncompressed decoder beats the
-control finetune `ft_D_s42` on the same 1,500 document questions by **+18.3 points [+15.9, +20.5]** (319 questions
-won / 44 lost, McNemar p < 0.001); the law required at least +10.
-
-| Reference line (judge accuracy, %, higher is better) | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) | HotpotQA, 10 paragraphs (n 1,500) | Held-out documents (n 365) | Held-out charts (n 500) |
+| New minus control finetune (judge accuracy, pt, 95% CI; + favours the new stage 2) | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) | HotpotQA, 10 paragraphs (n 1,500) | Held-out documents (n 365) | Held-out charts (n 500) |
 |---|---|---|---|---|---|---|
-| Control finetune `ft_D_s42` (8 tokens per slot) | 64.1 | 69.1 | 71.2 | 57.8 | 60.0 | 36.6 |
-| Uncompressed decoder, same questions (no compression) | 82.4 | 70.7 | 80.7 | 81.2 | 79.2 | 54.2 |
-| Gap, control − uncompressed (pt) | −18.3 | −1.6 | −9.5 | −23.4 | −19.2 | −17.6 |
+| **Seed 42** (`ft_QV_s42` − `ft_D_s42`) | **+2.6 [+0.6, +4.6]** | −0.2 [−2.0, +1.6] | +1.5 [−0.3, +3.2] | +3.1 [+1.2, +5.2] | +3.0 [−1.4, +7.4] | +0.4 [−2.2, +3.0] |
+| Questions won / lost, McNemar p | 131 / 92, p 0.011 | 88 / 91, p 0.88 | 106 / 84, p 0.13 | 148 / 101, p 0.003 | 39 / 28, p 0.22 | 22 / 20, p 0.88 |
+| **Seed 43** (`ft_QV_s43` − `ft_D_s43`) | **+0.7 [−1.3, +2.6]** | +1.1 [−0.7, +2.8] | −0.7 [−2.4, +1.1] | +1.3 [−0.6, +3.3] | +2.5 [−1.6, +6.3] | −0.8 [−3.6, +2.0] |
+| Questions won / lost, McNemar p | 121 / 111, p 0.56 | 100 / 84, p 0.27 | 86 / 96, p 0.51 | 123 / 103, p 0.21 | 31 / 22, p 0.27 | 24 / 28, p 0.68 |
 
-The owner's good-enough bar (2026-12-14) is within 2 points of uncompressed on documents at 8 tokens per slot or
-fewer: on photographs it is already met, on documents it is 18 points away.
+**Reading it.** Seed 42's +2.6 points is a real difference (its interval clears zero, McNemar p 0.011) but under
+the +3 bar. Seed 43's +0.7 points is inside the 1.2-point noise band. The gain does not replicate across seeds:
+the spread between seeds is 1.9 points, larger than the 0.6 / 0.9-point seed-to-seed floor measured for this
+finetune on documents. **Gate 2 therefore FAILS.** The guards are clean at both seeds — nothing was damaged.
+Held-out charts gain nothing at either seed (+0.4 / −0.8), so the law's "PARTIAL: chart gain, no document gain"
+reading does not apply either.
+
+**Where the seed-42 gain sits (reported, decides nothing).** By document source it is SlideVQA +4.2 points
+[+1.4, +7.0] (p 0.005) and InfoVQA +3.8 [+0.2, +7.2] (p 0.050), with MP-DocVQA flat at −0.2. Split by whether the
+reference answer contains a digit — the split the new tasks were designed to move — it is **+2.5 points
+[−0.3, +5.5] on the 723 number answers and +2.7 points [−0.1, +5.4] on the 777 word-only answers**: the gain,
+such as it is, is **not** concentrated where the two new tasks aimed.
+
+**Absolute scores and the remaining gap to no compression.**
+
+| Judge accuracy (%, higher is better), same questions, 8 tokens per slot | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) | HotpotQA (n 1,500) | Held-out documents (n 365) | Held-out charts (n 500) |
+|---|---|---|---|---|---|---|
+| New finetune `ft_QV_s42` | 66.7 | 68.9 | 72.7 | 60.9 | 63.0 | 37.0 |
+| New finetune `ft_QV_s43` | 65.3 | 69.2 | 70.8 | 59.8 | 62.7 | 35.2 |
+| Control finetune `ft_D_s42` | 64.1 | 69.1 | 71.2 | 57.8 | 60.0 | 36.6 |
+| Control finetune `ft_D_s43` | 64.6 | 68.1 | 71.5 | 58.5 | 60.3 | 36.0 |
+| Uncompressed decoder, same questions (no compression) | 82.4 | 70.7 | 80.7 | 81.2 | 79.2 | 54.2 |
+| **Gap, new finetune seed 42 − uncompressed (pt)** | **−15.7** | −1.8 | −8.0 | −20.3 | −16.2 | −17.2 |
+| Gap, control seed 42 − uncompressed (pt) | −18.3 | −1.6 | −9.5 | −23.4 | −19.2 | −17.6 |
+
+Each document question carries 431 slots over 4 pages (about 108 slots per page) at 8 tokens per slot. The owner's
+good-enough bar (2026-12-14) is within 2 points of uncompressed on documents at 8 tokens per slot or fewer: on
+photographs it is met (−1.8); on documents the new arm closes 2.6 of an 18.3-point gap and remains **15.7 points
+short**.
+
+**One comparison the law asked for could not be made.** Gate 2's table was also to be paired against the
+production finetunes `expQ/rebuild/ft_P_s42` / `ft_P_s43` at no GPU cost. Their reads exist on the same sets but
+were produced at an answer cap of 32 tokens, while every read here uses 512; pairing across different caps is a
+confound, not a result, so that row is left out rather than guessed. It would need a cap-512 re-read of the
+production finetunes (about 3 GPU-hours, 4 cells) — past this campaign's cell cap, and it decides nothing.
 
 ## 7. Does the finetune still add anything after this stage 2? (reported, decides nothing)
 
-The new stage 2 trains detail questions in the finetune's own prompt format, so the finetune may add little. The
-new stage-2 model was read **with no finetune at all**, through arm F's own eval launcher and settings (job 201168,
-1.1 GPU-h, 3 sets × 1,500 questions, every row judged, 0 unparseable).
+The new stage 2 trains detail questions in the finetune's own prompt format, so the finetune might have added
+little. Both stage-2 models were read **with no finetune at all**, through arm F's own eval launcher and settings
+(jobs 201168 and 201221, 2.7 GPU-h together, 3 sets × 1,500 questions each, every row judged, 0 unparseable, same
+six eval-code checksums, so they pair exactly).
 
-| Judge accuracy (%, higher is better), same questions | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) |
+| Judge accuracy (%, higher is better), same questions, 8 tokens per slot | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) |
 |---|---|---|---|
 | New stage 2, **no finetune** (job 201168) | 61.0 | 67.5 | 69.4 |
-| Control finetune `ft_D_s42` (stage 2 + 28,000-row finetune) | 64.1 | 69.1 | 71.2 |
-| Difference, no-finetune − control finetune (pt, 95% CI) | **−3.1 [−5.3, −0.8]** | −1.7 [−3.6, +0.3] | −1.8 [−3.7, +0.1] |
-| Questions won / lost, McNemar p | 114 / 160, p 0.006 | 102 / 127, p 0.11 | 91 / 118, p 0.07 |
+| Control stage 2, **no finetune** (job 201221) | 60.3 | 61.5 | 68.0 |
+| New finetune `ft_QV_s42` | 66.7 | 68.9 | 72.7 |
+| Control finetune `ft_D_s42` | 64.1 | 69.1 | 71.2 |
+| Uncompressed decoder (no compression) | 82.4 | 70.7 | 80.7 |
+| **Difference: new stage 2 − control stage 2 (pt, 95% CI)** | +0.7 [−1.5, +2.9] | **+6.0 [+4.0, +8.1]** | +1.4 [−0.6, +3.3] |
+| Questions won / lost, McNemar p | 144 / 134, p 0.59 | 172 / 82, p < 0.001 | 125 / 104, p 0.19 |
+| Difference: new stage 2 − new finetune (pt, 95% CI) | −5.7 [−7.7, −3.6] | −1.5 [−3.3, +0.4] | −3.3 [−5.1, −1.5] |
 
-Read as: after this stage 2, a model that has never seen the finetuning set is already within 2 to 3 points of a
-finetuned model on all three sets. This is **not yet attributable to the two new tasks** — the control stage 2 has
-to be read the same way to tell whether it is the new tasks or simply this stage-2 recipe. That read is running
-(job 201221, same launcher, same three sets); the five-row table (new stage 2, control stage 2, new finetune,
-control finetune, uncompressed decoder) is completed next wake.
+Two things come out of this table.
+
+1. **The new stage 2's one clear effect, before any finetuning, is on photographs: +6.0 points** over the control
+   stage 2, the largest and only unambiguous difference the campaign measured. **The finetune erases it** — after
+   finetuning, photographs are −0.2 / +1.1 points, a tie. On documents the two stage-2 models are level (+0.7).
+2. **The finetune still earns its keep on both sides**: it adds 5.7 points on documents to the new stage 2 and
+   3.7 points to the control. This stage 2 does not make the finetuning step redundant.
 
 ## Known limits of this arm (measured before it started, they apply to every reading above)
 
 - Value targets reach 4.8% of training rows, not the 10% the share suggests (only 73,216 of 149,353 images have one);
   chart tables are 0.5% of rows. Detail questions reach 19.6%.
 - In the loss, questions are 4.6% and values 6.2% of the cross-entropy term.
-- A miss at gate 2 reads "no gain at this weight of the new tasks", never "the tasks do not help".
+- A miss at gate 2 reads "no gain at this weight of the new tasks", never "the tasks do not help". That is the
+  reading of this campaign: at 0.2 of the task draw for detail questions and 0.1 for values — which land as 19.6%
+  and 4.8% of rows and only 4.6% and 6.2% of the cross-entropy — the slots keep measurably more numbers (gate 1)
+  and answer the trained question type far better (the wiring check), and none of that reaches the document answer
+  score at both seeds. A heavier weight, or the two tasks split apart, was never tested and needs an owner
+  checkpoint.

@@ -1,0 +1,180 @@
+== campaign qv wake 2026-12-18_2012  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797592321 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=39.6 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=2440 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:201219,201220,201221_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/hook.log
+== wait condition met: job:201219,201220,201221 (ended)   (NEXT was: wake-when job:201219,201220,201221 max 4h)
+== session 273a1b6c-02d6-4b54-a5c7-a99184fe075d  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/BRIEF.md
+  ↳ # Wake brief — campaign qv — 2026-12-18_2012   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+90 lines)
+Jobs 201219/201220/201221 ended — gate 2 reads are in. Let me read the law and state.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qv && cat CAMPAIGN.md
+  ↳ # CAMPAIGN qv — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+172 lines)
+→ Bash: cat STATE.md; echo "=== KNOWN ISSUES ==="; cat known_issues.md
+  ↳ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) (+154 lines)
+Now let me check the three ended jobs' health and their result files.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 201219,201220,201221 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,AllocTRES%40 2>/dev/null | head -40
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList                                AllocTRES  (+12 lines)
+All three COMPLETED 0:0. Health check on the logs:
+→ Bash: for j in 201219 201220 201221; do echo "=== $j ==="; L=$(ls expQ/longdoc/eval_seq_${j}.out 2>/dev/null || ls expQ/*/eval_seq_${j}.out 2>/dev/null); echo "log: $L"; grep -c "exceeds" "$L" 2>/dev/null | sed 's/^/exceeds_lines: /'; grep -E "un…
+  ↳ === 201219 === (+71 lines)
+All healthy, every set rc=0, unparseable 0, no "exceeds". Now the md5 pairing check, then the paired judge.
+→ Bash: for j in 201219 199747; do echo "=== $j ==="; grep -iE "md5|a0a2a212|b46cb720" expQ/longdoc/eval_seq_${j}.out 2>/dev/null | sort -u | head -20; done
+  ↳ === 201219 === (+5 lines)
+→ Bash: echo "--- 201219 code md5 block ---" && grep -B2 -A8 "code md5" expQ/longdoc/eval_seq_201219.out | head -30; echo "--- 199747 ---" && grep -B2 -A8 "code md5" expQ/longdoc/eval_seq_199747.out | head -30
+  ↳ --- 201219 code md5 block --- (+1 lines)
+→ Bash: for j in 201219 201220 201221 199747 199748; do echo "=== $j ==="; grep -E "^[0-9a-f]{32}  " expQ/longdoc/eval_seq_${j}.out | sort -u; done
+  ↳ === 201219 === (+34 lines)
+Pairing holds — all six md5s identical to the control reads. Now gate 2 (`paired_judge.py` is stdlib-only, safe here per known_issues).
+→ Bash: head -30 scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+29 lines)
+→ Bash: Q=expQ/qgen/ft_QV_s42/eval && D=expQ/firstshot/ft_D_s42/eval && for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500…
+  ↳ ########## SEED42 mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+29 lines)
+Seed 42 documents: **+2.6 pt [+0.6, +4.6]**, p 0.011 — real but below the +3 bar. Now seed 43:
+→ Bash: Q=expQ/qgen/ft_QV_s43/eval && D=expQ/firstshot/ft_D_s43/eval && for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500…
+  ↳ ########## SEED43 mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+29 lines)
+Gate 2 reads: seed 42 **+2.6 pt** (CI above 0, below the +3 bar), seed 43 **+0.7 pt [-1.3, +2.6]** p 0.555 — inside noise. Now the reported sets, including the PARTIAL rule on charts:
+→ Bash: for s in 42 43; do Q=expQ/qgen/ft_QV_s$s/eval; D=expQ/firstshot/ft_D_s$s/eval; for f in mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json mm_docqa_pisco_px1003520_mnt512_heldout_charts_1m.json mm_docqa_pisco_k10_px1003520_cml4096_mnt512_…
+  ↳ ##### s42 mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json (+23 lines)
+Charts show no gain at either seed — the PARTIAL rule does not fire. Now the uncompressed-decoder gap and the production finetunes:
+→ Bash: ls expQ/base_qwen35_4b/eval/ 2>/dev/null | head -20; echo "--- ft_P ---"; ls expQ/rebuild/ft_P_s42/eval/ 2>/dev/null | head
+  ↳ mm_docqa_base.json (+23 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ | grep -E "mnt512.*(mm_docqa_1500_1m|mm_naturalqa_1500|text_mrqa_ood_1500|heldout_docs|heldout_charts|hotpotqa)"; echo "--- ft_P s42/s43 all ---"; ls expQ/rebuild/ft_P_s4*/eval/
+  ↳ mm_docqa_base_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+19 lines)
+→ Bash: ls expQ/firstshot/ft_D_s42/eval/
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+5 lines)
+ft_P was only ever read at answer cap 32; arm F's reads are at cap 512 — that pairing is not available without a re-read. Now the uncompressed-decoder gap:
+→ Bash: B=expQ/base_qwen35_4b/eval && for s in 42 43; do Q=expQ/qgen/ft_QV_s$s/eval; echo "##### QV_s$s vs UNCOMPRESSED"; for pair in "mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json:mm_docqa_base_px1003520_mnt512_mm_docqa_1500_1m.json" "mm_d…
+  ↳ ##### QV_s42 vs UNCOMPRESSED (+19 lines)
+Now the five-row no-finetune stage-2 table (job 201221 completes it):
+→ Bash: QS=expQ/qgen/QV/eval; DS=expQ/qgen/D_s2/eval; ls $QS $DS; echo "=== QV stage2 vs D stage2 ==="; for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_docqa_pisco_px1003520_c…
+  ↳ expQ/qgen/D_s2/eval: (+23 lines)
+→ Bash: QS=expQ/qgen/QV/eval; DS=expQ/qgen/D_s2/eval; echo "=== QV stage2 vs ft_QV_s42 (does the finetune still add?) ==="; for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_doc…
+  ↳ === QV stage2 vs ft_QV_s42 (does the finetune still add?) === (+13 lines)
+→ Bash: head -20 scripts/qgen/free_probes.py 2>/dev/null; echo "---usage---"; python3 scripts/qgen/free_probes.py --help 2>&1 | head -25
+  ↳ """Three probes on existing files (stdlib, seconds). (+45 lines)
+→ Bash: grep -n "digit\|has_num\|re\.search\|number in answer" scripts/qgen/free_probes.py | head -20
+  ↳ 2:1. Difficulty probe (generated questions): judge accuracy by answer type (has a digit / words only), compressed vs (+4 lines)
+→ Bash: sed -n 18,30p scripts/qgen/free_probes.py; echo "--- record keys ---"; python3 -I -c " ⏎ import json ⏎ r=json.load(open('expQ/qgen/ft_QV_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json')) ⏎ print(list(r['summary'].keys())) ⏎ …
+  ↳ return m[int(.025 * reps)], m[int(.975 * reps) - 1] (+16 lines)
+→ Bash: cat > scripts/qgen/gate2_split.py <<'EOF' ⏎ """Gate-2 side reads on existing eval JSON (stdlib, seconds; safe on the login node). ⏎ For a pair of judge-scored files on the SAME questions: the digit/words split of scripts/qgen/free_probes.py…
+  ↳ ##### seed 42 documents (+13 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ c=json.load(open('expQ/qgen/ft_QV_s42/model/config.json')) ⏎ print({k:v for k,v in c.items() if 'compr' in k or 'pixel' in k or 'mem' in k})" 2>&1 | head -5
+  ↳ {'compr_rate': 8, 'compressor_adapter_path': None, 'compressor_extra_layers': None, 'compressor_gradient_checkpointing': False, 'compressor_mem_layout': 'spread', 'compressor_mlp_hidden_dim': 4096, 'c
+Gate 2 is decided. Recording verdicts and probes so the verifier can re-derive them from the grid:
+→ Bash: expmon probe 201219 --step 2 qv_minus_ftD_docs_pt=2.6 docs_ci_lo=0.6 docs_ci_hi=4.6 docs_mcnemar_p=0.011 docs_won=131 docs_lost=92 judge_docs_qv_s42=0.6673 judge_docs_d_s42=0.6413 photos_diff_pt=-0.2 photos_ci_lo=-2.0 photos_ci_hi=1.6 text_…
+  ↳ probe recorded: 201219 @2 (qv_minus_ftD_docs_pt=2.6 docs_ci_lo=0.6 docs_ci_hi=4.6 docs_mcnemar_p=0.011 docs_won=131 docs_lost=92 judge_docs_qv_s42=0.6673 judge_docs_d_s42=0.6413 photos_diff_pt=-0.2 ph
+→ Bash: expmon probe 201220 --step 2 qv_minus_ftD_docs_pt=0.7 docs_ci_lo=-1.3 docs_ci_hi=2.6 docs_mcnemar_p=0.555 docs_won=121 docs_lost=111 judge_docs_qv_s43=0.6533 judge_docs_d_s43=0.6460 photos_diff_pt=1.1 photos_ci_lo=-0.7 photos_ci_hi=2.8 text…
+  ↳ probe recorded: 201220 @2 (qv_minus_ftD_docs_pt=0.7 docs_ci_lo=-1.3 docs_ci_hi=2.6 docs_mcnemar_p=0.555 docs_won=121 docs_lost=111 judge_docs_qv_s43=0.6533 judge_docs_d_s43=0.6460 photos_diff_pt=1.1 p (+1 lines)
+→ Bash: expmon verdict 201219 closed "GATE 2 MISSES AT SEED 42 — a real gain, below the bar. ft_QV_s42 minus ft_D_s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500: documents .6673 vs .6413 = +2.6 pt [+0.6, +4.6] McNemar p .011 (131…
+  ↳ verdict recorded: 201219 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 201220 closed "GATE 2 FAILS AT SEED 43 — the campaign's deciding read, and the gain does not replicate. ft_QV_s43 minus ft_D_s43, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500: documents .6533 vs .6460 = +0.7 p…
+  ↳ verdict recorded: 201220 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 201221 best "Stage 2 WITHOUT the finetune, control side, COMPLETE and HEALTHY — the five-row table is closed (reported, gates nothing). COMPLETED 0:0 01:36:21 homer-020 = 1.6 GPU-h, 3 sets x 1,500 rows, judge_unparseable 0 on…
+  ↳ verdict recorded: 201221 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+Gate 2 is decided and every read the law names is now either done or impossible. Let me write the deliverable — first reading the existing file so I rewrite rather than append.
+→ Bash: wc -l docs/qv_results.md && grep -n "^#" docs/qv_results.md
+  ↳ 176 docs/qv_results.md (+9 lines)
+→ Bash: sed -n '1,20p;126,176p' docs/qv_results.md
+  ↳ # Campaign qv — a stage 2 that also answers detail questions and writes a page's values (+70 lines)
+Now I'll rewrite the status block and sections 6–7 with the final numbers:
+→ Bash: python3 -I - <<'PYEOF' ⏎ import re ⏎ p = "docs/qv_results.md" ⏎ s = open(p).read() ⏎  ⏎ status_new = """**Status 2026-12-18 20:30 (wake 5) — the campaign is DECIDED and CLOSED. Gate 2 FAILS.** ⏎ The one training arm finished healthy (job 19…
+  ↳ # Campaign qv — a stage 2 that also answ ... 220 lines
+→ Bash: sed -n '1,25p' docs/qv_results.md && echo "......" && sed -n '200,220p' docs/qv_results.md
+  ↳ # Campaign qv — a stage 2 that also answers detail questions and writes a page's values (+45 lines)
+Now refresh the campaign display and note the new symptom:
+→ Bash: expmon display --exp qv 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qv.html   (13 rows: 0 results + 13 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: cat >> campaign_qv/known_issues.md <<'EOF' ⏎ | the law names a 0-GPU-h pairing against another campaign's finished reads ("their reads exist at the same sets") and at read time they exist but at a DIFFERENT setting | the production finetune…
+  ↳ | a stage-2 (not finetuned) model must be finetuned from, and the law wants a cheap config (+2 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+Now the wholesale STATE.md rewrite:
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_qv && cat > STATE.md <<'EOF' ⏎ # STATE — campaign qv   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ ## TL;DR — where this leaves the question (readable as an email) ⏎ **The campai…
+  ↳ 150 STATE.md
+Now the close-out. First the wake note, then the report and retro:
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note "wake 17: GATE 2 FAILS — the campaign is decided and closed" --saw "ft_QV minus ft_D, paired n 1,500 per set, judge, cap 512: documents +2.6 pt [+0.6,+4.6] p .011 at seed 42 and +0.7 pt […
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --did "wake 17: GATE 2 FAILS — the campaign is decided and closed" --saw "ft_QV minus ft_D, paired n 1,500 per set, judge, cap 512: documents +2.6 pt [+0.6,+4.6] p .011 at seed 42 and +0.7 pt [-1.3,+2.6] p .555 at seed 43, again…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --help 2>&1 | head -30
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --did "wake 17, the last: gate 2 read at both seeds, campaign closed" --saw "ft_QV - ft_D, paired n 1,500, judge, cap 512: documents +2.6 pt [+0.6,+4.6] p .011 (s42) and +0.7 pt [-1.3,+2.6] p .555 (s43); bar was >= +3 at BOTH se…
+  ↳ expmon note: 106 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign report 2>&1 | tail -45
+  ↳ ## Arms (+43 lines)
+Report is complete — 0 arms without a verdict. Now the retro:
+→ Bash: expmon campaign retro 2>&1 | tail -20
+  ↳ Command did not complete within its 120s timeout and was moved to the background (ID: bm1q3mpb1). Output is being written to: /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/273a1b6c-02d6-4b
+While the retro runs, let me check for existing gripes before filing new ones.
+→ Bash: expmon gripe --open --search "grid factors" 2>&1 | head -20; echo "=== env factors ==="; expmon gripe --open --search "env factor" 2>&1 | head -20
+  ↳ == 27 open report(s) matching 'grid factors', every machine, newest first == (+34 lines)
+Retro finished. Let me check it:
+→ Bash: tail -20 /tmp/claude-1809401154/-beegfs-scratch-user-hdejean-pisco/273a1b6c-02d6-4b54-a5c7-a99184fe075d/tasks/bm1q3mpb1.output; echo "=== files ==="; ls -la campaign_qv/RETRO.md campaign_qv/SYNC.md 2>&1
+  ↳ review: 2 finding(s); 5 lesson(s) kept, 0 dropped (no quote in the record) (+6 lines)
+→ Bash: grep -n "## Lessons" -A 60 campaign_qv/RETRO.md | head -70
+  ↳ 95:## Lessons (rewrite this section — what would you tell the next campaign?) (+10 lines)
+→ Bash: grep -n -i "finding" -A 12 campaign_qv/RETRO.md | head -40
+  ↳ 49:## Findings (from verdicts, not prose) (+12 lines)
+→ Bash: sed -n '62,95p' campaign_qv/RETRO.md
+  ↳ ## Artifacts (+32 lines)
+Now I'll write the Lessons section:
+→ Bash: python3 -I - <<'PYEOF' ⏎ p = "campaign_qv/RETRO.md" ⏎ s = open(p).read() ⏎ i = s.index("## Lessons (rewrite this section") ⏎ new = """## Lessons — what I would tell the next campaign ⏎  ⏎ **On the science this campaign settled** ⏎ 1. **A ga…
+  ↳ written 142 lines
+Now the gripes — the grid-factors one matches an existing open report, so it gets a +1:
+→ Bash: expmon gripe --same ca117fba "campaign qv, the DECIDING cells: jobs 201219/201220 (gate 2, six eval sets per seed, launched through scripts/longdoc/eval_seq.sbatch with --env MNT=512 PX=1003520) show factors 'MNT=512 PX=1003520' and '-' for…
+  ↳ logged as a +1 of ca117fba (entry 66b920a6) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe --open --search "note refuses" 2>&1 | head -8; echo "=== word limit ==="; expmon gripe --open --search "word limit" 2>&1 | head -8
+  ↳ == 14 open report(s) matching 'note refuses', every machine, newest first == (+16 lines)
+Exactly my second symptom is already open (×41) — a +1:
+→ Bash: expmon gripe --same fd7506a8 "Still live 2026-12-18 on ncp/pisco (campaign qv close-out): two note attempts refused by printing the usage block, no word count, no mention of a limit. Cost two tool turns in the campaign's LAST wake to discov…
+  ↳ logged as a +1 of fd7506a8 (entry 518a1d5e) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe -c retro "RETRO qv: WENT OK: the whole chain ran unattended and in budget (65.3 of 80 GPU-h, 13 of 14 cells, no failed job, no relaunch, no blocker) and gate 2 was read, verdicted and closed in ONE wake by running the stdlib pa…
+  ↳ logged (retro) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon handoff tell "Campaign qv is CLOSED, gate 2 FAILED: a stage 2 that also trains detail questions (0.2 of the draw) and page values (0.1) gives documents +2.6 pt at seed 42 and +0.7 pt at seed 43 over the matched first-shot control fin…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 692): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Campaign qv CLOSED, gate 2 FAILED: stage 2 with detail questions (0.2) + page values (0.1) gives documents +2.6 pt (seed 42) and +0.7 pt (seed 43) over the first-shot control finetunes, bar was +3 at both. Its one clear…
+  ↳ news nb2fa5c posted by pisco:qv: Campaign qv CLOSED, gate 2 FAILED: stage 2 with detail questions (0.2) + page values (0.1) gives documents +2.6 pt (seed 42) and +0.7 pt (seed 43) over the first-shot  (+1 lines)
+→ Bash: expmon display --exp qv 2>&1 | tail -3 && echo "done" > campaign_qv/NEXT && cat campaign_qv/NEXT
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_qv.html   (13 rows: 0 results + 13 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid (+1 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ p = "campaign_qv/STATE.md" ⏎ s = open(p).read() ⏎ s = s.replace("""## Deviation from the law to record (no rule relaxed)""", ⏎ """## Deliverable (the law: `docs/qv_results.md` + `expmon display --exp qv`) ⏎ - `docs/…
+  ↳ ok
+Everything in the law is done. Final act — standing the campaign down:
+→ Bash: expmon campaign standby "Gate 2 FAILED and read at both seeds: documents +2.6 pt [+0.6,+4.6] p .011 at seed 42 and +0.7 pt [-1.3,+2.6] p .555 at seed 43, against a bar of >= +3 pt with the CI above 0 at BOTH seeds. Every arm has a verdict (…
+  ↳ standby: /beegfs/scratch/user/hdejean/pisco/campaign_qv/STAND-DOWN written. The crontab is UNTOUCHED (still 1 line(s)); every tick (+1 lines)
+**Campaign qv is closed. Gate 2 failed: the new stage-2 training does not reach the document answer score it had to.**
+
+## What was decided
+
+The three reads I was waiting on finished healthy (COMPLETED 0:0, every row judged, 0 unparseable, 0 "exceeds", eval-code checksums identical to the control's reads, so the files pair directly).
+
+| New minus control finetune (judge accuracy, pt, 95% CI; + favours the new training) | Documents (n 1,500) | Photographs (n 1,500) | Text, MRQA out-of-domain (n 1,500) | Held-out charts (n 500) |
+|---|---|---|---|---|
+| Seed 42 | **+2.6 [+0.6, +4.6]** p .011 | −0.2 [−2.0, +1.6] | +1.5 [−0.3, +3.2] | +0.4 [−2.2, +3.0] |
+| Seed 43 | **+0.7 [−1.3, +2.6]** p .555 | +1.1 [−0.7, +2.8] | −0.7 [−2.4, +1.1] | −0.8 [−3.6, +2.0] |
+
+The bar was +3 points or more at **both** seeds. Seed 42 gives a real but sub-bar gain; seed 43 is inside the 1.2-point noise band. No guard was damaged. Charts gained nothing, so the "chart gain, no document gain" partial reading does not apply either.
+
+## Three things worth knowing beyond the verdict
+
+- **The gain is not where the new tasks aimed.** Split by whether the answer contains a digit — the thing detail questions and value targets were built to fix — seed 42 gives +2.5 points on number answers and +2.7 on word-only answers. Flat.
+- **The one unambiguous effect shows up before finetuning and is then erased.** Read with no finetune at all, the new stage 2 beats the control stage 2 on photographs by **+6.0 points [+4.0, +8.1]**. After finetuning, photographs are a tie. That read was the owner's addition and cost 2.7 GPU-hours.
+- **The gap to no compression barely moved**: −15.7 points on documents at 8 tokens per slot, against the control's −18.3 and the good-enough bar of 2 points.
+
+Per the law this reads **"no gain at this weight of the new tasks"** (questions and values are only 4.6% and 6.2% of the training loss), never "the tasks do not help".
+
+## Housekeeping
+
+Verdicts and probes recorded on all three jobs; `docs/qv_results.md` rewritten with the full tables; `STATE.md` rewritten; two rows added to `known_issues.md`; RETRO Lessons written; two expmon gripes filed as +1s on existing reports. One comparison the law promised for free could **not** be made and is reported as unavailable rather than guessed: the production finetunes were only ever read at an answer cap of 32 while every read here uses 512 — same sets, different generation cap, which is a confound.
+
+Spent **65.3 of 80 GPU-hours**, 13 of 14 cells, no failed job, no relaunch. The campaign is on standby; the crontab is untouched, so every later tick is a no-op until you run `expmon campaign disarm`.
+
+**Your action: none required.** The arm is not "promising" under the repeat rule (it needs p < .05 at *every* seed), so I did not open the one allowed repeat or ask for a new evaluation set. If you want to push this direction further — a heavier weight for the two tasks, or splitting detail questions from value targets — that is a new arm and needs your checkpoint from the pisco chat.
+→ StructuredOutput: {"next": "done", "summary": "Gate 2 read at both seeds and FAILED; campaign qv closed and stood down. ft_QV minus ft_D, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 per set: documents +2.6 pt [+0.6,+4.6] McNemar p .011 at se…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.9797 turns=59 is_error=False denials=0
+== declared: {"next": "done", "summary": "Gate 2 read at both seeds and FAILED; campaign qv closed and stood down. ft_QV minus ft_D, paired per question, Qwen3-8B…", "launched": [], "verdicts": [{"jobid": "201220", "verdict": "closed", "note": "GATE 2 FAILS AT SEED 43 - the deciding read. Documents .6533 vs .6460 = +0.7 pt [-1.3,+2.6] p .555 (121/111), inside the…"}, {"jobid": "201219", "verdict": "closed", "note": "GATE 2 MISSES AT SEED 42 - a real gain below the bar. Documents .6673 vs .6413 = +2.6 pt [+0.6,+4.6] p .011 (131/92); CI…"}, {"jobid": "201221", "verdict": "best", "note": "Stage 2 without the finetune, control side - completes the five-row table (reported, gates nothing). COMPLETED 0:0 1:36:…"}], "gripes": ["+1 of ca117fba (grid factors): the two DECIDING cells 201219/201220, launched through the multi-set eval_seq.sbatch with…", "+1 of fd7506a8 (expmon note refusal): still live - two note attempts refused by printing only the usage block, no word c…"]}
+== final:
+{"next":"done","summary":"Gate 2 read at both seeds and FAILED; campaign qv closed and stood down. ft_QV minus ft_D, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 per set: documents +2.6 pt [+0.6,+4.6] McNemar p .011 at seed 42 and +0.7 pt [-1.3,+2.6] p .555 at seed 43, against a bar of >= +3 pt with the CI above 0 at BOTH seeds. Guards clean both seeds (photographs -0.2/+1.1, text +1.5/-0.7; none losing >= 1 pt with its CI below 0). Held-out charts +0.4/-0.8 so the PARTIAL chart reading does not apply; held-out documents +3.0/+2.5 (n 365, CIs contain 0); HotpotQA +3.1 p .003 / +1.3 p .206. The seed-42 gain is flat across the digit split (+2.5 pt on 723 number answers vs +2.7 pt on 777 word-only) - not where the two new tasks aimed. Seed spread 1.9 pt exceeds the recorded 0.6/0.9-pt finetune seed floor. Gap to the uncompressed decoder still -15.7/-17.1 pt on documents at 8 tokens per slot. Five-row no-finetune table closed (job 201221): the new stage 2's one clear effect is photographs +6.0 pt [+4.0,+8.1] before any finetuning, erased by the finetune; the finetune still adds +5.7 pt (new) / +3.7 pt (control) on documents. Not PROMISING under the repeat rule (needs p < .05 in EVERY seed), so no repeat opened and no new eval set requested. 65.3 of 80 GPU-h, 13 of 14 cells, no failed job, no blocker. One law-promised 0-GPU-h pairing (production finetunes) was impossible: their reads are at answer cap 32 vs 512 here - reported as unavailable, not guessed.","launched":[],"verdicts":[{"jobid":"201220","verdict":"closed","note":"GATE 2 FAILS AT SEED 43 - the deciding read. Documents .6533 vs .6460 = +0.7 pt [-1.3,+2.6] p .555 (121/111), inside the noise band. With seed 42's +2.6 pt the gate is failed. Guards clean; charts -0.8 so no PARTIAL reading. Healthy: COMPLETED 0:0 1:54:54 = 1.9 GPU-h, 6/6 sets rc=0, unparseable 0, 0 exceeds, md5s identical to control read 199748"},{"jobid":"201219","verdict":"closed","note":"GATE 2 MISSES AT SEED 42 - a real gain below the bar. Documents .6673 vs .6413 = +2.6 pt [+0.6,+4.6] p .011 (131/92); CI clears 0, point estimate under +3. Guards clean. Digit split +2.5 number vs +2.7 word-only = not where the tasks aimed. Gap to uncompressed -15.7 pt. Healthy: COMPLETED 0:0 1:51:44 = 1.9 GPU-h, md5s identical to control read 199747"},{"jobid":"201221","verdict":"best","note":"Stage 2 without the finetune, control side - completes the five-row table (reported, gates nothing). COMPLETED 0:0 1:36:21 = 1.6 GPU-h, 3x1,500 rows, unparseable 0. QV stage 2 minus control stage 2: photographs +6.0 pt [+4.0,+8.1] p<.001, documents +0.7 ns, text +1.4 ns. The finetune erases the photograph gain and still adds +5.7/+3.7 pt on documents"}],"gripes":["+1 of ca117fba (grid factors): the two DECIDING cells 201219/201220, launched through the multi-set eval_seq.sbatch with --env, show only MNT/PX and '-' for every other grid column, while single-set eval cells of the same campaign carry the full kind/ckpt/data/topk set - so th
+== rc=0 secs=887
+== verify: 13/18
+== codereview: 0/1

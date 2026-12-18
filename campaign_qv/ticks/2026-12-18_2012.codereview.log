@@ -1,0 +1,17 @@
+== code review 2026-12-18_2012  model=claude-sonnet-5-5  files=1 (the wake's own: 1)  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/CODEREVIEW_INPUT.md
+== session 9b37ebb4-7c69-4208-a4c8-bffce0a51d75  model claude-sonnet-5-5  tools 29
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/qv/CODEREVIEW_INPUT.md
+  ↳ 1	# Code review input -- campaign qv -- 2026-12-18_2012 (+55 lines)
+→ Grep: {"pattern": "\"query_id\"|\"mems_used\"|\"n_images\"|\"answers\"|image_compr_rate", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "head_limit": 20}
+  ↳ 83:def make_collator(model: PISCO, *, topk: int, compressor_max_length: int, image_compr_rate, query_dependent: bool, chunk_docs: bool = False, (+16 lines)
+→ Grep: {"pattern": "def kind", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/qgen/free_probes.py", "output_mode": "content", "-A": 5}
+  ↳ 21:def kind(r): (+5 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py
+  ↳ 774	                        "answers": answers, "prediction": pred, **sc, **stats}) (+13 lines)
+→ StructuredOutput: {"summary": "The change adds a stdlib-only script that reads two judge-scored eval JSON files and prints a paired comparison by answer type (number vs words), plus cap-proxy, slot and page statistics. Its record keys (query_id, answers, pre…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=0.1993 turns=6 is_error=False denials=0
+== declared: {"summary": "The change adds a stdlib-only script that reads two judge-scored eval JSON files and prints a paired comparison by answer type (number vs words), plus cap-proxy, slot and page statistics. Its record keys (query_id, answers, prediction, judge, mems_used, n_images, summary.image_compr_rate) match what eval_mm_docqa.py writes, and it touches no training or eval code, so it is safe to run.", "findings": [{"file": "scripts/qgen/gate2_split.py", "line": 23, "severity": "suggestion", "problem": "The script joins the two files on query_id alone. If the eval set has duplicate or None query_ids (the eval code uses str(row.get('query_id'))[:12] as a key), later rows overwrite earlier ones. Pairs would then be dropped or misaligned, and n would be lower than expected without any warning.", "fix": "Print the paired n against each file's record count, and warn when query_ids are not unique."}]}
+== final:
+{"summary":"The change adds a stdlib-only script that reads two judge-scored eval JSON files and prints a paired comparison by answer type (number vs words), plus cap-proxy, slot and page statistics. Its record keys (query_id, answers, prediction, judge, mems_used, n_images, summary.image_compr_rate) match what eval_mm_docqa.py writes, and it touches no training or eval code, so it is safe to run.","findings":[{"file":"scripts/qgen/gate2_split.py","line":23,"severity":"suggestion","problem":"The script joins the two files on query_id alone. If the eval set has duplicate or None query_ids (the eval code uses str(row.get('query_id'))[:12] as a key), later rows overwrite earlier ones. Pairs would then be dropped or misaligned, and n would be lower than expected without any warning.","fix":"Print the paired n against each file's record count, and warn when query_ids are not unique."}]}
+== rc=0
