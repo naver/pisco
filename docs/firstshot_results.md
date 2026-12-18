@@ -19,22 +19,20 @@ Compression rate throughout: **8 tokens per slot, 107.7 slots per document page*
 photos 52.9, text 53.3. The owner's "good enough" bar (2026-12-14), reporting only: compressed question
 answering counts as *there* only within **2 pt** of the uncompressed decoder on the same questions.
 
-**Status 2026-12-18 03:30 — the campaign's first part is ANSWERED, and the answer is no; the second part (arm T) has three of its four finetunes trained and the first comparison being scored.**
+**Status 2026-12-18 13:30 — BOTH PARTS OF THE OWNER'S QUESTION ARE ANSWERED, and both answers are no.**
 Gate 0 passed in full. The new stage 2 (**arm D**) finished healthy. **Gate 1 passed its bar**: the new
 slots rebuild the pages the document evaluation uses **+5.2 pt** more completely. **Gate 2, the gate that
-decides, FAILS**: the two finetunes started from that stage 2 answer document questions **−0.9 pt** (seed
-42) and **0.0 pt** (seed 43) against their controls, where the bar was **+3 pt with the interval above 0 at
-both seeds**. Photos and the main text set are unchanged, so nothing was broken; HotpotQA loses about
-2.4 pt at both seeds. **The finding worth keeping is why**: rebuilding a page better and answering a
+decides part 1, FAILS**: the two finetunes started from that stage 2 answer document questions **−0.9 pt**
+(seed 42) and **0.0 pt** (seed 43) against their controls, where the bar was **+3 pt with the interval
+above 0 at both seeds**. Photos and the main text set are unchanged, so nothing was broken; HotpotQA loses
+about 2.4 pt at both seeds. **The finding worth keeping is why**: rebuilding a page better and answering a
 question about it better are not the same thing, and this round separates them for the first time with
-both known-positive controls in place (below, "the headline"). **The owner answered the arm-T checkpoint
-"yes" on 2026-12-16 20:14**, so the second half of the campaign (arm T: does a *frozen* compressor still
-serve text questions?) is running. **Its step 1 is read (2026-12-17): adding 4,000 text-question rows and
-letting a training text chunk reach 1,024 tokens instead of 256 gains +2.3 pt on MRQA and +9.7 pt on
-HotpotQA against the same finetune without them** (n 1,500 paired each, seed 42), so there is an effect to
-transfer and the frozen twin is worth training. **Step 2 is now trained**: the frozen twin at seed 42 and
-the seed-43 baseline both finished clean (1 epoch each, 0 NaN, config check 0 unexpected), the freeze is
-proven bit-for-bit, and the last finetune (frozen, seed 43) is running — see "Gate 3 / arm T" below.
+both known-positive controls in place (below, "the headline"). **Part 2 (arm T, a FROZEN compressor) is
+read at seed 42 and FAILS too**: with the compressor frozen, text answers lose **2.3 pt** on MRQA and
+**4.6 pt** on multi-hop HotpotQA against the identical finetune that let the compressor keep learning
+(n 1,500 paired each, both intervals wholly below 0, bar ≥ −2 pt). Freezing does train 21 % faster; that
+is what the 2-to-5 pt buys. The seed-43 read is running and completes the record — by the gate's own
+wording a pass needed both seeds, so it cannot change the verdict.
 
 ## Arm D — the new stage 2, as it ran
 
@@ -206,79 +204,98 @@ HotpotQA **23.4 / 22.7**, charts **17.6 / 18.2**, text **9.5 / 9.2** — and pho
 set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were
 never re-read with today's code; the document ceiling was, on 100 rows, verdict for verdict).
 
-## Gate 3 / arm T — step 1 READ, step 2 trained and being scored (2026-12-18)
+Arm T narrows two of those gaps and freezing widens them again (same 1,500 questions, same judge):
+MRQA **7.2 pt** for T-full seed 42, **8.2 pt** at seed 43, **9.5 pt** for the frozen twin at seed 42;
+HotpotQA **13.7 / 13.6 pt** for T-full, **18.3 pt** frozen. Nothing in this campaign reaches the 2-pt bar
+except photos.
+
+## Gate 3 / arm T — READ at seed 42: **a frozen compressor costs text accuracy. GATE 3 FAILS.** (2026-12-18)
 
 Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor still serve a
 task that compressor was never finetuned on (text questions)? The owner's answer at the checkpoint was
-**yes** (REQUEST 2026-12-16 20:14). The law runs it in two steps, and step 1 has now answered.
+**yes** (REQUEST 2026-12-16 20:14). The law runs it in two steps. Both have now answered.
 
-**Step 1 — did the extra text rows change anything at all?** Before comparing a frozen compressor with a
-trained one, there has to be something to transfer. Step 1 trains the *un*frozen version (T-full) and asks
-whether it beats arm A, the same finetune without the text rows. **It does, clearly, on both text sets.**
+**Step 1 — was there anything to transfer?** Before comparing a frozen compressor with a trained one,
+the extra text training rows have to change something. Step 1 trains the *un*frozen version (T-full) and
+asks whether it beats arm A, the same finetune without those rows. **It does, at both seeds, carried by
+HotpotQA.**
 
-| arm | seed | question set | n pairs | judge accuracy ↑ (%, full system) | baseline = arm A ↑ (%) | difference (pt, 95% CI, McNemar p) | uncompressed decoder ↑ (%) same questions | gap to uncompressed (pt) | answers at the 512-token cap ↓ | health |
+| arm | seed | question set | n pairs | judge accuracy ↑ (%, full system) | baseline = arm A ↑ (%) | difference (pt, 95% CI, McNemar p) | uncompressed decoder ↑ (%) same questions | gap to uncompressed (pt) | answers over 1,200 characters ↓ | health |
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-full | 42 | MRQA out-of-domain, 4 passages | 1,500 | **73.5** | 71.2 | **+2.3** [+0.6, +3.9] p .014 (107 win / 73 lose) | 80.7 | 7.2 | 0.00 % | PASS |
 | T-full | 42 | HotpotQA, 10 paragraphs | 1,500 | **67.5** | 57.8 | **+9.7** [+7.6, +11.7] p .000 (204 win / 59 lose) | 81.2 | 13.7 | 0.07 % | PASS |
+| T-full | 43 | MRQA out-of-domain, 4 passages | 1,500 | **72.5** | 71.5 | +1.0 [−0.7, +2.7] p .284 (93 win / 78 lose) | 80.7 | 8.2 | 0.07 % | PASS |
+| T-full | 43 | HotpotQA, 10 paragraphs | 1,500 | **67.6** | 58.5 | **+9.1** [+6.9, +11.2] p .000 (202 win / 65 lose) | 81.2 | 13.6 | 0.00 % | PASS |
 
-Compression rate on both sets: **8 tokens per slot** (text ≈ 53 slots per passage), unchanged from every
-other number in this file. The judge is the same Qwen3-8B rubric judge, greedy, and the two sides were
-written by the same eval code (identical checksums), so they pair question by question.
+The law's precondition is "above 0 with its interval above 0 on MRQA **or** HotpotQA" — met at both seeds
+(at seed 43 by HotpotQA alone; MRQA's +1.0 pt interval straddles 0). **The known positive is recovered at
+both seeds**, so the pairing registers real differences: the uncompressed decoder is **+7.2 pt** above
+T-full at seed 42 and **+8.2 pt [+6.1, +10.3]** at seed 43 on the same 1,500 MRQA questions (bar ≥ +5 pt).
 
-**Two changes are inside that gain, not one.** T-full differs from arm A in the two ways the law declares:
+**Two changes sit inside that gain, not one.** T-full differs from arm A in the two ways the law declares:
 4,000 text-question training rows added (28,000 → 32,000 rows = 1 epoch either way) **and** the training
 text-chunk limit raised from 256 to 1,024 tokens, which stops a 1,126-token passage being silently cut.
-Both arms of gate 3 carry both changes, so gate 3 itself is unaffected; but nothing here says which of the
-two bought the +9.7 pt on HotpotQA. Reported, not claimed apart.
+Both arms of gate 3 carry both changes, so gate 3 itself is unaffected; nothing here says which of the two
+bought the +9 pt on HotpotQA. Reported, not claimed apart.
 
-**The known positive the law requires is recovered**, so the pairing registers real differences: on the same
-1,500 MRQA questions the uncompressed decoder is **+7.2 pt [+4.9, +9.4]** above T-full (bar: ≥ +5 pt).
+### The gate-3 answer: freezing costs text accuracy
 
-**Health of step 1.** T-full seed 42 (job 200476): COMPLETED exit 0, 11 h 54 m = 11.9 GPU-h on one A100,
-**499 / 499 steps = 31,936 rows = 1 epoch**, **0 NaN** in 69 logged loss points, no out-of-memory, no
-traceback, config check "6 differences, **0 unexpected**"; last-10 training loss .367 beside the control
-finetune's .392 (health only — different row stream, different schedule); final held-out Rouge-L .764.
-Its two reads (job 200477): COMPLETED exit 0, 54 min, 1,500 / 1,500 rows judged on both sets, judge
-parse failures **0**, zero "exceeds" lines in the log.
+**Bar (set before the cells ran): T-frozen − T-full ≥ −2 pt on MRQA *and* on HotpotQA, with no interval
+wholly below 0, at both seeds.** Seed 42 misses on both sets, with both intervals wholly below 0.
+
+| comparison | seed | question set | n pairs | T-frozen judge accuracy ↑ (%) | T-full judge accuracy ↑ (%) | difference (pt, 95% CI, McNemar p) | bar | verdict |
+|---|---|---|---|---|---|---|---|---|
+| frozen vs trained compressor | 42 | MRQA out-of-domain, 4 passages | 1,500 | 71.1 | 73.5 | **−2.3** [−3.9, −0.8] p .004 (54 win / 89 lose) | ≥ −2 pt, interval not wholly below 0 | **MISS** |
+| frozen vs trained compressor | 42 | HotpotQA, 10 paragraphs | 1,500 | 62.9 | 67.5 | **−4.6** [−6.3, −2.8] p .000 (61 win / 130 lose) | ≥ −2 pt, interval not wholly below 0 | **MISS** |
+| frozen vs trained compressor | 43 | both sets | 1,500 each | being scored (job 201184) | 72.5 / 67.6 | — | — | reported next wake |
+
+**What it means in plain words.** The compressor that produced the slots was already finetuned on question
+answering before arm T started — the untested case the earlier freeze campaign could not reach. Even so,
+letting it keep learning during this finetune is worth about **2 pt on single-passage text questions and
+about 5 pt on multi-hop questions**. Freezing is not free here. The loss is concentrated where the task is
+hardest: on HotpotQA it is **−5.7 pt** on the 1,197 "bridge" questions (two paragraphs must be joined) and
+**−0.3 pt** on the 303 "comparison" questions. By the gate's own wording a pass needs **both** seeds, so
+seed 42 settles the fail; the seed-43 read is running and completes the record either way.
+
+**Gap to the uncompressed decoder** (the owner's "good enough" bar is within 2 pt): T-frozen seed 42 sits
+**9.5 pt** below on MRQA and **18.3 pt** below on HotpotQA, against T-full's 7.2 and 13.7 — freezing widens
+the gap on both.
+
+### The frozen runs themselves are clean
+
+| run | steps / rows / epochs | exit | NaN in logged loss | out-of-memory, traceback | config check | last-10 training loss (vs its control finetune, health only) | final held-out eval loss / Rouge-L ↑ | GPU-h |
+|---|---|---|---|---|---|---|---|---|
+| T-frozen seed 42 (200696) | 499 / 499 = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 7 differences, **0 unexpected** | .365 vs .392 | .580 / .753 | 9.4 |
+| T-full seed 43 (200697) | 499 / 499 = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 6 differences, **0 unexpected** | .368 vs .400 | .568 / .748 | 11.9 |
+| T-frozen seed 43 (201138) | 499 / 499 = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 7 differences, **0 unexpected** | .368 vs .400 | .554 / .732 | 9.5 |
+
+**The freeze is proven, not assumed, at both seeds** (the law's extra health bar for the frozen arm).
+Three independent checks on each frozen run: the log prints `freeze_compressor=True: froze 506 compressor
++ connector tensors`; the run reports **compressor trainable parameters 0** of 155,978,240 total (every
+trainable weight is in the decoder); and both saved weight files are **bit-identical to the start model** —
+seed 42 `compressor_state.pt` md5 `a5c6bb02…` / `connector.pt` `6b8d9d23…` against `init_T_s42`, seed 43
+`1843e73a…` / `f3bc774d…` against `init_T_s43` (2 of 2 files each). The *unfrozen* twins' connectors have
+different md5s (`f39807f0…`, `279d2fa7…`), so the check discriminates. Movement in compressor and connector
+is therefore exactly **0.0 %**, and the decoder did train (loss .519 → .365 at seed 42, gradient norms
+.03–.09 throughout). The per-module movement report the law also names was run as two zero-GPU CPU cells
+(201185 / 201186) and **agrees at both seeds**: in all five frozen groups (compressor LoRA-A, LoRA-B,
+token adapter; connector linears, connector norm gain) **0.0 % of entries changed and 0.0000 of the norm
+moved**, while the decoder's LoRA-A changed 83.3 % of its entries (0.0078 of its norm) and LoRA-B 83.2 %
+(0.0738). Only the decoder adapter trained.
+
+**Freezing is 21 % cheaper to train**: 9 h 23 m and 9 h 27 m against 11 h 54 m for the identical number of
+rows, because no gradient flows back through the compressor. Operational note, not a gate — and the 2-to-5
+pt it costs on text is what that saving buys.
+
+**Health of the reads.** Jobs 200477 / 201139 / 201140: COMPLETED exit 0, 54–57 min each, **1,500 / 1,500
+rows judged on both sets**, judge parse failures **0**, zero "exceeds" lines in the log, at most 1 of 1,500
+answers over 1,200 characters (≤ 0.07 % against a 5 % bar). Every read used the same launch line and the
+same eval-code checksums, so the files pair question by question.
 
 **A curiosity worth one line, not a claim:** on MRQA the string-overlap scores move the other way (ANLS
 .487 for T-full against .558 for arm A) while the judge moves up. T-full writes longer, more sentence-like
 answers; the judge reads them as correct, a character-overlap metric does not. This is why the campaign
 decides on the judge and not on ANLS or exact match.
-
-**Step 2 — three of the four finetunes are trained; the answers are being scored (2026-12-18 03:30).**
-Gate 3's real question is: does freezing the compressor cost anything on text?
-
-| job | what it is | trained | result |
-|---|---|---|---|
-| 200695 | 20-step smoke of the **frozen** path (1,280 of 32,000 rows) — the one code path no GPU had run | 28 min = 0.5 GPU-h | PASS: froze 506 compressor + connector tensors, config check 7 differences / 0 unexpected, loss finite |
-| 200696 | **T-frozen seed 42**, the arm gate 3 compares | 499/499 steps = 31,936 rows = 1 epoch, 9 h 23 m = **9.4 GPU-h** | HEALTH PASS (table below); its answers are being scored now (job 201139) |
-| 200697 | **T-full seed 43**, the seed-43 baseline | 499/499 steps = 31,936 rows = 1 epoch, 11 h 54 m = **11.9 GPU-h** | HEALTH PASS; its answers are being scored now (job 201140) |
-| 201138 | **T-frozen seed 43**, the last finetune of the campaign | launched 2026-12-18 03:30, wall asked 12 h = the measured 9 h 23 m × 1.28 | — |
-
-**Health of the two finetunes that just finished** (a number that looks like a result can be a bug):
-
-| run | steps / rows / epochs | exit | NaN in logged loss | out-of-memory, traceback | config check | last-10 training loss (vs its control finetune, health only) | final held-out eval loss / Rouge-L ↑ |
-|---|---|---|---|---|---|---|---|
-| T-frozen seed 42 | 499 / 499 steps = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 7 differences, **0 unexpected** | .365 vs .392 | .580 / .753 |
-| T-full seed 43 | 499 / 499 steps = 31,936 rows = 1 epoch | 0 | 0 of 69 | 0, 0 | 6 differences, **0 unexpected** | .368 vs .400 | .568 / .748 |
-
-**The freeze is proven, not assumed** (the law's extra health bar for the frozen arm). Three independent
-checks on job 200696: the log prints `freeze_compressor=True: froze 506 compressor + connector tensors`;
-it reports **compressor trainable parameters 0** of 155,978,240 total (every trainable weight is in the
-decoder); and the two saved weight files are **bit-identical to the start model** — `compressor_state.pt`
-md5 `a5c6bb02…` and `connector.pt` md5 `6b8d9d23…` match `expQ/firstshot/init_T_s42` exactly (2 of 2
-files), while the *unfrozen* T-full seed 42 connector has a different md5, so the check discriminates.
-Movement in the compressor and connector is therefore exactly **0.0 %**, and the decoder did train (loss
-.519 → .365 over the epoch, gradient norms .03–.09 throughout).
-
-**Freezing is also 21 % cheaper to train**: 9 h 23 m against 11 h 54 m for the identical number of rows,
-because no gradient flows back through the compressor. (Operational note, not a gate.)
-
-Still to read: T-frozen seed 42 against T-full seed 42 (gate 3 at seed 42), and the seed-43 pair after
-201138 finishes. **Gate 3 passes** if T-frozen − T-full ≥ **−2 pt** on MRQA **and** on HotpotQA, with no
-interval wholly below 0, at **both** seeds. Prior from the closest earlier test (campaign qafreeze, a
-compressor that had already seen question answering): 0.0 ± 1 pt.
 
 **Why there is no judge-scored preview at step 100.** The campaign's reporting rule asks for a preview read
 of a finetune past step 100. Arm T's step-100 checkpoint is kept (`expQ/firstshot/ft_Tfull_s42_step100/`;
@@ -288,7 +305,7 @@ step-437 checkpoints, so a step-100 arm-T score could only be set beside a fully
 training on one side, exactly the confound the campaign's own notes warn about. The matched mid-run check
 that *is* available is free: the two training-loss curves at the same number of rows seen.
 
-**The checks the law demands before any arm-T GPU hour are done and clean.** The resolved training config
+**The checks the law demands before any arm-T GPU hour were done and clean.** The resolved training config
 differs from the reference finetune in 6 keys for T-full and 7 for T-frozen, all of them this arm's
 declared factors and nothing else (jobs 200368-200371, `config_check.py`, "0 unexpected"). The prompt-length
 pre-check — would letting a text chunk reach 1,024 tokens push any row's decoder prompt over the 1,024
@@ -298,11 +315,10 @@ built and checksum-checked (jobs 200373 / 200382: 696 of 696 keys swapped, 0 sha
 tensors differ from the source finetune as intended). The launcher is arm A's finetune launcher with only
 the declared changes, and every shared training and eval file has the same checksum as arm A's cells.
 
-**Arm T's budget: 55 GPU-h authorised, 35.1 spent** (two smokes 1.0 + three finetunes 33.2 + one read 0.9)
-and ≈ 12.1 more committed (the last finetune 9.4 + three reads ≈ 0.9 each) = **≈ 47 of 55**. The frozen
-finetune costing 9.4 h instead of the budgeted 12 returned about 5 h of head-room, so one failed *read*
-could now be repeated; a failed *finetune* still could not, and would go to the owner as a budget question.
-Round 1 spent ≈ 69 of its own 85.
+**Arm T's budget: 55 GPU-h authorised, 46.5 measured as spent** — two smokes 1.0 (0.57 + 0.47), four
+finetunes 42.7 (11.9 + 9.4 + 11.9 + 9.5), three reads 2.8 (0.90 + 0.92 + 0.96) — with ≈ 0.9 more committed
+(the last read, job 201184; the two module-move cells cost no GPU) = **≈ 47.4 of 55**. Round 1 spent ≈ 69
+of its own 85.
 
 
 ## Two things reported next to the headline (promised in advance)

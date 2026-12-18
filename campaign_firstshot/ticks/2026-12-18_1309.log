@@ -1,0 +1,158 @@
+== campaign firstshot wake 2026-12-18_1309  reasons=condition  tier=full  model=claude-opus-5  patch=40  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1797566942 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=34.4 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=13 daemon=1 disk_gb=2126 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:201138,201139,201140_max_16h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/hook.log
+== wait condition met: job:201138,201139,201140 (ended)   (NEXT was: wake-when job:201138,201139,201140 max 16h)
+== session 7c5e7380-0e15-48fe-bdb2-5b5a50df9fd8  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/firstshot/BRIEF.md
+  ↳ # Wake brief — campaign firstshot — 2026-12-18_1309   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+107 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_firstshot && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo ===; cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,90p' CAMPAIGN.md
+  ↳ # CAMPAIGN firstshot — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+89 lines)
+→ Bash: sed -n '90,172p' CAMPAIGN.md
+  ↳ ## Budget and caps (+82 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) (+250 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '1,98p' campaign_firstshot/known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: sacct -j 201138,201139,201140 --format=JobID%14,JobName%22,State%16,Elapsed,ExitCode,NodeList%14,Start,End -X 2>/dev/null
+  ↳ JobID                JobName            State    Elapsed ExitCode       NodeList               Start                 End  (+4 lines)
+→ Bash: ls -la expQ/firstshot/ft_Tfrozen_s42/eval/ expQ/firstshot/ft_Tfull_s43/eval/ 2>&1 | head -40; echo ===; ls expQ/firstshot/ | head -40; echo ===; ls -d expQ/firstshot/ft_Tfrozen_s43 2>&1
+  ↳ expQ/firstshot/ft_Tfrozen_s42/eval/: (+57 lines)
+→ Bash: ls expQ/firstshot/ | grep -i -E 'ft_T|init_T'; echo ===; ls expQ/firstshot/ft_T*201138* 2>/dev/null; ls expQ/firstshot/*201138* 2>/dev/null; echo ===; ls expQ/firstshot/ft_Tfrozen_s43/
+  ↳ ft_T_200368.out (+32 lines)
+→ Bash: L=expQ/firstshot/ft_T_201138.out; echo "--- lines: $(wc -l < $L)"; grep -n -i -E "froze|trainable parameters|difference\(s\)|unexpected" $L | head -20; echo "=== NaN/OOM/traceback counts:"; grep -c -i "nan" $L; grep -c -i "out of memory" $L…
+  ↳ --- lines: 4781 (+33 lines)
+→ Bash: L=expQ/firstshot/ft_T_201138.out; grep -o "'train_runtime':[^,]*" $L | tail -2; grep -o "499/499" $L | tail -1; grep -c "{'loss'" $L; echo "=== last10 mean:"; grep -o "{'loss': '[0-9.]*'" $L | tail -10 | sed "s/.*'\([0-9.]*\)'/\1/" | awk '{…
+  ↳ 'train_runtime': '3.389e+04' (+10 lines)
+→ Bash: for f in compressor_state.pt connector.pt; do a=expQ/firstshot/init_T_s43/$f; b=expQ/firstshot/ft_Tfrozen_s43/model/$f; if [ -f "$a" ] && [ -f "$b" ]; then printf "%s init=%s ft=%s\n" "$f" "$(md5sum $a | cut -c1-12)" "$(md5sum $b | cut -c1-…
+  ↳ compressor_state.pt MISSING a=ls: cannot access 'expQ/firstshot/init_T_s43/compressor_state.pt': No such file or directory b=ls: cannot access 'expQ/firstshot/ft_Tfrozen_s43/model/compressor_state.pt' (+20 lines)
+→ Bash: ls expQ/firstshot/init_T_s42/ expQ/firstshot/init_T_s42/compressor/ expQ/firstshot/ft_Tfrozen_s43/model/compressor/ 2>&1 | head -30
+  ↳ expQ/firstshot/ft_Tfrozen_s43/model/compressor/: (+22 lines)
+→ Bash: time ( echo "init_T_s43/compressor: $(md5sum expQ/firstshot/init_T_s43/compressor/compressor_state.pt | cut -c1-12)"; echo "ft_Tfrozen_s43/compressor: $(md5sum expQ/firstshot/ft_Tfrozen_s43/model/compressor/compressor_state.pt | cut -c1-12)…
+  ↳ init_T_s43/compressor: 1843e73a0252 (+3 lines)
+→ Bash: ls -t expQ/ 2>/dev/null | head; find . -maxdepth 3 -name "*201139*" -o -maxdepth 3 -name "*201140*" 2>/dev/null | head -20
+  ↳ qgen (+11 lines)
+→ Bash: for J in 201139 201140; do L=expQ/longdoc/eval_seq_$J.out; echo "===== $J ($L)"; grep -c -i "exceeds" $L; grep -i -E "unparseable|judged|rows|Traceback" $L | tail -8; tail -3 $L; done
+  ↳ ===== 201139 (expQ/longdoc/eval_seq_201139.out) (+17 lines)
+→ Bash: ls expQ/firstshot/ft_D_s43/eval/ expQ/firstshot/ft_Tfull_s42/eval/ 2>&1 | head -20
+  ↳ expQ/firstshot/ft_D_s43/eval/: (+10 lines)
+→ Bash: FR42=expQ/firstshot/ft_Tfrozen_s42/eval && FU42=expQ/firstshot/ft_Tfull_s42/eval && echo "### GATE 3 SEED 42 — MRQA: T-frozen vs T-full" && python3 scripts/paired_judge.py $FU42/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.jso…
+  ↳ ### GATE 3 SEED 42 — MRQA: T-frozen vs T-full (+11 lines)
+→ Bash: FR42=expQ/firstshot/ft_Tfrozen_s42/eval && FU42=expQ/firstshot/ft_Tfull_s42/eval && echo "### GATE3 s42 MRQA (A=T-frozen, B=T-full) -> diff = frozen - full" && python3 scripts/paired_judge.py $FR42/mm_docqa_pisco_px1003520_cml4096_mnt512_te…
+  ↳ ### GATE3 s42 MRQA (A=T-frozen, B=T-full) -> diff = frozen - full (+15 lines)
+→ Bash: FU43=expQ/firstshot/ft_Tfull_s43/eval && A43=expQ/firstshot/ft_D_s43/eval && echo "### PRECONDITION s43 MRQA (A=T-full s43, B=armA s43)" && python3 scripts/paired_judge.py $FU43/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.jso…
+  ↳ ### PRECONDITION s43 MRQA (A=T-full s43, B=armA s43) (+15 lines)
+→ Bash: expmon runs --json 2>/dev/null | python3 -c " ⏎ import json,sys ⏎ d=json.load(sys.stdin) ⏎ rs=d if isinstance(d,list) else d.get('runs',[]) ⏎ for r in rs: ⏎     if str(r.get('jobid')) in ('201139','201140','201138'): ⏎         print(json.du…
+  ↳ Traceback (most recent call last): (+10 lines)
+→ Bash: grep -rn "201139" .expmon/runs/*.json 2>/dev/null | head -3; ls .expmon/ | head -20
+  ↳ (eval):1: no matches found: .expmon/runs/*.json (+20 lines)
+→ Bash: head -3 expQ/longdoc/eval_seq_201139.out; echo ...; grep -n -i -E "^(MODEL|CKPT|SETS|EVAL|RAW|env|\[eval_seq\])" expQ/longdoc/eval_seq_201139.out | head -20; echo "=== sbatch script:"; sed -n '1,40p' scripts/longdoc/eval_seq.sbatch
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+37 lines)
+→ Bash: grep -n "201139" EXPERIMENTS.md | head -5; echo "==="; ls .expmon/campaign/firstshot/ | head -30; echo "=== launch cmd files:"; grep -rln "201139" .expmon/ 2>/dev/null | head -10
+  ↳ 2515:- 2026-12-18 03:16 [job 201139] intent: GATE 3 AT SEED 42 — the read of T-frozen s42 (expQ/firstshot/ft_Tfrozen_s42/model) on eval_data/text_mrqa_ood_1500 and eval_data/text_hotpotqa_1500 (TOPK=1 (+34 lines)
+→ Bash: grep -rn "eval_seq.sbatch" .expmon/campaign/firstshot/wake*.log 2>/dev/null | head -3; ls .expmon/campaign/firstshot/ticks/ 2>/dev/null | tail -5; grep -rn "expmon launch.*eval_seq" campaign_firstshot/ticks/*.log 2>/dev/null | tail -4
+  ↳ (eval):1: no matches found: .expmon/campaign/firstshot/wake*.log (+4 lines)
+→ Bash: grep -n "=== eval_seq set" expQ/longdoc/eval_seq_201139.out | head; echo "=== full line from tick log:"; sed -n '73p' campaign_firstshot/ticks/2026-12-18_0309.log | cut -c1-600
+  ↳ 4:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/text_mrqa_ood_1500  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+5 lines)
+→ Bash: ls -la expQ/freeze/check_module_move.sh 2>&1 && head -30 expQ/freeze/check_module_move.sh
+  ↳ -rwxrwxr-x 1 hdejean hdejean 2775 Nov 11 07:32 expQ/freeze/check_module_move.sh (+30 lines)
+→ Bash: expmon launch --dry-run --exp firstshot --stage T --parent 201138 --time 2:15:00 "--exclude=homer-[005-009]" --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfrozen_s43/model pisco CML=4096 $PWD/eval_da…
+  ↳ would submit: sbatch --time 2:15:00 --exclude=homer-[005-009] scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfrozen_s43/model pisco CML=4096 /beegfs/scratch/user (+4 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 201138 --time 2:15:00 "--exclude=homer-[005-009]" --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch $PWD/expQ/firstshot/ft_Tfrozen_s43/model pisco CML=4096 $PWD/eval_data/text_mr…
+  ↳ Submitted batch job 201184 (+7 lines)
+→ Bash: expmon note -j 201184 "GATE 3 AT SEED 43 — the read of T-frozen s43 (expQ/firstshot/ft_Tfrozen_s43/model) on eval_data/text_mrqa_ood_1500 + eval_data/text_hotpotqa_1500 (TOPK=10), pisco mode, MNT=512 PX=1003520 CML=4096, launcher scripts/lo…
+  ↳ expmon note: 98 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp firstshot --stage T --parent 200696 --time 0:20:00 "--exclude=homer-[005-009]" expQ/freeze/check_module_move.sh $PWD/expQ/firstshot/init_T_s42 $PWD/expQ/firstshot/ft_Tfrozen_s42/model 2>&1 | tail -5; echo "#####"; expmon…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=0:20:00 (+10 lines)
+→ Bash: expmon note -j 201185 --did "module-move check, CPU 0 GPU-h" --saw "init_T_s42 vs ft_Tfrozen_s42/model" --next "must print compressor + connector moved 0.0%, decoder > 0 (CAMPAIGN.md:55)" 2>&1|tail -1; expmon note -j 201186 --did "module-mo…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon verdict 201138 best "T-frozen seed 43 COMPLETE and HEALTHY, the campaign's last finetune: COMPLETED 0:0 9:27:29 = 9.5 GPU-h homer-020, 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, 0 OOM, 0 traceback, config check 7…
+  ↳ verdict recorded: 201138 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 201139 closed "GATE 3 FAILS AT SEED 42 — a frozen compressor does NOT serve text questions as well as a trained one. T-frozen s42 minus T-full s42, paired per question, Qwen3-8B rubric judge, cap 512, n 1,500 each: MRQA .7113…
+  ↳ verdict recorded: 201139 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ 2>/dev/null | grep -i -E "mrqa|hotpot" | head
+  ↳ mm_docqa_base_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+9 lines)
+→ Bash: B=expQ/base_qwen35_4b/eval && echo "### known positive s43: uncompressed - T-full s43, MRQA" && python3 scripts/paired_judge.py $B/mm_docqa_base_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json expQ/firstshot/ft_Tfull_s43/eval/mm_docqa_pisc…
+  ↳ ### known positive s43: uncompressed - T-full s43, MRQA (+14 lines)
+→ Bash: wc -l docs/firstshot_results.md && grep -n "^#\|^##" docs/firstshot_results.md | head -40
+  ↳ 319 docs/firstshot_results.md (+9 lines)
+→ Bash: sed -n '1,40p' docs/firstshot_results.md
+  ↳ # First-shot stage 2 — results   (campaign firstshot; rewritten whole whenever a gate decides) (+38 lines)
+→ Bash: sed -n '201,319p' docs/firstshot_results.md
+  ↳ ## Where compression stands against the owner's 2-pt bar (+118 lines)
+→ Bash: python3 - <<'PY' ⏎ import json,glob,os ⏎ files={ ⏎  'Tfrozen_s42_mrqa':'expQ/firstshot/ft_Tfrozen_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json', ⏎  'Tfrozen_s42_hotpot':'expQ/firstshot/ft_Tfrozen_s42/eval/mm_docq…
+  ↳ Exit code 1 (+3 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/ft_Tfrozen_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json')) ⏎ print(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d)) ⏎ r=(d['results'] i…
+  ↳ <class 'dict'> ['summary', 'records'] (+27 lines)
+→ Bash: python3 - <<'PY' ⏎ import json ⏎ files={ ⏎  'Tfrozen_s42_mrqa':'expQ/firstshot/ft_Tfrozen_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json', ⏎  'Tfrozen_s42_hotpot':'expQ/firstshot/ft_Tfrozen_s42/eval/mm_docqa_pisco_…
+  ↳ Tfrozen_s42_mrqa: n=1500 judged=1500 judge=0.7113 answers>1200ch=1 (0.07%) predkey=prediction (+3 lines)
+→ Bash: expmon note -j 201140 --did "precision fix to the verdict line" --saw "T-full s43 MRQA judge is .7247, not .7253 (rounding when read off the paired table); HotpotQA .6760 is exact" --next "paired differences are unchanged: +1.0 pt MRQA, +9.…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cat > /tmp/gate3_new.md <<'EOF' ⏎ ## Gate 3 / arm T — READ at seed 42: **a frozen compressor costs text accuracy. GATE 3 FAILS.** (2026-12-18) ⏎  ⏎ Arm T asks the second half of the campaign's question: do slots from a **frozen** compressor…
+  ↳ replaced lines 209..307 with 106 lines; file now 329 lines
+→ Bash: python3 - <<'PY' ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ old = """**Arm T's budget: 55 GPU-h authorised, 45.5 measured as spent** (two smokes 1.0 + four finetunes 42.7 + ⏎ three reads 2.8 ≈ 46.5 including the reads) and ≈ 0.9 m…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ old_start = s.index("**Status 2026-12-18 03:30") ⏎ old_end = s.index("## Arm D — the new stage 2, as it ran") ⏎ new = """**Status 2026-12-18 13:30 — BOTH PARTS OF THE OWN…
+  ↳ ok 328 lines
+→ Bash: python3 - <<'PY' ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ anchor = "set at or near the bar (photos and text ceilings are *provisional*: those two no-compression files were\nnever re-read with today's code; the document ceiling w…
+  ↳ ok
+Now the hand-off to the dependent campaign and the display refresh.
+→ Bash: expmon handoff tell "Freezing the compressor during the finetune costs text accuracy even when that compressor HAS already been finetuned on question answering: T-frozen minus T-full, paired n 1,500 each, Qwen3-8B rubric judge, cap 512 — MR…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 600): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Freezing the compressor in the finetune costs text accuracy even when it HAS already been finetuned on QA: frozen minus trained, paired n 1,500, judge, cap 512 — MRQA -2.3 pt [-3.9,-0.8] p .004, HotpotQA(10 par.) -4.6 p…
+  ↳ news n6fc707 posted by pisco:firstshot: Freezing the compressor in the finetune costs text accuracy even when it HAS already been finetuned on QA: frozen minus trained, paired n 1,500, judge, cap 512  (+1 lines)
+→ Bash: expmon display --exp firstshot 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_firstshot.html   (73 rows: 0 results + 73 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: expmon gripe --open --search "display results" 2>&1 | head -20
+  ↳ == 10 open report(s) matching 'display results', every machine, newest first == (+15 lines)
+→ Bash: expmon gripe --same a95163a1 "still true at the end of campaign firstshot: 'expmon display --exp firstshot' writes '73 rows: 0 results + 73 runs; 0 media files' although every gate cell carries a judge number in 'expmon grid firstshot'. The…
+  ↳ logged as a +1 of a95163a1 (entry afb32cec) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+12 lines)
+→ Bash: for j in 201185 201186; do echo "===== $j"; cat check_move_freeze_$j.out 2>/dev/null | tail -30; done
+  ↳ ===== 201185 (+21 lines)
+→ Bash: expmon verdict 201185 best "Module-move check PASSES at seed 42 (the law's extra health bar for the frozen arm, CAMPAIGN.md:55), CPU 0 GPU-h, COMPLETED 0:0: init_T_s42 vs ft_Tfrozen_s42/model — compressor lora_A / lora_B / token_adapter and…
+  ↳ ⚠ the note states no n (cells / pairs / queries, e.g. n=12, 12/12, 12 of 12, 12 clips), p or control — a closing number without its denominator is not a result (law: Decision gates; VOID / superseded  (+1 lines)
+→ Bash: expmon verdict 201185 2>&1 | head -3; echo ---; grep -c "201185" .expmon/verdicts.jsonl; grep -c "201186" .expmon/verdicts.jsonl
+  ↳ Usage: expmon verdict <jobid> <open|closed|best|runner-up|void> [note] (+3 lines)
+→ Bash: python3 - <<'PY' ⏎ p='docs/firstshot_results.md' ⏎ s=open(p).read() ⏎ old = """is therefore exactly **0.0 %**, and the decoder did train (loss .519 → .365 at seed 42, gradient norms ⏎ .03–.09 throughout). The per-module movement report the …
+  ↳ ok
+→ Bash: squeue -j 201184 -h -o "%T %M %R" 2>/dev/null; echo "---"; expmon display --exp firstshot 2>&1 | tail -2
+  ↳ RUNNING 4:44 homer-010 (+2 lines)
+→ Bash: cat > campaign_firstshot/STATE.md <<'EOF' ⏎ # STATE — campaign firstshot   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 15 — 2026-12-18 13:09, woken because **jobs 201138, 201139 and 201140 left the queue** (the condition…
+  ↳ 249 campaign_firstshot/STATE.md
+→ Bash: expmon note --did "wake 15: GATE 3 READ AT SEED 42 — it FAILS; the freeze is proven four ways; the last cell is running" --saw "T-frozen s42 minus T-full s42, paired n 1,500 each, judge, cap 512: MRQA .7113 vs .7347 = -2.3 pt [-3.9,-0.8] p …
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --did "wake 15: GATE 3 READ AT SEED 42 — it FAILS; the freeze is proven four ways; the last cell is running" --saw "T-frozen s42 minus T-full s42, paired n 1,500 each, judge, cap 512: MRQA .7113 vs .7347 = -2.3 pt [-3.9,-…
+  ↳ expmon note: 183 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:201184 max 2h\nfull\n' > campaign_firstshot/NEXT && cat campaign_firstshot/NEXT
+  ↳ wake-when job:201184 max 2h (+1 lines)
+**Gate 3 is read at seed 42 and it fails: freezing the compressor costs text accuracy.** Both parts of this campaign's question are now answered "no".
+
+## Done this wake
+
+| comparison (seed 42, n 1,500 paired per set) | frozen compressor, judge accuracy ↑ (%, full system) | trained compressor ↑ (%) | difference (pt, 95% CI, McNemar p) | bar | verdict |
+|---|---|---|---|---|---|
+| MRQA out-of-domain text questions, 4 passages | 71.1 | 73.5 | **−2.3** [−3.9, −0.8] p .004 | ≥ −2 pt, interval not wholly below 0 | **MISS** |
+| HotpotQA multi-hop, 10 paragraphs | 62.9 | 67.5 | **−4.6** [−6.3, −2.8] p .000 | same | **MISS** |
+
+The loss sits where the task is hardest: −5.7 pt on the 1,197 "bridge" questions (two paragraphs must be joined), −0.3 pt on the 303 "comparison" questions. Freezing does train 21 % faster (9 h 23 m vs 11 h 54 m for the same 31,936 rows) — that is all it buys.
+
+Also settled: the extra text training rows still move text answers at seed 43 (+9.1 pt HotpotQA [+6.9, +11.2], +1.0 pt MRQA), so the gate's precondition holds at both seeds; the uncompressed-decoder known positive is recovered (+8.2 pt over the trained-compressor arm). The last finetune (frozen, seed 43) is a clean 1-epoch run, and the freeze is now proven four ways at both seeds — log line, 0 trainable compressor parameters, bit-identical weight files, and a per-module report showing 0.0 % of compressor/connector entries changed against 83 % of the decoder's adapter.
+
+## Running now
+One cell: job 201184, the read of the frozen twin at seed 43 (≈ 14:25). It completes the record; by the gate's own wording a pass needed both seeds, so it cannot change the fail.
+
+## Your action
+Nothing. The next wake reads that last file, then closes the campaign (report → retro → stand-down). Arm T spent 46.5 of its 55 authorised GPU-hours.
+→ StructuredOutput: {"summary": "Gate 3 read at seed 42: a FROZEN compressor costs text accuracy — frozen minus trained, paired n 1,500 per set, Qwen3-8B rubric judge, 512-token cap: MRQA .7113 vs .7347 = -2.3 pt [-3.9,-0.8] p .004 (54 won/89 lost); HotpotQA a…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.2162 turns=64 is_error=False denials=0
+== declared: {"summary": "Gate 3 read at seed 42: a FROZEN compressor costs text accur…", "next": "wake-when", "wake_when": "job:201184 max 2h", "launched": ["201184 — read of T-frozen seed 43 (MRQA + HotpotQA TOPK=10, …", "201185 — per-module movement check init_T_s42 vs ft_Tfrozen_…", "201186 — per-module movement check init_T_s43 vs ft_Tfrozen_…"], "verdicts": [{"jobid": "201139", "verdict": "closed", "note": "GATE 3 FAILS at seed 42: frozen minus trained compressor, MR…"}, {"jobid": "201140", "verdict": "best", "note": "Gate 3's precondition PASSES at seed 43 on HotpotQA: T-full …"}, {"jobid": "201138", "verdict": "best", "note": "T-frozen seed 43, the campaign's last finetune: COMPLETED 0:…"}, {"jobid": "201185", "verdict": "best", "note": "Module-move check PASSES at seed 42: compressor and connecto…"}, "… +1 more"], "gripes": ["+1 to a95163a1 (defect): 'expmon display --exp firstshot' st…"]}
+== final:
+{"summary":"Gate 3 read at seed 42: a FROZEN compressor costs text accuracy — frozen minus trained, paired n 1,500 per set, Qwen3-8B rubric judge, 512-token cap: MRQA .7113 vs .7347 = -2.3 pt [-3.9,-0.8] p .004 (54 won/89 lost); HotpotQA at 10 paragraphs .6287 vs .6753 = -4.6 pt [-6.3,-2.8] p .000 (61/130), the loss concentrated in bridge questions (-5.7 pt, n 1,197) not comparison ones (-0.3 pt, n 303). Bar was >= -2 pt on BOTH sets with no CI wholly below 0 — missed on both, both CIs wholly below 0, so GATE 3 FAILS (job 201139). Gate 3's precondition PASSES at seed 43 too: T-full s43 minus arm A s43 = +9.1 pt HotpotQA [+6.9,+11.2] p .000 and +1.0 pt MRQA [-0.7,+2.7] (201140); the blocking known positive is recovered (uncompressed - T-full s43 = +8.2 pt [+6.1,+10.3], bar >= +5). The campaign's last finetune, T-frozen s43 (201138), is healthy: 499/499 steps = 31,936 rows = 1 epoch, 0 NaN in 69 loss points, 0 OOM, config check 7 diffs / 0 unexpected, 9:27:29 = 9.5 GPU-h; freeze proven bit-for-bit (compressor_state.pt 1843e73a and connector.pt f3bc774d identical to init_T_s43, T-full s43's connector differs). The law's per-module movement check ran at both seeds (201185/201186, 0 GPU-h): compressor LoRA-A/B, token adapter, connector linears and norm gain all 0.0% of entries changed and 0.0000 of norm moved; decoder LoRA-A 83.3% / LoRA-B 83.2%. Freezing trains 21% faster (9.4-9.5 vs 11.9 GPU-h, same rows) and that is all it buys. Launched the final cell (201184, read of T-frozen s43 = gate 3 at seed 43, ~55 min); it completes the record and cannot change the verdict, since a pass needed both seeds. Rewrote the gate-3 half and status of docs/firstshot_results.md, refreshed expmon display, posted news n6fc707 to the project's campaigns, +1 to gripe a95163a1. Arm T: 46.5 of 55 GPU-h measured spent, ~47.4 committed; 31 of 35 cells. Next wake reads 201184 then runs close-out (report, retro, standby) because the stop rule is then met.","next":"wake-when","wake_when":"job:201184 max 2h","launched":["201184 — read of T-frozen seed 43 (MRQA + HotpotQA TOPK=10, pisco, MNT=512 PX=1003520 CML=4096) = gate 3 at seed 43, ~0.9 GPU-h","201185 — per-module movement check init_T_s42 vs ft_Tfrozen_s42 (CPU, 0 GPU-h)","201186 — per-module movement check init_T_s43 vs ft_Tfrozen_s43 (CPU, 0 GPU-h)"],"verdicts":[{"jobid":"201139","verdict":"closed","note":"GATE 3 FAILS at seed 42: frozen minus trained compressor, MRQA -2.3 pt [-3.9,-0.8] p .004 and HotpotQA(10 par.) -4.6 pt [-6.3,-2.8] p .000, n 1,500 paired each; bar >= -2 pt on both with no CI wholly below 0. Read healthy (COMPLETED 0:0 55:21, 1500/1500 judged both sets, judge_unparseable 0, 0 exceeds)"},{"jobid":"201140","verdict":"best","note":"Gate 3's precondition PASSES at seed 43 on HotpotQA: T-full s43 minus arm A s43 = +9.1 pt [+6.9,+11.2] p .000 (202/65); MRQA +1.0 pt [-0.7,+2.7] p .284. Known positive recovered: uncompressed - T-full s43 = +8.2 pt. Exact MRQA accuracy .7247 (a correction to the .7253 first wr
+== rc=0 secs=723
+== verify: 12/18
+== codereview: none
