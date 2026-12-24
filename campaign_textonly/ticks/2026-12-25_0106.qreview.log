@@ -1,0 +1,51 @@
+== question review 2026-12-25_0106  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/QREVIEW_INPUT.md
+== session b68ba3a9-7505-421d-a26a-483b3b4c2c50  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign textonly (law sha 5237ad2f593033f2) (+231 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/QREVIEW_INPUT.md
+  ↳ 233	| a file this campaign needs is queued or running under a sibling or a pisco chat | do NOT launch a twin: `wake-when job:<its id>` and reuse the file | never touch that job | (+162 lines)
+→ Glob: {"pattern": "scripts/textonly/*"}
+→ Glob: {"pattern": "campaign_textonly/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textonly/ft_to.sbatch
+  ↳ 1	#!/bin/bash (+118 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch
+  ↳ 1	#!/bin/bash (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model/config.json
+  ↳ 1	{ (+40 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_text_5M_spread/model/config.json
+  ↳ 1	{ (+37 lines)
+→ Grep: {"pattern": "model_name_or_path|training_dataset|samples", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/training_config.yaml", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 26:  training_dataset: /beegfs/scratch/user/hdejean/pisco/data/firstshot_s2_pdfa,/beegfs/scratch/user/hdejean/pisco/data/firstshot_wiki_desc,/beegfs/scratch/user/hdejean/pisco/data/firstshot_s2_photos (+2 lines)
+→ Grep: {"pattern": "CHUNK", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_mnt.sbatch", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_mnt.sbatch
+  ↳ 1	#!/bin/bash (+23 lines)
+→ Grep: {"pattern": "CHUNK", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ 48:CHUNKARG=""; [[ "${CHUNK:-0}" == "1" ]] && { CHUNKARG="--chunk_docs"; SUF="${SUF}_chunk"; }   # env CHUNK=1: split long text documents into chunks instead of truncating (+1 lines)
+→ Grep: {"pattern": "chunk", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "head_limit": 40, "-i": true}
+  ↳ 15:The pisco modes build their compressor chunks and "Document j:" background through (+30 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 155	    print("Training config:") (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/train.py
+  ↳ 255	    if trainer.is_world_process_zero(): (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune.yaml
+  ↳ 1	defaults: (+39 lines)
+I've read the full review input, the campaign's launcher, the shared eval path, the finetune config, and both start-model configs. Here is my review.
+
+**What I verified on disk (beyond the law's own text):**
+- `scripts/textonly/ft_to.sbatch` exists and changes exactly one thing per rung: the start model (`++model_name_or_path=...`), the row count, or the learning rate; everything else (data, batch, chunk lengths, optimiser) is one shared block.
+- `pisco/configs/finetune.yaml:30` → `training_dataset: maxoul/pisco_finetuning_data` with the plain text RAG collator, so every rung really trains on text questions with question-independent compression.
+- The two start models share the architecture that matters: `compr_rate 8`, `compressor_mem_layout "spread"`, `mem_position_stride 8`, connector MLP 4096, LoRA r 64, both backbones `Qwen/Qwen3.5-4B`. The page-pretrained start was itself built on the text-pretrained one (`expQ/firstshot/D/training_config.yaml:42`), so the three rungs are a nested ladder, not three unrelated models.
+- The deciding 256-token-chunk read exists in the shared eval code (`eval_mm_4b.sh:48`, `CHUNK=1 → --chunk_docs`) and writes its own result file, so it cannot overwrite the one-chunk read.
+- `pisco/train.py:163-174` does build a model with no start checkpoint, and `pisco/train.py:263` sets seed 42 at module level before the model is built.
+→ StructuredOutput: {"decision": {"text": "Whether the next training chains keep text pretraining and keep page pretraining before the question finetune, how many question rows and which learning rate that finetune gets, and which single text-only model become…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.1416 turns=18 is_error=False denials=0
+== declared: {"decision": {"text": "Whether the next training chains keep text pretraining and k…", "evidence": "The decision it serves: (1) which stages the next chains kee…", "file": ""}, "decisive": {"answer": "yes", "why": "Each rung changes only the start weights, or only the row co…", "evidence": "Deciding differences: **S1 − F** (text pretraining) and **S2…", "file": ""}, "missing": [{"what": "The second cell of the no-pretraining rung is run with a dif…", "why": "Both of its cells build the model under the same module-leve…", "blocks": false, "evidence": "The seed changes the data order and dropout only: arm F's ne…", "file": ""}, {"what": "The learning-rate comparison is also run at 28,000 rows, not…", "why": "The rate is varied only at 100,000 rows (781 optimiser steps…", "blocks": false, "evidence": "| **L. the learning rate** | `ft_to.sbatch L <seed>` | `hf_t…", "file": ""}, {"what": "Before the first gate is read, one recorded model pair with …", "why": "All of the pre-registered known positives are re-derived fro…", "blocks": false, "evidence": "on MRQA the deciding read of gates 1 and 2 is the 256-token-…", "file": ""}], "summary": "This campaign asks which pretraining steps a text-only compr…"}
+== final:
+{"decision":{"text":"Whether the next training chains keep text pretraining and keep page pretraining before the question finetune, how many question rows and which learning rate that finetune gets, and which single text-only model becomes the fixed reference every later training-set recipe is tested against.","evidence":"The decision it serves: (1) which stages the next chains keep (is text pretraining needed? does page pretraining help","file":""},"decisive":{"answer":"yes","why":"Each rung changes only the start weights, or only the row count, or only the learning rate (checked in the launcher scripts/textonly/ft_to.sbatch, which shares one finetune block), and all three starts share compression rate 8, the spread slot layout, stride 8 and the same backbone, with the page-pretrained start built on top of the text-pretrained one — so the ladder is nested and each difference isolates one training step. The score is judge accuracy on two external text question sets, paired per question at n 1,500, at two seeds, beside the uncompressed decoder and a swapped-document floor, which is the quantity the decision uses. Outcomes change the answer: a tie between the no-pretraining rung and the text-pretrained rung lets the next chains drop a pretraining stage that cost four cards for eighty hours, a two-point gain keeps it, and the same bar on rows and rate picks the finetune size. The read path is proven to load a text-only checkpoint, the no-pretraining build has its own smoke before any counted run, and the deciding chunked reading exists in the shared eval code.","evidence":"Deciding differences: **S1 − F** (text pretraining) and **S2 − S1** (page pretraining on text).","file":""},"missing":[{"what":"The second cell of the no-pretraining rung is run with a different model-initialisation seed as well as a different data order, so the one rung whose connector and adapters start from random numbers is replicated over two draws of that random start.","why":"Both of its cells build the model under the same module-level seed 42, so a single unlucky random connector would depress both replicates alike and be read as proof that text pretraining earns its place; every other rung starts from fixed trained weights, so only this one carries that risk.","blocks":false,"evidence":"The seed changes the data order and dropout only: arm F's new connector and adapters are initialised under the module-level seed 42 at both seeds.","file":""},{"what":"The learning-rate comparison is also run at 28,000 rows, not only at 100,000, so the rate handed to the page chain is measured at the number of rows that chain actually trains on.","why":"The rate is varied only at 100,000 rows (781 optimiser steps) while the page chain's finetune is 28,000 rows (218 steps), and the best rate moves with the number of steps, so a 'no difference registered, keep 2e-5' reading at the large size may not hold at the small one; the extra cell is about 2.5 GPU-h per seed.","blocks":false,"evidence
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)
