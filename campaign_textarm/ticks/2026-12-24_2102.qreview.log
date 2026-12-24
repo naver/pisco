@@ -1,0 +1,49 @@
+== question review 2026-12-24_2102  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+== session a61e7c0f-8686-47fb-a2bc-f6bd3d5060d4  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign textarm (law sha 86c68c67308fe09c) (+231 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 233	   the wake hook: a refusal is a signal to write BLOCKED.md, never to find another spelling. The tick commits for you. (+121 lines)
+Now let me check what the arms really run.
+→ Glob: {"pattern": "scripts/textarm/*"}
+→ Glob: {"pattern": "scripts/firstshot/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textarm"}
+  ↳ scripts/textarm/ft_ta.sbatch (+10 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/firstshot"}
+  ↳ scripts/firstshot/__pycache__/inventory.cpython-39.pyc (+35 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/ft_ta.sbatch
+  ↳ 1	#!/bin/bash (+97 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/ft_T.sbatch
+  ↳ 1	#!/bin/bash (+87 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/ft_fs.sbatch
+  ↳ 1	#!/bin/bash (+73 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/build_text_ft.py
+  ↳ 1	"""First-shot campaign, arm T (text questions in the finetune): 4,000 TEXT question rows in the finetune schema (+94 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/configs/finetune_mm.yaml
+  ↳ 1	# MULTIMODAL RAG finetuning: retrieved documents are page images (and/or text passages). (+58 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/cut_count.py
+  ↳ 1	"""Campaign textarm, gate 0 (b), CPU: is the text chunk limit live at all? (+68 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/build_pagetype_ft.py
+  ↳ 1	"""Campaign textarm, arm B: question rows on the page types the finetune lacks (tables, web pages, app screens, (+153 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/firstshot_dataset.md
+  ↳ 45	Short texts: 5,000 real questions (median 11 tokens) and 5,000 short passages (median 29), from (+24 lines)
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/eval_power_proposal.md
+  ↳ 1	# Bigger test or bigger bets? (proposal, 2026-12-24) (+59 lines)
+→ Glob: {"pattern": "*text*/dataset_dict.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+→ Grep: {"pattern": "repeat set|heldout_docs_1m|new-type", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md", "output_mode": "content", "-n": true}
+  ↳ 9:[Omitted long matching line] (+4 lines)
+  ↳ eval_data/text_hotpotqa_1500/dataset_dict.json (+18 lines)
+I've read the law, the owner's question, the launchers (`scripts/textarm/ft_ta.sbatch`, `scripts/firstshot/ft_T.sbatch`, `ft_fs.sbatch`), the row builders, the collator default (`compressor_max_length: 256`), and the project's own power analysis. Here is my review.
+→ StructuredOutput: {"decision": {"text": "Whether the next chains' default finetune set stays as it is today — document pages, photographs, plus the 4,000 text questions already tested — or is widened with more text questions and with questions on the page ty…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5639 turns=20 is_error=False denials=0
+== declared: {"decision": {"text": "Whether the next chains' default finetune set stays as it is…", "evidence": "The decision it serves: the default finetune set of the next…", "file": ""}, "decisive": {"answer": "yes", "why": "Two of the three parts can change the owner's choice. The pa…", "evidence": "paired per question against that arm's named baseline, at BO…", "file": ""}, "missing": [{"what": "Before the finetunes that add question rows on tables, web p…", "why": "As written, that arm's only deciding set is the 1,500-questi…", "blocks": true, "evidence": "Arm B's honest limit, stated before it runs: tables, web pag…", "file": ""}, {"what": "Name here the held-out TEXT set, with its question count and…", "why": "The repeat rule names a set only for a document claim and fo…", "blocks": false, "evidence": "Here the repeat set is `heldout_docs_1m` + `heldout_charts_1…", "file": ""}, {"what": "Every gate table also reports the two seeds' pooled paired d…", "why": "Every recipe change measured since mid-November landed betwe…", "blocks": false, "evidence": "| +3 pt at both seeds (today's bar) | 0% | 3% | 25% | 70% | …", "file": "docs/eval_power_proposal.md"}], "summary": "Two of the three questions can be settled as drafted: the fi…"}
+== final:
+{"decision":{"text":"Whether the next chains' default finetune set stays as it is today — document pages, photographs, plus the 4,000 text questions already tested — or is widened with more text questions and with questions on the page types it lacks, and whether the text chunk limit stays at 256 or goes to 1,024.","evidence":"The decision it serves: the default finetune set of the next chains.","file":""},"decisive":{"answer":"yes","why":"Two of the three parts can change the owner's choice. The part that separates 'more text rows' from 'the longer text chunk limit' trains one model and reads it against two baselines that already exist on disk, on the two text question sets where an effect of this exact kind (+9.7 / +9.1 pt) is already recorded at both seeds, with a pre-registered reading fixed before the cells; a CPU count can even close it for 0 GPU-h if the limit cuts no training document. The 'more text questions' part trains from the same stage 2 on rows built by a script that already excludes every eval question, is judged on those same text sets, and carries a document/photograph cost guard — a pass and a fail lead to different default sets. The weak part is the one that adds questions on tables, web pages, screens and diagrams: its deciding set is the 1,500-question document test, which holds none of those four page types (see the first missing item).","evidence":"paired per question against that arm's named baseline, at BOTH seeds: (a) and (c) judge accuracy on `eval_data/text_hotpotqa_1500` (10 paragraphs) and `eval_data/text_mrqa_ood_1500`; (b) judge accuracy on documents `eval_data/mm_docqa_1500_1m`.","file":""},"missing":[{"what":"Before the finetunes that add question rows on tables, web pages, screens and diagrams are launched, this law states the held-out set those rows are meant to raise — its question count, its baseline and its pass bar — and that arm runs only once that set exists and has recovered the uncompressed-decoder known positive, and is not trained at all if the set cannot be built.","why":"As written, that arm's only deciding set is the 1,500-question document test, which contains none of the four page types it adds, and the law's own prediction is that it moves documents by less than its +3-pt bar — so no outcome of roughly 34 GPU-hours can answer the owner's part (b), 'do they raise anything, and on which set?'. The conditional held-out set has a minimum size (300 questions) and a known positive (+10 pt) but no pass bar, while the law's own measured half-widths at 365 and 500 questions are ±4.4 and ±2.6 pt, so a bar written after the numbers are seen would be a post-hoc reading.","blocks":true,"evidence":"Arm B's honest limit, stated before it runs: tables, web pages, screens and diagrams have NO evaluation set","file":""},{"what":"Name here the held-out TEXT set, with its question count and its bar, on which a text gain that clears the sign test but not the noise band gets its one repeat — `eval_data/longdoc_text
+== rc=0
+== question review: findings (decisive=yes, 1 missing that block, 2 advice, 0 dropped)

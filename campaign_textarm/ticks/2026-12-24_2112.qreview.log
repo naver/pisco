@@ -1,0 +1,45 @@
+== question review 2026-12-24_2112  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+== session f04e4952-1068-4ac4-966c-62b1fee99f66  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign textarm (law sha 51bbc4f9e988b5c8) (+227 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 229	2. Cancel only campaign-owned jobs, only via `expmon kill`. Never `rm` a run dir — rename it `VOID_<name>` (enforced). (+125 lines)
+Now let me check what the arms actually run.
+→ Glob: {"pattern": "scripts/textarm/*"}
+→ Glob: {"pattern": "scripts/firstshot/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textarm"}
+  ↳ scripts/textarm/ft_ta.sbatch (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/ft_ta.sbatch
+  ↳ 1	#!/bin/bash (+97 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 570	        if query_compr_rate is not None and not compress_query: (+69 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/build_pagetype_ft.py
+  ↳ 1	"""Campaign textarm, arm B: question rows on the page types the finetune lacks (tables, web pages, app screens, (+161 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/build_text_ft.py
+  ↳ 1	"""First-shot campaign, arm T (text questions in the finetune): 4,000 TEXT question rows in the finetune schema (+79 lines)
+→ Glob: {"pattern": "text_*_1500/dataset_info.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+→ Glob: {"pattern": "ft_Tfull_s4*/model/config.json", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/firstshot"}
+  ↳ expQ/firstshot/ft_Tfull_s42_smoke20/model/config.json (+2 lines)
+  ↳ No files found
+→ Glob: {"pattern": "*/state.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+  ↳ eval_data/slotcheck_dense100_smoke/state.json (+5 lines)
+→ Glob: {"pattern": "text_hotpotqa_1500/**/*.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+→ Grep: {"pattern": "annotation|cauldron|hitab|visualmrc|ai2d|screen2words", "path": "/beegfs/scratch/user/hdejean/pisco/docs/firstshot_dataset.md", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 40:New page types (the_cauldron train splits, 1,003,520 px, no duplicates): scans (DocVQA) 10,000; app screens 4,000; (+1 lines)
+  ↳ eval_data/text_hotpotqa_1500/shards/00000/state.json (+8 lines)
+→ Grep: {"pattern": "texts|question|answer|cauldron", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/firstshot", "output_mode": "content", "-n": true, "glob": "*.py", "head_limit": 40}
+  ↳ scripts/firstshot/build_text_ft.py:1:"""First-shot campaign, arm T (text questions in the finetune): 4,000 TEXT question rows in the finetune schema (+41 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/build_pages.py
+  ↳ 60	        if already >= target: (+39 lines)
+I've read the law, the owner's question, the arm launcher, and both row builders. Here is my review.
+→ StructuredOutput: {"decision": {"text": "Which rows the next default question-finetune set should hold: keep today's 28,000 page-and-photo set, keep the version that adds 4,000 text rows with the raised text chunk limit, or widen it further with more text ro…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.0914 turns=18 is_error=False denials=0
+== declared: {"decision": {"text": "Which rows the next default question-finetune set should hol…", "evidence": "The decision it serves: the default finetune set of the next…", "file": ""}, "decisive": {"answer": "yes", "why": "For the two text parts the pieces are all real: both sides o…", "evidence": "PASS = on the arm's deciding set **≥ +2 pt with the 95% CI a…", "file": ""}, "missing": [{"what": "The missing-page-types part is decided only on the held-out …", "why": "The law states the deciding number twice and the two stateme…", "blocks": true, "evidence": "(b) judge accuracy on documents `eval_data/mm_docqa_1500_1m`…", "file": ""}, {"what": "Before the page-type rows are believed, the held-out page-ty…", "why": "The training rows and the held-out set come from one builder…", "blocks": false, "evidence": "Rows are one question on one gold page + 3 pages of the OTHE…", "file": ""}, {"what": "Every arm that could become the default set — the page-type …", "why": "The cost guard is written only for documents and photographs…", "blocks": false, "evidence": "SW  same-size twin of W: page rows 20,000 -> 12,000, so 32,0…", "file": "scripts/textarm/ft_ta.sbatch"}], "summary": "The campaign can settle what rows the next default finetune …"}
+== final:
+{"decision":{"text":"Which rows the next default question-finetune set should hold: keep today's 28,000 page-and-photo set, keep the version that adds 4,000 text rows with the raised text chunk limit, or widen it further with more text rows and with question rows on the page types the set lacks (tables, web pages, screens, diagrams).","evidence":"The decision it serves: the default finetune set of the next chains.","file":""},"decisive":{"answer":"yes","why":"For the two text parts the pieces are all real: both sides of every comparison are models that already exist and were trained on this task (the 32,000-row text finetune and the 28,000-row default finetune at seeds 42 and 43), the deciding sets are the project's own 1,500-question multi-paragraph and out-of-domain text sets, the metric is the judge accuracy the owner decides on, paired per question at both seeds, and a known positive (uncompressed decoder minus the baseline) must be recovered before any gate reads. A result of +2 pt or more on text at both seeds would make the wider set the default; a flat or negative result would keep today's set, so outcomes differ. The attribution part is a clean split of one measured total into two differences (rows at the old chunk limit, then the chunk limit at the same rows), and a zero-GPU count of how many training rows the 256-token cut actually touches can close it before any training hour is spent. The weak part is the missing-page-types part: the law names its deciding set twice and differently (see the first missing item), and its held-out set is written by the same question generator, in the same builder run, as that arm's training rows, so a win there could be answer-style matching rather than better reading.","evidence":"PASS = on the arm's deciding set **≥ +2 pt with the 95% CI above 0 at BOTH seeds** — W: MRQA **or** HotpotQA","file":""},"missing":[{"what":"The missing-page-types part is decided only on the held-out new-type set of 600 questions built before that arm runs, with the 1,500-question document set read beside it as a cost guard that never decides that part.","why":"The law states the deciding number twice and the two statements disagree: the mission says this part is decided by judge accuracy on the document set, while the gate says the held-out new-type set decides and documents 'decide nothing alone (they hold none of the four page types)'. An unattended agent re-reading the law each wake can take either reading, and on the document reading no outcome could settle the part — the law's own prediction says that arm moves documents by less than +3 pt precisely because those page types are in no evaluation set.","blocks":true,"evidence":"(b) judge accuracy on documents `eval_data/mm_docqa_1500_1m`.","file":""},{"what":"Before the page-type rows are believed, the held-out page-type read is repeated on a set whose questions and answers come from the page collections' own annotations (recoverable because each stored page keeps its so
+== rc=0
+== question review: findings (decisive=yes, 1 missing that block, 2 advice, 0 dropped)

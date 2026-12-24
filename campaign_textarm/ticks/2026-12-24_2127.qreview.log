@@ -1,0 +1,51 @@
+== question review 2026-12-24_2127  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+== session f07794d1-a817-40d0-99fe-aa906543a406  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign textarm (law sha 898af605488086f6) (+223 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/QREVIEW_INPUT.md
+  ↳ 225	**One variable per round (owner 2026-10-30):** no second change enters a running arm; park it for the next round. (+129 lines)
+Now let me check what the arms really run — the collator's chunk limit, the builders, and the launchers.
+→ Read: /beegfs/scratch/user/hdejean/pisco/pisco/mm_collator.py
+  ↳ 560	            decoder_max_length=decoder_max_length, (+89 lines)
+→ Glob: {"pattern": "scripts/textarm/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Bash: ls -la /beegfs/scratch/user/hdejean/pisco/scripts/textarm/ 2>&1 | head -40
+  ↳ <tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>
+→ Glob: {"pattern": "*\", \"scripts/textarm/*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textarm"}
+  ↳ No files found
+→ Glob: {"pattern": "**/*.py", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textarm"}
+  ↳ scripts/textarm/dryrun_ft.py (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/cut_count.py
+  ↳ 1	"""Campaign textarm, gate 0 (b), CPU: is the text chunk limit live at all? (+68 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/build_pagetype_ft.py
+  ↳ 1	"""Campaign textarm, arm B: question rows on the page types the finetune lacks (tables, web pages, app screens, (+79 lines)
+→ Grep: {"pattern": "add_argument|def main|scale|n_hotpot", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/firstshot/build_text_ft.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 24:def main(): (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/build_text_ft.py
+  ↳ 1	"""First-shot campaign, arm T (text questions in the finetune): 4,000 TEXT question rows in the finetune schema (+94 lines)
+→ Glob: {"pattern": "**/*.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textarm"}
+  ↳ scripts/textarm/ft_ta.sbatch (+2 lines)
+→ Glob: {"pattern": "**/*", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textarm"}
+  ↳ campaign_textarm/known_issues.md (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/ft_ta.sbatch
+  ↳ 1	#!/bin/bash (+97 lines)
+→ Glob: {"pattern": "**/relabel*", "path": "/beegfs/scratch/user/hdejean/pisco/scripts"}
+  ↳ scripts/relabel_mm_teacher.py (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/firstshot/relabel_text.sbatch
+  ↳ 1	#!/bin/bash (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textarm/label_agree.py
+  ↳ 1	"""Campaign textarm, gate 0 (d), stdlib + datasets (CPU part of scripts/textarm/label_check.sbatch): of the rows the (+44 lines)
+→ Glob: {"pattern": "eval_data/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*/dataset_dict.json", "path": "/beegfs/scratch/user/hdejean/pisco/eval_data"}
+  ↳ eval_data/mm_docqa_500/dataset_dict.json (+66 lines)
+I've read the law, the owner's question, the collator's chunk-limit path, the row builders, the finetune launcher, and the eval sets on disk. Here is my review.
+→ StructuredOutput: {"decision": {"text": "Which rows the default question-training set should hold from now on: keep today's 28,000 page-and-photo rows plus the 4,000 text rows at the raised text cut, or widen it with more text rows and/or with rows on the pa…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.3199 turns=21 is_error=False denials=0
+== declared: {"decision": {"text": "Which rows the default question-training set should hold fro…", "evidence": "The decision it serves: the default finetune set of the next…", "file": ""}, "decisive": {"answer": "yes", "why": "Each of the owner's three parts gets a trained comparison th…", "evidence": "PASS = on the arm's deciding set **≥ +2 pt with the 95% CI a…", "file": ""}, "missing": [{"what": "Before the enlarged text set is trained on, `scripts/textarm…", "why": "The label-quality check is written for the page-type rows on…", "blocks": false, "evidence": "The uncompressed decoder answers 100 sampled arm-B rows from…", "file": ""}, {"what": "The hand-off that asks for the annotation-question version o…", "why": "The page-type part of the owner's question is conditioned on…", "blocks": false, "evidence": "**If the annotation version is not on disk and dry-run clean…", "file": ""}, {"what": "If both the extra text rows and the page-type rows pass thei…", "why": "The owner asks which additions raise the answers, in the plu…", "blocks": false, "evidence": "a passing finetune set reaches the pisco chats as a candidat…", "file": ""}], "summary": "The campaign decides which rows the next default question-tr…"}
+== final:
+{"decision":{"text":"Which rows the default question-training set should hold from now on: keep today's 28,000 page-and-photo rows plus the 4,000 text rows at the raised text cut, or widen it with more text rows and/or with rows on the page types it has none of — and, inside that, whether the text gain already seen came from the added rows or from raising the text cut.","evidence":"The decision it serves: the default finetune set of the next chains.","file":""},"decisive":{"answer":"yes","why":"Each of the owner's three parts gets a trained comparison that isolates one change against a baseline that already exists and that already showed the effect (the text arm beat the plain finetune by +9.7 / +9.1 points on multi-paragraph text questions). All new trainings start from the same earlier-stage model both baselines were trained from, so the comparison is not confounded by the starting point. The deciding numbers are paired judge accuracy at two seeds on sets that exist on disk (text_hotpotqa_1500, text_mrqa_ood_1500, mm_docqa_1500_1m, mm_naturalqa_1500, longdoc_mixed_1500, longdoc_text_1500, heldout_docs_1m, heldout_charts_1m), each gate carries a known-positive the metric must recover, and the cost guard on documents and photographs is the owner's own condition. I checked the mechanism the 'rows versus text cut' part rests on: the collator applies the chunk limit only to text documents (pisco/mm_collator.py:607, image documents take the image path and the page rows store an empty text), so the three trained points (28,000 rows at cut 256, 32,000 rows at cut 256, 32,000 rows at cut 1,024) do decompose the two changes cleanly, and the free counting cell can close that part for zero GPU time. The row builder also removes any question whose normalised text appears in an eval set, so a text gain cannot be contamination. Outcomes map to different owner choices in every part: pass means the addition enters the default set, fail means it does not, and the free count alone can decide that the cut was inert.","evidence":"PASS = on the arm's deciding set **≥ +2 pt with the 95% CI above 0 at BOTH seeds**","file":""},"missing":[{"what":"Before the enlarged text set is trained on, `scripts/textarm/label_agree.py` runs on its relabelled rows and must reach the same bar the page-type rows must pass — the teacher's answer contains the stored answer on at least 70% of sampled rows, reported per source beside the 82% measured on the 4,000 text rows already in use — or the rows are rebuilt.","why":"The label-quality check is written for the page-type rows only, yet the 8,000 extra text rows are newly machine-labelled by the same teacher script and are the whole of the owner's 'how many text rows' part. If that relabelling degrades on the new sources, the arm reads as 'more text rows do not help' when the real cause is the labels, and 30 GPU-hours buy a wrong answer. The tool already accepts any relabelled shard, so this costs no GPU time.","blocks":false,"evidence":
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)
