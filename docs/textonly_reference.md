@@ -1,74 +1,112 @@
-# The text-only reference — campaign textonly
+# Text-only PISCO — the reference read (campaign `textonly`)
 
-**What this file is for.** PISCO compresses a document into a small number of slots ("`<MEM>` tokens") and the
-decoder answers from those slots instead of the text. This campaign asks, on plain text only: **which training
-steps does a compressed model actually need, and how many question rows must its finetune see?** The answer is
-meant to become **one fixed text-only reference model** — recipe, scores and cost — that any new training-set
-idea is tested against before anyone spends GPU-hours on page images.
+**What this is.** One fixed text-only waypoint: a compressed model trained on plain text only, read on two
+public question sets with today's judge, so a new training-set recipe can be tested here before anyone spends
+page GPU-hours on it. Owner's words (`campaign_textonly/QUESTION.md:4-5`): *"we need waypoint to compare. and
+text-only maybe a easy one to have"*.
 
-Status: **wake 1, 2026-12-25.** Gate 0 (feasibility) is half read; nothing is trained yet. Tables 2 and 3 are
-empty on purpose — they are filled when the gates decide.
+**The question.** On plain text only, which training steps does a compressed model need to answer as well as the
+uncompressed decoder, and how large must the question finetune be?
 
-Regime of every number below: judge accuracy in [0, 1] from the Qwen3-8B rubric judge, pt = 0.01, answer cap 512
-tokens, n 1,500 questions per set, paired per question, 95% bootstrap interval + exact McNemar test. Compression
-is held at **8 tokens per slot, 53.3 slots per question** throughout.
+**Status 2026-12-25 (wake 2): gate 0 (feasibility) is three parts done of four. No training cell has run yet, so
+tables 2 and 3 below are still empty of this campaign's own rungs.** Spend so far 0.7 of 185 GPU-h.
+
+Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
+questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
+with a bootstrap 95% confidence interval and an exact McNemar test; *pt* = percentage point.
 
 ---
 
-## Table 1 — gate 0, feasibility (does this campaign's instrument work at all?)
+## Table 1 — gate 0, does this campaign's instrument work at all
 
-| check | what it measures | n (paired questions) | number measured | bar | verdict |
+| check | what it measures | n | number measured | bar | verdict |
 |---|---|---|---|---|---|
-| 0(a)-1 known positive, seed 42 | difference in judge accuracy (pt) between two recorded models on HotpotQA — extra-text-rows finetune minus default finetune | 1,500 | **+9.7 pt** [+7.6, +11.7], McNemar p .000, 204 won / 59 lost | re-derive the recorded +9.7 pt within ±0.1 pt | **PASS** (difference 0.0 pt) |
-| 0(a)-2 known positive, seed 43 | same difference at the second seed | 1,500 | **+9.1 pt** [+6.9, +11.2], p .000, 202 / 65 | re-derive the recorded +9.1 pt within ±0.1 pt | **PASS** (difference 0.0 pt) |
-| 0(a)-3 null control | one file paired against itself (must show nothing) | 1,500 | **+0.000 pt** [+0.000, +0.000], 0 discordant | exactly 0.0 | **PASS** |
-| 0(a)-4 blocking positive, MRQA | uncompressed decoder minus the compressed default finetune | 1,500 | **+9.5 pt** [+7.1, +11.7], p .000, 234 / 92 | ≥ +5 pt | **PASS** |
-| 0(a)-5 blocking positive, HotpotQA | uncompressed decoder minus the compressed default finetune | 1,500 | **+23.4 pt** [+20.8, +26.1], p .000, 426 / 75 | ≥ +10 pt | **PASS** |
-| 0(b) train/test overlap, MRQA | share of the 1,500 test questions that also appear in the published finetune set (worst of 28,000 / 100,000 / all 453,023 rows) | 1,500 | **2 questions = 0.13 %** | ≤ 1 % → state as a limit; > 10 % → stop the campaign | **PASS** (stated as a limit) |
-| 0(b) train/test overlap, HotpotQA | same | 1,500 | **0 questions = 0.00 %** | as above | **PASS** |
-| 0(b) train/test overlap, long-text repeat set | same, on `longdoc_text_1500` | 2,246 | **0 questions = 0.00 %** | as above | **PASS** — the set is usable as the repeat set |
-| 0(c) is the no-pretraining path alive? | a 20-step model built from the config with no start checkpoint: finite loss, 0 NaN, model saved, architecture identical to the other rungs, ≥ 90 % non-empty answers on 50 rows | — | **running** (job 204967) | fail drops arm F only | pending |
-| 0(d) does the deciding MRQA read see a known training difference? | the same known positive as 0(a)-1, but read in 256-token chunks (the regime every arm trains in) | 1,500 | **running** (job 204966) | 95 % interval above 0 | pending |
+| 0(a) known positive, HotpotQA seed 42 | extra-text-rows finetune − default finetune, judge accuracy (pt) | 1,500 pairs | **+9.7 pt** [+7.6, +11.7], McNemar p .000, 204 won / 59 lost | re-derive the recorded +9.7 within ±0.1 pt | **PASS** |
+| 0(a) known positive, HotpotQA seed 43 | same, other seed (pt) | 1,500 pairs | **+9.1 pt** [+6.9, +11.2], p .000, 202 / 65 | recorded +9.1 within ±0.1 pt | **PASS** |
+| 0(a) self-pair | a result file paired with itself (pt) | 1,500 pairs | **+0.000**, 0 discordant | exactly 0.0 | **PASS** |
+| 0(a) blocking positive, MRQA | uncompressed decoder − default finetune (pt) | 1,500 pairs | **+9.5 pt** [+7.1, +11.7], p .000, 234 / 92 | ≥ +5 pt | **PASS** |
+| 0(a) blocking positive, HotpotQA | uncompressed decoder − default finetune (pt) | 1,500 pairs | **+23.4 pt** [+20.8, +26.1], p .000, 426 / 75 | ≥ +10 pt | **PASS** |
+| 0(b) overlap, MRQA | questions of the published finetune set that are also test questions (%) | 1,500 test questions vs 453,023 training rows | **0.13 %** (2 questions) at 28k / 100k / the whole set | ≤ 1 % = record as a limit; > 10 % stops the campaign | **PASS**, recorded as a limit |
+| 0(b) overlap, HotpotQA | same (%) | 1,500 | **0.00 %** | as above | **PASS** |
+| 0(b) overlap, long-text repeat set | same (%) | 2,246 rows | **0.00 %** | as above | **PASS** — the repeat set is usable |
+| 0(c) build, arm F | a model built from the config with no pretraining: steps run, loss, saved files, config identity | 20 steps = 2,560 rows | 20/20 steps, mean training loss **1.446**, 0 NaN / 0 OOM / 0 traceback, model saved, config check 14 differences / **0 unexpected**, all **11** architecture keys identical to the text-pretrained start | finite loss, model saved, identity check passes | **PASS** (build half) |
+| 0(c) answers, arm F | share of the 50 sampled MRQA rows the smoke model answers non-empty (%) | 50 rows | running (job 205058) | ≥ 90 % | pending |
+| 0(d) deciding read, MRQA | the same known positive re-derived on the **256-token-chunk** read that decides MRQA (pt) | 1,500 pairs | **+2.7 pt** [+0.9, +4.5], McNemar p .005, 116 won / 76 lost | 95 % interval above 0 | **REGISTERS** — gates 1 and 2 read MRQA as written |
 
-**In plain words.** The measuring instrument works: it reproduces two known training differences to the decimal,
-it reports exactly nothing when there is nothing to report, and it still sees the large gap between the
-uncompressed decoder and a compressed model. The published question set this campaign trains on is effectively
-disjoint from both test sets (at worst 2 questions in 1,500), so scores here are not inflated by memorised
-questions — that overlap is recorded as a limit, and no row was rewritten. Two feasibility cells are still on
-the machines.
+In plain words: the measuring instrument reproduces every difference it is supposed to reproduce, gives exactly
+zero when it compares a file with itself, the published training set does not contain the test questions, a
+model with no pretraining does train, and the read that will decide the MRQA column can see a training difference
+of the size this campaign is looking for.
 
-Evidence: `expQ/textonly/gate0/instrument.txt` (gate 0(a), CPU, 0 GPU-h); job 204838 and
-`expQ/textonly/gate0/smoke_overlap.json` (gate 0(b), CPU, 0 GPU-h); git b793a96.
+Evidence: `expQ/textonly/gate0/instrument.txt` (0(a), CPU, 0 GPU-h); job 204838 with
+`expQ/textonly/cpu_204838.out` and `expQ/textonly/gate0/smoke_overlap.json` (0(b), CPU, 0 GPU-h);
+`expQ/textonly/ft_to_204967.out` (0(c)); `expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (0(d)).
+
+Measured speed, for sizing later runs: **40.1 seconds per optimiser step** at effective batch 128 on one A100
+(job 204967), so one 100,000-row finetune = 781 steps = **8.7 GPU-h**.
 
 ---
 
 ## Table 2 — the ladder and the finetune sizes
 
-Empty: no cell has trained yet. It will carry one row per rung × seed × question set, with judge accuracy,
-the paired difference to its control (pt, 95 % CI, McNemar p, won / lost), the seed floor, the uncompressed
-decoder on the same questions, the **gap to uncompressed** against the owner's 2-pt good-enough bar, the
-compression column (8 tokens per slot, 53.3 slots per question), mean answer length, share of answers at the
-cap, GPU-hours and the health verdict.
+Nothing of this campaign is trained yet. The rows below are the **reads already on disk** that every new rung is
+paired against. Compression is the same everywhere: **8 text tokens per slot, 53.3 slots per question**.
+Uncompressed decoder on the same questions: **MRQA .8067**, **HotpotQA .8120**. The owner's good-enough bar is a
+gap of **≤ 2 pt** to that decoder.
 
-Fixed points it will be read against, all already on disk:
+| model (what it is) | start | rows of question finetune | lr | seed | MRQA judge accuracy ↑ (%, full system, one chunk) | MRQA ↑ (%, 256-token chunks — the deciding read) | HotpotQA judge accuracy ↑ (%, 10 paragraphs) | MRQA gap to uncompressed ↓ (pt, its best read) | GPU-h | job |
+|---|---|---|---|---|---|---|---|---|---|---|
+| uncompressed decoder (no compression) | — | — | — | — | **80.7** | — | **81.2** | 0.0 | — | `expQ/base_qwen35_4b` |
+| page stage 2, no question finetune | page pretraining | 0 | — | — | 68.0 | — | — | 12.7 | — | `expQ/qgen/D_s2` |
+| text pretraining, no question finetune | 5M text chunks | 0 | — | — | 67.4 | — | — | 13.3 | — | 204696 + 204822 |
+| July text-only model (old slot layout) | 5M text chunks | 100,000 | 1e-4 | 42 | 57.7 | **66.5** | 64.5 | 14.2 | — | 204778 / 204871 |
+| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 42 | 71.2 | **70.1** | 57.8 | 9.5 | — | adopted / 204868 |
+| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 43 | 71.5 | — | 58.5 | 9.2 | — | adopted |
+| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 7.2 | 0.4 | adopted / **204966** |
+| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2 | — | adopted |
+| **F** no pretraining | new model from the config | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **S1** text pretraining | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **S2** page pretraining | `firstshot/D` | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 7 | — |
+| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **Z500** the whole set | owner's choice of start | 453,023 | 1e-4 | 42, 43 | behind an owner checkpoint | — | — | — | 0 of 92 | — |
 
-| reference model | what it is | MRQA judge accuracy ↑ | HotpotQA (10 paragraphs) judge accuracy ↑ |
-|---|---|---|---|
-| uncompressed decoder (no compression) | the ceiling, same questions | **.8067** | **.8120** |
-| extra-text-rows finetune, seeds 42 / 43 | best compressed model on record | **.735 / .725** | **.675 / .676** |
-| default finetune, seeds 42 / 43 | today's standard compressed model | **.7120 / .7147** | **.5780 / .5847** |
-| swapped-document floor, uncompressed | each question given another question's documents | **.075** | **.045** |
-| swapped-document floor, compressed | same, default finetune | **.257** | **.240** |
+`ft_Tfull` differs from `ft_D` in **two** declared ways, not one (`docs/firstshot_results.md:238-242`): 4,000
+text-question rows added (28,000 → 32,000) **and** the training text-chunk limit raised from 256 to 1,024 tokens.
+Nothing says which of the two bought its gain; here it serves only as the known positive gate 0 needs.
 
-The floor rows matter: a compressed model answers about a quarter of these questions from the decoder's own
-memory, with no usable document at all. Any gain must be read against that, not against zero.
+**Floor of each set** (the same questions given another question's documents, so the slots cannot hold the
+answer): uncompressed decoder MRQA **7.5 %** / HotpotQA **4.5 %** (job 204874); the compressed default finetune
+MRQA **25.7 %** / HotpotQA **24.0 %** (job 204875) — a compressed model answers a quarter of the questions from
+the decoder's own memory, which is where any score must be read from, not from 0.
+
+The HotpotQA gap is wider than the MRQA column shows: `ft_Tfull` 67.5 / 67.6 % against 81.2 % = **13.7 / 13.6 pt**.
+
+In plain words: today the best text-only compressed reading is **72.7 %** of MRQA questions and **67.6 %** of
+HotpotQA questions answered, against **80.7 %** and **81.2 %** for the same decoder reading the text uncompressed
+— a gap of 7 to 14 pt, far outside the 2-pt bar. Whether more pretraining or a larger question finetune closes it
+is exactly what the rungs above will say.
 
 ---
 
-## Table 3 — the fixed reference (the deliverable)
+## Table 3 — the fixed reference
 
-Empty: written when gates 1 and 2 have closed. It will name one model directory, its committed launcher line,
-rows seen, learning rate, both seeds, both sets' judge accuracy, the paired difference to the uncompressed
-decoder and the gap to it, 8 tokens per slot / 53.3 slots per question, mean answer length, GPU-hours, the seven
-eval-code md5s and the git SHA. A later recipe is then compared with it on that read — never with a number
-quoted from somewhere else.
+| field | value |
+|---|---|
+| model directory | **not decided yet** — gate 3 picks the healthy rung with the highest MRQA + HotpotQA at both seeds |
+| launcher line | `expmon launch --exp textonly --stage <arm> --time <measured> scripts/textonly/ft_to.sbatch <arm> <seed>` |
+| rows / lr / seeds | to be filled by gate 3 |
+| both sets' judge accuracy, gap to uncompressed | to be filled by gate 3 |
+| compression | 8 text tokens per slot, 53.3 slots per question |
+| GPU-h | to be filled by gate 3 |
+| read code (md5) | `eval_seq a0a2a212`, `eval_mnt 900ddc3e`, `eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007` (the six printed by every eval job, reference job 204778) + `paired_judge b1b5135d` (CPU tool, recorded in each pairing file) |
+| git SHA | filled at gate 3 |
+
+In plain words: there is no reference model yet. It will be whichever rung answers best on both sets at both
+seeds, and from then on a new recipe is compared with **that read**, never with a number quoted from elsewhere.
+
+---
+
+Sources: `campaign_textonly/CAMPAIGN.md` (the law), `campaign_textonly/STATE.md` (live state),
+`expQ/textonly/gate0/instrument.txt` and `expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (gate 0 output),
+`docs/firstshot_results.md:142,148,228-231` (the adopted reads). Live page: `expmon display --exp textonly`.
