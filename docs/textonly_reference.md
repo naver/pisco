@@ -8,8 +8,10 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-25 (wake 2): gate 0 (feasibility) is three parts done of four. No training cell has run yet, so
-tables 2 and 3 below are still empty of this campaign's own rungs.** Spend so far 0.7 of 185 GPU-h.
+**Status 2026-12-25 (wake 3): GATE 0 PASSES in full — the instrument works and the no-pretraining path is alive.
+Round 1 started: the first two rungs (no pretraining, and text pretraining) are training now, one running and one
+queued. Tables 2 and 3 below still hold no score of this campaign's own rungs — the first ones land in about
+9 hours.** Spend so far 1.1 of 185 GPU-h; 6 of 30 cells used.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -30,7 +32,7 @@ with a bootstrap 95% confidence interval and an exact McNemar test; *pt* = perce
 | 0(b) overlap, HotpotQA | same (%) | 1,500 | **0.00 %** | as above | **PASS** |
 | 0(b) overlap, long-text repeat set | same (%) | 2,246 rows | **0.00 %** | as above | **PASS** — the repeat set is usable |
 | 0(c) build, arm F | a model built from the config with no pretraining: steps run, loss, saved files, config identity | 20 steps = 2,560 rows | 20/20 steps, mean training loss **1.446**, 0 NaN / 0 OOM / 0 traceback, model saved, config check 14 differences / **0 unexpected**, all **11** architecture keys identical to the text-pretrained start | finite loss, model saved, identity check passes | **PASS** (build half) |
-| 0(c) answers, arm F | share of the 50 sampled MRQA rows the smoke model answers non-empty (%) | 50 rows | running (job 205058) | ≥ 90 % | pending |
+| 0(c) answers, arm F | share of the 50 sampled MRQA rows the smoke model answers non-empty (%) | 50 rows | **100.0 %** (50 / 50), 50 / 50 judged, 0 unparseable, answers 39–558 characters | ≥ 90 % | **PASS** (answer half) |
 | 0(d) deciding read, MRQA | the same known positive re-derived on the **256-token-chunk** read that decides MRQA (pt) | 1,500 pairs | **+2.7 pt** [+0.9, +4.5], McNemar p .005, 116 won / 76 lost | 95 % interval above 0 | **REGISTERS** — gates 1 and 2 read MRQA as written |
 
 In plain words: the measuring instrument reproduces every difference it is supposed to reproduce, gives exactly
@@ -40,7 +42,10 @@ of the size this campaign is looking for.
 
 Evidence: `expQ/textonly/gate0/instrument.txt` (0(a), CPU, 0 GPU-h); job 204838 with
 `expQ/textonly/cpu_204838.out` and `expQ/textonly/gate0/smoke_overlap.json` (0(b), CPU, 0 GPU-h);
-`expQ/textonly/ft_to_204967.out` (0(c)); `expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (0(d)).
+`expQ/textonly/ft_to_204967.out` and `expQ/textonly/gate0/gate0c_answer_half.txt` (0(c), job 205058);
+`expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (0(d)).
+Arm S1's own 20-step smoke (job 205059) also passed: 20/20 steps, mean training loss 1.364, config check
+0 unexpected, model saved, 39.8 s/step — the text-pretrained start loads and trains.
 
 Measured speed, for sizing later runs: **40.1 seconds per optimiser step** at effective batch 128 on one A100
 (job 204967), so one 100,000-row finetune = 781 steps = **8.7 GPU-h**.
@@ -64,8 +69,8 @@ gap of **≤ 2 pt** to that decoder.
 | default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 43 | 71.5 | — | 58.5 | 9.2 | — | adopted |
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 7.2 | 0.4 | adopted / **204966** |
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2 | — | adopted |
-| **F** no pretraining | new model from the config | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
-| **S1** text pretraining | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **F** no pretraining | new model from the config | 100,000 | 1e-4 | 42 | **training now** | — | — | — | 0.3 of 20 | 205119 |
+| **S1** text pretraining | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 42 | **queued** | — | — | — | 0.3 of 20 | 205120 |
 | **S2** page pretraining | `firstshot/D` | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
 | **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 7 | — |
 | **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
