@@ -1,91 +1,152 @@
 # HANDOFF — PISCO (multimodal)
 
-_Updated 2026-11-17 (NCP), branch `arc`. Restart point: this file is the **one board** of every open
-thread. Findings live in the docs, not here: accuracy **`docs/multimodal_results.md`**; design review, route-then-expand
-and its hard test **`docs/architecture_review.md`**; connector probe **`docs/connector_probe.md`**; video
-**`docs/hierarchical_video.md`**; speed **`docs/latency.md`**. Science record `EXPERIMENTS.md` (`expmon ledger`).
-Invariants `CLAUDE.md` → "Multimodal PISCO"._
+_Rewritten 2026-12-24 (NCP), branch `arc`. This file is the one board of every open thread. Findings live in the
+docs, not here. Science record `EXPERIMENTS.md` (`expmon ledger`). Invariants: `CLAUDE.md`._
 
 ## Goal
-Multimodal PISCO: compress images (document pages, photos, charts, video frames) and text into `<MEM>` vectors so a
-decoder answers without seeing pixels, as close as possible to the uncompressed Qwen3.5-4B and much faster.
+Compress text, page images, photos and frames into `<MEM>` slots (one slot = 8 tokens of content) so a decoder answers
+without the raw input, as close as possible to the uncompressed Qwen3.5-4B. Owner direction: documents are compressed
+WITHOUT the question; no route-then-expand or raw-page tricks; a version where the question itself is compressed is
+wanted.
 
-## Resume here (2026-11-17)
-- **Running (watch each with `expmon campaign --dir campaign_<label> status`; questions via `expmon questions`):**
-  - `campaign_longdoc` (armed 2026-11-17, inference only): WHERE long inputs lose (data, training, eval, or the decoder
-    reading many `<MEM>`s); findings `docs/longdoc_diagnosis.md`.
-  - `campaign_qafreeze` (armed 2026-11-17, training): can 184778 / 184780's QA-trained compressor + connector stay frozen
-    while only a fresh decoder LoRA trains? Pass = documents, photos, MRQA each ≥ −2 pt, no CI wholly below 0, both seeds
-    → `<MEM>` cache hand-off. 55 GPU-h; +25 for a decoder lr 1e-4 arm only at the owner checkpoint.
-  - `campaign_spread` (armed 2026-11-17): why the spread layout's +.08 (reduced budget) vanished at full budget, where
-    spread beats / ties / loses to tail, whether the eval hides it. CPU audit → judge check → inference probes → owner
-    checkpoint → one-variable tail twin of the full chain (tail 5M stage 1 `qwen35_4b_pt_5M_143228`, ~60 GPU-h) and up to
-    2 training fixes, each on its own REQUEST. 30 GPU-h before the checkpoint, 95 in all; findings `docs/spread_cases.md`.
-- **Closed campaigns (disarmed by the owner 2026-11-14, `STAND-DOWN` in each dir):**
-  - `campaign_probes` (inference only; `docs/probe_campaign_2026-11.md`): the picked page raw recovers the whole document
-    gap (.820 / .822 vs .610 / .615, above all-raw .809); the most-attended eighth of the slots keeps the plain score;
-    int8 slots lose nothing (serving option); evidence-then-answer gains nothing; the picked page at rate 4 is not enough.
-  - `campaign_freeze`: gate 0 FAILED, the QA finetune cannot be decoder-only (row 7).
-  - `campaign_longchunk` (closed 2026-11-16): 1,024-token stage-1 chunks LOSE (documents −6.2 / −4.3 pt, HotpotQA g10
-    −1.1 / −3.3, photos flat; paired, 1,500 Q, 2 seeds); the 2,048 arm was stopped by the owner, never evaluated. Keep
-    256-token training chunks; chunk length stays an inference-time choice.
-- **Open hand-offs to this project's chats:** none (`expmon handoff list`).
+**"Good enough" bar (owner, 2026-12-14):** compressed question answering counts as there only when it is within
+**2 pt** of the uncompressed decoder on the same questions (judge accuracy), on documents and on long documents, at
+8 tokens per slot or fewer. Today: documents −16 to −18, long documents (40 pages) −17 to −24, HotpotQA −14 to −23,
+text −7 to −9, photos −2 (the only set at the bar). Retrieval and reranking are the applications where compression
+already pays (owner).
 
-## Where we stand (one paragraph)
-Best model `expQ/ft_mm_4b_174908/model` (173550 recipe + connector norm). All-`<MEM>` on 1,500 Q: documents .599 vs
-uncompressed .809, photos .685 vs .717, nav .806 vs .792. **Route-then-expand** (the model picks the answer page from
-the `<MEM>`s, that page goes raw) reaches the uncompressed score on 4-10 candidate pages and on text at 1/3 of the
-tokens; it loses only where the pick misses (whole documents of 11-20 pages). The projector is settled: a linear
-connector is not better and a connector that moves in the QA finetune costs photos; keep the MLP, keep it effectively
-frozen. The training regime is settled: fp32 master weights + frozen norm gain at lr 5e-6 equals bf16 at both seeds
-while every weight can move (the gate for RL and connector rounds). **The `<MEM>` layout verdict is in: slots placed at the centre of the segment they compress (archq3, trained from
-stage 1) beat the tail layout at equal reduced budget by +.09 / +.08 on documents and +.02 on photos; at full budget
-(2026-11-10) they equal the production model with one stage-2 pass instead of three, so `expQ/ft_mm_4b_184778/model`
-(s42) and `184780` (s43) are the new reference models (documents .610 / .615, photos .677 / .685).** Chunk length is
-free at inference under this layout (one 1,270-token chunk +.037 vs ten chunks; the tail layout −.17), which reopens
-long-document compression. The rate round is closed (rate 16 −.07 documents, rate 32 unusable). The coarse-to-fine slot
-order (archq3b) is parked: a permutation, not a hierarchy. The standing
-proposal for the pipeline is two stages by what is frozen: stage A (representation, generic compressor) and stage B
-(decoder-only on cached vectors, adapters per usage); its gate 0 FAILED (2026-11-14): the compressor must train in the
-QA finetune, the connector may stay frozen (`docs/training_plan.md`).
+## Status (2026-12-24)
+All 15 earlier campaigns are stood down. **`campaign_textarm` is ARMED** (2026-12-24 21:35, owner: "yes, commit the
+scripts and arm the wider finetune campaign first"): a finetune that is not pages only (which of the text arm's two
+changes carries its gain; text rows 4,000 → 12,000; +4,000 rows on tables / web pages / screens / diagrams behind an
+owner checkpoint), 120 GPU-h, question review clear, preflight PASS. Its launchers are committed (27fae4c, 08cd209).
+**`campaign_textonly` is ARMED** (2026-12-25 01:15, owner: "guesses ok, arm the text-only campaign"): the text-only
+ladder, 185 GPU-h, question review clear, preflight PASS (row 1 of Next step).
+One campaign of this chat is **drafted, not armed**: `campaign_passes` (page pretraining at 2 and 4 passes; 200 GPU-h set by
+the owner, 8 guessed lines left in `campaign_passes/DECISIONS.md`, launchers written and smoke-tested). The other
+chat's `campaign_textslots` is armed (row "text slots" below). Smoke leftovers are in `expQ/evalcheck/void/`.
 
-## Thread board
+No job of this chat is running (label `evalcheck`: every read has ended).
+The other pisco chat (owner, 2026-12-24: "build the 5000 question set, text slots first") works under two labels:
+- `bigeval`: the larger document test (row "larger document test" below); every job of it has ended.
+- `textslots_prep`: the smoke runs of the launchers of `campaign_textslots` (armed 2026-12-24, label `textslots`).
 
-| # | thread | state | result so far | next action (who) |
-|---|---|---|---|---|
-| 1 | **archq3: spread `<MEM>` layout** (`compressor_mem_layout=spread mem_position_stride=8`, trained from stage 1) vs the tail layout; reduced budget (1M text → stage 2 v4kd 100k → finetune 28k) then full budget (5M → 160k → 28k) | **DONE (2026-11-10)**: wins at reduced budget, equals production at full budget | reduced, judge 1,500 Q paired, spread − tail: docs **+.093 / +.075** (s42 / s43), photos +.023 / +.021. Full budget (184778 / 184780) vs production 174908 / 176242: docs .610 / .615 = +.011 (−.014..+.035) / +.024 (−.002..+.048), photos .677 / .685 = −.009 / +.010; one stage-2 pass instead of three. Long chunks free at inference: one 1,270-token chunk .617 vs ten chunks .579 (+.037, CI +.014..+.062); tail .399 vs .568 | **184778 / 184780 are the reference models**; write the fp32 5e-6 regime into `finetune_mm.yaml` (Claude); long-chunk stage 1 closed by `campaign_longchunk` (loses; Resume here) |
-| 1b | **archq3b: coarse-to-fine slot order** on the spread layout (`compressor_mem_layout=spread_coarse`; one variable vs 1) | **parked 2026-11-04** (owner's design question); stage 1 184175 done, stage 2 184706 died in the outage, not relaunched | ownership probe (184704 / 184705, stage-1 text): coarse .927 vs spread .977, late←early R² .109 vs .013. The bit-reversal order puts the first kept slot at the chunk START (n = 33: start, end, middle, quarters), not the middle as the docstring claims; a position id is a point, not a span, so no order yields a true coarse level | if a hierarchy is wanted: levels 1/2/4/8 at span midpoints + nested-budget training + level token (a training round); probes first: keep-first-k at inference and decoder-side slot permutation on the spread finetune (Claude, on go) |
-| 1c | **connector form and movement** (archq3 label): linear connector; `connector_lr=5e-5` | **settled, 2 seeds** | judged 1,500 Q vs same-seed norm (arm − reference): linear + lr (180488/9) docs −.063 / −.012, photos −.024 / −.015; linear alone (183563/5) docs −.013 / +.013, photos −.030 / −.001; MLP + lr (183564/6) docs +.002 / **−.055**, photos −.028 / −.016. A moving connector is never positive and hurt badly at s43 | **keep the MLP, keep the connector effectively frozen in finetunes**; `training_plan.md` rounds 2-3 and `connector_probe.md` carry the caveat (a paired-NLL probe on tens of rows bounds an effect at ~.02-.03) |
-| 1d | **precision regime** (`training_plan.md` round 1; label `precision`) | **settled, adopted**: fp32 masters + frozen norm gain, lr 5e-6 (183548 / 183549) = bf16 norm within noise at both seeds (docs −.009 / −.009, photos −.005 / −.006) while 100% of connector / 83% of LoRA-A entries move (29% / 30% in bf16); lr 1e-5 slightly worse on photos at both seeds (−.009 / −.022) | overrides `+model_config_overrides.frozen_base_dtype=bfloat16 +model_config_overrides.torch_dtype=float32 +model_config_overrides.freeze_norm_gain=true hf_training.learning_rate=5e-6` | write into `finetune_mm.yaml` after the full-budget finetunes 184778 / 184780 have started (~2026-11-08; they must keep the bf16 recipe of 174908) (Claude); regime for RL (round 2) |
-| 1e | **rate round** (`compr_rate` 16 / 32 on the spread layout, stride = rate; vs the spread rate-8 chain at equal reduced budget) | **closed (2026-11-10)** | judge 1,500 Q paired, vs rate 8 (s42 / s43): rate 16 docs **−.065 / −.074**, photos −.027 / −.029 (= tail rate 8 at half the tokens); rate 32 docs **−.172 / −.198**, photos −.084 / −.086, stage-1 ownership .547 (none). Table in `multimodal_results.md` | rate 8 stays; 16 only where tokens matter on photos; 32 is not a coarse level |
-| 1f | **literature-scan probes** (`docs/literature_scan_2026-11.md`; scripts `scripts/probes/probe_attn_route.py`, `scripts/probes/probe_seal.py`, `pisco/head_scales.py`) | **done (2026-11-07/10)** | attention-mass page picking (decoder attention at the first answer token summed per page): 10 retrieved pages pick@1 **.885 vs .861** for the digit prompt (+.04 on multi-page docs), 10 text passages .873 vs .922 (worse; comparison questions); per-head scales (SEAL, 128 scalars on 200 rows) null (held-out loss +.005); slot dropping: spread keep-50% docs −.12, tail −.04 (tail slots redundant) | use attention mass (or both signals) as the image page picker in route-then-expand; PPE multi-position slots only as a training arm; CMC alignment probe needs a fitted map (not run) |
-| 2 | **inference probes on the slots** (no training; `mem_tokens_review.md`, `connector_probe.md`) | **done** | connector = linear map at inference on every backbone pair; each slot encodes its place; mixer premise: late slots are NOT copies of early ones (R² .01-.05), so the `<MEM>` mixer loses its premise; density: rate 4 does not help dense pages (worse at both seeds) → density-adaptive rate closed; **budget curve at judged scale (174908, 1,500 Q):** keep first 75% of slots docs −.023 / photos −.024; 50% −.128 / −.087 (every 2nd −.130 / −.043); 25% −.283 / −.233. Untrained 16× costs .13 on docs; 32× destructive. The "free 25% cut" from the NLL probe was **retracted** at judged scale | nothing; a trained-rate-16 image chain is the next step only if 16× is wanted |
-| 3 | **route-then-expand / retrieve-first** | **done**, decision-ready (`architecture_review.md` → 1, 1b) | route2 = uncompressed on retrieved pages and text; top-2 raw beats raw at 1/5 tokens; long documents lose on picking; coarse untrained `<MEM>`s pick badly; attention-mass picking (1f) is a free +.02-.04 on images | training lever = routing rows on real questions ("find v2", `data_review.md` 5.1) or stage-B RL (round 2); owner's call after Tuesday |
-| 4 | **video** (ExtremeWhenBench on LVBench, `scripts/video/`) | zero-shot round **done** (`hierarchical_video.md` → 1); stage-B reader test: `<MEM>`s of all 65,964 frames cached (180520), `train_reader.py` ran a 4-step smoke only (180522) | 10 windows: model ≈ CLIP; whole hour: coarse level < CLIP, CLIP top-3 + zoom .498 vs .446; MCQ: pick is the bottleneck (.437 vs .492 with gold); ASR null; blind = chance | owner decision: run the reader training on the cached frames (3 folds, `scripts/video/train_reader.py`) or park video until archq3b gives a trained coarse level. Small fix: `mcq_levels.py summarize` crashes on blind runs (result file is written) |
-| 5 | **OpenEQA** (external nav test; regime "OpenEQA EM-EQA HM3D 557 Q, memory only") | **done** incl. whole tour (`multimodal_results.md` → "External navigation test") | LLM-Match (Qwen3-14B): generic PISCO 174908 at 16 / 32 / 64 / all frames **48.2 / 50.9 / 49.6 / 51.9** vs uncompressed 16 frames 50.0, 32 frames 57.0; retrieval (campaign, 15 frames) 54.0 (2B) / 59.3 (4B); nav PISCO `ft_nav_4b` 35-38 (templated finetune → 1-word answers). The whole tour compressed (≈ 4,700-11,600 `<MEM>`) edges 16 raw frames (+2.0, CI −1.7..+5.8) at fewer tokens, but the k curve is nearly flat: the decoder does not exploit a long compressed memory | next lever = stage B: decoder trained to read 32-all compressed frames, or route-then-expand over the tour; not before Tuesday (owner) |
-| 6 | judge human check | waits on the user | 114 rows in `expQ/judge_study/human_sheet.md` | label, then `scripts/judge_agreement.py … --human` (owner) |
-| 7 | **stage A / stage B proposal** (`training_plan.md` → "Standing proposal") | gate 0 **FAILED** (`campaign_freeze`, closed 2026-11-14) | paired judge, 1,500 Q, arm − reference 184778 / 184780 recipe: decoder-only finetune documents −2.8 / −3.5 / −4.1 pt, MRQA −2.3 / −2.7 / −2.5, photos ~0 (3 seeds); compressor alone frozen fails the same way (documents −2.9 / −3.9 / −3.5); connector alone frozen ties (documents +2.3 / −0.6, photos −0.6 / −1.3, MRQA +0.1 / +0.3, 2 seeds). Code: `PISCOConfig.freeze_compressor` and `freeze_part = compressor \| connector` + `test_freeze.py` | successor running as `campaign_qafreeze` (armed 2026-11-17): 184778's QA-trained compressor kept frozen, decoder LoRA only |
-| 8 | repo hygiene | open | `arc` = `origin/arc` (github.com/naver/pisco, public; the campaign ticks push after every wake); uncommitted: `freeze_part` in `pisco/model.py` + `test_freeze.py` (campaign freeze), probe arms E / G in `scripts/eval_mm_docqa.py` + `DENSE` and the requeue resume in `eval_mm_4b.sh`, these docs; `*.out` logs pile at the repo root | commit those (owner's go: the next tick pushes them); archive logs older than a week to `expQ/logs/` (Claude, on request) |
-| 9 | **reasoning with compressed tokens** (label `reason`; `docs/latent_reasoning_review.md`) | **closed for the moment** (owner, 2026-12-10) | recovery probe 196093 (no training, model 184778): a reasoning chain as slots lets the decoder copy a stated answer (GSM8K .760 vs text .984, none .168) but not continue it (last step removed: slots .232, text .654); on 1,220-token chains the last 155 text tokens beat 155 slots (.852 vs .758). Producing compressed reasoning directly is not ready. If reopened: linear map decoder states → slots first |
+## Next step
+1. **Campaign textonly is ARMED (2026-12-25); it runs itself, state in `campaign_textonly/STATE.md`.** Ladder on one
+   100,000-row text finetune at lr 1e-4: no pretraining / text pretraining / page pretraining; then 28,000 rows and
+   lr 2e-5 from the page start; the whole set (453,023 rows, 90 GPU-h) only after the owner's go-ahead. Launchers
+   `scripts/textonly/` (6996ecf, 696be97), tested under label `evalcheck` (config runs 204830 to 204837, overlap
+   204838, 10-step trainings 204840 / 204844, build check 204856). The question review left three suggestions the
+   owner has not taken up (`campaign_textonly/QUESTION_REVIEW.md`): a second random start for the no-pretraining
+   arm, the learning-rate pair also at 28,000 rows, a known difference re-read in 256-token chunks.
+2. **Two facts found while testing, now rules of that law (owner, 2026-12-25: "guesses ok"):**
+   - *The read condition decides a text-only model's score.* The July text-only model
+     (`expQ/ft_100K_4b_5M_144096/model`, trained on passages of at most 256 tokens) scores MRQA .577 when a passage
+     is one chunk of up to 4,096 tokens (the recorded read) and .665 in 256-token chunks (`CML=256 CHUNK=1`; paired
+     +8.8 pt [+6.9, +11.0]); HotpotQA .645. Today's default finetune is the same both ways (.712 / .701). On MRQA
+     the deciding read of the ladder is the chunked one.
+   - *The floor.* `scripts/textonly/build_nodoc.py` gives every question another question's documents
+     (`expQ/textonly/nodoc/*_shuf`). MRQA: uncompressed .075, default compressed finetune .257 (it answers from the
+     decoder's own knowledge; BioASQ .456, TextbookQA .592). HotpotQA: uncompressed .045, default compressed
+     finetune .240 (jobs 204874 / 204875). Every table carries its set's floor.
+3. Campaign textarm (armed): the annotation version of its held-out page-type set has its builder
+   (`scripts/textarm/build_pagetype_annot.py`, smoke 204823 / 204824; no version for app screens: captions only).
+   The campaign was told (`expmon handoff news`).
+4. Campaign passes: the owner's 8 guessed lines, then `lawcheck`, `review-question`, `preflight`. The owner put the
+   wider finetune first; the larger document test (other chat) bears on its +3-pt bar.
 
-Jobs by thread: `expmon status`; problems: `expmon check`. Rounds and their order: `docs/training_plan.md`.
+## Where we stand
+Three stages: text pretraining, page pretraining, question finetune (`docs/review_2026-11-18.md`). Judge accuracy at
+8 tokens per slot, about 108 slots per page, answer cap 512, same questions as the uncompressed decoder: documents
+.64 to .67 against .824; photos .68 to .69 against .707; text (MRQA) .71 to .73 against .807; HotpotQA at 10
+paragraphs .58 to .68 against .812. On 4-page documents the loss is in what one page's slots hold (gold page alone .63 against .84), not
+in the decoder, the padding, the answer cap or slot capacity (an overfit run rebuilds 92% of a dense page's words).
+Three things measured in December change the picture:
+- **A better stage 2 is caught up by the finetune** (2026-12-24, `expQ/evalcheck/`). Before any finetune the
+  first-shot dataset is ahead on three sets: documents .603 against .580 (+2.3 pt [+0.1, +4.5]), photographs +1.1,
+  MRQA +2.9 [+1.0, +4.8]; page words rebuilt 75.4 against 70.4%. After the finetune: documents −0.9 / 0.0,
+  photographs +0.5 / +0.2, MRQA −0.6 / −0.4. The finetuned slots still hold more of the page on the new chain (words
+  rebuilt 72.7 against 66.9%; the finetune costs each chain about 3 pt of page words), so what the slots hold is
+  not what limits the answers after the finetune.
+- **On plain text the slots hold everything, and the answers are still 7 to 14 pt short** (300 MRQA passages,
+  `scripts/evalcheck/text_rebuild.py` + `binding.py --ref-field ref`): words rebuilt 97 to 99%, numbers 99 to 100%,
+  a number next to its label 99 to 100% (pages: 70 to 75%, 68 to 74%, 57 to 64%). The label-and-value mix-up is a
+  page problem. On text the loss is in answering from the slots: the question finetune is the open step there.
+- **The three stages differ by orders of magnitude** (`expQ/evalcheck/stage_weights.json`, `stage_data.json`):
+  5,000,000 / 160,000 / 28,000 rows, each seen once. Stage 2 changes the compressor's adapter update by 43 to 45% of
+  what stage 1 built, the finetune by 7%; two finetune seeds end further apart (1.45) than either moved (1.1). The
+  finetune holds 20,000 page rows (half Docmatix), 8,000 photo rows, no text, no slide. The PISCO paper used no
+  pretraining and one finetune of about 500,000 text questions (this repo's `finetune.yaml`: lr 1e-4); the July
+  text-only run here found the same pattern as today (pretraining size and objective washed out by the finetune).
+- **On long documents the decoder is the limit, not the compressor** (campaign lowrate: twice the slots hold more of
+  the page and still lose 5 pt at 40 pages).
+- **The eval cannot see less than about 2 pt**, and no training change has moved documents by more than about 3 pt.
+
+## Threads
+
+| thread | state | result in one line | where |
+|---|---|---|---|
+| detail questions + value targets in stage 2 (campaign qv) | closed 2026-12-18, bar missed | documents +2.6 pt [+0.6, +4.6] (seed 42) / +0.7 pt [−1.3, +2.6] (seed 43) against the first-shot finetunes, bar +3 at both seeds; no set lost; charts flat; the gain is not on number answers; before the finetune photographs +6.0 pt, erased by it. The law's wording: "no gain at this weight of the new tasks" | `docs/qv_results.md` |
+| first-shot dataset (campaign firstshot) | closed 2026-12-18, both answers no | new stage 2 on 159k rows with new page types: documents −0.9 / 0.0 pt against the fp32 control (bar +3); held-out dense PDF pages −7.8 pt word recall; HotpotQA −2.5 / −2.4 pt. Text arm (+4k text questions and text chunk limit 256 → 1,024 together): HotpotQA +9.7 / +9.1 pt. Its frozen twin: HotpotQA −4.6 / −4.5 pt, all on bridge questions | `docs/firstshot_results.md`, `docs/firstshot_dataset.md` |
+| lower rates read at inference (campaign lowrate) | closed by the owner 2026-12-17 | the models trained at 8 tokens per slot read at 4: 4-page documents +3.7 / +3.6 pt, 40 pages −5.0 / −4.7 pt; at 40 pages it loses 13.6 / 10.9 pt to the raw page shrunk to the same token count, so no chain trained at 4 is proposed; at the trained rate compression beats equal-token shrinking by +9 to +23 pt at every length | `docs/lowrate_inference.md`, `docs/training_plan.md` |
+| question as slots (campaign qmem) | closed 2026-12-16, no | documents against the plain-text question, seed 42: 8 tokens per slot −6.7 pt, 2 tokens per slot −4.1 pt, restate-then-answer −3.2 pt [−5.3, −1.3]; bar: lower bound above −3 pt. From the Reranking chat (2026-12-24, text reranker, 8 question slots, one seed, mean nDCG@10 on 6 BeIR sets): text question .546, slots .525, slots that also hold the top-3 first-stage documents .541 (not significantly below text), slots plus a generated passage .537, learned expansion .529; on BRIGHT's long questions 8 slots lose 8 points (.241 against .325) | `docs/question_compression.md`; `Reranking/reports/sig_qcomp_expansion_with_text.txt`, `sig_qcomp_bright.txt` |
+| long inputs: training (campaign longread) | closed 2026-12-15, a trade-off, not passed | long-input finetune: the 10-to-40-page drop shrinks by +4.9 / +4.2 pt (mixed documents +5.1); at 40 pages .488 / .484 against the control's .419 / .444 and uncompressed .659; price: 4-page documents −2.0 [−3.9, −0.1] / −1.9 pt. **Both models are kept as an opt-in long-document option** (see Models) | `docs/longread.md` |
+| fixed instruction on the compressor side (campaign instr) | closed 2026-12-14, no | no instruction reaches +3 pt on documents (+0.2 / +1.5); its words do no better than a content-free sentence; not trained (owner) | `docs/instruction_compression.md` |
+| question-aware compression (campaign qcomp) | closed 2026-12-10 | +12.0 / +5.6 pt documents, but read without the question −3.1 / −2.3 pt; not the owner's direction | `docs/query_compression.md` |
+| reasoning chains as slots | closed 2026-12-10 | slots let the decoder copy a stated answer (.76), not continue a derivation (.23 against .65 as text) | `docs/latent_reasoning_review.md` |
+| stage-2 rebuild (campaign rebuild) | closed 2026-12-04 | only fp32 weights survived (+3.3 / +2.1 pt documents, not confirmed); more transcription, window targets, cleaned labels: no gain | `docs/stage2_rebuild.md` |
+| long inputs: diagnosis (campaign longdoc) | closed 2026-12-01 | compression costs 17-18 pt at every length; 40 pages lose 5-6 pt more than 10; position ids are not a cause | `docs/longdoc_diagnosis.md` |
+| slot checks (campaign slotcheck) | closed 2026-11-25 | stage 2 is the limit; the page's text added as slots +5.0 pt; padding and the 4-page cut are not causes | `docs/slot_checks.md` |
+| frozen compressor (campaigns freeze, qafreeze, firstshot gate 3) | closed 2026-11-14 / 11-19 / 12-18 | a compressor that never saw questions cannot be frozen (−2.8 / −3.5 / −4.1 pt documents); the default finetune's compressor can, on the SAME task and rows (+0.5 / −0.1); on NEW rows it cannot (HotpotQA −4.6 / −4.5 pt). Freezing saves 21% of training time. Never tested: a frozen decoder | `docs/training_plan.md` ("Standing proposal"), `campaign_qafreeze/STATE.md` |
+| spread against tail slot layout (campaign spread) | closed 2026-11-19 | spread is better on long text in long chunks (+25 pt on one HotpotQA chunk, +7-10 pt on MRQA, both seeds, every scoring); on ten short chunks the judges tie and EM favours tail; photos equal; 4-page documents +1.7 pt, not resolvable, more pages do not widen it. The vanished reduced-budget document gain is consistent with tail catching up through budget (three stage-2 passes), untested. Spread stays the base layout | `docs/spread_cases.md`, `docs/architecture_review.md` |
+| rate, connector, precision | settled 2026-11 | 8 tokens per slot (trained at 16: −7 pt documents); MLP connector kept frozen; fp32 masters at lr 5e-6 equal bf16 | `docs/multimodal_results.md`, `docs/architecture_review.md` |
+| long stage-1 chunks (campaign longchunk) | closed 2026-11-16 | 1,024-token chunks lose 4-6 pt on documents | `docs/longdoc_diagnosis.md` |
+| early-exit compressor (from the SteerVid paper) | tested 2026-12-16, optional speed switch | slots read at compressor layer 24 of 32 through a refit linear map, no training: judge +0.4 / +0.5 / −0.7 pt on documents / photos / text (all inside the noise), compression time −15 / −19 / −24%; layer 20 loses a little untrained and needs one finetune | `papers/steervid.md`, `scripts/probes/exit_layer.py` |
+| Matryoshka / nested slot budgets | full test **parked 2026-12-16** until the new training set; two cheap tests done 2026-12-17 | 60-step finetune, judge on 1,500 document questions, nested minus control: every slot −2.5 pt, every 2nd +4.5 pt, every 4th +6.0 pt. Compressor width probe (MatFormer premise, no training): 75% of the feed-forward neurons −2.1 pt, 50% −10.5 pt: no free width | `docs/matryoshka.md`, `scripts/nested/`, `scripts/probes/width_mask.py` |
+| video (LVBench), OpenEQA | parked | generic model at 16 / 32 / 64 / all frames 48.2 / 50.9 / 49.6 / 51.9 against 50.0 for 16 raw frames; the decoder does not exploit a long compressed memory | `docs/hierarchical_video.md`, `docs/multimodal_results.md` |
+| which document questions are lost (hand-off `5a1cc1`) | done 2026-12-24, no training | of 1,500 questions, 118 are lost by all six compressed finetunes (7.9 pt of the 17.4 pt gap; infographics and number answers), 448 flip (12.8 pt; 469 of the 526 flipping questions flip between two seeds of one recipe); the same model read again changes 0 verdicts; fixing only the flipping questions tops out at 77.8% against 82.4% uncompressed | `docs/lost_questions.md` |
+| accuracy against tokens per page (hand-off `1f4b75`) | done 2026-12-24, the two crossing cells measured (jobs 204704, 204705) | at equal tokens compression beats a shrunken raw page up to between 229 and 345 / about 230 / about 165 tokens per page at 4 / 10 / 40 pages; at its trained rate it saves 2.4× / 1.7× / 1.4× the tokens at equal accuracy; three kinds of cells left, about 15 GPU-h, not launched | `docs/accuracy_vs_tokens.md` |
+| bigger test or bigger bets (hand-off `71241a`) | owner decided 2026-12-24: build the larger test, text slots first, **the 5,000 questions decide future campaigns**; **pass bar for future campaigns: pooled difference of two seeds at least +2 pt, both seeds positive** (a true +3 passes 99%, +2 50%, +1 1%); **entry rule: a +3 case measured here by a probe without training**; campaigns armed before keep their law, `textslots` also reports under the new bar | 1,500 questions detect 2.8 pt with one seed, 2.1 with two; today's "+3 at both seeds" passes a true +3 only 25% of the time | `docs/eval_power_proposal.md` |
+| larger document test (label `bigeval`) | built, balanced with slides and re-baselined 2026-12-25; **it decides future campaigns** | `eval_data/mm_docqa_5000_bal_1m` = the 1,500 gating questions + the 365 held-out + 3,135 new ones (InfographicVQA 949, MP-DocVQA 1,075, SlideVQA 1,111 one-slide questions), 1,667 / 1,666 / 1,667 per source, same 4-page layout; detects 1.5 pt with one seed, about 1.2 with two (1,500 questions: 2.9 / 2.2); uncompressed .817, reference .663 / .660 (gap −15.3 / −15.6; slides −10, MP-DocVQA −15, infographics −21); the old rows read inside it give the stored files back exactly; 108 infographic / document candidates dropped for a page also in a training set, 0 slide candidates; first version without new slides kept (`mm_docqa_5000_1m`) for the text-slot repeat set `eval_data/bigeval_docqa_imgtext_new` (ready, not read) | `docs/big_document_test.md`, `scripts/bigeval/` |
+| text slots (page transcription as extra slots, trained) | campaign `textslots` **armed 2026-12-24 22:11** (owner: "guesses ok, arm the text slots campaign") | untrained read on record +5.0 pt [+2.5, +7.6] at 1.52× the slots; order: checks on the instrument and the transcriber, the untrained read on today's chain next to a slot-matched read (a stop under +3 pt), two finetunes (pass = +5 pt at both seeds), a wrong-words twin behind an owner checkpoint; budget 115 GPU-h; launchers `scripts/textslots/` (commit d95f26d); the question review left 3 pieces of advice, not blocking (`campaign_textslots/QUESTION_REVIEW.md`) | `campaign_textslots/STATE.md`, `campaign_textslots/CAMPAIGN.md` |
+| judge human check | waits on the owner | 114 rows in `expQ/judge_study/human_sheet.md` | `scripts/judge_agreement.py … --human` |
 
 ## Decisions pending (owner)
-1. **Owner checkpoints of the two new campaigns** arrive as `expmon questions`: `campaign_qafreeze` before its decoder
-   lr 1e-4 arm; `campaign_spread` before any training (the tail twin and up to 2 fixes, approved one by one). A real
-   slot hierarchy (levels 1/2/4/8 + nested-budget training) stays low priority: the tail layout already degrades cheaply
-   (−.04 docs at 50%), so a trained level must beat that.
-2. **Which stage-B training first** (both need the 1d regime; `training_plan.md` round 2): decoder-only GRPO on cached
-   `<MEM>`s with an evidence-then-answer format (the "use" failures, OpenEQA's flat k curve), or routing rows on real
-   questions ("find v2", the long-document pick). Gate 0 failed, so decoder-only training costs ~3 pt on documents unless
-   `campaign_qafreeze` passes; read it first.
-3. **Video**: reader training on the cached frames now, or route with the attention-mass picker (1f) over the tour; the
-   coarse level via archq3b is off the table.
-4. **Push** the `arc` branch to the public remote or not; SlideVQA whole decks need the NTT licence; OpenDocVQA corpus
-   is gated.
+1. **The two drafted campaigns** (owner, 2026-12-24: "draft the longer page pretraining campaign and widen the
+   finetune"). `campaign_passes`: 9 guessed decisions, budget guess 200 GPU-h, owner checkpoint before 4 passes.
+   `campaign_textarm`: 4 guessed decisions, budget guess 120 GPU-h, owner checkpoint before the page-type rows.
+   Slides stay out: no source we may train on. Cleaned labels stay closed (campaign rebuild, no gain). Still on the
+   table from before: the qv tasks at a heavier weight, the full Matryoshka test (`docs/matryoshka.md`), a
+   decoder-side change for long documents.
+2. Early-exit compressor: keep the layer-24 exit as an optional speed switch and stop, or spend one finetune on an
+   exit at layer 20 (expected −22% compression time on documents, −36% on long text; speed only, no accuracy gain).
+   Also open: whether the "video computed once, question added after" variant of SteerVid may be considered for
+   hour-long video despite the question-independent rule (`papers/steervid.md`).
+3. Git: commit and push of the uncommitted paths on `arc` (`git status`). **Code that trained campaign qv is not in
+   git**: `pisco/mm_qa_collator.py`, `pisco/mm_value_collator.py` and their tests. Also untracked: `scripts/dedup/`,
+   `scripts/rl/`, and the SteerVid / early-exit work (`papers/steervid.md`, `scripts/probes/`), which stays off the
+   public `arc` branch until the owner says so (local branch `steervid-hold`).
+4. Campaign close-out, the owner's commands: `expmon campaign disarm --dir campaign_<label>` for the 15 stood-down
+   campaigns (their schedule lines remain), and paste each `campaign_<label>/SYNC.md` into `~/.claude/SYNC.md`
+   (10 exist: firstshot, instr, longchunk, longdoc, lowrate, qmem, qv, rebuild, slotcheck, spread).
+5. The one-row padding guard (`PISCOConfig.one_row_pad_guard`, off): turning it on changes the finetune's photo
+   rows, so it is its own arm (parked 2026-11-25).
+
+## Open hand-offs (`expmon handoff list`)
+- **Batched page compression differs from one-page compression** (`562d67`, from the Reranking chat, 2026-12-12,
+  unanswered): the same page twice in one `compress()` call gives slots with minimum cosine .747 against that page
+  compressed alone. Training and the eval compress one page per call, so recorded numbers are consistent. Find the
+  cause before any code compresses pages in batches (a page index, the `<MEM>` cache).
+- Build the `<MEM>` cache (`1ebc7c`): compress once, train the decoder on stored slots. Useful only for data like
+  the compressor's own finetune (frozen compressor thread); it must set `one_row_pad_guard` and avoid batching.
+- One-row padding leak in `compress()` (`2de131`): the guard exists, off by default; the finetune's photo rows
+  train on the leaked path ("Decisions pending" 5).
+- Campaign firstshot lost 18 h to the shared login's usage limit (`fec1e9`): the campaign is closed, nothing left to
+  move.
+- For the `~/.claude` chat: the weekly-pace hold (`d58256`); the "OAuth session expired" wake cause (`ece992`).
 
 ## Key files & commands
-- Launch only via `expmon launch --exp <label> …` (labels `mmpisco`, `archq`, `archq2`, `openeqa`, `video`).
+- Launch only via `expmon launch --exp <label> …` (one label per campaign; `expmon runs <label>` lists its jobs).
   Partition `gpu` caps 24 queued / 8 running per user; `gpu-be` is preemptible and can sit at zero priority — move a
   stuck job to `-p gpu --constraint gpu_a100`. `expmon launch --parent` records lineage only (NO SLURM dependency): add `scontrol update JobId=<child> Dependency=afterany:<parent>` after submitting a chain.
 - **Never compute on the login node**: tests, `pixi run python`, dataset loads go through SLURM
@@ -121,7 +182,16 @@ Jobs by thread: `expmon status`; problems: `expmon check`. Rounds and their orde
 ## Models and data
 | path | what |
 |---|---|
-| `expQ/ft_mm_4b_184778/model` (s42), `expQ/ft_mm_4b_184780/model` (s43) | **best (2026-11-10)**: spread layout at full budget (`expQ/archq3/pt_text_5M_spread` → `pt_mm_5M_spread`); the references for every arm from now on |
+| `expQ/rebuild/P/model` (fp32 stage 2); `expQ/rebuild/ft_P_s42/model`, `ft_P_s43/model` | **the reference chain: start model and control of every campaign since 2026-12-04** (documents .650 / .646, photos .686 / .679, text .718 / .719 at answer cap 512; "consistent with +2-3 pt, not confirmed") |
+| `expQ/firstshot/D/model` (first-shot stage 2); `expQ/firstshot/ft_D_s42/model`, `ft_D_s43/model` | first-shot chain, no gain over the reference (documents .641 / .646, photos .691 / .681); the control of campaign qv |
+| `expQ/firstshot/ft_Tfull_s42/model`, `ft_Tfull_s43/model`; `ft_Tfrozen_s42/model`, `ft_Tfrozen_s43/model` | first-shot text arm (+4k text questions, text chunk limit 1,024): **best on text**, HotpotQA .675 / .676, MRQA .735 / .725; read on images 2026-12-24 (jobs 204646 / 204647), paired to the default finetune at the same seed: documents .658 / .668 (+1.7 / +2.2 pt, under the +3 bar), held-out documents +4.4 / +2.2, held-out charts +1.4 / +2.4, photographs −1.1 / −0.3 (no interval clear of 0 at both seeds except HotpotQA); and its frozen-compressor twin (HotpotQA .629 / .631) |
+| `expQ/qgen/QV/model` (stage 2 with detail questions + value targets); `expQ/qgen/ft_QV_s42/model`, `ft_QV_s43/model` | campaign qv chain: documents .667 / .653 (the highest on record at seed 42, bar not met), photos .689 / .692, text .727 / .708 |
+| `expQ/longread/T_docpages_v1_s42/model`, `T_docpages_v1_s43/model` | **opt-in long-document option** (campaign longread, not the default): at 40 pages .488 / .484 against .419 / .444 for the reference; 4-page documents −2.0 / −1.9 pt. Recipe `scripts/longread/ft_long.sbatch` |
+| `data/qgen/merged/qa.jsonl` (509,818 detail questions on 129,285 stage-2 images); `data/qgen/targets/charts_table_verified.jsonl`, `pdfa_numbers.jsonl`, `pages_numbers.jsonl` | the question and value targets of campaign qv (never train on the unverified `charts_table.jsonl`) |
+| `expQ/archq3/pt_text_5M_spread/model` | stage 1 (spread layout, 5M text samples): the start of the first-shot stage 2 |
+| `data/firstshot_pages` (24,864 new page images), `data/firstshot_short_texts_desc` (10,000 short texts), `data/teacher_desc/firstshot/` | first-shot stage-2 parts (`docs/firstshot_dataset.md`) |
+| `data/longread_docpages_v1` | the long-row finetune set of campaign longread (3,000 rows at 10 / 20 / 40 pages) |
+| `expQ/ft_mm_4b_184778/model` (s42), `expQ/ft_mm_4b_184780/model` (s43) | bf16 reference chain (2026-11-10): spread layout at full budget (`expQ/archq3/pt_text_5M_spread` → `pt_mm_5M_spread`); documents .610 / .615 at answer cap 32 |
 | `expQ/ft_mm_4b_174908/model` (s42), `expQ/ft_mm_4b_176242/model` (s43) | previous best: 173550 recipe + connector norm, tail layout (equal to 184778 / 184780 within noise) |
 | `expQ/ft_mm_4b_173550/model` | same without the norm (numbers in `multimodal_results.md`) |
 | `expQ/ft_mm_4b_17831{9,20,21,22}/model` | archq2 arms (closed; extra layer 18 / decoder stride 8) |
@@ -138,6 +208,8 @@ Jobs by thread: `expmon status`; problems: `expmon check`. Rounds and their orde
 | `expQ/judge_study/` | judge pool, 7 judge outputs, human sheet |
 
 ## Don't-break list
+- **No edit to training or eval files while a campaign has cells running or queued** (owner rule 2026-12-10, `CLAUDE.md`): new code goes in new files, or waits.
+- `path:N` in `data.training_dataset` takes the FIRST N rows of a set; sets built by source are ordered by source.
 - Image spans are atomic (never chunk/truncate); pixel row order == image-chunk row order; `bidirectional` + images
   refused, and `bidirectional` + any hybrid (Qwen3.5) compressor refused.
 - `<MEM>` count in compressor == decoder (`assert_consistent_n_mems`); chat-task rows mask by prompt length, others by
