@@ -8,7 +8,12 @@ decoded), takes the annotation turns of the wanted rows, and writes the SAME row
 position) with `query` / `answers` / `mistral_label` from one annotation turn. query_id gets the suffix `-annot`.
 
 Per collection (what the annotation is, seen with --inspect):
-  hitab, tat_qa, finqa, visualmrc   question -> answer turns: used as they are (answer prefix stripped).
+  hitab, visualmrc                 question -> answer turns: used as they are (a closing full stop removed).
+  tat_qa, finqa                    the user turn is the page's own text followed by the question on its last line:
+                                   ONLY that last line is kept (the page text must not reach the decoder in clear);
+                                   "Answer scale should be: X" stays as a suffix; finqa's answer is the value after
+                                   "Answer:" (a computed number: the hardest of the four).
+  "Parse the table in full" turns  dropped (a transcription task, not a question).
   ai2d                             multiple choice: the choices stay in the question, the answer is the chosen
                                    option's TEXT (the letter alone would make the judge compare letters).
   screen2words                     captions, not questions: NO annotation version (reported, rows skipped).
@@ -42,7 +47,21 @@ INSTR = re.compile(r"(answer the question using a single word or phrase\.?|answe
 def turn_qa(cfg, user, assistant):
     """One annotation turn -> (question, answer) or None."""
     q = (user or "").replace("<image>", " ").strip()
-    a = re.sub(r"^\s*answer\s*:\s*", "", (assistant or "").strip(), flags=re.I).strip()
+    a = (assistant or "").strip()
+    if "Answer:" in a:                                   # finqa: "Computations: (...)\nAnswer: 1.00564."
+        a = a.rsplit("Answer:", 1)[1].strip()
+    a = re.sub(r"^\s*answer\s*:\s*", "", a, flags=re.I).strip()
+    if a.endswith(".") and ". " not in a:                # "28." / "Quebec." -> one value, no sentence
+        a = a[:-1].strip()
+    if cfg in ("finqa", "tat_qa"):
+        lines = [x.strip() for x in re.sub(r"\\+n\??\s*$", "", q).split("\n") if x.strip()]
+        scale = [x for x in lines if x.lower().startswith("answer scale should be")]
+        lines = [x for x in lines if x not in scale]
+        if not lines:
+            return None
+        q = lines[-1] + (" (" + scale[0].rstrip(".") + ")" if scale else "")
+    if re.match(r"\s*(parse|convert|summari[sz]e|transcribe)\b.{0,20}\btable", q, re.I):
+        return None
     if cfg == "ai2d" or re.search(r"\bchoices\s*:", q, re.I):
         m = re.search(r"choices\s*:\s*(.*)", q, re.I | re.S)
         opts = dict(re.findall(r"(?m)^\s*([A-H])[.)]\s*(.+?)\s*$", m.group(1))) if m else {}
