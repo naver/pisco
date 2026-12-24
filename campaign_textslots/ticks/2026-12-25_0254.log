@@ -1,0 +1,123 @@
+== campaign textslots wake 2026-12-25_0254  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798134841 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=3.5 idle_h=0.1 min_util=- alert=1 unpushed=0 cron=16 daemon=1 disk_gb=1222 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_job:204964,204965_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:204964,204965 (ended)   (NEXT was: wake-when job:204964,204965 max 3h)
+== session f59e68cd-6655-42e9-b3d1-f4a07b27ee95  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0254   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+134 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^#\{1,3\} ' CAMPAIGN.md && echo "---- lines: $(wc -l < CAMPAIGN.md)"
+  ↳ 1:# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+15 lines)
+→ Bash: sed -n '5,160p' CAMPAIGN.md
+  ↳ <persisted-output> (+9 lines)
+→ Bash: sed -n '31,60p' CAMPAIGN.md | fold -w 200 | head -300
+  ↳ ## Decision gates (+54 lines)
+→ Bash: sed -n '60,103p' CAMPAIGN.md | fold -w 200 | head -400
+  ↳ positional arguments to `eval_mm_4b.sh`, so the image rate (its fifth) can never be set through it — the rate cell is its (+76 lines)
+→ Bash: sed -n '104,160p' CAMPAIGN.md | fold -w 200
+  ↳ ## Budget and caps (+70 lines)
+Now STATE.md and known_issues.md.
+→ Bash: wc -l STATE.md known_issues.md && echo "=== STATE ===" && cat STATE.md | fold -w 200
+  ↳ 135 STATE.md (+144 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -X -j 204964,204965 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End 2>/dev/null; echo "=== tail logs ==="; for j in 204964 204965; do echo "--- $j ---"; ls -la expQ/longdoc/…
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList               Start                 End  (+62 lines)
+→ Bash: for j in 204964 204965; do echo "===== $j ====="; grep -c 'exceeds' expQ/longdoc/eval_seq_$j.out | sed 's/^/exceeds_lines: /'; awk '/^=== \/beegfs/{f=$2} /^  judge  /{print f": judge="$2} /^  judge\/infovqa/{print "    infovqa="$2} /^  judg…
+  ↳ ===== 204964 ===== (+63 lines)
+→ Bash: sed -n '1,60p' scripts/paired_judge.py; echo "=== gate1 dir ==="; ls -la expQ/textslots/gate1/ 2>/dev/null
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+64 lines)
+→ Bash: sed -n '60,130p' scripts/paired_judge.py; echo "=== gate0 instrument how pooled ==="; head -30 expQ/textslots/gate0/instrument.txt
+  ↳ ap = argparse.ArgumentParser() (+76 lines)
+→ Bash: ls scripts/textslots/ 2>/dev/null; echo "--- pool script? ---"; grep -rl "pool_imgtext\|def pool" scripts/ 2>/dev/null | head; echo "--- gate0 dir ---"; ls expQ/textslots/gate0/
+  ↳ build_ft_imgtext.py (+24 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ p='expQ/textslots/P_s42/eval/mm_docqa_pisco_px1003520_mnt512_slotcheck_docqa_img_500_vl.json' ⏎ d=json.load(open(p)) ⏎ print('summary keys:', sorted(d['summary'].keys())) ⏎ r=d['records'][0] ⏎ print('record keys…
+  ↳ summary keys: ['anls', 'anls/infovqa', 'anls/mpdocvqa', 'anls/slidevqa', 'answer_style', 'checkpoint', 'drop_unexpanded', 'em', 'em/infovqa', 'em/mpdocvqa', 'em/slidevqa', 'extra_distractors', 'f1', ' (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json,os ⏎ base='expQ/textslots' ⏎ blocks=['vl','r2vl','r3'] ⏎ out={} ⏎ for seed in (42,43): ⏎     for kind in ('img','imgtext'): ⏎         recs=[];ids=set();summ=None;unp=0;empty=0;mems=[];dpt=[];maxw=0;njudge=0 ⏎  …
+  ↳ img s42: n=1500 judged=1500 unparseable=0 empty=0 judge=0.6500 mems_mean=430.7 dpt_max=583 longest_pred_words=97 -> expQ/textslots/gate1/pool_img_s42.json (+6 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for seed in (42,43): ⏎   for kind in ('img','imgtext'): ⏎     d=json.load(open(f'expQ/textslots/gate1/pool_{kind}_s{seed}.json')) ⏎     w=[len(str(r['prediction']).split()) for r in d['records']] ⏎     big=[x…
+  ↳ img s42: preds>=250 words 0 = 0.00%  mean words 2.5 (+3 lines)
+→ Bash: ls expQ/longread/ctl_P_s4*/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json 2>/dev/null; python3 -I -c " ⏎ import json ⏎ def recs(p): return {r['query_id']:r for r in json.load(open(p))['records']} ⏎ for seed in (42,43): ⏎     rec…
+  ↳ expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+5 lines)
+→ Bash: G=expQ/textslots/gate1 && { echo "### gate 1 pairings — $(date '+%Y-%m-%d %H:%M') — campaign textslots (wake 6)"; echo "## identity check: pooled image-only re-read vs recorded ft_P_s<seed> document file (bar >= 99% of 1,500 answers equal)"…
+  ↳ ### gate 1 pairings — 2026-12-25 02:58 — campaign textslots (wake 6) (+21 lines)
+→ Bash: G=expQ/textslots/gate1 && R=expQ/textslots/P_s42/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json && ls -la $R && { echo "### gate 1(ii) seed 42 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.…
+  ↳ -rw-rw-r-- 1 hdejean hdejean 814259 Dec 25 01:02 expQ/textslots/P_s42/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json (+9 lines)
+→ Bash: ls -la expQ/textslots/P_s43/ expQ/textslots/P_s43/model 2>&1 | head -20; echo "--- free gpus ---"; gpucap free 2>&1 | tail -8
+  ↳ lrwxr-xr-x 1 hdejean hdejean 62 Dec 25 00:36 expQ/textslots/P_s43/model -> /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model (+12 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat known_issues.md | fold -w 190
+  ↳ # Known issues — campaign textslots   (symptom → verdict → action; check here BEFORE diagnosing) (+158 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon launch --exp textslots --stage P_rate --dry-run --env MNT=512 --env PX=1003520 --time 0:45:00 --exclude='homer-[005-009]' scripts/longdoc/eval_mnt.sbatch /beegfs/scratch/user/hdejean/pisco/exp…
+  ↳ would submit: sbatch --time 0:45:00 --exclude=homer-[005-009] scripts/longdoc/eval_mnt.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textslots/P_s43/model pisco  /beegfs/scratch/user/hdejean/pisco/ev (+4 lines)
+→ Bash: expmon launch --exp textslots --stage P_rate --env MNT=512 --env PX=1003520 --time 0:45:00 --exclude='homer-[005-009]' scripts/longdoc/eval_mnt.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textslots/P_s43/model pisco "" /beegfs/scratch/us…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=0:45:00 (+7 lines)
+→ Bash: expmon verdict 204964 best "arm P seed 42, the probe's main cell: SIX 500-question sets in ONE job (3 image-only + 3 image+text), n 3,000 reads, COMPLETED 0:0 in 1:18:58 on homer-010 = 1.32 GPU-h. Health clean on every set: 500/500 judged, …
+  ↳ verdict recorded: 204964 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon verdict 204965 best "arm P seed 43, the same six sets in ONE job, n 3,000 reads, COMPLETED 0:0 in 1:18:52 on homer-010 = 1.31 GPU-h. Health clean: 500/500 judged per set, judge_unparseable 0, 0 empty, 0 'exceeds' in the log, 430.7 / …
+  ↳ verdict recorded: 204965 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: expmon handoff tell "Untrained probe, judge-scored, n 1,500 paired document questions per seed: giving a page's own words as EXTRA compressed slots beside its image slots (655.0 slots/question vs 430.7) is worth +3.3 pt [+1.3,+5.0] at seed …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 526): the detail belongs in your STATE.md (+6 lines)
+→ Bash: expmon handoff tell "Untrained, judge, n 1,500 paired per seed: a page's own words as EXTRA slots beside its image slots (655 vs 431 slots/question) = +3.3 pt [+1.3,+5.0] seed 42, +3.7 [+1.9,+5.5] seed 43 on ft_P. But the SAME model at 5 to…
+  ↳ news n3d5428 posted by pisco:textslots: Untrained, judge, n 1,500 paired per seed: a page's own words as EXTRA slots beside its image slots (655 vs 431 slots/question) = +3.3 pt [+1.3,+5.0] seed 42, + (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for tag,f in [('img s42','expQ/textslots/gate1/pool_img_s42.json'),('imgtext s42','expQ/textslots/gate1/pool_imgtext_s42.json'),('img s43','expQ/textslots/gate1/pool_img_s43.json'),('imgtext s43','expQ/textsl…
+  ↳ img s42      compress 0.516 s/q  decode 0.397 s/q  judge_prompt=rubric model=Qwen/Qwen3-8B (+11 lines)
+→ Bash: cat > docs/textslots_results.md <<'EOF' ⏎ # Text slots — do a page's own words, compressed into extra `<MEM>` slots, make a compressed RAG model answer better? ⏎  ⏎ Campaign `textslots` (armed 2026-12-24, owner's question in `campaign_texts…
+  ↳ 78 docs/textslots_results.md
+→ Bash: expmon display --exp textslots 2>&1 | tail -3; grep -c '<tr' display_textslots.html 2>/dev/null
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (10 rows: 0 results + 10 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 6 — 2026-12-25 03:00. **The probe has its answer at both see…
+  ↳ 119 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note "gate 1(i) PASSES at BOTH seeds and the identity check is perfect: arm P's two six-set cells (204964/204965, n 3,000 reads each, 1.32 + 1.31 GPU-h) give image+text - image = +3.3 pt [+1.3…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --exp textslots --did "arm P, the untrained probe, read at both seeds: jobs 204964 / 204965, six 500-question sets each (3 image-only + 3 image+text) = 3,000 reads per job, 1.32 + 1.31 GPU-h; pooled on the login node and paired …
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --help 2>&1 | head -40
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --exp textslots --did "arm P both seeds (204964/204965, 6 sets x 500 q each) + launched 205060, seed 43's images-at-rate-5 control" --saw "GATE 1(i) PASSES both seeds: image+text - image = +3.3 pt [+1.3,+5.0] p.000 (s42), +3.7 […
+  ↳ expmon note: 105 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: squeue -j 205060 -o "%i %T %R %S" 2>&1 | tail -3; echo "--- gripes ---"; expmon gripe --open --search "paired pool" 2>&1 | head -12; echo "==="; expmon gripe --open --search "handoff tell" 2>&1 | head -10
+  ↳ JOBID STATE NODELIST(REASON) START_TIME (+18 lines)
+→ Bash: expmon gripe --same 362c119a "textslots wake 6 (2026-12-25): the result line for a sibling was 526 chars and was refused with nothing sent; I had to hand-shorten and re-send, losing the per-source split. Suggestion: truncate at 400 with an …
+  ↳ logged as a +1 of 362c119a (entry 5024d863) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && python3 -I - <<'PY' ⏎ import re ⏎ p='STATE.md' ⏎ s=open(p).read() ⏎ old="""  `len(argv)` 5 (the empty positional survived). Submitted 02:59; it may PEND, because the only free A100…
+  ↳ ok (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon grid textslots 2>&1 | awk '{print substr($0,1,120)}' | tail -6
+  ↳ 204869     G0c_tx -        ended     closed     transcribe_vllm mm_docqa_1500_1m 0-1500   stored   1024           --topk (+5 lines)
+**Gate 1(i) passed at both seeds; one read away from the funding decision.**
+
+## Done this wake
+- **Arm P's two probe cells landed clean** (jobs 204964 / 204965, 1:18:58 and 1:18:52 on one A100 each = 2.63 GPU-h). Each read six 500-question sets in one job: 1,500 document questions with page images only, then the same 1,500 with the page's own transcribed words as extra compressed slots. Health clean on all twelve sets — every row judged, 0 unparseable, 0 empty answers, 0 over-length prompts, 655.0 slots per question against the audit's 654.5.
+- **Identity check: perfect.** The image-only re-read reproduces the recorded reference file on 1,500 of 1,500 answers (bar 99%) at both seeds, so the 2026-12-11 evaluation-code merge is a no-op on this path.
+
+## The numbers (judge accuracy, %, documents, n = 1,500 paired per seed)
+
+| condition | seed 42 | seed 43 |
+|---|---|---|
+| page images only (slots/question 430.7) | 65.00 | 64.53 |
+| images + the page's words (655.0) | **68.27** | **68.20** |
+| difference (pt, 95% CI, McNemar) | **+3.3 [+1.3, +5.0]**, p .000 | **+3.7 [+1.9, +5.5]**, p .000 |
+| images only at 5 tokens/slot (687.4) | 67.80 | running (job 205060) |
+| words − cheaper slot knob (pt) | **+0.5 [−1.5, +2.5]**, p .696 | pending |
+
+Gate 1(i) bar was +3 pt with the interval above 0 at both seeds — **met**. Per source: InfographicVQA +4.2 / +5.6, MP-DocVQA +4.4 / +5.4, SlideVQA +1.2 / +0.0. Indexing cost measured: the words add **+0.32 s per page** (0.185 transcribe + 0.128 compress); the finer image slots add **0.00 s**.
+
+## The catch
+Most of the gain is slot budget, not the words: giving the image alone finer slots buys +2.8 of the +3.3. Gate 1(ii) — the half that tests the words against that cheaper knob — is +0.5 pt at seed 42 and needs seed 43.
+
+## Running now
+Job 205060 (launched this wake, 1 of 2 submissions): the reference model at seed 43 reading the same questions with image slots at 5 tokens each. Running on homer-019, ~28 minutes.
+
+When it lands: pass → arm T is funded and the first launch is the 85,000-page transcription (4.4 GPU-h); fail → BLOCKED.md with "stop, the words add nothing a cheaper rate knob does not" and nothing trains.
+
+Spend: 3.50 of 115 GPU-h, 10 of 32 cells. Deliverable `docs/textslots_results.md` written, display page refreshed.
+
+**Nothing needed from you.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:205060 max 3h", "summary": "Arm P's two probe cells (204964/204965) completed clean and gate 1(i) PASSES at both seeds: page words as extra compressed slots give +3.3 pt [+1.3,+5.0] p.000 (seed 42) an…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.1235 turns=41 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:205060 max 3h", "summary": "Arm P's two probe cells (204964/204965) completed clean and gate 1(i) PASSES at both seeds: page words as extra compress…", "launched": ["205060 — arm P seed 43 slot-matched control: ft_P_s43 on eval_data/mm_docqa_1500_1m with image slots at 5 tokens per slo…"], "verdicts": [{"jobid": "204964", "verdict": "best", "note": "arm P seed 42, six 500-question sets in one job (3 image + 3 image+text), COMPLETED 0:0 in 1:18:58 = 1.32 GPU-h; health …"}, {"jobid": "204965", "verdict": "best", "note": "arm P seed 43, same six sets, COMPLETED 0:0 in 1:18:52 = 1.31 GPU-h; image .6453, image+text .6820 = gate 1(i) +3.7 pt […"}], "gripes": ["+1 of 362c119a — expmon handoff tell refused a 526-character result line and submitted nothing; suggestion: truncate at …", "+1 of 58298520 — scripts/paired_judge.py takes exactly two files, so a gate defined over three disjoint question blocks …"]}
+== final:
+{"next":"wake-when","wake_when":"job:205060 max 3h","summary":"Arm P's two probe cells (204964/204965) completed clean and gate 1(i) PASSES at both seeds: page words as extra compressed slots give +3.3 pt [+1.3,+5.0] p.000 (seed 42) and +3.7 pt [+1.9,+5.5] p.000 (seed 43) over page images alone, n 1,500 paired per seed, both sides from the same job; the identity check is 1500/1500 = 100.0% against the recorded reference file at both seeds, so the 2026-12-11 eval-code merge is a no-op on this path. Gate 1(ii) at seed 42 is only +0.47 pt [-1.5,+2.5] p.696 against the same model reading images at 5 tokens per slot (.678), so most of the gain is slot budget rather than the words; indexing costs +0.32 s/page for the words vs +0.00 for finer image slots. Launched 205060, seed 43's rate-5 control, the last file gate 1 needs; it is RUNNING on homer-019. Wrote the deliverable docs/textslots_results.md, refreshed the display page, recorded verdicts/probes/ledger note, posted the result to the sibling campaigns. Spend 3.50 of 115 GPU-h, 10 of 32 cells, 1 of 2 submissions.","launched":["205060 — arm P seed 43 slot-matched control: ft_P_s43 on eval_data/mm_docqa_1500_1m with image slots at 5 tokens per slot, eval_mnt.sbatch, --time 0:45:00, -p gpu-be --exclude=homer-[005-009], MNT=512 PX=1003520"],"verdicts":[{"jobid":"204964","verdict":"best","note":"arm P seed 42, six 500-question sets in one job (3 image + 3 image+text), COMPLETED 0:0 in 1:18:58 = 1.32 GPU-h; health clean (1,500 judged per condition, 0 unparseable, 0 empty, 0 exceeds, 430.7/655.0 slots per question); image .6500, image+text .6827 = gate 1(i) +3.3 pt [+1.3,+5.0] McNemar 119/70 p .000; identity check 1500/1500 = 100.0%"},{"jobid":"204965","verdict":"best","note":"arm P seed 43, same six sets, COMPLETED 0:0 in 1:18:52 = 1.31 GPU-h; image .6453, image+text .6820 = gate 1(i) +3.7 pt [+1.9,+5.5] McNemar 125/70 p .000; identity check 1500/1500 = 100.0% (judge .6453 vs recorded .6460); so gate 1(i) passes at both seeds"}],"gripes":["+1 of 362c119a — expmon handoff tell refused a 526-character result line and submitted nothing; suggestion: truncate at 400 with a pointer to the proof, or accept --detail for the overflow like handoff add does","+1 of 58298520 — scripts/paired_judge.py takes exactly two files, so a gate defined over three disjoint question blocks x 2 conditions x 2 seeds forces every wake to hand-merge 12 result jsons with an inline snippet and hand-assert disjoint ids and matching judge prompt/model; suggestion: accept a list per side and do those checks itself"]}
+== rc=0 secs=557
+== verify: 9/10
+== codereview: none
