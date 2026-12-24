@@ -1,0 +1,163 @@
+== campaign textslots wake 2026-12-25_0354  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798138441 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=4.0 idle_h=0.5 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=1206 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:205060_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:205060 (ended)   (NEXT was: wake-when job:205060 max 3h)
+== session 919655f7-5e89-49c2-b3b4-79331149d539  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0354   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+116 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^#\{1,3\} ' CAMPAIGN.md && wc -l CAMPAIGN.md
+  ↳ 1:# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+15 lines)
+→ Bash: sed -n '31,112p' CAMPAIGN.md | fold -w 200 -s
+  ↳ ## Decision gates (+147 lines)
+→ Bash: sed -n '124,175p' CAMPAIGN.md | fold -w 200 -s
+  ↳ ## Pre-authorised actions (the agent may do these without asking) and their loop guards (+63 lines)
+→ Bash: cat STATE.md | fold -w 200 -s
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+124 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat .expmon/campaign/textslots/VERIFY.md 2>/dev/null | fold -w 200 -s; echo "=== known_issues ==="; wc -l campaign_textslots/known_issues.md
+  ↳ === known_issues === (+1 lines)
+→ Bash: ls .expmon/campaign/textslots/ && echo "---VERIFY---" && find .expmon -name 'VERIFY*' -newermt '-6 hours' 2>/dev/null | head
+  ↳ alert.seen (+45 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/textslots/verify.result.json')) ⏎ print(json.dumps(d,indent=1)[:4000]) ⏎ "
+  ↳ { (+90 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/textslots/verify.result.json')) ⏎ r=json.loads(d['result']) ⏎ for c in r['claims']: ⏎     if c['status']!='supported': ⏎         print('STATUS:',c['status']); print('CLAIM:',c[…
+  ↳ STATUS: provisional (+5 lines)
+→ Bash: sacct -X -j 205060 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList 2>/dev/null; echo "=== note/log tail ==="; ls -la expQ/longdoc/eval_mnt_205060.out 2>/dev/null || ls -lat expQ/longdoc/ | head -5
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList  (+4 lines)
+→ Bash: L=expQ/longdoc/eval_mnt_205060.out; echo "exceeds: $(grep -c exceeds $L)"; grep -iE 'error|traceback|OOM' $L | head -5; echo "=== head ==="; head -20 $L; echo "=== tail 30 ==="; tail -30 $L
+  ↳ exceeds: 0 (+58 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ f='expQ/textslots/P_s43/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(f)) ⏎ s=d.get('summary',d) ⏎ for k in sorted(s): ⏎     if any(x in k for x in ['mem','slot','compr','time…
+  ↳ Exit code 1 (+16 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ f='expQ/textslots/P_s43/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(f)) ⏎ print('toplevel keys',list(d.keys())[:20]) ⏎ k=[x for x in d if isinstance(d[x],list)] ⏎ print('lis…
+  ↳ toplevel keys ['summary', 'records'] (+2 lines)
+→ Bash: python3 -c " ⏎ import json,statistics ⏎ f='expQ/textslots/P_s43/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(f)); rows=d['records'] ⏎ print('n',len(rows)) ⏎ print('empty',sum(1 for r in rows if not str(r…
+  ↳ n 1500 (+5 lines)
+→ Bash: cat expQ/textslots/gate1/gate1_ii_s42.txt | fold -w 180 -s; echo "=== ls gate1 ==="; ls -la expQ/textslots/gate1/
+  ↳ ### gate 1(ii) seed 42 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.4 slots/q), n 1,500 (bar >= 0 pt, pooled CI not wholly below 0) (+19 lines)
+→ Bash: { echo "### gate 1(ii) seed 43 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.4 slots/q), n 1,500 (bar >= 0 pt, pooled CI not wholly below 0)"; python3 scripts/paired_judge.py --a expQ/textslots/gate1/pool…
+  ↳ ### gate 1(ii) seed 43 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.4 slots/q), n 1,500 (bar >= 0 pt, pooled CI not wholly below 0) (+4 lines)
+→ Bash: { echo "### gate 1(ii) seed 43 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.4 slots/q), n 1,500 (bar >= 0 pt, pooled CI not wholly below 0)"; python3 scripts/paired_judge.py expQ/textslots/gate1/pool_img…
+  ↳ ### gate 1(ii) seed 43 — image+text (8 tokens per slot, 655.0 slots/q) - image at 5 tokens per slot (687.4 slots/q), n 1,500 (bar >= 0 pt, pooled CI not wholly below 0) (+8 lines)
+→ Bash: python3 - <<'PY' ⏎ import json ⏎ def load(p): ⏎     d=json.load(open(p)); return d['records'] if 'records' in d else d ⏎ def pool(a,b,out,tag_a='s42',tag_b='s43'): ⏎     ra=load(a); rb=load(b) ⏎     for r in ra: r['query_id']=tag_a+'::'+str…
+  ↳ expQ/textslots/gate1/pool2_imgtext.json 3000 (+2 lines)
+→ Bash: { echo "### gate 1 pooled over seeds 42+43 (n 3,000 question-seed pairs; the per-seed reads are the deciding ones)"; echo "## (ii) image+text - image at 5 tokens per slot"; python3 scripts/paired_judge.py expQ/textslots/gate1/pool2_imgtext.…
+  ↳ ### gate 1 pooled over seeds 42+43 (n 3,000 question-seed pairs; the per-seed reads are the deciding ones) (+19 lines)
+→ Bash: ls -la scripts/textslots/ && echo "=== git status of that dir ===" && git status --porcelain scripts/textslots/
+  ↳ total 41 (+12 lines)
+→ Bash: cat scripts/textslots/tx.sbatch && echo "=========== transcribe_ft_vllm.py ===========" && cat scripts/textslots/transcribe_ft_vllm.py
+  ↳ #!/bin/bash (+131 lines)
+→ Bash: cat scripts/textslots/build_ft_imgtext.py
+  ↳ """Campaign textslots: the question finetune's document rows with, per page, its image THEN its transcription. (+139 lines)
+→ Bash: ls -d data/mm_ft_docpages_20k_1m_teacher 2>/dev/null && python3 -c " ⏎ import json,glob,os ⏎ p='data/mm_ft_docpages_20k_1m_teacher' ⏎ for f in ['dataset_dict.json','train/dataset_info.json','train/state.json']: ⏎     q=os.path.join(p,f) ⏎  …
+  ↳ data/mm_ft_docpages_20k_1m_teacher (+6 lines)
+→ Bash: python3 -c " ⏎ import json,os,glob ⏎ p='data/mm_ft_docpages_20k_1m_teacher/train' ⏎ st=json.load(open(os.path.join(p,'state.json'))) ⏎ print('files',len(st.get('_data_files',[]))) ⏎ import pyarrow.parquet, pyarrow as pa ⏎ tot=0 ⏎ for f in s…
+  ↳ Traceback (most recent call last): (+3 lines)
+→ Bash: sed -n '14,30p' campaign_textslots/CAMPAIGN.md | fold -w 190 -s
+  ↳ ## Arms — what varies, what is held constant (+34 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('data/mm_ft_docpages_20k_1m_teacher/train/dataset_info.json')) ⏎ print({k:v for k,v in d.items() if k!='features'}) ⏎ print('features:',list(d['features'].keys())) ⏎ "
+  ↳ {'citation': '', 'description': '', 'homepage': '', 'license': ''} (+1 lines)
+→ Bash: grep -rn "mm_ft_docpages_20k_1m_teacher" --include=*.md --include=*.yaml --include=*.sbatch . 2>/dev/null | head -20
+  ↳ (eval):1: no matches found: --include=*.md
+→ Bash: grep -rn "mm_ft_docpages_20k_1m_teacher" EXPERIMENTS.md docs/ scripts/ campaign_textslots/ expQ/ft_mm_4b_184778/training_config.yaml 2>/dev/null | head -20
+  ↳ docs/training_plan.md:64:The two-set finetune data spec: `/beegfs/scratch/user/hdejean/pisco/data/mm_ft_docpages_20k_1m_teacher:20000,/beegfs/scratch/user/hdejean/pisco/data/mm_ft_natural_8k_teacher:8 (+19 lines)
+→ Bash: grep -n "build_ft_imgtext\|tx_ft\|ft_ts.sbatch" EXPERIMENTS.md | tail -20; echo "=== cpu.sbatch ==="; cat scripts/textslots/cpu.sbatch
+  ↳ === cpu.sbatch === (+21 lines)
+→ Bash: expmon launch --help 2>&1 | head -60
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: ls -d expQ/rebuild/P/model >/dev/null && echo "start model OK"; gpucap land a100 1 2>&1 | tail -20
+  ↳ start model OK (+5 lines)
+→ Bash: expmon runs --exp textslots 2>&1 | head -20
+  ↳ expmon runs: unknown argument '--exp' (+1 lines)
+→ Bash: expmon runs textslots 2>&1 | head -20
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+19 lines)
+→ Bash: for j in 204750 204751 204760 204761; do echo "--- $j ---"; sacct -X -j $j --format=State,ExitCode,Elapsed -n; tail -4 expQ/textslots/cpu_$j.out 2>/dev/null || tail -4 expQ/textslots/tx_$j.out 2>/dev/null || ls expQ/textslots/*$j* 2>/dev/nu…
+  ↳ --- 204750 --- (+25 lines)
+→ Bash: grep -h 'DONE\|s/page' expQ/textslots/tx_204751.out | tail -3
+  ↳ [tx] rows to 8: 26 pages, 1.04 s/page in generation (1.06 with loading), at the token cap 8, empty 0; e.g. 'Companies House\nCS01 (ef)\nConfirmation Statement\nCompany Name: HERBERT ULRICH FR' (+1 lines)
+→ Bash: python3 -c " ⏎ import json,statistics ⏎ for p in ['expQ/textslots/smoke/tx_ft_smoke.jsonl','expQ/textslots/tx_eval/part_0.jsonl']: ⏎     n=[];pt=[] ⏎     for line in open(p): ⏎         r=json.loads(line); n.append(r['n_tokens']); pt.append(…
+  ↳ expQ/textslots/smoke/tx_ft_smoke.jsonl pages 26 mean gen tokens 594.6 median 537.0 mean prompt 996.8 (+1 lines)
+→ Bash: du -sh data/mm_ft_docpages_20k_1m_teacher 2>/dev/null; df -h /beegfs/scratch/user/hdejean/pisco | tail -1
+  ↳ 41G	data/mm_ft_docpages_20k_1m_teacher (+1 lines)
+→ Bash: expmon verdict 205060 best "arm P seed 43, the slot-matched control (images at 5 tokens per slot) — GATE 1(ii) IS COMPLETE AND PASSES. COMPLETED 0:0 in 28:04 on homer-019 = 0.47 GPU-h. Health clean: 1500/1500 judged, judge_unparseable 0, 0 …
+  ↳ verdict recorded: 205060 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon launch --exp textslots --stage txft --dry-run -p gpu,gpu-be --time 8:20:00 --requeue scripts/textslots/tx.sbatch data/mm_ft_docpages_20k_1m_teacher 0 20000 expQ/textslots/tx_ft/part_0.jsonl --topk 4 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu,gpu-be --time 8:20:00 --requeue scripts/textslots/tx.sbatch data/mm_ft_docpages_20k_1m_teacher 0 20000 expQ/textslots/tx_ft/part_0.jsonl --topk 4 (+3 lines)
+→ Bash: expmon launch --exp textslots --stage txft -p gpu,gpu-be --time 8:20:00 --requeue scripts/textslots/tx.sbatch data/mm_ft_docpages_20k_1m_teacher 0 20000 expQ/textslots/tx_ft/part_0.jsonl --topk 4 2>&1 | tail -6
+  ↳ job id:  205160 (+5 lines)
+→ Bash: expmon note -j 205160 "intent: ARM T step 1 — the finetune pages transcribed by the one program gate 0(b) chose (vLLM Qwen3.5-4B). GATE 1 PASSED at both seeds this wake, which funds arm T; the law's first launch is the transcription, not a …
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long -j 205160 "intent: ARM T step 1 — the finetune pages transcribed by the one program gate 0(b) chose (vLLM Qwen3.5-4B). GATE 1 PASSED at both seeds this wake, which funds arm T; the law's first launch is the transcription,…
+  ↳ expmon note: 242 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp textslots --stage buildft --dry-run --dependency afterok:205160 -p gpu-be --exclude='homer-[005-009]' --gres gpu:0 --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx 'expQ/textslots/tx_ft/part_*.jsonl' …
+  ↳ would submit: sbatch --dependency afterok:205160 -p gpu-be --exclude=homer-[005-009] --gres gpu:0 --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx expQ/textslots/tx_ft/part_*.jsonl (+3 lines)
+→ Bash: expmon launch --exp textslots --stage buildft --dependency afterok:205160 -p gpu-be --exclude='homer-[005-009]' --gres gpu:0 --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx 'expQ/textslots/tx_ft/part_*.jsonl' --out data…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=4:00:00 (+4 lines)
+→ Bash: expmon note --long -j 205161 "intent: ARM T step 2, CHAINED --dependency afterok:205160 so the whole data stage advances without another wake. scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx 'expQ/textslots/tx_ft/part_*.jsonl' --out d…
+  ↳ expmon note: 228 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon handoff tell "textslots gate 1 PASSED at both seeds, nothing trained yet: giving a page's own words as extra <MEM> slots beside its image slots is worth +3.5 pt pooled (judge accuracy, 1,500 document questions x 2 seeds; +3.3 pt [+1.…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 718): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "textslots gate 1 PASSED (nothing trained): a page's own words as extra <MEM> slots = +3.5 pt judge accuracy pooled (n 1,500 document questions x 2 seeds), but the same slot budget spent on finer image slots buys +2.8 pt…
+  ↳ news n81d947 posted by pisco:textslots: textslots gate 1 PASSED (nothing trained): a page's own words as extra <MEM> slots = +3.5 pt judge accuracy pooled (n 1,500 document questions x 2 seeds), but t (+1 lines)
+→ Bash: cat -n docs/textslots_results.md | fold -w 200 -s
+  ↳ 1	# Text slots — do a page's own words, compressed into extra `<MEM>` slots, make a compressed RAG model answer better? (+83 lines)
+→ Bash: { echo "### free comparison, deciding nothing: images at 5 tokens per slot - images at 8 tokens per slot (the cheaper knob on its own)"; echo "## seed 43"; python3 scripts/paired_judge.py expQ/textslots/P_s43/eval/mm_docqa_pisco_r5_px100352…
+  ↳ ### free comparison, deciding nothing: images at 5 tokens per slot - images at 8 tokens per slot (the cheaper knob on its own) (+14 lines)
+→ Bash: { echo "## seed 42, against the SAME-JOB image re-read (removes the cross-code pairing the verifier flagged)"; python3 scripts/paired_judge.py expQ/textslots/P_s42/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json expQ/textslots…
+  ↳ ## seed 42, against the SAME-JOB image re-read (removes the cross-code pairing the verifier flagged) (+6 lines)
+→ Bash: python3 -c " ⏎ import json,glob,statistics ⏎ for seed in (42,43): ⏎     for kind in ('img','imgtext'): ⏎         vals=[] ⏎         for tag in ('vl','r2vl','r3'): ⏎             g=glob.glob(f'expQ/textslots/P_s{seed}/eval/*slotcheck_docqa_{ki…
+  ↳ 42 img [0.5165, 0.4043, 0.4023] mean/4pages= 0.1103 (+5 lines)
+→ Bash: cat > docs/textslots_results.md <<'MD' ⏎ # Text slots — do a page's own words, compressed into extra `<MEM>` slots, make a compressed RAG model answer better? ⏎  ⏎ Campaign `textslots` (armed 2026-12-24, owner's question in `campaign_textsl…
+  ↳ 100 docs/textslots_results.md
+→ Bash: python3 -c " ⏎ import json ⏎ def acc(p): ⏎     r=json.load(open(p)); r=r['records'] if 'records' in r else r ⏎     v=[x['judge'] for x in r]; return sum(v)/len(v), len(v) ⏎ for name,p in [('imgtext','expQ/textslots/gate1/pool2_imgtext.json'…
+  ↳ imgtext 68.233 3000 (+2 lines)
+→ Bash: expmon display --exp textslots 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (12 rows: 0 results + 12 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the
+→ Bash: expmon campaign report --exp textslots --section leaves 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+→ Bash: cat > campaign_textslots/STATE.md <<'MD' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 7 — 2026-12-25 04:00. **GATE 1 PASSES at both seeds. The two finetunes are funded, and the first launc…
+  ↳ wake-when job:205160,205161 max 10h (+1 lines)
+→ Bash: expmon gripe --open --search "runs exp" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "label flag" 2>&1 | head -20
+  ↳ == 177 open report(s) matching 'runs exp', every machine, newest first == (+36 lines)
+→ Bash: expmon gripe --same dff8e6c8 "textslots wake 7 (2026-12-25): hit again during RECONCILE, which the wake checklist prescribes. 'expmon runs --exp textslots' -> unknown argument '--exp'; 'expmon runs textslots' works. The same wake had just u…
+  ↳ logged as a +1 of dff8e6c8 (entry e508891d) -> /home/hdejean/.claude/feedback/ncp.log (+5 lines)
+→ Bash: expmon gripe --same 58298520 "textslots wake 7 (2026-12-25): same gap, and it is now structural for this project — the owner's new pass bar for EVERY future pisco campaign is 'pooled difference of two seeds, both seeds positive' (docs/eval_…
+  ↳ logged as a +1 of 58298520 (entry cfc21fe8) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: squeue -j 205160,205161 -o '%i %T %M %R' 2>/dev/null; echo "--- log ---"; head -8 expQ/textslots/tx_205160.out 2>/dev/null; grep -h 's/page' expQ/textslots/tx_205160.out 2>/dev/null | tail -2
+  ↳ JOBID STATE TIME NODELIST(REASON) (+11 lines)
+→ Bash: expmon note --exp textslots --did "read the last gate-1 file (job 205060), decided GATE 1, launched arm T's data stage: the finetune-page transcription (205160) with the row build chained afterok (205161); rewrote docs/textslots_results.md …
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --exp textslots --did "read the last gate-1 file (job 205060), decided GATE 1, launched arm T's data stage: the finetune-page transcription (205160) with the row build chained afterok (205161); rewrote docs/textslots_resu…
+  ↳ expmon note: 165 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:205160,205161 max 12h\nfull\n' > campaign_textslots/NEXT && cat campaign_textslots/NEXT && git status --porcelain campaign_textslots/ docs/textslots_results.md | head
+  ↳ wake-when job:205160,205161 max 12h (+5 lines)
+**Gate 1 passed at both seeds — the two finetunes are funded and their data is being built.**
+
+## Done this wake
+- **The last missing read landed** (job 205060, 28 min on one A100, 0.47 GPU-h, clean: 1,500/1,500 judged, 0 unparseable, 0 empty, 687.4 slots per question).
+- **Gate 1, half (i) — the page's own words as extra `<MEM>` slots vs the same pages as images only**: seed 42 **+3.3 pt** [+1.3, +5.0], seed 43 **+3.7 pt** [+1.9, +5.5], pooled **+3.47 pt** [+2.2, +4.6] (judge accuracy, percentage points, 1,500 document questions per seed, paired per question). Bar was +3 pt at both seeds → **PASS**.
+- **Gate 1, half (ii) — those words vs the same slot budget spent on finer image slots**: seed 42 **+0.47 pt**, seed 43 **+0.20 pt**, pooled **+0.33 pt** [−1.0, +1.7]. Bar was ≥ 0 at both seeds with the pooled interval not wholly below 0 → **PASS**.
+- The honest reading travels with the pass: of the +3.47 pt, **+3.13 pt** is bought by the cheap knob alone (image slots at 5 tokens instead of 8) at +0.002 s per page, while the words cost **+0.31 s per page** of indexing. Slides gain nothing (+0.6 pt).
+- Closed the verifier's two notes: the earlier cross-code pairing re-run same-code gives the identical +2.80 pt, and the results document now says three tables + one placeholder, not four tables.
+
+## Running now
+- **Job 205160** — the 20,000 document finetune rows' pages transcribed by the same program, prompt, pixel budget and token cap as the evaluation side (≤ 80,000 pages, wall 8:20, projected 5.9 of the 12 GPU-h budgeted; measured 0.264 s/page).
+- **Job 205161** — chained behind it on success: the CPU build of `data/textslots_ft_imgtext_20k` (each page becomes its image, then its words) plus the decoder window the finetune needs. 0 GPU-h.
+
+## Next
+When both land: read the build's health, then launch arm T's 20-step smoke at seed 42, which re-projects the finetune wall time before the two full runs.
+
+## Your action
+Nothing needed. Spend is 3.97 of 115 GPU-h, 12 of 32 cells; the next owner decision is far off (before the wrong-words twin, arm N).
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:205160,205161 max 12h", "summary": "Gate 1 decided and PASSED at both seeds, so arm T is funded and its data stage is launched. Job 205060 (the last missing control read) landed clean: judge .6800, 1,…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.6825 turns=67 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:205160,205161 max 12h", "summary": "Gate 1 decided and PASSED at both seeds, so arm T is funded and its data stage is launched. Job 205060 (the last missing…", "launched": ["205160 — arm T step 1: vLLM Qwen3.5-4B transcribes the pages of the 20,000 document finetune rows (--topk 4) to expQ/tex…", "205161 — arm T step 2, chained afterok:205160: cpu.sbatch build_ft_imgtext.py writes data/textslots_ft_imgtext_20k (imag…"], "verdicts": [{"jobid": "205060", "verdict": "best", "note": "arm P seed 43, images at 5 tokens per slot — the last file of gate 1(ii). COMPLETED 0:0 in 28:04 = 0.47 GPU-h; 1500/1500…"}], "gripes": ["+1 on dff8e6c8 — expmon runs refuses --exp while launch/sweep take it; hit again during the prescribed reconcile step", "+1 on 58298520 — no pooled multi-seed paired read; the owner's new pass bar for every pisco campaign is a pooled two-see…"]}
+== final:
+{"next":"wake-when","wake_when":"job:205160,205161 max 12h","summary":"Gate 1 decided and PASSED at both seeds, so arm T is funded and its data stage is launched. Job 205060 (the last missing control read) landed clean: judge .6800, 1,500/1,500 judged, 0 unparseable, 0 empty, 687.4 slots per question, 0.47 GPU-h. Gate 1(i) words-as-slots minus images-only = +3.3 pt [+1.3,+5.0] seed 42, +3.7 pt [+1.9,+5.5] seed 43, pooled +3.47 pt [+2.2,+4.6] over n 3,000 question-seed pairs (bar +3 at both seeds). Gate 1(ii) words minus the same slot budget spent on finer image slots = +0.47 pt seed 42, +0.20 pt [-1.8,+2.2] seed 43, pooled +0.33 pt [-1.0,+1.7] (bar >= 0 at both seeds, pooled CI not wholly below 0). Caveat carried into every report: the cheaper knob alone (image slots at 5 tokens instead of 8) buys +3.13 pt [+1.9,+4.4] at +0.002 s/page while the words cost +0.31 s/page of indexing; slides gain only +0.6 pt. Launched arm T step 1 (job 205160, transcription of the 20,000 finetune rows' pages, <=80,000 pages, --time 8:20:00 from measured 0.264 s/page, projected 5.9 of 12 GPU-h budgeted) with step 2 chained --dependency afterok (job 205161, CPU row build of data/textslots_ft_imgtext_20k, 0 GPU-h). Rewrote docs/textslots_results.md (three tables + one placeholder section), refreshed display_textslots.html, posted the result to the sibling campaigns, rewrote STATE.md. Fixed both verifier notes: the deliverable's table count, and the cross-code pairing (re-paired same-code gives the identical +2.80 pt). Spend 3.97 of 115 GPU-h, 12 of 32 cells, 2 of 2 submissions.","launched":["205160 — arm T step 1: vLLM Qwen3.5-4B transcribes the pages of the 20,000 document finetune rows (--topk 4) to expQ/textslots/tx_ft/part_0.jsonl, -p gpu,gpu-be --requeue --time 8:20:00","205161 — arm T step 2, chained afterok:205160: cpu.sbatch build_ft_imgtext.py writes data/textslots_ft_imgtext_20k (image then its transcription per page) + dml.txt, CPU, --time 4:00:00"],"verdicts":[{"jobid":"205060","verdict":"best","note":"arm P seed 43, images at 5 tokens per slot — the last file of gate 1(ii). COMPLETED 0:0 in 28:04 = 0.47 GPU-h; 1500/1500 judged, 0 unparseable, 0 empty, 0 'exceeds', 687.4 slots/question, judge .6800. Gate 1(ii) seed 43 = +0.20 pt [-1.8,+2.2] p .893, so gate 1(ii) passes at both seeds and GATE 1 PASSES."}],"gripes":["+1 on dff8e6c8 — expmon runs refuses --exp while launch/sweep take it; hit again during the prescribed reconcile step","+1 on 58298520 — no pooled multi-seed paired read; the owner's new pass bar for every pisco campaign is a pooled two-seed difference, and I had to hand-build seed-prefixed JSON files to get its CI"]}
+== rc=0 secs=857
+== verify: 10/13
+== codereview: none

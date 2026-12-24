@@ -1,120 +1,141 @@
 # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 6 — 2026-12-25 03:00. **The probe has its answer at both seeds: the page's own words are worth +3.3 / +3.7 pt
-untrained — and a cheaper rate knob on the image alone buys +2.8 of it.** Gate 1(i) PASSES at both seeds; gate 1(ii)
-is half measured (+0.5 pt at seed 42) and its last file is queued (job 205060). Nothing is trained, and nothing
-trains until gate 1(ii) has both seeds.
+Wake 7 — 2026-12-25 04:00. **GATE 1 PASSES at both seeds. The two finetunes are funded, and the first launch
+is the one the law names: the finetune pages are being transcribed (job 205160), with the row build chained
+behind it (job 205161).** Still nothing trained.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
 **Settled**
-- **Gate 0 is CLOSED and PASSED, at 0.41 of its 6 GPU-h** — (a) the measuring instrument, (b) which transcriber,
-  (c) the nine evaluation sets, (d) the plumbing. Details in `docs/textslots_results.md` table 1; the per-part
-  evidence is unchanged from wake 5 (jobs 204834 / 204839 / 204869 / 204887 / 204888 / 204942, all `closed`,
-  `sacct -X` Elapsed 00:05:37 + 00:08:13 + 00:10:28 on one A100 each = 0.09 + 0.14 + 0.17 GPU-h, the five CPU cells
-  0 GPU-h).
-- **Arm P's two main cells are read and healthy** (jobs **204964** seed 42, **204965** seed 43, both `best`,
-  COMPLETED 0:0 in **1:18:58 / 1:18:52** on homer-010 = **1.32 + 1.31 GPU-h**). Each read **six 500-question sets in
-  one job = 3,000 questions**. Health, every set: 500/500 judged, `judge_unparseable` **0**, **0** empty
-  predictions, **0** `exceeds` in the LOG, slots per question **430.7** image / **655.0** image+text against the
-  audit's 430.7 / 654.5 (bar 2 %), longest decoder prompt **1,105** (bar 2,048), answers near the 512-token cap
-  **0 of 1,500** at seed 42 and **1 of 1,500** (0.07 %) at seed 43 (mean answer 2.5–2.7 words).
-- **The identity check PASSES, and passes perfectly**: the pooled image-only re-read reproduces the recorded
-  `ft_P_s<seed>` document file on **1,500 of 1,500 answer strings = 100.0 %** at BOTH seeds (bar ≥ 99 %). Judge
-  .6500 vs recorded .6500 (seed 42) and .6453 vs .6460 (seed 43, one judge verdict differs). So the 2026-12-11
-  evaluation-code merge (`eval_mm_4b.sh` md5 `09ae66f9` → `b46cb720`) is a **no-op on this path**, and the three
-  rebuilt blocks carry exactly the pages of `mm_docqa_1500_1m`. Evidence `expQ/textslots/gate1/gate1_i.txt`.
-- **GATE 1(i) PASSES at BOTH seeds** — image+text − image, both sides from the SAME job, n **1,500** paired per
-  seed: **seed 42 +3.3 pt [+1.3, +5.0]**, McNemar 119 won / 70 lost, p **.000**; **seed 43 +3.7 pt [+1.9, +5.5]**,
-  125 won / 70 lost, p **.000**. Bar: ≥ +3 pt with the 95 % CI above 0 at both seeds. Pooled accuracies
-  .6827 / .6500 (seed 42) and .6820 / .6453 (seed 43). Per source, deciding nothing: InfographicVQA +4.2 / +5.6,
-  MP-DocVQA +4.4 / +5.4, SlideVQA **+1.2 / +0.0** — the slides gain nothing.
-- **Gate 1(ii) at seed 42: +0.5 pt — the words barely beat the cheaper knob.** Image+text (655.0 slots per
-  question) − the same model reading its IMAGE slots at 5 tokens per slot (687.4 slots, job 204943, judge .678):
-  **+0.47 pt [−1.5, +2.5]**, McNemar 121 won / 114 lost, p **.696**, n 1,500. The bar is ≥ 0 pt with the pooled CI
-  not wholly below 0, so seed 42's half is met — but the honest reading is that most of the +3.3 is slot budget,
-  not the words. `expQ/textslots/gate1/gate1_ii_s42.txt`.
-- **Indexing cost, the owner's third question (measured, not projected):** transcription **0.185 s/page**
-  (job 204869, 2,051 pages); compression **0.110 s/page** for image slots and **0.238 s/page** for image+text
-  (mean `time_compress_mean_s` over the three blocks ÷ 4 pages per question). So the words cost **+0.32 s/page**
-  at indexing for +3.3 / +3.7 pt, or **+0.00 s/page** for +2.8 pt if the budget goes into finer image slots instead.
-- **Gap to the uncompressed decoder (.824 on the same questions), the owner's "good enough" bar of 2 pt:** image
-  only **17.4 / 17.9 pt**, image+text **14.1 / 14.2 pt**. The words close a fifth of the gap.
-- **The deliverable exists:** `docs/textslots_results.md` — four tables (gate 0, the probe, the guards, the training
-  set), each column naming its metric, unit and direction, with the indexing-cost and slots-per-page columns the
-  law requires. The display page `display_textslots.html` is refreshed (11 rows).
+- **GATE 1 PASSES — both halves, both seeds.**
+  - **(i) the page's own words as extra slots, against the same pages as images only** (bar ≥ +3 pt with the
+    95 % interval above 0 at both seeds): **seed 42 +3.3 pt [+1.3, +5.0]** (McNemar 119 won / 70 lost, p .000),
+    **seed 43 +3.7 pt [+1.9, +5.5]** (125 / 70, p .000), n 1,500 paired per seed, both sides from the same job
+    (204964 / 204965). Pooled over the two seeds, n 3,000 question-seed pairs: **+3.47 pt [+2.2, +4.6]**,
+    244 / 140, p .000. `expQ/textslots/gate1/gate1_i.txt`, `gate1_pooled.txt`.
+  - **(ii) those words against the same slot budget spent on finer image slots** (bar ≥ 0 pt at both seeds with
+    the pooled interval not wholly below 0): **seed 42 +0.47 pt [−1.5, +2.5]** (121 / 114, p .696, job 204943),
+    **seed 43 +0.20 pt [−1.8, +2.2]** (113 / 110, p .893, job **205060**, the file this wake was waiting for),
+    **pooled +0.33 pt [−1.0, +1.7]** (234 / 224, p .674). All three conditions hold.
+    `expQ/textslots/gate1/gate1_ii_s43.txt`.
+  - So the campaign funds arm T, and the honest reading travels with it: of the **+3.47 pt** the words buy,
+    **+3.13 pt [+1.9, +4.4]** is bought by the cheaper knob alone (image slots at 5 tokens instead of 8, pooled
+    n 3,000, 237 / 143, p .000) at **+0.002 s/page**, while the words cost **+0.31 s/page** of indexing.
+- **Job 205060 is healthy** (COMPLETED 0:0 in 28:04 on homer-019 = **0.47 GPU-h**): 1,500/1,500 judged,
+  `judge_unparseable` 0, 0 empty predictions, 0 `exceeds` in the log, `mems_used` **687.4** per question (the
+  projection was 687.4), `image_compr_rate` 5 in the summary, longest decoder prompt 869 (bar 2,048), 0 answers
+  over 250 words (mean 2.33). Judge **.6800** (InfoVQA .532 / MP-DocVQA .780 / SlideVQA .728).
+- **The cross-code caveat the verifier raised is closed.** Seed 42's rate-5 control was first paired against the
+  *recorded* image read (written on the older `eval_mm_4b.sh` md5 `09ae66f9`). Re-paired this wake against the
+  **same-job** image re-read it gives **+2.80 pt [+0.9, +4.6]**, p .003, 119 / 77 — the same number to two
+  decimals, as the 1,500/1,500 identity check predicted. Every figure above is now a same-code pairing.
+- **Per source, pooled over both seeds** (deciding nothing): words − images **InfographicVQA +4.9 pt [+2.5, +7.3]**,
+  **MP-DocVQA +4.9 pt [+2.7, +7.3]**, **SlideVQA +0.6 pt [−1.2, +2.4]**. What survives after the slot budget is
+  paid for is an infographic effect only (words − finer image slots: InfoVQA +2.7 pt [+0.2, +5.2], MP-DocVQA
+  −1.8 pt [−4.4, +0.8], SlideVQA +0.1 pt) and it is not separated from noise at this size.
+- **Indexing cost, measured, not projected:** transcription **0.185 s/page** (job 204869, 2,051 pages);
+  compression **0.110 s/page** images only, **0.112** images at 5 tokens per slot, **0.238** images + words
+  (`summary.time_compress_mean_s` ÷ 4 pages per question, four reads, all four agree to 0.001). So the words cost
+  **+0.313 s/page** over images only and **+0.311** over the cheaper knob.
+- **Gap to the uncompressed decoder (.824 on the same questions; the owner's "good enough" bar is 2 pt):** images
+  only 17.4 / 17.9 pt, images + words **14.1 / 14.2 pt**. The words close a fifth of the gap.
+- **Gate 0 is CLOSED and PASSED at 0.41 of its 6 GPU-h** — (a) instrument, (b) which transcriber, (c) the nine
+  evaluation sets, (d) the plumbing (jobs 204834 / 204839 / 204869 / 204887 / 204888 / 204942, all `closed`).
+  Said plainly: part (b) **failed one of its four bars** (the fast transcriber stops at the 1,024-token cap
+  10.2 % of pages against the slow one's 5.1 %, bar ±5 pt), and "PASS" means the law's answer to that failure —
+  one transcriber on both sides — was taken, not that every bar was met.
+- **The deliverable is rewritten:** `docs/textslots_results.md` — **three tables** (gate 0 with its 10 checks;
+  the probe with 11 rows, every column naming its metric, unit and direction, including slots per question, slots
+  per page and indexing cost per page; the training set) **and one placeholder section** (the guards, read only
+  at gate 2). `display_textslots.html` refreshed, 12 rows. This corrects wake 6's "four tables", which the
+  verifier marked unsupported.
 
 **Open, and running**
-- **Job 205060 — gate 1(ii)'s last file**: `ft_P_s43` reading the same 1,500 document questions with its IMAGE
-  slots at 5 tokens per slot, the twin of 204943. `eval_mnt.sbatch … mm_docqa_1500_1m 5`, `--time 0:45:00`
-  (= 204943's measured 27:46 × 1.25, rounded up), `-p gpu-be --exclude='homer-[005-009]'`, `MNT=512 PX=1003520`,
-  `len(argv)` 5 (the empty positional survived). Submitted 02:59 and **RUNNING on homer-019 since 02:59:19** — it
-  did not pend, although the only free A100s at submit time sat on homer-008, inside the law's exclusion. Expected
-  ≈ 28 minutes (204943's measured 27:46 on the same work).
+- **Job 205160 — arm T step 1, the finetune pages transcribed.** `tx.sbatch data/mm_ft_docpages_20k_1m_teacher
+  0 20000 expQ/textslots/tx_ft/part_0.jsonl --topk 4`, the same program / prompt / pixel budget / 1,024-token cap
+  as the evaluation side (the invariant the campaign rests on). RUNNING on `-p gpu,gpu-be` since 04:00.
+  `--time 8:20:00` is measured, not guessed: 0.163 s/page generation on 2,051 evaluation pages (job 204869)
+  × **1.62** (finetune pages are denser — 594.6 generated tokens per page in the 26-page smoke 204751 against
+  366.2 on evaluation pages) = 0.264 s/page × 80,000 page slots = **5.9 GPU-h** × 1.25 = 7:20, plus an hour for
+  the density estimate's own uncertainty. Budget line for this step: 12 GPU-h. Resumable: a preemption on
+  `gpu-be` requeues and the script skips pages already written.
+- **Job 205161 — arm T step 2, chained `--dependency afterok:205160`.** `cpu.sbatch build_ft_imgtext.py` writes
+  `data/textslots_ft_imgtext_20k`: each page becomes its image **then** its transcription, every other column
+  copied. CPU, 0 GPU-h, `--time 4:00:00` against a measured twin (the round-3 evaluation build did 1,500 rows ×
+  4 pages in 1:52). It also writes `dml.txt`, the decoder window arm T must train with. Exit 4 on a page without
+  transcription, rows ≠ 20,000, or more than 2 % empty transcriptions.
 
-## What happens when 205060 lands (the arithmetic, written before the number exists)
-1. **Health**: 1,500 judged, `judge_unparseable` 0, 0 empty, 0 `exceeds` in the log, `mems_used` ≈ 687 per question,
-   `image_compr_rate` 5 in the summary.
-2. **Gate 1(ii) seed 43** = pooled image+text (.6820) − this file, paired per question.
-3. **Gate 1 decides**: (i) is already met at both seeds. If (ii) is ≥ 0 pt at seed 43 and the pooled CI is not
-   wholly below 0 → **gate 1 PASSES and arm T is funded** (the 85,000 finetune-page transcriptions ≈ 4.4 GPU-h, then
-   the two finetunes). The first launch is then the transcription, not a finetune.
-4. If (ii) fails → **BLOCKED.md** with the table, recommendation "stop, the words add nothing a cheaper rate knob
-   does not", NEXT `waiting-owner`; nothing trains.
-5. Either way the next wake needs the full model: it either launches a 4.4 GPU-h pass or writes the stop.
+## What happens when those two land
+1. Read `data/textslots_ft_imgtext_20k/stats.json`: rows 20,000, pages ≈ 80,000, `empty_text` ≤ 2 %, and
+   `decoder_max_length` — the third of the three settings the row format forces (`topk_docs` 4→8,
+   `chunk_docs` false→true, `decoder_max_length` 1024→that number) and the only one not known in advance.
+2. Launch arm T's **20-step smoke** at seed 42 (`ft_ts.sbatch`), which re-projects `--time` from measured
+   seconds per step and runs the config check (allow-list of 9 keys, 0 unexpected). Over 24 h per seed → BLOCKED.md.
+3. Then the two full finetunes (437 steps = 28,000 rows = 1 epoch each, `CAMP_MAX_TRAIN=2` allows the pair).
 
 ## Owned jobs (jobid | arm | state | result | note)
-| 204834 | gate 0(b) transcriber agreement | COMPLETED exit 0, `closed` | overlap .977 · answer gap 0.0 pt · words −1.0 % · cap share +5.1 pt | FAIL branch taken; `expQ/textslots/gate0/tx_check.json` |
-| 204839 | gate 0(d) plumbing | COMPLETED exit 0, `closed` | 3 × 30/30 answers, 0 empty, 0 `exceeds`, 11,404 + 2,412 = 13,816 slots | log `expQ/longdoc/eval_seq_204839.out` |
-| 204869 | gate 0(c) evaluation-page transcription | COMPLETED exit 0, `closed` | 2,051 pages, 0 empty, 163 at cap, 0.185 s/page wall, 0.17 GPU-h | `expQ/textslots/tx_eval/part_0.jsonl` |
-| 204887 | gate 0(c) block-1 sets | COMPLETED exit 0, `closed` | 3 × 500 rows, cut − cut_boundary 0, 430.4 + 221.7 = 652.1 slots | `eval_data/…_500_vl` |
-| 204888 | gate 0(c) block-2 sets | COMPLETED exit 0, `closed` | 3 × 500 rows, cut 0, 431.9 + 222.3 = 654.2 slots | `eval_data/…_500_r2vl` |
-| 204942 | gate 0(c) block-3 sets | COMPLETED exit 0 in 1:52, `closed` | 3 × 500 rows, cut 0, 429.8 + 228.9 = 658.7 slots, answer in text 438/500 | `eval_data/…_500_r3` |
-| 204943 | arm P seed 42, images at 5 tokens per slot | COMPLETED exit 0 in 27:46, `best` | judge .678, n 1,500, 0 unparseable, 687.4 slots/question | log `expQ/longdoc/eval_mnt_204943.out` |
-| 204964 | arm P seed 42, six sets (3 image + 3 image+text) | COMPLETED exit 0 in 1:18:58, `best` | image .6500 / image+text .6827 = **+3.3 pt [+1.3,+5.0]** p .000; identity 1500/1500 | log `expQ/longdoc/eval_seq_204964.out` |
-| 204965 | arm P seed 43, the same six sets | COMPLETED exit 0 in 1:18:52, `best` | image .6453 / image+text .6820 = **+3.7 pt [+1.9,+5.5]** p .000; identity 1500/1500 | log `expQ/longdoc/eval_seq_204965.out` |
-| 205060 | arm P seed 43, images at 5 tokens per slot | submitted 02:59 | — | the last file of gate 1(ii) |
+| 204834 | gate 0(b) transcriber agreement | COMPLETED 0:0, `closed` | overlap .977 · answer gap 0.0 pt · words −1.0 % · cap share +5.1 pt | FAIL branch taken; `expQ/textslots/gate0/tx_check.json` |
+| 204839 | gate 0(d) plumbing | COMPLETED 0:0, `closed` | 3 × 30/30 answers, 0 empty, 0 `exceeds` | `expQ/longdoc/eval_seq_204839.out` |
+| 204869 | gate 0(c) evaluation-page transcription | COMPLETED 0:0, `closed` | 2,051 pages, 0 empty, 163 at cap, 0.163 s/page generation, 0.17 GPU-h | `expQ/textslots/tx_eval/part_0.jsonl` |
+| 204887 | gate 0(c) block-1 sets | COMPLETED 0:0, `closed` | 3 × 500 rows, cut − cut_boundary 0, 430.4 + 221.7 = 652.1 slots | `eval_data/…_500_vl` |
+| 204888 | gate 0(c) block-2 sets | COMPLETED 0:0, `closed` | 3 × 500 rows, cut 0, 431.9 + 222.3 = 654.2 slots | `eval_data/…_500_r2vl` |
+| 204942 | gate 0(c) block-3 sets | COMPLETED 0:0 in 1:52, `closed` | 3 × 500 rows, cut 0, 429.8 + 228.9 = 658.7 slots, answer in text 438/500 | `eval_data/…_500_r3` |
+| 204943 | arm P seed 42, images at 5 tokens per slot | COMPLETED 0:0 in 27:46, `best` | judge .6780, +2.80 pt over the same-job image read | `expQ/longdoc/eval_mnt_204943.out` |
+| 204964 | arm P seed 42, six sets (3 image + 3 image+text) | COMPLETED 0:0 in 1:18:58, `best` | .6500 / .6827 = **+3.27 pt [+1.3,+5.0]** p .000; identity 1500/1500 | `expQ/longdoc/eval_seq_204964.out` |
+| 204965 | arm P seed 43, the same six sets | COMPLETED 0:0 in 1:18:52, `best` | .6453 / .6820 = **+3.67 pt [+1.9,+5.5]** p .000; identity 1500/1500 | `expQ/longdoc/eval_seq_204965.out` |
+| 205060 | arm P seed 43, images at 5 tokens per slot | COMPLETED 0:0 in 28:04, `best` | judge .6800; gate 1(ii) seed 43 **+0.20 pt [−1.8,+2.2]** p .893 → **gate 1 PASSES** | `expQ/longdoc/eval_mnt_205060.out` |
+| 205160 | arm T step 1, finetune-page transcription | RUNNING since 04:00 | — | `expQ/textslots/tx_205160.out` |
+| 205161 | arm T step 2, row build (chained afterok) | PENDING (Dependency) | — | `expQ/textslots/cpu_205161.out` |
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
-- **204879 / 204880 / 204881 / 204882** (`scripts/textslots/cpu.sbatch`, label `textslots_prep`, the pisco chat):
-  hand-off **73925f** delivered — the three block layouts and the round-3 builder smoke. Output used as it is.
-- **204825** (`tx.sbatch`, label `bigeval`): the same fast transcriber on `eval_data/mm_docqa_5000_1m`. Not touched.
-- Jobs of the live siblings `textarm` (204810, 204936, 204972), `passes`, `textonly` (205058, 205059) and of the
-  pisco chats share the machines. None touched.
+- **204750 / 204751 / 204752 / 204753 / 204760 / 204761** (label `textslots_prep`, the pisco chat, hand-off
+  73925f): the smoke of `ft_ts.sbatch`, an 8-row transcription (26 pages) and **two real runs of
+  `build_ft_imgtext.py`** (`--limit 8`, and its `--shuffle_text` twin), both HEALTH OK exit 0. These are what
+  satisfies the law's "first run on real output" for the builder chained this wake — it is not a new script
+  meeting real data for the first time.
+- **204879 / 204880 / 204881 / 204882** (`cpu.sbatch`, `textslots_prep`): the three block layouts and the
+  round-3 builder smoke. Output used as it is.
+- **204825** (`tx.sbatch`, label `bigeval`): the same transcriber on `eval_data/mm_docqa_5000_1m`. Not touched.
+- Jobs of the live siblings `textarm` (204810, 204936, 204972), `passes` and `textonly` (205119, 205120) share
+  the machines. None touched.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
 | **G0. feasibility** | **CLOSED — PASS**, 0.41 of 6 GPU-h | none |
-| **P. the probe** (untrained, both seeds) | **gate 1(i) PASSED** (+3.3 / +3.7 pt); gate 1(ii) seed 42 +0.5 pt, seed 43 queued (205060) | gate 1 decides when 205060 lands: pass → fund arm T, starting with the 85,000-page transcription; fail → BLOCKED.md and stop |
-| **T. the text-slot finetune** (seeds 42, 43) | not started, funded only by gate 1 | gate 2: ≥ +5 pt at both seeds vs `ft_P` at the same seed, no guard losing ≥ 2 pt with its CI below 0; plus the owner's second reporting line on the larger test |
+| **P. the probe** (untrained, both seeds) | **CLOSED — GATE 1 PASSES**: (i) +3.3 / +3.7 pt, (ii) +0.5 / +0.2 pt, pooled +0.33 pt | none; its numbers are the yardstick arm T must beat by training |
+| **T. the text-slot finetune** (seeds 42, 43) | **funded and started**: transcription running (205160), row build chained (205161) | after the build: the 20-step smoke, then the two finetunes; gate 2 = ≥ +5 pt at both seeds vs `ft_P` at the same seed, no guard losing ≥ 2 pt with its interval below 0 |
 | **N. the wrong-words twin** | not started, behind the owner checkpoint | gate 3, only after arm T is read |
 
 ## Health evidence this wake (numbers, not adjectives)
-- 204964 / 204965: `sacct -X` COMPLETED 0:0, Elapsed 01:18:58 / 01:18:52, one A100 each; six result files per job,
-  each `n` 500 with `judge` on every row; pooled files `expQ/textslots/gate1/pool_{img,imgtext}_s{42,43}.json`
-  (1,500 rows each, question sets identical across the four, the three blocks pairwise disjoint — asserted while
-  pooling); both read on judge prompt `rubric`, model `Qwen/Qwen3-8B`, the same as every file they are paired with.
-- 205060: `--dry-run` printed `partition=gpu-be constraint=- exclude=homer-[005-009] time=0:45:00` before the
-  launch; `runs.jsonl` records `len(argv)` 5.
-- **GPU-hours spent by this campaign: 3.50 of 115** (gate 0 0.41 + 204943 0.46 + 204964 1.32 + 204965 1.31).
-  **Cells used: 10 of 32.** Submissions this wake: **1 of 2**. Free GPUs at launch: 4 (2 of them on an excluded
-  node). Disk 1.2 T free, floor 200 G.
-- The pairings ran on the login node with `scripts/paired_judge.py` (stdlib, small JSON, 0 GPU-h) as hard rule 8 and
-  `known_issues.md` allow; output teed to `expQ/textslots/gate1/gate1_i.txt` and `gate1_ii_s42.txt`.
+- 205060: `sacct -X` COMPLETED 0:0, Elapsed 00:28:04, homer-019, one A100. 1,500 records, every one judged,
+  `judge_unparseable` 0, 0 empty, `mems_used` mean 687.4, max decoder prompt 869, 0 answers over 250 words.
+- The four pooled files `expQ/textslots/gate1/pool2_{img,imgtext,rate5}.json` (3,000 rows each) were built by
+  prefixing every `query_id` with its seed and asserting no duplicate key survives, so a pooled pairing matches
+  question **and** seed; all pairings report `paired 3000` of `A 3000, B 3000`.
+- Every file paired here carries judge prompt `rubric`, judge model `Qwen/Qwen3-8B`, and `eval_mm_4b.sh` md5
+  `b46cb720` (checked in 205060's own log header).
+- **GPU-hours spent by this campaign: 3.97 of 115** (gate 0 0.41 + 204943 0.46 + 204964 1.32 + 204965 1.31 +
+  205060 0.47). **Cells used: 12 of 32.** Submissions this wake: **2 of 2**. Disk 1.2 T free, floor 200 G; the
+  new training set adds ≤ 45 G (the source set is 41 G and only the first 4 pages of a row are kept).
+- `gpucap land a100 1` before the GPU launch: "gpu=8 (you use 8, 0 free)", 2 free nodes on `gpu-be` — which is
+  why 205160 went to `-p gpu,gpu-be` with `--requeue` rather than to `-p gpu` alone, where the per-user QOS cap
+  would have held it pending behind the sibling campaigns' jobs.
+- The pairings ran on the login node with `scripts/paired_judge.py` (stdlib, small JSON, 0 GPU-h), as hard rule 8
+  and `known_issues.md` allow. Output teed to `expQ/textslots/gate1/{gate1_ii_s43,gate1_pooled}.txt`.
 
 ## Law changed this wake
 - None. CAMPAIGN.md, campaign.conf and known_issues.md are unchanged; no bar was re-read after its data, no cap
-  raised, no new symptom appeared (both cells were clean).
+  raised, no new symptom appeared (205060 was clean).
 
 ## Blockers / needs the owner
-- None yet. **A stop may be one read away**: if 205060 makes gate 1(ii) fail, the campaign writes BLOCKED.md with
-  the recommendation "stop — the words add nothing a cheaper rate knob does not" and trains nothing.
-- The ALERT of 2026-12-25 01:39 is about the tick's own verifier (it stopped at its turn cap at wake 5, so wake 5's
-  STATE.md was never re-derived); it is not a campaign failure. Every claim above is quoted with the job, file or
-  `sacct` field it comes from so the retry can check it.
+- None. The next owner checkpoint is **before arm N** (42 GPU-h), which is far away: arm T has to be built,
+  trained at two seeds and read first.
 
 ## Deferred, costs nothing, decides nothing
-- The "is the answer string inside the transcription?" split of the gate-1 difference (the whole net gain sat there
-  in the recorded untrained read, `docs/slot_checks.md:164`). It needs the arrow evaluation sets loaded, which may
-  not happen on the login node, so it rides on the next CPU cell rather than buying one of its own.
+- The "is the answer string inside the transcription?" split of the gate-1 difference (the whole net gain sat
+  there in the recorded untrained read, `docs/slot_checks.md:164`). It needs the arrow evaluation sets loaded,
+  which may not happen on the login node, so it rides on a later CPU cell rather than buying one of its own.
+- The train-vs-evaluation page overlap check (`scripts/dedup/page_hash.py`, RUN never edited) on the new
+  training set. It is a property of the *existing* reference training data too, so it changes no comparison in
+  this campaign; it belongs on the same later CPU cell, after `data/textslots_ft_imgtext_20k` exists.
