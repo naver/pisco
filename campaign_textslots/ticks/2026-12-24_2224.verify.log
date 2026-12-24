@@ -1,0 +1,77 @@
+== verifier 2026-12-24_2224  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/VERIFY_INPUT.md
+== session 85db08d9-043d-4512-957d-19f8bc3b3ea4  model claude-opus-5  tools 29
+I'll start by reading the verification input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign textslots (+172 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textslots/gate0/instrument.txt
+  ↳ 1	### gate 0(a) instrument check — 2026-12-24 22:29 — campaign textslots (wake 1) (+28 lines)
+→ Glob: {"pattern": "expQ/textslots/**"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/slot_checks.md
+  ↳ 130	`eval_data/mm_docqa_1500_1m`; read 2 = the next 167 / 167 / 166 (no question shared; 1,252 new pages transcribed), (+44 lines)
+→ Grep: {"pattern": "\"judge_prompt\"\\s*:\\s*\"[a-z]+\"|\"judge_model\"\\s*:\\s*\"[^\"]+\"", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textslots/gate0", "output_mode": "content", "-o": true, "head_limit": 20}
+  ↳ expQ/textslots/gate0/pool_img_1000.json:1:"judge_model": "Qwen/Qwen3-8B" (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textslots/transcribe_ft_vllm.py
+  ↳ 1	"""Campaign textslots: the uncompressed Qwen3.5-4B transcribes the pages of `doc_images` rows (vLLM env, one GPU). (+39 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/probe_mem_recall.py
+  ↳ 25	 (+19 lines)
+→ Grep: {"pattern": "TRANSCRIBE|probe_mem_recall|prompt", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/slotcheck/transcribe_pages.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 6:TRANSCRIBE + run_ref of scripts/probe_mem_recall.py (imported, never edited; greedy). (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textslots/tx_204834.out
+  ↳ 1	/usr/local/cuda/include/cuda.h (+103 lines)
+→ Grep: {"pattern": "s_per_page|s/page|DONE pages", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textslots/tx_204825.out", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 57:[tx] rows to 1961: 274 pages, 0.22 s/page in generation (0.24 with loading), at the token cap 53, empty 0; e.g. 'Finding the Productivity\nSweet Spot\nFINDING THE RIGHT BALANCE OF WORK AND PLAY F' (+21 lines)
+→ Grep: {"pattern": "exceeds|slots|DONE|judged|answers|ERROR|Traceback|EXIT CODE", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204839.out", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 23:[mm] image processor loaded from expQ/textslots/P_s42/model/compressor (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204839.out
+  ↳ 55	Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+29 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204839.out
+  ↳ 182	Compressor max length in collator 256 (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204839.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+60 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204839.out
+  ↳ 120	Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+67 lines)
+→ Grep: {"pattern": "DML|decoder_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content", "-n": true}
+  ↳ 37:RAWARG=""; [[ -n "${RAW:-}" ]] && { RAWARG="--raw_policy $RAW"; DML=${DML:-6144}; SUF="${SUF}_raw${RAW}"; }   # env RAW=gold|route1|route2|all: pages fed raw (selective expansion) (+2 lines)
+→ Grep: {"pattern": "DML", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch", "output_mode": "content", "-n": true}
+  ↳ 26:  echo "=== eval_seq set $n: $a  (TOPK=${TOPK:-} CML=${CML:-} DML=${DML:-} KEEPF=${KEEPF:-} KEEPM=${KEEPM:-} MNT=${MNT:-})"
+→ Grep: {"pattern": "Decoder max length in collator|Compressor max length in collator", "path": "/beegfs/scratch/user/hdejean/pisco", "output_mode": "content", "-n": true, "head_limit": 10}
+  ↳ campaign_qv/ticks/2026-12-18_0642.verify.log:34:  ↳ 4418	Compressor max length in collator 256 (+7 lines) (+8 lines)
+→ Grep: {"pattern": "decoder_max_length", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ 18:--decoder_max_length is an error, not a silent trim: right truncation would cut the question. (+12 lines)
+→ Glob: {"pattern": "expQ/textslots/gate0/*"}
+→ Glob: {"pattern": "expQ/slotcheck/x_s42/eval/*.json"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "judge_prompt", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/slotcheck/x_s42/eval", "output_mode": "files_with_matches", "head_limit": 30}
+  ↳ Found 6 files (+6 lines)
+→ Grep: {"pattern": "gate 0|textslots", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ 463:[Omitted long matching line] (+31 lines)
+→ Grep: {"pattern": "ctl_P_s42|\\.650|\\.824", "path": "/beegfs/scratch/user/hdejean/pisco/docs/eval_power_proposal.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ No matches found
+→ Grep: {"pattern": "2026-12-24 22:", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ 2619:- 2026-12-24 22:05 [job 204748] verdict: closed — overlap smoke on 40 rows: control 118/121 under the 98% bar at hash threshold 100; superseded by 204762 (threshold 180, 206/206) (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+  ↳ 2636	  - did: expmon campaign draft textonly from the owner's question; annotation builder for textarm written and smoke-tested (204823: 60 of 80 rows, screens have no question annotations) (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textslots/gate0/keys_100.json
+  ↳ 1	["0804bc508e172dfd_672x1472", "08181b8f68211f3e_448x2112", "0a11e558e38274cc_704x1376", "0a7d8dc33723449e_1024x768", "0b30ad1d25361566_864x1120", "0b66d423a86b816a_1024x768", "0d3e09e779d7f5ac_1024x
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textslots/tx.sbatch
+  ↳ 1	#!/bin/bash (+29 lines)
+→ Grep: {"pattern": "0804bc508e172dfd_672x1472", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/slotcheck", "output_mode": "files_with_matches", "head_limit": 10}
+  ↳ Found 4 files (+4 lines)
+→ Grep: {"pattern": "print|def |overlap|cap|words", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/textslots/tx_check.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 8:           word overlap  = shared words (multiset) / words of the longer text, mean over pages (+22 lines)
+→ Grep: {"pattern": "ctl_P_s42", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "*.md", "output_mode": "content", "-n": true, "head_limit": 15}
+  ↳ EXPERIMENTS.md:1875:- 2026-12-10 02:28 [job 195760] intent: arm C, control P-ft s42 (expQ/longread/ctl_P_s42/model -> expQ/rebuild/ft_P_s42/model) at answer cap 512, PX 1003520: house docs, photos, te (+16 lines)
+→ Grep: {"pattern": "def run_ref", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/probe_mem_recall.py", "output_mode": "content", "-n": true, "-A": 30}
+  ↳ 54:def run_ref(args, rows, device): (+30 lines)
+→ Grep: {"pattern": "\"(n_mems|mems|slots|mem_tokens|total_mems)[a-z_]*\":", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textslots/P_s42/eval/mm_docqa_pisco_px1003520_mnt512_slotcheck_docqa_img_500_smoke.json", "output_mode": "content", "-o": …
+  ↳ 48:"mems_used": (+9 lines)
+I have what I need. Checking is complete.
+→ StructuredOutput: {"claims": [{"claim": "Gate 0(a) PASSES — the measuring instrument is sound, at 0 GPU-hours: paired_judge.py re-derives slotcheck's recorded untrained effect at +5.0 pt [+2.4, +7.6], McNemar 107 won / 57 lost, p .000, n 1,000 paired questio…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5060 turns=35 is_error=False denials=0
+== declared: {"claims": [{"claim": "Gate 0(a) PASSES — the measuring instrument is sound, at 0 G…", "status": "supported", "reason": "Every number is in expQ/textslots/gate0/instrument.txt: §1 A…"}, {"claim": "The two transcription programs use the identical prompt stri…", "status": "supported", "reason": "transcribe_ft_vllm.py:17-18 and probe_mem_recall.py:34-35 ho…"}, {"claim": "Gate 0(b), which transcriber — job 204834 (RUNNING on homer-…", "status": "provisional", "reason": "The cell is real and clean but two details are wrong or not …"}, {"claim": "Gate 0(d), plumbing — job 204839 (RUNNING on homer-012, gpu-…", "status": "provisional", "reason": "The settings are exactly as claimed in expQ/longdoc/eval_seq…"}, "… +2 more"], "summary": "Gate 0(a) holds up fully: every number in expQ/textslots/gat…"}
+== final:
+{"claims":[{"claim":"Gate 0(a) PASSES — the measuring instrument is sound, at 0 GPU-hours: paired_judge.py re-derives slotcheck's recorded untrained effect at +5.0 pt [+2.4, +7.6], McNemar 107 won / 57 lost, p .000, n 1,000 paired questions (recorded +5.0 [+2.5, +7.6], bar ±0.1 pt), per-source InfoVQA +6.6 / MP-DocVQA +7.5 / SlideVQA +0.9 exactly as recorded, a file paired with itself gives +0.000 on 1,500 pairs, and the blocking known positive uncompressed − ft_P_s42 on documents is +17.4 pt [+15.1, +19.7], p .000 (bar ≥ +10), re-reading .824 and .650.","status":"supported","reason":"Every number is in expQ/textslots/gate0/instrument.txt: §1 ALL n 1000 imgtext .667 / img .617 diff +0.050 [+0.024,+0.076] 107/57 p 0.000; infovqa +0.066 (n 334), mpdocvqa +0.075 (n 334), slidevqa +0.009 (n 332); §2 self-pair n 1500 +0.000 [0,0]; §3 uncompr .824 − ftP_s42 .650 = +0.174 [+0.151,+0.197] 309/48 p 0.000. These match the recorded values at docs/slot_checks.md:145 (+5.0 [+2.5,+7.6]; 107/57) and :157-159 (+6.6/+7.5/+0.9) — point estimate exact, CI lower bound +2.4 vs +2.5, inside the law's ±0.1 pt bar. The pooling is self-consistent: .617 and .667 are the means of the recorded read-1/read-2 values (.602/.632 and .648/.686, slot_checks.md:138-143) and 334/334/332 = 2×(167/167/166); both pooled files carry judge_prompt \"rubric\" and judge_model \"Qwen/Qwen3-8B\" (grep of expQ/textslots/gate0), and the four source files exist under expQ/slotcheck/x_s42/eval/. The ft_P_s42 file is expQ/longread/ctl_P_s42/eval/..._mnt512_mm_docqa_1500_1m.json, whose model dir is the recorded symlink to expQ/rebuild/ft_P_s42/model read at cap 512 / PX 1003520 (EXPERIMENTS.md:1875). Ledger entry EXPERIMENTS.md:2641-2644. Caveat, not a downgrade: CPU on the login node, so there is no SLURM job or grid row — the file itself is the only artefact, and I read it."},{"claim":"The two transcription programs use the identical prompt string — scripts/textslots/transcribe_ft_vllm.py:17 character-for-character equals scripts/probe_mem_recall.py:34, which is what the recorded HF path runs; the invariant is therefore not broken by the prompt, only the program differs.","status":"supported","reason":"transcribe_ft_vllm.py:17-18 and probe_mem_recall.py:34-35 hold the same two-line string (\"Transcribe all the text of this image in reading order, including every number, label and table cell. Output plain text only.\"). scripts/slotcheck/transcribe_pages.py:77 imports TRANSCRIBE (and run_ref) from probe_mem_recall, so the recorded HF transcriptions ran that exact string. Beyond the claim, the rendered prompts also agree in shape: the vLLM prompt logged at expQ/textslots/tx_204834.out:8 is user → image span → prompt → assistant with an empty <think></think> block, which is what probe_mem_recall.py:66-67 builds with enable_thinking=False."},{"claim":"Gate 0(b), which transcriber — job 204834 (RUNNING on homer-010, partition gpu, A100): the fast vLLM transcriber re-writes the 100 pages already trans
+== rc=0
