@@ -1,0 +1,113 @@
+== campaign textslots wake 2026-12-24_2254  reasons=alert,gate,request,problems-standing,condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798120442 live=- running=0 pending=0 problems=1 problems_other=1 new=0 gpuh24=0.2 idle_h=0.2 min_util=- alert=1 unpushed=0 cron=15 daemon=1 disk_gb=1346 sig=622137ba same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:204834,204839_max_60m
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:204834,204839 (ended)   (NEXT was: wake-when job:204834,204839 max 60m)
+== session e9c78081-f4d7-4de2-8fcb-ea1e76cac8da  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-24_2254   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+138 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && echo "===== CAMPAIGN.md =====" && cat CAMPAIGN.md && echo "===== STATE.md =====" && cat STATE.md && echo "===== known_issues.md =====" && cat known_issues.md 2>/dev/null | head -60
+  ↳ <persisted-output> (+13 lines)
+→ Bash: wc -l CAMPAIGN.md STATE.md known_issues.md VERIFY.md 2>/dev/null && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+201 lines)
+→ Bash: echo "===== STATE.md =====" && cat STATE.md && echo && echo "===== VERIFY.md =====" && cat VERIFY.md && echo && echo "===== known_issues.md =====" && cat known_issues.md
+  ↳ <persisted-output> (+30 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/STATE.md
+  ↳ 1	# STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+95 lines)
+→ Bash: echo "===== VERIFY.md =====" && cat VERIFY.md && echo && echo "===== known_issues.md =====" && cat known_issues.md
+  ↳ ===== VERIFY.md ===== (+71 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "=== tx_204834.out (full) ===" && cat expQ/textslots/tx_204834.out 2>/dev/null | head -100
+  ↳ === tx_204834.out (full) === (+103 lines)
+→ Bash: ls -la scripts/textslots/ && echo "=== eval_seq_204839 tail ===" && ls -la expQ/longdoc/eval_seq_204839.out && grep -n "EXIT CODE\|mems_used\|exceeds\|empty\|=== \|RESULT\|Error\|Traceback" expQ/longdoc/eval_seq_204839.out | tail -60
+  ↳ total 30 (+24 lines)
+→ Bash: sed -n '55,80p;133,158p;210,234p' expQ/longdoc/eval_seq_204839.out
+  ↳ Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+76 lines)
+→ Bash: echo "exceeds count: $(grep -ci 'exceeds' expQ/longdoc/eval_seq_204839.out)" && python3 -I - <<'EOF' ⏎ import json, glob ⏎ base="expQ/textslots/P_s42/eval/" ⏎ files={ ⏎  "img":"mm_docqa_pisco_px1003520_mnt512_slotcheck_docqa_img_500_smoke.j…
+  ↳ exceeds count: 0 (+4 lines)
+→ Bash: cat scripts/textslots/tx_check.py
+  ↳ """Campaign textslots, gate 0(b): is the vLLM transcriber the same as the recorded HF one? Stdlib only, no GPU. (+97 lines)
+→ Bash: ls -la expQ/textslots/gate0/ && wc -l expQ/textslots/gate0/tx_vllm_100.jsonl 2>/dev/null
+  ↳ total 1078 (+8 lines)
+→ Bash: python3 -I scripts/textslots/tx_check.py check --vllm expQ/textslots/gate0/tx_vllm_100.jsonl --out expQ/textslots/gate0/tx_check.json 2>&1 | tee expQ/textslots/gate0/tx_check.txt ; echo "EXIT=$?"
+  ↳ pages: 98 (+21 lines)
+→ Bash: sed -n '1,60p' scripts/slotcheck/build_text_sets.py && echo "..... ARGS ....." && grep -n "add_argument\|out_dir\|HF_DIR\|transcribe\|shard\|tag" scripts/slotcheck/build_text_sets.py | head -40
+  ↳ """Campaign slotcheck, arm X (check 3): the three eval sets over the SAME 500 document questions (CPU). (+90 lines)
+→ Bash: sed -n '80,135p' scripts/slotcheck/build_text_sets.py
+  ↳ def main(): (+54 lines)
+→ Bash: cat scripts/textslots/transcribe_ft_vllm.py && echo "===== tx.sbatch =====" && cat scripts/textslots/tx.sbatch
+  ↳ """Campaign textslots: the uncompressed Qwen3.5-4B transcribes the pages of `doc_images` rows (vLLM env, one GPU). (+131 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     d=json.loads(line) ⏎     if str(d.get('jobid')) in ('204834','204839','204825'): ⏎         print(d.get('jobid'), d.get('exp'), '|', ' '.join(d.get('argv',[])), '|…
+  ↳ 204825 bigeval | eval_data/mm_docqa_5000_1m 1865 5000 expQ/bigeval/tx_new/part_0.jsonl --topk 4 | {'partition': 'gpu-be', 'constraint': 'gpu_a100', 'exclude': 'homer-012,homer-019', 'time': '3:00:00'} (+2 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon verdict 204834 closed "gate 0(b) measured, exit 0, health OK (98/98 pages written, 0 empty, 10 at the 1,024-token cap, 0.453 s/page generation): vs the recorded HF text on the SAME 98 pages word overlap mean .977 (bar >= .90, median …
+  ↳ verdict recorded: 204834 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 204839 closed "gate 0(d) plumbing PASSES, decides nothing else: exit 0 on all three sets, 30/30 answers in each of image / text / image+text, 0 empty, 0 'exceeds' in the log, slots per read image 11,404 + text 2,412 = image+t…
+  ↳ verdict recorded: 204839 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon launch --exp textslots --stage G0c_tx --time 1:15:00 --dry-run scripts/textslots/tx.sbatch eval_data/mm_docqa_1500_1m 0 1500 expQ/textslots/tx_eval/part_0.jsonl --topk 4 2>&1 | tail -20
+  ↳ would submit: sbatch --time 1:15:00 scripts/textslots/tx.sbatch eval_data/mm_docqa_1500_1m 0 1500 expQ/textslots/tx_eval/part_0.jsonl --topk 4 (+3 lines)
+→ Bash: expmon note "gate 0(b) FAILED its length bar by 0.1 pt (pages at the 1,024-token cap 10/98 vLLM vs 5/98 HF = +5.1 pt, bar +-5) while word overlap .977, answer-present gap 0.0 pt and words per page -1.0% all pass -> the law's FAIL branch: ON…
+  ↳ expmon note: 112 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp textslots --stage G0c_tx --time 1:15:00 scripts/textslots/tx.sbatch eval_data/mm_docqa_1500_1m 0 1500 expQ/textslots/tx_eval/part_0.jsonl --topk 4 2>&1 | tail -6
+  ↳ job id:  204869 (+5 lines)
+→ Bash: grep -n 'tx\[' scripts/slotcheck/build_text_sets.py && echo "--- transcribe_pages record fields ---" && grep -n '"key"\|records\|visual_tokens\|"sec"\|new_tokens\|questions.json\|def pick_questions\|def page_key' scripts/slotcheck/transcrib…
+  ↳ 103:            tx[r["key"]] = r (+16 lines)
+→ Bash: expmon handoff add --to pisco "campaign textslots needs one new file, scripts/textslots/tx_shards.py (+ a tiny .sbatch): turn the vLLM page transcriptions into the tx_dir layout scripts/slotcheck/build_text_sets.py reads, so the three 500-q…
+  ↳ hand-off 73925f filed: pisco:textslots -> pisco (its chats): campaign textslots needs one new file, scripts/textslots/tx_shards.py (+ a tiny .sbatch): turn the vLLM page transcriptions into the tx_dir (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textslots/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/textslots_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textslots_results.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon gripe --open --search "crash signature" 2>&1 | head -20; echo "---- second search ----"; expmon gripe --open --search "traceback COMPLETED" 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'crash signature', every machine, newest first == (+13 lines)
+→ Bash: expmon gripe --same d821b82b "Same class, a second tool: every vLLM job (v0.19.1) ends with 'Exception ignored in: ResourceTracker.__del__ ... AttributeError: _thread.RLock object has no attribute _recursion_count' AFTER its own '=== EXIT C…
+  ↳ logged as a +1 of d821b82b (entry 33eb5889) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat >> known_issues.md <<'EOF' ⏎ | a vLLM cell is COMPLETED with `=== EXIT CODE 0 ===` and full output, yet `expmon check` prints `✗ COMPLETED but crash signature: traceback` and t…
+  ↳ rows appended (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -j 204869 -o "%i %T %M %R" 2>/dev/null; ls -la expQ/textslots/tx_204869.out 2>/dev/null && tail -3 expQ/textslots/tx_204869.out 2>/dev/null
+  ↳ JOBID STATE TIME NODELIST(REASON) (+5 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+5 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textslots/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: python3 -I scripts/textslots/tx_check.py pick --out expQ/textslots/gate0/keys_98_recheck.json && python3 -I -c " ⏎ import json ⏎ a=json.load(open('expQ/textslots/gate0/keys_100.json')); b=json.load(open('expQ/textslots/gate0/keys_98_recheck…
+  ↳ 25 questions ({'slidevqa': 8, 'infovqa': 9, 'mpdocvqa': 8}), 98 distinct pages -> expQ/textslots/gate0/keys_98_recheck.json (+1 lines)
+→ Bash: expmon display --exp textslots 2>&1 | tail -4 && rm -f campaign_textslots/REQUEST && echo "REQUEST deleted" && ls campaign_textslots/
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (3 rows: 0 results + 3 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && wc -c GATE ALERT && cat GATE && echo "--- ALERT ---" && cat ALERT
+  ↳ 0 GATE (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && printf 'wake-when job:204869 max 2h\nfull\n' > campaign_textslots/NEXT && cat campaign_textslots/NEXT && expmon note --did "gate 0(b) decided -> ONE transcriber (vLLM) on both sides; gate 0(d) passed…
+  ↳ wake-when job:204869 max 2h (+3 lines)
+→ Bash: expmon grid textslots 2>&1 | cut -c1-120
+  ↳ RUN        STG  PARENT   STATE     VERDICT    kind     data     rows     px       max_new_tokens extra    mode     ckpt  (+3 lines)
+Wake complete. Summary of what happened:
+
+## Done
+- **Gate 0(b) — which transcriber — is decided (job 204834, 98 pages).** The fast transcriber (vLLM) writes nearly the same page text as the recorded slow one: word overlap **.977** (bar ≥ .90, median 1.000), answers present **76.0 % vs 76.0 % = 0.0 pt gap** (bar ±3), words per page **195.4 vs 197.4 = −1.0 %** (bar ±10 %). It misses the fourth bar by 0.1 pt: pages stopped by the 1,024-token cap **10/98 = 10.2 % vs 5/98 = 5.1 % = +5.1 pt** (bar ±5). A bar is not re-read after seeing its data, so the law's FAIL branch is taken: **one program — the fast one — on both the training and the evaluation side**, and all three 500-question blocks are rebuilt from its text. Speed: **0.453 s per page** vs the slow path's 8.18 s → the 85,000 training pages project to **10.7 GPU-h** (under the 25 GPU-h stop).
+- **Gate 0(d) — plumbing — passes** (job 204839): 30/30 non-empty answers in each of the image / text / image+text reads, 0 `exceeds`, slot arithmetic exact (11,404 + 2,412 = 13,816, same as the recorded read).
+- **Fixed the verifier's finding.** Wake 1's "85,000 pages well under one GPU-hour" was wrong by ~5×; corrected in STATE.md with this campaign's own measurement.
+- **Owner REQUEST executed and deleted**: the repeat set (3,135 new document questions with text slots) is recorded, nothing launched or read. Its transcriber is the fast one, which now matches both sides here — the caveat the owner asked about no longer applies.
+
+## Running now
+- **Job 204869** (A100, ≤ 1:15): re-transcribing every page of the 1,500 document questions, ≈ 3,750 pages ≈ 0.5 GPU-h.
+
+## Next
+- Hand-off **73925f** to the pisco chat: one new file (`scripts/textslots/tx_shards.py`) to lay the transcriptions out in the format the set builder reads — the campaign wake may not write code. Then the three block builds, then the untrained probe (gate 1).
+
+## Your action
+Nothing. 0.25 of 115 GPU-hours spent, 3 of 32 cells, no blockers.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:204869 max 2h", "summary": "Gate 0(b) decided: the fast (vLLM) transcriber matches the recorded slow one on word overlap (.977), answers present (0.0 pt gap) and words per page (-1.0%), but hits the 1…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.1112 turns=43 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:204869 max 2h", "summary": "Gate 0(b) decided: the fast (vLLM) transcriber matches the recorded slow one on word overlap (.977), answers present (0.0 pt gap) and words per page (-1.0%), but hits the 1,024-token cap on 10/98 pages vs 5/98 = +5.1 pt, 0.1 pt past the bar tightened at wake 1 — so the law's FAIL branch is taken: ONE transcriber (the fast one) on both the training and the evaluation side, and all three 500-questio…", "launched": ["204869 — gate 0(c) eval-page transcription: scripts/textslots/tx.sbatch eval_data/mm_docqa_1500_1m 0 1500 expQ/textslots/tx_eval/part_0.jsonl --topk 4, partition gpu, A100, --time 1:15:00"], "verdicts": [{"jobid": "204834", "verdict": "closed", "note": "gate 0(b): word overlap .977, answer-present gap 0.0 pt, words per page -1.0%, cap share +5.1 pt (bar ±5) -> FAIL branch, one transcriber on both sides; 0.453 s/page"}, {"jobid": "204839", "verdict": "closed", "note": "gate 0(d) plumbing PASSES: 3x30/30 non-empty answers, 0 'exceeds', 11,404 + 2,412 = 13,816 slots exactly"}], "gripes": ["+1 of d821b82b: every vLLM 0.19.1 job prints a ResourceTracker AttributeError traceback AFTER its own '=== EXIT CODE 0 ===' line, so expmon check reports 'COMPLETED but crash signature: traceback' and the tick wakes an LLM on a clean cell; suggestion: ignore a traceback that follows the launcher's final exit-code line when sacct says exit 0"]}
+== final:
+{"next":"wake-when","wake_when":"job:204869 max 2h","summary":"Gate 0(b) decided: the fast (vLLM) transcriber matches the recorded slow one on word overlap (.977), answers present (0.0 pt gap) and words per page (-1.0%), but hits the 1,024-token cap on 10/98 pages vs 5/98 = +5.1 pt, 0.1 pt past the bar tightened at wake 1 — so the law's FAIL branch is taken: ONE transcriber (the fast one) on both the training and the evaluation side, and all three 500-question document blocks are rebuilt from its text. Gate 0(d) plumbing passes (3x30/30 answers, 0 empty, 0 'exceeds', slots image 11,404 + text 2,412 = image+text 13,816 exactly). Speed measured at 0.453 s/page: the 85,000 finetune pages project to 10.7 GPU-h, under the 25 GPU-h stop — this also corrects wake 1's 'well under one GPU-hour', which the verifier flagged as unsupported (it was wrong by ~5x). Launched job 204869 to re-transcribe the pages of all 1,500 document questions (~0.5 GPU-h). Filed hand-off 73925f to the pisco chat for the one script the builds need (the wake may not write code, CAMP_PATCH_LINES=0). Owner REQUEST executed (repeat set recorded, nothing launched or read) and deleted; its open point is answered because the repeat set was built with the same transcriber this campaign now uses on both sides. CAMPAIGN.md amended additively (gate 0(b) outcome; two new vLLM twin eval dirs while the recorded _500 / _500_r2 stay read-only; gate 0(c) now runs the fast transcriber at ~0.6 instead of ~4 GPU-h). docs/textslots_results.md rewritten with the gate 0 table. 0.25 of 115 GPU-h spent, 3 of 32 cells, 1 of 2 submissions used, no blockers.","launched":["204869 — gate 0(c) eval-page transcription: scripts/textslots/tx.sbatch eval_data/mm_docqa_1500_1m 0 1500 expQ/textslots/tx_eval/part_0.jsonl --topk 4, partition gpu, A100, --time 1:15:00"],"verdicts":[{"jobid":"204834","verdict":"closed","note":"gate 0(b): word overlap .977, answer-present gap 0.0 pt, words per page -1.0%, cap share +5.1 pt (bar ±5) -> FAIL branch, one transcriber on both sides; 0.453 s/page"},{"jobid":"204839","verdict":"closed","note":"gate 0(d) plumbing PASSES: 3x30/30 non-empty answers, 0 'exceeds', 11,404 + 2,412 = 13,816 slots exactly"}],"gripes":["+1 of d821b82b: every vLLM 0.19.1 job prints a ResourceTracker AttributeError traceback AFTER its own '=== EXIT CODE 0 ===' line, so expmon check reports 'COMPLETED but crash signature: traceback' and the tick wakes an LLM on a clean cell; suggestion: ignore a traceback that follows the launcher's final exit-code line when sacct says exit 0"]}
+== rc=0 secs=681
+== verify: 6/7
+== codereview: none
