@@ -2622,3 +2622,17 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-24 22:05 [job 204752] verdict: closed — builder smoke crashed on my collator call (coll() instead of torch_call); fixed, re-run passed as 204760 / 204761
 - 2026-12-24 22:05 [job 204753] verdict: closed — builder smoke crashed on my collator call (coll() instead of torch_call); fixed, re-run passed as 204760 / 204761
 - 2026-12-24 22:05 [job 204751] verdict: closed — transcriber smoke OK, n=26 pages, 0 of 26 empty, exit 0; the traceback is vLLM's shutdown message, also in teacher_196357
+- 2026-12-24 22:11 [job 204696] verdict: closed — n=1,500 documents judged (.183); timed out before judging MRQA, judged by a follow-up job
+- 2026-12-24 22:20 [job 204826] did: launched the teacher labelling of arm W's 12,000-row text set
+  - saw: 4,000 rows took 1,902 s in job 196440, so 12,000 ~ 1:35; --time 2:15:00 = x1.25 plus model load
+  - next: label check at the 70% bar (gate 0d) and the 200-row collator dry run, both chained afterok
+- 2026-12-24 22:20 [job 204827] did: chained gate 0(d)'s 70% label-quality check on arm W's relabelled 12,000 text rows (n 100, afterok 204826)
+  - saw: the law's wake-1 tightening: the 8,000 new rows are machine-labelled by the same teacher
+  - next: PASS >= 70% lets arm W's smoke run; below it the rows are rebuilt, never trained
+- 2026-12-24 22:20 [job 204828] did: chained gate 0(c)'s dry run of the 12,000-row text set through the real finetune collator (n 200, CML 1024, afterok 204826)
+  - saw: wake 1 sampled only 40 rows, which the verifier marked short of the law's 200
+  - next: 0 rows without a target, 0 prompts over 1,024 tokens, 0 slot-count errors
+- 2026-12-24 22:21 [exp textonly] Campaign textonly drafted (not armed): text-only ladder on one 100k-row finetune, 185 GPU-h drafted
+  - did: expmon campaign draft textonly from the owner's question; annotation builder for textarm written and smoke-tested (204823: 60 of 80 rows, screens have no question annotations)
+  - next: owner reads campaign_textonly/DECISIONS.md (9 guessed lines); then the pisco chat writes scripts/textonly/
+- 2026-12-24 22:21 [job 204811] verdict: best — arm W's 12,000-row text set is BUILT and healthy, CPU 0 GPU-h, EXIT CODE 0 (expQ/textarm/cpu_204811.out): 12,000 rows = 6,000 HotpotQA (4,888 bridge / 1,112 comparison) + 1,200 each of SQuAD, NaturalQuestions, TriviaQA-web, SearchQA, NewsQA; 35 HotpotQA rows dropped as malformed, 172 MRQA rows over the 1,000-token cut; document tokens per row p10 157 / p50 471 / p90 884 / max 1,067. Text dedup against every eval set is inside the builder (it blocks the questions of text_hotpotqa_1500, text_mrqa_ood_1500, longdoc_text_1500, mm_docqa_1500_1m, mm_naturalqa_1500): 0 rows hit the block list. Teacher labels launched as 204826.

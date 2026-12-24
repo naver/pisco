@@ -9,8 +9,9 @@ did? **(b)** do rows on the page types the set has none of raise anything? **(c)
 things at once — 4,000 text rows *and* the training text cut raised from 256 to 1,024 tokens — **which one
 carries the gain?**
 
-**Status 2026-12-24 (wake 1): gate 0 passed, nothing trained yet.** Arm R (part c) is training; arm W's rows
-(part a) are being built; arm B (part b) waits for the owner.
+**Status 2026-12-24 (wake 2): gate 0 passed on its two deciding checks, nothing trained yet.** Arm R (part c)
+is training at seed 42. Arm W's 12,000 text rows (part a) are built and are being given their teacher answers.
+Arm B (part b) waits for the owner, and its rows are not built yet.
 
 ---
 
@@ -23,24 +24,33 @@ carries the gain?**
 | (a) a result file paired with itself, judge accuracy difference (pt) | 1,500 | **+0.000** [0.000, 0.000] | exactly 0.0 | **PASS** |
 | (a) blocking known positive: uncompressed decoder − default finetune on documents, judge accuracy (pt) | 1,500 | **+18.3 pt** [+15.9, +20.5], p .000 | ≥ +10 pt | **PASS** |
 | (b) text rows whose passage is cut by the 256-token training limit (share of rows, %) | 4,000 rows | **41.4%** (1,655 rows), 32.6% of their tokens lost | > 0% or arm R is dropped | **PASS — arm R runs** |
-| (c) candidate rows read through the real finetune collator: rows with no training target | 200 sampled per set | **0** | 0 | **PASS** |
-| (c) same: decoder prompts over the 1,024-token limit | 200 sampled per set | **0** (longest 570 page-type / 227 text) | 0 | **PASS** |
-| (c) same: slot-count consistency errors (compressor vs decoder `<MEM>`s) | 200 sampled per set | **0** | 0 | **PASS** |
-| (c) page-type training rows sharing a gold page with the held-out test set | 4,000-row build | **0** | 0 | **PASS** |
-| (d) label quality of the new page-type rows: uncompressed decoder's answer contains the stored answer (%) | 100 rows | **91.0%** (85–100% by source) | ≥ 70% | **PASS** |
+| (c) candidate rows read through the real finetune collator: rows with no training target | 40 sampled of an 80-row page-type **smoke** build + 40 of the 4,000 text rows | **0** | 0 | **partial** — the law asks 200 per set |
+| (c) same: decoder prompts over the 1,024-token limit | same 40 + 40 | **0** (longest 570 page-type / 227 text) | 0 | **partial** |
+| (c) same: slot-count consistency errors (compressor vs decoder `<MEM>`s) | same 40 + 40 | **0** | 0 | **partial** |
+| (c) page-type training rows sharing a gold page with the held-out test set | 200-row **smoke** build (80 + 80 held out) | **0** | 0 | **partial** — the real 4,000-row build does not exist yet |
+| (c) text rows whose question appears in any evaluation set (builder's own block list, 5 sets) | 12,000 rows | **0** | 0 | **PASS** |
+| (d) label quality of the new page-type rows: uncompressed decoder's answer contains the stored answer (%) | 100 rows of the smoke build | **91.0%** (85–100% by source) | ≥ 70% | **PASS** |
+| (d) same check on arm W's new text rows (law tightened at wake 1) | 100 rows, planned | running (job 204827) | ≥ 70% | **pending** |
 
 *In plain words:* the yardstick works — it reproduces two differences we already knew, to the first decimal,
 and gives exactly zero when a file is compared with itself. The training text cut is real, not a formality:
 it truncates 4 of every 10 text rows today. The new page-type rows can be built, read by the trainer, and
-their machine-written answers are right 91 times in 100.
+their machine-written answers are right 91 times in 100 — but that was shown on a 200-row trial build, not on
+the 4,000-row set arm B would train on, which nobody has built. Part (c) of gate 0 is therefore a working
+plumbing check, not a finished audit: the 200-row samples the law asks for are being taken now on arm W's
+text set (job 204828), and the page-type set must be re-checked at full size, with the page-hash duplicate
+check against the evaluation sets, before arm B trains.
 
 **One prediction already corrected.** The law predicted the 256-token cut "never touches" HotpotQA rows.
 It does touch 341 of its 2,000 rows (17.9% of bridge, 13.0% of comparison questions) — but those rows lose
 only 2.9% of their words, against 59–71% for the SearchQA / TriviaQA / NewsQA rows (97–99% of which are cut).
 The prediction's direction stands; its "never" does not.
 
-Evidence: `expQ/textarm/gate0/instrument.txt` (a); jobs 204721 (b), 204722 / 204723 / 204733 / 204780 (c),
-204734 (d), all at commit 08cd209.
+Evidence: `expQ/textarm/gate0/instrument.txt` (a); jobs 204721 (b), 204722 / 204723 / 204733 / 204780 (c, all
+on trial-size builds), 204811 (c, the 12,000-row text build), 204734 (d), at commits 08cd209 / 1317c1b.
+An earlier label check read 67.5% on 40 rows (job 204724): that build gave every question three distractor
+pages **of the same page type**, so the uncompressed decoder answered from the wrong page. Commit 08cd209
+switched the distractors to the other types and the rebuilt set was re-checked at the full 100 rows (91.0%).
 
 ---
 
@@ -83,7 +93,7 @@ the owner's 2-point "good enough" band.
 | ft_D (default finetune, baseline) | — | 20,000 document pages + 8,000 photographs; text cut 256 | 437 | trained | on disk |
 | T-full (text arm, baseline) | +4,000 text rows, text cut 1,024 | 20,000 pages + 8,000 photos + 4,000 text | 499 | 11.9 (measured) | on disk |
 | **R** (part c) | text cut back to **256**, rows unchanged | 20,000 pages + 8,000 photos + 4,000 text | 499 | 11.9 × 2 seeds budgeted | **seed 42 training (job 204810, after smoke 204809)** |
-| **W** (part a) | text rows **4,000 → 12,000** | 20,000 pages + 8,000 photos + 12,000 text | 625 | ≈ 14.9 × 2 seeds budgeted | rows building (job 204811) |
+| **W** (part a) | text rows **4,000 → 12,000** | 20,000 pages + 8,000 photos + 12,000 text | 625 | ≈ 14.9 × 2 seeds budgeted | **rows built** (job 204811: 6,000 HotpotQA + 1,200 each of SQuAD, NaturalQuestions, TriviaQA, SearchQA, NewsQA); teacher answers running (job 204826) |
 | **B** (part b) | +4,000 rows on tables / web pages / screens / diagrams | 20,000 pages + 8,000 photos + 4,000 text + 4,000 page-type | 563 | ≈ 13.4 × 2 seeds budgeted | **waits for the owner** |
 | SW / SB (same-size twins) | the winner's rows at 32,000 rows total | page rows cut to keep the total at 32,000 | 499 | budgeted | only if an arm passes |
 
