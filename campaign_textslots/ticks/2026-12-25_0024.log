@@ -1,0 +1,135 @@
+== campaign textslots wake 2026-12-25_0024  reasons=scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798125842 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.4 idle_h=0.8 min_util=- alert=0 unpushed=1 cron=15 daemon=1 disk_gb=1291 sig=ba6a75f0 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-in_30
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== session 960e1645-4f88-4b99-ac62-f0f76b8726eb  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0024   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+130 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat STATE.md
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+121 lines)
+→ Bash: cat CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^## \|^### ' CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '14,103p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+88 lines)
+→ Bash: sed -n '104,200p' CAMPAIGN.md
+  ↳ ## Pre-authorised actions (the agent may do these without asking) and their loop guards (+95 lines)
+→ Bash: cat known_issues.md && echo "=== VERIFY ===" && cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/VERIFY.md 2>/dev/null | head -100
+  ↳ # Known issues — campaign textslots   (symptom → verdict → action; check here BEFORE diagnosing) (+57 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '1,80p' scripts/longdoc/eval_seq.sbatch; echo "=== MNT ==="; sed -n '1,60p' scripts/longdoc/eval_mnt.sbatch
+  ↳ #!/bin/bash (+54 lines)
+→ Bash: ls expQ/lowrate/ 2>/dev/null | head -30; echo "---"; ls expQ/lowrate/*/eval/*mm_docqa_1500_1m*.json 2>/dev/null | head -40
+  ↳ eval_rate_198703.out (+37 lines)
+→ Bash: cat eval_mm_4b.sh
+  ↳ #!/bin/bash (+93 lines)
+→ Bash: ls expQ/rebuild/ | head -20; echo "--- ft_P_s42 eval:"; ls expQ/rebuild/ft_P_s42/eval/ 2>/dev/null | head -30; echo "--- slotcheck x_s42 eval:"; ls expQ/slotcheck/x_s42/eval/ 2>/dev/null | head -30; echo "--- textslots dir:"; ls expQ/textsl…
+  ↳ cued_194780.out (+56 lines)
+→ Bash: ls -d expQ/*/ctl_P_s4*/ expQ/*/*P_s4*/ 2>/dev/null | head; echo "=== mnt512 docqa reads of a P model ==="; find expQ -maxdepth 4 -name '*mnt512*mm_docqa_1500_1m*.json' 2>/dev/null | head -30
+  ↳ expQ/batchdiag/P_s42_fp32/ (+40 lines)
+→ Bash: cat expQ/textslots/gate0/instrument.txt 2>/dev/null | tail -40; echo "=== P_s42 pointer ==="; ls -l expQ/textslots/P_s42/ 2>/dev/null
+  ↳ ### gate 0(a) instrument check — 2026-12-24 22:29 — campaign textslots (wake 1) (+31 lines)
+→ Bash: ls -l scripts/textslots/ && echo "=== r3 wrapper head ===" && head -40 scripts/textslots/build_text_sets_r3.py 2>/dev/null
+  ↳ total 40 (+47 lines)
+→ Bash: cat scripts/textslots/cpu.sbatch; echo "=== runs for 204887/204888/204882 ==="; grep -h '"204887"\|"204888"\|"204882"' .expmon/runs.jsonl | python3 -c " ⏎ import json,sys ⏎ for l in sys.stdin: ⏎     d=json.loads(l) ⏎     print(d.get('jobid'…
+  ↳ #!/bin/bash (+25 lines)
+→ Bash: sacct -j 204783,204784 -X -o JobID,JobName%20,Elapsed,State,AllocTRES%40 2>/dev/null; echo "=== shard dirs ==="; ls expQ/textslots/smoke/shards/; echo "---"; ls expQ/textslots/smoke/shards/tx_vl_r3/ | head
+  ↳ JobID                     JobName    Elapsed      State                                AllocTRES  (+12 lines)
+→ Bash: python3 -c " ⏎ import json, pathlib ⏎ base = pathlib.Path('expQ/textslots/smoke/shards') ⏎ sets = {} ⏎ for r in (1,2,3): ⏎     q = json.load(open(base/f'tx_vl_r{r}'/'questions.json')) ⏎     print('round', r, 'type', type(q).__name__, (list(…
+  ↳ round 1 type dict [('presentation-140726083339-phpapp01_95__global-sustainable-energy-current-trends-and-future-prospects-12-1024.jpgquery_number_2', ['4156c4273c8b400d_1024x768', '31ddebe344793188_10 (+2 lines)
+→ Bash: mkdir -p expQ/textslots/gate0 && python3 -c " ⏎ import json, pathlib, datasets, itertools ⏎ base = pathlib.Path('expQ/textslots/smoke/shards') ⏎ q = {r: set(json.load(open(base/f'tx_vl_r{r}'/'questions.json'))) for r in (1,2,3)} ⏎ pages = {…
+  ↳ Exit code 1 (+3 lines)
+→ Bash: python3 -c " ⏎ import json, pathlib, itertools ⏎ base = pathlib.Path('expQ/textslots/smoke/shards') ⏎ raw = {r: json.load(open(base/f'tx_vl_r{r}'/'questions.json')) for r in (1,2,3)} ⏎ q = {r: set(raw[r]) for r in raw} ⏎ pages = {r: set(ite…
+  ↳ { (+24 lines)
+→ Bash: grep -l 'r4_px1003520_mnt512_mm_docqa_1500_1m' expQ/lowrate/eval_rate_*.out 2>/dev/null | head; echo "=== argv of lowrate rate reads ==="; grep -h '"exp": "lowrate"' .expmon/runs.jsonl | python3 -c " ⏎ import json,sys ⏎ for l in sys.stdin: …
+  ↳ expQ/lowrate/eval_rate_199324.out (+3 lines)
+→ Bash: sacct -j 199323,199324,198726 -X -o JobID,Elapsed,State 2>/dev/null; echo "=== tail of 199323 ==="; grep -E 'image_rate|slots|mems_used|EXIT CODE|judge' expQ/lowrate/eval_rate_199323.out 2>/dev/null | tail -8; echo "=== FACTORS ==="; grep -…
+  ↳ JobID           Elapsed      State  (+15 lines)
+→ Bash: expmon launch --exp textslots --stage G0c --time 0:30:00 --exclude='homer-[005-009]' --dry-run scripts/textslots/cpu.sbatch build_text_sets_r3.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r3 --n_shards 1 …
+  ↳ would submit: sbatch --time 0:30:00 --exclude=homer-[005-009] scripts/textslots/cpu.sbatch build_text_sets_r3.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r3 --n_sh (+3 lines)
+→ Bash: expmon launch --exp textslots --stage G0c --time 0:30:00 --exclude='homer-[005-009]' scripts/textslots/cpu.sbatch build_text_sets_r3.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r3 --n_shards 1 --round 3 …
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=0:30:00 (+4 lines)
+→ Bash: expmon note -j 204942 "gate 0(c) block 3: the last of the three 500-question evaluation triples, built from the SAME vLLM text as blocks 1-2 (wrapper scripts/textslots/build_text_sets_r3.py, smoke 204882 exit 0 ok=True at n 30). Health bars…
+  ↳ expmon note: 81 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls -l expQ/textslots/P_s42/model/ | head -3; expmon launch --exp textslots --stage P_rate --env MNT=512 --env PX=1003520 --time 2:00:00 --exclude='homer-[005-009]' --dry-run scripts/longdoc/eval_mnt.sbatch /beegfs/scratch/user/hdejean/pisco…
+  ↳ total 1605803 (+7 lines)
+→ Bash: grep -h 'eval_mnt.sbatch' .expmon/runs.jsonl | tail -3 | python3 -c " ⏎ import json,sys ⏎ for l in sys.stdin: ⏎     d=json.loads(l) ⏎     print(d.get('jobid'), json.dumps(d.get('argv'))) ⏎ "
+  ↳ 196767 ["/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ctl_P_s42/model", "base", "100", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m"] (+2 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ n=0 ⏎ for l in open('.expmon/runs.jsonl'): ⏎     d=json.loads(l) ⏎     a=d.get('argv') or [] ⏎     if any(x=='' for x in a): ⏎         print(d.get('jobid'), d.get('launcher'), json.dumps(a)); n+=1 ⏎         if n…
+  ↳ 172418 eval_mm_4b.sh ["/beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_172296/checkpoint-100", "pisco", "", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_500", "2"] (+6 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ p='expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(p)) ⏎ s=d.get('summary',{}) ⏎ print('n rows', len(d.get('results',d.get('rows',[])))) ⏎ for k in ('judge'…
+  ↳ n rows 0 (+9 lines)
+→ Bash: grep -rl 'ctl_P_s42/model' expQ/longread/*.out 2>/dev/null | head -5; echo "=== current md5s ==="; md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py
+  ↳ expQ/longread/eval_seq_195760.out (+9 lines)
+→ Bash: for f in expQ/longread/eval_seq_195760.out expQ/longread/eval_multi_196322.out expQ/longread/eval_seq_195853.out; do echo "--- $f"; grep -n 'mm_docqa_1500_1m' $f | head -3; grep -E '^[0-9a-f]{32}  ' $f | head -8; done 2>/dev/null | head -50
+  ↳ --- expQ/longread/eval_seq_195760.out (+33 lines)
+→ Bash: expmon launch --exp textslots --stage P_rate --env MNT=512 --env PX=1003520 --time 2:00:00 --exclude='homer-[005-009]' scripts/longdoc/eval_mnt.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textslots/P_s42/model pisco "" /beegfs/scratch/us…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:00:00 (+7 lines)
+→ Bash: expmon note -j 204943 --did "arm P, the slot-matched control of gate 1(ii): ft_P_s42 read on the 1,500 document questions with its IMAGE slots at 5 tokens per slot (1.6x the slots of rate 8), cap 512, 1,003,520 px, top-4 pages" --saw "rate …
+  ↳ expmon note: 94 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && grep -n 'Gate 1 — the probe' CAMPAIGN.md | head; grep -n 'rate cell = ' CAMPAIGN.md | head
+  ↳ 43:- **Gate 1 — the probe, a stop, before arm T's 58 GPU-h (≈ 8 GPU-h).** Both seeds, n 1,500 (three blocks pooled), paired per question against the recorded `ft_P` document read at the same seed; one (+1 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('CAMPAIGN.md') ⏎ s = p.read_text() ⏎  ⏎ old = "- **Gate 1 — the probe, a stop, before arm T's 58 GPU-h (≈ 8 GPU-h).** Both seeds, n 1,500 (three blocks pooled), paired per question agains…
+  ↳ ok (+1 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a probe needs `eval_mm_4b.sh`'s image-rate override (`--image_compr_rate`), but the cell is planned inside `scripts/longdoc/eval_seq.sbatch` (textslots arm P, 2026-12-25) | not a missing flag: `eval_seq.sb…
+  ↳ done
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -j 204942,204943 -o '%.10i %.12j %.9T %.10M %.20R' 2>/dev/null
+  ↳ JOBID         NAME     STATE       TIME     NODELIST(REASON) (+1 lines)
+→ Bash: sacct -j 204942 -X -o JobID,Elapsed,State,ExitCode; echo "=== log tail ==="; tail -35 expQ/textslots/cpu_204942.out
+  ↳ JobID           Elapsed      State ExitCode  (+38 lines)
+→ Bash: for t in _vl _r2vl _r3; do for k in img text imgtext; do d=eval_data/slotcheck_docqa_${k}_500${t}; printf "%-46s dml=%s\n" "$d" "$(cat $d/dml.txt 2>/dev/null)"; done; done; echo "=== r3 audit ==="; ls expQ/textslots/textsets_vl_r3/ 2>/dev/n…
+  ↳ eval_data/slotcheck_docqa_img_500_vl           dml=839 (+10 lines)
+→ Bash: expmon probe 204942 arm=X_build tag=_r3 questions=500 empty=0 img_mems_mean=429.8 text_mems_mean=228.9 imgtext_mems_mean=658.7 imgtext_prompt_max=1088 dml_img=833 dml_text=856 dml_imgtext=1344 cut=0 cut_boundary=0 answer_in_text=438 ok=1 2>…
+  ↳ probe recorded: 204942 (arm=X_build tag=_r3 questions=500 empty=0 img_mems_mean=429.8 text_mems_mean=228.9 imgtext_mems_mean=658.7 imgtext_prompt_max=1088 dml_img=833 dml_text=856 dml_imgtext=1344 cut (+1 lines)
+→ Bash: ls -l docs/textslots_results.md 2>/dev/null && head -20 docs/textslots_results.md || echo "ABSENT"
+  ↳ -rw-r--r-- 1 hdejean hdejean 9815 Dec 24 23:35 docs/textslots_results.md (+20 lines)
+→ Bash: sed -n '20,120p' docs/textslots_results.md
+  ↳ |---|---|---|---|---|---| (+78 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/textslots_results.md') ⏎ s = p.read_text() ⏎  ⏎ s = s.replace("**Rewritten whole whenever a gate decides. Last rewrite: 2026-12-24, wake 3.**", ⏎               "**Rewritten whole wh…
+  ↳ ok
+→ Bash: expmon display --exp textslots 2>&1 | tail -3; grep -c '<tr' display_textslots.html 2>/dev/null
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (7 rows: 0 results + 7 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+1 lines)
+→ Bash: tail -6 expQ/longdoc/eval_mnt_204943.out 2>/dev/null; echo "---"; grep -m2 -E 'FACTORS|image_rate' expQ/longdoc/eval_mnt_204943.out 2>/dev/null
+  ↳ Compressor trainable parameters: 130812416 (+7 lines)
+→ Bash: timeout 90 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+9 lines)
+→ Bash: ls -d expQ/rebuild/ft_P_s43/model 2>/dev/null; ls expQ/longread/ctl_P_s43/eval/ 2>/dev/null | head; echo "=== create pointer ==="; mkdir -p expQ/textslots/P_s43 && ln -sfn /beegfs/scratch/user/hdejean/pisco/expQ/rebuild/ft_P_s43/model expQ/…
+  ↳ expQ/rebuild/ft_P_s43/model (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 4 — 2026-12-25 00:40. **Gate 0 (feasibility) is COMPLETE and…
+  ↳ wake-when job:204943 max 2h (+2 lines)
+→ Bash: grep -E 'RETRY|MAX_SUBMIT|UNTIL|AUTO_ACCEPT' campaign.conf 2>/dev/null; printf 'wake-in 30\nfull\n' > NEXT; cat NEXT
+  ↳ CAMP_UNTIL='2027-03-24'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "dry-run argv" 2>&1 | head -20
+  ↳ == 14 open report(s) matching 'dry-run argv', every machine, newest first == (+17 lines)
+→ Bash: expmon gripe --same 8ab7d03f "Hit again on textslots 204943 (eval_mnt.sbatch <model> pisco '' <set> 5): the dry-run line read 'pisco  /beegfs/...' and I had to prove the empty LIMIT survived by grepping recorded argv in .expmon/runs.jsonl (…
+  ↳ logged as a +1 of 8ab7d03f (entry 3cc4c611) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon note --exp textslots --did "GATE 0 (feasibility) CLOSED, PASS, 0.41 of 6 GPU-h: instrument, transcriber, plumbing, and now all nine evaluation sets" --saw "three 500-question blocks, 0 pairwise overlap, union 1,500 of 1,500 (expQ/tex…
+  ↳ expmon note: 83 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && ls; echo "--- NEXT:"; cat NEXT; echo "--- job:"; squeue -j 204943 -h -o '%T %M %R' 2>/dev/null
+  ↳ campaign.conf (+15 lines)
+**Gate 0 (feasibility) is closed and passed; the probe has started.**
+
+## Done this wake
+- **Block 3's three evaluation sets built** (job 204942, 1 min 52 s of CPU, 0 GPU-h, exit 0): 500 rows each, 0 empty, no truncation, and slots per question **429.8 image + 228.9 text = 658.7 image+text exactly**. Longest decoder prompt + 256 = 1,344, inside the 2,048 limit. That closes gate 0(c): **all nine sets are on disk**.
+- **The verifier's two "provisional" marks are now backed by files.** Block disjointness counted and written to `expQ/textslots/gate0/block_disjoint.json` (500/500/500 questions, **0 overlap between any two blocks**, union 1,500 of 1,500; pages union 2,051 = exactly the pages transcribed). The 1.49 / 1.53 GPU-h of the two reference reads are `sacct` Elapsed 01:29:21 and 01:32:02.
+- **Arm P's first cell is running** (job 204943): the reference finetune, seed 42, reading the same 1,500 document questions with its **image** slots at 5 tokens per slot instead of 8 — the slot-matched control gate 1 needs (688.6 slots per question against the 652.1 the text-slot condition uses). ~1 GPU-h.
+
+## One design point settled (written into the law, nothing relaxed)
+The recorded image-only baseline was produced on an older `eval_mm_4b.sh` (md5 `09ae66f9`; today `b46cb720`, from the 2026-12-11 code-review merge). The law's own pre-authorised action for that case is to re-read the control, so arm P now reads the three **image** sets in the same job as the three **image+text** sets — the gate-1 comparison then pairs two files written by one job on one code version. The old file keeps its role as the identity check (≥ 99 % of 1,500 answers must match). Also recorded: the image-rate flag cannot pass through the sequence launcher, so the rate cell is its own job.
+
+## Next
+Two submissions were the per-wake cap, so the two main probe reads (one per seed, six sets = 3,000 questions each) launch at the next wake; their exact command lines are in `STATE.md`. Budget so far: **0.41 GPU-h of 115**, 7 cells of 32.
+
+## Your action
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-in", "wake_in_min": 30, "summary": "Gate 0 (feasibility) CLOSED and PASSED at 0.41 of 6 GPU-h: block 3's three evaluation sets built clean (job 204942, exit 0, 1:52 CPU, 500 rows per set, cut - cut_boundary 0, image 429.8 + t…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.5010 turns=55 is_error=False denials=0
+== declared: {"next": "wake-in", "wake_in_min": 30, "summary": "Gate 0 (feasibility) CLOSED and PASSED at 0.41 of 6 GPU-h: block 3's three evaluation sets built clean (job 204942, exit 0, 1:52 CPU, 500 rows per set, cut - cut_boundary 0, image 429.8 + text 228.9 = image+text 658.7 slots exactly, dml 1,344 inside the 2,048 bar), so all nine sets are on disk and the three 500-question blocks are disjoint and cover 1,500 of 1,500. Fixed both of the verifier's pro…", "launched": ["204942 — gate 0(c) block 3 evaluation sets (CPU, exit 0, closed)", "204943 — arm P seed 42 slot-matched control, images at 5 tokens per slot on eval_data/mm_docqa_1500_1m (RUNNING)"], "verdicts": [{"jobid": "204942", "verdict": "closed", "note": "gate 0(c) block 3 PASSES health, exit 0 in 1:52 CPU (0 GPU-h): 3 x 500 rows, 0 empty, cut - cut_boundary 0, 429.8 + 228.9 = 658.7 slots exactly (+0.6% of the recorded 654.5), dml 833/856/1344, answer in transcription 438/500; gate 0(c) complete"}], "gripes": ["+1 of 8ab7d03f (entry 3cc4c611): expmon launch --dry-run prints argv space-joined, so an empty positional (the LIMIT '' of eval_mm_4b.sh) is invisible; suggestion = shlex.quote each argument and print the argv length"]}
+== final:
+{"next":"wake-in","wake_in_min":30,"summary":"Gate 0 (feasibility) CLOSED and PASSED at 0.41 of 6 GPU-h: block 3's three evaluation sets built clean (job 204942, exit 0, 1:52 CPU, 500 rows per set, cut - cut_boundary 0, image 429.8 + text 228.9 = image+text 658.7 slots exactly, dml 1,344 inside the 2,048 bar), so all nine sets are on disk and the three 500-question blocks are disjoint and cover 1,500 of 1,500. Fixed both of the verifier's provisional marks: block disjointness is now counted into expQ/textslots/gate0/block_disjoint.json (0/0/0 pairwise overlap, pages union 2,051 = the pages transcribed) and the 1.49/1.53 GPU-h of jobs 204783/204784 are sacct Elapsed 01:29:21 / 01:32:02. Started arm P with its slot-matched control (job 204943, seed 42: ft_P_s42 on the 1,500 document questions with image slots at 5 tokens per slot = 688.6 per question vs the 652.1 of the image+text condition, cap 512, 1,003,520 px). Made gate 1's cells concrete in CAMPAIGN.md: per seed one six-set eval_seq job (3 image then 3 image+text sets, each with its own DML) plus one rate-5 eval_mnt job, because (a) the recorded control read was written on eval_mm_4b.sh md5 09ae66f9 and today's is b46cb720, which the law's own pre-authorised action covers by re-reading the control, and (b) eval_seq passes only four positional arguments so the image rate can never ride inside it. Rewrote docs/textslots_results.md (gate 0 complete), refreshed the display page, added two known_issues rows. Next wake launches the two six-set probe reads (commands in STATE.md); the 2-submission cap, not compute, is the pacing.","launched":["204942 — gate 0(c) block 3 evaluation sets (CPU, exit 0, closed)","204943 — arm P seed 42 slot-matched control, images at 5 tokens per slot on eval_data/mm_docqa_1500_1m (RUNNING)"],"verdicts":[{"jobid":"204942","verdict":"closed","note":"gate 0(c) block 3 PASSES health, exit 0 in 1:52 CPU (0 GPU-h): 3 x 500 rows, 0 empty, cut - cut_boundary 0, 429.8 + 228.9 = 658.7 slots exactly (+0.6% of the recorded 654.5), dml 833/856/1344, answer in transcription 438/500; gate 0(c) complete"}],"gripes":["+1 of 8ab7d03f (entry 3cc4c611): expmon launch --dry-run prints argv space-joined, so an empty positional (the LIMIT '' of eval_mm_4b.sh) is invisible; suggestion = shlex.quote each argument and print the argv length"]}
+== rc=0 secs=818
+== verify: 5/9
+== codereview: none
