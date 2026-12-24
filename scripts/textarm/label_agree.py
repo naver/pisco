@@ -4,7 +4,9 @@ uncompressed decoder answered from the RAW pages, the share whose answer CONTAIN
 Input: a shard written by scripts/relabel_mm_teacher.py (mistral_label = the uncompressed decoder's answer,
 gold_label = the stored answer). Text is compared lower-cased, punctuation and spaces normalised, thousands commas
 removed. Prints the share per source and overall; exit 0 if overall >= --bar, else 4.
-  python scripts/textarm/label_agree.py <shard dir> [--bar 0.70] [--out file.json]
+A set that is ALREADY relabelled (it carries both columns, e.g. data/<set>_teacher) is read the same way; --n takes
+its first N rows.
+  python scripts/textarm/label_agree.py <shard dir | relabelled set> [--bar 0.70] [--n N] [--out file.json]
 """
 import argparse
 import json
@@ -23,11 +25,14 @@ def main():
     ap.add_argument("shard")
     ap.add_argument("--bar", type=float, default=0.70)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--n", type=int, default=0, help="only the first N rows (0 = all)")
     a = ap.parse_args()
     import datasets
     d = datasets.load_from_disk(a.shard)
     if isinstance(d, datasets.DatasetDict):
         d = d["train"]
+    if a.n:
+        d = d.select(range(min(a.n, len(d))))
     d = d.select_columns(["mistral_label", "gold_label", "source", "query", "query_id"])
     per, examples = defaultdict(list), []
     for r in d:
