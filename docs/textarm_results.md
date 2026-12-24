@@ -1,51 +1,122 @@
-# Widening the question finetune — results of campaign `textarm`
+# Campaign textarm — widening the question finetune (results)
 
-*Rewritten whole at every gate (law: `campaign_textarm/CAMPAIGN.md`). State on 2026-12-25 00:40.*
+**Last rewritten 2026-12-25 01:25, after gate 0 closed. Rewritten whole each time a gate decides — never appended.**
 
-**The question the owner asked.** The last stage of training (the "question finetune", where the model learns to
-answer a question from compressed pages) is fed 20,000 document-page rows and 8,000 photo rows — and nothing else:
-no plain text, no tables, no web pages, no app screens, no diagrams, no slides. Widen it. Three parts:
-(a) **more text questions** — 4,000 text rows already bought +9.7 / +9.1 points of judge accuracy on multi-hop text
-questions (HotpotQA, two training seeds); do 12,000 buy more? (b) **questions on the page types the finetune has
-never seen**; (c) the text rows arrived together with a second change — the limit on how much of a text document is
-compressed went from 256 to 1,024 tokens — **which of the two carries the gain?**
+## What this campaign asks, in plain words
 
-**Nothing is decided yet.** No arm has been read on an evaluation set. Gate 0, the feasibility gate, is finished for
-parts (a) and (c) and partly done for part (b); the two training runs that answer (a) and (c) are in the queue.
+PISCO's last training stage ("the question finetune", stage 3) teaches the model to answer questions about
+compressed documents. Today that stage is fed **20,000 rows of document pages and 8,000 rows of photographs, and
+nothing else** — no plain text, no tables, no web pages, no app screens, no diagrams, no slides
+(`expQ/evalcheck/stage_data.json`, job 204690). One earlier change already added 4,000 text questions and bought
+**+9.7 / +9.1 points** of accuracy on multi-hop text questions. The campaign asks three things:
 
-## 1. Gate 0 — may this campaign decide anything? (all checks on files already on disk or on CPU)
+| part | question | what decides it |
+|---|---|---|
+| (a) | more text rows — does 12,000 buy more than 4,000? | arm **W**, judge accuracy on two text question sets |
+| (b) | questions on the page types the stage lacks (tables, web pages, app screens, diagrams) — do they raise anything? | arm **B**, judge accuracy on a 600-question held-out set of those page types |
+| (c) | the text arm changed TWO things at once (4,000 rows **and** the text chunk limit 256 → 1,024) — which one carries the gain? | arm **R**, the rows without the limit change |
 
-| check | what it measures | n | number measured | bar | verdict | evidence |
+"Judge accuracy" = the share of questions a local Qwen3-8B judge marks answered, reading a rubric; 1 point (pt) =
+1% of questions. Every number is **paired per question** against a named baseline, at **two training seeds**.
+
+---
+
+## Table 1 — Gate 0, feasibility (CLOSED, PASS for parts a and c; 1.1 GPU-h of the 1.5 budgeted)
+
+Gate 0 asks whether this campaign can measure anything at all, before it spends a GPU-hour on training.
+
+| check | what it proves | n (questions or rows) | measured | bar | verdict | job |
 |---|---|---|---|---|---|---|
-| 0(a) instrument, known positive | text arm minus default finetune, judge accuracy on multi-hop text questions (pt, ↑) | 1,500 pairs, seed 42 / 43 | **+9.7** [+7.6, +11.7] / **+9.1** [+6.9, +11.2] | the recorded +9.7 / +9.1 ± 0.1 pt | **PASS** | `expQ/textarm/gate0/instrument.txt` |
-| 0(a) instrument, null | a results file paired with itself (pt, must be 0) | 1,500 pairs | **+0.000** | exactly 0.0 | **PASS** | same file |
-| 0(a) instrument, blocking positive | uncompressed decoder minus default finetune on document questions (pt, ↑) | 1,500 pairs | **+18.3** [+15.9, +20.5], p .000 | ≥ +10 pt | **PASS** | same file |
-| 0(b) is the text cut live? | text rows whose single document is cut at 256 compressor tokens (% of rows, and % of words lost) | 4,000 rows | **41.4%** of rows cut, **32.6%** of their words lost (at 1,024: 1 row) | > 0 rows, else arm R is dropped | **LIVE — arm R stays** | job 204721, `expQ/textarm/cpu_204721.out` |
-| 0(c) do the new text rows read? | rows refused by the real training collator (count, ↓) and longest decoder prompt (tokens, ↓) | 200 sampled of 12,000 | **0** without a target, longest prompt **311** tokens, **0** over 1,024, **0** collator errors | 0 failures, 0 over 1,024 | **PASS** | job 204828 |
-| 0(c) do arm W's rows contain T-full's? | share of the 4,000 original questions present in the 12,000-row set (%, ↑) | 4,000 questions | **100%** (question identical 4,000/4,000, document list identical 4,000/4,000; labels byte-identical on 95.1%, the rest wording only) | 100%, else a second difference is declared | **PASS, one residual declared** | job 204916, `expQ/textarm/smoke/contain_chat.json` |
-| 0(d) are the new text labels sound? | training label contains the row's reference answer (% of rows, ↑) | **12,000** rows (law asked 100) | **79.0%** — SQuAD 89.7, HotpotQA bridge 83.2, comparison 77.9, SearchQA 77.4, TriviaQA 75.6, NaturalQuestions 73.7, NewsQA 62.6 | ≥ 70% | **PASS** | job 204934, `expQ/textarm/gate0/label_agree_text12k.json` |
-| 0(d) are arm B's page-type labels sound? | uncompressed decoder's answer from the raw page contains the stored answer (% of rows, ↑) | 100 rows of a 200-row trial build | **91.0%** | ≥ 70% | **PASS on the trial build only** | job 204734 |
-| 0(d) plumbing: 20-step smoke per new arm | config check / loss / NaN / OOM | arm R, 20 steps = 1,280 rows | 6 differences, **0 unexpected**; loss .543 → .558; 0 NaN, 0 OOM; 84.3 s/step | 0 unexpected, loss finite | **PASS (arm R)** | job 204809 |
+| 0(a)-1 the instrument, known positive | the pairing tool re-derives a recorded difference: text arm − default finetune, multi-hop text questions, seed 42 | 1,500 pairs | **+9.7 pt** [+7.6, +11.7], p .000 | the recorded +9.7 ± 0.1 pt | **PASS** | CPU, `gate0/instrument.txt` |
+| 0(a)-2 the same at the second seed | same, seed 43 | 1,500 pairs | **+9.1 pt** [+6.9, +11.2], p .000 | the recorded +9.1 ± 0.1 pt | **PASS** | CPU |
+| 0(a)-3 the null | a file paired with itself must give exactly nothing | 1,500 pairs | **+0.000 pt** [0, 0], p 1.000 | exactly 0.0 | **PASS** | CPU |
+| 0(a)-4 the blocking known positive | the uncompressed decoder must still beat the compressed one on documents | 1,500 pairs | **+18.3 pt** [+15.9, +20.5], p .000 | ≥ +10 pt | **PASS** | CPU |
+| 0(b) is the text chunk limit live? | share of the 4,000 text training rows whose document is cut at 256 compressor tokens | 4,000 rows | **41.4%** cut (1,655 rows), losing **32.6%** of their tokens; at limit 1,024, **1 row** of 4,000 | > 0 rows, else arm R is dropped | **PASS — arm R stays** | 204721 |
+| 0(c) can the rows be read by the real training collator? (arm W) | rows with no answer to train on / prompts over the 1,024-token budget | 200 sampled rows of 12,000 | **0** without a target, longest prompt **311** tokens, **0** over 1,024, 0 collator errors, 71.7 compressed slots per row | 0 and 0 | **PASS** | 204828 |
+| 0(c) the same for arm B's new page-type rows | idem, trial build only | 200 sampled rows | **0** without a target, longest prompt **570** tokens, **0** over 1,024; 0 of its pages shared with a training page | 0 and 0 | **PASS (trial size only)** | 204723 / 204733 |
+| 0(d) label quality, arm W | the stored training answer must contain the row's reference answer | **12,000** rows (the law asked 100) | **79.0%** | ≥ 70% | **PASS** | 204934 |
+| 0(d) like-for-like control | the same check on the 4,000 text rows already in use | 4,000 rows | **79.6%** | — (control, no bar) | arm W's new rows are **0.6 pt** behind the rows in use | 204960 |
+| 0(d) label quality, arm B | idem, trial build | 100 rows | **91.0%** | ≥ 70% | **PASS (trial size only)** | 204734 |
+| 0(d) plumbing, arm R | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .543 → .558, 0 NaN / 0 OOM / 0 traceback | all clean | **PASS** | 204809 |
+| 0(d) plumbing, arm W | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .520 → .434, 0 NaN / 0 OOM / 0 traceback, held-out loss .650 | all clean | **PASS** | 204935 |
 
-**In plain words.** The measuring instrument works: it finds three differences we already know, at the recorded
-values, and returns exactly zero when a file is compared with itself. The text-length limit really does cut
-training documents (41% of the text rows), so the question "rows or limit?" is worth a training run. The 12,000 new
-text rows read correctly, they contain the 4,000 older ones unchanged, and their machine-written labels hold the
-reference answer as often as the rows already in use. Part (b)'s rows are only proven on a 200-row trial build.
+**Label quality per source, arm W's 12,000 rows against the 4,000 already in use** (share whose stored training
+answer contains the reference answer, ↑ better; bar 70%):
 
-## 2. Gates C / A / B — the numbers that decide
-
-Empty: no arm has been read yet. Arm R (part c) is training, arm W (part a) is queued behind its smoke, arm B
-(part b) waits for the owner checkpoint.
-
-## 3. The finetune sets
-
-| arm | rows by source | steps = 1 epoch (bs 1 × accum 64) | GPU-h |
+| source of the question | new set, 12,000 rows (%) | set in use, 4,000 rows (%) | difference (pt) |
 |---|---|---|---|
-| T-full (the baseline, already trained) | 20,000 document pages + 8,000 photos + 4,000 text = 32,000 | 499 | 11.9 measured, per seed |
-| R — part (c): the same 32,000 rows, text cut back to 256 tokens | 20,000 + 8,000 + 4,000 = 32,000 | 499 | seed 42 running (18.3 h expected at the node rate measured) |
-| W — part (a): 8,000 more text rows | 20,000 + 8,000 + 12,000 = 40,000 | 625 | seed 42 queued (≈ 15–23 h, node-dependent) |
-| B — part (b): + tables / web pages / screens / diagrams | 20,000 + 8,000 + 4,000 + 4,000 = 36,000 | 563 | not built, behind the owner checkpoint |
+| SQuAD | 89.7 | 89.2 | +0.5 |
+| HotpotQA, bridge questions | 83.2 | 83.8 | −0.6 |
+| HotpotQA, comparison questions | 77.9 | 74.9 | +3.0 |
+| SearchQA | 77.4 | 79.2 | −1.8 |
+| TriviaQA-web | 75.6 | 77.2 | −1.6 |
+| NaturalQuestions | 73.7 | 75.0 | −1.3 |
+| NewsQA | 62.6 | 64.0 | −1.4 |
+| **all sources** | **79.0** | **79.6** | **−0.6** |
 
-Campaign budget 120 GPU-h; spent so far **4.5** (two baseline reads 2.4, arm R's smoke 0.6, teacher labels for the
-12,000 text rows 1.5), committed and running **≈ 18**.
+**What gate 0 means.** The measuring instrument works: it reproduces two recorded differences to the decimal,
+returns exactly zero on a file compared with itself, and still sees the large known gap between an uncompressed
+decoder and a compressed one. The text chunk limit is not inert — at 256 tokens it cuts 4 rows in 10 — so part (c)
+has something to measure and arm R is worth its 24 GPU-hours. And the 8,000 new text rows are labelled as well as
+the 4,000 already in use (79.0% against 79.6%, every source within 3 pt), so if more text rows turn out not to
+help, that answer cannot be blamed on worse labels.
+
+---
+
+## Table 2 — Gates C / A / B (NO GATE DECIDED YET; the cells are training)
+
+No arm has produced an answer number. What exists is the **baseline** every gate will be read against: the text
+arm (`ft_Tfull`) against the default finetune (`ft_D`), on the sets read beside the deciding ones.
+
+| set read | n pairs | text arm ↑ (judge accuracy, share of questions) | default finetune ↑ | difference (pt, 95% CI) seed 42 | difference (pt, 95% CI) seed 43 | role |
+|---|---|---|---|---|---|---|
+| multi-hop text questions, 10 paragraphs (`text_hotpotqa_1500`) | 1,500 | .675 / .676 | .578 / .585 | **+9.7** [+7.6, +11.7] | **+9.1** [+6.9, +11.2] | deciding set of gates A and C |
+| documents (`mm_docqa_1500_1m`) | 1,500 | .658 / .668 | .641 / .646 | +1.7 [−0.1, +3.7] | +2.2 [+0.5, +3.9] | cost guard |
+| photographs (`mm_naturalqa_1500`) | 1,500 | .681 / .678 | .691 / .681 | −1.1 [−2.7, +0.6] | −0.3 [−1.9, +1.2] | cost guard |
+| held-out documents (`heldout_docs_1m`) | 365 | .644 / .625 | .600 / .603 | +4.4 [+0.3, +8.2] | +2.2 [−1.4, +5.8] | reported, decides nothing |
+| held-out charts (`heldout_charts_1m`) | 500 | .380 / .384 | .366 / .360 | +1.4 [−0.8, +3.8] | +2.4 [−0.4, +5.2] | reported, decides nothing |
+
+Regime of every row: Qwen3-8B rubric judge, greedy, answer cap 512 tokens, 1,003,520 pixels per page, top-4 pages
+(top-10 paragraphs on the multi-hop set), compression **8 tokens per slot, 107.7 slots per document page**.
+Uncompressed decoder on the same document questions: **.824** — the gap compression still has to close is **18.3 pt**
+on documents, against the owner's "good enough" bar of 2 pt. Sources: `expQ/textarm/gate0/instrument.txt`,
+`expQ/textarm/gate0/adopted_reads_paired.txt` (jobs 204646 / 204647).
+
+**Bars fixed before the cells ran** (they are not chosen after seeing a number):
+- **gate A** (arm W, more text rows): ≥ **+2 pt** over the text arm with the 95% interval above 0, at **both seeds**,
+  on multi-hop text questions **or** the out-of-domain text set — and no set worse than −2 pt.
+- **gate C** (arm R, which change carries the gain): the **rows** carry it if arm R beats the default finetune by
+  ≥ +6 pt while the text arm is within ±2 pt of arm R; the **chunk limit** carries it in the mirror case; anything
+  else means both matter.
+- **gate B** (arm B, new page types): ≥ **+3 pt** with the interval above 0, at both seeds, on a 600-question
+  held-out set of tables, web pages, app screens and diagrams — behind an owner checkpoint, nothing trained yet.
+
+---
+
+## Table 3 — the finetune sets each arm trains on
+
+| arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state |
+|---|---|---|---|---|---|---|
+| **T-full** (the baseline, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
+| **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 499 | 256 | — (done) | baseline of gate C |
+| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 24 + 2 reads | seed 42 training, 15% of its epoch |
+| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 30 + 4 + 3 labels | seed 42 training, 2% of its epoch |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams | 36,000 | 563 | 1,024 | 27 + 4 + 3 labels | behind the owner checkpoint, not started |
+| **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 24 + 4 | only if an arm passes |
+
+**Spend so far: about 8.6 GPU-hours of the 120 budgeted** — the two baseline reads 2.4, gate 0 itself 1.1 (two
+20-step smokes and one crashed check), teacher labelling of the 12,000 text rows 1.53 (out of arm W's own 3-hour
+label allowance), and the two finetunes in flight about 3.5 so far. Every other gate-0 check cost zero GPU time:
+they run on 4 CPUs with no GPU at all.
+
+---
+
+## Operational note worth keeping
+
+Per-step training cost tracks the **recipe**, not the machine. On one uncontended A100 node running only these two
+jobs, arm R (32,000 rows, 87.5% of them carrying page images) takes **132 seconds per step** while arm W (40,000
+rows, 70% carrying images) takes **79 seconds per step**, measured in the same minute. A 20-step smoke's progress
+bar is no guide: at its second step it read 137 s/step where the run settles at 79, because that figure is a
+running average inflated by a 220-second first step. Wall-clock requests are therefore derived from a full cell's
+settled rate, with the knowledge that a run that overruns resumes from its last 100-step checkpoint and loses at
+most about 100 steps.
