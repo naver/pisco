@@ -1,0 +1,135 @@
+== campaign textslots wake 2026-12-25_0524  reasons=problems  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798143842 live=205161:PENDING running=0 pending=1 problems=1 problems_other=0 new=0 gpuh24=5.3 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=1166 sig=129b5f57 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:205160,205161_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== session a254d2bd-bcfc-4791-93f0-90167d291ff5  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0524   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+120 lines)
+→ Bash: cat campaign_textslots/CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '1,120p' campaign_textslots/CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^#\{1,3\} ' campaign_textslots/CAMPAIGN.md && wc -l campaign_textslots/CAMPAIGN.md
+  ↳ 1:# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+15 lines)
+→ Bash: fold -s -w 200 <(sed -n '14,103p' campaign_textslots/CAMPAIGN.md) | head -300
+  ↳ ## Arms — what varies, what is held constant (+165 lines)
+→ Bash: fold -s -w 200 <(sed -n '104,228p' campaign_textslots/CAMPAIGN.md)
+  ↳ ## Budget and caps (+178 lines)
+→ Bash: fold -s -w 180 campaign_textslots/STATE.md
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+147 lines)
+→ Bash: fold -s -w 180 campaign_textslots/known_issues.md | head -120
+  ↳ # Known issues — campaign textslots   (symptom → verdict → action; check here BEFORE diagnosing) (+119 lines)
+→ Bash: fold -s -w 180 campaign_textslots/known_issues.md | tail -40
+  ↳ ones, so order them least-set-up first: `DML=750 <img> CHUNK=1 CML=256 DML=525 <text> TOPK=8 DML=929 <imgtext>` | (+39 lines)
+→ Bash: ls -la expQ/textslots/tx_205160.out expQ/textslots/tx_ft/ 2>&1 | head -20; echo "=== TAIL 40 ==="; tail -40 expQ/textslots/tx_205160.out
+  ↳ -rw-r--r-- 1 hdejean hdejean 53231 Dec 25 05:21 expQ/textslots/tx_205160.out (+47 lines)
+→ Bash: head -20 expQ/textslots/tx_205160.out; echo "=== sacct 205160 ==="; sacct -j 205160 -X -o JobID,State,ExitCode,Elapsed,NodeList,AllocTRES%60 2>&1; echo "=== sacct 205161 ==="; sacct -j 205161 -X -o JobID,State,Submit,Start,Partition,NodeLis…
+  ↳ /usr/local/cuda/include/cuda.h (+56 lines)
+→ Bash: sinfo -p gpu-be -N -o "%n %C %e %m %t" 2>&1 | head -30
+  ↳ HOSTNAMES CPUS(A/I/O/T) FREE_MEM MEMORY STATE (+15 lines)
+→ Bash: cat scripts/textslots/cpu.sbatch; echo "=== past cpu cells ==="; sacct -j 204887,204888,204942,204879,204880,204881,204882 -X -o JobID,JobName,State,Elapsed,AllocTRES%50 2>&1; echo "=== MaxRSS ==="; sacct -j 204942,204888 -o JobID,MaxRSS,Av…
+  ↳ #!/bin/bash (+37 lines)
+→ Bash: wc -l scripts/textslots/build_ft_imgtext.py && sed -n '1,80p' scripts/textslots/build_ft_imgtext.py
+  ↳ 140 scripts/textslots/build_ft_imgtext.py (+80 lines)
+→ Bash: sed -n '80,140p' scripts/textslots/build_ft_imgtext.py
+  ↳ for f in files: (+60 lines)
+→ Bash: ls .expmon/campaign/textslots/ && fold -s -w 170 .expmon/campaign/textslots/VERIFY.md 2>/dev/null | head -80
+  ↳ alert.seen (+44 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/textslots/verify.result.json')) ⏎ print(json.dumps(d,indent=1)[:6000]) ⏎ "
+  ↳ { (+90 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/textslots/verify.result.json')) ⏎ r=json.loads(d['result']) ⏎ for c in r.get('claims',[]): ⏎     if c['status']!='supported': ⏎         print('---',c['status'].upper()) ⏎      …
+  ↳ --- PROVISIONAL (+13 lines)
+→ Bash: cat scripts/textslots/ft_ts.sbatch
+  ↳ #!/bin/bash (+88 lines)
+→ Bash: sacct -j 204750,204751,204752,204753,204760,204761 -X -o JobID,JobName,State,Elapsed,Submit 2>&1; echo "=== logs present ==="; ls -la expQ/textslots/*2047*.out 2>/dev/null
+  ↳ JobID           JobName      State    Elapsed              Submit  (+14 lines)
+→ Bash: cat expQ/textslots/ft_ts_204750.out; echo "=== 204760 tail (build --limit 8) ==="; tail -12 expQ/textslots/cpu_204760.out
+  ↳ [config_check] /beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42_cfg/training_config.yaml vs /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml; allowed: ['model_nam (+26 lines)
+→ Bash: git status --short scripts/textslots/ docs/textslots_results.md campaign_textslots/ 2>&1 | head; echo "=== gpucap ==="; gpucap free a100 2>&1 | tail -20
+  ↳ ?? campaign_textslots/ticks/2026-12-25_0524.log (+5 lines)
+→ Bash: expmon handoff list 2>&1 | tail -20; echo "=== gpucap land ==="; gpucap land a100 1 2>&1 | tail -12
+  ↳ Weekly-pace hold: the owner said 'this constraint is gone' (pisco chat, 2026-11-18 16:24, after being told the pisco campaigns were held by camp_pace at 15% of the team-28 week on day 1). Decide how t (+25 lines)
+→ Bash: grep -n "handoff" campaign_textslots/ticks/2026-12-25_0354.log 2>/dev/null | head -20; echo "---"; expmon handoff tell --help 2>&1 | head -20
+  ↳ 101:→ Bash: expmon handoff tell "textslots gate 1 PASSED at both seeds, nothing trained yet: giving a page's own words as extra <MEM> slots beside its image slots is worth +3.5 pt pooled (judge accura (+23 lines)
+→ Bash: sed -n '103,108p' campaign_textslots/ticks/2026-12-25_0354.log | cut -c1-300
+  ↳ → Bash: expmon handoff tell "textslots gate 1 PASSED (nothing trained): a page's own words as extra <MEM> slots = +3.5 pt judge accuracy pooled (n 1,500 document questions x 2 seeds), but the same slo (+5 lines)
+→ Bash: python3 -I -c " ⏎ import json,sys ⏎ n=0; keys=set(); empty=0; lens=[] ⏎ for line in open('expQ/textslots/tx_ft/part_0.jsonl'): ⏎     r=json.loads(line); n+=1; keys.add(r['key']) ⏎     t=r['text'] ⏎     if not t.strip(): empty+=1 ⏎     lens.…
+  ↳ lines 19380 distinct_keys 19380 empty 0 (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json,collections ⏎ fin=collections.Counter(); tok=[]; rows=set() ⏎ for line in open('expQ/textslots/tx_ft/part_0.jsonl'): ⏎     r=json.loads(line); fin[r['finish']]+=1; tok.append(r['n_tokens']); rows.add(r['row']) …
+  ↳ finish {'stop': 16780, 'length': 2600} (+2 lines)
+→ Bash: expmon probe 205160 pages=19380 at_cap=2600 empty=0 s_per_page_gen=0.189 s_per_page_wall=0.220 gen_tokens_mean=512.5 words_per_page_mean=298.2 gpu_h=1.30 2>&1 | tail -3
+  ↳ probe recorded: 205160 (pages=19380 at_cap=2600 empty=0 s_per_page_gen=0.189 s_per_page_wall=0.220 gen_tokens_mean=512.5 words_per_page_mean=298.2 gpu_h=1.30)   (-> /beegfs/scratch/user/hdejean/pisco/
+→ Bash: expmon verdict 205160 best "arm T step 1, the finetune pages transcribed — HEALTH OK. COMPLETED 0:0 in 1:18:06 on homer-006 = 1.30 GPU-h of the 12 budgeted for this step (the 5.9 GPU-h projection assumed 80,000 page slots; the 20,000 rows x…
+  ↳ verdict recorded: 205160 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: sed -n '93,99p' campaign_textslots/ticks/2026-12-25_0354.log | cut -c1-400
+  ↳ → Bash: expmon note --long -j 205160 "intent: ARM T step 1 — the finetune pages transcribed by the one program gate 0(b) chose (vLLM Qwen3.5-4B). GATE 1 PASSED at both seeds this wake, which funds arm (+6 lines)
+→ Bash: expmon note -j 205161 --did "killed before it ran: PENDING Resources, est. start 12:28 (7 h idle)" --saw "it asks 8 CPUs (cpu.sbatch #SBATCH line) and no allowed gpu-be node has 8 idle CPUs — sinfo CPUS(A/I/O/T) outside homer-[005-009]: max…
+  ↳ expmon note: 99 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+4 lines)
+→ Bash: squeue -j 205161 2>&1 | tail -3; sacct -j 205161 -X -o JobID,State 2>&1 | tail -2
+  ↳ JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON) (+2 lines)
+→ Bash: expmon launch --exp textslots --stage buildft --dry-run -p gpu-be --exclude='homer-[005-009]' --gres gpu:0 --cpus-per-task 4 --mem 48G --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx 'expQ/textslots/tx_ft/part_*.jsonl' …
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --gres gpu:0 --cpus-per-task 4 --mem 48G --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx expQ/textslots/tx_ft/part_*.jsonl (+3 lines)
+→ Bash: expmon launch --exp textslots --stage buildft -p gpu-be --exclude='homer-[005-009]' --gres gpu:0 --cpus-per-task 4 --mem 96G --time 4:00:00 scripts/textslots/cpu.sbatch build_ft_imgtext.py --tx 'expQ/textslots/tx_ft/part_*.jsonl' --out data…
+  ↳ Submitted batch job 205246 (+6 lines)
+→ Bash: squeue -j 205246 -o "%i %T %R %C %m" 2>&1; scontrol show job 205246 2>&1 | grep -E "StartTime|SchedNodeList|JobState"
+  ↳ JOBID STATE NODELIST(REASON) CPUS MIN_MEMORY (+3 lines)
+→ Bash: sacct -j 201166,201167 -X -o JobID,JobName,State,Elapsed,NodeList 2>&1; ls expQ/ | grep -i -E "^20116" ; find expQ -maxdepth 2 -name "*20116*.out" 2>/dev/null | head
+  ↳ JobID           JobName      State    Elapsed        NodeList  (+6 lines)
+→ Bash: grep -a -oE "train_runtime[^,]*" expQ/qgen/ft_qv_201166.out | tail -2; tr '\r' '\n' < expQ/qgen/ft_qv_201166.out | grep -aoE "\{'loss'[^}]*\}" | head -2; tr '\r' '\n' < expQ/qgen/ft_qv_201166.out | grep -aoE "[0-9]+/437 \[[^]]*\]" | tail -2
+  ↳ train_runtime': '3.918e+04' (+4 lines)
+→ Bash: ls -d data/mm_ft_natural_8k_teacher expQ/rebuild/P/model expQ/ft_mm_4b_184778/training_config.yaml 2>&1; ls expQ/textslots/ | grep -i smoke
+  ↳ data/mm_ft_natural_8k_teacher (+3 lines)
+→ Bash: expmon launch --exp textslots --stage T_smoke --dry-run --dependency afterok:205246 -p gpu,gpu-be --requeue --mem 96G --time 2:00:00 scripts/textslots/ft_ts.sbatch T 42 20 2>&1 | tail -6
+  ↳ launch: note — this job will wait on gpu: you hold 8 of 8 running-job slots (qos_gpu), 1 of your running jobs there hold no GPU. `expmon capacity` shows where a GPU job can start now (other clusters,  (+4 lines)
+→ Bash: expmon launch --exp textslots --stage T_smoke --dependency afterok:205246 -p gpu,gpu-be --requeue --mem 96G --time 2:00:00 scripts/textslots/ft_ts.sbatch T 42 20 2>&1 | tail -6
+  ↳ job id:  205247 (+5 lines)
+→ Bash: expmon note -j 205246 "intent: arm T step 2 relaunched at 4 CPUs (--num_proc 4), same recipe otherwise. Builds data/textslots_ft_imgtext_20k = each page's image THEN its transcription, 8 documents a row, plus dml.txt. Exit 4 on a page witho…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon gripe --open --search "idle CPUs" 2>&1 | head -20; echo "==="; expmon gripe --open --search "cpu pending" 2>&1 | head -20
+  ↳ == 6 open report(s) matching 'idle cpus', every machine, newest first == (+17 lines)
+→ Bash: expmon gripe --same 0fb784d9 "pisco/textslots 2026-12-25: the same thing with the CPU count coming from the LAUNCHER's #SBATCH line, not the launch flags, so --dry-run's 'would submit' line shows nothing to check. scripts/textslots/cpu.sbat…
+  ↳ logged as a +1 of 0fb784d9 (entry 00399c28) -> /home/hdejean/.claude/feedback/ncp.log
+Now the known-issues row and the state rewrite.
+→ Bash: cat >> campaign_textslots/known_issues.md <<'EOF' ⏎ | a chained CPU cell goes PENDING (Resources) the moment its dependency clears, with `scontrol show job` giving a StartTime hours away (textslots 205161, 2026-12-25: eligible 05:21, StartT…
+  ↳ | a chained CPU cell goes PENDING (Resources) the moment its dependency clears, with `scontrol show job` giving a StartT (+1 lines)
+→ Bash: cat > campaign_textslots/STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 8 — 2026-12-25 05:30. **The data stage of arm T is through its expensive half: the 19,380 finetune ⏎ …
+  ↳ 153 campaign_textslots/STATE.md
+→ Bash: expmon display --exp textslots 2>&1 | tail -3; echo "=== grid ==="; expmon grid textslots 2>&1 | awk '{print substr($0,1,70)}' | tail -16
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (14 rows: 0 results + 14 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the (+16 lines)
+→ Bash: expmon verdict 205161 closed "cancelled before it ran, 0 GPU-h, no result: the same build recipe with the launcher's hardcoded 8 CPUs could not land on gpu-be (no allowed node outside homer-[005-009] had more than 4 idle CPUs; scontrol gave…
+  ↳ verdict recorded: 205161 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note --exp textslots --did "arm T data stage: step 1 (page transcription) DONE and healthy; step 2 relaunched at 4 CPUs and RUNNING; the seed-42 20-step smoke chained behind it" --saw "19,380 DISTINCT finetune pages (not 80,000 — the…
+  ↳ expmon note: 114 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+3 lines)
+→ Bash: printf 'wake-when job:205246,205247 max 8h\nfull\n' > campaign_textslots/NEXT && cat campaign_textslots/NEXT
+  ↳ wake-when job:205246,205247 max 8h (+1 lines)
+→ Bash: tail -5 expQ/textslots/cpu_205246.out 2>&1 | cut -c1-200; squeue -j 205246,205247 -o "%i %T %R" 2>&1
+  ↳ 5a8bb256  pisco/mm_collator.py (+10 lines)
+→ Bash: tr '\r' '\n' < expQ/textslots/cpu_205246.out | grep -a "page keys" | tail -2
+  ↳ page keys (num_proc=4):  99%|█████████▉| 19783/20000 [03:46<00:01, 128.05 examples/s] (+1 lines)
+Everything is recorded and the queue is moving. Final check that nothing else in this campaign is red:
+→ Bash: expmon check 2>&1 | grep -E "20516|20524|✗" | head -10
+  ↳ 205247     PENDING    OK (+2 lines)
+**Done / Running / Next — campaign textslots (text slots for compressed RAG), wake 8**
+
+**Done this wake**
+- The ✗ the tick woke me on was benign: job 205160 (transcribing the finetune pages) is COMPLETED exit 0; the traceback in its log is the known vLLM 0.19.1 shutdown artefact already in `known_issues.md`. Verdict `best`.
+- **Arm T step 1 is finished and healthy**: 19,380 distinct pages transcribed, 0 empty, 2,600 (13.4%) stopped at the 1,024-token cap, 0.189 s/page, **1.30 GPU-h of the 12 budgeted**. It cost a fifth of the projection because the 20,000 training rows *share* pages (4.1 row slots per page), so 19,380 pages had to be written, not 80,000.
+- **Fixed a 7-hour stall before it happened.** The row-build job launched last wake (205161) had cleared its dependency but SLURM had put its start at 12:28 — its launcher asks 8 CPUs and no permitted `gpu-be` node had more than 4 idle. Killed it, relaunched the identical recipe with 4 CPUs (and the script's own `--num_proc 4`): running on homer-014 within seconds. Two new rows in `known_issues.md`, one +1 on the matching expmon gripe.
+- Kept the verifier's downgrade: gate 1(ii) (words vs. the same slot budget spent on finer image slots, +0.5 / +0.2 pt) clears its ≥0 bar but its **sign is not established** — the two sides are different jobs and sets, and the project's own batching diagnosis allows a systematic of the same size. STATE.md now says that in plain words.
+
+**Running now**
+- 205246 — builds the training set `data/textslots_ft_imgtext_20k` (each page = its image then its transcription) plus the decoder window `dml.txt`; it exits 4 if any page lacks a transcription, which is also the independent coverage check on step 1. 0 GPU-h.
+- 205247 — the seed-42 20-step smoke, chained behind it: config check plus the seconds-per-step measurement the two full finetunes need for their wall-time.
+
+**Spend:** 5.27 of 115 GPU-h, 14 of 32 cells, 2 of 2 submissions used.
+
+**Your action: nothing.** Next wake fires when both jobs leave the queue (max 8 h) and launches the two finetunes if the smoke is clean.
+→ StructuredOutput: {"summary": "Arm T's data stage advanced: the 19,380 finetune pages are transcribed and healthy (job 205160, 1.30 GPU-h of 12 budgeted — a fifth of the projection, because the 20,000 training rows share pages). The ✗ that caused the wake wa…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1026 turns=54 is_error=False denials=0
+== declared: {"summary": "Arm T's data stage advanced: the 19,380 finetune pages are transcribed and healthy (job 205160, 1.30 GPU-h of 12 budgete…", "next": "wake-when", "wake_when": "job:205246,205247 max 8h", "launched": ["205246 — arm T step 2, the row build (data/textslots_ft_imgtext_20k + dml.txt), 4 CPUs, 0 GPU-h, RUNNING homer-014", "205247 — arm T seed 42, 20-step smoke, chained --dependency afterok:205246, --time 2:00:00 on -p gpu,gpu-be --requeue"], "verdicts": [{"jobid": "205160", "verdict": "best", "note": "arm T step 1, finetune-page transcription: COMPLETED 0:0 in 1:18:06 on homer-006 = 1.30 GPU-h of 12 budgeted. 19,380 lin…"}, {"jobid": "205161", "verdict": "closed", "note": "cancelled before it ran, 0 GPU-h: the launcher's hardcoded 8 CPUs could not land on gpu-be (max 4 idle CPUs outside home…"}], "gripes": ["+1 of 0fb784d9 (gap): expmon launch --dry-run accepts a CPU request that cannot land because the count comes from the la…"]}
+== final:
+{"summary":"Arm T's data stage advanced: the 19,380 finetune pages are transcribed and healthy (job 205160, 1.30 GPU-h of 12 budgeted — a fifth of the projection, because the 20,000 training rows share pages). The ✗ that caused the wake was the known benign vLLM shutdown traceback after a clean exit 0. The row-build job launched last wake (205161) had cleared its dependency but SLURM scheduled it 7 hours out: its launcher hardcodes 8 CPUs and no permitted gpu-be node had more than 4 idle. Killed it and relaunched the identical recipe at 4 CPUs (--num_proc 4) — running on homer-014 within seconds (205246) — and chained the seed-42 20-step finetune smoke behind it (205247) so the config check and the seconds-per-step measurement land without another wake. Gate 1 stays passed at both seeds, with the verifier's downgrade kept: gate 1(ii) clears its bar but its sign is not established (cross-job, cross-set, batching systematic of the same size). STATE.md rewritten, two known-issue rows added, one gripe +1. Spend 5.27 of 115 GPU-h, 14 of 32 cells, 2 of 2 submissions.","next":"wake-when","wake_when":"job:205246,205247 max 8h","launched":["205246 — arm T step 2, the row build (data/textslots_ft_imgtext_20k + dml.txt), 4 CPUs, 0 GPU-h, RUNNING homer-014","205247 — arm T seed 42, 20-step smoke, chained --dependency afterok:205246, --time 2:00:00 on -p gpu,gpu-be --requeue"],"verdicts":[{"jobid":"205160","verdict":"best","note":"arm T step 1, finetune-page transcription: COMPLETED 0:0 in 1:18:06 on homer-006 = 1.30 GPU-h of 12 budgeted. 19,380 lines / 19,380 distinct page keys / 0 empty (bar 2%), 2,600 = 13.4% at the 1,024-token cap, 0.189 s/page generation, 512.5 generated tokens and 298.2 words per page. Same program, prompt, pixel budget and token cap as the evaluation side. Log traceback = known benign vLLM 0.19.1 shutdown artefact."},{"jobid":"205161","verdict":"closed","note":"cancelled before it ran, 0 GPU-h: the launcher's hardcoded 8 CPUs could not land on gpu-be (max 4 idle CPUs outside homer-[005-009]; StartTime 12:28, 7 h after the dependency cleared). Replaced by 205246 at --cpus-per-task 4. Relaunch 1 of the 2 allowed for this cell."}],"gripes":["+1 of 0fb784d9 (gap): expmon launch --dry-run accepts a CPU request that cannot land because the count comes from the launcher's own #SBATCH line, not the launch flags, so the 'would submit' line shows nothing to check. Suggestion: print the EFFECTIVE -c / --mem after the script's #SBATCH lines and warn when -c exceeds the largest idle CPU count on an eligible node."]}
+== rc=0 secs=677
+== verify: 7/10
+== codereview: none
