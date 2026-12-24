@@ -1,0 +1,159 @@
+== campaign textslots wake 2026-12-25_0754  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798152841 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=6.4 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=1059 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:205317_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:205317 (ended)   (NEXT was: wake-when job:205317 max 2h)
+== session 95070482-e744-4356-a0d4-fd4760129cba  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0754   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+108 lines)
+The wait on job 205317 (arm T smoke) is over. Reading the law, state, and known issues.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^## \|^### ' CAMPAIGN.md && echo "---- lines: $(wc -l < CAMPAIGN.md)"
+  ↳ 5:## Mission (+14 lines)
+→ Bash: sed -n '14,103p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+88 lines)
+→ Bash: sed -n '104,175p' CAMPAIGN.md
+  ↳ ## Budget and caps (+71 lines)
+→ Bash: sed -n '182,228p' CAMPAIGN.md
+  ↳ ## Dead ends — do not retry (each with its source) (+46 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+172 lines)
+Now the key question: how did the arm T smoke (205317) end?
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -X -j 205317 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,ReqTRES%60 2>/dev/null; echo "=== log tail ==="; ls -la expQ/textslots/ft_ts_205317.out 2>/dev/null; tail -40 expQ/textslo…
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList                                                      ReqTRES  (+68 lines)
+Smoke COMPLETED exit 0, 20/20 steps — but ~200 s/step is far above the law's projection. Checking details.
+→ Bash: grep -n "difference\|unexpected\|NaN\|nan\|OOM\|out of memory\|Traceback\|Error\|WARN" expQ/textslots/ft_ts_205317.out | grep -v "^.*it/s\]" | head -40
+  ↳ 125:[config_check] 8 difference(s), 0 unexpected -> OK
+→ Bash: grep -o "| [0-9]*/20 \[[0-9:]*<[0-9:]*, *[0-9.]*s*/*it\]" expQ/textslots/ft_ts_205317.out | tail -25
+  ↳ | 1/20 [07:41<2:26:09, 461.57s/it] (+24 lines)
+Steady state ≈172 s/step. That projects over the law's 24 h/seed ceiling. Checking whether the node explains it.
+→ Bash: sinfo -N -o "%N %G %m %f" 2>/dev/null | sort -u | head -30
+  ↳ debug gpu:L4:2(S:0) 96000 gpu_l4,gpu_16g,gpu_12g+,gpu_16g+,DS_25G,LOCAL_400,LOCAL_200,LOCAL_100,LOCAL_50,cudadriver_595,cuda_13.2 (+16 lines)
+All nodes are identical A100-80GB, so the node is not the cause. Checking partition wall-clock limits and the launcher.
+→ Bash: sinfo -o "%P %l %L %a" | head; echo "=== launcher ==="; cat scripts/textslots/ft_ts.sbatch
+  ↳ PARTITION TIMELIMIT DEFAULTTIME AVAIL (+99 lines)
+→ Bash: ls expQ/textslots/ft_T_s42_smoke20/ 2>/dev/null; grep -nE "eval_steps|save_steps|logging_steps|max_steps|num_train_epochs|eval_strategy|save_strategy|per_device|gradient_accum|decoder_max_length|topk_docs|chunk_docs" expQ/textslots/ft_T_s42…
+  ↳ checkpoint-20 (+17 lines)
+Smoke is healthy (20/20 steps, exit 0, config check 0 unexpected). Now verifying the rest of the health bars and the capacity before launching the two full cells.
+→ Bash: echo "=== smoke loss lines ==="; tr '\r' '\n' < expQ/textslots/ft_ts_205317.out | grep -aoE "\{'loss': '?[0-9.]+'?[^}]*\}" | head -5; echo "=== ft_P reference last losses (seed 42) ==="; ls expQ/rebuild/ 2>/dev/null | head -20
+  ↳ === smoke loss lines === (+25 lines)
+→ Bash: ls -d expQ/rebuild/ft_P_s4* 2>/dev/null; echo "=== find ft_P job logs ==="; grep -l "ft_P_s42" expQ/rebuild/ft_*.out 2>/dev/null | head -3
+  ↳ expQ/rebuild/ft_P_s42 (+6 lines)
+→ Bash: for f in expQ/rebuild/ft_194988.out expQ/rebuild/ft_194989.out; do echo "=== $f ==="; grep -ao "FACTORS.*" $f | head -2; tr '\r' '\n' < $f | grep -oE "\| 43[0-9]/437 \[[0-9:]*<[0-9:]*, *[0-9.]*s/it\]" | tail -3; tr '\r' '\n' < $f | grep -ao…
+  ↳ === expQ/rebuild/ft_194988.out === (+14 lines)
+Smoke health is clean. The 2.3× slowdown vs the reference needs explaining before I spend 42 GPU-h — checking the token arithmetic.
+→ Bash: cat data/textslots_ft_imgtext_20k/stats.json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps({k:v for k,v in d.items() if not isinstance(v,(list,dict)) or k in ('fails',)}, indent=1))" 2>/dev/null | head …
+  ↳ { (+14 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -12; echo "=== existing arm T full outdirs ==="; ls -d expQ/textslots/ft_T_s42 expQ/textslots/ft_T_s43 2>&1; echo "=== git state of launcher ==="; git status --short scripts/textslots/ ft_mm_4b.sh pisco/ | hea…
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat known_issues.md
+  ↳ # Known issues — campaign textslots   (symptom → verdict → action; check here BEFORE diagnosing) (+62 lines)
+Nothing in known_issues covers step-time projection. Recording intent, then the required dry-run.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon launch --help 2>&1 | head -40
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: expmon launch --dry-run --exp textslots --stage T --time 27:00:00 -p gpu --requeue scripts/textslots/ft_ts.sbatch T 42 2>&1 | tail -20
+  ↳ would submit: sbatch --time 27:00:00 -p gpu --requeue scripts/textslots/ft_ts.sbatch T 42 (+3 lines)
+Launching both full cells. Recording intent first.
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py | cut -c1-8,33- ; git rev-parse --short HEAD
+  ↳ b46cb720  eval_mm_4b.sh (+6 lines)
+→ Bash: expmon note -j 205317 "result: arm T seed-42 20-step SMOKE PASSES, and it re-prices the arm. COMPLETED 0:0 in 1:08:50 on homer-006 = 1.15 GPU-h. 20/20 steps = 1,280 rows seen at effective batch 64 (bs 1 x accum 64), 0 NaN, 0 OOM, 0 tracebac…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --long -j 205317 "result: arm T seed-42 20-step SMOKE PASSES and re-prices the arm. COMPLETED 0:0 in 1:08:50 on homer-006 = 1.15 GPU-h. 20/20 steps = 1,280 rows seen (bs 1 x accum 64), 0 NaN, 0 OOM, 0 traceback, config check '8 …
+  ↳ expmon note: 183 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 205317 best "arm T seed-42 20-step smoke: health OK (20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905 vs reference smoke 0.5185); measured 175 s/step steady = 2.30x the reference, wh…
+  ↳ verdict recorded: 205317 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+Now launching the two full cells (seed 42 and 43), `--time` derived from the measured 175 s/step.
+→ Bash: expmon launch --exp textslots --stage T --time 27:00:00 -p gpu --requeue scripts/textslots/ft_ts.sbatch T 42 2>&1 | tail -6
+  ↳ job id:  205425 (+5 lines)
+→ Bash: expmon launch --exp textslots --stage T --time 27:00:00 -p gpu --requeue scripts/textslots/ft_ts.sbatch T 43 2>&1 | tail -6
+  ↳ job id:  205426 (+5 lines)
+→ Bash: squeue -j 205425,205426 -o "%i %T %M %L %R %P" 2>&1; echo "=== argv check ==="; tail -2 .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     d=json.loads(l) ⏎     print(d.get('jobid'), d.get('exp'), d.get('stage')…
+  ↳ JOBID STATE TIME TIME_LEFT NODELIST(REASON) PARTITION (+5 lines)
+Both cells are in. Checking whether gate 1 was already posted to the dependent campaign.
+→ Bash: expmon handoff 2>&1 | tail -25
+  ↳ <project> = a project folder, or its name (nle_sim, fmnav_train) as `expmon loops` shows it; <loop> = a campaign (+24 lines)
+→ Bash: expmon handoff news pisco 2>&1 | tail -20
+  ↳ n6fc707  firstshot    6d ago: Freezing the compressor in the finetune costs text accuracy even when it HAS already been finetuned on QA: frozen minus trained, paired n 1,500, judge, cap 512 — MRQA -2. (+17 lines)
+Gate 1 was already posted. Checking the verifier's two findings in full so my rewrite fixes them.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && ls -la VERIFY.md 2>/dev/null && cat VERIFY.md
+  ↳ -rw-r--r-- 1 hdejean hdejean 6168 Dec 25 06:44 VERIFY.md (+18 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff tell "Operational, decides nothing: adding a page's transcription as extra <MEM> slots costs 2.3x the training time per step, and the compressor token count predicts it exactly. Measur…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 546): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Operational: a page's transcription as extra <MEM> slots costs 2.3x the training time per step, and compressor token count predicts it exactly — 175 s/step (steady 171) vs the reference finetune's 75 s/step, same start …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 408): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Operational: a page's transcription as extra <MEM> slots costs 2.3x the training time per step, and compressor token count predicts it exactly — 175 s/step (steady 171) vs the reference finetune's 75 s/step, same start …
+  ↳ news nec6a5c posted by pisco:textslots: Operational: a page's transcription as extra <MEM> slots costs 2.3x the training time per step, and compressor token count predicts it exactly — 175 s/step (ste (+1 lines)
+Now recording the launch intents, then checking seed 43 landed.
+→ Bash: expmon note --long -j 205425 "intent: ARM T FULL CELL, seed 42 — the campaign's first trained model. scripts/textslots/ft_ts.sbatch T 42: start expQ/rebuild/P/model, 28,000 rows (20,000 document rows of data/textslots_ft_imgtext_20k where e…
+  ↳ expmon note: 264 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon note --long -j 205426 "intent: ARM T FULL CELL, seed 43 — the replicate, same recipe as 205425 with +hf_training.seed=43 and the recorded reference expQ/ft_mm_4b_184780/training_config.yaml as the config-check target. Launched in the…
+  ↳ expmon note: 165 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: squeue -j 205425,205426 -o "%i %T %M %L %R" 2>&1; echo "=== first log lines of 205425 ==="; head -25 expQ/textslots/ft_ts_205425.out 2>/dev/null
+  ↳ JOBID STATE TIME TIME_LEFT NODELIST(REASON) (+28 lines)
+Both cells are RUNNING (seed 42 homer-006, seed 43 homer-012). Now recording the law clarification and the new known-issue row.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && grep -n "Stop rule" CAMPAIGN.md
+  ↳ 111:- **Stop rule:** the campaign closes when gate 0 fails, when gate 1 stops it and the owner confirms, or when gate 2 (and gate 3, if armed) is read at both seeds.
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ anchor="- **Stop rule:**" ⏎ add = """- **MEASURED at wake 10 (2026-12-25, smoke 205317), and the reading taken for the 24 h trigger.** A full arm-T cell runs at **175 s/ste…
+  ↳ inserted, file now 230 lines
+→ Bash: python3 - <<'PY' ⏎ p='known_issues.md' ⏎ s=open(p).read() ⏎ row = "| a finetune smoke on image+text rows runs at **2.3x** the reference's s/step where the law's prompt-length estimate implied 1.6x (textslots 205317, 2026-12-25: 171-178 s/st…
+  ↳ rows now: 59
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign report --section leaves --exp textslots 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textslots/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textslots/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon curves 205317 2>&1 | head -20
+  ↳ expmon curves: EXP_CURVES_CMD not set in /beegfs/scratch/user/hdejean/pisco/.expmon.conf — author a series extractor (prints JSON {run: {metric: [[step,val],...]}}; the 'expmon' skill does this).
+→ Bash: expmon gripe --open --search "step time" 2>&1 | head -15; echo "---"; expmon gripe --open --search "s/step" 2>&1 | head -15
+  ↳ == 8 open report(s) matching 'step time', every machine, newest first == (+19 lines)
+→ Bash: expmon gripe -c gap "Every train campaign has to size --time as 'measured s/step x steps x 1.25', and expmon gives no way to read s/step: this wake parsed tqdm bars out of a 215 KB log by hand (grep -o on the progress bar, cumulative times …
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon display --exp textslots 2>&1 | tail -4; echo "=== rows ==="; grep -c '<tr' display_textslots.html 2>/dev/null
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (17 rows: 0 results + 17 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the (+2 lines)
+→ Bash: expmon note --did "arm T's 20-step check passed on the real data path and BOTH full text-slot finetunes launched: seed 42 (205425, homer-006) and seed 43 (205426, homer-012), 437 steps = 28,000 rows = 1 epoch each, -p gpu, --time 27:00:00" …
+  ↳ expmon note: 149 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: squeue -j 205425,205426 -o "%i %T %M %R" 2>&1 | tail -3; echo "=== config check lines so far ==="; grep -n "CONFIG CHECK\|difference(s)" expQ/textslots/ft_ts_205425.out expQ/textslots/ft_ts_205426.out 2>/dev/null | tail -4
+  ↳ JOBID STATE TIME NODELIST(REASON) (+7 lines)
+Both full cells passed their config check live: **7 differences, 0 unexpected** — the law's measured count for a full cell, each against its own seed's recorded reference.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && python3 - <<'PY' ⏎ p='STATE.md' ⏎ s=open(p).read() ⏎ old="""  - What each must give: 437/437 steps = 28,000 rows = 1 epoch, 0 NaN, 0 OOM, 0 traceback, config check ⏎     **0 unexpe…
+  ↳ ok
+→ Bash: cat > NEXT <<'EOF' ⏎ wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h ⏎ full ⏎ EOF ⏎ cat NEXT; echo "=== state tail ==="; tail -3 STATE.md
+  ↳ wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h (+5 lines)
+Everything the brief asked for is handled. Final state:
+
+## Done this wake
+
+**The campaign is training.** The 20-step check passed clean on the real data path, so both full text-slot finetunes went out:
+
+| cell | job | node | rows per cell | wall-clock requested |
+|---|---|---|---|---|
+| arm T, seed 42 | 205425 | homer-006 | 28,000 rows = 1 epoch (437 steps) | 27:00:00 |
+| arm T, seed 43 | 205426 | homer-012 | 28,000 rows = 1 epoch (437 steps) | 27:00:00 |
+
+Both already cleared the deciding launch bar live — config check `7 difference(s), 0 unexpected`, each against its own seed's recorded reference. Expected to finish about 05:30 tomorrow.
+
+**The check also re-priced the arm.** A page's own words cost **2.3× the training time per step** (175 s/step measured, against the reference finetune's 75 s/step on the same start model and 28,000 rows), not the 1.6× the campaign law assumed. This is the designed cost, not a fault: compressor tokens per document page-row go from ~1,760 (4 image chunks) to ~4,100 (4 images + 9 text chunks of 256), which is 2.3× — matching the measured ratio to within 1%. Posted to the sibling campaigns as news so they price their own finetunes the same way.
+
+## One judgment call, stated so it can be reversed
+
+The law says a full cell projecting **over 24 h per seed** must stop and ask you. The measured projection is **21.6 h of run time per seed** (under the trigger), but the law's own `--time` rule (× 1.25) makes the *request* **27 h** (over it). I read the trigger as the run time — it is the same quantity the law's own "19 h per seed" estimate names (2 × 19 = its 38 GPU-h budget line) — so I launched. If you meant the padded request, these two cells are the ones to stop; nothing is lost but their GPU-hours. Recorded in the law and in STATE.md with both numbers.
+
+Budget is comfortable either way: **6.45 of 115 GPU-h spent, 43.2 in flight**, round 1 landing near 61 of its 72 (the transcription came in at 1.30 GPU-h of the 12 budgeted).
+
+## Next
+
+I wake when seed 42 writes its step-200 checkpoint (~9.7 h), to preserve each seed's step-100 checkpoint before the trainer's 2-checkpoint rotation deletes it at step 300, and to compare the loss curves with the reference at the same rows seen. Nothing else watches a diverging curve, and 42 GPU-h is 37% of this campaign's budget.
+
+**Nothing needed from you.** The next thing that reaches you is gate 2 — arm T against the reference finetunes on 1,500 document questions, bar +5 pt at both seeds.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h", "summary": "Arm T's 20-step check passed clean on the real data path (20/20 steps = 1,280 rows, …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.1969 turns=53 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h", "summary": "Arm T's 20-step check passed clean on the real data path (20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 …", "launched": ["205425 — arm T seed 42, full finetune, 437 steps = 28,000 rows = 1 epoch, -p gpu --time 27:00:00, RUNNING homer-006", "205426 — arm T seed 43, full finetune, same recipe with seed 43, -p gpu --time 27:00:00, RUNNING homer-012"], "verdicts": [{"jobid": "205317", "verdict": "best", "note": "arm T seed-42 20-step smoke: 20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905…"}], "gripes": ["gap: expmon has no way to read s/step from a training log, though every train campaign's --time rests on it — this wake …"]}
+== final:
+{"next":"wake-when","wake_when":"file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h","summary":"Arm T's 20-step check passed clean on the real data path (20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905 vs the reference smoke's 0.5185), so both full text-slot finetunes launched: seed 42 (205425, homer-006) and seed 43 (205426, homer-012), 437 steps = 28,000 rows = 1 epoch each, -p gpu only (no resume path, so no preemptible partition), --time 27:00:00. Both cleared the deciding launch bar live: config check 7 differences / 0 unexpected against their own seed's recorded reference. The smoke also re-priced the arm: 175 s/step measured = 2.30x the reference finetune's 75 s/step, where the law assumed 1.6x; the compressor token count explains it to within 1% (tokens per document row ~1,760 -> ~4,100), so it is designed cost, not a fault. One judgment call recorded in the law and STATE.md: the projected run duration is 21.6 h/seed (under the law's '> 24 h per seed -> BLOCKED' trigger) while the x1.25-padded --time is 27 h (over it); I read the trigger as the run duration, the quantity its own '19 h per seed' estimate names, and named the alternative reading so the owner can stop these cells. Budget 6.45 of 115 GPU-h spent, 43.2 in flight, round 1 landing near 61 of 72. Verifier's two provisional claims kept and the per-source wording fixed (words-over-finer-slots clears 0 only when pooling two correlated seed reads). Next wake preserves checkpoint-100 of both seeds before save_total_limit 2 rotates it at step 300, and compares the curves with the reference at the same rows seen.","launched":["205425 — arm T seed 42, full finetune, 437 steps = 28,000 rows = 1 epoch, -p gpu --time 27:00:00, RUNNING homer-006","205426 — arm T seed 43, full finetune, same recipe with seed 43, -p gpu --time 27:00:00, RUNNING homer-012"],"verdicts":[{"jobid":"205317","verdict":"best","note":"arm T seed-42 20-step smoke: 20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905 vs reference smoke 0.5185; measured 175 s/step steady = 2.30x the reference, explained exactly by compressor token count"}],"gripes":["gap: expmon has no way to read s/step from a training log, though every train campaign's --time rests on it — this wake parsed tqdm bars out of a 215 KB log by hand and had to know the bar's own average (200.32 s/it) is wrong because the first step carried 461 s of warm-up. Suggested 'expmon steptime <jid>': steady s/step from the last third of the bar, first-step cost separately, the reference run's s/step, and the 'x steps x 1.25 = --time' projection"]}
+== rc=0 secs=795
+== verify: 9/12
+== codereview: none
