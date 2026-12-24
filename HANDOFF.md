@@ -36,9 +36,10 @@ The other pisco chat (owner, 2026-12-24: "build the 5000 question set, text slot
    100,000-row text finetune at lr 1e-4: no pretraining / text pretraining / page pretraining; then 28,000 rows and
    lr 2e-5 from the page start; the whole set (453,023 rows, 90 GPU-h) only after the owner's go-ahead. Launchers
    `scripts/textonly/` (6996ecf, 696be97), tested under label `evalcheck` (config runs 204830 to 204837, overlap
-   204838, 10-step trainings 204840 / 204844, build check 204856). The question review left three suggestions the
-   owner has not taken up (`campaign_textonly/QUESTION_REVIEW.md`): a second random start for the no-pretraining
-   arm, the learning-rate pair also at 28,000 rows, a known difference re-read in 256-token chunks.
+   204838, 10-step trainings 204840 / 204844, build check 204856). The question review left three suggestions
+   (`campaign_textonly/QUESTION_REVIEW.md`). Taken up (owner, 2026-12-25): a known difference re-read in 256-token
+   chunks, now gate 0 (d) of the law. Not taken up: a second random start for the no-pretraining arm, the
+   learning-rate pair also at 28,000 rows.
 2. **Two facts found while testing, now rules of that law (owner, 2026-12-25: "guesses ok"):**
    - *The read condition decides a text-only model's score.* The July text-only model
      (`expQ/ft_100K_4b_5M_144096/model`, trained on passages of at most 256 tokens) scores MRQA .577 when a passage
