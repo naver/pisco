@@ -1,0 +1,142 @@
+== campaign textslots wake 2026-12-25_0624  reasons=problems,problems-standing,condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798147441 live=- running=0 pending=0 problems=1 problems_other=0 new=0 gpuh24=5.3 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=1104 sig=a690efc9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:205246,205247_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:205246,205247 (ended)   (NEXT was: wake-when job:205246,205247 max 8h)
+== session af0d76a6-7828-4d66-8e6e-3aa62c2e2ecf  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_0624   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+110 lines)
+→ Bash: cat campaign_textslots/CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: wc -l campaign_textslots/CAMPAIGN.md && grep -n '^#\{1,3\} ' campaign_textslots/CAMPAIGN.md
+  ↳ 228 campaign_textslots/CAMPAIGN.md (+15 lines)
+→ Bash: sed -n '14,113p' campaign_textslots/CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+99 lines)
+→ Bash: sed -n '113,228p' campaign_textslots/CAMPAIGN.md
+  ↳ ## Deliverable — how results reach the owner (+115 lines)
+→ Bash: cat campaign_textslots/STATE.md
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+152 lines)
+→ Bash: cat campaign_textslots/known_issues.md
+  ↳ # Known issues — campaign textslots   (symptom → verdict → action; check here BEFORE diagnosing) (+60 lines)
+→ Bash: sacct -j 205246,205247 -X -o JobID,JobName,State,ExitCode,Elapsed,NodeList,Start,End 2>/dev/null; echo ---; ls -la expQ/textslots/ | tail -20
+  ↳ JobID           JobName      State ExitCode    Elapsed        NodeList               Start                 End  (+24 lines)
+→ Bash: tail -60 expQ/textslots/ft_ts_205247.out
+  ↳ (lora_dropout): ModuleDict( (+59 lines)
+→ Bash: for d in data/textslots_ft_imgtext_20k data/mm_ft_natural_8k_teacher data/mm_ft_docpages_20k_1m_teacher; do echo "=== $d"; ls $d 2>/dev/null | head; python3 -c " ⏎ import json,sys ⏎ p='$d/dataset_info.json' ⏎ import os ⏎ if not os.path.exis…
+  ↳ === data/textslots_ft_imgtext_20k (+68 lines)
+→ Bash: for d in data/textslots_ft_imgtext_20k data/mm_ft_natural_8k_teacher data/mm_ft_docpages_20k_1m_teacher; do echo "=== $d/train"; python3 -c " ⏎ import json ⏎ j=json.load(open('$d/train/dataset_info.json')) ⏎ f=j.get('features',{}) ⏎ print('…
+  ↳ === data/textslots_ft_imgtext_20k/train (+36 lines)
+→ Bash: wc -l scripts/textslots/build_ft_imgtext.py && grep -n "Image\|cast\|save_to_disk\|features\|Sequence\|decode" scripts/textslots/build_ft_imgtext.py
+  ↳ 140 scripts/textslots/build_ft_imgtext.py (+12 lines)
+→ Bash: sed -n '60,125p' scripts/textslots/build_ft_imgtext.py
+  ↳ return {"dec_len": int(out["decoder_attention_mask"][0].sum()), "n_mem": int((ids == _C["mem"]).sum()), (+65 lines)
+→ Bash: sed -n '1,60p' scripts/textslots/build_ft_imgtext.py
+  ↳ """Campaign textslots: the question finetune's document rows with, per page, its image THEN its transcription. (+59 lines)
+→ Bash: grep -n "bytes\|BytesIO\|PIL\|Image.open\|convert(" pisco/mm_utils.py pisco/mm_collator.py | head -40
+  ↳ pisco/mm_utils.py:59:    Qwen2-VL family image processor, PIL/numpy backend (no torchvision dependency, works (+11 lines)
+→ ToolSearch: {"query": "select:WebSearch", "max_results": 1}
+→ WebSearch: {"query": "\"The features can't be aligned because the key\" doc_images \"Image(mode=None, decode=True)\" concatenate_datasets", "mode": "standard"}
+  ↳ Web search results for query: ""The features can't be aligned because the key" doc_images "Image(mode=None, decode=True)" concatenate_datasets" (+13 lines)
+→ Bash: ls -la data/textslots_ft_imgtext_20k/ && echo "--- train:" && ls data/textslots_ft_imgtext_20k/train | head && echo "--- state.json:" && head -c 600 data/textslots_ft_imgtext_20k/train/state.json && echo && echo "--- shards:" && ls data/tex…
+  ↳ total 4 (+57 lines)
+→ Bash: sed -n '170,205p' pisco/train.py
+  ↳ print(f"Applying model_config_overrides: {_ov}") (+35 lines)
+→ Bash: grep -rln "cast_column" scripts/ | head -20; echo "--- cpu.sbatch:"; cat scripts/textslots/cpu.sbatch
+  ↳ scripts/build_mm_eval_mcq.py (+38 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     r=json.loads(line) ⏎     if str(r.get('jobid')) in ('205247','205246','205160'): ⏎         print(r.get('jobid'), '|', r.get('stage'), '|', json.dumps(r.get('argv')),…
+  ↳ 205160 | txft | ["data/mm_ft_docpages_20k_1m_teacher", "0", "20000", "expQ/textslots/tx_ft/part_0.jsonl", "--topk", "4"] | {"partition": "gpu,gpu-be", "constraint": "gpu_a100", "time": "8:20:00"} | No (+2 lines)
+→ Bash: cat scripts/textslots/ft_ts.sbatch
+  ↳ #!/bin/bash (+88 lines)
+→ Bash: find expQ/textslots/ft_T_s42_smoke20 -maxdepth 2 | head -20 && echo "--- config check section of the failed smoke:" && grep -n "CONFIG CHECK" -A12 expQ/textslots/ft_ts_205247.out | head -30
+  ↳ expQ/textslots/ft_T_s42_smoke20 (+21 lines)
+→ Bash: sed -n '120,128p' expQ/textslots/ft_ts_205247.out; echo "=== head:"; sed -n '1,20p' expQ/textslots/ft_ts_205247.out
+  ↳ ALLOWED    model_name_or_path: '/beegfs/scratch/user/hdejean/pisco/expQ/archq3/pt_mm_5M_spread/model' -> '/beegfs/scratch/user/hdejean/pisco/expQ/rebuild/P/model' (+29 lines)
+→ Bash: ls -la scripts/textslots/ && git log --oneline -3 -- scripts/textslots/build_ft_imgtext.py
+  ↳ total 41 (+12 lines)
+→ Bash: mkdir -p expQ/textslots/buildfix && cp data/textslots_ft_imgtext_20k/train/dataset_info.json expQ/textslots/buildfix/dataset_info.json.as_built && python3 - <<'PY' ⏎ import json ⏎ A='data/textslots_ft_imgtext_20k/train/dataset_info.json' ⏎ …
+  ↳ keys equal: True ['docs', 'doc_images', 'query', 'answers', 'gold_positions', 'source', 'query_id', 'gold_label', 'mistral_label'] (+1 lines)
+→ Bash: python3 - <<'PY' ⏎ import json ⏎ A='data/textslots_ft_imgtext_20k/train/dataset_info.json' ⏎ B='data/mm_ft_natural_8k_teacher/train/dataset_info.json' ⏎ a=json.load(open(A)); b=json.load(open(B)) ⏎ spec=a['features']['doc_images']['feature'…
+  ↳ all 9 feature specs now identical to data/mm_ft_natural_8k_teacher: True (+2 lines)
+→ Bash: grep -m1 "^Version:" /beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155692/envs/default/lib/python3.13/site-packages/datasets-*.dist-info/METADATA 2>/dev/null; ls -d /beegfs/scratch/user/username/pixi/envs/pisco-4621050251879155…
+  ↳ Version: 4.8.4 (+6 lines)
+→ Bash: grep -n "205247" EXPERIMENTS.md | head -5
+  ↳ 2790:- 2026-12-25 05:32 [job 205247] intent: arm T seed 42, the 20-step smoke, CHAINED --dependency afterok:205246 so the data stage and the first training check advance in one wake. ft_ts.sbatch T 42 (+1 lines)
+Now the verdicts for the two finished cells, then the relaunch.
+→ Bash: expmon probe 205246 rows=20000 pages=80000 empty_text=0 rows_skipped=0 dml=1152 mems_per_row_mean=691.9 chunks_per_row_mean=13.15 dec_p99=1061 2>&1 | tail -3
+  ↳ probe recorded: 205246 (rows=20000 pages=80000 empty_text=0 rows_skipped=0 dml=1152 mems_per_row_mean=691.9 chunks_per_row_mean=13.15 dec_p99=1061)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/pro
+→ Bash: expmon verdict 205246 best "ARM T STEP 2 DONE AND HEALTHY — the image+text finetune set exists. cpu.sbatch build_ft_imgtext.py --tx expQ/textslots/tx_ft/part_*.jsonl --out data/textslots_ft_imgtext_20k --num_proc 4, COMPLETED 0:0 in 23:05 o…
+  ↳ verdict recorded: 205246 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 205247 closed "SMOKE FAILED ON A DATASET FEATURE FLAG, NOT ON THE SCIENCE — diagnosed and fixed, relaunched. FAILED 1:0 after 1:43 on homer-006. Everything up to data loading was healthy: start model loaded, config check '8 d…
+  ↳ verdict recorded: 205247 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon launch --exp textslots --stage T_smoke --time 2:00:00 -p gpu,gpu-be --requeue --dry-run scripts/textslots/ft_ts.sbatch T 42 20 2>&1 | tail -15
+  ↳ would submit: sbatch --time 2:00:00 -p gpu,gpu-be --requeue scripts/textslots/ft_ts.sbatch T 42 20 (+3 lines)
+→ Bash: expmon launch --exp textslots --stage T_smoke --time 2:00:00 -p gpu,gpu-be --requeue scripts/textslots/ft_ts.sbatch T 42 20 2>&1 | tail -6
+  ↳ job id:  205317 (+5 lines)
+→ Bash: expmon note -j 205317 "intent: ARM T seed 42, the 20-step smoke, RELAUNCH of 205247 (relaunch 1 of the 2 the law allows for this cell) — the same recipe, the same command, the same --time 2:00:00 and -p gpu,gpu-be --requeue as 205247; nothi…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long -j 205317 "intent: ARM T seed 42, the 20-step smoke, RELAUNCH of 205247 (relaunch 1 of the 2 the law allows for this cell) — the same recipe, the same command, the same --time 2:00:00 and -p gpu,gpu-be --requeue as 205247…
+  ↳ expmon note: 259 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon handoff add --to pisco "scripts/textslots/build_ft_imgtext.py writes doc_images with Image(decode=False), so the built set cannot be concatenated with the photo set — one line to fix before arm N's twin build" --detail "Campaign text…
+  ↳ hand-off 24e7ef filed: pisco:textslots -> pisco (its chats): scripts/textslots/build_ft_imgtext.py writes doc_images with Image(decode=False), so the built set cannot be concatenated with the photo se (+1 lines)
+→ Bash: squeue -j 205317 -o "%.10i %.9T %.20R %.10M" 2>/dev/null; expmon gripe --open --search "decode feature" 2>&1 | tail -5
+  ↳ JOBID     STATE     NODELIST(REASON)       TIME (+3 lines)
+→ Bash: expmon gripe --open --search "no n" 2>&1 | tail -12
+  ↳ 8632ed68 2026-12-20 nle/nle_sim (gap) brainscenes: idle ALERT 'no campaign job ran for 96.6h (cap 24h)' fired while the only GPU arm was blocked on an open hand-off (125b13, 5 da (+11 lines)
+→ Bash: expmon gripe --open --search "denominator warning" 2>&1 | head -8
+  ↳ == 5 open report(s) matching 'denominator warning', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe --same 1fce70d2 "textslots 2026-12-25: still fires. 'expmon verdict 205247 closed' on a 20-step SMOKE that crashed at data loading (datasets feature mismatch, 1:43, no step run, no metric to state) warned 'the note states no n …
+  ↳ logged as a +1 of 1fce70d2 (entry 79da94be) -> /home/hdejean/.claude/feedback/ncp.log
+Now the known-issues row and the law clarification:
+→ Bash: cat >> campaign_textslots/known_issues.md <<'EOF' ⏎ | a finetune (or its smoke) FAILS exit 1 in ~2 min at `pisco/train.py:198` `datasets.concatenate_datasets`, `ValueError: The features can't be aligned because the key doc_images ... has un…
+  ↳ rows: 59
+→ Bash: grep -n "config check 3 (or 4)" campaign_textslots/CAMPAIGN.md
+  ↳ 35:- **Health per arm** (a score that looks like a result can be a bug). Transcription cells: pages written = pages expected, empty ≤ 2%, share at the 1,024-token cap, median s/page. Build cells: rows
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='campaign_textslots/CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old="config check 3 (or 4) differences / 0 unexpected" ⏎ new=("config check **0 unexpected** (the deciding bar) with the measured count **7 differences**…
+  ↳ ok
+→ Bash: expmon handoff list 2>&1 | tail -20
+  ↳ build the <MEM> cache: compress once, store, train the decoder on stored vectors (+19 lines)
+→ Bash: grep -n "handoff tell\|told the siblings\|tell:" EXPERIMENTS.md | tail -5; echo "---"; expmon handoff list --help 2>&1 | head -20
+  ↳ --- (+20 lines)
+→ Bash: expmon handoff tell "Campaign textslots, gate 1 (no training, both seeds, n 1,500 paired per seed): giving the decoder each page's own words as EXTRA <MEM> slots beside the page image is worth +3.3 pt (seed 42) and +3.7 pt (seed 43) of judg…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 1075): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "textslots gate 1, no training, n 1,500 paired per seed: a page's own words as EXTRA <MEM> slots beside its image = +3.3 / +3.7 pt judge accuracy on documents (.650->.683, .645->.682, p .000). The same slot budget spent …
+  ↳ news n6185b3 posted by pisco:textslots: textslots gate 1, no training, n 1,500 paired per seed: a page's own words as EXTRA <MEM> slots beside its image = +3.3 / +3.7 pt judge accuracy on documents (. (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+→ Bash: cat > campaign_textslots/STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 9 — 2026-12-25 06:40. **Arm T's training set is BUILT and healthy (20,000 rows, job 205246): every ⏎ …
+  ↳ 173 campaign_textslots/STATE.md
+→ Bash: expmon note --did "arm T's training set verdicted healthy (205246), the chained smoke's crash diagnosed to a dataset feature flag and fixed in the campaign's own data, smoke relaunched (205317); builder fix handed to the pisco chat (24e7ef)…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --did "arm T's training set verdicted healthy (205246), the chained smoke's crash diagnosed to a dataset feature flag and fixed in the campaign's own data, smoke relaunched (205317); builder fix handed to the pisco chat (…
+  ↳ expmon note: 181 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon display --exp textslots 2>&1 | tail -3; squeue -j 205317 -o "%.10i %.9T %.20R %.10M" 2>/dev/null
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (15 rows: 0 results + 15 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the (+2 lines)
+→ Bash: printf 'wake-when job:205317 max 2h\nfull\n' > campaign_textslots/NEXT && cat campaign_textslots/NEXT
+  ↳ wake-when job:205317 max 2h (+1 lines)
+→ Bash: git check-ignore -v data/textslots_ft_imgtext_20k/train/dataset_info.json expQ/textslots/buildfix/dataset_info.json.as_built 2>&1 | head
+  ↳ .gitignore:18:data/	data/textslots_ft_imgtext_20k/train/dataset_info.json (+1 lines)
+Both edited paths are ignored by git, so the tick's commit is unaffected.
+
+## Done this wake
+
+**The training set for arm T exists and is healthy** (job 205246, CPU, 0 GPU-h, 23 min): 20,000 of 20,000 document rows, 80,000 page slots, **0 empty transcriptions**, every page carrying its image *then* its own words. Audited row by row through the finetune's own collator: longest decoder prompt **1,152 tokens** (bar 2,048), **691.9 `<MEM>` slots per row**. That fixes the last unknown setting the row format forces (`decoder_max_length` 1024→1152, with `topk_docs` 4→8 and `chunk_docs` on).
+
+**The chained training check failed in 1:43 — on a dataset flag, not on the science.** `pisco/train.py` joins the new 20,000 document rows with the 8,000 unchanged photo rows, and `datasets` 4.8.4 refused: the new set declared its page column `Image(decode=False)` (the builder casts to that to copy raw bytes), the photo set declares the default `decode=True`. The config check had already passed (8 differences, 0 unexpected). `decode` is a *reader* flag — storage is the same `{bytes, path}` either way and the collator's `to_rgb` accepts both — so one of nine column specs was aligned in the campaign's own dataset metadata (as-built copy kept), and the smoke was relaunched unchanged as **job 205317, running on homer-006**. No code was edited (patching is off for this campaign); the one-line builder fix went to the pisco chat as hand-off `24e7ef`, which matters for arm N's wrong-words twin, not for the set already built.
+
+Also: gate 1's headline posted to the sibling campaigns, two rows added to `known_issues.md`, the law's config-check health line clarified (bar stays "0 unexpected"; measured count is 7 for a full cell, 8 for a smoke), and a +1 on an existing expmon gripe (the "no n" warning fires on a crashed cell that produced no number).
+
+**Spend: 5.30 of 115 GPU-h, 15 of 32 cells, 1 of 2 submissions this wake.**
+
+## Next
+When the smoke lands (within 2 h), read 20/20 steps = 1,280 rows, then launch **both full finetunes** (437 steps = 28,000 rows = 1 epoch each) with `--time` re-projected from its measured seconds per step. Over 24 h per seed is a stop and goes to the owner.
+
+**Nothing needed from you.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:205317 max 2h", "summary": "Arm T's image+text training set is built and healthy (job 205246: 20,000/20,000 rows, 80,000 page slots, 0 empty transcriptions, decoder window 1,152, 691.9 MEM slots per r…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.4238 turns=57 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:205317 max 2h", "summary": "Arm T's image+text training set is built and healthy (job 205246: 20,000/20,000 rows, 80,000 page slots, 0 empty transcriptions, decoder window 1,152, 691.9 MEM slots per row) — the data stage of arm T is complete. The chained 20-step training smoke (205247) FAILED in 1:43 at pisco/train.py:198: datasets 4.8.4 refused to concatenate the new document set with the unchanged 8,000 photo rows because …", "launched": ["205317 — arm T seed 42, 20-step smoke (relaunch of 205247, same command, -p gpu,gpu-be --requeue --time 2:00:00)"], "verdicts": [{"jobid": "205246", "verdict": "best", "note": "arm T step 2, the row build: 20,000/20,000 rows, 80,000 page slots, 0 empty transcriptions, fails [], dml 1,152, 691.9 MEM slots per row, 13.15 chunks per row; CPU, 0 GPU-h"}, {"jobid": "205247", "verdict": "closed", "note": "20-step smoke crashed at pisco/train.py:198 on the doc_images decode feature flag (datasets 4.8.4 concatenate_datasets); 0 steps, config check already OK; fixed in the campaign's own dataset metadata and relaunched as 205317"}], "gripes": ["+1 of 1fce70d2 (defect): expmon verdict's 'states no n' warning fires on a verdict for a cell that produced no number at all (a smoke that crashed at data loading); suggestion: skip the linter when the job's final state is FAILED/CANCELLED/TIMEOUT"]}
+== final:
+{"next":"wake-when","wake_when":"job:205317 max 2h","summary":"Arm T's image+text training set is built and healthy (job 205246: 20,000/20,000 rows, 80,000 page slots, 0 empty transcriptions, decoder window 1,152, 691.9 MEM slots per row) — the data stage of arm T is complete. The chained 20-step training smoke (205247) FAILED in 1:43 at pisco/train.py:198: datasets 4.8.4 refused to concatenate the new document set with the unchanged 8,000 photo rows because the builder wrote doc_images as Image(decode=False) while the photo set uses the default decode=True; the config check had already passed (8 differences, 0 unexpected). decode is a reader flag only (same {bytes,path} storage, mm_utils.to_rgb accepts the undecoded dict), so the campaign's own dataset metadata was aligned (1 of 9 column specs, as-built copy kept at expQ/textslots/buildfix/) and the smoke relaunched unchanged as 205317, now RUNNING on homer-006. No code edited (CAMP_PATCH_LINES=0); the one-line builder fix went to the pisco chat as hand-off 24e7ef, needed for arm N's wrong-words twin, not for arm T. Gate 1's headline posted to the sibling campaigns (news n6185b3). Law clarified (config-check count 7/8, bar '0 unexpected' untouched), two known_issues rows added. Spend 5.30 of 115 GPU-h, 15 of 32 cells, 1 of 2 submissions. Next: read the smoke, then launch both full finetunes (437 steps = 28,000 rows = 1 epoch) with --time from its measured s/step.","launched":["205317 — arm T seed 42, 20-step smoke (relaunch of 205247, same command, -p gpu,gpu-be --requeue --time 2:00:00)"],"verdicts":[{"jobid":"205246","verdict":"best","note":"arm T step 2, the row build: 20,000/20,000 rows, 80,000 page slots, 0 empty transcriptions, fails [], dml 1,152, 691.9 MEM slots per row, 13.15 chunks per row; CPU, 0 GPU-h"},{"jobid":"205247","verdict":"closed","note":"20-step smoke crashed at pisco/train.py:198 on the doc_images decode feature flag (datasets 4.8.4 concatenate_datasets); 0 steps, config check already OK; fixed in the campaign's own dataset metadata and relaunched as 205317"}],"gripes":["+1 of 1fce70d2 (defect): expmon verdict's 'states no n' warning fires on a verdict for a cell that produced no number at all (a smoke that crashed at data loading); suggestion: skip the linter when the job's final state is FAILED/CANCELLED/TIMEOUT"]}
+== rc=0 secs=775
+== verify: 8/10
+== codereview: none
