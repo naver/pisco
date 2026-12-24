@@ -1,0 +1,147 @@
+== campaign textslots wake 2026-12-24_2324  reasons=gate,request,problems-standing,condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798122241 live=- running=0 pending=0 problems=1 problems_other=1 new=0 gpuh24=0.4 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=15 daemon=1 disk_gb=1301 sig=a690efc9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:204869_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: job:204869 (ended)   (NEXT was: wake-when job:204869 max 2h)
+== session 2a0e7ff3-3c91-469e-929e-6c0400a01e06  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-24_2324   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+147 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && echo "=== GATE ===" && cat GATE && echo "=== REQUEST (raw) ===" && cat REQUEST && echo "=== ls ===" && ls -la
+  ↳ === GATE === (+20 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) (+113 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "=== tail tx_204869.out ===" && tail -30 expQ/textslots/tx_204869.out 2>/dev/null; echo "=== EXIT CODE line ===" && grep -n "EXIT CODE" expQ/textslots/tx_204869.out 2>/dev/null; echo "=== part f…
+  ↳ === tail tx_204869.out === (+39 lines)
+→ Bash: echo "=== handoff list ===" && expmon handoff list 2>&1 | head -40; echo; echo "=== tx_shards.py ===" && ls -la scripts/textslots/ && echo "--- head ---" && head -40 scripts/textslots/tx_shards.py 2>/dev/null
+  ↳ === handoff list === (+85 lines)
+→ Bash: for j in 204877 204878 204879 204880 204881 204882; do echo "=== $j ==="; scontrol show job $j 2>/dev/null | grep -E "JobName|Command|WorkDir|StdOut|JobState" | head -6; done
+  ↳ === 204877 === (+35 lines)
+→ Bash: for j in 204879 204880 204881 204882; do echo "=== $j ==="; tail -25 expQ/textslots/cpu_$j.out 2>/dev/null; done
+  ↳ === 204879 === (+70 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && grep -n "^#\|^##\|^###" CAMPAIGN.md | head -80
+  ↳ 1:# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+14 lines)
+→ Bash: sed -n '1,135p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '31,100p' CAMPAIGN.md
+  ↳ ## Decision gates (+69 lines)
+→ Bash: sed -n '98,200p' CAMPAIGN.md
+  ↳ ## Pre-authorised actions (the agent may do these without asking) and their loop guards (+102 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "=== textslots/cpu.sbatch ===" && cat scripts/textslots/cpu.sbatch; echo; echo "=== build_text_sets_r3.py ===" && cat scripts/textslots/build_text_sets_r3.py
+  ↳ === textslots/cpu.sbatch === (+60 lines)
+→ Bash: sed -n '1,40p' scripts/slotcheck/build_text_sets.py; echo "=== args ==="; grep -n "add_argument\|def main\|save_to_disk\|out_dir\|eval_data" scripts/slotcheck/build_text_sets.py | head -40
+  ↳ """Campaign slotcheck, arm X (check 3): the three eval sets over the SAME 500 document questions (CPU). (+53 lines)
+→ Bash: sed -n '92,175p' scripts/slotcheck/build_text_sets.py
+  ↳ args = ap.parse_args() (+83 lines)
+→ Bash: grep -E "CAMP_MAX_SUBMIT|CAMP_MAX_CELLS|CAMP_PATCH_LINES|CAMP_UNTIL|CAMP_AUTO_ACCEPT|CAMP_DISK_FLOOR|CAMP_RETRY_MIN|CAMP_MAX_TRAIN|CAMP_GPU_TYPE|CAMP_PARTITIONS|CAMP_COMMIT_PATHS" campaign_textslots/campaign.conf; echo "=== sacct reads ==="…
+  ↳ CAMP_UNTIL='2027-03-24'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+21 lines)
+→ Bash: f=$(ls expQ/*/eval_rate_204845.out expQ/*/*204845*.out 2>/dev/null | head -1); echo "LOG=$f"; grep -nE "time_compress|RESULT|questions|rows|judge|elapsed|Judged|s/q|=== EXIT" "$f" 2>/dev/null | tail -25
+  ↳ LOG=expQ/lowrate/eval_rate_204845.out (+9 lines)
+→ Bash: sacct -j 192223,192239,201219 --format=JobID%14,JobName%22,State%12,Elapsed 2>/dev/null | grep -v "\.ba\|\.ex\|\.0"; echo "=== time_compress in slotcheck imgtext reads ==="; grep -rn "time_compress_mean_s" expQ/slotcheck/*192223*.out expQ/s…
+  ↳ JobID                JobName        State    Elapsed  (+32 lines)
+→ Bash: grep -n "GATE" $(command -v expmon | xargs dirname)/campaign.lib.sh 2>/dev/null | head -20; echo "---"; ls -la $(command -v expmon); grep -rn "GATE" /home/hdejean/.local/lib/expmon/campaign.lib.sh 2>/dev/null | head -20
+  ↳ --- (+1 lines)
+→ Bash: grep -rn '"GATE"\|/GATE\|GATE_FILE\|gate_file' /home/hdejean/.claude/expmon/*.sh 2>/dev/null | head -20
+  ↳ /home/hdejean/.claude/expmon/campaign.lib.sh:1277:  [ -f "$CAMP_DIR/GATE" ] && r+="gate," (+7 lines)
+→ Bash: ls -d eval_data/slotcheck_docqa_* 2>/dev/null; echo "=== tx_dir contents ==="; for r in 1 2 3; do echo "-- r$r:"; ls -la expQ/textslots/smoke/shards/tx_vl_r$r/ 2>/dev/null | tail -5; done
+  ↳ eval_data/slotcheck_docqa_img_500 (+27 lines)
+→ Bash: ls -d eval_data/*tsr3smoke* 2>/dev/null; head -12 expQ/textslots/cpu_204882.out; echo "=== r1/r2/r3 stats.json ==="; for r in 1 2 3; do cat expQ/textslots/smoke/shards/tx_vl_r$r/stats.json; echo; done
+  ↳ (eval):1: no matches found: eval_data/*tsr3smoke* (+76 lines)
+→ Bash: ls -la expQ/slotcheck/transcribe/ expQ/slotcheck/transcribe_r2/ 2>/dev/null | head -20; du -sh expQ/slotcheck/transcribe expQ/slotcheck/transcribe_r2 2>/dev/null
+  ↳ expQ/slotcheck/transcribe/: (+19 lines)
+→ Bash: grep -n "def \|overlap" scripts/textslots/tx_check.py | head -30
+  ↳ 8:           word overlap  = shared words (multiset) / words of the longer text, mean over pages (+11 lines)
+→ Bash: sed -n '38,44p' scripts/textslots/tx_check.py
+  ↳ def overlap(a, b): (+6 lines)
+→ Bash: grep -n "^def words\|def words" -A3 scripts/textslots/tx_check.py | head -8
+  ↳ (Bash completed with no output)
+→ Bash: grep -n "words" scripts/textslots/tx_check.py | head
+  ↳ 8:           word overlap  = shared words (multiset) / words of the longer text, mean over pages (+4 lines)
+→ Bash: python3 -I -c ' ⏎ import json,glob,re,collections,statistics,os ⏎ words = lambda s: re.findall(r"[a-z0-9]+",(s or "").lower()) ⏎ def ov(a,b): ⏎     ca,cb=collections.Counter(words(a)),collections.Counter(words(b)) ⏎     m=max(sum(ca.values(…
+  ↳ { (+28 lines)
+→ Bash: ls scripts/slotcheck/; echo "=== 192238 command ==="; sacct -j 192238 --format=JobID%14,JobName%30 2>/dev/null | head -4; scontrol show job 192238 2>/dev/null | grep Command
+  ↳ audit_ft_rows.py (+23 lines)
+→ Bash: cat scripts/slotcheck/build_text_sets.sbatch
+  ↳ #!/bin/bash (+29 lines)
+→ Bash: expmon launch --exp textslots --stage G0c --dry-run --time 0:30:00 --exclude='homer-[005-009]' scripts/textslots/cpu.sbatch ../slotcheck/build_text_sets.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r1 --n…
+  ↳ would submit: sbatch --time 0:30:00 --exclude=homer-[005-009] scripts/textslots/cpu.sbatch ../slotcheck/build_text_sets.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl (+3 lines)
+→ Bash: ls -l scripts/textslots/../slotcheck/build_text_sets.py && md5sum scripts/textslots/../slotcheck/build_text_sets.py | cut -c1-8 && python3 -I -c "import pathlib;p=pathlib.Path('scripts/textslots/../slotcheck/build_text_sets.py');print('REPO…
+  ↳ -rw-r--r-- 1 hdejean hdejean 13065 Nov 19 16:38 scripts/textslots/../slotcheck/build_text_sets.py (+3 lines)
+→ Bash: expmon launch --exp textslots --stage G0c --time 0:30:00 --exclude='homer-[005-009]' scripts/textslots/cpu.sbatch ../slotcheck/build_text_sets.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r1 --n_shards 1 …
+  ↳ job id:  204887 (+5 lines)
+→ Bash: expmon launch --exp textslots --stage G0c --time 0:30:00 --exclude='homer-[005-009]' scripts/textslots/cpu.sbatch ../slotcheck/build_text_sets.py --tx_dir /beegfs/scratch/user/hdejean/pisco/expQ/textslots/smoke/shards/tx_vl_r2 --n_shards 1 …
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/textslots/cpu_204888.out (+3 lines)
+→ Bash: expmon verdict 204869 closed "gate 0(c) eval-page transcription DONE and healthy, exit 0: 2,051 distinct pages of the 1,500 document questions (eval_data/mm_docqa_1500_1m rows 0-1500, topk 4, 1,003,520 px, 1,024-token cap), 0 empty, 163 at …
+  ↳ verdict recorded: 204869 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note -j 204887 "gate 0(c) build, round 1: scripts/slotcheck/build_text_sets.py (md5 6b438662, UNCHANGED, reached as scripts/textslots/../slotcheck/... through the campaign's own cpu.sbatch so nothing is written under expQ/slotcheck) …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon handoff 2>&1 | head -25
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+24 lines)
+→ Bash: expmon handoff done 73925f "DELIVERED by the pisco chat and verified by this campaign: scripts/textslots/tx_shards.py (md5 cfd159d4) + scripts/textslots/build_text_sets_r3.py, run through scripts/textslots/cpu.sbatch. All three tx_dirs are …
+  ↳ expmon handoff: hand-off 73925f is already done (Two new files, uncommitted (the tick commits scripts/textslots): scripts/textslots/tx_shards.py and scripts/textslots/build_text_sets_r3.py; no new .sb
+→ Bash: sacct -j 204834,204839,204869,204879,204880,204881,204882 --format=JobID%12,JobName%18,State%11,Elapsed,AllocTRES%45 2>/dev/null | grep -v "\.ba\|\.ex\|\.0"
+  ↳ JobID            JobName       State    Elapsed                                     AllocTRES  (+8 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && grep -n "Reported, deciding nothing: arm T read\|^- \*\*Gate 3" CAMPAIGN.md
+  ↳ 49:  - Reported, deciding nothing: arm T read **image-only** (does it still work when a page has no transcription?), arm T against the rate-5 and rate-4 reference reads, per source, answers at the cap (+1 lines)
+→ Bash: cat > /tmp/ts_gate2_add.md <<'EOF' ⏎   - **SECOND LINE at gate 2, added on the owner's REQUEST of 2026-12-24 23:20 — it REPORTS, it decides NOTHING in this law.** The owner's new rule (`docs/eval_power_proposal.md` sections 5-6) is for FUTU…
+  ↳ inserted 2661 chars before gate 3
+→ Bash: sed -n '48,55p' CAMPAIGN.md | cut -c1-160 && rm -f REQUEST /tmp/ts_gate2_add.md && echo "REQUEST deleted" && ls
+  ↳ - Seed 42 first; seed 43 always follows unless seed 42's document difference has its CI wholly below 0, in which case the arm closes at one seed. No claim on  (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --exp textslots "Owner REQUEST of 2026-12-24 23:20 EXECUTED (file deleted): gate 2 gains a SECOND, clearly labelled reporting line that decides nothing in this law. At gate 2 the wake als…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+3 lines)
+→ Bash: expmon note --exp textslots --did "executed the owner REQUEST of 2026-12-24 23:20 (file deleted): gate 2 gains a SECOND, clearly labelled line that decides nothing" --saw "it reports arm T minus its control under the owner's new bar (pooled…
+  ↳ expmon note: 97 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls -la docs/textslots_results.md 2>/dev/null || echo "absent"
+  ↳ -rw-r--r-- 1 hdejean hdejean 7238 Dec 24 23:03 docs/textslots_results.md
+→ Bash: cat docs/textslots_results.md
+  ↳ # Text slots: does a page's own words, compressed beside its image, make a trained model answer better? (+80 lines)
+→ Bash: cat > docs/textslots_results.md <<'MDEOF' ⏎ # Text slots: does a page's own words, compressed beside its image, make a trained model answer better? ⏎  ⏎ Campaign `textslots` (armed 2026-12-24, window to 2027-03-24). The law is `campaign_tex…
+  ↳ 98 docs/textslots_results.md
+→ Bash: squeue -j 204887,204888 -o "%.8i %.9T %.6M %R" 2>/dev/null; echo "--- logs ---"; tail -5 expQ/textslots/cpu_204887.out 2>/dev/null; echo "..."; tail -3 expQ/textslots/cpu_204888.out 2>/dev/null
+  ↳ JOBID     STATE   TIME NODELIST(REASON) (+10 lines)
+→ Bash: ls -d eval_data/slotcheck_docqa_*_500_vl eval_data/slotcheck_docqa_*_500_r2vl 2>/dev/null && for d in eval_data/slotcheck_docqa_img_500_vl eval_data/slotcheck_docqa_imgtext_500_vl eval_data/slotcheck_docqa_imgtext_500_r2vl; do echo -n "$d: …
+  ↳ eval_data/slotcheck_docqa_img_500_r2vl (+36 lines)
+→ Bash: for d in img text imgtext; do echo -n "$d _vl dml="; cat eval_data/slotcheck_docqa_${d}_500_vl/dml.txt 2>/dev/null || echo MISSING; echo -n " | _r2vl dml="; cat eval_data/slotcheck_docqa_${d}_500_r2vl/dml.txt 2>/dev/null || echo MISSING; ec…
+  ↳ img _vl dml=839 (+17 lines)
+→ Bash: expmon verdict 204887 closed "gate 0(c) build, block 1 PASSES its health, exit 0 in 2 min CPU (0 GPU-h): eval_data/slotcheck_docqa_{img,text,imgtext}_500_vl, 500 rows each (167 InfoVQA / 167 MP-DocVQA / 166 SlideVQA), 0 empty, cut 1 - cut_b…
+  ↳ verdict recorded: 204887 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: tail -12 campaign_textslots/known_issues.md
+  ↳ | `build_text_sets.sbatch` exits 4, `FAIL text: a text chunk of 289 tokens > CML 256 (+1 <MEM>)` / `FAIL imgtext: … 903 tokens …` (192214, 2026-11-19) | a bug in the build's health rule, not data: `au (+11 lines)
+→ Bash: cat >> campaign_textslots/known_issues.md <<'EOF' ⏎ | gate 0(c) must RUN `scripts/slotcheck/build_text_sets.py` (rounds 1-2), but the campaign's only CPU launcher runs `pixi run python -u scripts/textslots/$1` and `scripts/slotcheck/build_t…
+  ↳ | gate 0(c) must RUN `scripts/slotcheck/build_text_sets.py` (rounds 1-2), but th
+→ Bash: timeout 120 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+8 lines)
+→ Bash: cat > campaign_textslots/STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 3 — 2026-12-24 23:40. **Gate 0 (feasibility) is passed on every check that has run; two of its three …
+  ↳ 122 campaign_textslots/STATE.md
+→ Bash: timeout 180 expmon display --exp textslots 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textslots.html   (5 rows: 0 results + 5 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g
+→ Bash: printf 'wake-in 30\nfull\n' > campaign_textslots/NEXT && cat campaign_textslots/NEXT && echo "---gripe search---" && expmon gripe --open --search "submit wake" 2>&1 | head -12
+  ↳ wake-in 30 (+14 lines)
+→ Bash: expmon gripe --same ba136fb4 "pisco textslots wake 3 (2026-12-24): gate 0(c) needs THREE identical 2-minute CPU builds (0 GPU-h, gres=gpu:0) to finish a gate. CAMP_MAX_SUBMIT_PER_WAKE=2 let two run; the third now waits for a 30-minute retry…
+  ↳ logged as a +1 of ba136fb4 (entry 608e513e) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: timeout 120 expmon grid textslots 2>&1 | cut -c1-150
+  ↳ RUN        STG  PARENT   STATE     VERDICT    kind     data     rows     px       max_new_tokens extra    mode     ckpt     limit    image_rate topk   (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && ls && echo "--- NEXT ---" && cat NEXT && echo "--- git status (campaign + docs) ---" && cd .. && git status --short campaign_textslots docs/textslots_results.md scripts/textslots |…
+  ↳ campaign.conf (+24 lines)
+Wake complete. Summary of what happened:
+
+## Done
+- **Owner REQUEST executed and deleted.** Gate 2 of the law now carries a second, clearly labelled line that *decides nothing here*: at gate 2 the result is also reported under the owner's new bar (pooled two-seed difference ≥ +2 pt, both seeds positive) on (a) the law's 1,500 document questions, (b) the 3,135 new questions of `eval_data/bigeval_docqa_imgtext_new` — read at **both seeds in every case**, replacing "only between +3 and +5 pt" — and (c) the 4,635 pooled. **Budget answer: the two extra reads fit** (≈ 3.2 GPU-h against ≈ 13 GPU-h of measured slack). The campaign's own bars, gates, stop rules and the checkpoint before arm N are unchanged.
+- **The standing ✗ diagnosed and closed.** Job 204869 was COMPLETED exit 0; the traceback after the exit line is vLLM 0.19.1's benign shutdown message (already a `known_issues.md` row, gripe d821b82b).
+- **Gate 0(c) transcription done:** 2,051 pages, 0 empty, 163 (7.9 %) at the 1,024-token cap, **0.185 s/page** wall, 0.17 GPU-h. On 2,051 pages rather than 98, this **corrects wake 2**: the 85,000 finetune pages now project to **4.4 GPU-h**, not 10.7.
+- **Reported, deciding nothing:** the fast text against the recorded slow text on **all 2,520 pages** of blocks 1–2 — word overlap **.980**, median 1.000, words per page −0.4 %. The 98-page sample holds on the full population.
+- **Two of three evaluation set triples built** (jobs 204887 / 204888, 2 min CPU each, 0 GPU-h, both `closed`): 500 rows per set, 0 empty, `cut − cut_boundary` = 0, slots per question image + text = image+text exactly (652.1 / 654.2), prompt caps inside the bar. Block 2 reproduces the recorded HF-built block to **−0.3 slot** and **−1.0 pt** of answers present, with identical `dml` to the token.
+- Hand-off 73925f (the two new `scripts/textslots/` files) was delivered by the pisco chat and is closed; `docs/textslots_results.md`, `known_issues.md`, STATE.md and the display page are rewritten.
+
+## Not done, and why
+Block 3's sets and the probe (arm P) were both ready to launch; the law's cap of **2 submissions per wake** was spent on the two 2-minute CPU builds. Nothing waits on a job, a file or the owner — the next wake launches block 3 and arm P seed 42 chained behind it (commands written into STATE.md). Logged as a +1 on the existing launch-cap gripe.
+
+**Your action: none.** GPU-hours spent: 0.41 of 115; cells 5 of 32.
+→ StructuredOutput: {"next": "wake-in", "wake_in_min": 30, "summary": "Gate 0 passes every check that has run. Executed the owner REQUEST (gate 2 gains a second, non-deciding reporting line under the new +2 pt pooled bar, repeat set read at both seeds in every…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.5463 turns=61 is_error=False denials=0
+== declared: {"next": "wake-in", "wake_in_min": 30, "summary": "Gate 0 passes every check that has run. Executed the owner REQUEST (gate 2 gains a second, non-deciding reporting line u…", "launched": ["204887 - gate 0(c) block-1 evaluation sets (eval_data/slotcheck_docqa_{img,text,imgtext}_500_vl), CPU, exit 0, health cl…", "204888 - gate 0(c) block-2 evaluation sets (eval_data/slotcheck_docqa_{img,text,imgtext}_500_r2vl), CPU, exit 0, health …"], "verdicts": [{"jobid": "204869", "verdict": "closed", "note": "gate 0(c) evaluation-page transcription: 2,051 pages, 0 empty, 163 (7.9%) at the 1,024-token cap, 0.163 s/page generatio…"}, {"jobid": "204887", "verdict": "closed", "note": "block-1 sets PASS health: 3 x 500 rows, 0 empty, cut 1 - cut_boundary 1 = 0, slots 430.4 + 221.7 = 652.1, dml 839/862/13…"}, {"jobid": "204888", "verdict": "closed", "note": "block-2 sets PASS health: 3 x 500 rows, cut 0, slots 431.9 + 222.3 = 654.2, dml 834/863/1348; vs the recorded HF build o…"}], "gripes": ["+1 on ba136fb4 (launch cap counts a 2-minute CPU cell like a 10-hour GPU one): three identical 2-minute gres=gpu:0 build…"]}
+== final:
+{"next":"wake-in","wake_in_min":30,"summary":"Gate 0 passes every check that has run. Executed the owner REQUEST (gate 2 gains a second, non-deciding reporting line under the new +2 pt pooled bar, repeat set read at both seeds in every case; the two extra reads cost ~3.2 GPU-h against ~13 of measured slack, so they fit) and deleted the file. Diagnosed the standing problem: job 204869 is COMPLETED exit 0, the traceback is vLLM 0.19.1's benign shutdown message (known issue). Gate 0(c) transcription done and healthy: 2,051 pages, 0 empty, 163 at the 1,024-token cap, 0.185 s/page wall, 0.17 GPU-h - which corrects wake 2's projection for the 85,000 finetune pages from 10.7 to 4.4 GPU-h. Reported and deciding nothing: the fast text matches the recorded slow text at .980 word overlap on all 2,520 pages of blocks 1-2, words per page -0.4%. Launched and closed the first two of three evaluation set triples (204887 _vl, 204888 _r2vl): 500 rows per set, 0 empty, cut minus cut_boundary 0, image + text = image+text slots exactly, dml identical to the recorded build, block 2 within -0.3 slot and -1.0 pt of answers present against the recorded HF build. Block 3's sets and arm P were ready but the 2-submission cap was spent; nothing waits on a job, file or owner. GPU-h 0.41 of 115, cells 5 of 32.","launched":["204887 - gate 0(c) block-1 evaluation sets (eval_data/slotcheck_docqa_{img,text,imgtext}_500_vl), CPU, exit 0, health clean","204888 - gate 0(c) block-2 evaluation sets (eval_data/slotcheck_docqa_{img,text,imgtext}_500_r2vl), CPU, exit 0, health clean"],"verdicts":[{"jobid":"204869","verdict":"closed","note":"gate 0(c) evaluation-page transcription: 2,051 pages, 0 empty, 163 (7.9%) at the 1,024-token cap, 0.163 s/page generation / 0.185 s/page wall, 0.17 GPU-h; re-projects the 85,000 finetune pages to 4.4 GPU-h"},{"jobid":"204887","verdict":"closed","note":"block-1 sets PASS health: 3 x 500 rows, 0 empty, cut 1 - cut_boundary 1 = 0, slots 430.4 + 221.7 = 652.1, dml 839/862/1361 = the recorded build to the token"},{"jobid":"204888","verdict":"closed","note":"block-2 sets PASS health: 3 x 500 rows, cut 0, slots 431.9 + 222.3 = 654.2, dml 834/863/1348; vs the recorded HF build of the same block -0.3 slot and 449 vs 454 of 500 answers present"}],"gripes":["+1 on ba136fb4 (launch cap counts a 2-minute CPU cell like a 10-hour GPU one): three identical 2-minute gres=gpu:0 builds could not finish a gate in one wake; suggestion to exempt --gres=gpu:0 or short --time cells, or add a per-wake GPU-hour cap beside the job count"]}
+== rc=0 secs=790
+== verify: 7/9
+== codereview: none

@@ -1,7 +1,7 @@
 # Text slots: does a page's own words, compressed beside its image, make a trained model answer better?
 
 Campaign `textslots` (armed 2026-12-24, window to 2027-03-24). The law is `campaign_textslots/CAMPAIGN.md`; live
-state is `campaign_textslots/STATE.md`. **Rewritten whole whenever a gate decides. Last rewrite: 2026-12-24, wake 2.**
+state is `campaign_textslots/STATE.md`. **Rewritten whole whenever a gate decides. Last rewrite: 2026-12-24, wake 3.**
 
 **The question (owner).** Each page of a document is transcribed once, offline, by the uncompressed Qwen3.5-4B, and
 those words are compressed into extra `<MEM>` slots next to the page image's own slots. With a model that was never
@@ -26,20 +26,25 @@ time?
 | 0(b) transcriber: answers kept | share of questions whose answer string appears in the page text (%, ↑) | 25 questions | **76.0 vs 76.0 = 0.0 pt gap** | within ±3 pt | **PASS** |
 | 0(b) transcriber: how much is written | mean words per page, fast vs slow (words, relative) | 98 pages | **195.4 vs 197.4 = −1.0 %** | within ±10 % | **PASS** |
 | 0(b) transcriber: pages that run long | share of pages stopped by the 1,024-token cap (%, gap in pt) | 98 pages | **10.2 % vs 5.1 % = +5.1 pt** | within ±5 pt | **FAIL by 0.1 pt → one program on both sides** |
-| 0(b) transcription speed | seconds per page at 1,003,520 pixels (s, ↓) | 98 pages | fast **0.453 s** (generation) vs slow **8.18 s** (median) | project ≤ 25 GPU-h for the 85,000 training pages | **PASS** — projects **10.7 GPU-h** |
+| 0(b) transcription speed | seconds per page at 1,003,520 pixels (s, ↓) | 98 pages, then **2,051 pages** | fast **0.453 s** on 98 pages, **0.163 s** generation / **0.185 s** wall on 2,051 pages (the larger run supersedes) vs slow **8.18 s** (median) | project ≤ 25 GPU-h for the 85,000 training pages | **PASS** — projects **4.4 GPU-h** (was 10.7 from the small sample) |
 | 0(d) plumbing: answers | non-empty answers per 30-question read, image / text / image+text sets | 3 × 30 | **30 / 30 / 30**, 0 empty, 0 `exceeds` errors | all non-empty, no prompt over the limit | **PASS** |
 | 0(d) plumbing: slot arithmetic | `<MEM>` slots used, image + text vs image+text | 3 × 30 | **11,404 + 2,412 = 13,816**, difference 0 (identical to the recorded read) | exact equality | **PASS** |
-| 0(c) the three question blocks | 1,500 document questions rebuilt as three disjoint 500-question blocks with the chosen transcriber | 1,500 | transcription running (job 204869) | three blocks, disjoint, 1,500 of 1,500 | open |
+| 0(c) evaluation pages transcribed | pages of the 1,500 document questions written by the chosen (fast) transcriber | 2,051 distinct pages | **2,051 written, 0 empty, 163 (7.9 %) at the 1,024-token cap** | pages written = pages expected, empty ≤ 2 % | **PASS** (job 204869, 10 min, 0.17 GPU-h) |
+| 0(c) same text as the slow program, whole population | word overlap of the new fast text against the recorded slow text on **every** page of blocks 1–2 (0–1, ↑) | 2,520 pages | **.980** (median 1.000; 61 pages = 2.4 % below .80); words per page **−0.4 %** | reported, decides nothing | confirms 0(b)'s 98-page sample |
+| 0(c) the three question blocks | 1,500 document questions laid out as three disjoint 500-question blocks | 3 × 500 | **500 / 500 / 500 questions, 1,268 / 1,252 / 1,277 pages, 0 missing, 0 empty**; 0 question shared between any two blocks | three blocks, disjoint, 1,500 of 1,500 | **PASS** (jobs 204879–204881) |
+| 0(c) the three evaluation sets built | `eval_data/slotcheck_docqa_{img,text,imgtext}_500_{vl,r2vl,r3}` | 9 sets | blocks 1 and 2 building (jobs 204887 / 204888); block 3 next | builder exit 0 (its own exit-4 health), `cut − cut_boundary` = 0, image + text = image+text slots | open |
 
 **In plain words.** The measuring instrument is sound: on files already on disk it reproduces the recorded +5.0-point
 effect, the recorded per-source values, a true zero on a null comparison, and the +17.4-point gap between an
-uncompressed decoder and today's compressed model. The fast transcriber writes nearly the same text as the slow one
-(97.7 % word overlap, half the pages word for word, the same answers present, the same amount of text per page) and is
-**18× faster** — but it hits the 1,024-token cap on 10 % of pages against the slow one's 5 %, 0.1 point past the bar
-set before the data existed. Rather than re-read a bar after seeing it, the campaign takes the branch its own law
-provides: **one transcriber, the fast one, on both the training and the evaluation side**, which removes the question
-instead of arguing it. That costs about 0.5 GPU-hours to re-transcribe the evaluation pages and leaves every recorded
-file untouched.
+uncompressed decoder and today's compressed model. The fast transcriber writes nearly the same text as the slow one —
+98 % word overlap on **all 2,520 pages** that both programs have written, half of them word for word, the same answers
+present, the same amount of text per page (−0.4 %) — and is **44× faster** (0.185 vs 8.18 seconds per page). It does
+hit the 1,024-token cap on 10 % of pages against the slow one's 5 %, 0.1 point past the bar set before the data
+existed. Rather than re-read a bar after seeing it, the campaign takes the branch its own law provides: **one
+transcriber, the fast one, on both the training and the evaluation side**, which removes the question instead of
+arguing it. That cost **0.17 GPU-hours** to re-transcribe all 2,051 evaluation pages, and leaves every recorded file
+untouched. The same measurement cuts the price of the training side: transcribing the 85,000 finetune pages now costs
+about **4.4 GPU-hours**, not the 12 budgeted.
 
 ---
 
@@ -54,7 +59,15 @@ uncompressed (pt) ↓, owner's 2-pt bar** | compression (8 tokens per slot, slot
 
 Known now for that table: the reference finetunes score **.650** (seed 42) and **.646** (seed 43) on these 1,500
 document questions, the uncompressed decoder **.824**, and the untrained read of text slots used **654.5 slots per
-question against 431.9** for images alone (**1.52×**). Transcription costs **0.453 s per page**.
+question against 431.9** for images alone (**1.52×**). Transcription costs **0.185 s per page** (wall, one A100).
+
+**A second line at gate 2, on the owner's request of 2026-12-24 — it reports, it decides nothing here.** This
+campaign is still decided by its own bar (at least +5 points at both seeds). Beside it, the result will also be stated
+under the owner's new rule for future campaigns — *pooled difference of the two seeds at least +2 points, both seeds
+positive* — on three sets of questions: the law's 1,500 document questions, the 3,135 **new** questions of
+`eval_data/bigeval_docqa_imgtext_new` (read at both seeds in every case, against control reads already on disk), and
+the 4,635 pooled. Each with its 95 % interval, each seed's sign, and a plain pass / does-not-pass. The two extra reads
+cost about 3.2 GPU-hours and fit inside the budget without cutting anything.
 
 ## Table 3 — the guards (photographs, multi-passage text, HotpotQA)
 
@@ -65,7 +78,7 @@ confidence interval wholly below zero fails the arm whatever the document gain.
 
 No cell has run. Columns: arm | rows by source | documents per row | steps = 1 epoch | GPU-h. Planned: 28,000 rows
 (20,000 document rows carrying image **then** transcription per page, plus the 8,000 unchanged photograph rows) = 1
-epoch; the 85,000 page transcriptions cost ≈ 10.7 GPU-h at the measured rate.
+epoch; the 85,000 page transcriptions cost ≈ **4.4 GPU-h** at the measured rate.
 
 ---
 
@@ -78,4 +91,8 @@ epoch; the 85,000 page transcriptions cost ≈ 10.7 GPU-h at the measured rate.
   `expQ/slotcheck/transcribe/shard?of4.json`.
 - Gate 0(d): job **204839** (gpu-be, 8 minutes), log `expQ/longdoc/eval_seq_204839.out`, results under
   `expQ/textslots/P_s42/eval/` (read through a pointer directory, so the recorded model directory is untouched).
-- Gate 0(c): job **204869** running, `expQ/textslots/tx_eval/part_0.jsonl`.
+- Gate 0(c): job **204869** (A100, 10 minutes), `expQ/textslots/tx_eval/part_0.jsonl`, log
+  `expQ/textslots/tx_204869.out`; block layout jobs **204879 / 204880 / 204881**
+  (`expQ/textslots/smoke/shards/tx_vl_r{1,2,3}/stats.json`), round-3 builder smoke job **204882**;
+  whole-population word overlap `expQ/textslots/gate0/tx_overlap_full.json`; set builds **204887 / 204888**
+  (`expQ/textslots/cpu_2048*.out`, audits `expQ/textslots/textsets_vl_r{1,2}/`).
