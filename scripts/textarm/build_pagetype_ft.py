@@ -17,7 +17,8 @@ gold_positions, source = "pagetype/<type>/<cauldron set>", query_id = "pt-<docid
       [--n 4000] [--scale 0.05] [--holdout 0] [--seed 0]
 --n is split evenly over the four types; a type short of pages gives what it has and says so.
 --holdout H keeps H pages per type OUT of the rows (gold and distractor) and writes their rows, same format, to
-<out>_holdout (for a held-out read of these types). Rows of the two sets share no page.
+<out>_holdout (for a held-out read of these types). --holdout_sets 2 keeps a second block of H pages per type and
+writes it to <out>_holdout2 (the repeat set). The training rows and each held-out set share no page with each other.
 Then: scripts/dedup/page_hash.py (no page may match an eval page), scripts/textarm/dryrun_ft.py, label_check.sbatch.
 """
 import argparse
@@ -59,6 +60,7 @@ def main():
     ap.add_argument("--distractors_from", choices=["other", "same"], default="other",
                     help="other = pages of the other page types (default); same = pages of the gold page's type")
     ap.add_argument("--holdout", type=int, default=0, help="pages per type kept out, written to <out>_holdout")
+    ap.add_argument("--holdout_sets", type=int, default=1, choices=[1, 2], help="2 = also <out>_holdout2, disjoint pages")
     ap.add_argument("--max_answer_chars", type=int, default=160)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -105,10 +107,12 @@ def main():
                         "source": f"pagetype/{tag}/{p['source'].split('/')[-1]}", "query_id": f"pt-{p['docid']}-{k}"})
         return out
 
-    train, held, report = [], [], {}
+    train, held, held2, report = [], [], [], {}
     for t in TYPES:
         rng.shuffle(by_type[t])
-    split = {t: (by_type[t][:hold], by_type[t][hold:]) for t in TYPES}      # (held-out pages, the others) per type
+    K = a.holdout_sets if hold else 0
+    # per type: (held-out block 1, the training pages, held-out block 2)
+    split = {t: (by_type[t][:hold], by_type[t][K * hold:], by_type[t][hold:K * hold]) for t in TYPES}
 
     def pool_of(t, part):
         """Distractor pages for a gold page of type t: its own type, or the other types; held-out and train never mix."""
@@ -116,7 +120,7 @@ def main():
 
     for t in TYPES:
         pages = by_type[t]
-        h, rest = split[t]
+        h, rest, h2 = split[t]
         take = rest[:per_type]
         if len(rest) < a.distractors + 2:
             print(f"[pagetype] {t}: only {len(rest)} pages with a usable question: no row", flush=True)
@@ -126,13 +130,15 @@ def main():
             print(f"[pagetype] {t}: {len(take)} pages for {per_type} wanted rows: short", flush=True)
         tr = rows_of(take, pool_of(t, 1), t)              # distractors: non-held-out pages only
         ho = rows_of(h, pool_of(t, 0), t) if len(pool_of(t, 0)) >= a.distractors + 2 else []
-        train += tr; held += ho
+        ho2 = rows_of(h2, pool_of(t, 2), t) if len(pool_of(t, 2)) >= a.distractors + 2 else []
+        train += tr; held += ho; held2 += ho2
         report[t] = dict(pages_with_questions=len(pages), rows=len(tr), holdout_rows=len(ho),
                          sources={s: sum(1 for r in tr if r["source"].endswith("/" + s.split("/")[-1])) for s in TYPES[t]})
         print(f"[pagetype] {t}: {len(pages)} pages with a usable question -> {len(tr)} rows, {len(ho)} held-out rows", flush=True)
     rng.shuffle(train)                                    # the first N rows of the set hold every type
     rng.shuffle(held)
-    for rows, out in ((train, a.out), (held, a.out.rstrip("/") + "_holdout")):
+    rng.shuffle(held2)
+    for rows, out in ((train, a.out), (held, a.out.rstrip("/") + "_holdout"), (held2, a.out.rstrip("/") + "_holdout2")):
         if not rows:
             continue
         w = ShardWriter(out, ft_features(), shard_size=500)
@@ -141,10 +147,12 @@ def main():
         for r in rows:
             w.add(r)
         w.finalize()
-    used = {r["query_id"].rsplit("-", 1)[0] for r in train} & {r["query_id"].rsplit("-", 1)[0] for r in held}
-    json.dump(dict(report=report, rows=len(train), holdout_rows=len(held), gold_pages_shared=len(used), args=vars(a)),
+    gold = [{r["query_id"].rsplit("-", 1)[0] for r in rows} for rows in (train, held, held2)]
+    used = (gold[0] & gold[1]) | (gold[0] & gold[2]) | (gold[1] & gold[2])
+    json.dump(dict(report=report, rows=len(train), holdout_rows=len(held), holdout2_rows=len(held2),
+                   gold_pages_shared=len(used), args=vars(a)),
               open(a.out.rstrip("/") + "_build.json", "w"), indent=1)
-    print(f"RESULT rows={len(train)} holdout_rows={len(held)} gold_pages_shared={len(used)} "
+    print(f"RESULT rows={len(train)} holdout_rows={len(held)} holdout2_rows={len(held2)} gold_pages_shared={len(used)} "
           + " ".join(f"{t}={report[t]['rows']}" for t in report))
     sys.exit(0 if train else 3)
 
