@@ -1,0 +1,155 @@
+== campaign textarm wake 2026-12-25_0144  reasons=problems  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798130642 live=204936:RUNNING,204810:RUNNING running=2 pending=0 problems=1 problems_other=0 new=0 gpuh24=9.2 idle_h=0.0 min_util=0 alert=0 unpushed=0 cron=16 daemon=1 disk_gb=1261 sig=24b418d2 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:204810_max_13h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== session 207c3efa-93a6-45a8-a3c6-5b52b523b9df  model claude-opus-5  tools 52
+I'll start by reading the brief, as the harness requires.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ # Wake brief — campaign textarm — 2026-12-25_0144   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo "=== CAMPAIGN.md ==="; cat CAMPAIGN.md
+  ↳ <persisted-output> (+18 lines)
+→ Bash: sed -n '1,100p' CAMPAIGN.md
+  ↳ # CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+99 lines)
+→ Bash: sed -n '100,186p' CAMPAIGN.md
+  ↳ - **Stop rule:** the campaign closes when gate 0(a) fails, or when gates C, A and B are each read at both seeds or declined by the owner. (+86 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+175 lines)
+→ Bash: cat known_issues.md | head -60; echo "=== TAIL ==="; tail -20 known_issues.md
+  ↳ <persisted-output> (+20 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n -i "starv\|tqdm\|cumulative\|busy node\|dedup\|page_hash\|annot" campaign_textarm/known_issues.md | head -30
+  ↳ 10:| `starved util=NN%` on a run older than 1 h | wrong bs/ga or a data-loading bottleneck — the 15%-for-34-days class | `expmon occupancy`; kill + `expmon optimize` before any relaunch; never "just r (+12 lines)
+→ Bash: ls -la expQ/textarm/gate0/ 2>/dev/null; echo "=== label_agree_text12k.json keys ==="; python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/textarm/gate0/label_agree_text12k.json')) ⏎ def shape(x,p=''): ⏎     if isinstance(x,dict): ⏎         …
+  ↳ total 18 (+14 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/textarm/gate0/label_agree_text12k.json')) ⏎ print(json.dumps({k:v for k,v in d.items() if k!='misses'}, indent=1)[:2000]) ⏎ print('MISSES sample:', json.dumps(d['misses'][0])[:400]) ⏎ "; e…
+  ↳ { (+95 lines)
+→ Bash: ls scripts/textarm/ && echo "=== cpu.sbatch ===" && cat scripts/textarm/cpu.sbatch && echo "=== label_check.sbatch ===" && cat scripts/textarm/label_check.sbatch
+  ↳ build_pagetype_annot.py (+83 lines)
+→ Bash: grep -h "20482[34]\|204733\|204734" .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     try: r=json.loads(l) ⏎     except: continue ⏎     print(r.get('jobid'), r.get('launcher'), r.get('argv')) ⏎ " 2>/dev/null | …
+  ↳ 204733 scripts/textarm/cpu.sbatch ['scripts/textarm/build_pagetype_ft.py', '--out', '/beegfs/scratch/user/hdejean/pisco/data/textarm_smoke_pagetype', '--scale', '0.05', '--holdout', '400'] (+3 lines)
+→ Bash: sed -n '1,40p' scripts/dedup/page_hash.py
+  ↳ #!/usr/bin/env python (+39 lines)
+→ Bash: sed -n '40,110p' scripts/dedup/page_hash.py
+  ↳ } (+70 lines)
+→ Bash: sed -n '110,240p' scripts/dedup/page_hash.py | grep -n "add_argument\|def main\|for tn\|TRAIN\|EVAL\|only\|skip" 
+  ↳ 29:def main(): (+11 lines)
+→ Bash: sed -n '138,165p' scripts/dedup/page_hash.py; echo "--- how firstshot ran it (ledger) ---"; grep -n "page_hash" EXPERIMENTS.md | tail -5
+  ↳ def main(): (+29 lines)
+→ Bash: grep -h "page_hash" .expmon/runs.jsonl | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     try: r=json.loads(l) ⏎     except: continue ⏎     print(r.get('jobid'), r.get('launcher'), r.get('argv'), r.get('ts')) ⏎ " | tail -8; echo "…
+  ↳ 196087 scripts/dedup/page_hash.sbatch ['40'] 2026-12-10 19:58 (+18 lines)
+→ Bash: cat scripts/dedup/page_hash.sbatch; echo "=== runtime of 196450 ==="; sacct -j 196450 --format=JobID,State,Elapsed,AllocTRES%40 2>/dev/null | head -5
+  ↳ #!/bin/bash (+25 lines)
+→ Bash: ls -la expQ/dedup/run_196450/ && python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/dedup/run_196450/dedup.json')) ⏎ print('keys',list(d.keys())) ⏎ print('controls',json.dumps(d.get('controls'))[:400]) ⏎ print('pairs keys', list(d.get('pai…
+  ↳ <persisted-output> (+22 lines)
+→ Bash: ls -d data/textarm_pagetype_ft_4k* 2>/dev/null; echo "=== 204963 log tail ==="; ls -t expQ/textarm/cpu_204963.out 2>/dev/null && tail -30 expQ/textarm/cpu_204963.out
+  ↳ data/textarm_pagetype_ft_4k (+43 lines)
+→ Bash: for J in 204810 204936; do echo "=== $J ==="; L=$(ls -t expQ/textarm/ft_ta_${J}.out 2>/dev/null || ls -t expQ/textarm/*${J}*.out 2>/dev/null | head -1); echo "log=$L"; tr '\r' '\n' < "$L" | grep -oE '[0-9]+/[0-9]+ \[[0-9:]+<[0-9:]+, +[0-9.]…
+  ↳ === 204810 === (+14 lines)
+→ Bash: sed -n '580,640p' pisco/mm_collator.py
+  ↳ if teacher_inputs: (+60 lines)
+→ Bash: grep -rn "chunk_docs\|n_max_chunks\|chunk_overlap" pisco/configs/*.yaml pisco/mm_collator.py pisco/collator.py | head -30
+  ↳ pisco/configs/finetuneAgent.yaml:39:  chunk_docs: True (+29 lines)
+→ Bash: grep -n "collator_kwargs\|compressor_max_length\|chunk" pisco/configs/finetune_mm.yaml scripts/textarm/ft_ta.sbatch scripts/firstshot/ft_T.sbatch 2>/dev/null | head -25
+  ↳ pisco/configs/finetune_mm.yaml:38:collator_kwargs: (+12 lines)
+→ Bash: git log --oneline 08cd209..a8df25f | head -10; echo "--- diff stat ---"; git diff --stat 08cd209 a8df25f -- pisco scripts eval_mm_4b.sh | tail -15; echo "--- dirty tracked files now ---"; git status --porcelain -- pisco scripts eval_mm_4b.s…
+  ↳ a8df25f campaign textslots: wake 2026-12-24_2324 (rc=0, gate,request,problems-standing,condition) (+34 lines)
+→ Bash: sed -n '1,30p' scripts/textarm/dryrun_ft.py; echo "=== grep exit 3 in page_hash ==="; grep -n "exit(3)\|HEALTH" scripts/dedup/page_hash.py | head; echo "=== trial 204734 flags ==="; grep -h '"jobid": "204734"\|204734' .expmon/runs.jsonl | p…
+  ↳ """Campaign textarm, gate 0 (c), CPU: candidate finetune rows read through the REAL finetune collator. (+33 lines)
+→ Bash: sed -n '240,275p' scripts/dedup/page_hash.py; echo "=== elapsed of trial jobs ==="; sacct -j 204734,204962 --format=JobID,State,Elapsed,ExitCode 2>/dev/null | head -8
+  ↳ "eval_rows_touched": int(len(set(E["rows"][arg[hit]].tolist()))), "eval_rows": len(ed), (+24 lines)
+→ Bash: expmon launch --exp textarm --stage G0 --dry-run --time 10:00:00 --mem 64G --ok-exit 3 scripts/textarm/cpu.sbatch scripts/dedup/page_hash.py --out /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/dedup_pagetype --num_proc 4 --extra pag…
+  ↳ would submit: sbatch --time 10:00:00 --mem 64G scripts/textarm/cpu.sbatch scripts/dedup/page_hash.py --out /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/dedup_pagetype --num_proc 4 --extra pag (+3 lines)
+→ Bash: echo "=== dryrun_ft dry ==="; expmon launch --exp textarm --stage G0 --dry-run --exclude='homer-[005-009]' scripts/textarm/cpu.sbatch scripts/textarm/dryrun_ft.py --out /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/dryrun_pagetype.j…
+  ↳ === dryrun_ft dry === (+9 lines)
+→ Bash: expmon launch --exp textarm --stage G0 --time 10:00:00 --mem 64G --ok-exit 3 --exclude='homer-[005-009]' scripts/textarm/cpu.sbatch scripts/dedup/page_hash.py --out /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/dedup_pagetype --num_…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/textarm/cpu_204972.out (+3 lines)
+→ Bash: expmon launch --exp textarm --stage G0 --exclude='homer-[005-009]' scripts/textarm/cpu.sbatch scripts/textarm/dryrun_ft.py --out /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/dryrun_pagetype.json --n 200 --cml 1024 --max_len 1024 --…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/textarm/cpu_204973.out (+1 lines)
+→ Bash: python3 - <<'EOF' | tee expQ/textarm/gate0/new_rows_bound.txt ⏎ import json ⏎ a=json.load(open('expQ/textarm/gate0/label_agree_text12k.json'))['per_source']['ALL'] ⏎ b=json.load(open('expQ/textarm/gate0/label_agree_text4k.json'))['per_sourc…
+  ↳ gate 0(d) on arm W's 8,000 NEW text rows -- interval from three measured files, no new job (+3 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ c=json.load(open('expQ/textarm/smoke/contain_chat.json')) ⏎ def walk(d,p=''): ⏎     if isinstance(d,dict): ⏎         for k,v in d.items(): ⏎             if isinstance(v,(dict,)) and len(str(v))>200: walk(v,p+k+'…
+  ↳ old = data/firstshot_text_ft_4k_teacher (+39 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ c=json.load(open('expQ/textarm/smoke/contain_chat.json')) ⏎ print('new keys:', list(c['new'].keys())) ⏎ for k,v in c['new'].items(): ⏎     print('---',k) ⏎     for kk in ('new_rows','old_ids_present','share_pres…
+  ↳ new keys: ['data/textarm_text_ft_12k', 'data/textarm_text_ft_12k_teacher'] (+18 lines)
+→ Bash: python3 - <<'EOF' | tee expQ/textarm/gate0/new_rows_bound.txt ⏎ import json ⏎ a=json.load(open('expQ/textarm/gate0/label_agree_text12k.json'))['per_source']['ALL'] ⏎ b=json.load(open('expQ/textarm/gate0/label_agree_text4k.json'))['per_sourc…
+  ↳ gate 0(d) on arm W's 8,000 NEW text rows -- an INTERVAL derived from three measured files, no new job (+6 lines)
+→ Bash: expmon verdict 204963 best "arm B's style-check twin of the held-out set is BUILT, CPU 0 GPU-h, COMPLETED 0:0: data/textarm_pagetype_ft_4k_holdout_annot = 450 of the 600 held-out pages carrying the page collections' OWN question and answer …
+  ↳ verdict recorded: 204963 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note -j 204972 --did "launched arm B's train-vs-eval overlap check" --saw "scripts/dedup/page_hash.py (frozen) with --extra for the 4,000 page-type training rows and the three held-out blocks, --num_proc 4, CPU 0 GPU-h" --next "0 con…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: expmon note -j 204934 --did "closed the verifier's gate 0(d) gap on arm W's 8,000 NEW text rows without a new job" --saw "from three measured files: 9,480 hits of 12,000; 3,183 of the shared 4,000; labels byte-identical on 3,803/4,000 so hi…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && python3 - <<'PYEOF' ⏎ import re ⏎ p='known_issues.md' ⏎ s=open(p).read() ⏎ old="The rate tracks the RECIPE: a 64-row step of arm R draws about 176 page images (87.5% of its rows carr…
+  ↳ patched known_issues row 105
+→ Bash: python3 - <<'PYEOF' ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old="The original wording blamed the node and it is wrong, kept and marked: arm R's full cell runs 132 s/step on homer-008 where its own smoke ran 84.3 on homer-012, but arm W's ful…
+  ↳ patched CAMPAIGN.md --time bullet
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff tell "At compressor_max_length 256 a document is TRUNCATED, not split into chunks: chunk_docs defaults False (pisco/collator.py:743), so pisco/mm_collator.py:602-607 and collator.py:88…
+  ↳ news naf4a87 posted by pisco:textarm: At compressor_max_length 256 a document is TRUNCATED, not split into chunks: chunk_docs defaults False (pisco/collator.py:743), so pisco/mm_collator.py:602-607 an (+1 lines)
+→ Bash: squeue -j 204972,204973,204974 -o "%.10i %.12j %.9T %.10M %R" 2>/dev/null; echo "--- early logs ---"; for f in expQ/textarm/cpu_204972.out expQ/textarm/cpu_204973.out expQ/textarm/label_check_204974.out; do echo "## $f"; tail -4 "$f" 2>/dev…
+  ↳ JOBID         NAME     STATE       TIME NODELIST(REASON) (+19 lines)
+→ Bash: sed -n '28,60p' scripts/textarm/dryrun_ft.py; echo "=== head of 204973 log ==="; head -12 expQ/textarm/cpu_204973.out
+  ↳ ap = argparse.ArgumentParser() (+45 lines)
+→ Bash: wc -l docs/textarm_results.md && sed -n '1,60p' docs/textarm_results.md
+  ↳ 122 docs/textarm_results.md (+60 lines)
+→ Bash: sed -n '60,122p' docs/textarm_results.md
+  ↳ has something to measure and arm R is worth its 24 GPU-hours. And the 8,000 new text rows are labelled as well as (+62 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎  ⏎ # 1. Table 1: extend the 0(d) control row block with the derived interval and the arm-B real-draw checks ⏎ old="| 0(d) like-for-like control | the same check on the 4…
+  ↳ deliverable updated
+→ Bash: squeue -j 204972,204973,204974 -o "%.10i %.9T %.8M" 2>/dev/null; echo "--- 204973 ---"; tail -6 expQ/textarm/cpu_204973.out; echo "--- 204974 ---"; tail -8 expQ/textarm/label_check_204974.out | grep -v "pad_token_id"
+  ↳ JOBID     STATE     TIME (+18 lines)
+→ Bash: expmon verdict 204974 best "gate 0(d) PASSES on arm B's REAL draw: the uncompressed decoder, answering 100 sampled rows of data/textarm_pagetype_ft_4k from the RAW pages (1,003,520 px, 48-token cap, same script as the teacher labels), repro…
+  ↳ verdict recorded: 204974 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: tail -4 expQ/textarm/cpu_204973.out; echo "---"; cat expQ/textarm/gate0/dryrun_pagetype.json 2>/dev/null | head -40
+  ↳ [dryrun] holdout2: 600 rows, sampled 200, no target 0, longest prompt 578 tokens, over 1024: 0, torch_call errors 0, <MEM>s per row 319.46 (+44 lines)
+→ Bash: expmon verdict 204973 best "gate 0(c) PASSES on arm B's REAL sets, CPU 0 GPU-h, COMPLETED 0:0 in 4 min: all four sets read through the real MultimodalFineTuningCollator at the finetune's own settings (text chunk limit 1,024, decoder prompt …
+  ↳ verdict recorded: 204973 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+12 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎ old="| 0(c) / 0(d) on arm B's REAL draw | the three checks the law owes before any arm-B GPU-hour: pages against every evaluation set, the real collator, the labels | 4,…
+  ↳ ok
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 5 — 2026-12-25 01:44 → 02:20. Woken by `expmon check`'s `starved…
+  ↳ 166 STATE.md
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | the law asks for a check on a SUBSET (arm W's 8,000 NEW text rows) and the frozen tool has no id filter, so the wake reports the superset's number and the verifier marks the claim unsupported (wake 4 → 5, …
+  ↳ | `expmon check` prints `starved util=0% over 63m` on a finetune whose steps are plainly advancing (arm R seed 42, job 2
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon display --exp textarm 2>&1 | tail -3; echo "=== gripe search ==="; expmon gripe --open --search "denominator sampled" 2>&1 | head -20
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (17 rows: 0 results + 17 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+3 lines)
+→ Bash: expmon gripe --open --search "n denominator" 2>&1 | head -12; echo "==="; expmon gripe --open --search "verdict warning" 2>&1 | head -12
+  ↳ == 14 open report(s) matching 'n denominator', every machine, newest first == (+24 lines)
+→ Bash: expmon gripe --same 2439a415 "campaign textarm wake 5, 2026-12-25: fired again on 'expmon verdict 204974 best' whose note says '100 sampled rows of data/... reproduces the stored answer on 86.0% of them against a bar of 70%' and names the c…
+  ↳ logged as a +1 of 2439a415 (entry ca186722) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && printf 'wake-when job:204810 max 13h\nfull\n' > NEXT && cat NEXT; echo "--- jobs now ---"; squeue -j 204972,204810,204936 -o "%.10i %.9T %.8M %.10L" 2>/dev/null
+  ↳ wake-when job:204810 max 13h (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -i 's/at 1.1 GPU-h of the 1.5 budgeted/at 1.2 GPU-h of the 1.5 budgeted/' campaign_textarm/STATE.md && sed -i 's/(CLOSED, PASS for parts a and c; 1.1 GPU-h of the 1.5 budgeted)/(CLOSED, PASS for …
+  ↳ campaign_textarm/STATE.md:12:- **Gate 0 is CLOSED and PASSES for parts (a) and (c)** at 1.2 GPU-h of the 1.5 budgeted. The full table (every (+3 lines)
+**Campaign textarm (widening PISCO's question-finetune training set) — wake 5 done. Nothing needed from you.**
+
+## Done this wake
+- **Arm B's three remaining safety checks launched; two are already back and both pass.** Arm B is the arm that adds 4,000 question rows on tables, web pages, app screens and diagrams.
+  - **Labels: 86.0% of 100 sampled rows** (bar 70%) — the uncompressed decoder, reading the raw pages, reproduces the stored training answer (job 204974, 0.07 GPU-h). It is a floor: several "misses" are wording, e.g. "0" for "0 Followers".
+  - **Real training collator: 0 failing rows of 800** (200 rows in each of the four built sets) — no row without an answer to train on, longest decoder prompt 585 tokens against the 1,024 budget, no `<MEM>`-count errors (job 204973, CPU).
+  - **Pages against all 8 evaluation sets** still running (job 204972, CPU, no GPU cost); the bar is zero confirmed matches.
+- **Closed the checker's open doubt about the extra text rows with no new job.** The law wanted the label check on arm W's 8,000 *new* text rows alone; no file held that number. Three measured files pin it exactly: the new rows contain the reference answer on **76.2% to 81.2%** — passes the 70% bar at both ends (`expQ/textarm/gate0/new_rows_bound.txt`).
+- **Corrected a claim from the previous wake.** "The step rate tracks the recipe" is only half backed: it is established that the slow arm is not slow because of the machine (same node, same minutes: 133 vs 79 seconds per step), but *why* it is slow is unknown — it has the same rows as the earlier baseline finetune, which ran at 86. Two causes ruled out at zero GPU cost: no training-code change between the two launches, and the 256-token text limit truncates rather than making more chunks. Law and known-issues row corrected.
+- **Style-check set measured**: the second version of arm B's 600-question test, built from the page collections' own questions, covers **450 of 600** — app screens yield none (that collection stores captions, not questions). Recorded for your checkpoint.
+
+## Running now
+| job | what | progress |
+|---|---|---|
+| 204810 | arm R, seed 42 (does the chunk limit or the rows carry the gain?) | step 89 of 499 = 5,696 of 31,936 rows, 133 s/step |
+| 204936 | arm W, seed 42 (more text rows) | step 40 of 624 = 2,560 of 40,000 rows, 79 s/step, finishes inside its wall |
+| 204972 | arm B pages vs every evaluation set | CPU, hours |
+
+The `starved GPU 0%` flag on arm R is the known benign case: the job is waiting on image decoding, not hung — its steps keep advancing. Not killed.
+
+## Next
+Wake when arm R leaves the queue (it will hit its wall near step 402, within ~11.5 h) and relaunch it with a 23-hour wall — it resumes from its step-400 checkpoint, losing ~2 steps.
+
+**Heads-up for later, no action now:** arm R seed 42 is on course for 18.5 GPU-hours against the 12 budgeted per seed. If seed 43 is as slow, the campaign would land near 134 of its 120 GPU-hours. This goes to you inside the arm-B checkpoint, with the cheapest option first — not as a separate question.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:204810 max 13h", "summary": "Launched arm B's three owed pre-training checks; two already pass (labels 86.0% of n=100 vs a 70% bar, job 204974; 0 failing rows of 800 through the real collator, job 204…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.8110 turns=60 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:204810 max 13h", "summary": "Launched arm B's three owed pre-training checks; two already pass (labels 86.0% of n=100 vs a 70% bar, job 204974; 0 failing rows of 800 through the real collator, job 204973), the page-vs-eval overlap check (job 204972, CPU) is running. Closed the verifier's gate-0(d) gap with no new job: arm W's 8,000 NEW text rows contain the reference answer on 76.2-81.2% (interval derived from three measured …", "launched": ["204972 scripts/textarm/cpu.sbatch scripts/dedup/page_hash.py --extra pagetype sets (CPU, 0 GPU-h, --ok-exit 3)", "204973 scripts/textarm/cpu.sbatch scripts/textarm/dryrun_ft.py on the 4 arm-B sets (CPU)", "204974 scripts/textarm/label_check.sbatch check data/textarm_pagetype_ft_4k 100 (GPU, 0.07 GPU-h)"], "verdicts": [{"jobid": "204974", "verdict": "best", "note": "gate 0(d) on arm B's real draw: 86.0% of n=100 sampled rows, bar 70% - PASS"}, {"jobid": "204973", "verdict": "best", "note": "gate 0(c) on arm B's real sets: 0 failing rows of 800 sampled, longest prompt 585 of a 1,024 budget - PASS"}, {"jobid": "204963", "verdict": "best", "note": "style-check twin built: 450 of 600 held-out questions, app screens 0 (that collection stores captions)"}], "gripes": ["ca186722 (+1 of 2439a415): expmon verdict's 'no n stated' warning fired on a note saying '100 sampled rows ... 86.0% of them' and naming its control; accept '<N> sampled rows' as a denominator, not only the literal n=<N>"]}
+== final:
+{"next":"wake-when","wake_when":"job:204810 max 13h","summary":"Launched arm B's three owed pre-training checks; two already pass (labels 86.0% of n=100 vs a 70% bar, job 204974; 0 failing rows of 800 through the real collator, job 204973), the page-vs-eval overlap check (job 204972, CPU) is running. Closed the verifier's gate-0(d) gap with no new job: arm W's 8,000 NEW text rows contain the reference answer on 76.2-81.2% (interval derived from three measured files, bar 70%, expQ/textarm/gate0/new_rows_bound.txt). Recorded the style-check twin: 450 of 600 questions, app screens not coverable (job 204963). Corrected the previous wake's unbacked attribution of arm R's slow step rate in CAMPAIGN.md and known_issues (not the machine; cause unknown; engine drift and extra chunks ruled out at 0 GPU-h). Both finetunes healthy and advancing (arm R step 89/499, arm W step 40/624). Spend about 10 of 120 GPU-h; arm R's overrun risk re-derived and parked for the arm-B owner checkpoint.","launched":["204972 scripts/textarm/cpu.sbatch scripts/dedup/page_hash.py --extra pagetype sets (CPU, 0 GPU-h, --ok-exit 3)","204973 scripts/textarm/cpu.sbatch scripts/textarm/dryrun_ft.py on the 4 arm-B sets (CPU)","204974 scripts/textarm/label_check.sbatch check data/textarm_pagetype_ft_4k 100 (GPU, 0.07 GPU-h)"],"verdicts":[{"jobid":"204974","verdict":"best","note":"gate 0(d) on arm B's real draw: 86.0% of n=100 sampled rows, bar 70% - PASS"},{"jobid":"204973","verdict":"best","note":"gate 0(c) on arm B's real sets: 0 failing rows of 800 sampled, longest prompt 585 of a 1,024 budget - PASS"},{"jobid":"204963","verdict":"best","note":"style-check twin built: 450 of 600 held-out questions, app screens 0 (that collection stores captions)"}],"gripes":["ca186722 (+1 of 2439a415): expmon verdict's 'no n stated' warning fired on a note saying '100 sampled rows ... 86.0% of them' and naming its control; accept '<N> sampled rows' as a denominator, not only the literal n=<N>"]}
+== rc=0 secs=862
+== verify: fail
+== codereview: none

@@ -1,6 +1,6 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-25 01:25, after gate 0 closed. Rewritten whole each time a gate decides — never appended.**
+**Last rewritten 2026-12-25 02:05 (wake 5), with arm B's checks in flight. Rewritten whole each time a gate decides — never appended.**
 
 ## What this campaign asks, in plain words
 
@@ -21,7 +21,7 @@ nothing else** — no plain text, no tables, no web pages, no app screens, no di
 
 ---
 
-## Table 1 — Gate 0, feasibility (CLOSED, PASS for parts a and c; 1.1 GPU-h of the 1.5 budgeted)
+## Table 1 — Gate 0, feasibility (CLOSED, PASS for parts a and c; 1.2 GPU-h of the 1.5 budgeted, arm B's own checks included)
 
 Gate 0 asks whether this campaign can measure anything at all, before it spends a GPU-hour on training.
 
@@ -36,7 +36,11 @@ Gate 0 asks whether this campaign can measure anything at all, before it spends 
 | 0(c) the same for arm B's new page-type rows | idem, trial build only | 200 sampled rows | **0** without a target, longest prompt **570** tokens, **0** over 1,024; 0 of its pages shared with a training page | 0 and 0 | **PASS (trial size only)** | 204723 / 204733 |
 | 0(d) label quality, arm W | the stored training answer must contain the row's reference answer | **12,000** rows (the law asked 100) | **79.0%** | ≥ 70% | **PASS** | 204934 |
 | 0(d) like-for-like control | the same check on the 4,000 text rows already in use | 4,000 rows | **79.6%** | — (control, no bar) | arm W's new rows are **0.6 pt** behind the rows in use | 204960 |
+| 0(d) the law's own question: the **8,000 NEW rows alone** | the three files above pin it to an interval: 9,480 hits of 12,000 minus the shared 4,000's hits, which the 95.1% byte-identical labels hold inside ±197 | 8,000 rows | **76.2% to 81.2%** | ≥ 70% | **PASS at both ends** | CPU, `gate0/new_rows_bound.txt` |
 | 0(d) label quality, arm B | idem, trial build | 100 rows | **91.0%** | ≥ 70% | **PASS (trial size only)** | 204734 |
+| 0(c) on arm B's REAL draw | the four built sets read through the real training collator at the finetune's own settings | 200 sampled rows of each of the 4 sets = 800 rows | **0** without a target, longest prompt **585** tokens, **0** over 1,024, 0 collator errors, 319–336 slots per row | 0 and 0 | **PASS** | 204973 |
+| 0(d) label quality, arm B's REAL draw | the uncompressed decoder answers sampled rows from the raw pages | 100 rows | **86.0%** (a floor: several misses are wording — "0" for "0 Followers") | ≥ 70% | **PASS** | 204974 |
+| pages against every evaluation set, arm B | none of the new pages may sit in an evaluation set | 4,000 + 600 + 600 + 450 rows vs 8 evaluation sets | *running* | 0 confirmed matches | *in flight* | 204972 |
 | 0(d) plumbing, arm R | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .543 → .558, 0 NaN / 0 OOM / 0 traceback | all clean | **PASS** | 204809 |
 | 0(d) plumbing, arm W | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .520 → .434, 0 NaN / 0 OOM / 0 traceback, held-out loss .650 | all clean | **PASS** | 204935 |
 
@@ -90,6 +94,10 @@ on documents, against the owner's "good enough" bar of 2 pt. Sources: `expQ/text
   else means both matter.
 - **gate B** (arm B, new page types): ≥ **+3 pt** with the interval above 0, at both seeds, on a 600-question
   held-out set of tables, web pages, app screens and diagrams — behind an owner checkpoint, nothing trained yet.
+  The law also requires a **style check**: the same held-out pages with the page collections' OWN questions, so a gain
+  cannot be the question generator's style. That second version is built (job 204963) and covers **450 of the 600**
+  questions — diagrams 150, web pages 150, tables 150, **app screens 0**: the screen collection stores captions, not
+  questions. App screens will therefore be judged on the generated questions alone.
 
 ---
 
@@ -99,24 +107,27 @@ on documents, against the owner's "good enough" bar of 2 pt. Sources: `expQ/text
 |---|---|---|---|---|---|---|
 | **T-full** (the baseline, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
 | **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 499 | 256 | — (done) | baseline of gate C |
-| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 24 + 2 reads | seed 42 training, 15% of its epoch |
-| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 30 + 4 + 3 labels | seed 42 training, 2% of its epoch |
+| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 24 + 2 reads | seed 42 training, 18% of its epoch (step 89 of 499) |
+| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 30 + 4 + 3 labels | seed 42 training, 6% of its epoch (step 40 of 624) |
 | **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams | 36,000 | 563 | 1,024 | 27 + 4 + 3 labels | behind the owner checkpoint, not started |
 | **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 24 + 4 | only if an arm passes |
 
-**Spend so far: about 8.6 GPU-hours of the 120 budgeted** — the two baseline reads 2.4, gate 0 itself 1.1 (two
+**Spend so far: about 9.6 GPU-hours of the 120 budgeted** — the two baseline reads 2.4, gate 0 itself 1.1 (two
 20-step smokes and one crashed check), teacher labelling of the 12,000 text rows 1.53 (out of arm W's own 3-hour
-label allowance), and the two finetunes in flight about 3.5 so far. Every other gate-0 check cost zero GPU time:
+label allowance), and the two finetunes in flight about 4.5 so far. Every other gate-0 check cost zero GPU time:
 they run on 4 CPUs with no GPU at all.
 
 ---
 
 ## Operational note worth keeping
 
-Per-step training cost tracks the **recipe**, not the machine. On one uncontended A100 node running only these two
-jobs, arm R (32,000 rows, 87.5% of them carrying page images) takes **132 seconds per step** while arm W (40,000
-rows, 70% carrying images) takes **79 seconds per step**, measured in the same minute. A 20-step smoke's progress
-bar is no guide: at its second step it read 137 s/step where the run settles at 79, because that figure is a
-running average inflated by a 220-second first step. Wall-clock requests are therefore derived from a full cell's
-settled rate, with the knowledge that a run that overruns resumes from its last 100-step checkpoint and loses at
-most about 100 steps.
+Per-step training cost does **not** track the machine. On one uncontended A100 node running only these two jobs, in
+the same minutes, arm R (32,000 rows, 87.5% of them carrying page images) takes **133 seconds per step** while arm W
+(40,000 rows, 70% carrying images) takes **79**. What the cost *does* track is not established: the image share
+explains at most a quarter of that gap, and arm R has exactly the rows and image share of the earlier baseline
+finetune, which ran at **86** seconds per step. Two explanations were ruled out at no GPU cost — the training code is
+byte-identical between the two launches, and the 256-token text limit truncates rather than splitting a document into
+more pieces (`chunk_docs` is off), so it can only remove work. A 20-step smoke's progress bar is no guide either: at
+its second step it read 137 s/step where the run settles at 79, because that figure is a running average inflated by a
+220-second first step. Wall-clock requests are therefore derived from a full cell's settled rate, with the knowledge
+that a run that overruns resumes from its last 100-step checkpoint and loses at most about 100 steps.
