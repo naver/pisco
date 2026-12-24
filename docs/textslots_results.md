@@ -1,7 +1,7 @@
 # Text slots: does a page's own words, compressed beside its image, make a trained model answer better?
 
 Campaign `textslots` (armed 2026-12-24, window to 2027-03-24). The law is `campaign_textslots/CAMPAIGN.md`; live
-state is `campaign_textslots/STATE.md`. **Rewritten whole whenever a gate decides. Last rewrite: 2026-12-25, wake 4 — gate 0 is COMPLETE.**
+state is `campaign_textslots/STATE.md`. **Rewritten whole whenever a gate decides. Last rewrite: 2026-12-25, wake 5 — gate 0 COMPLETE, the probe's slot-matched control measured.**
 
 **The question (owner).** Each page of a document is transcribed once, offline, by the uncompressed Qwen3.5-4B, and
 those words are compressed into extra `<MEM>` slots next to the page image's own slots. With a model that was never
@@ -10,7 +10,8 @@ that carry both kinds of slots gain **at least 5 points** over today's reference
 larger than giving the page the same number of extra *image* slots, and what does the transcription cost at indexing
 time?
 
-**Nothing is trained yet.** Gate 0 (feasibility) has PASSED in full. The probe (arm P, nothing trained) is now running its first cell. Tables 2–4 are empty by design.
+**Nothing is trained yet.** Gate 0 (feasibility) has PASSED in full. The probe (arm P, nothing trained) has its first
+number — the slot-matched control, table 2 — and its two main cells are running at both seeds. Tables 3–4 are empty by design.
 
 ---
 
@@ -52,15 +53,28 @@ about **4.4 GPU-hours**, not the 12 budgeted.
 
 ## Table 2 — the probe and the trained arm (documents)
 
-No result yet. The probe (arm P, nothing trained, both seeds) is open: its first cell — the **slot-matched control**, the reference finetune reading the same 1,500 questions with its *image* slots at 5 tokens per slot instead of 8 (1.6× the slots, so at least as many as the text-slot condition uses) — is running (job 204943, seed 42). The image and image+text reads of the three blocks follow. The finetune (arm T) is funded only if the probe clears gate 1. Columns fixed now so no number arrives without its
-context: arm | seed | what is compressed | n pairs | judge accuracy ↑ (%) | baseline `ft_P` ↑ (%) | difference (pt,
-95 % CI, McNemar p, won / lost) | seed floor (pt) | uncompressed decoder ↑ (%) on the same questions | **gap to
-uncompressed (pt) ↓, owner's 2-pt bar** | compression (8 tokens per slot, slots per page, slots per question) |
-**indexing cost per page (s: transcription + compression) ↓** | answers at the 512-token cap (%) | health | verdict.
+**One cell has a number: the slot-matched control.** Nothing is trained. The probe (arm P) reads the same
+reference finetunes three ways on the same 1,500 document questions — page images alone, page image **then its
+transcription**, and page images at **5 tokens per slot** instead of 8 (1.6× the slots, so at least as many as the
+image+text condition uses). The third of those is finished at seed 42; the other two are running at both seeds.
 
-Known now for that table: the reference finetunes score **.650** (seed 42) and **.646** (seed 43) on these 1,500
-document questions, the uncompressed decoder **.824**, and the untrained read of text slots used **654.5 slots per
-question against 431.9** for images alone (**1.52×**). Transcription costs **0.185 s per page** (wall, one A100).
+| arm / cell | seed | what is compressed | n pairs | judge accuracy ↑ (%) | reference `ft_P` as recorded ↑ (%) | difference (pt, 95 % CI, McNemar won/lost, p) | uncompressed decoder ↑ (%) on the same questions | gap to uncompressed (pt) ↓, owner's 2-pt bar | compression (tokens per slot · slots per question) | indexing cost per page (s) ↓ | answers at the 512-token cap (%) | health | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **P, slot-matched control** (job 204943) | 42 | page images only, **5 tokens per slot** | 1,500 | **67.8** (InfoVQA 53.6 · MP-DocVQA 75.8 · SlideVQA 74.0) | 65.0 | **+2.8 [+0.9, +4.6]**, 119 / 77, p .003 — *cross-code, reported only* | 82.4 | **−14.6** | 5 · 687.4 | 0 (no transcription) + 0.448 compression | 0.0 (longest answer 88 words) | 1,500 judged · 0 unparseable · 0 empty · 0 `exceeds` | measured |
+| **P, image-only re-read** (job 204964 / 204965) | 42 / 43 | page images, 8 tokens per slot | 3 × 500 each | running | — | — | 82.4 | — | 8 · ≈ 430 | 0 + ≈ 0.3 | — | — | — |
+| **P, image + page words** (same jobs) | 42 / 43 | page image **then its transcription** | 3 × 500 each | running | — | — | 82.4 | — | 8 · ≈ 655 (**1.52×**) | 0.185 + ≈ 0.45 | — | — | — |
+
+**In plain words.** Giving the page images more slots, with no transcription and no training, already buys **+2.8
+points** of judge accuracy — in line with the **+3.7 / +3.6** points the recorded 4-tokens-per-slot reads show. That is
+the number the page's own words must beat: gate 1 funds the finetune only if image + page words beats page images
+alone by at least 3 points at both seeds **and** is no worse than this cheaper slot knob. The one caveat on this row:
+the reference `.650` it is compared against was written by an older version of the shared evaluation script, so the
+comparison is reported, never used to decide. The deciding comparison pairs two files written by the **same** job —
+which is exactly what the two running cells produce.
+
+The remaining columns of this table (arm T, the trained model) stay empty by design: the finetune is funded only if
+the probe clears gate 1. Known now for it: the reference finetunes score **65.0** (seed 42) and **64.6** (seed 43) on
+these questions, the uncompressed decoder **82.4**.
 
 **A second line at gate 2, on the owner's request of 2026-12-24 — it reports, it decides nothing here.** This
 campaign is still decided by its own bar (at least +5 points at both seeds). Beside it, the result will also be stated
@@ -98,3 +112,13 @@ epoch; the 85,000 page transcriptions cost ≈ **4.4 GPU-h** at the measured rat
   whole-population word overlap `expQ/textslots/gate0/tx_overlap_full.json`; block disjointness
   `expQ/textslots/gate0/block_disjoint.json`; set builds **204887 / 204888 / 204942**
   (`expQ/textslots/cpu_204887.out`, `cpu_204888.out`, `cpu_204942.out`; audits `expQ/textslots/textsets_vl_r{1,2,3}/audit.json`).
+
+### Evidence behind table 2
+- Slot-matched control: job **204943** (gpu-be homer-012, 27:46 = 0.46 GPU-h, COMPLETED 0:0), result
+  `expQ/textslots/P_s42/eval/mm_docqa_pisco_r5_px1003520_mnt512_mm_docqa_1500_1m.json`, log
+  `expQ/longdoc/eval_mnt_204943.out`; pairing against the recorded reference read
+  (`expQ/longread/ctl_P_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json`, job 195853) in
+  `expQ/textslots/gate1/rate5_vs_recorded_s42.txt`.
+- The two running probe cells: jobs **204964** (seed 42) and **204965** (seed 43), `scripts/longdoc/eval_seq.sbatch`,
+  six sets each in one job, `MNT=512 PX=1003520`, `--exclude='homer-[005-009]'`, logs
+  `expQ/longdoc/eval_seq_20496{4,5}.out`, results under `expQ/textslots/P_s4{2,3}/eval/`.
