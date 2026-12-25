@@ -2849,3 +2849,15 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
   - saw: s42 loss .591->.376, eval .3109; s43 .561->.319, eval .2932; 0 NaN/OOM/traceback; 177.3/174.6 s/step against the reference's 88.7 over its OWN steps 100-200, so 2.00x, not wake-10's 2.30x (that read tqdm's smoothed 75 s/it display)
   - next: both cells end about 05:30 on 2026-12-26, inside --time 27:00:00; gate-2 guard controls already carry today's md5s in expQ/firstshot/ctl_P_s4x/eval, so no control re-read is owed; 0 submissions this wake
 - 2026-12-25 18:36 [job 205317] verdict: best — arm T seed-42 20-step smoke: health OK (20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905 vs reference smoke 0.5185); 175 s/step steady, CONFIRMED by the full cells (177.3 / 174.6 over steps 100-200). CORRECTED at wake 11: that is 2.00x the reference finetune, not the 2.30x first recorded - the reference runs at 88.7 s/step over its OWN steps 100-200 (train_runtime 3.875e+04/437 = 88.7), while 75 s/it was only tqdm's smoothed display. The compressor token count (2.33x per document row) is a CEILING on a whole cell's ratio, not an explanation of it
+- 2026-12-25 18:53 [job 205960] did: arm-B gate precondition read, T-full seed 42
+  - saw: 600-question held-out page-type set + its 450-question annotation twin, MNT=512 PX=1003520 TOPK=4, the documents settings; time 1:00:00 from 1.12 s/answer measured on job 204646
+  - next: pair against the uncompressed read 205962 for the law's uncompressed - T-full >= +10 pt precondition
+- 2026-12-25 18:53 [job 205961] did: arm-B gate precondition read, T-full seed 43
+  - saw: same two sets, same settings as 205960, only the model path differs
+  - next: the law needs the known positive at BOTH seeds before arm B may be trained
+- 2026-12-25 18:53 [job 205962] did: arm-B gate precondition read, uncompressed decoder
+  - saw: MODE=base on the same two sets; base mode uses the checkpoint only for decoder_model_name Qwen/Qwen3.5-4B and writes to expQ/base_qwen35_4b/eval (known_issues)
+  - next: uncompressed - T-full on the 600-question set decides whether arm B is worth 34 GPU-h
+- 2026-12-25 18:57 [exp textarm] did: wake 8: executed the owner REQUEST — arm B's 1.5 GPU-h precondition read, three jobs
+  - saw: 600-question held-out page-type set + 450-question annotation twin read by T-full s42 (205960), T-full s43 (205961) and the uncompressed decoder (205962), documents settings; no gate decided, no new result file
+  - next: pair them: the set decides only if uncompressed - T-full >= +10 pt at both seeds, else arm B is not trained; then launch arm R s43's gate-C read
