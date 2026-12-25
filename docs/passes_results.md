@@ -11,9 +11,11 @@ does that reach the answers after the question finetune?
 finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
 and both seeds above 0, no other test set losing.
 
-**Where it stands (2026-12-26 07:40).** The feasibility gate passed in both its parts and both cheap pre-checks
-cleared, so the first trained arm — two passes — is now **training** (about 68 GPU-hours, due 2026-12-29). No model
-with more than one pass exists yet, so nothing is known about the question itself.
+**Where it stands (2026-12-26 08:40).** The feasibility gate passed in both its parts and both cheap pre-checks
+cleared, so the first trained arm — two passes — is **training**: 67 of its 4,978 optimizer steps done at 08:30, about
+68 GPU-hours, due 2026-12-29. Beside it, the one-pass control finetune of seed 42 is being read on the deciding 5,000
+questions for the first time (job 206673, about 1.5 GPU-hours). No model with more than one pass exists yet, so
+nothing is known about the question itself.
 
 ---
 
@@ -137,6 +139,24 @@ bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it 
   own logs (jobs 199747, 199748, 201221), and the remaining two are identical to job 198524's log
   (`expQ/passes/armC_md5_check.txt`). So no control model has to be re-read, and the 4 GPU-h the law reserves for
   that stays unspent.
-- **The two control finetunes are ready to be read on the 5,000 questions**, which has never been done: the pointer
-  directories `expQ/passes/ctl_D_s42` and `ctl_D_s43` exist, so their answer files land inside this campaign's own
-  output directory instead of the previous campaign's.
+- **The blocking known positive the pairing must recover, on files already on disk** (job-free, 1.9 s,
+  `expQ/passes/armC_known_positive.txt`): the uncompressed decoder beats the one-pass control finetune of seed 42 by
+  far more than the required 10 points on the same document questions.
+
+| Known positive, judge accuracy (%, higher better), 1,500 gating document questions, paired question by question | Uncompressed decoder (%) | One-pass control, seed 42 (%) | Difference (pt, + = uncompressed better) | 95% interval (pt) | Questions won / lost | Bar | Verdict |
+|---|---|---|---|---|---|---|---|
+| All three sources (n = 1,500 paired) | 82.4 | 64.1 | **+18.3** | [+15.9, +20.5] | 319 / 44 | ≥ +10 pt | **PASS** |
+| Infographics (n = 500) | 72.8 | 48.0 | +24.8 | [+20.2, +29.4] | 139 / 15 | — | — |
+| Scanned document pages (n = 500) | 92.6 | 73.8 | +18.8 | [+14.8, +22.8] | 105 / 11 | — | — |
+| Slides (n = 500) | 81.8 | 70.4 | +11.4 | [+7.6, +15.0] | 75 / 18 | — | — |
+
+  Exact-McNemar p < 0.001 on every row. This re-derives the figure recorded on 2026-12-18 (+18.3 pt [+15.9, +20.5])
+  to the decimal, which is what the law asks for before any answer read is paid for.
+
+- **The two control finetunes have never been read on the 5,000 questions; seed 42's read started this wake**
+  (job 206673, `expQ/lowrate/eval_rate_206673.out`, due about 10:30). The pointer directories
+  `expQ/passes/ctl_D_s42` and `ctl_D_s43` are symbolic links to the two finetunes
+  (`ls -l` prints the targets; their connector weights differ, 6b8d9d23 against f3bc774d, so the two pointers really
+  hold two different models), and the read writes into `expQ/passes/ctl_D_s42/eval/` — inside this campaign's own
+  output directory, not the previous campaign's. The read repeats, flag for flag, the form every later arm read must
+  use: one set per job, answer cap 512 tokens, 1,003,520-pixel pages, the nodes where image answers move excluded.
