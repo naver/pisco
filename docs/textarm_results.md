@@ -22,7 +22,9 @@ nothing else** — no plain text, no tables, no web pages, no app screens, no di
 
 ---
 
-## Table 1 — Gate 0, feasibility (CLOSED IN FULL, PASS; 1.2 GPU-h of the 1.5 budgeted, every arm-B check included)
+## Table 1 — Gate 0, feasibility (PASS on every check run; CLOSED for arms R and W, 1.2 GPU-h of the 1.5 budgeted.
+Arm B still owes two of them: the teacher labels for its 4,000 training rows, running now as job 206036, and its
+20-step smoke, which waits for a free training slot — both are the last two rows of the table)
 
 Gate 0 asks whether this campaign can measure anything at all, before it spends a GPU-hour on training.
 
@@ -44,6 +46,8 @@ Gate 0 asks whether this campaign can measure anything at all, before it spends 
 | pages against every evaluation set, arm B | none of the new pages may sit in an evaluation set | 4,000 training + 600 deciding + 600 repeat + 450 style-check rows (22,600 page images) vs 8 evaluation sets | **0** images confirmed by pixels, **0** exact hashes, **0** training rows and **0** evaluation rows touched, in all 32 set pairs. The hash shortlist alone flags 399 / 31 / 73 / 24 pages against one set of screenshots — every one rejected at the pixel test (same template, different page). The tool's own control on this run finds 295 of 300 planted copies | 0 confirmed matches | **PASS** | 204972 (CPU, 0 GPU-h) |
 | 0(d) plumbing, arm R | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .543 → .558, 0 NaN / 0 OOM / 0 traceback | all clean | **PASS** | 204809 |
 | 0(d) plumbing, arm W | 20-step smoke of the finetune | 1,280 rows | config check 0 unexpected, loss .520 → .434, 0 NaN / 0 OOM / 0 traceback, held-out loss .650 | all clean | **PASS** | 204935 |
+| 0(d) training labels, arm B | the teacher (uncompressed decoder) writes the training answer of every new page-type row, into `data/textarm_pagetype_ft_4k_teacher` | 4,000 rows | **running** (submitted 2026-12-25 20:25, `--time 2:00:00` from 1.09 s/row measured on job 204974) | the set builds, and its labels already pass 86.0% on a 100-row sample | **open** | 206036 |
+| 0(d) plumbing, arm B | 20-step smoke of the finetune | 1,280 rows | **not run** — two finetunes are in flight, which is the campaign's limit, so no training slot is free | config check 0 unexpected, loss finite, 0 NaN, no OOM | **owed before arm B trains** | — |
 
 **Label quality per source, arm W's 12,000 rows against the 4,000 already in use** (share whose stored training
 answer contains the reference answer, ↑ better; bar 70%):
@@ -223,13 +227,14 @@ of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm
 | **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 437 | 256 | — (done) | baseline of gate C |
 | **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959) |
 | **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, its six-set read chained as 205958) |
-| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes and its precondition now passes too (table 2d); its teacher labels and its 20-step smoke are not run yet |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes and its precondition now passes too (table 2d); its teacher labels are being written now (job 206036) and its 20-step smoke waits for a free training slot |
 | **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | only if an arm passes; proposed for dropping in the budget question |
 
-**Spend: about 42.4 GPU-hours of the 120 budgeted, with another 35 running.** Done: baseline reads 2.4, gate 0
-1.2, teacher labelling 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the two seed-42 reads
-3.0, the two 20-step smokes 1.1, arm B's precondition read 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14,
-arm W's seed-43 read ≈ 2, arm R's seed-43 read ≈ 1. **Finishing everything in the law is about 110 GPU-hours with
+**Spend: about 41.3 GPU-hours of the 120 budgeted, with another 36 running.** Done: baseline reads 2.4, gate 0
+1.2 (which already contains the two 20-step smokes, 1.1 — an earlier version of this line counted them twice and
+read 42.4), teacher labelling for arm W 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the
+two seed-42 reads 3.0, arm B's precondition read 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14, arm W's
+seed-43 read ≈ 2, arm R's seed-43 read ≈ 1, arm B's teacher labels ≈ 1.4. **Finishing everything in the law is about 110 GPU-hours with
 arm B and without arm S, about 138 with both** — the budget question now with the owner
 (`campaign_textarm/BLOCKED.md`), where dropping arm S is the recommendation.
 

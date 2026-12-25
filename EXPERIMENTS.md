@@ -2878,3 +2878,9 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-25 19:56 [exp textarm] did: wake 9: decided arm B's precondition, launched arm R seed 43's gate-C read (205969), wrote the owner checkpoint. The three entries above dated 19:55 (saw: x / xxx / probe) are junk from probing the note guard - ignore them
   - saw: GATE B PRECONDITION PASSES at both seeds on both versions. Uncompressed minus text arm, 600-question held-out page-type set: +22.5 pt (s42) / +25.5 (s43); 450-question annotation twin +14.7 / +14.4. Bar +10. Tables +45 to +56 pt, app screens saturated. 1.07 GPU-h
   - next: arm B waits on the owner (BLOCKED 2: drop arm S so it fits in 120 GPU-h; BLOCKED 3: its 2 GPU-h labels + smoke). Gates A and C decide at seed 43 on jobs 205958 and 205969
+- 2026-12-25 20:20 [job 206036] did: arm B teacher labels: the uncompressed decoder relabels all 4,000 page-type rows (tables/web/screens/diagrams) into data/textarm_pagetype_ft_4k_teacher
+  - saw: gate 0(d) check on the same rows passed 86.0% (n 100, bar 70%, job 204974) at 1.09 s/row; --time 2:00:00 = 4,000 x 1.09 s + load + merge, x1.25
+  - next: the 20-step smoke ft_ta.sbatch B 42 once a training slot frees (CAMP_MAX_TRAIN=2 is full); arm B's finetunes stay behind the owner
+- 2026-12-25 20:24 [exp textarm] did: wake 10: took the question the escalation check returned (arm B's gate-0(d) preparation) and launched arm B's teacher labels, job 206036
+  - saw: CAMP_MAX_TRAIN=2 is full, so arm B's 20-step smoke waits for a free slot; CAMP_MAX_CELLS=30 with 28 used while arm B still needs 5 cells - written into the owner's budget question
+  - next: wake on job 205958: gate A at seed 43, the arm-B smoke into the freed slot, and 206036's verdict; 1 submission this wake

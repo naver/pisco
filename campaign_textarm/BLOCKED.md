@@ -1,6 +1,15 @@
-# Owner checkpoint — campaign textarm, 2026-12-25 (wake 9)
+# Owner checkpoint — campaign textarm, 2026-12-25 (updated wake 10, 20:30)
 
-Two questions. **Nothing is stalled while you read:** arm R seed 43 (job 205959) and arm W seed 43 (job 205957)
+**One question left for you: the budget (below).** It appears twice — section 2 has the current numbers,
+section 1 is the earlier copy of the same question, kept because the harness restores an unanswered question.
+Answering either one closes both.
+
+**The second question — arm B's 2 GPU-hour preparation — is gone from this file: the loop was told the law
+already gives it that decision, so it took it.** The teacher labels for arm B's 4,000 new training rows are
+being written now (job 206036, about 1.4 GPU-hours). Its 20-step start-up test waits for a free training slot.
+Neither commits the 31 GPU-hours of arm B's real training, which still waits for your answer below.
+
+**Nothing is stalled while you read:** arm R seed 43 (job 205959) and arm W seed 43 (job 205957)
 are training, and both of their reads are already chained behind them (jobs 205969 and 205958). They finish on
 their own and the campaign keeps writing results without an answer here.
 
@@ -54,24 +63,15 @@ the campaign cannot separate "4,000 text rows" from "4,000 more rows of any kind
 held-out set, with its interval above zero, at both seeds** — your standing document bar applied to this set. The
 law asks you to confirm it before any arm-B training hour.
 
-## 3. Arm B's two-hour preparation, so its training can start the moment you answer question 2
+**A second cap, found at wake 10, which (i) and (ii) both need you to lift:** the campaign may launch **30 jobs in
+total** (`CAMP_MAX_CELLS=30` in its settings file, which the loop may not edit). **28 are used** after today's
+teacher-labelling job. Arm B needs **5 more** — one start-up test, two trainings, two reads — so option (ii) needs
+the job allowance raised to about **34**, and option (i) with arm S as well to about **40**. This is a counter, not
+GPU time: the GPU-hour figures in the table above do not change. Option (iii) needs no change. Please say the new
+number together with your choice; without it the loop stops at 30 and writes a new question.
 
-**In plain words:** arm B needs two cheap things built before any of its real training can start — teacher answers
-for its 4,000 new training rows (≈ 1.2 GPU-h) and a 20-step smoke run to prove the recipe starts and to time it
-(≈ 0.5 GPU-h). Neither depends on which option you pick in question 2 and neither commits the 31 GPU-hours of
-training. Doing them now means arm B starts the hour you answer instead of a day later.
-
-- **What it costs:** about **2 GPU-hours** of the 120, 1.7% of the budget.
-- **What it risks:** if you answer (iii) — stop after arms R and W — those 2 hours are spent for nothing.
-- **What it weakens:** nothing. No judge, no guard, no rule. It only writes one new data set
-  (`data/textarm_pagetype_ft_4k_teacher`) and one smoke log, both discardable.
-- **Not blocked after all:** the open hand-off `e84bf8` (a crash in the relabelling script) does **not** apply
-  here — it only fires on a set that was already relabelled, and arm B's rows have never been. Checked on disk
-  this wake (`data/textarm_pagetype_ft_4k` has no `gold_label` column).
-
-**I recommend doing it now:** build the teacher labels and run the 20-step smoke, ≈ 2 GPU-hours, which also
-closes the last open piece of gate 0 (arm B's plumbing). The 31 GPU-hours of arm B's two finetunes stay behind
-question 2.
+**What the loop does with the last 2 jobs meanwhile:** it keeps them for a restart of a seed-43 training that runs
+out of wall-clock time and for its read — the only unplanned work the law lets it do on its own.
 
 ## 1. The campaign is projected past its 120 GPU-hour budget
 
