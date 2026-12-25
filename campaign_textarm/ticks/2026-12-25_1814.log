@@ -1,0 +1,175 @@
+== campaign textarm wake 2026-12-25_1814  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798190042 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=40.3 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=977 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:205796,205797,205804_max_7h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== wait condition met: job:205796,205797,205804 (ended)   (NEXT was: wake-when job:205796,205797,205804 max 7h)
+== session 537bc7eb-ab84-4dbe-bb37-68d0f8f8ee87  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ # Wake brief — campaign textarm — 2026-12-25_1814   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+119 lines)
+→ Bash: cat campaign_textarm/CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '1,120p' campaign_textarm/CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: wc -l campaign_textarm/CAMPAIGN.md && grep -n '^## ' campaign_textarm/CAMPAIGN.md
+  ↳ 186 campaign_textarm/CAMPAIGN.md (+13 lines)
+→ Bash: sed -n '15,82p' campaign_textarm/CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+66 lines)
+→ Bash: sed -n '83,186p' campaign_textarm/CAMPAIGN.md
+  ↳ ## Dead ends — do not retry (each with its source) (+103 lines)
+→ Bash: cat campaign_textarm/STATE.md
+  ↳ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+172 lines)
+→ Bash: sacct -j 205796,205797,205804,204936 --format=JobID%20,JobName%20,State%20,ExitCode,Elapsed,NodeList%15 -X 2>/dev/null
+  ↳ JobID              JobName                State ExitCode    Elapsed        NodeList  (+5 lines)
+→ Bash: ls -la expQ/textarm/ft_W_s42/eval/ 2>/dev/null; echo "---R---"; ls -la expQ/textarm/ft_R_s42/eval/ 2>/dev/null; echo "---logs---"; ls -la expQ/textarm/*.out | tail -20
+  ↳ total 3747 (+37 lines)
+→ Bash: for f in expQ/textarm/ft_ta_204936.out expQ/textarm/ft_ta_205796.out; do echo "=== $f ==="; grep -ci 'nan' $f; echo "nan_lines above"; grep -ci 'out of memory' $f; echo "oom above"; grep -ci 'traceback' $f; echo "tb above"; grep -i 'config_…
+  ↳ === expQ/textarm/ft_ta_204936.out === (+44 lines)
+→ Bash: for f in expQ/textarm/ft_ta_204936.out expQ/textarm/ft_ta_205796.out; do echo "=== $f ==="; grep -oE "\{'loss': '[0-9.]+'[^}]*'epoch': '[0-9.]+'\}" $f | tail -10; done
+  ↳ === expQ/textarm/ft_ta_204936.out === (+21 lines)
+→ Bash: ls -d expQ/textarm/ft_W_s42/model expQ/textarm/ft_R_s42/model 2>&1; echo "=== read logs ==="; ls expQ/textarm/eval_seq_205797.out expQ/textarm/eval_seq_205804.out 2>&1; ls expQ/textarm/*20579*.out expQ/textarm/*20580*.out 2>&1
+  ↳ Exit code 1 (+6 lines)
+→ Bash: find . -name "*205797*" -o -name "*205804*" 2>/dev/null | grep -v '\.git' | head -20
+  ↳ ./expQ/longdoc/eval_seq_205804.out (+17 lines)
+→ Bash: for f in expQ/longdoc/eval_seq_205797.out expQ/longdoc/eval_seq_205804.out; do echo "=== $f ==="; grep -ci 'exceeds' $f; echo "^exceeds"; grep -ci 'traceback' $f; echo "^traceback"; grep -iE 'judge_unparseable|judged|rows' $f | tail -20; do…
+  ↳ === expQ/longdoc/eval_seq_205797.out === (+17 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,glob,os,statistics ⏎ for d,tag in [("expQ/textarm/ft_W_s42/eval","W_s42"),("expQ/textarm/ft_R_s42/eval","R_s42")]: ⏎     for f in sorted(glob.glob(d+"/*.json")): ⏎         o=json.load(open(f)) ⏎         ro…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ o=json.load(open('expQ/textarm/ft_R_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json')) ⏎ print(type(o), list(o.keys())[:20] if isinstance(o,dict) else len(o)) ⏎ "
+  ↳ <class 'dict'> ['summary', 'records']
+→ Bash: python3 -I -c " ⏎ import json ⏎ o=json.load(open('expQ/textarm/ft_R_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json')) ⏎ print(json.dumps(o['summary'],indent=1)[:1500]) ⏎ print('REC0:', json.dumps(o['records'][0])[:…
+  ↳ { (+51 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,glob,os,statistics ⏎ for d,tag in [("expQ/textarm/ft_W_s42/eval","W_s42"),("expQ/textarm/ft_R_s42/eval","R_s42")]: ⏎     for f in sorted(glob.glob(d+"/*.json")): ⏎         o=json.load(open(f)); rows=o["rec…
+  ↳ W_s42 x1003520_cml4096_mnt512_text_hotpotqa_1500.json         n=1500 unparseable=0 judge_acc=0.7073 meanchars=44 over1200=0 (+7 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s42/eval/ && echo "=== D ===" && ls expQ/firstshot/ft_D_s42/eval/
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+16 lines)
+→ Bash: python3 -I scripts/paired_judge.py --help 2>&1 | head -30
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+15 lines)
+→ Bash: mkdir -p expQ/textarm/gate_a expQ/textarm/gate_c && W=expQ/textarm/ft_W_s42/eval; T=expQ/firstshot/ft_Tfull_s42/eval; D=expQ/firstshot/ft_D_s42/eval; { ⏎ for s in "mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json MRQA" "mm_do…
+  ↳ ######## W_s42 - Tfull_s42 : MRQA (+54 lines)
+→ Bash: R=expQ/textarm/ft_R_s42/eval; T=expQ/firstshot/ft_Tfull_s42/eval; D=expQ/firstshot/ft_D_s42/eval; { ⏎ for s in "mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json MRQA" "mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa…
+  ↳ ######## R_s42 - ftD_s42 : MRQA (+39 lines)
+→ Bash: T=expQ/firstshot/ft_Tfull_s42/eval; D=expQ/firstshot/ft_D_s42/eval; for f in mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json; do python3 -I scripts/paired_j…
+  ↳ judge: Tfull_s42 = expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json (+3 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import re,datetime ⏎ # parse tqdm-ish timestamps? instead use loss lines with epoch and wall clock unavailable. ⏎ # Use the progress bar elapsed timestamps: look for lines like " 10%|... [1:23:45<..., 79.0s/it]" ⏎ txt…
+  ↳ n points 581 first [44, 45, 46] last [622, 623, 624] (+2 lines)
+→ Bash: sinfo -o "%P %l %D %T" -p gpu,gpu-be 2>/dev/null | head; echo "---"; cd /beegfs/scratch/user/hdejean/pisco && gpucap land a100 1 2>&1 | tail -20
+  ↳ PARTITION TIMELIMIT NODES STATE (+10 lines)
+→ Bash: expmon ledger 60 2>/dev/null | grep -nE 'job 204936|job 205797|job 205804|job 204810' | head -20
+  ↳ 72:- 2026-12-25 13:51 [job 204810] result: arm R seed 42 TIMEOUT at step 439 of 499 = 28,096 of 31,936 rows (88% of its one epoch), 15:00:24 wall on homer-008, 15.0 GPU-h. Healthy to the end: 0 NaN, 0 (+3 lines)
+→ Bash: grep -n "204936.*intent" -r .expmon 2>/dev/null | head -2; echo "=== ledger search ==="; grep -n "job 204936" EXPERIMENTS.md | head -3
+  ↳ === ledger search === (+1 lines)
+→ Bash: sed -n '2670,2680p' EXPERIMENTS.md
+  ↳ - 2026-12-25 00:21 [job 204935] did: arm W (part a: do more text rows buy more?) seed 42, 20-step smoke, chained afterok:204934 (gate 0(d)) (+10 lines)
+→ Bash: cat scripts/textarm/ft_ta.sbatch
+  ↳ #!/bin/bash (+96 lines)
+→ Bash: expmon runs --exp textarm 2>/dev/null | head -30; echo "=== cmd ==="; grep -rl "205797" .expmon/runs/ 2>/dev/null | head -3
+  ↳ === cmd ===
+→ Bash: expmon runs 2>/dev/null | head -5; echo "---"; expmon help 2>&1 | head -60
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+65 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: grep -E 'eval_seq: export|eval_seq set [0-9]+:' expQ/longdoc/eval_seq_205797.out; echo "=== 205804 ==="; grep -E 'eval_seq: export|eval_seq set [0-9]+:' expQ/longdoc/eval_seq_205804.out
+  ↳ === eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+12 lines)
+→ Bash: git status --short scripts/textarm scripts/longdoc docs/textarm_results.md campaign_textarm | head -20; echo "--- head ---"; git rev-parse --short HEAD
+  ↳ D campaign_textarm/NEXT (+3 lines)
+→ Bash: expmon launch --dry-run --exp textarm --stage W --time 18:30:00 scripts/textarm/ft_ta.sbatch W 43 2>&1 | tail -20
+  ↳ would submit: sbatch --time 18:30:00 scripts/textarm/ft_ta.sbatch W 43 (+3 lines)
+→ Bash: expmon note -j 0 2>&1 | head -3; echo "---"; expmon launch --exp textarm --stage W --time 18:30:00 scripts/textarm/ft_ta.sbatch W 43 2>&1 | tail -10
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+10 lines)
+→ Bash: expmon note -j 205957 --did "arm W seed 43, full cell: 624 steps = 40,000 rows = 1 epoch, start expQ/firstshot/D/model, 20k page + 8k photo + 12k text rows, CML 1024, bs 1 x accum 64, lr 2e-5, bf16, 1,003,520 px, seed 43 (reference config 1…
+  ↳ expmon note: 115 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --dry-run --exp textarm --stage A --parent 205957 --env MNT=512 --env PX=1003520 --time 3:00:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:205957 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/h…
+  ↳ would submit: sbatch --time 3:00:00 -p gpu-be --exclude=homer-[005-009] --dependency afterok:205957 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_W_s43/m (+4 lines)
+→ Bash: expmon launch --exp textarm --stage A --parent 205957 --env MNT=512 --env PX=1003520 --time 3:00:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:205957 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pis…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=3:00:00 (+5 lines)
+→ Bash: expmon note -j 205958 --did "arm W seed 43 gate-A read, chained afterok:205957, six sets in one job in the baselines' own order and settings: documents, photographs, held-out documents, held-out charts (MNT=512 PX=1003520 top-4), then CML=4…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: ls expQ/firstshot/ft_Tfull_s43/eval/ 2>&1; echo "=== D43 ==="; ls expQ/firstshot/ft_D_s43/eval/ 2>&1
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+12 lines)
+→ Bash: expmon launch --exp textarm --stage R --time 26:30:00 scripts/textarm/ft_ta.sbatch R 43 2>&1 | tail -6
+  ↳ job id:  205959 (+5 lines)
+→ Bash: expmon note -j 205959 --did "arm R seed 43, full cell: 499 steps = 31,936 rows = 1 epoch, text chunk limit 256 (the only change from T-full), seed 43 reference config 184780. --time 26:30:00 = 499 x 148 s/step (the SLOWEST regime arm R's ow…
+  ↳ expmon note: 112 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 204936 best "arm W seed 42 COMPLETE and HEALTHY: COMPLETED 0:0 13:50:11 homer-008 = 13.8 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected -> OK, la…
+  ↳ verdict recorded: 204936 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 205796 best "arm R seed 42 COMPLETE after the resume: COMPLETED 0:0 03:20:35 homer-008 = 3.3 GPU-h for the 99 steps it owed, so the whole cell = 499/499 steps = 31,936 rows = 1 epoch at 18.3 GPU-h (15.0 in take 1 + 3.3 here).…
+  ↳ verdict recorded: 205796 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon verdict 205804 best "arm R seed 42 gate-C read, both text sets: COMPLETED 0:0 00:58:10 homer-012 = 1.0 GPU-h. Healthy: 1500/1500 rows judged on each set, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 over 1,200 chara…
+  ↳ verdict recorded: 205804 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"
+→ Bash: expmon campaign point arm-r-seed-reached-step --close "arm R seed 42 finished its epoch: 499 of 499 steps = 31,936 rows, job 205796 after the resume" 2>&1 | tail -3; expmon campaign point gates-read-both-seeds 0/3 "gates C, A and B each rea…
+  ↳ point arm-r-seed-reached-step closed (+1 lines)
+→ Bash: ls expQ/firstshot/ 2>/dev/null | head -30; echo "=== base evals ==="; find expQ -path '*eval*' -name '*base*hotpotqa*' -o -path '*eval*' -name '*base*mrqa*' 2>/dev/null | head -10
+  ↳ build_init_fs_200373.out (+40 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json ⏎ files={ ⏎  "MRQA (uncompressed)":"expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json", ⏎  "HotpotQA k10 (uncompressed)":"expQ/base_qwen35_4b/eval/mm_docqa_base_k10_px…
+  ↳ MRQA (uncompressed)              n=1500 judge_acc=0.8067 (+3 lines)
+→ Bash: python3 -I - <<'EOF' ⏎ import json,statistics ⏎ for tag,f in [("W MRQA","expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json"), ⏎               ("W Hotpot","expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_k1…
+  ↳ W MRQA         mean slots/question=   53.3  mean decoder prompt tokens=  117.1 (+4 lines)
+→ Bash: wc -l docs/textarm_results.md && cat docs/textarm_results.md
+  ↳ 143 docs/textarm_results.md (+143 lines)
+→ Bash: W=expQ/textarm/ft_W_s42/eval; D=expQ/firstshot/ft_D_s42/eval; for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json; do python3 -I scripts/paired_judge.py $W/$f $D/$f --names W…
+  ↳ judge: W_s42 = expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json (+3 lines)
+→ Bash: grep -E 'per type|rows|pagetype|gold_pages_shared|screen|table|web|diagram' expQ/textarm/cpu_204962.out | head -40
+  ↳ FACTORS kind=textarm_cpu script=build_pagetype_ft.py args=--out_data/textarm_pagetype_ft_4k_--n_4000_--holdout_150_--holdout_sets_2 (+24 lines)
+→ Bash: ls -d data/textarm_* 2>&1
+  ↳ data/textarm_pagetype_ft_4k (+7 lines)
+→ Bash: cat > campaign_textarm/BLOCKED.md <<'EOF' ⏎ # Owner checkpoint — campaign textarm, 2026-12-25 (wake 7) ⏎  ⏎ Two questions, both required by this campaign's own law before it spends round 2. Nothing is stalled while you ⏎ read: arm R seed 43…
+  ↳ written (+1 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import re ⏎ p="docs/textarm_results.md" ⏎ s=open(p).read() ⏎ head_end=s.index("## Table 2 —") ⏎ head=s[:head_end] ⏎ head=head.replace( ⏎  "**Last rewritten 2026-12-25 13:50 (wake 6): gate 0 is now closed in full, inclu…
+  ↳ ok 7477 1585
+→ Bash: cat > /tmp/mid.md <<'EOF' ⏎ ## Table 2a — Gate C: which of the text arm's two changes carries its gain? (SEED 42 ONLY, seed 43 running) ⏎  ⏎ The earlier "text arm" changed two things at once against the default finetune: it added 4,000 text…
+  ↳ 176 docs/textarm_results.md
+→ Bash: W=expQ/textarm/ft_W_s42/eval; D=expQ/firstshot/ft_D_s42/eval; for f in mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json; do python3 -I scripts/paired_judge.p…
+  ↳ judge: W_s42 = expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json (+3 lines)
+→ Bash: sed -i 's/| answers at the 512-token cap ↓ |/| answers over 1,200 characters ↓ (health, cap 512 tokens) |/' docs/textarm_results.md && grep -c "answers over 1,200" docs/textarm_results.md
+  ↳ 1
+→ Bash: sed -n '60,78p' docs/textarm_results.md
+  ↳ **What gate 0 means.** The measuring instrument works: it reproduces two recorded differences to the decimal, (+17 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="docs/textarm_results.md" ⏎ s=open(p).read() ⏎ ins = """## Table 2c — the baseline every gate is read against, and the bars ⏎  ⏎ The text arm (`ft_Tfull`) against the default finetune (`ft_D`), both seeds, on the set…
+  ↳ ok (+1 lines)
+→ Bash: expmon handoff tell "PROVISIONAL (seed 42 only, seed 43 running): of the text arm's +9.7 pt on multi-hop text questions, the 4,000 text rows carry +8.5 pt [+6.5,+10.6] and raising the text chunk limit 256->1024 carries +1.1 pt [-0.3,+2.6] -…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 457): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "PROVISIONAL, seed 42 only: of the text arm's +9.7 pt on multi-hop text, the 4,000 text ROWS carry +8.5 [+6.5,+10.6]; raising the text chunk limit 256->1024 carries only +1.1 [-0.3,+2.6]. Tripling to 12,000 text rows add…
+  ↳ news n696466 posted by pisco:textarm: PROVISIONAL, seed 42 only: of the text arm's +9.7 pt on multi-hop text, the 4,000 text ROWS carry +8.5 [+6.5,+10.6]; raising the text chunk limit 256->1024 carrie (+1 lines)
+→ Bash: tail -8 campaign_textarm/known_issues.md; echo "=== head ==="; head -8 campaign_textarm/known_issues.md
+  ↳ | a page-type label check FAILS at 67.5% (n 40, bar 70%) and then PASSES at 91.0% (n 100) on rows from the same builder (jobs 204724 then 204734) | not noise and not a moved bar: the first set gave ea (+16 lines)
+→ Bash: cat >> campaign_textarm/known_issues.md <<'EOF' ⏎ | a RESUMED finetune reports a final `train_loss` far below every logged step loss (arm R seed 42 resume, job 205796: `{'train_runtime': '1.19e+04', …, 'train_loss': '0.07608'}` while its la…
+  ↳ ok
+→ Bash: expmon gripe --open --search "relaunch command" 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'relaunch command', every machine, newest first == (+8 lines)
+→ Bash: expmon gripe --same 551e2846 "wake 7, textarm: to build the seed-43 twin of a six-set eval I had to recover its argv by grepping the FINISHED job's own log for 'eval_seq: export' / 'eval_seq set N:' lines - the launch row holds no positiona…
+  ↳ logged as a +1 of 551e2846 (entry f6005eef) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: timeout 300 expmon display --exp textarm 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (23 rows: 0 results + 23 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g
+Now I'll rewrite STATE.md.
+→ Bash: cat > campaign_textarm/STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 7 — 2026-12-25 18:14 → 18:55. Woken by the wait this campaign set (`wake-when job:205796,205797,205804`):…
+  ↳ ok (+1 lines)
+→ Bash: squeue -j 205957,205958,205959 -o "%.10i %.14j %.9T %.10M %.10P %R" 2>&1
+  ↳ JOBID           NAME     STATE       TIME  PARTITION NODELIST(REASON) (+3 lines)
+→ Bash: printf 'wake-when job:205958,205959 max 27h\nfull\n' > campaign_textarm/NEXT && cat campaign_textarm/NEXT
+  ↳ wake-when job:205958,205959 max 27h (+1 lines)
+→ Bash: expmon note --exp textarm --did "wake 7: read both seed-42 gates, launched both seed-43 replicates (205957 arm W + chained read 205958, 205959 arm R), wrote the owner checkpoint BLOCKED.md" --saw "GATE C seed 42: the 4,000 text rows carry +…
+  ↳ expmon note: 117 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: grep -n '^## ' docs/textarm_results.md && echo "--- files touched ---" && git status --short docs/textarm_results.md campaign_textarm/ | head
+  ↳ 5:## What this campaign asks, in plain words (+13 lines)
+The campaign's first two answer numbers are in. Summary of this wake:
+
+**Both seed-42 cells finished healthy and both reads are done** — arm W (12,000 text rows) 1 epoch in 13.8 GPU-h, arm R (text cut back at 256) 1 epoch in 18.3 GPU-h over two jobs; every row judged, 0 unparseable verdicts, 0 over-long answers.
+
+**Gate C, seed 42 — the rows carry the gain, not the chunk limit.** On multi-hop text questions (10 paragraphs, n 1,500 paired): the 4,000 text rows alone = **+8.5 pt** [+6.5, +10.6], raising the text chunk limit 256→1,024 = **+1.1 pt** [−0.3, +2.6]. They sum to the recorded +9.7 pt. The law's pre-written bar for "the rows carry it" is met at this seed.
+
+**Gate A, seed 42 — tripling the text rows clears its bar.** Arm W vs the text arm: **+3.3 pt** [+1.3, +5.2] on multi-hop text (bar ≥ +2 pt), +12.9 pt vs the default finetune. Cost guard holds: documents −1.4, photographs +0.3.
+
+**Launched (3 of 3 allowed):** arm W seed 43 (205957) with its six-set read chained (205958), arm R seed 43 (205959). Arm R's read is the next wake's first launch.
+
+**Owner checkpoint written** (`campaign_textarm/BLOCKED.md`): arm B's 34 GPU-h — recommending a 1.5 GPU-h precondition read first — and the budget, projected at ~138 against 120, recommending dropping arm S.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:205958,205959 max 27h", "summary": "Wake 7 read both seed-42 gates and launched both seed-43 replicates. GATE C seed 42 (provisional, one seed): of the text arm's +9.7 pt on multi-hop text questions, …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.8518 turns=76 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:205958,205959 max 27h", "summary": "Wake 7 read both seed-42 gates and launched both seed-43 rep…", "launched": ["205957 — arm W seed 43 finetune, 624 steps = 40,000 rows = 1…", "205958 — arm W seed 43 gate-A read, six sets in one job, cha…", "205959 — arm R seed 43 finetune, 499 steps = 31,936 rows = 1…"], "verdicts": [{"jobid": "204936", "verdict": "best", "note": "arm W seed 42 finetune COMPLETE and HEALTHY: 13:50:11 = 13.8…"}, {"jobid": "205796", "verdict": "best", "note": "arm R seed 42 COMPLETE after the resume: 03:20:35 = 3.3 GPU-…"}, {"jobid": "205797", "verdict": "best", "note": "arm W seed 42 gate-A read, six sets, 02:00:19 = 2.0 GPU-h, e…"}, {"jobid": "205804", "verdict": "best", "note": "arm R seed 42 gate-C read, both text sets, 00:58:10 = 1.0 GP…"}], "blocked": "campaign_textarm/BLOCKED.md written (two questions, neither …", "gripes": ["+1 on 551e2846 (no `expmon relaunch <jid>`): building the se…"]}
+== final:
+{"next":"wake-when","wake_when":"job:205958,205959 max 27h","summary":"Wake 7 read both seed-42 gates and launched both seed-43 replicates. GATE C seed 42 (provisional, one seed): of the text arm's +9.7 pt on multi-hop text questions, the 4,000 text ROWS carry +8.5 pt [+6.5,+10.6] McNemar p.000 (187 won/59 lost, n 1,500) and raising the text chunk limit 256->1024 carries only +1.1 pt [-0.3,+2.6] p.168 — the two sum to the recorded +9.7. GATE A seed 42 (provisional) CLEARS its bar: 12,000 text rows vs 4,000 = +3.3 pt [+1.3,+5.2] p.001 on multi-hop text (bar >= +2 pt), +12.9 pt vs the default finetune, cost guard holds (documents -1.4 [-3.3,+0.3], photographs +0.3). Both seed-42 finetunes completed 1 epoch healthy (arm W 39,936 rows/13.8 GPU-h, arm R 31,936 rows/18.3 GPU-h over two jobs; 0 NaN/OOM/traceback, config check 0 unexpected); both reads healthy (judge_unparseable 0, 0 'exceeds', 1 of 9,865 answers over 1,200 chars). Still 10.5 pt from the uncompressed decoder on multi-hop text and 18.0 pt on documents, against the owner's 2-pt bar. Launched arm W seed 43 (205957) with its six-set read chained (205958) and arm R seed 43 (205959); arm R's read could not be submitted (cap 3 spent) and is the next wake's first launch. Owner checkpoint written: arm B (34 GPU-h, every check passes) with a 1.5 GPU-h precondition read recommended first, and the budget projected at ~138 against 120 with \"drop arm S\" recommended. Spend ~41 GPU-h done, ~35 running, 23 of 30 cells.","launched":["205957 — arm W seed 43 finetune, 624 steps = 40,000 rows = 1 epoch, --time 18:30:00 from arm W's own slowest 20-step block (82.6 s/step) x 1.25","205958 — arm W seed 43 gate-A read, six sets in one job, chained afterok:205957, --time 3:00:00 against 2:00:19 measured at seed 42","205959 — arm R seed 43 finetune, 499 steps = 31,936 rows = 1 epoch, --time 26:30:00 from arm R's own slowest regime (148 s/step) x 1.25 as the law now requires"],"verdicts":[{"jobid":"204936","verdict":"best","note":"arm W seed 42 finetune COMPLETE and HEALTHY: 13:50:11 = 13.8 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN/OOM/traceback, config check 6 difference(s)/0 unexpected, last-10 training loss mean .354 beside T-full s42's .3673, held-out eval loss .5199 Rouge-L .7417, step rate 76.9-82.6 s/step across all 29 blocks"},{"jobid":"205796","verdict":"best","note":"arm R seed 42 COMPLETE after the resume: 03:20:35 = 3.3 GPU-h for the 99 steps owed, whole cell 499/499 steps = 31,936 rows at 18.3 GPU-h; 0 NaN/OOM/traceback, config check 5/0 unexpected, last-10 loss mean .380, held-out eval loss .5281 Rouge-L .7830"},{"jobid":"205797","verdict":"best","note":"arm W seed 42 gate-A read, six sets, 02:00:19 = 2.0 GPU-h, every row judged, judge_unparseable 0, 0 'exceeds', 0 of 6,865 answers over 1,200 chars. HotpotQA .7073, MRQA .7460, documents .6440, photographs .6833, held-out documents .6055, held-out charts .3660"},{"jobid":"205804","verdict":"best","note":"arm R seed 42 gate-C read,
+== rc=0 secs=897
+== verify: 6/10
+== codereview: none

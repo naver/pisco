@@ -1,6 +1,6 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-25 13:50 (wake 6): gate 0 is now closed in full, including every check arm B owed. Rewritten whole each time a gate decides — never appended.**
+**Last rewritten 2026-12-25 18:40 (wake 7): the first two answer numbers are in — gate C and gate A, both at seed 42 only. Rewritten whole each time a gate decides — never appended.**
 
 ## What this campaign asks, in plain words
 
@@ -69,58 +69,120 @@ closed: nothing in it blocks any arm, and it cost 1.2 of the 1.5 GPU-hours set a
 
 ---
 
-## Table 2 — Gates C / A / B (NO GATE DECIDED YET; the cells are training)
+## Table 2a — Gate C: which of the text arm's two changes carries its gain? (SEED 42 ONLY, seed 43 running)
 
-No arm has produced an answer number. What exists is the **baseline** every gate will be read against: the text
-arm (`ft_Tfull`) against the default finetune (`ft_D`), on the sets read beside the deciding ones.
+The earlier "text arm" changed two things at once against the default finetune: it added 4,000 text question rows
+**and** it raised the limit on how much of one text document is compressed, from 256 to 1,024 compressor tokens.
+Arm R keeps the 4,000 rows and puts the limit back at 256, so the two changes can be read apart.
 
-| set read | n pairs | text arm ↑ (judge accuracy, share of questions) | default finetune ↑ | difference (pt, 95% CI) seed 42 | difference (pt, 95% CI) seed 43 | role |
+All rows: Qwen3-8B rubric judge, greedy, answer cap 512 tokens, paired per question, n 1,500, seed 42.
+
+| set | what the comparison isolates | judge accuracy ↑ (%, share of questions answered) | difference (pt ↑, 95% CI) | McNemar p | won / lost | inside its gate bar? |
 |---|---|---|---|---|---|---|
-| multi-hop text questions, 10 paragraphs (`text_hotpotqa_1500`) | 1,500 | .675 / .676 | .578 / .585 | **+9.7** [+7.6, +11.7] | **+9.1** [+6.9, +11.2] | deciding set of gates A and C |
-| documents (`mm_docqa_1500_1m`) | 1,500 | .658 / .668 | .641 / .646 | +1.7 [−0.1, +3.7] | +2.2 [+0.5, +3.9] | cost guard |
-| photographs (`mm_naturalqa_1500`) | 1,500 | .681 / .678 | .691 / .681 | −1.1 [−2.7, +0.6] | −0.3 [−1.9, +1.2] | cost guard |
-| held-out documents (`heldout_docs_1m`) | 365 | .644 / .625 | .600 / .603 | +4.4 [+0.3, +8.2] | +2.2 [−1.4, +5.8] | reported, decides nothing |
-| held-out charts (`heldout_charts_1m`) | 500 | .380 / .384 | .366 / .360 | +1.4 [−0.8, +3.8] | +2.4 [−0.4, +5.2] | reported, decides nothing |
+| multi-hop text, 10 paragraphs | **the 4,000 text rows alone** (arm R − default finetune, both at the 256 limit) | 66.3 vs 57.8 | **+8.5** [+6.5, +10.6] | .000 | 187 / 59 | **yes** — bar for "the rows carry it" is ≥ +6 pt with the interval above 0 |
+| multi-hop text, 10 paragraphs | **the chunk limit alone** (text arm − arm R, both with the 4,000 rows) | 67.5 vs 66.3 | **+1.1** [−0.3, +2.6] | .168 | 76 / 59 | **yes** — bar is inside ±2 pt |
+| multi-hop text, 10 paragraphs | both changes together (the recorded result, for the arithmetic) | 67.5 vs 57.8 | **+9.7** [+7.6, +11.7] | .000 | 204 / 59 | — |
+| out-of-domain text (6 sources) | the 4,000 text rows alone | 72.6 vs 71.2 | +1.4 [−0.4, +3.1] | .137 | 101 / 80 | no bar met: the whole effect on this set is too small to split |
+| out-of-domain text (6 sources) | the chunk limit alone | 73.5 vs 72.6 | +0.9 [−0.8, +2.5] | .329 | 82 / 69 | idem |
+| out-of-domain text (6 sources) | both changes together | 73.5 vs 71.2 | +2.3 [+0.6, +3.9] | .014 | 107 / 73 | — |
 
-Regime of every row: Qwen3-8B rubric judge, greedy, answer cap 512 tokens, 1,003,520 pixels per page, top-4 pages
-(top-10 paragraphs on the multi-hop set), compression **8 tokens per slot, 107.7 slots per document page**.
-Uncompressed decoder on the same document questions: **.824** — the gap compression still has to close is **18.3 pt**
-on documents, against the owner's "good enough" bar of 2 pt. Sources: `expQ/textarm/gate0/instrument.txt`,
-`expQ/textarm/gate0/adopted_reads_paired.txt` (jobs 204646 / 204647).
+**Reading, at one seed and therefore provisional.** On multi-hop text questions the two pieces add up exactly
+(+8.5 and +1.1 against a recorded +9.7), and **the rows carry 88% of the gain**. Raising the chunk limit from 256
+to 1,024 buys +1.1 pt and its interval crosses zero. On the out-of-domain text set the whole effect is only
++2.3 pt, which splits into +1.4 (rows) and +0.9 (limit) — neither large enough to attribute. Seed 43 (job 205959)
+must replicate this before gate C is called; the law makes no claim on one seed.
+
+**A prediction written before the cells, now resolved.** The law predicted the rows would carry the multi-hop gain
+*because the 256-token cut never touches those paragraphs* — the direction is right and the reason is wrong: the
+cut does touch 341 of HotpotQA's 2,000 rows (gate 0(b), job 204721). It costs them only 2.9% of their tokens, and
+that is what the +1.1 pt measures. The law also predicted the limit would carry the out-of-domain set's +1 to +2 pt;
+measured, the limit carries +0.9 of its +2.3 and the rows +1.4, with neither separable.
+
+**The practical consequence, if seed 43 agrees:** future finetunes should buy text **rows**. Raising the text chunk
+limit is nearly free to leave at 256 — which also means a cheaper training step, since 41.4% of text rows are cut
+there.
+
+---
+
+## Table 2b — Gate A: do 12,000 text rows buy more than 4,000? (SEED 42 ONLY, seed 43 running)
+
+Arm W is the text arm with its text rows tripled, 4,000 → 12,000 (total 32,000 → 40,000 rows). Baseline: the text
+arm at the same seed. n 1,500 paired per set except where stated; seed 42.
+
+| set read | role | n pairs | arm W ↑ (%) | text arm baseline ↑ (%) | difference (pt ↑, 95% CI) | McNemar p | won / lost | difference to the default finetune (pt ↑) | uncompressed decoder ↑ (%) | gap to uncompressed (pt ↓, 2-pt bar) | mean answer length (characters) | answers over 1,200 characters ↓ (health, cap 512 tokens) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| multi-hop text, 10 paragraphs | **deciding** | 1,500 | **70.7** | 67.5 | **+3.3** [+1.3, +5.2] | **.001** | 138 / 89 | +12.9 | 81.2 | **10.5** | 44 | 0 |
+| out-of-domain text (6 sources) | **deciding** | 1,500 | 74.6 | 73.5 | +1.1 [−0.7, +2.9] | .252 | 106 / 89 | +3.4 | 80.7 | **6.1** | 38 | 0 |
+| documents | cost guard (bar ≥ −2 pt, or interval not wholly below 0) | 1,500 | 64.4 | 65.8 | −1.4 [−3.3, +0.3] | .156 | 89 / 110 | +0.3 | 82.4 | **18.0** | 15 | 0 |
+| photographs | cost guard | 1,500 | 68.3 | 68.1 | +0.3 [−1.3, +1.8] | .800 | 72 / 68 | −0.8 | 70.7 | 2.4 | 34 | 0 |
+| held-out documents | reported, decides nothing | 365 | 60.5 | 64.4 | −3.8 [−8.2, +0.3] | .087 | 22 / 36 | — | — | — | 11 | 0 |
+| held-out charts | reported, decides nothing | 500 | 36.6 | 38.0 | −1.4 [−4.0, +1.4] | .392 | 21 / 28 | — | — | — | 20 | 0 |
+
+Compression in every row: **8 tokens per slot**. Measured slots per question: 53.3 on the out-of-domain text set,
+177.3 on the multi-hop set (10 paragraphs), 430.7 on documents = **107.7 slots per document page**. Arm R and arm W
+are read at identical slot counts — the chunk limit is a training-time factor only.
+
+**Reading, at one seed and therefore provisional.** Arm W **clears gate A's bar on multi-hop text questions**
+(+3.3 pt, interval above 0, bar ≥ +2 pt) and the bar needs only one of the two text sets. The cost guard holds:
+documents −1.4 pt and photographs +0.3 pt, neither below −2 pt, neither interval wholly below 0. Against the
+*default* finetune — the recipe a new chain would actually replace — arm W is **+12.9 pt** on multi-hop text and
+**flat** on documents (+0.3) and photographs (−0.8). The gain is entirely in **bridge** questions (+4.2 pt,
+n 1,197); comparison questions are unchanged (−0.3 pt, n 303).
+
+**One thing to watch:** held-out documents are 3.8 pt lower, the largest negative in the table. It decides nothing
+by law (n 365, interval [−8.2, +0.3] crosses zero) but it is the only set where arm W might be paying for its text
+rows. Seed 43 will say whether it repeats.
+
+**Still 10.5 pt from uncompressed** on multi-hop text and **18.0 pt on documents**, against the owner's "good
+enough" bar of 2 pt. More text rows narrow the text gap; they do not close it.
+
+---
+
+## Table 2c — the baseline every gate is read against, and the bars
+
+The text arm (`ft_Tfull`) against the default finetune (`ft_D`), both seeds, on the sets read beside the deciding
+ones — the adopted reads, jobs 204646 / 204647 (`expQ/textarm/gate0/adopted_reads_paired.txt`):
+
+| set read | n pairs | text arm ↑ (%) s42 / s43 | default finetune ↑ (%) s42 / s43 | difference (pt ↑, 95% CI) s42 | difference (pt ↑, 95% CI) s43 | role |
+|---|---|---|---|---|---|---|
+| multi-hop text, 10 paragraphs | 1,500 | 67.5 / 67.6 | 57.8 / 58.5 | **+9.7** [+7.6, +11.7] | **+9.1** [+6.9, +11.2] | deciding set of gates A and C |
+| documents | 1,500 | 65.8 / 66.8 | 64.1 / 64.6 | +1.7 [−0.1, +3.7] | +2.2 [+0.5, +3.9] | cost guard |
+| photographs | 1,500 | 68.1 / 67.8 | 69.1 / 68.1 | −1.1 [−2.7, +0.6] | −0.3 [−1.9, +1.2] | cost guard |
+| held-out documents | 365 | 64.4 / 62.5 | 60.0 / 60.3 | +4.4 [+0.3, +8.2] | +2.2 [−1.4, +5.8] | reported, decides nothing |
+| held-out charts | 500 | 38.0 / 38.4 | 36.6 / 36.0 | +1.4 [−0.8, +3.8] | +2.4 [−0.4, +5.2] | reported, decides nothing |
 
 **Bars fixed before the cells ran** (they are not chosen after seeing a number):
-- **gate A** (arm W, more text rows): ≥ **+2 pt** over the text arm with the 95% interval above 0, at **both seeds**,
-  on multi-hop text questions **or** the out-of-domain text set — and no set worse than −2 pt.
+- **gate A** (arm W, more text rows): ≥ **+2 pt** over the text arm with the 95% interval above 0, at **both
+  seeds**, on multi-hop text questions **or** the out-of-domain text set — and no set worse than −2 pt.
+  *Seed 42 clears it on multi-hop text (+3.3 pt). Seed 43 running.*
 - **gate C** (arm R, which change carries the gain): the **rows** carry it if arm R beats the default finetune by
-  ≥ +6 pt while the text arm is within ±2 pt of arm R; the **chunk limit** carries it in the mirror case; anything
-  else means both matter.
+  ≥ +6 pt with the interval above 0 while the text arm is within ±2 pt of arm R; the **chunk limit** carries it in
+  the mirror case; anything else means both matter. *Seed 42 says the rows (+8.5 vs +1.1). Seed 43 running.*
 - **gate B** (arm B, new page types): ≥ **+3 pt** with the interval above 0, at both seeds, on a 600-question
-  held-out set of tables, web pages, app screens and diagrams — behind an owner checkpoint, nothing trained yet.
-  The law also requires a **style check**: the same held-out pages with the page collections' OWN questions, so a gain
-  cannot be the question generator's style. That second version is built (job 204963) and covers **450 of the 600**
-  questions — diagrams 150, web pages 150, tables 150, **app screens 0**: the screen collection stores captions, not
-  questions. App screens will therefore be judged on the generated questions alone.
+  held-out set of tables, web pages, app screens and diagrams — behind the owner checkpoint, nothing trained yet.
+  The law also requires a **style check**: the same held-out pages with the page collections' OWN questions, so a
+  gain cannot be the question generator's style. That second version is built (job 204963) and covers **450 of the
+  600** questions — diagrams 150, web pages 150, tables 150, **app screens 0**: the screen collection stores
+  captions, not questions. App screens would be judged on the generated questions alone.
 
 ---
 
 ## Table 3 — the finetune sets each arm trains on
 
-| arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state |
+| arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state 2026-12-25 18:40 |
 |---|---|---|---|---|---|---|
-| **T-full** (the baseline, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
+| **T-full** (the text arm, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
 | **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 499 | 256 | — (done) | baseline of gate C |
-| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 24 + 2 reads | seed 42 **88% of its epoch done** (step 439 of 499, 28,096 of 31,936 rows): job 204810 hit its 15 h wall, healthy throughout, and job 205796 resumes it from its 400-step checkpoint for the last 99 steps |
-| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 30 + 4 + 3 labels | seed 42 **94% of its epoch done** (step 586 of 624, 37,504 of 40,000 rows), ~50 min left; its six-set read is already queued behind it (job 205797) |
-| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams | 36,000 | 563 | 1,024 | 27 + 4 + 3 labels | behind the owner checkpoint, not started |
-| **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 24 + 4 | only if an arm passes |
+| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959) |
+| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, its six-set read chained as 205958) |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes, its teacher labels are not built yet |
+| **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | only if an arm passes; proposed for dropping in the budget question |
 
-**Spend so far: about 33 GPU-hours of the 120 budgeted** — the two baseline reads 2.4, gate 0 itself 1.2 (two
-20-step smokes, one crashed check, two label checks), teacher labelling of the 12,000 text rows 1.53 (out of arm W's
-own 3-hour label allowance), arm R seed 42 15.0 (its full 15 h wall, 88% of the epoch) and arm W seed 42 about 13.0
-so far. Committed and not yet spent: arm R's last 99 steps about 2.6, arm W's last 38 steps about 0.8, arm W's
-six-set read about 2.2. Every CPU check cost zero GPU time. **The projection is over budget and goes to the owner at
-the arm-B checkpoint**: at these rates round 1 lands near 71 GPU-h against the 62 the law set aside, and round 2's 58
-would take the campaign past 120.
+**Spend: about 41 GPU-hours of the 120 budgeted, with another 35 running.** Done: baseline reads 2.4, gate 0 1.2,
+teacher labelling 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the two seed-42 reads 3.0,
+the two 20-step smokes 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14, arm W's seed-43 read ≈ 2.
+**The projection is over the 120** — about 138 if arms B and S both run — and that is one of the two questions now
+with the owner.
 
 ---
 
