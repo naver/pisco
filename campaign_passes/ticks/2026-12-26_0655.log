@@ -1,0 +1,132 @@
+== campaign passes wake 2026-12-26_0655  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798235701 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=2.8 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=767 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:206364_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:206364 (ended)   (NEXT was: wake-when job:206364 max 4h)
+== session d99c0294-1463-4e69-b2a2-8669435807ac  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-26_0655   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+118 lines)
+Job 206364 (gate 0(b)) ended — that was my wait. Reading the law and state.
+→ Bash: cat campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' campaign_passes/CAMPAIGN.md
+  ↳ # CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Bash: sed -n '120,200p' campaign_passes/CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cat campaign_passes/STATE.md && echo "=== KNOWN ISSUES (tail) ===" && tail -40 campaign_passes/known_issues.md
+  ↳ <persisted-output> (+28 lines)
+→ Bash: sed -n '1,200p' campaign_passes/STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+92 lines)
+→ Bash: echo "=== job state ===" && sacct -j 206364 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,MaxRSS -p 2>/dev/null | head -20; echo "=== files ==="; ls -la expQ/passes/recall/ 2>/dev/null; echo "=== log tail ==="; tail -40 expQ/pas…
+  ↳ === job state === (+56 lines)
+Gate 0(b) COMPLETED (exit 0, 2:49:20). Checking the record counts — the last stop condition.
+→ Bash: python3 -c " ⏎ import json ⏎ for f in ['expQ/passes/recall/c2250_docqa.json','expQ/passes/recall/c2489_docqa.json']: ⏎     d=json.load(open(f)) ⏎     recs = d if isinstance(d,list) else d.get('records', d) ⏎     print(f, type(d).__name__, '…
+  ↳ expQ/passes/recall/c2250_docqa.json dict n= 360 (+3 lines)
+Both passes wrote 360 records. Gate 0 is closed — the campaign may start arm A. Checking the log's own counts and the launcher.
+→ Bash: grep -nE "plumbing|stride|^pass|PASS|records|wrote|md5|checkpoint-|=== |exit" expQ/passes/recall_206364.out | grep -v pad_token | head -50
+  ↳ 2:FACTORS kind=recall passes=c2250_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/checkpoint-2250:mm_docqa_1500_1m:120 c2489_docqa:/beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/checkp (+17 lines)
+→ Bash: git log --oneline -1 -- scripts/passes/ && git status --porcelain scripts/passes/ && echo "=== pt_passes.sbatch ===" && cat scripts/passes/pt_passes.sbatch
+  ↳ 27fae4c Launchers and checks for campaigns passes and textarm; evaluation-check scripts (+93 lines)
+Launcher is committed and clean at 27fae4c. Deriving the smoke's wall time from the measured firstshot smoke rather than guessing.
+→ Bash: ls -d expQ/firstshot/*smoke* expQ/qgen/*smoke* expQ/passes/*smoke* 2>/dev/null; echo "--- sacct for past stage-2 smokes ---"; grep -h "smoke" .expmon/runs.jsonl 2>/dev/null | python3 -c " ⏎ import sys,json ⏎ for l in sys.stdin: ⏎     try: r…
+  ↳ (eval):1: no matches found: expQ/passes/*smoke* (+4 lines)
+→ Bash: sacct -j 196713 --format=JobID,State,Elapsed,ExitCode,MaxRSS -p 2>/dev/null | head -5; echo "--- 204714/204715 (cfg preflight) ---"; sacct -j 204714,204715,204716 --format=JobID,State,Elapsed,ExitCode -p 2>/dev/null | head -8
+  ↳ JobID|State|Elapsed|ExitCode|MaxRSS| (+10 lines)
+→ Bash: ls expQ/firstshot/ | head -30; f=$(ls expQ/firstshot/pt_fs_196713.out 2>/dev/null || grep -rl "196713" expQ/firstshot/*.out 2>/dev/null | head -1); echo "LOG=$f"; [ -n "$f" ] && grep -aoE "max_steps=[0-9]+|FACTORS.*" "$f" | head -3
+  ↳ build_init_fs_200373.out (+32 lines)
+Same 20-step shape as firstshot's smoke, measured 25:15 → `--time 0:35:00` (×1.25). Checking capacity, then a dry run.
+→ Bash: gpucap land a100 1 2>&1 | head -20; echo "=== free ==="; gpucap free 2>&1 | head -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+9 lines)
+→ Bash: expmon launch --exp passes --stage A_smoke --time 0:35:00 --dry-run scripts/passes/pt_passes.sbatch 2 20 2>&1 | head -30
+  ↳ would submit: sbatch --time 0:35:00 scripts/passes/pt_passes.sbatch 2 20 (+3 lines)
+→ Bash: expmon launch --exp passes --stage A_smoke --time 0:35:00 scripts/passes/pt_passes.sbatch 2 20 2>&1 | tail -10
+  ↳ Submitted batch job 206618 (+6 lines)
+→ Bash: expmon note -j 206618 --long "ARM A SMOKE (plumbing, deciding nothing; a smoke is not a counted run). scripts/passes/pt_passes.sbatch 2 20 = the first-shot stage-2 recipe with hf_training.num_train_epochs=2 and max_steps=20, output expQ/pas…
+  ↳ expmon note: 181 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Gate 0 is closed. Recording the verdict.
+→ Bash: expmon verdict 206364 best --long "GATE 0(b) PASSED — the campaign's last STOP condition before any training is paid for. COMPLETED 0:0, 02:49:20 on homer-010, 1 A100, 2.8 GPU-h (law reserved 2.5, wake 2 projected 3.0). Both halves of the s…
+  ↳ verdict recorded: 206364 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: cat docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+106 lines)
+Updating the deliverable doc — section 2 rewritten to its final (passed) form.
+→ Bash: python3 - <<'PYEOF' ⏎ import re ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ start=s.index('## 2. Gate 0(b)') ⏎ end=s.index('## 3. Gate 1') ⏎ new = '''## 2. Gate 0(b) — the instrument on a checkpoint: **PASSED** (job 206364, 2.8 GPU-h,…
+  ↳ rewrote section 2 (+5 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ old="**Nothing is trained yet.** Only the feasibility gate has run." ⏎ new=("**Where it stands (2026-12-26 07:00).** The feasibility gate has passed in both its parts, so…
+  ↳ ok (+5 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (4 rows: 0 results + 4 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: expmon handoff tell "Campaign passes gate 0 CLOSED: the page-rebuild instrument runs end to end on a stage-2 checkpoint (job 206364, 360/360 pages from each of checkpoint-2250 and 2489 of expQ/firstshot/D, stride 8, 2.8 GPU-h). Its nine cod…
+  ↳ news n86382b posted by pisco:passes: Campaign passes gate 0 CLOSED: the page-rebuild instrument runs end to end on a stage-2 checkpoint (job 206364, 360/360 pages from each of checkpoint-2250 and 2489 (+1 lines)
+→ Bash: echo "=== symlinks ===" && ls -l expQ/passes/ctl_D_s42/ expQ/passes/ctl_D_s43/ && echo "=== VERIFY.md ===" && cat campaign_passes/VERIFY.md 2>/dev/null | head -60
+  ↳ === symlinks === (+23 lines)
+Resolving the verifier's two provisional items with artifacts on disk. First the pointer identity:
+→ Bash: { echo "# Arm C pointer directories — resolved targets and seed identity (wake 3, 2026-12-26)"; echo "## ls -l (symlink targets, read with readlink -f)"; for s in 42 43; do printf 'ctl_D_s%s/model -> %s\n' "$s" "$(readlink -f expQ/passes/ct…
+  ↳ # Arm C pointer directories — resolved targets and seed identity (wake 3, 2026-12-26) (+6 lines)
+→ Bash: ls -la expQ/firstshot/ft_D_s42/ | head; echo "--- grep seed ---"; grep -an "seed" expQ/firstshot/ft_D_s42/training_config.yaml 2>/dev/null | head; echo "--- s43 ---"; grep -an "seed" expQ/firstshot/ft_D_s43/training_config.yaml 2>/dev/null …
+  ↳ total 12 (+12 lines)
+→ Bash: ls expQ/firstshot/ft_D_s42/.hydra/ expQ/firstshot/ft_D_s42/checkpoint-437/ 2>/dev/null; echo "--- hydra overrides ---"; grep -a "seed" expQ/firstshot/ft_D_s42/.hydra/* 2>/dev/null | head -5
+  ↳ expQ/firstshot/ft_D_s42/checkpoint-437/: (+18 lines)
+→ Bash: echo "--- overrides.yaml s42 ---"; cat expQ/firstshot/ft_D_s42/.hydra/overrides.yaml | tr '\n' ' ' | head -c 900; echo; echo "--- grep seed in config.yaml s42 ---"; grep -an "seed" expQ/firstshot/ft_D_s42/.hydra/config.yaml | head -5; echo …
+  ↳ --- overrides.yaml s42 --- (+3 lines)
+→ Bash: echo "--- default seed in configs ---"; grep -rn "seed" pisco/configs/*.yaml | head -10; echo "--- s43 overrides (seed) ---"; grep -a "seed" expQ/firstshot/ft_D_s43/.hydra/overrides.yaml
+  ↳ --- default seed in configs --- (+3 lines)
+→ Bash: {  ⏎ echo "# Arm C pointer directories — resolved targets and seed identity   (wake 3, 2026-12-26; answers VERIFY.md 2026-12-26_0355, claim 5)" ⏎ echo ⏎ echo "## 1. Where each pointer actually resolves (readlink -f)" ⏎ for s in 42 43; do pr…
+  ↳ # Arm C pointer directories — resolved targets and seed identity   (wake 3, 2026-12-26; answers VERIFY.md 2026-12-26_0355, claim 5) (+16 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ want={'199747','199748','201221','198524'} ⏎ for l in open('.expmon/runs.jsonl'): ⏎     try: r=json.loads(l) ⏎     except: continue ⏎     if str(r.get('jobid')) in want: ⏎         print(r.get('jobid'), r.get('ex…
+  ↳ 198524 firstshot gate1 428feb5+dirty scripts/firstshot/recall.sbatch (+3 lines)
+→ Bash: for c in f15c672 dd0717c 428feb5; do echo "=== commits touching mm_collator.py / paired_judge.py since $c ==="; git log --oneline $c..HEAD -- pisco/mm_collator.py scripts/paired_judge.py | head -5; echo "(none above = unchanged)"; done; ech…
+  ↳ === commits touching mm_collator.py / paired_judge.py since f15c672 === (+10 lines)
+→ Bash: cat expQ/passes/armC_md5_check.txt
+  ↳ # Answer-file pairing check — campaign passes, wake 2 (2026-12-26 04:00). 0 GPU-h, files only. (+41 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p='expQ/passes/armC_md5_check.txt' ⏎ s=open(p).read() ⏎ cut=s.index('## conclusion (wake 2)') ⏎ new = '''## wake 3 (2026-12-26 07:05): the gap the verifier flagged, closed from git — 0 GPU-h ⏎ VERIFY.md 2026-12-26_0355…
+  ↳ ok (+14 lines)
+→ Bash: expmon gripe --open --search "md5 pairing" 2>&1 | head -20; echo "=== second search ==="; expmon gripe --open --search "code checksum" 2>&1 | head -20
+  ↳ == 1 open report(s) matching 'md5 pairing', every machine, newest first == (+5 lines)
+→ Bash: expmon gripe -c gap "Pairing two reads needs code identity, and expmon records only 'git: <sha>+dirty' per run — which hides WHICH files were dirty, so every wake greps md5 lines out of job logs by hand and falls back to 'git log <sha>..HEA…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: squeue -j 206618 -o "%i %T %M %R" 2>/dev/null; echo "--- log so far ---"; tail -25 expQ/passes/pt_passes_206618.out 2>/dev/null | grep -v pad_token
+  ↳ JOBID STATE TIME NODELIST(REASON) (+28 lines)
+Smoke is running (homer-012, data loaded, correct task mix). Now rewriting STATE.md.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+6 lines)
+→ Bash: cat > campaign_passes/STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 3 · 2026-12-26 07:10 · model claude-opus-5 · window open until 2027-03-24 ⏎  ⏎ ## TL;DR — where this leaves…
+  ↳ written (+1 lines)
+→ Bash: head -8 campaign_passes/known_issues.md && echo "..." && tail -6 campaign_passes/known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+14 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ p='campaign_passes/known_issues.md' ⏎ s=open(p).read() ⏎ old="write the comparison to a file under this campaign's dir so the verifier can re-derive it (`expQ/passes/armC_md5_check.txt`), and say WHICH log each of the …
+  ↳ ok (+2 lines)
+→ Bash: squeue -j 206618 -o "%i %T %M" -h 2>/dev/null; grep -aE "CONFIG CHECK|difference|unexpected|it/s\]" expQ/passes/pt_passes_206618.out 2>/dev/null | tail -3 | cut -c1-200
+  ↳ 206618 RUNNING 4:05 (+8 lines)
+→ Bash: printf 'wake-when job:206618 max 1h\nfull\n' > campaign_passes/NEXT && cat campaign_passes/NEXT
+  ↳ wake-when job:206618 max 1h (+1 lines)
+→ Bash: expmon note --did "wake 3: gate 0 CLOSED (both parts passed), arm A's 20-step smoke launched" --saw "job 206364 COMPLETED 0:0 02:49:20 homer-010, 2.8 GPU-h: plumbing stride 8 non-empty, and 360 records in EACH of expQ/passes/recall/c2250_do…
+  ↳ expmon note: 140 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Wake complete. Here is what happened.
+
+## Done
+**The feasibility gate passed in full, so this campaign may now train.** Gate 0(b) (job 206364) finished clean — 2 h 49 min on one A100, 2.8 GPU-h. It rebuilt the same 360 gold document pages from two checkpoints of the existing one-pass page-pretraining run, in one job on one node. Both halves of the stop condition were met: the plumbing pass printed slot stride 8 with non-empty rebuilt text, and **each pass wrote 360 records** (mean 195 rebuilt words per page). Together with part (a), which passed earlier at no GPU cost, gate 0 is closed.
+
+**The two pairing doubts a read-only verifier had left open are now settled, at 0 GPU-h and on disk:**
+- Which model each control pointer holds — `expQ/passes/ctl_pointers.txt`. Seed identity is taken from each run's own Hydra record, not its folder name: the seed-43 run carries an explicit `+hf_training.seed=43`; the seed-42 run carries no seed override and no project config sets one, so it took the HuggingFace default of 42.
+- The two evaluation files that no control read's log prints — `git log` shows no commit has touched either since the earliest control read, and the working tree is clean for both. So all six files are byte-identical to what every control read ran.
+
+## Running now
+**Arm A's 20-step smoke (job 206618, homer-012).** It proves the two-pass setting is the only difference the configuration check finds before 71 GPU-h are committed. At four minutes it had loaded all 159,353 rows and printed the control's exact task mix. Wall time `0:35:00` comes from the identical smoke of the one-pass arm, measured at 25 min 15 s. Due about 07:35.
+
+## Next
+The next wake reads the smoke's health list, then spends its single allowed submission on the full two-pass run: 4,978 steps = 318,578 rows seen = 2 passes, about 68 GPU-h. `NEXT` is `wake-when job:206618 max 1h`, with `full` so the next wake keeps this model for the launch.
+
+## Spend
+2.8 GPU-h of 200 used, 0.4 in flight. The 4 GPU-h the law reserved for a control re-read is provably not needed and stays in the budget.
+
+## Your action
+Nothing needed from you. The one decision this campaign gives you — whether to run four passes — is far off; the two-pass arm has not started training.
+→ StructuredOutput: {"blocked": "", "gripes": ["gap: runs.jsonl records only `git: <sha>+dirty` per run, so proving two reads pair means grepping md5 lines out of job logs by hand; suggested an EXP_PAIR_FILES list recorded at submit plus `expmon pairs <jidA> <…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.2182 turns=46 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["gap: runs.jsonl records only `git: <sha>+dirty` per run, so proving two reads pair means grepping md5 lines out of job logs by hand; suggested an EXP_PAIR_FILES list recorded at submit plus `expmon pairs <jidA> <jidB>`"], "launched": ["206618 — arm A 20-step smoke, scripts/passes/pt_passes.sbatch 2 20, -p gpu, --time 0:35:00 (measured from the identical arm-D smoke 196713, 25:15 x 1.25), ~0.42 GPU-h"], "next": "wake-when", "summary": "Gate 0(b) passed (job 206364, COMPLETED 0:0, 02:49:20, 2.8 GPU-h): plumbing printed stride 8 with non-empty rebuilt text, and both passes wrote 360 records (c2250_docqa.json, c2489_docqa.json, mean 195 rebuilt words per page). Gate 0 is therefore CLOSED in both parts and the campaign may train. Launched arm A's 20-step smoke (206618, running on homer-012; dataset loaded, task mix = the control's).…", "verdicts": [{"jobid": "206364", "verdict": "best", "note": "GATE 0(b) PASSED — the last stop condition before any training. COMPLETED 0:0, 02:49:20 on homer-010, 2.8 GPU-h. Plumbing: 'pages 5 words [78, 56, 18, 18, 32] stride {8}' (recall_206364.out:43). Record counts: 360 in each of c2250_docqa.json and c2489_docqa.json (120 per source x 3), checkpoint-2250 and checkpoint-2489 in ONE job on ONE node, mean 195 rebuilt words per page. Nine recall md5s equal…"}], "wake_when": "job:206618 max 1h"}
+== final:
+{"blocked":"","gripes":["gap: runs.jsonl records only `git: <sha>+dirty` per run, so proving two reads pair means grepping md5 lines out of job logs by hand; suggested an EXP_PAIR_FILES list recorded at submit plus `expmon pairs <jidA> <jidB>`"],"launched":["206618 — arm A 20-step smoke, scripts/passes/pt_passes.sbatch 2 20, -p gpu, --time 0:35:00 (measured from the identical arm-D smoke 196713, 25:15 x 1.25), ~0.42 GPU-h"],"next":"wake-when","summary":"Gate 0(b) passed (job 206364, COMPLETED 0:0, 02:49:20, 2.8 GPU-h): plumbing printed stride 8 with non-empty rebuilt text, and both passes wrote 360 records (c2250_docqa.json, c2489_docqa.json, mean 195 rebuilt words per page). Gate 0 is therefore CLOSED in both parts and the campaign may train. Launched arm A's 20-step smoke (206618, running on homer-012; dataset loaded, task mix = the control's). Closed both of the verifier's provisional claims at 0 GPU-h with artifacts on disk: expQ/passes/ctl_pointers.txt (readlink -f targets plus seed identity from each run's own .hydra/overrides.yaml — s43 explicit +hf_training.seed=43, s42 none and no config sets one so HF default 42) and a new git section of expQ/passes/armC_md5_check.txt (no commit touched pisco/mm_collator.py or scripts/paired_judge.py since any control read's commit; working tree clean). Rewrote docs/passes_results.md sections 2 and 2b, refreshed expmon display, posted news n86382b to the three sibling campaigns, added two known_issues rows, rewrote STATE.md. Spend 2.8 GPU-h of 200, 0.4 in flight; the 4 GPU-h reserved for a control re-read is provably not needed.","verdicts":[{"jobid":"206364","verdict":"best","note":"GATE 0(b) PASSED — the last stop condition before any training. COMPLETED 0:0, 02:49:20 on homer-010, 2.8 GPU-h. Plumbing: 'pages 5 words [78, 56, 18, 18, 32] stride {8}' (recall_206364.out:43). Record counts: 360 in each of c2250_docqa.json and c2489_docqa.json (120 per source x 3), checkpoint-2250 and checkpoint-2489 in ONE job on ONE node, mean 195 rebuilt words per page. Nine recall md5s equal job 198524's, so these files pair with D's reference reads. Gate 0 closed; arm A may start. The paired slope 2489-minus-2250 is not scored yet (CPU, 0 GPU-h) and decides nothing either way."}],"wake_when":"job:206618 max 1h"}
+== rc=0 secs=515
+== verify: 5/10
+== codereview: none

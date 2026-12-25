@@ -11,7 +11,9 @@ does that reach the answers after the question finetune?
 finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
 and both seeds above 0, no other test set losing.
 
-**Nothing is trained yet.** Only the feasibility gate has run.
+**Where it stands (2026-12-26 07:00).** The feasibility gate has passed in both its parts, so the first trained
+arm — two passes — has begun with its 20-step plumbing smoke. No model with more than one pass exists yet, so
+nothing is known about the question itself.
 
 ---
 
@@ -55,23 +57,41 @@ Two further readings this job settled for free:
 pages, so it can screen a longer stage 2 before a whole training chain is paid for. It says nothing about whether
 more passes help — no model with more than one pass exists yet.
 
-## 2. Gate 0(b) — the instrument on a checkpoint: **RUNNING** (job 206364, started 2026-12-26 03:58 on homer-010)
+## 2. Gate 0(b) — the instrument on a checkpoint: **PASSED** (job 206364, 2.8 GPU-h, 2 h 49 min on homer-010)
 
-Rebuilds the same 360 gold document pages from two checkpoints of the existing one-pass run — `checkpoint-2250`
-(90% of the pass = 144,000 of the 159,353 rows seen) and `checkpoint-2489` (the whole pass) — in **one** job, on one
-node, so the two pair. What it must show (the campaign's last stop condition before any training is paid for): the
-5-page plumbing pass prints slot stride 8 and non-empty rebuilt text, and **both** passes write 360 records.
+The same 360 gold document pages rebuilt from two checkpoints of the existing one-pass run — `checkpoint-2250`
+(90% of the pass = about 143,000 of the 159,353 rows seen) and `checkpoint-2489` (the whole pass) — in **one** job on
+one node, so the two pair. This was the campaign's last stop condition before any training was paid for.
 
-Cost, from measurement rather than estimate: a 360-page pass took 5,067 s / 5,098 s / 4,816 s in jobs 198524 and
-200735 (about 85 min each), and a model load plus the 5-page plumbing pass took 3:08 in job 204717 — so 3 + 88 + 88 =
-179 min, and `--time 3:45:00` is 1.25 x that. Expected spend about **3.0 GPU-h** of the campaign's 200.
-(Wake 1's projection of 3.2 GPU-h came from a per-page rate; the per-pass measurement above replaces it.)
+| Stop condition (gate 0(b)) | Required | Measured | Verdict |
+|---|---|---|---|
+| Plumbing pass prints the slot stride and non-empty rebuilt text | stride 8, text non-empty | `pages 5 words [78, 56, 18, 18, 32] stride {8}` | **PASS** |
+| Records written, `checkpoint-2250` pass | 360 | 360 (mean 195 words rebuilt per page) | **PASS** |
+| Records written, `checkpoint-2489` pass | 360 | 360 (mean 195 words rebuilt per page) | **PASS** |
+| Job ends clean | exit 0 | COMPLETED 0:0, 02:49:20 | **PASS** |
 
-**How its slope must be read.** The difference between the two checkpoints is reported and decides nothing. Over
-those 239 steps the learning-rate schedule has already fallen to near zero — 3.05e-6 at step 2250, 1.3e-7 at step
-2480, against a 3e-5 peak — and the training loss is flat there (mean of the last 10 logged points 0.8542 at
-checkpoint-2250, 0.8559 at checkpoint-2489, `trainer_state.json` of each). A flat slope at a near-zero rate says
-nothing about a second pass run at full rate.
+Files: `expQ/passes/recall/c2250_docqa.json`, `c2489_docqa.json`, log `expQ/passes/recall_206364.out`.
+Cost 2.8 GPU-h against the 2.5 the law reserved and the 3.0 the previous wake projected.
+
+**Gate 0 as a whole is therefore closed, and arm A (two passes) has started.** The instrument registers a real
+difference of the expected size on this many pages (part a) and runs end to end on a stage-2 checkpoint (part b).
+
+**The slope between the two checkpoints is not scored yet** — a CPU reading costing no GPU time, queued behind the
+training launch. It reports and decides nothing in either direction: over those 239 steps the learning-rate schedule
+has already fallen to near zero (3.05e-6 at step 2250, 1.3e-7 at step 2480, against a 3e-5 peak) and the training
+loss is flat there (mean of the last 10 logged points 0.8542 at `checkpoint-2250`, 0.8559 at `checkpoint-2489`).
+A flat slope at a near-zero learning rate says nothing about a second pass run at full rate.
+
+## 2b. Arm A — two passes of page pretraining: **smoke running** (job 206618, launched 2026-12-26 06:59)
+
+Arm A is a fresh run from the same stage-1 model with **one** linear schedule over **two** passes of the same
+159,353 rows (4,978 optimizer steps = 318,578 rows seen), every other setting identical to the one-pass control.
+Before its 71 GPU-h are committed, a 20-step smoke proves the plumbing: that the two-pass setting is the only
+difference the configuration check finds, that 20 steps run with no NaN, and that the training task mix is the
+control's (text .5, page rebuild .2, page continuation .05, describe .15, find .1).
+
+Wall time for the smoke, measured not guessed: the identical 20-step smoke of the one-pass control (job 196713) took
+25 min 15 s, so `--time 0:35:00` is 1.25 x that. The full run follows at the next wake.
 
 ## 3. Gate 1 — do more passes change what the slots hold? **not run yet**
 
