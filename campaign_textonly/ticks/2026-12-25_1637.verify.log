@@ -1,0 +1,92 @@
+== verifier 2026-12-25_1637  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/VERIFY_INPUT.md
+== session 4f11130a-8bd0-4351-9630-083b89becbf7  model claude-opus-5  tools 4
+I'll start by reading the verification input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign textonly (+258 lines)
+Now let me check the files behind the claims.
+→ Glob: {"pattern": "expQ/textonly/ft_F_s42/eval/*"}
+→ Glob: {"pattern": "expQ/textonly/gate1/*"}
+→ Glob: {"pattern": "expQ/textonly/gate0/*"}
+→ Glob: {"pattern": "expQ/textonly/*.out"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1"}
+  ↳ expQ/textonly/gate1/armF_s42_pairings.txt
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_F_s42/eval"}
+  ↳ expQ/textonly/ft_F_s42/eval/.done/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json.205741.gen (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/armF_s42_pairings.txt
+  ↳ 1	# Arm F seed 42 (no pretraining, 100,000 rows) — paired differences, job 205741, wake 5 2026-12-25 (+37 lines)
+→ Glob: {"pattern": "**/*205741*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly"}
+→ Glob: {"pattern": "*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly"}
+  ↳ expQ/textonly/ft_F_s42/eval/.done/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json.205741.gen (+5 lines)
+  ↳ expQ/textonly/ft_F_s42_cfg/training_config.yaml (+100 lines)
+→ Glob: {"pattern": "**/*205741*.out", "path": "/beegfs/scratch/user/hdejean/pisco"}
+→ Glob: {"pattern": "**/*20574*", "path": "/beegfs/scratch/user/hdejean/pisco/logs"}
+  ↳ No files found
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/longdoc/eval_seq.sbatch
+  ↳ 1	#!/bin/bash (+31 lines)
+→ Glob: {"pattern": "eval_seq_2057*.out", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc"}
+  ↳ expQ/longdoc/eval_seq_205741.out (+1 lines)
+→ Grep: {"pattern": "md5|judge|accuracy|exceeds|unparseable|EXIT CODE|eval_seq set|^Saved|rows\",|=== \",", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205741.out", "output_mode": "content", "-i": true, "head_limit": 120}
+  ↳ 4:=== eval_seq set 1: eval_data/text_mrqa_ood_1500  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+65 lines)
+→ Grep: {"pattern": "^[0-9a-f]{32}  ", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205741.out", "output_mode": "content", "head_limit": 40}
+→ Glob: {"pattern": "*204778*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc"}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+13 lines)
+  ↳ expQ/longdoc/eval_seq_204778.out
+→ Grep: {"pattern": "^[0-9a-f]{32}  ", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204778.out", "output_mode": "content", "head_limit": 20}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+9 lines)
+→ Glob: {"pattern": "gate0/*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly"}
+→ Grep: {"pattern": "config check|difference|unexpected|MaxRSS|NaN|Traceback|OOM", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205120.out", "output_mode": "content", "-i": true, "head_limit": 40}
+  ↳ 15:=== CONFIG CHECK vs /beegfs/scratch/user/hdejean/pisco/expQ/ft_100K_4b_5M_144096/training_config.yaml (allowed: model_name_or_path,data.samples,hf_training.learning_rate,hf_training.seed) === (+1 lines)
+  ↳ expQ/textonly/gate0/smoke_overlap.json (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205120.out
+  ↳ 1	FACTORS kind=ft_text arm=S1 seed=42 max_steps=full start=S1 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+63 lines)
+→ Grep: {"pattern": "'loss':|train_runtime|eval_loss|781/781|MaxRSS|rouge", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205120.out", "output_mode": "content", "-i": true, "head_limit": 40}
+  ↳ 4360:[Omitted long matching line] (+42 lines)
+→ Grep: {"pattern": "'loss':|train_runtime|eval_loss|781/781|difference\\(s\\)|node homer", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205119.out", "output_mode": "content", "-i": true, "head_limit": 25}
+  ↳ 2:node homer-009.kr.europe.naverlabs.com restart 0 (+34 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/instrument.txt
+  ↳ 1	# gate 0(a) instrument check — campaign textonly — 2026-12-25T01:37:27+09:00 (+50 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/gate0d_chunked_mrqa.txt
+  ↳ 1	# gate 0(d) — deciding MRQA read sees a known training difference — campaign textonly — 2026-12-25T02:37:29+09:00 (+15 lines)
+→ Grep: {"pattern": "mrqa|hotpot|longdoc|%|453023|rows", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/cpu_204838.out", "output_mode": "content", "-i": true, "head_limit": 60}
+  ↳ 8:[overlap] maxoul/pisco_finetuning_data: 453023 rows, 432516 distinct questions (+10 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205740.out
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205956.out
+  ↳ 1	FACTORS kind=ft_text arm=F seed=43 max_steps=full start=F rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+19 lines)
+  ↳ 1	FACTORS kind=ft_text arm=S2 seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205955.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+24 lines)
+→ Grep: {"pattern": "fresh|Loading existing|load_trainable|connector|adapter|ckpt=", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205741.out", "output_mode": "content", "-i": true, "head_limit": 30}
+  ↳ 10:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_F_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=br (+11 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/gate0c_answer_half.txt
+  ↳ 1	GATE 0(c) answer half — 50-row LIMIT read, job 205058, model expQ/textonly/ft_F_s42_smoke20/model (+17 lines)
+→ Grep: {"pattern": "homer-0[0-9]+", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205741.out", "output_mode": "content", "-o": true, "head_limit": 5}
+→ Grep: {"pattern": "mems_used|slots per question|prompt tokens", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_205741.out", "output_mode": "content", "head_limit": 10}
+  ↳ No matches found
+  ↳ No matches found
+→ Grep: {"pattern": "205741|3:27:15", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks/2026-12-25_1637.log", "output_mode": "content", "head_limit": 15}
+  ↳ 2:== sensors: ts=1798184059 live=205740:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=25.7 idle_h=0.0 min_util=90 alert=0 unpushed=0 cron=16 daemon=1 disk_gb=988 sig=b90a710e sa (+16 lines)
+→ Grep: {"pattern": "COMPLETED|MaxRSS|homer-019|8:40:21|3:27", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks/2026-12-25_1637.log", "output_mode": "content", "head_limit": 20}
+  ↳ 24:→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs --exp textonly 2>&1 | tail -20; echo "=== sacct ==="; sacct -j 205120,205741,205740 --format=JobID%14,JobName%16,State%14,Elapsed,ExitCo (+6 lines)
+→ Glob: {"pattern": "*20486*.out", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc"}
+  ↳ expQ/longdoc/eval_seq_204867.out (+2 lines)
+→ Grep: {"pattern": "^[0-9a-f]{32}  ", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204868.out", "output_mode": "content", "head_limit": 10}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+5 lines)
+→ Grep: {"pattern": "mean|len\\(|chars|1200", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks/2026-12-25_1637.log", "output_mode": "content", "-i": true, "head_limit": 15}
+  ↳ 45:→ Bash: python3 -I -c " ⏎ import json ⏎ f='expQ/textonly/ft_F_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json' ⏎ d=json.load(open(f)) ⏎ print(type(d), list(d)[:10] if  (+3 lines)
+→ Grep: {"pattern": "CAMP_MAX_CELLS|CAMP_MAX_TRAIN|CAMP_AUTO_ACCEPT|budget", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly", "output_mode": "content", "-i": true, "head_limit": 20}
+  ↳ campaign_textonly/CAMPAIGN.md:16:| arm | recipe file (committed) | factors (what varies) | held constant | gate (metric ≥ X vs whom) | budget (GPU-h) | (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ 96	- **owner 2026-12-25, "guesses ok": out of scope, named so the wake does not drift** — BERGEN (`eval_bergen_4b.sh`, old PISCO reference Match .592): whether it runs today is unchecked (`QUESTION.md (+17 lines)
+I have checked every claim against the files. Writing the structured verdict.
+→ StructuredOutput: {"summary": "Every Settled bullet in campaign textonly's STATE.md re-derives from files on disk: arm F seed 42's three judge scores (.3780 chunked MRQA / .3767 one-chunk MRQA / .2927 HotpotQA, `expQ/longdoc/eval_seq_205741.out:3467,1729,519…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.6833 turns=42 is_error=False denials=0
+== declared: {"summary": "Every Settled bullet in campaign textonly's STATE.md re-deri…", "claims": [{"claim": "Arm F seed 42 (no pretraining) is READ — the campaign's firs…", "status": "supported", "reason": "All three scores read back from the job log: `judge 0.3767` …", "grid row 205741 carries the same probe: mrqa_chunked=0.3780 mrqa_onechunk=0.3767 hotpotqa_k10=0.2927": null}, {"claim": "The law's one-line three-part read form works — first use. A…", "status": "supported", "reason": "Three distinct result files are on disk — mm_docqa_pisco_px1…"}, {"claim": "The six eval-code md5s of job 205741 are identical to the re…", "status": "supported", "reason": "All six hashes match line for line between expQ/longdoc/eval…"}, {"claim": "Arm F's reported pairings (`expQ/textonly/gate1/armF_s42_pai…", "status": "supported", "reason": "Exact lines in the pairing file: ALL −0.323 [−0.350, −0.296]…"}, "… +12 more"]}
+== final:
+{"summary":"Every Settled bullet in campaign textonly's STATE.md re-derives from files on disk: arm F seed 42's three judge scores (.3780 chunked MRQA / .3767 one-chunk MRQA / .2927 HotpotQA, `expQ/longdoc/eval_seq_205741.out:3467,1729,5190`, 1,500 rows and `unparseable: 0` on each, no `exceeds` line anywhere in the log), the six eval-code md5s matching jobs 204778 and 204868 line for line, arm S1's 781/781 steps with loss falling 0.7736 → 0.5774, and all four parts of gate 0. No claim is contradicted by the grid or the verdicts, and the wake correctly closes no gate on one seed. Five claims are downgraded to provisional: the \"chunk length is not what holds arm F down\" reading has no paired per-item test for its own 0.1 pt gap and one seed; arm S2 is described as differing from F/S1 \"only in the start weights\" when its config check lists two further allowed overrides (`torch_dtype=bfloat16`, `frozen_base_dtype=None`, `ft_to_205740.out:17-18`); the TL;DR gap mixes the chunked arm-F number with one-chunk uncompressed reads and borrows a floor measured on another model; the \"prediction on track to be wrong\" has no S1 score yet; and the headroom paragraph says \"5 trainings\" while enumerating six.","claims":[{"claim":"Arm F seed 42 (no pretraining) is READ — the campaign's first scores. Job 205741, verdict `best`. COMPLETED 0:0 in 3:27:15 on homer-019 = 3.45 GPU-h. Judge accuracy (n 1,500 per part): MRQA in 256-token chunks (the deciding read) .3780, MRQA as one chunk .3767, HotpotQA at 10 paragraphs .2927. Read health: 1,500/1,500 rows judged on each part, judge_unparseable 0, 0 `exceeds` in the log, mean answer length 202/205/188 characters, 0 of 4,500 answers above 1,200 characters.","status":"supported","reason":"All three scores read back from the job log: `judge 0.3767` (expQ/longdoc/eval_seq_205741.out:1729, cml4096), `judge 0.3780` (:3467, chunk_cml256), `judge 0.2927` (:5190, k10); `unparseable: 0` at :1737, :3475, :5194; a case-insensitive grep for `exceeds` over the whole 5,197-line log returns no match; per-source rows sum to 250×6=1500 and 1197+303=1500; the three result files exist under expQ/textonly/ft_F_s42/eval/ and the log shows `loaded trainable state from expQ/textonly/ft_F_s42/model` for each part (:25, :1763, :3502). The elapsed/node/GPU-h and the mean-length figures come from sacct and an in-wake python count (tick log 2026-12-25_1637.log:48 shows `n=1500 judged=1500 meanlen=202 >1200ch=0`), which a read-only pass cannot recompute; the gate-relevant numbers are all on disk.","grid row 205741 carries the same probe: mrqa_chunked=0.3780 mrqa_onechunk=0.3767 hotpotqa_k10=0.2927":null},{"claim":"The law's one-line three-part read form works — first use. All three parts of 205741 wrote distinct files under `expQ/textonly/ft_F_s42/eval/` (`_cml4096`, `_chunk_cml256`, `_k10`); none overwrote another. It costs ONE cell for both sets and both MRQA regimes, at 3.45 GPU-h.","status":"supported","reason":"Three distinct result file
+== rc=0
