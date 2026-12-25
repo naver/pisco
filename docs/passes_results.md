@@ -11,9 +11,9 @@ does that reach the answers after the question finetune?
 finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
 and both seeds above 0, no other test set losing.
 
-**Where it stands (2026-12-26 07:00).** The feasibility gate has passed in both its parts, so the first trained
-arm — two passes — has begun with its 20-step plumbing smoke. No model with more than one pass exists yet, so
-nothing is known about the question itself.
+**Where it stands (2026-12-26 07:40).** The feasibility gate passed in both its parts and both cheap pre-checks
+cleared, so the first trained arm — two passes — is now **training** (about 68 GPU-hours, due 2026-12-29). No model
+with more than one pass exists yet, so nothing is known about the question itself.
 
 ---
 
@@ -66,7 +66,7 @@ one node, so the two pair. This was the campaign's last stop condition before an
 | Stop condition (gate 0(b)) | Required | Measured | Verdict |
 |---|---|---|---|
 | Plumbing pass prints the slot stride and non-empty rebuilt text | stride 8, text non-empty | `pages 5 words [78, 56, 18, 18, 32] stride {8}` | **PASS** |
-| Records written, `checkpoint-2250` pass | 360 | 360 (mean 195 words rebuilt per page) | **PASS** |
+| Records written, `checkpoint-2250` pass | 360 | 360 (mean 189 words rebuilt per page) | **PASS** |
 | Records written, `checkpoint-2489` pass | 360 | 360 (mean 195 words rebuilt per page) | **PASS** |
 | Job ends clean | exit 0 | COMPLETED 0:0, 02:49:20 | **PASS** |
 
@@ -80,18 +80,33 @@ difference of the expected size on this many pages (part a) and runs end to end 
 training launch. It reports and decides nothing in either direction: over those 239 steps the learning-rate schedule
 has already fallen to near zero (3.05e-6 at step 2250, 1.3e-7 at step 2480, against a 3e-5 peak) and the training
 loss is flat there (mean of the last 10 logged points 0.8542 at `checkpoint-2250`, 0.8559 at `checkpoint-2489`).
-A flat slope at a near-zero learning rate says nothing about a second pass run at full rate.
+A flat slope at a near-zero learning rate says nothing about a second pass run at full rate. The only figures the
+job itself prints are the two **unpaired** means — 189 rebuilt words per page at `checkpoint-2250` and 195 at
+`checkpoint-2489` (`expQ/passes/recall_206364.out:444` and `:846`) — which is a 6-word difference with no interval
+and no page-by-page pairing behind it: not a result, and not the reading section 2 will carry.
 
-## 2b. Arm A — two passes of page pretraining: **smoke running** (job 206618, launched 2026-12-26 06:59)
+## 2b. Arm A — two passes of page pretraining: **TRAINING** (job 206620, started 2026-12-26 07:32)
 
 Arm A is a fresh run from the same stage-1 model with **one** linear schedule over **two** passes of the same
 159,353 rows (4,978 optimizer steps = 318,578 rows seen), every other setting identical to the one-pass control.
-Before its 71 GPU-h are committed, a 20-step smoke proves the plumbing: that the two-pass setting is the only
-difference the configuration check finds, that 20 steps run with no NaN, and that the training task mix is the
-control's (text .5, page rebuild .2, page continuation .05, describe .15, find .1).
+It is the campaign's largest single cell: about 68 GPU-hours.
 
-Wall time for the smoke, measured not guessed: the identical 20-step smoke of the one-pass control (job 196713) took
-25 min 15 s, so `--time 0:35:00` is 1.25 x that. The full run follows at the next wake.
+Two cheap checks had to clear first, and both did:
+
+| Check before the 68 GPU-hours | What it had to show | Measured | Verdict |
+|---|---|---|---|
+| Configuration resolved on CPU (job 204714, 0 GPU-h) | the two-pass setting is the ONLY difference from the one-pass control's recorded configuration | `1 difference(s), 0 unexpected` (`hf_training.num_train_epochs` 1 → 2) | **PASS** |
+| 20-step smoke (job 206618, 0.42 GPU-h, 25 min 11 s) | 20 of 20 steps, no NaN / no out-of-memory / no traceback, task mix = the control's | 20/20 steps, 0 of each, mix `text .5 · page rebuild .2 · page continuation .05 · describe .15 · find .1`; loss 2.10 → 1.65; configuration `2 difference(s), 0 unexpected` (the two-pass setting + the step cap a smoke needs) | **PASS** |
+
+The smoke matched the one-pass control's identical 20-step smoke (job 196713) to 4 seconds of wall time and 0.7 GB
+of host memory, which is what makes the two runs comparable.
+
+Wall time asked for the full run, measured not guessed: one pass of this exact recipe took 32.0 h (job 196755) and
+33.8 h (job 199964, 48.9 s per step), so two passes are 67.6 h, and `--time 3-12:00:00` is 1.25 × that. The run is
+resumable: after a preemption it restarts in the same directory from its last saved checkpoint, losing at most 250
+steps (about 3.4 h).
+
+Nothing is known yet about the campaign's question: **no model with more than one pass of page pretraining exists.**
 
 ## 3. Gate 1 — do more passes change what the slots hold? **not run yet**
 

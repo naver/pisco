@@ -1,0 +1,139 @@
+== campaign passes wake 2026-12-26_0725  reasons=alert,condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798237502 live=206618:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=3.2 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=18 daemon=1 disk_gb=746 sig=88c24ea6 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:206618_max_1h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:206618 (ended)   (NEXT was: wake-when job:206618 max 1h)
+== session 646d3785-aa09-4dfe-850a-191a0c1fe1a7  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-26_0725   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+123 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,140p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 120	  case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+72 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ 1	# STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+93 lines)
+→ Bash: ls && echo "--- VERIFY ---" && cat VERIFY.md 2>/dev/null | head -80
+  ↳ ALERT (+31 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs --exp passes 2>/dev/null | tail -20; echo "=== sacct 206618 ==="; sacct -j 206618 --format=JobID,JobName%20,State,ExitCode,Elapsed,MaxRSS,NodeList 2>/dev/null | head
+  ↳ === sacct 206618 === (+4 lines)
+→ Bash: ls -la expQ/passes/ | head -30; echo "=== log tail ==="; tail -40 expQ/passes/pt_passes_206618.out
+  ↳ total 290 (+70 lines)
+→ Bash: grep -n -i -E "config.?check|difference|unexpected|ALLOW" expQ/passes/pt_passes_206618.out | head -30
+  ↳ 12:29ad1852  scripts/rebuild/config_check.py (+5 lines)
+→ Bash: grep -n -E "task counts|task_counts|mm-pretrain" expQ/passes/pt_passes_206618.out | head -10; echo "=== NaN/OOM/traceback ==="; grep -c -i -E "\bnan\b|out of memory|Traceback|CUDA error" expQ/passes/pt_passes_206618.out; echo "=== steps/row…
+  ↳ 4409:[mm-pretrain] task mix {'image_ae': 0.2, 'text': 0.5, 'image_cont': 0.05, 'desc': 0.15, 'find': 0.1}, image_compr_rate=None (+48 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat campaign.conf; echo "=== known_issues (tail) ==="; wc -l known_issues.md; grep -n -i -E "time limit|maxtime|3-12|partition gpu|resume|num_train_epochs" known_issues.md | head -20
+  ↳ # campaign.conf — knobs for `expmon campaign` (sourced by preflight / tick / watchdog). Created 2026-12-24. (+81 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '1,60p' scripts/passes/pt_passes.sbatch
+  ↳ #!/bin/bash (+59 lines)
+→ Bash: sed -n '60,120p' scripts/passes/pt_passes.sbatch; echo "=== git status of launcher ==="; git status --porcelain scripts/passes/ ; git log --oneline -2 -- scripts/passes/pt_passes.sbatch
+  ↳ if [[ -f "$OUT/model/config.json" ]]; then (+34 lines)
+→ Bash: sinfo -o "%P %l %D %t" -p gpu,gpu-be 2>/dev/null; echo "=== QOS ==="; sacctmgr -n show qos format=Name,MaxWall,MaxTRESPU%40 2>/dev/null | head
+  ↳ PARTITION TIMELIMIT NODES STATE (+17 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -20; echo "=== free ==="; gpucap free 2>&1 | tail -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+10 lines)
+→ Bash: ls -la expQ/passes/A_fresh2_cfg/ && echo "=== 204715 ===" && cat expQ/passes/pt_passes_204715.out && echo "=== 204714 ===" && cat expQ/passes/pt_passes_204714.out
+  ↳ total 6 (+15 lines)
+→ Bash: expmon launch --exp passes --stage A --time 3-12:00:00 --dry-run scripts/passes/pt_passes.sbatch 2 2>&1 | tail -25
+  ↳ would submit: sbatch --time 3-12:00:00 scripts/passes/pt_passes.sbatch 2 (+3 lines)
+→ Bash: expmon note "[passes] ARM A LAUNCH INTENT — the campaign's main cell: scripts/passes/pt_passes.sbatch 2 (committed 27fae4c, clean), stage 2 of the first-shot recipe with ONE change, hf_training.num_train_epochs 1 -> 2 = 4,978 steps = 318,57…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon launch --exp passes --stage A --time 3-12:00:00 scripts/passes/pt_passes.sbatch 2 2>&1 | tail -15
+  ↳ Submitted batch job 206620 (+6 lines)
+→ Bash: expmon note -j 206620 --did "ARM A — the campaign's main cell: scripts/passes/pt_passes.sbatch 2 (committed 27fae4c, working tree clean), the first-shot stage 2 with ONE change, hf_training.num_train_epochs 1 -> 2 = 4,978 steps = 318,578 ro…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note -j 206620 --did "test" --saw "test" --next "test" 2>&1 | head -30
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon note -j 206620 --did "$(python3 -c 'print("x"*900)')" --saw "y" --next "z" 2>&1 | head -40
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: tail -12 EXPERIMENTS.md
+  ↳ - next: pair S1 - F at seed 43 when read 206339 lands ~09:50 (CPU, 0 GPU-h) - that closes gate 1's first difference at both seeds; health-list Z28 s42 (206340, ends ~08:35) and launch its read plus Z2 (+11 lines)
+→ Bash: sed -n '443,446p' expQ/passes/recall_206364.out | cut -c1-200; echo "---"; sed -n '845,848p' expQ/passes/recall_206364.out | cut -c1-200
+  ↳ Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+8 lines)
+→ Bash: python3 - <<'PY' ⏎ import io,re ⏎ p='EXPERIMENTS.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ orig=s ⏎ # 1. drop the two junk probe entries written while finding expmon note's input form ⏎ junk1="- 2026-12-26 07:30 [job 206620] did: test\n  - …
+  ↳ removed junk: 909 chars net (+4 lines)
+→ Bash: python3 - <<'PY' ⏎ p='EXPERIMENTS.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ old="c2489_docqa.json (mean 195 rebuilt words per page)" ⏎ assert old in s ⏎ s=s.replace(old,"c2489_docqa.json (mean 189 rebuilt words per page at checkpoint-2250, …
+  ↳ ok (+1 lines)
+Now the real ledger entry for the arm A launch, and the corrected gate-0(b) verdict note.
+→ Bash: expmon note -j 206620 --did "ARM A, THE CAMPAIGN'S MAIN CELL — scripts/passes/pt_passes.sbatch 2 (committed 27fae4c, working tree clean): the first-shot stage 2 with ONE change, hf_training.num_train_epochs 1 -> 2 = 4,978 steps = 318,578 ro…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note -j 206620 --did "x" --saw "y" --next "z" --dry-run 2>&1 | head -40; echo "=== help ==="; expmon note --help 2>&1 | head -40
+  ↳ note --dry-run: WOULD append to /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md   [job 206620] (+11 lines)
+→ Bash: expmon note -j 206620 --long --did "ARM A, THE CAMPAIGN'S MAIN CELL — scripts/passes/pt_passes.sbatch 2 (committed 27fae4c, working tree clean): the first-shot stage 2 with ONE change, hf_training.num_train_epochs 1 -> 2 = 4,978 steps = 318…
+  ↳ expmon note: 308 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 206618 best "ARM A SMOKE PASSED (plumbing, decides nothing; not a counted run). COMPLETED 0:0, 00:25:11 on homer-012, MaxRSS 34.7 G, about 0.42 GPU-h. 20/20 steps, 0 NaN / 0 inf / 0 OOM / 0 traceback, loss 2.10 -> 1.65 over t…
+  ↳ verdict recorded: 206618 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 206364 best "GATE 0(b) PASSED — the last STOP condition before any training is paid for. COMPLETED 0:0, 02:49:20 on homer-010, 2.8 GPU-h. (1) Plumbing: 'pages 5 words [78, 56, 18, 18, 32] stride {8}' (expQ/passes/recall_20636…
+  ↳ verdict recorded: 206364 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: squeue -j 206620 -o "%i %T %M %R" 2>/dev/null; echo "=== verdict help ==="; expmon verdict --help 2>&1 | head -12; echo "=== gripe search ==="; expmon gripe --open --search "verdict long" 2>&1 | head -12
+  ↳ JOBID STATE TIME NODELIST(REASON) (+21 lines)
+→ Bash: expmon gripe --same 1fbc9b0d "Same asymmetry, now with a visible cost: a wake typed 'expmon verdict <jid> best --long \"...\"' out of the habit expmon note teaches, and verdict took the literal string '--long' as the first word of the note …
+  ↳ logged as a +1 of 1fbc9b0d (entry 27f31d4d) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: ls -la docs/passes_results.md 2>/dev/null && cat docs/passes_results.md
+  ↳ -rw-r--r-- 1 hdejean hdejean 9007 Dec 26 07:00 docs/passes_results.md (+127 lines)
+→ Bash: python3 - <<'PY' ⏎ p='docs/passes_results.md' ⏎ s=open(p,encoding='utf-8').read() ⏎  ⏎ # 1. corrected rebuilt-word means in the gate 0(b) table ⏎ old = """| Records written, `checkpoint-2250` pass | 360 | 360 (mean 195 words rebuilt per pag…
+  ↳ ok
+→ Bash: grep -n -E "FACTORS|^node |CONFIG CHECK|config_check|difference" expQ/passes/pt_passes_206620.out 2>/dev/null | head -12; echo "=== progress ==="; tr '\r' '\n' < expQ/passes/pt_passes_206620.out 2>/dev/null | tail -3 | cut -c1-160
+  ↳ 1:FACTORS kind=pt_stage2 arm=A passes=2 form=fresh data=firstshot seed=43 max_steps=full start=pt_text_5M_spread rows=159353 bs=8 accum=8 lr=3e-5 px=1003520 fp32=1 (+10 lines)
+→ Bash: expmon handoff list 2>&1 | head -20
+  ↳ 5 open hand-off(s) for or from pisco (+15 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -8; echo "=== grid ==="; expmon grid passes 2>&1 | tail -10
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (5 rows: 0 results + 5 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid (+7 lines)
+→ Bash: expmon probe 206364 c2250_mean_words=189 c2489_mean_words=195 records_per_pass=360 2>&1 | tail -2; expmon probe 206618 smoke_steps_done=20 smoke_cfg_diffs=2 smoke_cfg_unexpected=0 smoke_nan=0 2>&1 | tail -2; expmon probe 206620 --step 0 cfg…
+  ↳ probe recorded: 206364 (c2250_mean_words=189 c2489_mean_words=195 records_per_pass=360)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+2 lines)
+Now I'll rewrite STATE.md, fixing the verifier's findings.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note --long --did "wake 4: arm A (two passes of page pretraining) LAUNCHED as job 206620 after both cheap pre-checks cleared; the verifier's one unsupported claim corrected in the verdict note, the ledger and docs/passes_results.md" …
+  ↳ expmon note: 173 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-in 40\nfull\n' > NEXT && cat NEXT && echo "--- job check ---" && squeue -j 206620 -o "%i %T %M" | tail -2
+  ↳ wake-in 40 (+4 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '96,104p' expQ/passes/pt_passes_206620.out | grep -o "2026-12-26 07:[0-9:,]*" | head -3; echo "--- start ---"; sacct -j 206620 -X -o Start,State 2>/dev/null | head -3
+  ↳ 2026-12-26 07:31:34,724 (+6 lines)
+→ Bash: python3 - <<'PY' ⏎ p='campaign_passes/STATE.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ s=s.replace("job 206620, started 07:32 on homer-012, due about 2026-12-29 03:00", ⏎             "job 206620, started 07:30:39 on homer-012, due about 2026…
+  ↳ ok (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && head -8 known_issues.md | cut -c1-300; echo "..."; tail -2 known_issues.md | cut -c1-300
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+10 lines)
+→ Bash: cat >> known_issues.md <<'ROW' ⏎ | `expmon note` prints its usage hint and writes nothing, even with `--did/--saw/--next` (campaign passes wake 4, 2026-12-26) | not a defect: the ledger guard refuses an entry over 160 words (warns over 80).…
+  ↳ | `expmon note` prints its usage hint and writes nothing, even with `--did/--saw/--next` (campaign passes wake 4, 2026-1 (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -j 206620 -o "%i %T %M %N" | tail -1; cat campaign_passes/NEXT; echo "--- to be committed ---"; git status --porcelain campaign_passes docs/passes_results.md EXPERIMENTS.md scripts/passes 2>/d…
+  ↳ 206620 RUNNING 5:28 homer-012 (+9 lines)
+**Arm A — two passes of page pretraining — is training.** Job 206620 started 07:30:39 on one A100 (homer-012) and will run about 68 GPU-hours, due 2026-12-29 early morning.
+
+## Done this wake
+
+**Fixed the verifier's finding first.** The one unsupported claim of the last wake was gate 0(b)'s rebuilt-word count: the log reads **189 words per page at `checkpoint-2250` and 195 at `checkpoint-2489`** (`expQ/passes/recall_206364.out:444` and `:846`), not "195 in both". Corrected in the stored verdict note, both ledger entries and `docs/passes_results.md`. Those are unpaired means with no interval, so the 6-word difference reads nothing — the paired slope is still unscored. The four claims the verifier left provisional stay marked `provisional:`, each with the exact missing step named.
+
+**The smoke passed, so the 68 GPU-hours were spent on evidence, not hope.** Job 206618: 20 of 20 steps, 0 NaN / 0 out-of-memory / 0 traceback, loss 2.10 → 1.65, training task mix identical to the one-pass control's, and it matched the control's own 20-step smoke to 4 seconds of wall time. The CPU configuration cell from 2026-12-24 had already resolved the full run to one difference.
+
+**Arm A's own log proves the single-difference start condition** the previous wake set: `1 difference(s), 0 unexpected`, the difference being the number of passes (1 → 2), and the progress bar opens at 0 of 4,978 steps = 2 × 2,489 = 318,578 rows seen. Wall time asked (84 h) is 1.25 × the measured 67.6 h of two passes of this exact recipe.
+
+## Running now
+| What | Job | State | Cost |
+|---|---|---|---|
+| Two passes of page pretraining (the campaign's main cell) | 206620 | Training, 0 of 318,578 rows at 07:45 | ≈ 68 GPU-h |
+
+Spent so far: 3.2 GPU-hours of the 200 the owner budgeted.
+
+## Next
+Nothing is known yet about the question — no model with more than one pass of page pretraining exists. While arm A trains, the campaign runs what does not depend on it, one submission per wake: the two control reads of the existing one-pass finetunes on the 5,000 deciding document questions (3 GPU-hours; never done, and the first of them also retires one provisional claim by printing the pointer's resolved model path), then the zero-cost slope reading.
+
+`NEXT: wake-in 40 / full` — nothing specific to wait on; the next wake needs the pinned model because it launches.
+
+**Your action: nothing needed.** The one owner checkpoint in this campaign's law (four passes) is reachable only after arm A answers, 2026-12-29 at the earliest.
+→ StructuredOutput: {"summary": "Arm A (two passes of page pretraining) launched as job 206620 after both cheap pre-checks cleared: the CPU config cell resolved the run to \"1 difference(s), 0 unexpected\" vs the one-pass control and the 20-step smoke (206618)…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.9897 turns=50 is_error=False denials=0
+== declared: {"summary": "Arm A (two passes of page pretraining) launched as job 206620 after both cheap pre-checks cleared: the CPU config cell r…", "next": "wake-in", "wake_in_min": 40, "launched": ["206620 — arm A, two passes of page pretraining: scripts/passes/pt_passes.sbatch 2, 4,978 steps = 318,578 rows, -p gpu, -…"], "verdicts": [{"jobid": "206618", "verdict": "best", "note": "Arm A 20-step smoke PASSED (plumbing, decides nothing, not a counted run): COMPLETED 0:0 in 00:25:11 on homer-012, MaxRS…"}, {"jobid": "206364", "verdict": "best", "note": "Re-issued to CORRECT this verdict's note as the verifier required: the mean rebuilt-word counts are 189 words/page at ch…"}], "gripes": ["+1 on 1fbc9b0d (gap): expmon verdict silently swallowed the literal string '--long' into a verdict note (visible in the …"]}
+== final:
+{"summary":"Arm A (two passes of page pretraining) launched as job 206620 after both cheap pre-checks cleared: the CPU config cell resolved the run to \"1 difference(s), 0 unexpected\" vs the one-pass control and the 20-step smoke (206618) passed 20/20 steps with 0 NaN/OOM/traceback and the control's task mix. 206620 is RUNNING on homer-012 since 07:30:39, 4,978 steps = 318,578 rows = 2 passes, --time 3-12:00:00 = 84 h measured (67.6 h x 1.25), ~68 GPU-h, due 2026-12-29 ~03:00; its own log already prints \"1 difference(s), 0 unexpected\" with num_train_epochs 1->2 as the only difference and opens at 0/4978. Fixed the verifier's one unsupported claim first: gate 0(b)'s rebuilt-word means are 189 at checkpoint-2250 and 195 at checkpoint-2489 (recall_206364.out:444,:846), not 195 in both — corrected in the 206364 verdict note, two ledger entries and docs/passes_results.md; the four provisional claims stay marked with the exact missing step each. Probes recorded so the grid backs the state; display refreshed; one known_issues row added; two junk ledger entries written while finding expmon note's input form were removed. Spend 3.2 GPU-h of 200, ~68 in flight, 5 cells of 26.","next":"wake-in","wake_in_min":40,"launched":["206620 — arm A, two passes of page pretraining: scripts/passes/pt_passes.sbatch 2, 4,978 steps = 318,578 rows, -p gpu, --time 3-12:00:00, ~68 GPU-h"],"verdicts":[{"jobid":"206618","verdict":"best","note":"Arm A 20-step smoke PASSED (plumbing, decides nothing, not a counted run): COMPLETED 0:0 in 00:25:11 on homer-012, MaxRSS 34.7 G, 0.42 GPU-h; 20/20 steps, 0 NaN/inf/OOM/traceback, loss 2.10 -> 1.65, config check 2 differences / 0 unexpected (both ALLOWed), task mix = the control's, 159,289 train + 64 eval rows; matched arm D's identical smoke 196713 to 4 s of wall."},{"jobid":"206364","verdict":"best","note":"Re-issued to CORRECT this verdict's note as the verifier required: the mean rebuilt-word counts are 189 words/page at checkpoint-2250 (recall_206364.out:444) and 195 at checkpoint-2489 (:846), NOT '195 in both'. Gate 0(b) still PASSED on both halves (plumbing stride 8 non-empty; 360 records per pass)."}],"gripes":["+1 on 1fbc9b0d (gap): expmon verdict silently swallowed the literal string '--long' into a verdict note (visible in the ledger line of job 206364) because expmon note teaches that flag and verdict does not take it; suggested verdict accept-and-ignore --long and reject other unknown flags."]}
+== rc=0 secs=627
+== verify: 8/11
+== news n7b831f posted for pisco:passes by its tick: The two-pass stage 2 is TRAINING — job 206620, started 07:30:39 on homer-012, due about 2026-12-29 03:00; config check `1 difference(s), 0 unexpected` with `hf_training.num_train_epochs: 1 -> 2` the only difference, progress bar opens at 0/4978 = 2 × the 2,489 steps of one pass.
+== news nfb6fd3 posted for pisco:passes by its tick: Arm A's 20-step smoke PASSED and was the last thing owed before those 68 GPU-h (job 206618, verdict best, 20/20 steps, 0 NaN / 0 OOM / 0 traceback, loss 2.10 → 1.65, config check 2 differences / 0 unexpected, dataset 159,289 + 64, task mix = the control's, matched arm D's smoke 196713 to 4 s of wall and 0.7 G of RSS).
+== news n444f05 posted for pisco:passes by its tick: GATE 0 IS CLOSED — both parts passed, so the campaign may train. Part (b), job 206364: plumbing printed `pages 5 words [78, 56, 18, 18, 32] stride {8}` and each pass wrote 360 records.
+== codereview: none
