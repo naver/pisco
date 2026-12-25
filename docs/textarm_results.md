@@ -1,7 +1,9 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-25 19:55 (wake 9): gate C and gate A hold at seed 42 only (seed 43 training); arm B's
-precondition read is in — table 2d. Rewritten whole each time a gate decides — never appended.**
+**Last rewritten 2026-12-26 01:55 (wake 11): gate C and gate A hold at seed 42 only (both seed-43 finetunes are
+past half an epoch); arm B's precondition read is in — table 2d. **The owner answered the budget question on
+2026-12-26: the 120 GPU-hour budget stands, arm B runs, arm S is dropped, the job counter is raised to 34.**
+Rewritten whole each time a gate decides — never appended.**
 
 ## What this campaign asks, in plain words
 
@@ -221,22 +223,23 @@ of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm
 
 ## Table 3 — the finetune sets each arm trains on
 
-| arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state 2026-12-25 18:40 |
+| arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state 2026-12-26 01:50 |
 |---|---|---|---|---|---|---|
 | **T-full** (the text arm, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
 | **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 437 | 256 | — (done) | baseline of gate C |
-| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959) |
-| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, its six-set read chained as 205958) |
-| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes and its precondition now passes too (table 2d); its teacher labels are being written now (job 206036) and its 20-step smoke waits for a free training slot |
-| **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | only if an arm passes; proposed for dropping in the budget question |
+| **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959, 212 of 499 steps = 13,568 of 31,936 rows, ends ≈ 12:20 on 2026-12-26; its read 205969 is chained behind it) |
+| **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, 344 of 624 steps = 22,016 of 40,000 rows, ends ≈ 07:25 on 2026-12-26; its six-set read is chained as 205958) |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **AUTHORISED by the owner, 2026-12-26** — every check passes, its precondition passes (table 2d), and its 4,000 teacher training answers are written (job 206036, 0.61 GPU-h). Its 20-step start-up test is queued (job 206202), held until a training slot frees at ~07:25; the two real finetunes follow it |
+| **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | **DROPPED by the owner, 2026-12-26** — its question (is a gain the new rows' content, or merely more rows?) is parked, not answered |
 
-**Spend: about 41.3 GPU-hours of the 120 budgeted, with another 36 running.** Done: baseline reads 2.4, gate 0
+**Spend: about 41.9 GPU-hours of the 120 budgeted, with another 34 running.** Done: baseline reads 2.4, gate 0
 1.2 (which already contains the two 20-step smokes, 1.1 — an earlier version of this line counted them twice and
 read 42.4), teacher labelling for arm W 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the
-two seed-42 reads 3.0, arm B's precondition read 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14, arm W's
-seed-43 read ≈ 2, arm R's seed-43 read ≈ 1, arm B's teacher labels ≈ 1.4. **Finishing everything in the law is about 110 GPU-hours with
-arm B and without arm S, about 138 with both** — the budget question now with the owner
-(`campaign_textarm/BLOCKED.md`), where dropping arm S is the recommendation.
+two seed-42 reads 3.0, arm B's precondition read 1.1, arm B's teacher labelling 0.6 (job 206036: it asked 2 h and
+used 37 min). Running: arm R seed 43 ≈ 17.6 (212 of 499 steps at 01:46), arm W seed 43 ≈ 13.0 (344 of 624), arm W's
+seed-43 read ≈ 2, arm R's seed-43 read ≈ 1, arm B's 20-step start-up test ≈ 0.5. **Still to come, now that the owner
+has authorised arm B and dropped arm S: arm B's two finetunes ≈ 27 and their two reads ≈ 3, so the campaign
+projects to about 106 GPU-hours of the 120** (about 138 had arm S run too, which is why it was dropped).
 
 ---
 
