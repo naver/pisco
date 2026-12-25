@@ -1,0 +1,83 @@
+# How many passes of page pretraining? — results
+
+Campaign `passes` (`campaign_passes/CAMPAIGN.md`), opened 2026-12-24, first cell run 2026-12-26.
+
+**The question.** Page pretraining (stage 2 of the three training stages) currently shows each of its 159,353 rows
+**once**. Does showing them **2 times**, and later **4 times**, make the compressed slots hold more of a page — and
+does that reach the answers after the question finetune?
+
+**What decides it.** Judge accuracy (%, higher is better) on the 5,000 document questions of
+`eval_data/mm_docqa_5000_bal_1m`, two finetune seeds, each paired question by question against the one-pass control
+finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
+and both seeds above 0, no other test set losing.
+
+**Nothing is trained yet.** Only the feasibility gate has run.
+
+---
+
+## 1. Gate 0(a) — does the measuring instrument work? **PASSED** (job 206311, 0 GPU-h, 31 s)
+
+Before paying for any training, the instrument that will judge the slots must recover a difference this project
+already measured. The instrument (`scripts/evalcheck/binding.py`) takes the uncompressed model's transcription of a
+page as the reference, takes the text a compressed model rebuilds from its slots alone, and asks how much of the
+page's content survived — in particular whether a **number is still next to the words it refers to**.
+
+The known positive it must recover: the first-shot stage-2 dataset (**new**) against the earlier one (**old**), both
+read with the same code on the same 360 pages.
+
+| Reading (all on the same 360 gold pages, 120 per source) | Old dataset (%) | New dataset (%) | New − old (pt, + = better) | Bar | Verdict |
+|---|---|---|---|---|---|
+| Page words rebuilt (share of the reference page's words, higher better) | 70.4 | 75.4 | +5.0 | — (reported) | — |
+| Numbers rebuilt (share of the page's numbers, higher better) | 67.5 | 73.9 | +6.5 [+3.1, +9.8] | — (reported) | — |
+| **Numbers with both neighbours in order** (higher better) | **39.0** | **44.9** | **+5.9 [+2.8, +9.1]** | ≥ +2.8 pt | **PASS** |
+| Capitalised names with both neighbours in order (higher better) | 54.0 | 61.3 | +7.3 [+4.8, +10.0] | — (reported) | — |
+
+Controls the same job must satisfy:
+
+| Control | Measured (%) | Bar | Verdict |
+|---|---|---|---|
+| Reference transcription scored against itself — numbers in order (higher better) | 98.7 | ≥ 95 | PASS |
+| Reference against itself — page words / numbers / numbers with their labels (higher better) | 100.0 / 100.0 / 100.0 | ≥ 95 | PASS |
+| Floor: the same score after the rebuilt text's values are shuffled among their own places (lower better) | 6.0 old · 6.2 old re-read · 7.2 new | ≤ 10 | PASS |
+
+n = 360 pages read, of which 336 carry at least one number and 330 carry one with both neighbours; 353 carry a
+capitalised name. Confidence intervals are 95%, bootstrapped over pages, paired page by page.
+
+Two further readings this job settled for free:
+
+- The two stored reads of the old dataset — `expQ/rebuild/recall/p_docqa.json` (job 194828, 2026-12-02) and
+  `expQ/firstshot/recall/p2_docqa.json` (job 198524, 2026-12-14, the same job that wrote the new dataset's file) —
+  **agree to 0.1 pt on all six paired metrics**. Either may be used as the old-dataset side.
+- Pairing protection: the nine code checksums this read depends on are **identical today** to those of job 198524,
+  which wrote the files being compared.
+
+**What this does and does not say.** It says the instrument registers a real difference of this size on this many
+pages, so it can screen a longer stage 2 before a whole training chain is paid for. It says nothing about whether
+more passes help — no model with more than one pass exists yet.
+
+## 2. Gate 0(b) — the instrument on a checkpoint: **not run yet**
+
+Rebuilds the same 360 pages from two checkpoints of the existing one-pass run (`checkpoint-2250` = 90% of the pass,
+`checkpoint-2489` = the whole pass) in one job, to prove the launcher produces 360 records from a checkpoint
+directory, and to read the late-schedule slope. Projected 3.2 GPU-h, from 460 pages in 2:04:07 measured on job 200735.
+
+## 3. Gate 1 — do more passes change what the slots hold? **not run yet**
+
+## 4. Gate 2 — do more passes change the answers? **not run yet**
+
+The table here will carry, for every arm: judge accuracy on the 5,000 document questions per seed and pooled, the
+uncompressed decoder on the same questions (**.817**, job 204890) and the gap to it, the guards (photographs, text,
+multi-paragraph text), and the compression column (tokens per slot, slots per page — held at 8 tokens per slot, 92 to
+118 slots per page throughout).
+
+Reference points already on disk, for the reader's bearings — judge accuracy (%, higher is better) on documents:
+
+| Model | 1,500 gating document questions (%) | 5,000 document questions (%) | Tokens per slot |
+|---|---|---|---|
+| Uncompressed decoder (no compression at all) | 82.4 | 81.7 | — |
+| One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | not read yet | 8 |
+| One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | not read yet | 8 |
+| One-pass stage 2, read with no finetune at all | 60.3 | — | 8 |
+
+The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions. The owner's "good enough"
+bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it on documents today.

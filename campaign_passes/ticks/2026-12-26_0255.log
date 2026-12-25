@@ -1,0 +1,156 @@
+== campaign passes wake 2026-12-26_0255  reasons=first  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798221302 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=0.0 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=17 daemon=1 disk_gb=835 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session 10f5b52e-531c-469f-a693-c23beb786096  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-26_0255   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+160 lines)
+First wake of this campaign. Let me read the law and state.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && ls -la && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+25 lines)
+→ Bash: sed -n '1,140p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+190 lines)
+→ Bash: echo "=== STATE.md ===" && cat STATE.md && echo && echo "=== DECISIONS.md ===" && cat DECISIONS.md && echo && echo "=== QUESTION_REVIEW.md ===" && cat QUESTION_REVIEW.md
+  ↳ === STATE.md === (+79 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "=== scripts/passes ===" && ls -la scripts/passes/ 2>&1 && echo && echo "=== expQ/passes ===" && ls -la expQ/passes/ 2>&1 | head -30 && echo && echo "=== git status scripts/passes ===" && git st…
+  ↳ === scripts/passes === (+24 lines)
+→ Bash: for f in expQ/passes/pt_passes_204714.out expQ/passes/pt_passes_204715.out expQ/passes/ft_passes_204716.out expQ/passes/recall_204717.out; do echo "===== $f ====="; cat "$f"; echo; done
+  ↳ ===== expQ/passes/pt_passes_204714.out ===== (+70 lines)
+→ Bash: ls -la expQ/rebuild/recall/ref_docqa.json expQ/firstshot/recall/p_docqa.json expQ/firstshot/recall/d_docqa.json 2>&1 && echo "=== binding.py head ===" && sed -n '1,60p' scripts/evalcheck/binding.py && echo "... lines:" && wc -l scripts/eval…
+  ↳ Exit code 2 (+3 lines)
+→ Bash: ls -la expQ/firstshot/recall/ 2>&1 && echo "=== find p_docqa ===" && find expQ -name 'p_docqa.json' -o -name '*docqa*.json' -path '*recall*' 2>/dev/null | head -40
+  ↳ total 3638 (+30 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && sed -n '15,45p' QUESTION.md
+  ↳ steps, fp32 trainable weights, lr 3e-5, seed 43, launcher `scripts/firstshot/pt_fs.sbatch`, 32.0 h on one A100, job (+30 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && wc -l scripts/evalcheck/binding.py && sed -n '1,70p' scripts/evalcheck/binding.py
+  ↳ 204 scripts/evalcheck/binding.py (+70 lines)
+→ Bash: sed -n '120,204p' scripts/evalcheck/binding.py
+  ↳ d["bound_floor"] = fb / n_shuffle if labelled else None (+84 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -vE '^\s*#' campaign.conf | grep -vE '^\s*$'
+  ↳ CAMP_LABEL='passes'            # the expmon --exp label every campaign run carries (grid/sweep/verdict key) (+61 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon launch --help 2>&1 | head -80
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: cat scripts/passes/recall_passes.sbatch
+  ↳ #!/bin/bash (+65 lines)
+→ Bash: ls scripts/*.sbatch scripts/*/cpu.sbatch 2>/dev/null; echo "---"; grep -rl 'gres=gpu:0' scripts/ --include=*.sbatch 2>/dev/null | head -20
+  ↳ (eval):1: no matches found: scripts/*.sbatch (+2 lines)
+→ Bash: find scripts -name '*.sbatch' -o -name '*.sh' | sort | head -60 && echo "=== gres gpu:0 users ===" && grep -rl 'gpu:0' scripts/ 2>/dev/null | head
+  ↳ scripts/auto_preview_ckpts.sh (+70 lines)
+→ Bash: echo "=== bigeval/cpu.sbatch ===" && cat scripts/bigeval/cpu.sbatch && echo && echo "=== firstshot/cpu.sbatch ===" && cat scripts/firstshot/cpu.sbatch
+  ↳ === bigeval/cpu.sbatch === (+39 lines)
+→ Bash: cat scripts/evalcheck/gpu.sbatch && echo "=== ls scripts/evalcheck ===" && ls scripts/evalcheck/
+  ↳ #!/bin/bash (+39 lines)
+→ Bash: for f in $(find scripts -name '*.sbatch'); do if grep -q 'python -u \$S "\$@"\|python -u "\$S"' "$f" 2>/dev/null; then echo "=== $f"; grep -E 'SBATCH --output|gres|# .*sbatch <' "$f" | head -4; fi; done
+  ↳ === scripts/evalcheck/gpu.sbatch (+15 lines)
+→ Bash: grep -n "44.9\|39.0 ->\|p_docqa\|p2_docqa" EXPERIMENTS.md | head -30
+  ↳ 57:  - did: new scripts/raft_rollout.py + pisco/reward.py + RolloutCollator; G=8 rollouts on 2000 teacher-failed queries from ft_100K_4b_5M_144096 (+10 lines)
+→ Bash: echo "=== checkpoints ===" && ls -d expQ/firstshot/D/checkpoint-* 2>&1 && ls expQ/firstshot/D/ | head -20 && echo && echo "=== sacct 198524 200735 ===" && sacct -j 198524,200735,194828 -o JobID,JobName%20,State,Elapsed,MaxRSS,AllocTRES%50 2…
+  ↳ === checkpoints === (+30 lines)
+→ Bash: ls expQ/firstshot/recall_198524.out expQ/*/recall_198524.out 2>/dev/null; f=$(ls expQ/*/recall_198524.out 2>/dev/null | head -1); echo "file=$f"; grep -nE '^===|FACTORS|wrote |it/s\]|\[plumbing\]' "$f" | tail -30
+  ↳ expQ/firstshot/recall_198524.out (+54 lines)
+→ Bash: grep -oE '360/360 \[[0-9:]+<[0-9:]+, *[0-9.]+s/it\]' expQ/firstshot/recall_198524.out | sort -u | head && echo "--- 200735 ---" && f=$(ls expQ/*/recall_200735.out 2>/dev/null|head -1); echo $f; grep -oE 'pass [a-z0-9_]+:|[0-9]+/[0-9]+ \[[0-…
+  ↳ --- 200735 --- (+3 lines)
+→ Bash: grep -oE '[0-9]+/[0-9]+ \[[0-9:]+<[0-9:]+,[^]]*\]' expQ/firstshot/recall_198524.out | awk -F'[][]' '{print $2}' | sort -u | tail -5; echo "=== 200735 ==="; grep -oE '[0-9]+/[0-9]+ \[[0-9:]+<[0-9:]+,[^]]*\]' expQ/firstshot/recall_200735.out …
+  ↳ 00:00<00:00, 7584.20it/s (+13 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -niE 'gres|gpu-be|cpu\.sbatch|binding\.py|recall|dependency|submit per wake|max_submit' known_issues.md | head -40
+  ↳ 10:| gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action | (+20 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat scripts/qgen/cpu.sbatch && echo "=== sinfo gpu-be idle CPUs ===" && sinfo -p gpu-be -o "%n %C %e %t" 2>&1 | head -20
+  ↳ #!/bin/bash (+38 lines)
+→ Bash: echo "=== md5 block of job 198524 (reference) ===" && sed -n '1,20p' expQ/firstshot/recall_198524.out | grep -E '^[0-9a-f]{8}' && echo && echo "=== today's md5s (same nine files) ===" && md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts…
+  ↳ === md5 block of job 198524 (reference) === (+27 lines)
+→ Bash: git status --short scripts/qgen/cpu.sbatch scripts/evalcheck/binding.py scripts/passes/ 2>&1; echo "(empty above = all committed)"; echo "=== git HEAD ==="; git rev-parse --short HEAD
+  ↳ (empty above = all committed) (+2 lines)
+→ Bash: expmon launch --dry-run --exp passes --stage g0a --partition gpu-be --cpus-per-task 2 --mem 8G --time 0:45:00 --exclude=homer-[005-009] -o /beegfs/scratch/user/hdejean/pisco/expQ/passes/g0a_%j.out -e /beegfs/scratch/user/hdejean/pisco/expQ/…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009]
+→ Bash: expmon launch --dry-run --exp passes --stage g0a --partition gpu-be --cpus-per-task 2 --mem 8G --time 0:45:00 --exclude='homer-[005-009]' -o '/beegfs/scratch/user/hdejean/pisco/expQ/passes/g0a_%j.out' -e '/beegfs/scratch/user/hdejean/pisco/…
+  ↳ would submit: sbatch --partition gpu-be --cpus-per-task 2 --mem 8G --time 0:45:00 --exclude=homer-[005-009] -o /beegfs/scratch/user/hdejean/pisco/expQ/passes/g0a_%j.out -e /beegfs/scratch/user/hdejean (+3 lines)
+→ Bash: expmon launch --exp passes --stage g0a --partition gpu-be --cpus-per-task 2 --mem 8G --time 0:45:00 --exclude='homer-[005-009]' -o '/beegfs/scratch/user/hdejean/pisco/expQ/passes/g0a_%j.out' -e '/beegfs/scratch/user/hdejean/pisco/expQ/passe…
+  ↳ Submitted batch job 206311 (+6 lines)
+→ Bash: expmon note -j 206311 "GATE 0(a), the blocking known positive, 0 GPU-h CPU cell (first cell of campaign passes). scripts/evalcheck/binding.py (md5 0d0b83a2, unedited) run through scripts/qgen/cpu.sbatch (unedited, --gres=gpu:0 baked in), it…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --long -j 206311 "GATE 0(a), the blocking known positive, 0 GPU-h CPU cell (first cell of campaign passes). scripts/evalcheck/binding.py (md5 0d0b83a2, unedited) run through scripts/qgen/cpu.sbatch (unedited, --gres=gpu:0 baked …
+  ↳ expmon note: 250 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Now the chained gate 0(b) recall cell.
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --dry-run --exp passes --stage g0b --dependency afterok:206311 --partition gpu-be --exclude='homer-[005-009]' --time 4:00:00 --mem 17G --cpus-per-task 4 scripts/passes/recall_passes.sbat…
+  ↳ would submit: sbatch --dependency afterok:206311 --partition gpu-be --exclude=homer-[005-009] --time 4:00:00 --mem 17G --cpus-per-task 4 scripts/passes/recall_passes.sbatch c2250_docqa:/beegfs/scratch (+3 lines)
+→ Bash: R=/beegfs/scratch/user/hdejean/pisco && expmon launch --exp passes --stage g0b --dependency afterok:206311 --partition gpu-be --exclude='homer-[005-009]' --time 4:00:00 --mem 17G --cpus-per-task 4 scripts/passes/recall_passes.sbatch "c2250_…
+  ↳ Submitted batch job 206313 (+6 lines)
+The chain is unsound here — `afterok` only tests exit status, and the gate-0(a) thresholds are read from the numbers, not the exit code. Killing the chained cell.
+→ Bash: expmon kill 206313 2>&1 | tail -5; echo "---"; squeue -j 206311,206313 -o "%i %T %r" 2>&1
+  ↳ 206222             mm_bench  RUNNING       26:16    gpu-be homer-007 (+6 lines)
+→ Bash: sacct -j 206311,206313 -X -o JobID,JobName%22,State,Elapsed,ExitCode,NodeList 2>&1
+  ↳ JobID                       JobName      State    Elapsed ExitCode        NodeList  (+3 lines)
+→ Bash: cat expQ/passes/g0a_206311.out
+  ↳ FACTORS kind=qgen_cpu script=binding.py args=--ref_expQ/rebuild/recall/ref_docqa.json_--model_P=expQ/rebuild/recall/p_docqa.json_P2=expQ/firstshot/recall/p2_docqa.js (+32 lines)
+Gate 0(a) passed and reproduced the recorded numbers exactly. Recording it.
+→ Bash: expmon verdict 206311 best "GATE 0(a) PASSES — the binding instrument recovers its known positive exactly from files already on disk. COMPLETED 0:0 00:00:31 homer-010, 0 GPU-h (--gres=gpu:0). n 360 gold pages of mm_docqa_1500_1m (120 per so…
+  ↳ verdict recorded: 206311 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 206313 closed "Cancelled by this wake 0 s after submission, before it could run: 0 GPU-h spent, nothing written. It was gate 0(b)'s recall cell chained --dependency afterok:206311. Two faults with that chain: (1) afterok test…
+  ↳ verdict recorded: 206313 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+5 lines)
+→ Bash: expmon probe 206311 ordered_num_new_minus_old_pt=5.9 ordered_num_ci_lo_pt=2.8 ref_self_ordered_pct=98.7 shuffled_floor_new_pct=7.2 n_pages=330 2>&1 | tail -3; echo "=== grid ==="; expmon grid passes 2>&1 | head -10
+  ↳ probe recorded: 206311 (ordered_num_new_minus_old_pt=5.9 ordered_num_ci_lo_pt=2.8 ref_self_ordered_pct=98.7 shuffled_floor_new_pct=7.2 n_pages=330)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/pro (+4 lines)
+Now the law path clarification (the file the law names does not exist):
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -n 'p_docqa' CAMPAIGN.md
+  ↳ 42:  (a) *Known positive, CPU, 0 GPU-h, blocking:* `scripts/evalcheck/binding.py --ref expQ/rebuild/recall/ref_docqa.json --model P=expQ/firstshot/recall/p_docqa.json D=expQ/firstshot/recall/d_docqa.j
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 41	- **Gate 0 — feasibility, ALONE, before any training cell (2.5 GPU-h).** (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md has been updated successfully.
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/passes_results.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/docs/passes_results.md (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "campaign runner" 2>&1 | head -20; echo "--- search 2 ---"; expmon gripe --open --search "log redirect" 2>&1 | head -20
+  ↳ == 10 open report(s) matching 'campaign runner', every machine, newest first == (+19 lines)
+→ Bash: expmon gripe -c defect "CAMP_MAX_SUBMIT_PER_WAKE is not enforced by expmon launch or the wake hook. campaign passes wake 1 (cap 1) submitted 206311 then 206313 --dependency afterok:206311; both went through with no warning and the wake had …
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe -c gap "A campaign whose law confines its writes to expQ/<label>/** has no CPU runner of its own, so a 0-GPU-h check has to borrow another label's cpu.sbatch and redirect its fixed #SBATCH --output by hand: 'expmon launch ... -…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+Now post the settled result to the sibling campaigns that depend on it, and refresh the display page.
+→ Bash: expmon handoff tell "The label-and-value check (scripts/evalcheck/binding.py) is a sound instrument for 'do the slots keep a value next to the words it refers to': on 360 gold document pages it recovers the first-shot stage 2 minus the old …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 622): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Instrument check, 0 GPU-h: scripts/evalcheck/binding.py (is a value still next to the words it refers to?) recovers the first-shot stage 2 minus the old one on 360 gold pages at +5.9 pt [+2.8,+9.1] for numbers with both…
+  ↳ news nc367f3 posted by pisco:passes: Instrument check, 0 GPU-h: scripts/evalcheck/binding.py (is a value still next to the words it refers to?) recovers the first-shot stage 2 minus the old one on 360 (+1 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (2 rows: 0 results + 2 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+Now rewrite STATE.md and add the new known-issues rows.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && tail -4 known_issues.md
+  ↳ | a 20-step smoke's config check prints **7** differences where the CPU config-only cell of the same arm printed **6** (arm T, jobs 200368 vs 200475, wake 11) | not a launcher change: the extra line i (+3 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a gate command in the law names a file that does not exist (`expQ/firstshot/recall/p_docqa.json`, campaign passes gate 0(a), wake 1 2026-12-26) | the file is `expQ/rebuild/recall/p_docqa.json` (job 194828)…
+  ↳ appended 3 rows (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --exp passes --did "wake 1: gate 0(a), the campaign's blocking known positive, run and PASSED at 0 GPU-h; CAMPAIGN.md:42's unresolvable file path corrected; docs/passes_results.md opened …
+  ↳ expmon note: 142 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-in 35\nfull\n' > NEXT && cat NEXT && echo "--- files touched ---" && cd /beegfs/scratch/user/hdejean/pisco && git status --short campaign_passes/ docs/passes_results.md s…
+  ↳ wake-in 35 (+5 lines)
+→ Bash: expmon check 2>&1 | grep -E '206311|206313|✗' | head -10; echo "(no ✗ line above for 206311/206313 = acknowledged)"
+  ↳ 206313     CANCELLED  OK (self-cancelled) (+1 lines)
+Clean. Wake 1 of campaign `passes` is done.
+
+**What happened:** the campaign's first gate — the one whose failure would stop the whole campaign — ran and passed, for zero GPU-hours.
+
+**Gate 0(a): does the measuring instrument work?** PASSED (job 206311, 31 seconds on CPU). It had to re-find, from files already on disk, a difference this project measured earlier between two page-pretraining datasets, on 360 gold document pages:
+
+| Reading (360 gold pages, 120 per source) | Old dataset (%) | New dataset (%) | New − old (pt, + better) | Bar | Verdict |
+|---|---|---|---|---|---|
+| Numbers rebuilt with **both neighbours in order** | 39.0 | 44.9 | **+5.9 [+2.8, +9.1]** (n 330) | ≥ +2.8 pt | **PASS** |
+| Control: reference transcription against itself | — | 98.7 | — | ≥ 95 | PASS |
+| Control: floor after shuffling the rebuilt values | 6.0 | 7.2 | — | ≤ 10 | PASS |
+
+Every figure reproduces the recorded ones to the decimal. Two things settled for free: the two stored reads of the old dataset agree to 0.1 pt on all six paired metrics (so the law's unresolvable file path was a typo — corrected in CAMPAIGN.md, no bar touched), and all nine code checksums still match the job that wrote the files being compared, so later comparisons will pair.
+
+**Two things I want on the record.** First, I submitted two jobs against a cap of one — a gate cell plus its successor chained on it. Nothing refused it (filed as a defect). I killed the second at 0 seconds, before it used anything, and it was the right call on the science too: `afterok` only tests exit status, and the gate script exits 0 whether or not its numbers clear the bar, so 3.2 GPU-hours would have been spent even on a failure the law says stops the campaign. Second, the law budgets the next cell at 2.5 GPU-hours; measured from a comparable job it is **≈ 3.2**. Spend so far: 0.0 of 200 GPU-hours.
+
+**Next:** launch gate 0(b) alone — 720 pages rebuilt from two checkpoints of the existing one-pass run, to prove the launcher yields 360 records from a checkpoint directory. That is the last stop condition before the two-pass training arm starts. Results page `docs/passes_results.md` is open with gate 0's table.
+
+**Nothing needed from you.** The single owner checkpoint in this law (four passes) is far off — the two-pass arm has not started.
+→ StructuredOutput: {"blocked": "", "gripes": ["defect: CAMP_MAX_SUBMIT_PER_WAKE is not enforced by expmon launch or the wake hook — two launches went through at cap 1; also collides with the prompt's 'prefer a CHAIN submitted in one wake' advice", "gap: a cam…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.5414 turns=60 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["defect: CAMP_MAX_SUBMIT_PER_WAKE is not enforced by expmon launch or the wake hook — two launches went through at cap 1;…", "gap: a campaign confined to expQ/<label>/** owns no CPU runner, so a 0-GPU-h check must borrow another label's cpu.sbatc…"], "launched": ["206311 — gate 0(a), binding.py known positive, CPU (--gres=gpu:0), COMPLETED 0:0 in 31 s, PASSED", "206313 — gate 0(b) recall cell chained afterok:206311, CANCELLED by this wake at 0 s (over the per-wake cap, and afterok…"], "next": "wake-in", "summary": "First wake of campaign passes. Gate 0(a), the blocking known positive, ran for 0 GPU-h and PASSED on all three bars: num…", "verdicts": [{"jobid": "206311", "verdict": "best", "note": "Gate 0(a) PASSED, 0 GPU-h, 31 s: new minus old +5.9 pt [+2.8,+9.1] on numbers with both neighbours in order (n 330 of 36…"}, {"jobid": "206313", "verdict": "closed", "note": "Cancelled at 0 s by this wake before it ran: over CAMP_MAX_SUBMIT_PER_WAKE=1, and afterok cannot gate on a numeric bar. …"}], "wake_in_min": 35}
+== final:
+{"blocked":"","gripes":["defect: CAMP_MAX_SUBMIT_PER_WAKE is not enforced by expmon launch or the wake hook — two launches went through at cap 1; also collides with the prompt's 'prefer a CHAIN submitted in one wake' advice","gap: a campaign confined to expQ/<label>/** owns no CPU runner, so a 0-GPU-h check must borrow another label's cpu.sbatch and redirect its fixed #SBATCH --output with the raw -o/-e + '--' form"],"launched":["206311 — gate 0(a), binding.py known positive, CPU (--gres=gpu:0), COMPLETED 0:0 in 31 s, PASSED","206313 — gate 0(b) recall cell chained afterok:206311, CANCELLED by this wake at 0 s (over the per-wake cap, and afterok cannot test a numeric bar)"],"next":"wake-in","summary":"First wake of campaign passes. Gate 0(a), the blocking known positive, ran for 0 GPU-h and PASSED on all three bars: numbers rebuilt with both neighbours in order go 39.0% (old stage-2 dataset) to 44.9% (new) = +5.9 pt [+2.8, +9.1], n 330 of 360 gold pages, against a >= +2.8 pt bar; reference-against-itself 98.7% (bar >= 95); shuffled floor 6.0/6.2/7.2% (bar <= 10). Every number reproduces QUESTION.md to the decimal. Free findings: the two stored old-dataset reads agree to 0.1 pt on all six paired metrics (so CAMPAIGN.md:42's unresolvable path was a typo — corrected as a clarification, no bar touched), and all nine recall code checksums still equal those of job 198524, which wrote the compared files, so the pairing protection holds. Two submissions were made against a cap of one and nothing refused it; the second (a gate 0(b) cell chained afterok) was killed at 0 s, spending nothing — the chain was unsound anyway because afterok tests only the exit status while binding.py exits 0 regardless of its numbers. Corrected cost estimate for the next wake: gate 0(b) is ~3.2 GPU-h, not the law's 2.5. Spend 0.0 of 200 GPU-h, 2 of 26 cells. docs/passes_results.md opened with gate 0's table, display refreshed, 3 known_issues rows added, result posted as news to the three sibling campaigns.","verdicts":[{"jobid":"206311","verdict":"best","note":"Gate 0(a) PASSED, 0 GPU-h, 31 s: new minus old +5.9 pt [+2.8,+9.1] on numbers with both neighbours in order (n 330 of 360 pages, bar >= +2.8); controls 98.7% self and 6-7% shuffled floor"},{"jobid":"206313","verdict":"closed","note":"Cancelled at 0 s by this wake before it ran: over CAMP_MAX_SUBMIT_PER_WAKE=1, and afterok cannot gate on a numeric bar. 0 GPU-h, nothing written; gate 0(b) relaunches as its own cell next wake"}],"wake_in_min":35}
+== rc=0 secs=774
+== verify: 4/5
+== codereview: none

@@ -1,0 +1,40 @@
+== question review 2026-12-26_0223  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/QREVIEW_INPUT.md
+== session 1d256e02-2fe1-4a68-894d-04322de09b50  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign passes (law sha 541330338d1e53cd) (+248 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/QREVIEW_INPUT.md
+  ↳ 249	#### Wake checklist (expmon grid tooling) (+100 lines)
+→ Glob: {"pattern": "scripts/passes/*"}
+→ Glob: {"pattern": "scripts/longdoc/*"}
+→ Glob: {"pattern": "scripts/evalcheck/*"}
+→ Glob: {"pattern": "scripts/lowrate/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/passes/pt_passes.sbatch
+  ↳ 1	#!/bin/bash (+92 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/passes/ft_passes.sbatch
+  ↳ 1	#!/bin/bash (+75 lines)
+→ Grep: {"pattern": "self-test|self_test|add_argument\\(\\\"--pair|--pair\",|def main", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/evalcheck/binding.py", "output_mode": "content", "-n": true}
+  ↳ 160:def main(): (+3 lines)
+→ Grep: {"pattern": "add_argument", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc/recall_pair.py", "output_mode": "content", "-n": true}
+  ↳ 45:    ap.add_argument("--ref", required=True) (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/passes/recall_passes.sbatch
+  ↳ 1	#!/bin/bash (+66 lines)
+→ Grep: {"pattern": "verdict|identical|1,500 gating|pair", "path": "/beegfs/scratch/user/hdejean/pisco/docs/big_document_test.md", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 93:All three reads are healthy: 5,000 rows, every row judged, 0 unparseable verdicts, 0 empty answers. (+8 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/big_document_test.md
+  ↳ 118	  questions against −15 to −16 over all parts. (+54 lines)
+→ Grep: {"pattern": "leak|overlap|page_hash|dedup|108", "path": "/beegfs/scratch/user/hdejean/pisco/docs/big_document_test.md", "output_mode": "content", "-n": true, "-C": 3, "head_limit": 60}
+  ↳ 11-  The 1,500 old questions are inside it, unchanged, so every old result stays a reported subset. (+57 lines)
+I've read the review input, the three launchers the law names, the deciding test's documentation, and the past campaign reports. Here is my review.
+→ StructuredOutput: {"decision": {"text": "Whether the next training chains run page pretraining (stage 2) for more than one pass over its 159,353 rows — keep today's single pass, or switch to a longer one (2, then possibly 4 passes).", "evidence": "The decisi…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.0088 turns=16 is_error=False denials=0
+== declared: {"decision": {"text": "Whether the next training chains run page pretraining (stage…", "evidence": "The decision it serves: whether the next chains use a longer…", "file": ""}, "decisive": {"answer": "yes", "why": "The deciding read measures exactly the quantity the decision…", "evidence": "on the 5,000 questions the pooled difference of the two seed…", "file": ""}, "missing": [{"what": "A pre-finetune stop must report both readings with their con…", "why": "The law rightly says a pre-finetune gain predicts nothing af…", "blocks": false, "evidence": "Paired, QV stage 2 minus control stage 2, n 1,500 each: docu…", "file": ""}, {"what": "A deciding result at or under the bar is written as 'a secon…", "why": "The decision is phrased as 'the amount of page pretraining .…", "blocks": false, "evidence": "if arm A passes, the new-pages control is the first follow-u…", "file": ""}, {"what": "The deciding table states that both finetune seeds on each s…", "why": "Nothing in this project has measured how much two page-pretr…", "blocks": false, "evidence": "Seed spread on documents is +2.6 vs +0.7 = 1.9 pt, above the…", "file": ""}], "summary": "The campaign decides whether the next training chains run pa…"}
+== final:
+{"decision":{"text":"Whether the next training chains run page pretraining (stage 2) for more than one pass over its 159,353 rows — keep today's single pass, or switch to a longer one (2, then possibly 4 passes).","evidence":"The decision it serves: whether the next chains use a longer stage 2, i.e. whether the amount of page pretraining,","file":""},"decisive":{"answer":"yes","why":"The deciding read measures exactly the quantity the decision depends on — document judge accuracy AFTER the finetune, two finetune seeds, each paired per question against the one-pass control finetune of the same seed on the 5,000-question document set — on a full trained chain (2-pass page pretraining -> the control's own finetune recipe, only the start model changed), with the control's missing read on that set bought inside the campaign (3 GPU-h) and a blocking known positive (uncompressed decoder beats the control by >= +10 pt) run on existing files first. The set's measured power (1.5 pt one seed, about 1.2 pooled) sits under the +2 pt bar, so both outcomes are reachable: a pass makes the owner lengthen page pretraining, a result at or under the bar makes them keep one pass. The three launchers the law needs exist and the one varied knob is the number of epochs (config check allows only hf_training.num_train_epochs), so the comparison is not confounded. The main risk to reaching that read is the pre-finetune stop described below, not the deciding read itself.","evidence":"on the 5,000 questions the pooled difference of the two seeds (10,000 question-seed pairs, each seed against its own control) is ≥ +2.0 pt AND each seed's own difference is above 0","file":""},"missing":[{"what":"A pre-finetune stop must report both readings with their confidence intervals beside the one case this project has measured where a flat pre-finetune document read preceded a real post-finetune gain, and recommend to the owner whether to pay the two finetunes anyway, since no measurement here links a flat pre-finetune read to a flat post-finetune result.","why":"The law rightly says a pre-finetune gain predicts nothing after the finetune, but the stop assumes the converse. An earlier page-pretraining change read +0.7 pt on documents with no finetune (inside this law's +/-1.2 pt 'no change' band) and then gave +2.6 pt after the finetune at one seed — the largest post-finetune effect a page-pretraining change has shown in this project. The law also states its own 360-page reading has a half-width of +/-2.2 to +/-2.5 pt, so '+/-1.2 pt' is inside the noise. The stop needs BOTH readings flat, which limits the risk, and it goes to the owner rather than closing the campaign — but with the owner away it would park 74 GPU-h of training with the decision unsettled.","blocks":false,"evidence":"Paired, QV stage 2 minus control stage 2, n 1,500 each: documents +0.7 pt [-1.5,+2.9] p .589 (144/134)","file":""},{"what":"A deciding result at or under the bar is written as 'a second pass over the SAME 1
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 3 advice, 0 dropped)
