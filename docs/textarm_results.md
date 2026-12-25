@@ -1,6 +1,7 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-25 18:40 (wake 7): the first two answer numbers are in — gate C and gate A, both at seed 42 only. Rewritten whole each time a gate decides — never appended.**
+**Last rewritten 2026-12-25 19:55 (wake 9): gate C and gate A hold at seed 42 only (seed 43 training); arm B's
+precondition read is in — table 2d. Rewritten whole each time a gate decides — never appended.**
 
 ## What this campaign asks, in plain words
 
@@ -86,6 +87,11 @@ All rows: Qwen3-8B rubric judge, greedy, answer cap 512 tokens, paired per quest
 | out-of-domain text (6 sources) | the chunk limit alone | 73.5 vs 72.6 | +0.9 [−0.8, +2.5] | .329 | 82 / 69 | idem |
 | out-of-domain text (6 sources) | both changes together | 73.5 vs 71.2 | +2.3 [+0.6, +3.9] | .014 | 107 / 73 | — |
 
+**A second difference, listed as the law requires.** Arm R and the default finetune do not differ only in their
+rows: 32,000 rows against 28,000 at the same batch means **499 optimizer steps against 437**, so arm R also trains
+14% longer. The campaign cannot separate "the 4,000 text rows" from "4,000 more rows of any kind" with this pair —
+that is exactly what arm S (the same-size twin) was budgeted to do, and it is the arm now proposed for dropping.
+
 **Reading, at one seed and therefore provisional.** On multi-hop text questions the two pieces add up exactly
 (+8.5 and +1.1 against a recorded +9.7), and **the rows carry 88% of the gain**. Raising the chunk limit from 256
 to 1,024 buys +1.1 pt and its interval crosses zero. On the out-of-domain text set the whole effect is only
@@ -160,10 +166,52 @@ ones — the adopted reads, jobs 204646 / 204647 (`expQ/textarm/gate0/adopted_re
   the mirror case; anything else means both matter. *Seed 42 says the rows (+8.5 vs +1.1). Seed 43 running.*
 - **gate B** (arm B, new page types): ≥ **+3 pt** with the interval above 0, at both seeds, on a 600-question
   held-out set of tables, web pages, app screens and diagrams — behind the owner checkpoint, nothing trained yet.
+  *Its precondition is now measured and PASSES at both seeds on both versions of the set (table 2d).*
   The law also requires a **style check**: the same held-out pages with the page collections' OWN questions, so a
   gain cannot be the question generator's style. That second version is built (job 204963) and covers **450 of the
   600** questions — diagrams 150, web pages 150, tables 150, **app screens 0**: the screen collection stores
   captions, not questions. App screens would be judged on the generated questions alone.
+
+---
+
+## Table 2d — Arm B's precondition: can the new page-type set detect a training gain at all? (PASS, 1.07 GPU-h)
+
+Before spending 34 GPU-hours training arm B, the law asks one question of its deciding set: **does an uncompressed
+decoder, reading the same pages as raw images, beat the compressed model on these questions by at least 10 points?**
+If it does not, the set has no room for a training gain to show and arm B is not trained. Three reads of the same
+two sets, same settings (answer cap 512 tokens, 1,003,520 pixels per page, 4 pages per question, Qwen3-8B rubric
+judge): the text arm at seed 42, at seed 43, and the uncompressed decoder.
+
+| set | n pairs | text arm ↑ (%) seed 42 | text arm ↑ (%) seed 43 | uncompressed decoder ↑ (%) | headroom = uncompressed − text arm (pt ↑, 95% CI) seed 42 | the same, seed 43 | bar | verdict |
+|---|---|---|---|---|---|---|---|---|
+| held-out page types, generated questions (**the deciding set**) | 600 | 69.2 | 66.2 | **91.7** | **+22.5** [+18.8, +26.3], p .000 | **+25.5** [+21.8, +29.3], p .000 | ≥ +10 pt at both seeds | **PASS** |
+| the same 600 pages, the collections' own questions (**the style check**) | 450 | 63.6 | 63.8 | **78.2** | **+14.7** [+10.2, +18.9], p .000 | **+14.4** [+10.2, +18.7], p .000 | ≥ +10 pt at both seeds | **PASS** |
+
+**Where the headroom is, by page type** (generated questions, n per type; uncompressed decoder minus the text arm,
+seed 42 / seed 43, in points):
+
+| page type | n | text arm ↑ (%) s42 / s43 | uncompressed ↑ (%) | headroom (pt) s42 / s43 | room for a training gain? |
+|---|---|---|---|---|---|
+| tables — financial reports (FinQA) | 33 | 45.5 / 48.5 | 93.9 | **+48.5 / +45.5** | the most of any type |
+| tables — hierarchical (HiTab) | 86 | 45.3 / 34.9 | 90.7 | **+45.3 / +55.8** | idem |
+| tables — finance + text (TAT-QA) | 31 | 48.4 / 51.6 | 93.5 | **+45.2 / +41.9** | idem |
+| web pages (VisualMRC) | 150 | 65.3 / 63.3 | 88.7 | **+23.3 / +25.3** | yes |
+| diagrams (AI2D) | 150 | 71.3 / 70.0 | 90.7 | **+19.3 / +20.7** | yes |
+| app screens (Screen2Words) | 150 | 94.0 / 90.0 | 95.3 | **+1.3 / +5.3** | **almost none — already saturated** |
+
+**What this means, in plain words.** The set can measure what arm B is meant to move: compressing these pages
+costs 22 to 26 points of accuracy, and the second version of the set — the same pages asked with the page
+collections' own questions instead of generated ones — recovers the same positive (+14 points), so the gap is not
+an artefact of how the questions were written. **Tables are where compression hurts most**: the model answers
+fewer than half the table questions it answers when it reads the page raw. App screens are the opposite — the
+compressed model already scores 90 to 94% there, so those 150 questions can contribute almost nothing to a gain
+and the law's +3 pt bar effectively rests on tables, web pages and diagrams. One caveat on the style-check
+version: on financial-report tables the *uncompressed* decoder itself only reaches 27.3%, so those 33 questions
+measure little for anyone.
+
+Health of all three reads: every row judged (600/600 and 450/450 each), `judge_unparseable` 0, no `exceeds` in any
+log, 0 of 3,150 answers over 1,200 characters. Jobs 205960 / 205961 / 205962, 0.40 + 0.39 + 0.28 = **1.07 GPU-h**
+of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm/gate_b/precondition.txt`.
 
 ---
 
@@ -172,17 +220,18 @@ ones — the adopted reads, jobs 204646 / 204647 (`expQ/textarm/gate0/adopted_re
 | arm | rows by source | total rows | steps = 1 epoch | text chunk limit (compressor tokens) | GPU-h budgeted | state 2026-12-25 18:40 |
 |---|---|---|---|---|---|---|
 | **T-full** (the text arm, trained earlier) | 20,000 document pages + 8,000 photographs + 4,000 text | 32,000 | 499 | 1,024 | — (done) | baseline of gates A and B |
-| **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 499 | 256 | — (done) | baseline of gate C |
+| **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 437 | 256 | — (done) | baseline of gate C |
 | **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959) |
 | **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, its six-set read chained as 205958) |
-| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes, its teacher labels are not built yet |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **owner checkpoint** (`campaign_textarm/BLOCKED.md`): every check passes and its precondition now passes too (table 2d); its teacher labels and its 20-step smoke are not run yet |
 | **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | only if an arm passes; proposed for dropping in the budget question |
 
-**Spend: about 41 GPU-hours of the 120 budgeted, with another 35 running.** Done: baseline reads 2.4, gate 0 1.2,
-teacher labelling 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the two seed-42 reads 3.0,
-the two 20-step smokes 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14, arm W's seed-43 read ≈ 2.
-**The projection is over the 120** — about 138 if arms B and S both run — and that is one of the two questions now
-with the owner.
+**Spend: about 42.4 GPU-hours of the 120 budgeted, with another 35 running.** Done: baseline reads 2.4, gate 0
+1.2, teacher labelling 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the two seed-42 reads
+3.0, the two 20-step smokes 1.1, arm B's precondition read 1.1. Running: arm R seed 43 ≈ 18, arm W seed 43 ≈ 14,
+arm W's seed-43 read ≈ 2, arm R's seed-43 read ≈ 1. **Finishing everything in the law is about 110 GPU-hours with
+arm B and without arm S, about 138 with both** — the budget question now with the owner
+(`campaign_textarm/BLOCKED.md`), where dropping arm S is the recommendation.
 
 ---
 

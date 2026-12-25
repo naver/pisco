@@ -1,0 +1,167 @@
+== campaign textarm wake 2026-12-25_1944  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798195442 live=205959:RUNNING,205957:RUNNING,205958:PENDING running=2 pending=1 problems=0 problems_other=0 new=0 gpuh24=41.9 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=16 daemon=1 disk_gb=964 sig=16912c11 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:205960,205961,205962_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== wait condition met: job:205960,205961,205962 (ended)   (NEXT was: wake-when job:205960,205961,205962 max 3h)
+== session 0dcb3871-acc1-4bc4-aa84-85e5c577ff34  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: cat /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0dcb3871-acc1-4bc4-aa84-85e5c577ff34/tool-results/b4jm980h7.txt
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '1,140p' /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ # Wake brief — campaign textarm — 2026-12-25_1944   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+139 lines)
+→ Bash: sed -n '140,300p' /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ 204972     G0   -        ended     best       -        textarm_cpu -              -        -        -        -        -          -        -          -        -             -          -            -    (+79 lines)
+→ Bash: wc -l campaign_textarm/CAMPAIGN.md campaign_textarm/STATE.md campaign_textarm/known_issues.md && echo "=== CAMPAIGN.md ===" && cat campaign_textarm/CAMPAIGN.md
+  ↳ <persisted-output> (+18 lines)
+→ Bash: sed -n '1,100p' campaign_textarm/CAMPAIGN.md
+  ↳ # CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+99 lines)
+→ Bash: sed -n '100,186p' campaign_textarm/CAMPAIGN.md
+  ↳ - **Stop rule:** the campaign closes when gate 0(a) fails, or when gates C, A and B are each read at both seeds or declined by the owner. (+86 lines)
+→ Bash: cat campaign_textarm/STATE.md
+  ↳ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+206 lines)
+→ Bash: expmon runs 2>/dev/null | head -5; echo "=== sacct ==="; sacct -j 205960,205961,205962 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList -X 2>/dev/null
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+10 lines)
+→ Bash: for j in 205960 205961 205962; do echo "=== $j ==="; ls -la expQ/$j/ 2>/dev/null | head -20; done
+  ↳ === 205960 === (+2 lines)
+→ Bash: ls -lat logs/ 2>/dev/null | head -20; echo "---"; find . -maxdepth 3 -name "*20596*" -newermt "2026-12-25 18:50" 2>/dev/null | head -20
+  ↳ total 86 (+23 lines)
+→ Bash: for j in 205960 205961 205962; do f=expQ/longdoc/eval_seq_$j.out; echo "=== $j ($f) ==="; grep -ciE "exceeds" $f; echo "--- written files:"; grep -oE "(expQ|eval_data)/[^ ]*\.json" $f | sort -u | tail -20; echo "--- judge lines:"; grep -iE …
+  ↳ === 205960 (expQ/longdoc/eval_seq_205960.out) === (+77 lines)
+→ Bash: grep -nE "^\s*(judged|n |count|rows)" expQ/longdoc/eval_seq_205960.out | head; echo "=== counts of answers ==="; python3 -c " ⏎ import json ⏎ for p in ['expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k…
+  ↳ Exit code 1 (+5 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json')) ⏎ print(type(d), list(d.keys())[:20] if isinstance(d,dict) else len(d)) ⏎ if isinstance(d…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -c " ⏎ import json, statistics ⏎ files = { ⏎  ('gen','Tfull_s42'):'expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json', ⏎  ('ann','Tfull_s42'):'expQ/firstshot/ft_Tfull_s42/eval/mm_do…
+  ↳ ('gen', 'Tfull_s42') n=600 judged=600 meanlen=12 max=144 over1200=0 judge_acc=0.6917 (+7 lines)
+→ Bash: head -40 scripts/paired_judge.py && echo "..." && grep -nE "add_argument" scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+46 lines)
+→ Bash: mkdir -p expQ/textarm/gate_b && { ⏎ echo "=== GATE B PRECONDITION — jobs 205960 (T-full s42) / 205961 (T-full s43) / 205962 (uncompressed decoder), 2026-12-25 ===" ⏎ echo "Law: the held-out page-type set decides only if uncompressed - T-ful…
+  ↳ === GATE B PRECONDITION — jobs 205960 (T-full s42) / 205961 (T-full s43) / 205962 (uncompressed decoder), 2026-12-25 === (+52 lines)
+→ Bash: expmon note --show 205804 2>/dev/null | head -40; echo "=== grid row ==="; grep -E "^205804|^205797|^205959" .expmon/campaign/textarm/brief/grid.txt 2>/dev/null | cut -c1-400
+  ↳ === grid row === (+3 lines)
+→ Bash: grep -h "205804" .expmon/campaign/textarm/ticks/*.log 2>/dev/null | grep -iE "launch|sbatch|CKPT|SETS" | head -10; echo "=== from runs.jsonl ==="; python3 -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     d=json.loads(line)…
+  ↳ (eval):1: no matches found: .expmon/campaign/textarm/ticks/*.log (+85 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: head -30 expQ/longdoc/eval_seq_205804.out
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+33 lines)
+→ Bash: grep -E "^eval_seq: export|^=== eval_seq set" expQ/longdoc/eval_seq_205804.out; echo "=== 205960 header ==="; grep -E "^eval_seq: export|^=== eval_seq set|^FACTORS" expQ/longdoc/eval_seq_205960.out | head
+  ↳ eval_seq: export CML=4096 (+12 lines)
+→ Bash: grep -nE "OUT|ft_R|ft_W|model" scripts/textarm/ft_ta.sbatch | head -20
+  ↳ 13:# expQ/firstshot/D/model, 20,000 page rows + 8,000 photo rows + 4,000 text rows, text chunk limit 1,024, lr 2e-5, (+19 lines)
+→ Bash: expmon launch --exp textarm --stage C --parent 205959 --dry-run \ ⏎   --env MNT=512 --env PX=1003520 \ ⏎   -p gpu-be --exclude='homer-[005-009]' --time 1:30:00 \ ⏎   --dependency afterok:205959 \ ⏎   scripts/longdoc/eval_seq.sbatch /beegfs/…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --time 1:30:00 --dependency afterok:205959 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_R_s43/model pisco (+4 lines)
+→ Bash: expmon note -j 205959 "next wake's chained read: arm R seed 43 gate-C two-set read, afterok:205959, mirrors job 205804 exactly (same launcher, same env MNT=512 PX=1003520, CML=4096 MRQA then TOPK=10 HotpotQA, -p gpu-be -x homer-[005-009]), …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp textarm --stage C --parent 205959 \ ⏎   --env MNT=512 --env PX=1003520 \ ⏎   -p gpu-be --exclude='homer-[005-009]' --time 1:30:00 \ ⏎   --dependency afterok:205959 \ ⏎   scripts/longdoc/eval_seq.sbatch /beegfs/scratch/us…
+  ↳ Submitted batch job 205969 (+7 lines)
+→ Bash: expmon note -j 205969 "launched: arm R seed 43 gate-C read, chained afterok:205959. --time 1:30:00 against 57:20 measured on the seed-42 twin (job 205804). Pairs against expQ/firstshot/ft_Tfull_s43/eval/ and expQ/firstshot/ft_D_s43/eval/ fo…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon verdict 205961 best "arm-B precondition read, T-full seed 43, both versions: COMPLETED 0:0 00:23:30 homer-010 = 0.39 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 c…
+  ↳ verdict recorded: 205961 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: grep -nE "^## " campaign_textarm/BLOCKED.md; echo "=== total lines ==="; wc -l campaign_textarm/BLOCKED.md
+  ↳ 14:## 1. The campaign is projected past its 120 GPU-hour budget (+3 lines)
+→ Bash: sed -n '44,71p' campaign_textarm/BLOCKED.md
+  ↳ ## 2. The campaign is projected past its 120 GPU-hour budget (+27 lines)
+→ Bash: ls data/ | grep -i textarm; echo "=== features ==="; python3 -c " ⏎ import json ⏎ for p in ['data/textarm_pagetype_ft_4k','data/textarm_text_ft_12k_teacher']: ⏎     try: ⏎         d=json.load(open(p+'/train/dataset_info.json')) ⏎         pr…
+  ↳ textarm_pagetype_ft_4k (+10 lines)
+→ Bash: sed -n '100,125p' scripts/relabel_mm_teacher.py; echo "=== label_check.sbatch label branch ==="; grep -n "label" scripts/textarm/label_check.sbatch | head -30
+  ↳ imgs = list(row.get("doc_images") or [])[: args.topk_docs] (+45 lines)
+→ Bash: wc -l docs/textarm_results.md && cat docs/textarm_results.md
+  ↳ 205 docs/textarm_results.md (+205 lines)
+→ Bash: python3 - <<'PY' ⏎ import re, pathlib ⏎ p = pathlib.Path('docs/textarm_results.md') ⏎ s = p.read_text() ⏎  ⏎ s = s.replace( ⏎ "**Last rewritten 2026-12-25 18:40 (wake 7): the first two answer numbers are in — gate C and gate A, both at seed…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/textarm_results.md') ⏎ s = p.read_text() ⏎  ⏎ # 1) add the second, listed difference of arm R vs the default finetune to table 2a's reading ⏎ old = """**Reading, at one seed and the…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/textarm_results.md') ⏎ s = p.read_text() ⏎  ⏎ old = """**Spend: about 41 GPU-hours of the 120 budgeted, with another 35 running.** Done: baseline reads 2.4, gate 0 1.2, ⏎ teacher la…
+  ↳ ok (+6 lines)
+→ Bash: cat > campaign_textarm/BLOCKED.md <<'EOF' ⏎ # Owner checkpoint — campaign textarm, 2026-12-25 (wake 9) ⏎  ⏎ Two questions. **Nothing is stalled while you read:** arm R seed 43 (job 205959) and arm W seed 43 (job 205957) ⏎ are training, and …
+  ↳ 74 campaign_textarm/BLOCKED.md
+→ Bash: grep -nE "^\| *[0-9]+" campaign_textarm/known_issues.md | tail -20; echo "=== header ==="; head -8 campaign_textarm/known_issues.md
+  ↳ === header === (+8 lines)
+→ Bash: grep -nciE "relabel|gold_label" campaign_textarm/known_issues.md; grep -niE "gold_label" campaign_textarm/known_issues.md | head -5
+  ↳ 1 (+1 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('campaign_textarm/known_issues.md') ⏎ s = p.read_text() ⏎ row = "| \"hand-off `e84bf8` blocks arm B's teacher labels\" (written in wake 8's STATE.md) | WRONG, checked on disk at wake 9: `…
+  ↳ added (+2 lines)
+Now post the settled result to the sibling campaigns and refresh the display.
+→ Bash: expmon handoff tell "Compressing a page costs 22-26 pt of judge accuracy on page types the finetune never saw: on a 600-question held-out set of tables / web pages / app screens / diagrams, an uncompressed Qwen3.5-4B decoder reads .917 agai…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 713): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Compression costs 22-26 pt on page types the finetune never saw: held-out tables/web/screens/diagrams, n 600 paired, uncompressed .917 vs text-arm PISCO .692 (s42) / .662 (s43). By type: tables +45 to +56 pt, web +23/+2…
+  ↳ news n3cce77 posted by pisco:textarm: Compression costs 22-26 pt on page types the finetune never saw: held-out tables/web/screens/diagrams, n 600 paired, uncompressed .917 vs text-arm PISCO .692 (s42 (+1 lines)
+→ Bash: expmon display --exp textarm 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (27 rows: 0 results + 27 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+13 lines)
+→ Bash: cat > campaign_textarm/STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 9 — 2026-12-25 19:45 → 20:10. Woken because the wait I wrote ended: the three arm-B precondition reads ⏎ …
+  ↳ 188 campaign_textarm/STATE.md
+→ Bash: expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"
+→ Bash: expmon campaign point arm-b-s-precondition-read-jobs --close "PASSES at both seeds on both versions: uncompressed - T-full = +22.5 pt (s42) / +25.5 pt (s43) on the 600-question generated set and +14.7 / +14.4 pt on the 450-question annotati…
+  ↳ point arm-b-s-precondition-read-jobs closed
+→ Bash: expmon campaign point gates-read-both-seeds "0/3" "gates C, A and B each read at both seeds; C and A have seed 42 only (seeds 43 training, both reads chained), B's PRECONDITION now passes but B is not trained" 2>&1 | tail -3
+  ↳ point gates-read-both-seeds = 0/3
+→ Bash: expmon note --exp textarm "wake 9: arm B's precondition read came back and PASSES at both seeds on both versions of its deciding set; launched arm R seed 43's gate-C read; wrote the owner checkpoint (budget + arm B's 2-hour preparation)" \ …
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp textarm --did "wake 9: read arm B's precondition (jobs 205960/205961/205962) and decided it; launched arm R seed 43's gate-C read (205969); wrote the owner checkpoint" \ ⏎  --saw "Uncompressed decoder minus the text arm, 6…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp textarm --did "wake 9: read arm B's precondition (jobs 205960/205961/205962) and decided it" --saw "x" --next "y" 2>&1 | head -20
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon note --exp textarm --did "wake 9 test" --saw "$(python3 -c 'print("x"*900)')" --next "y" 2>&1 | head -20
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon note --exp textarm --did "probe" --saw "Uncompressed decoder minus the text arm, 600-question held-out page-type set (tables/web/screens/diagrams, paired n 600): .9167 vs .6917 = +22.5 pt [+18.8,+26.3] seed 42" --next "z" 2>&1 | head…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: tail -20 EXPERIMENTS.md; echo "=== note help ==="; expmon help note 2>&1 | head -40
+  ↳ - 2026-12-25 18:53 [job 205962] did: arm-B gate precondition read, uncompressed decoder (+60 lines)
+→ Bash: expmon help 2>&1 | grep -nE "note|ledger" | head -20
+  ↳ 37:                            (SLURM_JOB_ID is set to that id), a ledger line; exit code propagated (+16 lines)
+→ Bash: expmon help 2>&1 | sed -n '228,236p'
+  ↳ `nudge` is the one-line session-start reminder; `schedule` = weekly cron (+8 lines)
+→ Bash: expmon note --exp textarm --dry-run --did "wake 9: read arm B's precondition (jobs 205960/205961/205962) and decided it; launched arm R seed 43's gate-C read (205969); wrote the owner checkpoint" \ ⏎  --saw "Uncompressed decoder minus the t…
+  ↳ expmon note: REFUSED — 170 words, and the ledger's limit is 80 (hard stop at 160). (+5 lines)
+→ Bash: expmon note --exp textarm --did "wake 9: decided arm B's precondition, launched arm R seed 43's gate-C read (205969), wrote the owner checkpoint. The three entries above dated 19:55 (saw: x / xxx / probe) are junk from probing the note guar…
+  ↳ expmon note: 123 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon gripe --open --search "ledger retract" 2>&1 | head -10; echo "---"; expmon gripe --open --search "note junk" 2>&1 | head -10
+  ↳ == 0 open report(s) matching 'ledger retract', every machine, newest first == (+7 lines)
+→ Bash: expmon gripe -c gap "expmon note has no retract/amend: a junk ledger entry (a probe, a typo) is permanent in a repo-tracked EXPERIMENTS.md that campaign law forbids hand-editing. Today's refusal of a 170-word --did/--saw/--next note printed…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: printf 'wake-when job:205958 max 20h\nfull\n' > campaign_textarm/NEXT && cat campaign_textarm/NEXT
+  ↳ wake-when job:205958 max 20h (+1 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p=pathlib.Path('campaign_textarm/STATE.md'); s=p.read_text() ⏎ old="""5. **Do not start arm B's finetunes or arm S** until a REQUEST answers BLOCKED question 2.""" ⏎ new="""5. **Do not start arm B's finet…
+  ↳ ok
+→ Bash: squeue -u hdejean -o "%.8i %.14j %.9T %.10M %.9P %R" | grep -E "20595|20596|JOBID"
+  ↳ JOBID           NAME     STATE       TIME PARTITION NODELIST(REASON) (+6 lines)
+→ Bash: printf 'wake-when job:205958 max 22h\nfull\n' > campaign_textarm/NEXT && python3 - <<'PY' ⏎ import pathlib ⏎ p=pathlib.Path('campaign_textarm/STATE.md'); s=p.read_text() ⏎ s=s.replace("| RUNNING `gpu` homer-006 | ~2 h 50 |","| RUNNING `gpu`…
+  ↳ ok (+8 lines)
+Wake complete. Summary of what happened:
+
+## Done
+
+**Arm B's precondition read came back and it passes, with a wide margin.** The question was: on the 600-question held-out set of page types the finetune never saw (tables, web pages, app screens, diagrams), does an uncompressed decoder reading the raw pages beat the compressed model by at least 10 points? If not, no training gain could show there and arm B's 34 GPU-hours would be wasted.
+
+| set | n paired | text-arm PISCO, judge accuracy ↑ (%) seed 42 / 43 | uncompressed decoder ↑ (%) | headroom (pt ↑, 95% CI) s42 | s43 | bar | verdict |
+|---|---|---|---|---|---|---|---|
+| held-out page types, generated questions | 600 | 69.2 / 66.2 | 91.7 | +22.5 [+18.8, +26.3] | +25.5 [+21.8, +29.3] | ≥ +10 pt both seeds | **PASS** |
+| same pages, collections' own questions (style check) | 450 | 63.6 / 63.8 | 78.2 | +14.7 [+10.2, +18.9] | +14.4 [+10.2, +18.7] | ≥ +10 pt both seeds | **PASS** |
+
+Both versions agree, so the headroom is not an artefact of how the questions were written. Tables are where compression hurts most (+45 to +56 pt of headroom); app screens are already saturated (+1.3 / +5.3 pt), so gate B's bar effectively rests on tables, web pages and diagrams. Cost: 1.07 GPU-h of the 1.5 budgeted. All three reads healthy (every row judged, 0 unparseable, 0 answers at the cap).
+
+Also: launched arm R seed 43's gate-C read (chained behind its training cell); rewrote `docs/textarm_results.md` with a new table 2d, fixed the step-count misprint the verifier found, and wrote arm R's extra 62 optimizer steps in as a listed second difference; corrected wake 8's claim that hand-off `e84bf8` blocks arm B — it does not (checked the dataset on disk).
+
+## Your action — two questions in `campaign_textarm/BLOCKED.md`
+
+1. **Budget.** Everything in the law costs ≈ 138 GPU-h against the 120 budgeted. Recommendation: keep 120, **run arm B, drop arm S** (the same-size twin) → ≈ 110. That answers all three questions you asked and parks only the follow-up.
+2. **Arm B's 2-hour preparation** (teacher labels + a 20-step smoke), recommended now so its training starts the hour you answer question 1. Under the 5 GPU-h standing rule.
+
+## Still running
+Arm W seed 43 and arm R seed 43 are training, both with their reads chained. Gate A and gate C decide at seed 43 when those land.
+→ StructuredOutput: {"summary": "Arm B's precondition read (jobs 205960/205961/205962) came back and PASSES at both seeds on both versions of its deciding set: on the 600-question held-out page-type set (tables/web pages/app screens/diagrams) the uncompressed …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.0365 turns=66 is_error=False denials=0
+== declared: {"summary": "Arm B's precondition read (jobs 205960/205961/205962) came back and PASSES at both seeds on both versions of its decidin…", "next": "wake-when", "wake_when": "job:205958 max 22h", "launched": ["205969 — arm R seed 43 gate-C two-set read (CML=4096 MRQA then TOPK=10 HotpotQA), chained afterok:205959, -p gpu-be -x h…"], "verdicts": [{"jobid": "205960", "verdict": "best", "note": "arm-B precondition read, T-full seed 42: COMPLETED 0:0 00:23:45 = 0.40 GPU-h; 600/600 and 450/450 judged, unparseable 0,…"}, {"jobid": "205961", "verdict": "best", "note": "arm-B precondition read, T-full seed 43: COMPLETED 0:0 00:23:30 = 0.39 GPU-h; healthy; .6617 / .6378"}, {"jobid": "205962", "verdict": "best", "note": "arm-B precondition read, uncompressed decoder: COMPLETED 0:0 00:16:41 = 0.28 GPU-h; .9167 / .7822. GATE B PRECONDITION P…"}], "blocked": "campaign_textarm/BLOCKED.md, two questions. (2) the 120 GPU-h budget, projected at ~138 with arms B and S or ~110 with a…", "gripes": ["gap: expmon note has no retract/amend — a junk ledger entry (a probe, a typo) is permanent in a repo-tracked EXPERIMENTS…"]}
+== final:
+{"summary":"Arm B's precondition read (jobs 205960/205961/205962) came back and PASSES at both seeds on both versions of its deciding set: on the 600-question held-out page-type set (tables/web pages/app screens/diagrams) the uncompressed decoder reads .9167 against the text-arm finetune's .6917 (s42) / .6617 (s43) = +22.5 pt [+18.8,+26.3] / +25.5 pt [+21.8,+29.3], and on the 450-question annotation twin .7822 vs .6356 / .6378 = +14.7 / +14.4 pt, against a bar of +10 pt. Tables carry most of the headroom (+45 to +56 pt); app screens are saturated (+1.3/+5.3). Cost 1.07 GPU-h of 1.5; all three reads healthy. Launched arm R seed 43's gate-C read chained afterok:205959. Rewrote docs/textarm_results.md (new table 2d, fixed table 3's 499->437 step misprint, wrote arm R's 499-vs-437 optimizer-step difference into table 2a), refreshed display_textarm.html, posted the result to the sibling campaigns, added a known_issues row correcting wake 8 (hand-off e84bf8 does NOT block arm B: its source set has no gold_label column). Two questions left with the owner: the 120 GPU-h budget (recommend keeping 120, running arm B, dropping arm S -> ~110) and arm B's ~2 GPU-h preparation (recommended now, under the 5 GPU-h standing rule).","next":"wake-when","wake_when":"job:205958 max 22h","launched":["205969 — arm R seed 43 gate-C two-set read (CML=4096 MRQA then TOPK=10 HotpotQA), chained afterok:205959, -p gpu-be -x homer-[005-009], --time 1:30:00 against 57:20 measured on its seed-42 twin 205804"],"verdicts":[{"jobid":"205960","verdict":"best","note":"arm-B precondition read, T-full seed 42: COMPLETED 0:0 00:23:45 = 0.40 GPU-h; 600/600 and 450/450 judged, unparseable 0, 0 exceeds; judge accuracy .6917 (generated) / .6356 (annotation)"},{"jobid":"205961","verdict":"best","note":"arm-B precondition read, T-full seed 43: COMPLETED 0:0 00:23:30 = 0.39 GPU-h; healthy; .6617 / .6378"},{"jobid":"205962","verdict":"best","note":"arm-B precondition read, uncompressed decoder: COMPLETED 0:0 00:16:41 = 0.28 GPU-h; .9167 / .7822. GATE B PRECONDITION PASSES at both seeds on both versions: +22.5/+25.5 pt (n 600) and +14.7/+14.4 pt (n 450) against a +10 pt bar"}],"blocked":"campaign_textarm/BLOCKED.md, two questions. (2) the 120 GPU-h budget, projected at ~138 with arms B and S or ~110 with arm B alone — recommendation: keep 120, run arm B, drop arm S; and confirm or change gate B's +3 pt bar. (3) arm B's ~2 GPU-h preparation (teacher labels + 20-step smoke), recommended now so its training can start the hour question 2 is answered — under CAMP_AUTO_ACCEPT_GPU_H=5, undoable, weakens nothing.","gripes":["gap: expmon note has no retract/amend — a junk ledger entry (a probe, a typo) is permanent in a repo-tracked EXPERIMENTS.md that campaign law forbids hand-editing; the 170-word refusal printed only usage text in the piped output I read, while the 'N words, limit 80' line appears under --dry-run. Suggested 'expmon note --retract [N]' / '--amend' and printing the word count on the re
+== rc=0 secs=768
+== owner question(s) removed by the wake without an answer, put back in BLOCKED.md: 1. The campaign is projected past its 120 GPU-hour budget
+== verify: 10/14
+== codereview: none
