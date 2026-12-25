@@ -99,7 +99,10 @@ def main():
         same_row = sum(1 for ks in keys for k in ks if donor.get(k) in ks)
         log(f"wrong-words twin: {len(order)} distinct pages rotated; {same_row} pages got the text of a page of their own row")
     raw = ds.cast_column("doc_images", datasets.Sequence(datasets.Image(decode=False)))
-    w = ShardWriter(a.out, raw.features, shard_size=1000)
+    # decode=False is for READING the stored bytes only. The written set declares the default Image() like the source
+    # and the photo set, or datasets refuses to concatenate them in pisco/train.py (job 205247).
+    out_features = datasets.Features({**raw.features, "doc_images": datasets.Sequence(datasets.Image())})
+    w = ShardWriter(a.out, out_features, shard_size=1000)
     st = collections.Counter()
     for i in range(len(raw)):
         r = raw[i]; ks = keys[i]

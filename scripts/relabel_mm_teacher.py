@@ -110,7 +110,11 @@ def main():
             if (i + 1) % 100 == 0:
                 print(f"[relabel] {i + 1}/{len(ds)}  {time.time() - t0:.0f}s  e.g. {teacher[-1][:60]!r}", flush=True)
 
-    ds = ds.add_column("gold_label", ds["mistral_label"])
+    if "gold_label" not in ds.column_names:
+        ds = ds.add_column("gold_label", ds["mistral_label"])
+    # else: --src is a set this script already relabelled. Its gold_label IS the dataset gold and its mistral_label
+    # an earlier teacher answer: keep the first, replace the second (a second add_column raised after all the
+    # generation, job 204827).
     ds = ds.remove_columns("mistral_label").add_column("mistral_label", teacher)
     out = pathlib.Path(args.out) / f"shard_{args.shard:02d}"
     ds.save_to_disk(str(out))
