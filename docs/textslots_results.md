@@ -78,13 +78,37 @@ than reading them untrained does.
 
 Not read yet: guards are read at gate 2, on the trained arm. Nothing is trained.
 
-## 4. The training set (being built)
+## 4. The training set and the two finetunes (built; both cells running)
 
-| step | what | size | state | cost |
+| step | what | size | state 2026-12-26 03:30 | cost (GPU-h) |
 |---|---|---|---|---|
-| transcription | every page of the 20,000 document finetune rows, first 4 pages each, same program / prompt / pixel budget / cap as the evaluation side | ≤ 80,000 pages | running (job 205160) | projected **5.9 GPU-h** of the 12 budgeted (0.264 s/page = the measured 0.163 on evaluation pages × 1.62, the finetune pages being denser: 594.6 generated tokens per page against 366.2) |
-| row build | each page rewritten as image **then** its transcription, every other column copied | 20,000 rows | chained after it (job 205161), CPU, 0 GPU-h | — |
-| finetunes | arm T, seeds 42 and 43, the reference recipe with three forced settings (8 documents per row, chunked documents, a wider decoder window) | 28,000 rows = 1 epoch each | not started | budgeted 38 GPU-h for the pair; a 20-step smoke re-projects the wall time first, and over 24 h per seed stops for the owner |
+| transcription | every page of the 20,000 document finetune rows, first 4 pages each, same program / prompt / pixel budget / 1,024-token cap as the evaluation side | 19,380 distinct pages, 0 empty, 13.4% at the cap | **done**, job 205160, 0.189 s/page | **1.30** of the 12 budgeted |
+| row build | each page rewritten as image **then** its own transcription, every other column copied | 20,000 of 20,000 rows, 80,000 page slots, 691.9 `<MEM>` slots per row, longest decoder prompt 1,152 tokens | **done**, job 205246, CPU | 0 |
+| 20-step start-up test | the real data path, seed 42 | 1,280 rows | **passed**, job 205317: 0 NaN / OOM / traceback, config check 0 unexpected | 1.15 |
+| finetunes | arm T, seeds 42 and 43: the reference recipe with the three settings the row format forces (8 documents per row, chunked documents, a 1,152-token decoder window) | 28,000 rows = 437 steps = 1 epoch each | **running** (jobs 205425 / 205426), ≈ 85% of one epoch at 03:30, 0 NaN / OOM / traceback, end ≈ 05:25 | projected **43.2** for the pair (177 s/step = 2.00× the reference finetune) |
+| gate-2 reads | nine evaluation sets per seed: three image blocks, three image+text blocks, then the three guards | 3,000 + 4,500 questions | **queued on `afterok`** (jobs 206245 / 206247), start the minute each finetune ends | ≈ 4.7 for the pair |
+
+## 5. Are the pass marks themselves sound? (bar audit, owner REQUEST 2026-12-26, 0 GPU-h)
+
+The owner's instruction, 2026-12-25: *"the bar threshold is often too high: you need to have a look at the
+literature whenever possible to fix it."* Every pass mark of this law **not yet judged**, against published gains
+for that kind of change, what this project has measured at two seeds, and the noise at the number's own n. Gate 0
+and gate 1 are judged and are not re-opened. **No bar was changed by this audit** — one owner question is open
+(`campaign_textslots/BLOCKED.md`).
+
+| pass mark, as written | n per seed | 95% half-width of a paired difference (pt) | published gain for this kind of change (paper, where) | measured in pisco at two seeds (pt, documents) | verdict of the audit |
+|---|---|---|---|---|---|
+| **gate 2 — PASS = +5 pt with the interval above 0 at BOTH seeds** | 1,500 | **±1.9 to ±2.0**; per-seed standard error 1.0, pooled 0.77; a re-read of the same model changes 0 of 1,500 verdicts | **DocVLM** (CVPR 2025, arXiv 2412.08746), the page's OCR text compressed into 64 learned queries on a frozen VLM: DocVQA **+6.8 pt** (Qwen2-VL 84.4 → 91.2) and **+30.6 pt** (InternVL2 56.0 → 86.6) at 448 px (abstract / Table 1); text-only supplement, raw OCR words 76.4 vs 85.5 for 64 compressed encodings (Table 7). Single runs, no seed replicate, no paired interval, ANLS not a judge. Whole-recipe compression knobs elsewhere: 3–4 pt (COCOM 2407.09252, xRAG 2405.13792, DEX-Comp 2609.05152) | the **untrained** version of this exact change on this exact chain: **+3.3 / +3.7** (gate 1). Trained changes here: rebuild **+3.3 / +2.1**, qv **+2.6 / +0.7**, textarm's text rows **+1.7 / +2.2**, firstshot **−0.9 / 0.0**. Only OSCAR-style question-dependent compression ever cleared +5 at both seeds (**+12.0 / +5.6**), a ruled-out direction | **ABOVE A SOUND GAIN, as a decision rule.** "+5 at each seed" passes a change truly worth +5 about **25%** of the time, +6 **70%**, +7 **95%**. Recommendation to the owner: the same ambition pooled — **≥ +4 pt pooled with both seeds positive** (true +5 passes 90%) |
+| **gate 3 — arm T − arm N ≥ +3 pt at both seeds → the WORDS; inside ±2 pt → the SLOTS** | 1,500 | ±1.9 to ±2.0 per seed, 1.5 pooled | no published wrong-text control of this kind found | our own nearest measurement: the words against an equal slot budget spent on finer image slots = **+0.47 / +0.20** (gate 1(ii)); the slot budget alone (rate 4) buys **+3.7 / +3.6** | **ABOVE A SOUND GAIN, same form** (+3 at both seeds = a 25% test), and its ±2 pt "it is the slots" band sits *inside* the per-seed half-width, so landing there means "cannot tell". Recommendation: ≥ +2 pt pooled with both seeds positive |
+
+Sound, nothing asked: the three **cost guards** at gate 2 (a loss counts only with its interval wholly below 0 —
+without that clause a −2 pt photograph bar could never be met against a 1.5 / 3.3 pt seed floor); the **second line**
+at gate 2 (pooled ≥ +2 pt, both seeds positive) which is the owner's own 2026-12-24 rule and decides nothing here;
+the **health bars**, which are pass conditions, not scores.
+
+One structural point, not specific to this campaign: a mark of the form *"the point estimate clears +X at both
+seeds"* passes a change truly worth exactly +X about **one time in four**, at any test size — each seed's estimate
+falls below its own true value half the time. A bigger test does not fix it; pooling the seeds does.
 
 ## What decides next
 
@@ -92,9 +116,12 @@ Not read yet: guards are read at gate 2, on the trained arm. Nothing is trained.
 above 0 at both seeds — **met, +3.3 and +3.7**; and (ii) image+text − image at 5 tokens per slot ≥ 0 pt at both
 seeds with the pooled interval not wholly below 0 — **met, +0.5 and +0.2, pooled +0.3 [−1.0, +1.7]**.
 
-**Gate 2** is the decision: arm T read with text slots against the reference finetune at the same seed, 1,500
-document questions, both seeds. PASS = **≥ +5 pt with the interval above 0 at both seeds** and no guard
-(photographs, multi-passage text, HotpotQA) losing ≥ 2 pt with its interval wholly below 0. +3 to +5 pt at both
-seeds is PROMISING and goes to the owner as one question. Reported beside it, deciding nothing in this law: the
-same difference on the owner's larger document test (3,135 new questions) and pooled over both sets, each against
-the bar his new rule sets for future campaigns (pooled two-seed difference ≥ +2 pt, both seeds positive).
+**Gate 2** is the decision, read at the next wake once jobs 206245 / 206247 finish: arm T read with text slots
+against the reference finetune at the same seed, 1,500 document questions, both seeds. **As the law stands**,
+PASS = **≥ +5 pt with the interval above 0 at both seeds** and no guard (photographs, multi-passage text, HotpotQA)
+losing ≥ 2 pt with its interval wholly below 0; +3 to +5 pt at both seeds is PROMISING and goes to the owner as one
+question. Section 5 asks the owner whether that mark should instead be the pooled form of the same ambition; until
+he answers, the mark above is what decides, and the pooled figure is reported beside it. Reported, deciding nothing
+in this law: the same difference on the owner's larger document test (3,135 new questions) and pooled over both
+sets, each against the bar his new rule sets for future campaigns (pooled two-seed difference ≥ +2 pt, both seeds
+positive).
