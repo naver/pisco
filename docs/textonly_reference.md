@@ -8,17 +8,19 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-26 (wake 7): both of gate 1's deciding comparisons are now measured at seed 42, and they say
+**Status 2026-12-26 (wake 9): both of gate 1's deciding comparisons are now measured at seed 42, and they say
 opposite things. Text pretraining before the question finetune is worth +33.5 pt on MRQA and +41.5 pt on
 HotpotQA (judge accuracy, 1,500 paired questions). Swapping that text pretraining for the page-image
 pretraining the project already uses is worth +0.4 pt and +0.5 pt — nothing, at 1,500 questions. So *some*
 pretraining is what makes compression work on plain text (the same finetune with none answers 37.8 % / 29.3 %
 against 71.3 % / 70.8 % with it), and *which* pretraining it was does not matter once the question finetune has
-run. Both readings are one seed; the law makes no claim until seed 43 replicates them (two replicates training
-now, one read queued). Every rung is still 8 to 10 pt short of the same decoder reading the text
+run. Both readings are one seed; the law makes no claim until seed 43 replicates them. **Arm F's collapse
+has now replicated at seed 43 on its own** (39.1 % / 31.3 % against seed 42's 37.8 % / 29.3 %, job 206225); the
+paired difference at that seed waits on the arm S1 seed-43 read, running now. Every rung is still 8 to 10 pt short of the same decoder reading the text
 uncompressed — now measured question by question, not as a difference of averages — so the owner's 2-pt
-good-enough bar is met by nobody.** Spend 46.2 of 185 GPU-h on finished cells, about 21 more in flight;
-14 of 30 cells used. Nothing needs the owner.
+good-enough bar is met by nobody.** Spend 57.3 of 185 GPU-h on finished cells, about 27 more booked in
+flight; 18 of 30 cells used. One question waits on the owner (the SHAPE of the pass bar, 0 GPU-h, in
+`campaign_textonly/BLOCKED.md`); it holds up nothing that is running.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -58,23 +60,26 @@ Measured speed, for sizing later runs: **40.1 seconds per optimiser step** at ef
 seed 42 in 8 h 40 min = **40.0 s/step**, arm S2 seed 42 in 8 h 45 min = **40.2 s/step**, arm F seed 43 in
 8 h 54 min = **40.8 s/step**. One 100,000-row finetune = 781 steps = **8.6 to 8.9 GPU-h**. A full three-part
 judge read (both sets, three parts in one job) measured **3 h 13 min to 3 h 27 min = 3.22 to 3.45 GPU-h**
-(jobs 205741, 205955, 206055).
+(jobs 205741, 205955, 206055; a fourth, 206225, took 2 h 24 min after a preemption that cost it 1.5 h and
+kept its finished first part). Arm S1 seed 43 ran 781 steps in 8 h 44 min = **40.1 s/step**.
 
-**Health of the four trained rungs, reported because a score alone can hide a bug.** All four ran 781 / 781
+**Health of the five trained rungs, reported because a score alone can hide a bug.** All five ran 781 / 781
 optimiser steps = **99,936 rows seen = 1 epoch**, 0 NaN / 0 out-of-memory / 0 traceback, config check
 **0 unexpected**, model written, and a training loss ending below its own first logged point (the law's
 "collapse" case does not apply). Arm F seed 42 (job 205119): loss 1.418 → 1.207, final mean 1.27. Arm S1 seed 42
 (job 205120): 0.774 → 0.577, final mean 0.625. Arm S2 seed 42 (job 205740): 0.760 → 0.571, final mean 0.617,
 grad-norm 0.031–0.043 throughout. Arm F seed 43 (job 205956): 1.408 → 1.185, final mean 1.266, grad-norm
-0.016–0.027 — the seed-42 twin's signature to within 0.004 of final loss. A training loss is **not** a result
+0.016–0.027 — the seed-42 twin's signature to within 0.004 of final loss. Arm S1 seed 43 (job 206056):
+0.780 → 0.571, final mean 0.625 — its seed-42 twin ended at 0.577 / 0.625. A training loss is **not** a result
 and decides nothing here.
 
-**Health of the three reads so far (jobs 205741 arm F s42, 205955 arm S1 s42, 206055 arm S2 s42).** Three parts
-each, three distinct files each, 1,500 / 1,500 rows judged on every part, `judge_unparseable` **0** on every
-part, **0** `exceeds` in any log, mean answer length 202 / 205 / 188 characters (arm F), 181 / 182 / 171
-(arm S1) and 178 / 179 / 171 (arm S2), **0 of 13,500** answers above 1,200 characters. Slots actually used per
+**Health of the four reads so far (jobs 205741 arm F s42, 205955 arm S1 s42, 206055 arm S2 s42, 206225 arm F
+s43).** Three parts each, three distinct files each, 1,500 / 1,500 rows judged on every part,
+`judge_unparseable` **0** on every part, **0** `exceeds` in any log, mean answer length 202 / 205 / 188
+characters (arm F s42), 181 / 182 / 171 (arm S1 s42), 178 / 179 / 171 (arm S2 s42) and 207 / 212 / 190
+(arm F s43), **0 of 18,000** answers above 1,200 characters. Slots actually used per
 question: **53.3** on the one-chunk MRQA read, 54.6 in 256-token chunks, 177.3 on HotpotQA at 10 paragraphs.
-The eval-code md5s all three jobs printed are identical to the reference read's (job 204778), so their files
+The eval-code md5s all four jobs printed are identical to the reference read's (job 204778), so their files
 pair with every adopted read.
 
 ---
@@ -99,13 +104,15 @@ against; rows below it are this campaign's own rungs.
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 7.2 | 13.7 | 0.4 | adopted / 204966 |
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2 | 13.6 | — | adopted |
 | **F — no pretraining** | new model from the config | 100,000 | 1e-4 | **42** | **37.7** | **37.8** | **29.3** | **42.9** | **51.9** | 8.6 + 3.5 | **205119 / 205741** |
-| **F — no pretraining** | new model from the config | 100,000 | 1e-4 | **43** | trained, read queued | read queued | read queued | — | — | 8.9 + read | **205956** / read 206225 |
+| **F — no pretraining** | new model from the config | 100,000 | 1e-4 | **43** | **40.0** | **39.1** | **31.3** | **41.6** | **49.9** | 8.9 + 2.4 | **205956 / 206225** |
 | **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | **42** | **71.8** | **71.3** | **70.8** | **8.9** | **10.4** | 8.7 + 3.4 | **205120 / 205955** |
-| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 43 | training, ≈ 4.5 h of 8.7 | — | — | — | — | 4.5 of 20 | 206056 |
+| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 43 | trained; read running | read running | read running | — | — | 8.7 + read | 206056 / read 206339 |
 | **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | **42** | **73.0** | **71.7** | **71.3** | **7.7** | **9.9** | 8.8 + 3.2 | **205740 / 206055** |
-| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | 43 | training, launched 02:1x | — | — | — | — | 0.0 of 20 | 206228 |
-| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42, 43 | not started | not started | not started | — | — | 0 of 7 | — |
-| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42, 43 | not started | not started | not started | — | — | 0 of 20 | — |
+| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | 43 | training, 411 / 781 steps | — | — | — | — | 4.5 of 20 | 206228 / read 206615 |
+| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42 | training, 26 / 219 steps | — | — | — | — | 0.3 of 7 | 206340 |
+| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 43 | not started | not started | not started | — | — | 0 of 7 | — |
+| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42 | launched, starts ≈ 08:35 | — | — | — | — | 0 of 20 | 206616 |
+| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 43 | not started | not started | not started | — | — | 0 of 20 | — |
 | **Z500** the whole set | owner's choice of start | 453,023 | 1e-4 | 42, 43 | behind an owner checkpoint | — | — | — | — | 0 of 92 | — |
 
 ### Gate 1's first deciding difference — does text pretraining earn its cost? (seed 42 only)
@@ -199,10 +206,12 @@ same test must see, the July text-only model, gives **+8.8 pt** [+6.7, +10.9] p 
 law recorded. So the test can detect a read-regime effect of this size and finds none here: neither rung's score
 is a read artefact.
 
-**Where arm F fails, by question source** (chunked MRQA, 250 questions each): DuoRC **9.6 %** and RACE
-**16.0 %** — the two sources that need the passage — against TextbookQA **71.2 %** and BioASQ **66.0 %**, where
-the decoder can answer from its own knowledge. Arms S1 and S2 repair exactly those: DuoRC 55.2 % / 56.8 %,
-RACE 52.8 % / 53.2 %, RelationExtraction 86.4 % / 86.8 %.
+**Where arm F fails, by question source** (chunked MRQA, 250 questions each, **both seeds**): DuoRC
+**9.6 % / 10.8 %** and RACE **16.0 % / 14.0 %** — the two sources that need the passage — against TextbookQA
+**71.2 % / 70.8 %** and BioASQ **66.0 % / 69.2 %**, where the decoder can answer from its own knowledge (the
+measured wrong-document floor of a compressed model is BioASQ 45.6 %, TextbookQA 59.2 %, job 204875). The
+pattern is the same at both seeds, no source moving more than 3.2 pt. Arms S1 and S2 repair exactly those at
+seed 42: DuoRC 55.2 % / 56.8 %, RACE 52.8 % / 53.2 %, RelationExtraction 86.4 % / 86.8 %.
 
 ---
 
