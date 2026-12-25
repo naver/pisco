@@ -1,0 +1,174 @@
+{
+ "label": "textonly",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly",
+ "generated": "2026-12-25 12:44",
+ "mission": "Successor of campaign 'firstshot' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner, pisco chat 2026-12-24, `campaign_textonly/QUESTION.md`): on plain text only, which training steps does a compressed model need to answer as well as the uncompressed decoder, and how large must the question finetune be?** Run the ladder \u2014 **F** the paper's finetune alone with no pretraining, **S1** text pretraining + the same finetune, **S2** today's page-pretrained stage 2 + the same finetune \u2014 at 8 tokens per slot, read on the two text question sets with today's judge, and leave ONE fixed text-only reference (model, recipe, scores, cost) against which a new training-set recipe is tested before it is tried on pages. **The numbers that decide it**, paired per question at BOTH seeds on `eval_data/text_mrqa_ood_1500` and `eval_data/text_hotpotqa_1500` (10 paragraphs): **gate 1** = S1 \u2212 F and S2 \u2212 S1 (which stages earn their cost); **gate 2** = 100k \u2212 28k, 500k \u2212 100k and lr 2e-5 \u2212 lr 1e-4 at one start (how large the finetune must be, at which rate).",
+ "window": [
+  "2026-12-25",
+  "2026-12-25"
+ ],
+ "until": "2027-03-24",
+ "over": false,
+ "ticks": 22,
+ "wakes": 3,
+ "wakes_bad": 0,
+ "gpu_h": 16.7,
+ "card_h": 0,
+ "idle_max_h": 0.5,
+ "idle_flag": false,
+ "settled": [
+  {
+   "jobid": "205119",
+   "verdict": "best",
+   "arm": "kind=ft_text arm=F seed=42 max_steps=full start=F rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "ARM F SEED 42 (no pretraining) IS HEALTHY AND DONE \u2014 the first full rung of the ladder. ft_to.sbatch F 42, COMPLETED 0:0 in 8:38:06 on homer-009 = 8.64 GPU-h (projection 8.7). 781 / 781 steps = 99,936 rows = 1 epoch at effective batch 128, lr 1e-4, CML 256 / DML 512, start = a NEW model built from the config (random connector). Health: 0 NaN, 0 OOM, 0 traceback in the log, config check 13 difference(s) / 0 unexpected -> OK (ft_to_205119.out:30), model saved under expQ/textonly/ft_F_s42/model, MaxRSS 6.4 GiB of the 80 G asked. The last-10 training loss 1.207 is below the run's own first logged point 1.418, so it is NOT the 'collapse' case the law names (final train_loss 1.27, steady fall 1.418 -> 1.207 over the 15 logged points, grad_norm 0.016-0.028 throughout). In-training 64-row eval (health only, decides nothing): loss 1.118, Rouge-L 0.6624. Its two-set read is launched this wake; no number of arm F is quoted before that read.",
+   "text": "ARM F SEED 42 (no pretraining) IS HEALTHY AND DONE \u2014 the first full rung of the ladder. ft_to.sbatch F 42, COMPLETED 0:0 in 8:38:06 on homer-009 = 8.64 GPU-h (projection 8.7). 781 / 781 steps = 99,936 rows = 1 epoch at effective batch 128, lr 1e-4, CML 256 / DML 512, start = a NEW model built from the config (random connector). Health: 0 NaN, 0 OOM, 0 traceback in the log, config check 13 difference(s) / 0 unexpected -> OK (ft_to_205119.out:30), model saved under expQ/textonly/ft_F_s42/model, MaxRSS 6.4 GiB of the 80 G asked. The last-10 training loss 1.207 is below the run's own first logged point 1.418, so it is NOT the 'collapse' case the law names (final train_loss 1.27, steady fall 1.418 -> 1.207 over the 15 logged points, grad_norm 0.016-0.028 throughout). In-training 64-row eval (health only, decides nothing): loss 1.118, Rouge-L 0.6624. Its two-set read is launched this wake; no number of arm F is quoted before that read. \u2014 job 205119, best",
+   "jobs": [
+    "205119"
+   ]
+  },
+  {
+   "jobid": "205059",
+   "verdict": "best",
+   "arm": "kind=ft_text arm=S1 seed=42 max_steps=20 start=S1 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "arm S1's 20-step build smoke PASSES \u2014 the text-pretrained start loads and trains. ft_to.sbatch S1 42 20, start expQ/archq3/pt_text_5M_spread/model (the one path this launcher had never loaded): 20/20 steps = 2,560 rows seen at effective batch 128, mean train_loss 1.364 finite, 0 NaN, 0 OOM, 0 traceback; config check 2 difference(s) / 0 UNEXPECTED (hf_training.max_steps absent->20 and model_name_or_path, both on the law's allow-list); model saved under expQ/textonly/ft_S1_s42_smoke20/model. MEASURED 39.8 s/step at effective batch 128 (tqdm steady-state rate; train_runtime 971.7 s over 20 steps includes 193 s of startup), beside arm F's 40.1 s/step \u2014 so a 781-step full cell is 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52 -> 11:00:00 for both arms. In-training eval loss 1.271 / Rouge-L .654 is health only and decides nothing. COMPLETED 0:0 in 17:44 on homer-010 = 0.30 GPU-h, MaxRSS 6.6 GiB.",
+   "text": "arm S1's 20-step build smoke PASSES \u2014 the text-pretrained start loads and trains. ft_to.sbatch S1 42 20, start expQ/archq3/pt_text_5M_spread/model (the one path this launcher had never loaded): 20/20 steps = 2,560 rows seen at effective batch 128, mean train_loss 1.364 finite, 0 NaN, 0 OOM, 0 traceback; config check 2 difference(s) / 0 UNEXPECTED (hf_training.max_steps absent->20 and model_name_or_path, both on the law's allow-list); model saved under expQ/textonly/ft_S1_s42_smoke20/model. MEASURED 39.8 s/step at effective batch 128 (tqdm steady-state rate; train_runtime 971.7 s over 20 steps includes 193 s of startup), beside arm F's 40.1 s/step \u2014 so a 781-step full cell is 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52 -> 11:00:00 for both arms. In-training eval loss 1.271 / Rouge-L .654 is health only and decides nothing. COMPLETED 0:0 in 17:44 on homer-010 = 0.30 GPU-h, MaxRSS 6.6 GiB. \u2014 job 205059, best",
+   "jobs": [
+    "205059"
+   ]
+  },
+  {
+   "jobid": "205058",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_F_s42_smoke20 data=text_mrqa_ood_1500 limit=50 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "gate 0(c), answer half PASSES \u2014 GATE 0 IS COMPLETE. The 50-row LIMIT read of the arm-F 20-step smoke model (expQ/textonly/ft_F_s42_smoke20/model) on text_mrqa_ood_1500, MNT=512 PX=1003520, -p gpu-be --requeue: 50/50 = 100.0% non-empty predictions against the bar of >= 90%. Health clean: 50/50 rows judged, judge_unparseable 0, 0 'exceeds' in the log, prediction length 39 to 558 characters (mean 202.6), 0 answers near the 512-token cap, 30.4 slots per question (min 16 max 33), longest decoder prompt 107 tokens. All four eval-code md5s the read prints match job 204778's reference set (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007; the launcher scripts/longdoc/eval_mnt.sbatch is still 900ddc3e). Its judge score is NOT quoted: the 50 rows are all BioASQ, answerable in part from the decoder's own knowledge (law CAMPAIGN.md:48). COMPLETED 0:0 in 5:35 on homer-010 = 0.09 GPU-h. Counts derived in-wake and saved to expQ/textonly/gate0/gate0c_answer_half.txt. So arm F is alive and round 1 opens.",
+   "text": "gate 0(c), answer half PASSES \u2014 GATE 0 IS COMPLETE. The 50-row LIMIT read of the arm-F 20-step smoke model (expQ/textonly/ft_F_s42_smoke20/model) on text_mrqa_ood_1500, MNT=512 PX=1003520, -p gpu-be --requeue: 50/50 = 100.0% non-empty predictions against the bar of >= 90%. Health clean: 50/50 rows judged, judge_unparseable 0, 0 'exceeds' in the log, prediction length 39 to 558 characters (mean 202.6), 0 answers near the 512-token cap, 30.4 slots per question (min 16 max 33), longest decoder prompt 107 tokens. All four eval-code md5s the read prints match job 204778's reference set (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007; the launcher scripts/longdoc/eval_mnt.sbatch is still 900ddc3e). Its judge score is NOT quoted: the 50 rows are all BioASQ, answerable in part from the decoder's own knowledge (law CAMPAIGN.md:48). COMPLETED 0:0 in 5:35 on homer-010 = 0.09 GPU-h. Counts derived in-wake and saved to expQ/textonly/gate0/gate0c_answer_half.txt. So arm F is alive and round 1 opens. \u2014 job 205058, best",
+   "jobs": [
+    "205058"
+   ]
+  },
+  {
+   "jobid": "204967",
+   "verdict": "best",
+   "arm": "kind=ft_text arm=F seed=42 max_steps=20 start=F rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "gate 0(c), build half PASSES \u2014 the no-pretraining path is alive. ft_to.sbatch F 42 20: a NEW model built from the config with no start checkpoint (++model_name_or_path=null), 20/20 steps = 2,560 rows seen at effective batch 128, train_loss 1.446 finite, 0 NaN, 0 OOM, 0 traceback; config check 14 difference(s) / 0 UNEXPECTED; model saved (model/config.json, connector.pt, compressor/, decoder_state.pt). IDENTITY CHECK PASSES: the saved config matches expQ/archq3/pt_text_5M_spread/model/config.json on all 11 keys the law names (compr_rate 8, compressor_mem_layout spread, mem_position_stride 8, connector_type mlp, compressor_mlp_hidden_dim 4096, lora_decoder/lora_compressor true, lora_r_* 64, both backbones Qwen/Qwen3.5-4B). MEASURED 40.1 s/step at effective batch 128 (steps 2-20; step 1 is 193 s of startup) against the law's 41.5 s/step projection, so a 781-step full cell = 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52, take 11:00:00. COMPLETED 0:0 17:40 homer-019 = 0.29 GPU-h. The 50-row LIMIT read (job 205058) closes the gate; the smoke's own eval loss 1.274 / Rouge-L .6455 is health only and decides nothing",
+   "text": "gate 0(c), build half PASSES \u2014 the no-pretraining path is alive. ft_to.sbatch F 42 20: a NEW model built from the config with no start checkpoint (++model_name_or_path=null), 20/20 steps = 2,560 rows seen at effective batch 128, train_loss 1.446 finite, 0 NaN, 0 OOM, 0 traceback; config check 14 difference(s) / 0 UNEXPECTED; model saved (model/config.json, connector.pt, compressor/, decoder_state.pt). IDENTITY CHECK PASSES: the saved config matches expQ/archq3/pt_text_5M_spread/model/config.json on all 11 keys the law names (compr_rate 8, compressor_mem_layout spread, mem_position_stride 8, connector_type mlp, compressor_mlp_hidden_dim 4096, lora_decoder/lora_compressor true, lora_r_* 64, both backbones Qwen/Qwen3.5-4B). MEASURED 40.1 s/step at effective batch 128 (steps 2-20; step 1 is 193 s of startup) against the law's 41.5 s/step projection, so a 781-step full cell = 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52, take 11:00:00. COMPLETED 0:0 17:40 homer-019 = 0.29 GPU-h. The 50-row LIMIT read (job 205058) closes the gate; the smoke's own eval loss 1.274 / Rouge-L .6455 is health only and decides nothing \u2014 job 204967, best",
+   "jobs": [
+    "204967"
+   ]
+  },
+  {
+   "jobid": "204966",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "gate 0(d) REGISTERS \u2014 the deciding MRQA read sees a known training difference. Chunked read (CML=256 CHUNK=1, MNT=512, PX=1003520) of the extra-text-rows finetune ft_Tfull_s42 = judge .7273 on n 1,500, paired against the default finetune ft_D_s42 chunked .7013 already on disk (job 204868, same six eval-code md5s): T-full - ft_D = +2.7 pt [+0.9, +4.5] SE 0.9, McNemar p .005, 116 won / 76 lost, n 1,500 paired. CI wholly above 0, so gates 1 and 2 read MRQA on the 256-token-chunk read as the law writes (the one-chunk version of the same difference is +2.3 pt [+0.5, +4.1]); no owner question needed. Per source: RelationExtraction +6.0 [+2.4,+10.0] p .004, RACE +4.4, DROP +3.2, DuoRC +1.6, BioASQ +1.2, TextbookQA -0.4. Read healthy: COMPLETED 0:0 22:34 homer-019 = 0.38 GPU-h, 1500/1500 judged, unparseable 0, 0 'exceeds' in the log. expQ/textonly/gate0/gate0d_chunked_mrqa.txt",
+   "text": "gate 0(d) REGISTERS \u2014 the deciding MRQA read sees a known training difference. Chunked read (CML=256 CHUNK=1, MNT=512, PX=1003520) of the extra-text-rows finetune ft_Tfull_s42 = judge .7273 on n 1,500, paired against the default finetune ft_D_s42 chunked .7013 already on disk (job 204868, same six eval-code md5s): T-full - ft_D = +2.7 pt [+0.9, +4.5] SE 0.9, McNemar p .005, 116 won / 76 lost, n 1,500 paired. CI wholly above 0, so gates 1 and 2 read MRQA on the 256-token-chunk read as the law writes (the one-chunk version of the same difference is +2.3 pt [+0.5, +4.1]); no owner question needed. Per source: RelationExtraction +6.0 [+2.4,+10.0] p .004, RACE +4.4, DROP +3.2, DuoRC +1.6, BioASQ +1.2, TextbookQA -0.4. Read healthy: COMPLETED 0:0 22:34 homer-019 = 0.38 GPU-h, 1500/1500 judged, unparseable 0, 0 'exceeds' in the log. expQ/textonly/gate0/gate0d_chunked_mrqa.txt \u2014 job 204966, best",
+   "jobs": [
+    "204966"
+   ]
+  }
+ ],
+ "open": [
+  {
+   "jobid": "205120",
+   "state": "RUNNING",
+   "arm": "ft_to.sbatch",
+   "text": "ft_to.sbatch \u2014 job 205120 RUNNING 6:57:53"
+  },
+  {
+   "jobid": "205740",
+   "state": "RUNNING",
+   "arm": "ft_to.sbatch",
+   "text": "ft_to.sbatch \u2014 job 205740 RUNNING 2:45"
+  },
+  {
+   "jobid": "205741",
+   "state": "RUNNING",
+   "arm": "MNT=512 PX=1003520",
+   "text": "MNT=512 PX=1003520 \u2014 job 205741 RUNNING 1:39"
+  }
+ ],
+ "void": [],
+ "findings": [
+  "ARM F SEED 42 (no pretraining) IS HEALTHY AND DONE \u2014 the first full rung of the ladder. ft_to.sbatch F 42, COMPLETED 0:0 in 8:38:06 on homer-009 = 8.64 GPU-h (projection 8.7). 781 / 781 steps = 99,936 rows = 1 epoch at effective batch 128, lr 1e-4, CML 256 / DML 512, start = a NEW model built from the config (random connector). Health: 0 NaN, 0 OOM, 0 traceback in the log, config check 13 difference(s) / 0 unexpected -> OK (ft_to_205119.out:30), model saved under expQ/textonly/ft_F_s42/model, MaxRSS 6.4 GiB of the 80 G asked. The last-10 training loss 1.207 is below the run's own first logged point 1.418, so it is NOT the 'collapse' case the law names (final train_loss 1.27, steady fall 1.418 -> 1.207 over the 15 logged points, grad_norm 0.016-0.028 throughout). In-training 64-row eval (health only, decides nothing): loss 1.118, Rouge-L 0.6624. Its two-set read is launched this wake; no number of arm F is quoted before that read. (job 205119, best)",
+  "arm S1's 20-step build smoke PASSES \u2014 the text-pretrained start loads and trains. ft_to.sbatch S1 42 20, start expQ/archq3/pt_text_5M_spread/model (the one path this launcher had never loaded): 20/20 steps = 2,560 rows seen at effective batch 128, mean train_loss 1.364 finite, 0 NaN, 0 OOM, 0 traceback; config check 2 difference(s) / 0 UNEXPECTED (hf_training.max_steps absent->20 and model_name_or_path, both on the law's allow-list); model saved under expQ/textonly/ft_S1_s42_smoke20/model. MEASURED 39.8 s/step at effective batch 128 (tqdm steady-state rate; train_runtime 971.7 s over 20 steps includes 193 s of startup), beside arm F's 40.1 s/step \u2014 so a 781-step full cell is 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52 -> 11:00:00 for both arms. In-training eval loss 1.271 / Rouge-L .654 is health only and decides nothing. COMPLETED 0:0 in 17:44 on homer-010 = 0.30 GPU-h, MaxRSS 6.6 GiB. (job 205059, best)",
+  "gate 0(c), answer half PASSES \u2014 GATE 0 IS COMPLETE. The 50-row LIMIT read of the arm-F 20-step smoke model (expQ/textonly/ft_F_s42_smoke20/model) on text_mrqa_ood_1500, MNT=512 PX=1003520, -p gpu-be --requeue: 50/50 = 100.0% non-empty predictions against the bar of >= 90%. Health clean: 50/50 rows judged, judge_unparseable 0, 0 'exceeds' in the log, prediction length 39 to 558 characters (mean 202.6), 0 answers near the 512-token cap, 30.4 slots per question (min 16 max 33), longest decoder prompt 107 tokens. All four eval-code md5s the read prints match job 204778's reference set (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007; the launcher scripts/longdoc/eval_mnt.sbatch is still 900ddc3e). Its judge score is NOT quoted: the 50 rows are all BioASQ, answerable in part from the decoder's own knowledge (law CAMPAIGN.md:48). COMPLETED 0:0 in 5:35 on homer-010 = 0.09 GPU-h. Counts derived in-wake and saved to expQ/textonly/gate0/gate0c_answer_half.txt. So arm F is alive and round 1 opens. (job 205058, best)",
+  "gate 0(c), build half PASSES \u2014 the no-pretraining path is alive. ft_to.sbatch F 42 20: a NEW model built from the config with no start checkpoint (++model_name_or_path=null), 20/20 steps = 2,560 rows seen at effective batch 128, train_loss 1.446 finite, 0 NaN, 0 OOM, 0 traceback; config check 14 difference(s) / 0 UNEXPECTED; model saved (model/config.json, connector.pt, compressor/, decoder_state.pt). IDENTITY CHECK PASSES: the saved config matches expQ/archq3/pt_text_5M_spread/model/config.json on all 11 keys the law names (compr_rate 8, compressor_mem_layout spread, mem_position_stride 8, connector_type mlp, compressor_mlp_hidden_dim 4096, lora_decoder/lora_compressor true, lora_r_* 64, both backbones Qwen/Qwen3.5-4B). MEASURED 40.1 s/step at effective batch 128 (steps 2-20; step 1 is 193 s of startup) against the law's 41.5 s/step projection, so a 781-step full cell = 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52, take 11:00:00. COMPLETED 0:0 17:40 homer-019 = 0.29 GPU-h. The 50-row LIMIT read (job 205058) closes the gate; the smoke's own eval loss 1.274 / Rouge-L .6455 is health only and decides nothing (job 204967, best)",
+  "gate 0(d) REGISTERS \u2014 the deciding MRQA read sees a known training difference. Chunked read (CML=256 CHUNK=1, MNT=512, PX=1003520) of the extra-text-rows finetune ft_Tfull_s42 = judge .7273 on n 1,500, paired against the default finetune ft_D_s42 chunked .7013 already on disk (job 204868, same six eval-code md5s): T-full - ft_D = +2.7 pt [+0.9, +4.5] SE 0.9, McNemar p .005, 116 won / 76 lost, n 1,500 paired. CI wholly above 0, so gates 1 and 2 read MRQA on the 256-token-chunk read as the law writes (the one-chunk version of the same difference is +2.3 pt [+0.5, +4.1]); no owner question needed. Per source: RelationExtraction +6.0 [+2.4,+10.0] p .004, RACE +4.4, DROP +3.2, DuoRC +1.6, BioASQ +1.2, TextbookQA -0.4. Read healthy: COMPLETED 0:0 22:34 homer-019 = 0.38 GPU-h, 1500/1500 judged, unparseable 0, 0 'exceeds' in the log. expQ/textonly/gate0/gate0d_chunked_mrqa.txt (job 204966, best)"
+ ],
+ "wrong": [],
+ "arms": [
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "204966",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "best",
+   "headline": "gate 0(d) REGISTERS \u2014 the deciding MRQA read sees a known training difference. Chunked read (CML=256 CHUNK=1, MNT=512, PX=1003520) of the extra-text-rows finetune ft_Tfull_s42 = judge .7273 on n 1,500, paired against the default finetune ft_D_s42 chunked .7013 already on disk (job 204868, same six eval-code md5s): T-full - ft_D = +2.7 pt [+0.9, +4.5] SE 0.9, McNemar p .005, 116 won / 76 lost, n 1,500 paired. CI wholly above 0, so gates 1 and 2 read MRQA on the 256-token-chunk read as the law writes (the one-chunk version of the same difference is +2.3 pt [+0.5, +4.1]); no owner question needed. Per source: RelationExtraction +6.0 [+2.4,+10.0] p .004, RACE +4.4, DROP +3.2, DuoRC +1.6, BioASQ +1.2, TextbookQA -0.4. Read healthy: COMPLETED 0:0 22:34 homer-019 = 0.38 GPU-h, 1500/1500 judged, unparseable 0, 0 'exceeds' in the log. expQ/textonly/gate0/gate0d_chunked_mrqa.txt"
+  },
+  {
+   "arm": "kind=ft_text arm=F seed=42 max_steps=20 start=F rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "204967",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "gate 0(c), build half PASSES \u2014 the no-pretraining path is alive. ft_to.sbatch F 42 20: a NEW model built from the config with no start checkpoint (++model_name_or_path=null), 20/20 steps = 2,560 rows seen at effective batch 128, train_loss 1.446 finite, 0 NaN, 0 OOM, 0 traceback; config check 14 difference(s) / 0 UNEXPECTED; model saved (model/config.json, connector.pt, compressor/, decoder_state.pt). IDENTITY CHECK PASSES: the saved config matches expQ/archq3/pt_text_5M_spread/model/config.json on all 11 keys the law names (compr_rate 8, compressor_mem_layout spread, mem_position_stride 8, connector_type mlp, compressor_mlp_hidden_dim 4096, lora_decoder/lora_compressor true, lora_r_* 64, both backbones Qwen/Qwen3.5-4B). MEASURED 40.1 s/step at effective batch 128 (steps 2-20; step 1 is 193 s of startup) against the law's 41.5 s/step projection, so a 781-step full cell = 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52, take 11:00:00. COMPLETED 0:0 17:40 homer-019 = 0.29 GPU-h. The 50-row LIMIT read (job 205058) closes the gate; the smoke's own eval loss 1.274 / Rouge-L .6455 is health only and decides nothing"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_F_s42_smoke20 data=text_mrqa_ood_1500 limit=50 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205058",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "gate 0(c), answer half PASSES \u2014 GATE 0 IS COMPLETE. The 50-row LIMIT read of the arm-F 20-step smoke model (expQ/textonly/ft_F_s42_smoke20/model) on text_mrqa_ood_1500, MNT=512 PX=1003520, -p gpu-be --requeue: 50/50 = 100.0% non-empty predictions against the bar of >= 90%. Health clean: 50/50 rows judged, judge_unparseable 0, 0 'exceeds' in the log, prediction length 39 to 558 characters (mean 202.6), 0 answers near the 512-token cap, 30.4 slots per question (min 16 max 33), longest decoder prompt 107 tokens. All four eval-code md5s the read prints match job 204778's reference set (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007; the launcher scripts/longdoc/eval_mnt.sbatch is still 900ddc3e). Its judge score is NOT quoted: the 50 rows are all BioASQ, answerable in part from the decoder's own knowledge (law CAMPAIGN.md:48). COMPLETED 0:0 in 5:35 on homer-010 = 0.09 GPU-h. Counts derived in-wake and saved to expQ/textonly/gate0/gate0c_answer_half.txt. So arm F is alive and round 1 opens."
+  },
+  {
+   "arm": "kind=ft_text arm=S1 seed=42 max_steps=20 start=S1 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "205059",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "arm S1's 20-step build smoke PASSES \u2014 the text-pretrained start loads and trains. ft_to.sbatch S1 42 20, start expQ/archq3/pt_text_5M_spread/model (the one path this launcher had never loaded): 20/20 steps = 2,560 rows seen at effective batch 128, mean train_loss 1.364 finite, 0 NaN, 0 OOM, 0 traceback; config check 2 difference(s) / 0 UNEXPECTED (hf_training.max_steps absent->20 and model_name_or_path, both on the law's allow-list); model saved under expQ/textonly/ft_S1_s42_smoke20/model. MEASURED 39.8 s/step at effective batch 128 (tqdm steady-state rate; train_runtime 971.7 s over 20 steps includes 193 s of startup), beside arm F's 40.1 s/step \u2014 so a 781-step full cell is 8.7 GPU-h and --time = 40.1 x 781 x 1.25 = 10:52 -> 11:00:00 for both arms. In-training eval loss 1.271 / Rouge-L .654 is health only and decides nothing. COMPLETED 0:0 in 17:44 on homer-010 = 0.30 GPU-h, MaxRSS 6.6 GiB."
+  },
+  {
+   "arm": "kind=ft_text arm=F seed=42 max_steps=full start=F rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "205119",
+   "state": "COMPLETED",
+   "gpu_h": 8.6,
+   "verdict": "best",
+   "headline": "ARM F SEED 42 (no pretraining) IS HEALTHY AND DONE \u2014 the first full rung of the ladder. ft_to.sbatch F 42, COMPLETED 0:0 in 8:38:06 on homer-009 = 8.64 GPU-h (projection 8.7). 781 / 781 steps = 99,936 rows = 1 epoch at effective batch 128, lr 1e-4, CML 256 / DML 512, start = a NEW model built from the config (random connector). Health: 0 NaN, 0 OOM, 0 traceback in the log, config check 13 difference(s) / 0 unexpected -> OK (ft_to_205119.out:30), model saved under expQ/textonly/ft_F_s42/model, MaxRSS 6.4 GiB of the 80 G asked. The last-10 training loss 1.207 is below the run's own first logged point 1.418, so it is NOT the 'collapse' case the law names (final train_loss 1.27, steady fall 1.418 -> 1.207 over the 15 logged points, grad_norm 0.016-0.028 throughout). In-training 64-row eval (health only, decides nothing): loss 1.118, Rouge-L 0.6624. Its two-set read is launched this wake; no number of arm F is quoted before that read."
+  },
+  {
+   "arm": "ft_to.sbatch",
+   "jobid": "205120",
+   "state": "RUNNING",
+   "gpu_h": 7.0,
+   "verdict": "-",
+   "headline": "probe @51200 loss=0.61"
+  },
+  {
+   "arm": "ft_to.sbatch",
+   "jobid": "205740",
+   "state": "RUNNING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "205741",
+   "state": "RUNNING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
+  }
+ ],
+ "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205119",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205059",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205058",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204967",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204966"
+ ],
+ "ledger_entries": 11
+}

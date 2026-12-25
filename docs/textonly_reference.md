@@ -8,10 +8,11 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-25 (wake 3): GATE 0 PASSES in full — the instrument works and the no-pretraining path is alive.
-Round 1 started: the first two rungs (no pretraining, and text pretraining) are training now, one running and one
-queued. Tables 2 and 3 below still hold no score of this campaign's own rungs — the first ones land in about
-9 hours.** Spend so far 1.1 of 185 GPU-h; 6 of 30 cells used.
+**Status 2026-12-25 (wake 4): the first rung of the ladder is trained and healthy — arm F (no pretraining),
+781 / 781 steps = 1 epoch over 99,936 question rows, 8.64 GPU-h. Its two-set judge read is running now; arm S1
+(text pretraining) is at 624 of 781 steps and arm S2 (page pretraining) started this wake. The first scores of
+this campaign's own rungs land in about 4 hours (arm F) and 12 hours (arms S1 and S2); tables 2 and 3 below
+still hold none of them.** Spend 9.7 of 185 GPU-h on finished cells, about 20 more in flight; 8 of 30 cells used.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -48,14 +49,22 @@ Arm S1's own 20-step smoke (job 205059) also passed: 20/20 steps, mean training 
 0 unexpected, model saved, 39.8 s/step — the text-pretrained start loads and trains.
 
 Measured speed, for sizing later runs: **40.1 seconds per optimiser step** at effective batch 128 on one A100
-(job 204967), so one 100,000-row finetune = 781 steps = **8.7 GPU-h**.
+(job 204967), so one 100,000-row finetune = 781 steps = **8.7 GPU-h**. Confirmed on the first full cell: arm F ran
+781 steps in **8 h 38 min** = 39.7 s/step, inside the estimate.
+
+**Health of the first full rung (arm F seed 42, job 205119), reported because a score alone can hide a bug:**
+781 / 781 optimiser steps = **99,936 rows seen = 1 epoch**, 0 NaN / 0 out-of-memory / 0 traceback, config check
+**13 differences, 0 unexpected**, model written. Training loss falls from **1.418** at the first logged point to
+**1.207** at the last (final mean 1.27), so the random connector did learn — the law's "collapse" case (a loss
+that never falls below its own first point) does not apply. A training loss is **not** a result here and no
+number of arm F is quoted before its judge read.
 
 ---
 
 ## Table 2 — the ladder and the finetune sizes
 
-Nothing of this campaign is trained yet. The rows below are the **reads already on disk** that every new rung is
-paired against. Compression is the same everywhere: **8 text tokens per slot, 53.3 slots per question**.
+One rung of this campaign is trained (arm F, no pretraining) and none is read yet. The rows below are the
+**reads already on disk** that every new rung is paired against. Compression is the same everywhere: **8 text tokens per slot, 53.3 slots per question**.
 Uncompressed decoder on the same questions: **MRQA .8067**, **HotpotQA .8120**. The owner's good-enough bar is a
 gap of **≤ 2 pt** to that decoder.
 
@@ -69,9 +78,9 @@ gap of **≤ 2 pt** to that decoder.
 | default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 43 | 71.5 | — | 58.5 | 9.2 | — | adopted |
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 7.2 | 0.4 | adopted / **204966** |
 | extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2 | — | adopted |
-| **F** no pretraining | new model from the config | 100,000 | 1e-4 | 42 | **training now** | — | — | — | 0.3 of 20 | 205119 |
-| **S1** text pretraining | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 42 | **queued** | — | — | — | 0.3 of 20 | 205120 |
-| **S2** page pretraining | `firstshot/D` | 100,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
+| **F** no pretraining | new model from the config | 100,000 | 1e-4 | 42 | **trained, read running** | **read running** | **read running** | — | 8.9 of 20 | 205119 / read 205741 |
+| **S1** text pretraining | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | 42 | **training, 624 / 781 steps** | — | — | — | 7.3 of 20 | 205120 |
+| **S2** page pretraining | `firstshot/D` | 100,000 | 1e-4 | 42 | **training, started 12:46** | — | — | — | 0.1 of 20 | 205740 |
 | **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42, 43 | not started | not started | not started | — | 0 of 7 | — |
 | **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42, 43 | not started | not started | not started | — | 0 of 20 | — |
 | **Z500** the whole set | owner's choice of start | 453,023 | 1e-4 | 42, 43 | behind an owner checkpoint | — | — | — | 0 of 92 | — |

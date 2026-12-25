@@ -1,122 +1,122 @@
 # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 3 · 2026-12-25 03:34 · model claude-opus-5 · reason: the wait `job:205058,205059` ended · window to 2027-03-24
+Wake 4 · 2026-12-25 12:34 · model claude-opus-5 · reason: the wait `job:205119` ended · window to 2027-03-24
 Question: on plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
 ## TL;DR — where this leaves the question (readable as an email)
 
-**GATE 0 PASSES IN FULL. Round 1 has started: the first two rungs of the ladder are training.**
+**The first rung of the ladder is trained and healthy. No score of this campaign exists yet — its first judge
+read started this wake. Nothing needs the owner.**
 
 **Settled**
-- **Gate 0(a), the stopper, PASSES** (CPU, 0 GPU-h, no job, git b793a96). Paired per question at n 1,500 each, on
-  files already on disk: extra-text-rows finetune − default finetune on HotpotQA re-derives **+9.7 pt** (seed 42)
-  and **+9.1 pt** (seed 43) against the recorded +9.7 / +9.1 (difference 0.0, tolerance ±0.1); a file paired with
-  itself gives **+0.000** with 0 discordant questions; uncompressed decoder − default finetune recovers **+9.5 pt**
-  on MRQA (bar ≥ +5) and **+23.4 pt** on HotpotQA (bar ≥ +10). `expQ/textonly/gate0/instrument.txt`.
-- **Gate 0(b) PASSES — job 204838 (adopted, `best`).** The published finetune set `maxoul/pisco_finetuning_data`
-  holds **453,023 rows / 432,516 distinct questions**; the share of a deciding set's 1,500 questions it also
-  contains is MRQA **0.13 %** (2 questions) at 28,000 / 100,000 / the whole set, HotpotQA **0.00 %**, long-text
-  repeat set **0.00 %**. Bar 1 % to record as a limit, 10 % to stop: both clear, so training runs on the set as
-  published and the overlap is a stated limit. `expQ/textonly/cpu_204838.out`, RESULT worst_deciding_share=0.0013.
-- **Gate 0(c) PASSES, both halves — the no-pretraining path is alive.**
-  *Build* (job 204967, `best`): `ft_to.sbatch F 42 20` builds a NEW model from the config with no start
-  checkpoint, **20 / 20 steps = 2,560 rows seen** at effective batch 128, mean training loss **1.446** finite,
-  0 NaN, 0 OOM, 0 traceback, config check **14 differences / 0 unexpected**, model saved, identity check passes on
-  **all 11** architecture keys against `expQ/archq3/pt_text_5M_spread/model/config.json`. 0.29 GPU-h.
-  *Answers* (job 205058, `best`, NEW this wake): the 50-row `LIMIT` read of that smoke model on MRQA returns
-  **50 / 50 = 100.0 % non-empty answers** against the bar of **≥ 90 %**; 50 / 50 judged, judge_unparseable 0,
-  0 `exceeds` in the log, answers 39–558 characters (mean 202.6), 0 near the 512-token cap, 30.4 slots per
-  question, longest decoder prompt 107 tokens. COMPLETED 0:0 in 5:35 on homer-010 = **0.09 GPU-h**. Its judge
-  score is not quoted (50 BioASQ rows, law CAMPAIGN.md:48). Counts saved to
-  `expQ/textonly/gate0/gate0c_answer_half.txt`.
-- **Gate 0(d) REGISTERS — job 204966 (`best`).** The read that decides the MRQA column (256-token chunks,
-  `CML=256 CHUNK=1`, MNT=512, PX=1003520) sees a known training difference: extra-text-rows finetune **.7273**
-  against the default finetune **.7013** already on disk (job 204868), paired n 1,500 = **+2.7 pt [+0.9, +4.5]**,
-  McNemar p .005, 116 won / 76 lost. The interval is wholly above 0, so **gates 1 and 2 read MRQA as the law
-  writes** and no owner question is needed. `expQ/textonly/gate0/gate0d_chunked_mrqa.txt`.
-- **Arm S1's 20-step build smoke PASSES — job 205059 (`best`, NEW this wake).** `ft_to.sbatch S1 42 20` from
-  `expQ/archq3/pt_text_5M_spread/model`, the one start path this launcher had never loaded: **20 / 20 steps =
-  2,560 rows seen**, mean training loss **1.364** finite, 0 NaN, 0 OOM, 0 traceback, config check **2 differences
-  / 0 unexpected** (`hf_training.max_steps` and `model_name_or_path`, both on the allow-list), model saved.
-  COMPLETED 0:0 in 17:44 on homer-010 = **0.30 GPU-h**, MaxRSS 6.6 GiB.
-- **Measured cost of a full rung: 40.1 s per optimiser step** at effective batch 128 (job 204967 steps 2–20;
-  job 205059's steady-state rate 39.8 s/step agrees), against the law's 41.5 s/step projection. So one
-  100,000-row cell = 781 steps = **8.7 GPU-h** and its `--time` = 40.1 × 781 × 1.25 = 10:52 → **11:00:00**.
-  CAMPAIGN.md:38 now carries this measured number in place of the projection.
-- **The read path still matches the reference job 204778.** Job 205058 reprinted `eval_mm_4b b46cb720`,
-  `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007` unchanged; the two launcher md5s are
-  `eval_seq a0a2a212` / `eval_mnt 900ddc3e` on disk, and `scripts/paired_judge.py b1b5135d` is carried in each
-  pairing file's header (it is a CPU tool no eval job runs).
-- **The repeat set is 2,246 rows, not 1,500.** `eval_data/longdoc_text_1500` holds **2,246 rows = 650 distinct
-  long-text questions** over 4 length buckets (4k / 8k / 16k / 32k tokens), `stats.json`. CAMPAIGN.md:77 is
-  corrected and marked; a PROMISING repeat states n = 2,246 pairs.
+- **Arm F seed 42 (no pretraining) is trained and healthy — job 205119, verdict `best`, NEW this wake.**
+  `ft_to.sbatch F 42`, COMPLETED 0:0 in **8:38:06** on homer-009 = **8.64 GPU-h** (projected 8.7).
+  **781 / 781 optimiser steps = 99,936 rows seen = 1 epoch** at effective batch 128, lr 1e-4, CML 256 / DML 512,
+  start = a NEW model built from the config (random connector). Health: 0 NaN, 0 OOM, 0 traceback,
+  config check **13 differences / 0 unexpected** (`expQ/textonly/ft_to_205119.out:30`), model saved under
+  `expQ/textonly/ft_F_s42/model`, MaxRSS 6.4 GiB of the 80 G asked. The training loss falls **1.418 → 1.207**
+  over its 15 logged points (final mean 1.27), i.e. **below the run's own first point**, so the law's
+  `closed "collapse"` case does not apply. A loss decides nothing here; no number of arm F is quoted before its
+  judge read (205741, running).
+- **The measured cost holds on a full cell:** 781 steps in 8:38:06 = **39.7 s/step**, against the 40.1 s/step
+  measured on the smokes (jobs 204967 / 205059). The law's `--time 11:00:00` and 8.7 GPU-h per 100,000-row cell
+  stand; arm S2 was launched on exactly that line.
+- Gate 0 remains closed in full (wake 3): 0(a) the instrument re-derives +9.7 / +9.1 pt and gives 0.000 on a
+  self-pair, 0(b) the published finetune set shares **0.13 %** of MRQA's questions and 0.00 % of HotpotQA's
+  (job 204838), 0(c) build + answers pass (jobs 204967 / 205058), 0(d) the deciding chunked MRQA read registers
+  **+2.7 pt [+0.9, +4.5]** (job 204966).
 
-**Open, and running** (round 1, launched this wake, 2 of 2 submissions used)
-- **Arm F seed 42 — job 205119, RUNNING on homer-009 since 03:38.** The paper's finetune with NO pretraining:
-  a new model built from the config, 100,000 rows = **781 steps = 1 epoch** at effective batch 128, lr 1e-4,
-  CML 256 / DML 512. `-p gpu --time 11:00:00`, projected 8.7 GPU-h, expected to end about **12:30 today**.
-- **Arm S1 seed 42 — job 205120, PENDING on `gpu` for `QOSMaxJobsPerUserLimit`.** Text pretraining + the same
-  finetune; the ONLY difference to arm F is the start weights (`expQ/archq3/pt_text_5M_spread/model`). Same
-  781 steps, same `--time 11:00:00`. It starts when one of this account's 8 `gpu` GPU slots frees — normal, not
-  a jam, and it costs nothing while queued.
+**Open, and running** (3 cells; 2 of 2 submissions used this wake)
+- **Arm S1 seed 42 — job 205120, RUNNING on homer-013 since 05:46**, at **624 of 781 steps = 79,872 of 99,936
+  rows**. Last logged training loss **0.61** at epoch 0.512 (step 400), against arm F's 1.29 at the same point —
+  a loss gap, reported as health only, which decides nothing until both models are judged. Ends about 14:30.
+- **Arm S2 seed 42 — job 205740, RUNNING on homer-007 since 12:46**, launched this wake. Page pretraining
+  (`expQ/firstshot/D/model`) + the same finetune; the ONLY difference to F and S1 is the start weights.
+  781 steps, `-p gpu --time 11:00:00`, projected 8.7 GPU-h, ends about 21:30.
+- **The two-set read of arm F seed 42 — job 205741, RUNNING on `gpu-be` since 12:47**, launched this wake. All
+  three parts in ONE job (one cell): `CML=4096` MRQA, then `CML=256 CHUNK=1` MRQA (the deciding read), then
+  `CHUNK=0 CML=4096 TOPK=10` HotpotQA, `MNT=512 PX=1003520`, `-x homer-[005-009] --requeue`, `--time 5:00:00`.
+  Projected ≈ 3 GPU-h. **This is the first use of the law's one-line three-part form** — the parts write three
+  distinct files (the name carries `_cml<N>` and `_chunk`), so none overwrites another; the next wake checks
+  that all three landed.
 
-**Not started:** arm S2 (and its own 20-step smoke), the seed-43 halves of F / S1 / S2, every read of a trained
-cell, round 2 (Z28, L) and round 3 (Z500, behind the owner checkpoint).
+**Not started:** the reads of S1 and S2, the seed-43 halves of F / S1 / S2, round 2 (Z28, L) and round 3
+(Z500, behind the owner checkpoint).
+
+**Why no 20-step smoke was spent on arm S2** (a decision, not an omission): the S2 start path already has two
+passing checks with **0 unexpected** config differences — the adopted 10-step build smoke **204844** (model
+saved, exit 0) and the CPU config resolution **204832** (3 differences, 0 unexpected) — and the committed
+launcher `b3aefe9b` this cell runs has just carried two full cells (205119, 205120) to 781 steps. The launcher
+is clean against its commit (`git diff 6996ecf` empty), so the only untested piece was the 3-line S2 branch,
+whose failure mode (a start model that will not load) appears within minutes, not after hours. It saved one of
+the 30 cells, which are the binding budget (see "Headroom" below).
 
 ## Owned jobs (jobid | arm | state | elapsed | step/total | note)
-| job | arm / cell | state | elapsed | progress | note |
+| job | arm / cell | state | elapsed at 12:50 | progress | note |
 |---|---|---|---|---|---|
-| 205119 | **R1 arm F seed 42**, full cell | RUNNING homer-009 | 0:01 at 03:39 | 0 / 781 steps | `-p gpu --time 11:00:00 --mem 80G`; no mid-run checkpoint exists (see risk below) |
-| 205120 | **R1 arm S1 seed 42**, full cell | PENDING (QOSMaxJobsPerUserLimit) | 0:00 | 0 / 781 steps | same line; waits for a free `gpu` QOS slot of the 8 this account may run |
-
-**Risk recorded this wake (new known_issues row).** These 781-step cells write **no intermediate
-`checkpoint-N`**: the pinned July recipe saves every 1,000 steps, so the first save is the final model. A
-preemption or a wall-time miss loses the whole 8.7 GPU-h cell and the pre-authorised "relaunch, it resumes"
-action has nothing to resume from. Hence `-p gpu` (not preemptible `gpu-be`) for every full F / S1 / S2 / Z28 / L
-cell, with 25 % wall-time headroom. Only Z500 (3,539 steps, save_steps 500) can resume. CAMPAIGN.md:38 tightened.
+| 205119 | **R1 arm F seed 42**, full cell | **ended COMPLETED 0:0**, verdict `best` | 8:38:06 | 781 / 781 steps | 8.64 GPU-h; model in `expQ/textonly/ft_F_s42/model` |
+| 205120 | **R1 arm S1 seed 42**, full cell | RUNNING homer-013 | 6:58 | 624 / 781 steps | same line as F; ends ≈ 14:30 |
+| 205740 | **R1 arm S2 seed 42**, full cell | RUNNING homer-007 | 0:03 | 0 / 781 steps | launched this wake, `-p gpu --time 11:00:00` |
+| 205741 | **R1 read of arm F seed 42** (3 parts) | RUNNING `gpu-be` | 0:02 | 0 / 3 parts | launched this wake, `--time 5:00:00` |
 
 ## Adopted jobs (found on disk, not launched by the campaign — never killed, never duplicated)
 - **204838** — the overlap count of gate 0(b), verdict `best`.
-- **204840 / 204844** — the pisco chat's 10-step build smokes of arms F and S2, both exit 0, config check
-  0 unexpected, model saved. Evidence, not a substitute for the law's 20-step smoke.
-- **204855** — the 50-row `LIMIT` read of the 10-step arm-F smoke: 50 / 50 judged, 0 unparseable.
+- **204840 / 204844** — the pisco chat's 10-step build smokes of arms F and S2 (exit 0, config check
+  0 unexpected, model saved). They ran the pre-commit launcher draft `a63f0629`, not today's `b3aefe9b`.
+- **204832–204837** — the pisco chat's CPU config resolutions of arms S2 / Z28 / L / Z500 / F-s43, all
+  `0 unexpected`.
+- **204855** — the 50-row `LIMIT` read of the 10-step arm-F smoke.
 - **204778 / 204871 / 204868 / 204696 / 204874 / 204875** — the reference reads and the floors the law adopts.
   Recorded, never re-run.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
-| G0 feasibility | **(a) (b) (c) (d) all PASS — gate 0 closed** | nothing; it is done |
-| F no pretraining, seed 42 | **training (205119)** | at the end: health (781 steps, 0 NaN, loss below its own first logged point, config check 0 unexpected), then its two-set read |
-| S1 text pretraining, seed 42 | **queued (205120)** | same |
-| S2 page pretraining | not started | needs its own 20-step smoke first; launch when a training slot frees |
-| F / S1 / S2 seed 43 | not started | after each seed-42 twin is healthy (law: seed 42 first) |
-| Z28 28,000 rows · L lr 2e-5 | not started (round 2) | after round 1 |
+| G0 feasibility | **(a) (b) (c) (d) all PASS — closed** | nothing |
+| F no pretraining, seed 42 | **trained, healthy; read running (205741)** | when 205741 ends: 3 result files, 1,500 rows judged each, `judge_unparseable` 0 — then its three scores enter table 2 |
+| S1 text pretraining, seed 42 | **training (205120), 624 / 781** | at the end: the same health list, then its two-set read |
+| S2 page pretraining, seed 42 | **training (205740), 0 / 781** | same |
+| F / S1 / S2 seed 43 | not started | seed 42 first (law); a seed-43 twin is skipped only if seed 42's difference has its CI wholly below 0 on both sets |
+| Z28 28,000 rows · L lr 2e-5 | not started (round 2) | after round 1's reads |
 | Z500 whole set, 453,023 rows | not started (round 3) | **owner checkpoint first**, 90 of 185 GPU-h |
 
 ## Health evidence this wake (numbers, not adjectives)
-- `expmon check`: **0 ✗ lines for this campaign** (the ✗ line in the brief belongs to another campaign).
-- Spend: **1.06 of 185 GPU-h** used (204966 0.38 + 204967 0.29 + 205059 0.30 + 205058 0.09); **17.4 more in
-  flight** (two 8.7 GPU-h cells). Cells used: **6 of 30**.
-- Submissions this wake: **2 of 2** allowed, both full trainings; trainings in flight **2 of CAMP_MAX_TRAIN=2**.
-- Capacity at launch: `gpucap land a100 1` showed `gpu = 8 (you use 7, 1 free)` and 1 free A100 on homer-008,
-  so one cell started at once and the second queued as designed.
-- Disk 1.22 T free (floor 200 G).
-- Deliverable `docs/textonly_reference.md` rewritten: gate 0's table complete with its PASS row and the answer
-  count, arms F and S1 shown training. `expmon display --exp textonly` refreshed (6 runs).
+- `expmon check`: **0 ✗ lines for this campaign**; the other ✗ lines in the brief belong to siblings.
+- Spend: **9.70 of 185 GPU-h** on finished cells (204966 0.38 + 204967 0.29 + 205059 0.30 + 205058 0.09 +
+  205119 8.64); about **20.4 more in flight** (8.7 + 8.7 + 3.0). **Cells 8 of 30.**
+- Submissions this wake: **2 of 2** allowed. Trainings in flight **2 of CAMP_MAX_TRAIN=2** (205120, 205740).
+- Capacity at launch: `gpucap land a100 1` printed `gpu=8 (you use 6, 8-6=2 free)` and 3 free nodes, so the
+  full S2 cell started on homer-007 within a minute; the read went to `gpu-be`, where 8 GPUs were free.
+- Disk 1.1 T free (floor 200 G).
+- Deliverable `docs/textonly_reference.md` rewritten: wake-4 status, arm F's health paragraph, the three
+  round-1 rows of table 2. `expmon display --exp textonly` refreshed (8 runs).
+
+**Headroom to watch — cells, not GPU-hours, are the binding budget.** The remaining plan needs 5 trainings
+(S2 s43, F/S1 s43, Z28, L × 2 seeds) + 11 reads + Z500 × 2 + its 2 reads ≈ 21 more cells against **22 left of
+30**. A single extra smoke or relaunch eats the margin, so each one must be argued. If round 2 needs more, the
+law must be tightened (fewer rungs) or the owner asked to raise `CAMP_MAX_CELLS` — not a wake's edit.
+
+**Recorded honestly: one wrong probe row.** This wake typed `probe 205120 --step 78720 loss=1.213` from memory
+before reading the log. The true last logged point is **0.61 at step 400 = 51,200 rows**, now recorded as a
+second probe; the wrong row cannot be deleted (`expmon probe` has no `--void`, gripe e8ad0412 +1). `expmon grid`
+shows the latest, so the grid is right. New known_issues row + a gripe explain why `probe --from-log` could not
+read the HF Trainer dict line.
 
 ## Blockers / needs the owner
 None. No BLOCKED.md, no REQUEST, no GATE, no ALERT. The first owner checkpoint is before arm Z500 (round 3).
 
 ## What the next wake does
-1. Read job 205119 (arm F seed 42) and 205120 (arm S1 seed 42) when they end: **781 / 781 steps = 99,936 rows =
-   1 epoch**, 0 NaN in the 15 logged loss points, 0 OOM, 0 traceback, config check 0 unexpected, and the last-10
-   training loss below the run's own first logged point (arm F starts from a random connector — a run whose loss
-   never falls below its first point is `closed "collapse"`).
-2. Launch within the 2-submission cap, keeping 2 trainings in flight: arm S2's 20-step smoke plus the next full
-   cell (arm S2 seed 42, or the seed-43 twin of whichever rung finished healthy first). A full cell goes to
-   `-p gpu` only, after `gpucap land a100 1` shows a free QOS slot.
-3. Reads come after a rung's seed-42 cell is healthy: one `scripts/longdoc/eval_seq.sbatch` job per model
-   carrying all three parts (`CML=4096` MRQA, `CML=256 CHUNK=1` MRQA, `TOPK=10` HotpotQA),
-   `-p gpu-be --exclude='homer-[005-009]'`, `--env MNT=512 --env PX=1003520`, ≈ 1.05 GPU-h, and it adds no cell.
+1. **Read job 205741 (arm F's three-part read).** Check the three result files exist under
+   `expQ/textonly/ft_F_s42/eval/` (one per part, names carrying `_cml4096`, `_chunk_cml256`, `_k10`), each with
+   1,500 rows judged, `judge_unparseable` 0, 0 `exceeds`, and the six eval-code md5s equal to job 204778's. Then
+   pair with `scripts/paired_judge.py` against the adopted reads and put the three numbers in table 2. **No
+   gate-1 claim yet** — S1 − F needs S1's read.
+2. **Read job 205120 (arm S1 seed 42)** on the same health list as arm F (781 steps = 1 epoch, 0 NaN, config
+   check 0 unexpected, last-10 loss below the run's first point), then launch its two-set read — the same
+   three-part line, `-p gpu-be -x homer-[005-009] --requeue --time 5:00:00`.
+3. **Keep 2 trainings in flight.** When 205120 ends, the free training slot goes to **arm F seed 43** (its
+   seed-42 twin is healthy and the law allows the seed-43 half then), `-p gpu --time 11:00:00`, after
+   `gpucap land a100 1` shows a free QOS slot. Arm S2 seed 43 waits until 205740 is healthy.
+4. Two submissions per wake: prefer **one read + one training**, so a rung's score and the next rung's training
+   advance together.
