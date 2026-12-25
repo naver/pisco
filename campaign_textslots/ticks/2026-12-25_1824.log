@@ -1,0 +1,139 @@
+== campaign textslots wake 2026-12-25_1824  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798190642 live=205426:RUNNING,205425:RUNNING running=2 pending=0 problems=0 problems_other=0 new=0 gpuh24=27.2 idle_h=0.0 min_util=80 alert=1 unpushed=0 cron=16 daemon=1 disk_gb=977 sig=a3c2ade1 same=20 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/hook.log
+== wait condition met: file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json (exists)   (NEXT was: wake-when file:/beegfs/scratch/user/hdejean/pisco/expQ/textslots/ft_T_s42/checkpoint-200/trainer_state.json max 12h)
+== session b4dc336d-13c3-4038-a695-7b6fa5273f27  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textslots/BRIEF.md
+  ↳ # Wake brief — campaign textslots — 2026-12-25_1824   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+126 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: sed -n '1,160p' CAMPAIGN.md
+  ↳ <persisted-output> (+12 lines)
+→ Bash: grep -n '^#\{1,3\} ' CAMPAIGN.md | head -60; echo ---; wc -l CAMPAIGN.md
+  ↳ 1:# CAMPAIGN textslots — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+16 lines)
+→ Bash: sed -n '14,103p' CAMPAIGN.md | fold -s -w 200 | head -300
+  ↳ ## Arms — what varies, what is held constant (+167 lines)
+→ Bash: sed -n '104,175p' CAMPAIGN.md | fold -s -w 200
+  ↳ ## Budget and caps (+91 lines)
+→ Bash: sed -n '175,229p' CAMPAIGN.md | fold -s -w 200
+  ↳ ## Live siblings and what this campaign keeps off (+94 lines)
+→ Bash: wc -l STATE.md VERIFY.md known_issues.md 2>/dev/null; echo "=== STATE ==="; fold -s -w 200 STATE.md
+  ↳ 204 STATE.md (+212 lines)
+→ Bash: echo "=== VERIFY.md ==="; fold -s -w 200 VERIFY.md
+  ↳ === VERIFY.md === (+50 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/textslots/ft_T_s42/ expQ/textslots/ft_T_s43/ 2>&1 | head -40; echo "=== du ==="; du -sh expQ/textslots/ft_T_s42/checkpoint-* 2>/dev/null; echo; du -sh expQ/textslots/ft_T_s43/checkpoint-*…
+  ↳ expQ/textslots/ft_T_s42/: (+28 lines)
+→ Bash: for s in 42 43; do echo "=== seed $s trainer_state (checkpoint-200) ==="; python3 -I -c " ⏎ import json,sys ⏎ p='expQ/textslots/ft_T_s$s/checkpoint-200/trainer_state.json' ⏎ d=json.load(open(p)) ⏎ print('global_step',d['global_step'],'epoch…
+  ↳ === seed 42 trainer_state (checkpoint-200) === (+47 lines)
+→ Bash: ls expQ/rebuild/ 2>/dev/null | head -20; echo "=== find ft_P ==="; find expQ -maxdepth 3 -name "ft_P_s42" -o -maxdepth 3 -name "*194989*" 2>/dev/null | head
+  ↳ cued_194780.out (+23 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/rebuild/ft_P_s42/model/trainer_state.json')) if __import__('os').path.exists('expQ/rebuild/ft_P_s42/model/trainer_state.json') else None ⏎ print('model state' , bool(d)) ⏎ " 2>/dev/null…
+  ↳ model state False (+12 lines)
+→ Bash: python3 -I -c " ⏎ import re ⏎ txt=open('expQ/rebuild/ft_194989.out',errors='replace').read() ⏎ # tqdm entries like ' 23/437 [34:12<10:23:45,  90.1s/it]' ⏎ pat=re.compile(r'(\d+)/437 \[(\d+):(\d\d):(\d\d)<') ⏎ seen={} ⏎ for m in pat.finditer…
+  ↳ steps logged: 398 [40, 41, 42, 43, 44] [433, 434, 435, 436, 437] (+5 lines)
+→ Bash: for j in 205425 205426; do python3 -I -c " ⏎ import re ⏎ txt=open('expQ/textslots/ft_ts_$j.out',errors='replace').read() ⏎ pat=re.compile(r'(\d+)/437 \[(\d+):(\d\d):(\d\d)<') ⏎ seen={} ⏎ for m in pat.finditer(txt): ⏎     step=int(m.group(1)…
+  ↳ job 205425  steps logged: 192 last step 210 (+8 lines)
+→ Bash: for j in 205425 205426; do echo "=== $j ==="; grep -in "nan\|out of memory\|traceback" expQ/textslots/ft_ts_$j.out | head -3 | cut -c1-200; done; echo; echo "=== ref eval cadence ==="; grep -o "eval_steps: [0-9]*\|save_steps: [0-9]*\|eval_l…
+  ↳ === 205425 === (+9 lines)
+→ Bash: ls -la expQ/textslots/ft_T_s42/checkpoint-100/ && du -sh expQ/textslots/ft_T_s42/checkpoint-100/* | sort -h
+  ↳ total 2706875 (+26 lines)
+→ Bash: sed -n '1,80p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for line in open('.expmon/runs.jsonl'): ⏎     d=json.loads(line) ⏎     if str(d.get('jobid')) in ('204964','204965','204943','205425'): ⏎         print(d.get('jobid'), d.get('launcher'), json.dumps(d.get('arg…
+  ↳ 204943 scripts/longdoc/eval_mnt.sbatch ["/beegfs/scratch/user/hdejean/pisco/expQ/textslots/P_s42/model", "pisco", "", "/beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m", "5"] (+7 lines)
+→ Bash: ls expQ/rebuild/ft_P_s42/model/ && echo "=== ft_P eval files (guards) ===" && ls expQ/longread/ctl_P_s42/eval/ 2>/dev/null | head -20
+  ↳ chat_template.jinja (+14 lines)
+→ Bash: for s in 42 43; do ⏎   d=expQ/textslots/ft_T_s${s}_step100/checkpoint-100 ⏎   mkdir -p "$d" ⏎   echo "=== seed $s -> $d" ⏎   time rsync -a --exclude optimizer.pt --exclude scheduler.pt expQ/textslots/ft_T_s${s}/checkpoint-100/ "$d/" ⏎ done;…
+  ↳ === seed 42 -> expQ/textslots/ft_T_s42_step100/checkpoint-100 (+16 lines)
+→ Bash: for s in 42 43; do ⏎  a=expQ/textslots/ft_T_s${s}/checkpoint-100; b=expQ/textslots/ft_T_s${s}_step100/checkpoint-100 ⏎  echo -n "seed $s sizes match: "; python3 -I -c " ⏎ import os,sys ⏎ a,b='$a','$b' ⏎ ok=True ⏎ for f in ['decoder_state.pt…
+  ↳ seed 42 sizes match: decoder_state.pt 1582375739 1582375739 OK; connector.pt 41964271 41964271 OK; config.json 1211 1211 OK; compressor 1602371612 1602371612 OK; ALL OK (+12 lines)
+→ Bash: for j in 196756 198529 195853; do f=$(ls expQ/*/*_$j.out 2>/dev/null | head -1); echo "=== job $j : $f"; grep -h -m4 -E "eval_mm_4b.sh|eval_mm_docqa.py|judge_mm_docqa.py" $f 2>/dev/null | head -4; done
+  ↳ === job 196756 : expQ/firstshot/eval_seq_196756.out (+13 lines)
+→ Bash: ls expQ/firstshot/ctl_P_s42/eval/ expQ/firstshot/ctl_P_s43/eval/ 2>/dev/null | grep -v '^\.' | sort -u
+  ↳ expQ/firstshot/ctl_P_s42/eval/: (+8 lines)
+→ Bash: ls expQ/firstshot/ctl_P_s42/eval/.done/ | grep -E "naturalqa|docqa_1500" ; echo "--- s43:"; ls expQ/firstshot/ctl_P_s43/eval/.done/ | grep -E "naturalqa|docqa_1500"
+  ↳ mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json.196714.gen (+8 lines)
+→ Bash: for j in 196714 196715; do f=$(ls expQ/*/*_$j.out 2>/dev/null | head -1); echo "=== $j $f"; grep -h -m1 "eval_mm_4b.sh" $f; grep -h -m1 "model.py\|mm_collator.py" $f; done; echo "=== judge accuracy in those files ==="; python3 -I -c " ⏎ imp…
+  ↳ === 196714 expQ/firstshot/eval_seq_196714.out (+10 lines)
+→ Bash: sacct -X -n -o JobID,JobName%18,State,Elapsed,NodeList -j 196714,196715,196756,198529,204783,204784,204964,204943 2>/dev/null
+  ↳ 196714          eval_seq.sbatch  COMPLETED   01:04:08       homer-010  (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && fold -s -w 190 known_issues.md | tail -30
+  ↳ gpu-be -N -o "%n %C"` outside homer-[005-009]: 0/2/3/2/4/2/4/4/4/0). `--mem 96G` was never the blocker (nodes are 1.9 TB, 373–1250 GB free; the twin builds' MaxRSS was 16.6 GiB) | `expmon  (+29 lines)
+→ Bash: grep -n "MEASURED at wake 10" CAMPAIGN.md | cut -c1-80; echo; grep -n "2.30x\|175 s/step\|75 s/step" CAMPAIGN.md known_issues.md | cut -c1-120
+  ↳ 111:- **MEASURED at wake 10 (2026-12-25, smoke 205317), and the reading taken fo (+3 lines)
+Now I'll correct the unsupported claim the verifier flagged — the law's budget bullet first.
+→ Bash: sed -n '111p' CAMPAIGN.md | fold -s -w 150
+  ↳ - **MEASURED at wake 10 (2026-12-25, smoke 205317), and the reading taken for the 24 h trigger.** A full arm-T cell runs at **175 s/step** (steady  (+9 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p='CAMPAIGN.md' ⏎ lines=open(p).read().split('\n') ⏎ new = ("- **MEASURED at wake 10 (smoke 205317) and CORRECTED at wake 11 (2026-12-25) from the two FULL cells; the reading taken for the 24 h trigger is u…
+  ↳ ok, line 111 replaced
+→ Bash: python3 -I - <<'PY' ⏎ p='known_issues.md' ⏎ lines=open(p).read().split('\n') ⏎ i=63 ⏎ assert lines[i].startswith('| a finetune smoke on image+text rows runs at'), lines[i][:70] ⏎ lines[i] = ("| a finetune on image+text rows runs at **2.0x**…
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon probe --help 2>&1 | head -25
+  ↳ (Bash completed with no output)
+→ Bash: expmon help 2>&1 | grep -iA2 "probe\|note " | head -30
+  ↳ `cell-<ts>`: state `analysis`, 0 GPU-h, numbers as a probe, one ledger line. It then takes (+29 lines)
+→ Bash: expmon probe -j 205425 --step 12800 train_loss=0.3760 eval_loss=0.3109 eval_rougeL=0.8680 s_per_step=177.3 rows_seen=12800 epoch=0.458 2>&1 | tail -3 && expmon probe -j 205426 --step 12800 train_loss=0.3191 eval_loss=0.2932 eval_rougeL=0.84…
+  ↳ probe recorded: 205425 @12800 (train_loss=0.3760 eval_loss=0.3109 eval_rougeL=0.8680 s_per_step=177.3 rows_seen=12800 epoch=0.458)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/rebuild/ft_P_s42/checkpoint-437/trainer_state.json')) ⏎ h=[e for e in d['log_history'] if 'loss' in e and e['step']<=200] ⏎ print('ft_P_s42 (reference, image slots only), loss by step:'…
+  ↳ ft_P_s42 (reference, image slots only), loss by step: (+4 lines)
+→ Bash: expmon help 2>&1 | grep -A8 "handoff" | head -24
+  ↳ jobid|name|state|elapsed|outdir  (for handoff / scripting) (+18 lines)
+→ Bash: expmon handoff tell "CORRECTION to the news I posted this morning (nec6a5c): text slots cost 2.0x the reference finetune's training time per step, not 2.3x. Like-for-like on the SAME step window (100->200, same eval/save cadence): image+tex…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 664): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "CORRECTION of my news nec6a5c: text slots cost 2.0x the reference finetune's s/step, not 2.3x. Same window (steps 100-200, same eval/save cadence): 177.3 / 174.6 s/step vs 88.7. The 2.3x read tqdm's smoothed display (75…
+  ↳ news nf80ff1 posted by pisco:textslots: CORRECTION of my news nec6a5c: text slots cost 2.0x the reference finetune's s/step, not 2.3x. Same window (steps 100-200, same eval/save cadence): 177.3 / 174. (+1 lines)
+→ Bash: expmon gripe --open --search "subcommand help" 2>&1 | head -12; echo "=== search 2 ==="; expmon gripe --open --search "--help" 2>&1 | head -12
+  ↳ == 7 open report(s) matching 'subcommand help', every machine, newest first == (+24 lines)
+→ Bash: expmon gripe --open --search "handoff tell" 2>&1 | head -10
+  ↳ == 5 open report(s) matching 'handoff tell', every machine, newest first == (+9 lines)
+→ Bash: expmon gripe --same 362c119a "Hit again (textslots wake 11): a 664-char correction of an earlier news line was refused outright, so the correction had to be re-worded and re-sent as a second command. A truncation hint ('first 400 chars woul…
+  ↳ logged as a +1 of 362c119a (entry 83e7e2f4) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: expmon note --exp textslots "wake 11: mid-run health of both arm-T finetunes at 12,800 rows seen (step 200 of 437, 0.46 epoch), step-100 checkpoints preserved, and the wake-10 cost claim corrected ⏎   - saw: both cells healthy and on schedu…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp textslots --did "wake 11: mid-run health check of both arm-T finetunes at 12,800 rows seen (step 200 of 437, 0.46 epoch); copied checkpoint-100 of BOTH seeds (all but optimizer.pt/scheduler.pt, 3.1 GB each, sizes verified)…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp textslots --did "x" --saw "y" --next "z" --dry-run 2>&1 | head -30
+  ↳ note --dry-run: WOULD append to /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md   [exp textslots] (+4 lines)
+→ Bash: expmon note --exp textslots --did "wake 11: health of both arm-T cells at 12,800 rows (step 200 of 437); preserved step-100 checkpoints of both seeds before rotation; corrected wake-10's training-cost claim in CAMPAIGN.md and known_issues.m…
+  ↳ expmon note: 96 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+→ Bash: expmon verdict 205317 best "arm T seed-42 20-step smoke: health OK (20/20 steps = 1,280 rows, 0 NaN/OOM/traceback, config check 0 unexpected, train_loss 0.4905 vs reference smoke 0.5185); 175 s/step steady, CONFIRMED by the full cells (177.…
+  ↳ verdict recorded: 205317 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: for s in 42 43; do ⏎   src=expQ/textslots/ft_T_s${s}/checkpoint-200; d=expQ/textslots/ft_T_s${s}_step200/checkpoint-200 ⏎   python3 -I -c " ⏎ import json;d=json.load(open('$src/trainer_state.json'));print('seed $s src global_step',d['global…
+  ↳ seed 42 src global_step 200 (+6 lines)
+→ Bash: for s in 42 43; do python3 -I -c " ⏎ import os ⏎ a='expQ/textslots/ft_T_s$s/checkpoint-200'; b='expQ/textslots/ft_T_s${s}_step200/checkpoint-200' ⏎ ok=True ⏎ for f in ['decoder_state.pt','connector.pt','config.json','tokenizer.json']: ⏎    …
+  ↳ seed 42 step-200 copy ALL SIZES MATCH (+1 lines)
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textslots   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 11 — 2026-12-25 18:25. **Both text-slot finetunes are health…
+  ↳ 205 STATE.md
+→ Bash: printf 'wake-when job:205425,205426 max 18h\nfull\n' > NEXT && cat NEXT && echo "--- git status of my writes ---" && cd /beegfs/scratch/user/hdejean/pisco && git status --short campaign_textslots docs/textslots_results.md 2>/dev/null | head
+  ↳ wake-when job:205425,205426 max 18h (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textslots && wc -l CAMPAIGN.md known_issues.md && sed -n '111p' CAMPAIGN.md | cut -c1-230 && echo "..." && grep -c "2.30x\|2.3x" CAMPAIGN.md known_issues.md
+  ↳ 229 CAMPAIGN.md (+6 lines)
+**Wake 11 done — no launches, both finetunes healthy, and the one wrong number fixed.**
+
+## Done this wake
+- **Fixed the claim the verifier marked unsupported, first.** The page's words cost **2.00×** the reference finetune's training time per step, not the 2.30× recorded this morning. Like for like, same step window (100→200) and same eval/save cadence: text slots **177.3 / 174.6 s/step** (seeds 42 / 43) against the image-only reference's **88.7 s/step** (job 194989; `train_runtime` 3.875e+04 / 437 = 88.7). The old figure read tqdm's smoothed display (75 s/it) instead of elapsed time. Corrected in the law, `known_issues.md` and the smoke's verdict, with the wrong number kept and marked, and posted to the sibling campaigns that had been told 2.3×.
+- **Mid-run health, both cells, at 12,800 of 28,000 rows (step 200 of 437, 0.46 epoch):** training loss 0.591→0.376 (seed 42) and 0.561→0.319 (seed 43), held-out loss 0.311 / 0.293, grad norm 0.10–0.84, **0 NaN, 0 OOM, 0 traceback**, config check 0 unexpected. Lower loss than the reference is *not* a result — the two in-training eval sets hold different inputs.
+- **Preserved the mid-training checkpoints** of both seeds (step 100 and step 200, 12.4 GB, 0 GPU-h, sizes verified) before `save_total_limit: 2` rotates them away tonight. Insurance only: if the final score lands low, "when does training erase the head start?" is then answerable without retraining.
+- **Found that the gate-2 guard controls need no re-read**: ft_P's photographs / MRQA / HotpotQA reads in `expQ/firstshot/ctl_P_s4{2,3}/eval` already carry today's code md5s, so only arm T's own reads are owed — saves ≈ 2 GPU-h and a wake.
+
+## Running now
+Both text-slot finetunes, 46 % through their single epoch, ending **about 05:30 on 2026-12-26** (limit 27 h, comfortable). Campaign spend 6.45 of 115 GPU-h, 43.2 in flight, 17 of 32 cells.
+
+## Next
+The next wake is the deciding read: health check, then arm T against its reference on 1,500 document questions (bar +5 pt at both seeds), the three guards, and the 3,135-question repeat set — all sized from measured times and written into STATE.md.
+
+## Your action
+Nothing needed from you.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:205425,205426 max 18h", "summary": "Wake 11, no submissions (0 of 2). Fixed the verifier's one unsupported claim first: text slots cost 2.00x the reference finetune's s/step, not 2.30x — like-for-like…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.9519 turns=55 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:205425,205426 max 18h", "summary": "Wake 11, no submissions (0 of 2). Fixed the verifier's one unsupported claim first: text slots cost 2.00x the reference finetune's s/step, not 2.30x — like-for-like over the same step window (arm T 177.3 / 174.6 s/step over steps 100-200 vs reference ft_P_s42 88.7 over its own 100-200; train_runtime 3.875e+04/437 = 88.7). Wake 10 had read tqdm's smoothed 75 s/it display; CAMPAIGN.md, known_issues.…", "launched": [], "verdicts": [{"jobid": "205317", "verdict": "best", "note": "verdict text corrected, not re-decided: the 20-step smoke's 175 s/step is 2.00x the reference finetune, not the 2.30x first recorded (the reference runs 88.7 s/step over its own steps 100-200; 75 s/it was tqdm's smoothed display). Compressor tokens per document row (2.33x) are a ceiling on a whole cell's ratio, not an explanation of it."}], "gripes": ["+1 of 362c119a: expmon handoff tell refused a 664-char correction outright, so it had to be re-worded and re-sent as a second command; a truncation hint or auto-split would cost one send instead of two", "+1 of 94ce7e6a: 'expmon probe --help' prints nothing at all (exit 0, no usage, no error), so the probe syntax is only findable in 'expmon help'"]}
+== final:
+{"next":"wake-when","wake_when":"job:205425,205426 max 18h","summary":"Wake 11, no submissions (0 of 2). Fixed the verifier's one unsupported claim first: text slots cost 2.00x the reference finetune's s/step, not 2.30x — like-for-like over the same step window (arm T 177.3 / 174.6 s/step over steps 100-200 vs reference ft_P_s42 88.7 over its own 100-200; train_runtime 3.875e+04/437 = 88.7). Wake 10 had read tqdm's smoothed 75 s/it display; CAMPAIGN.md, known_issues.md and job 205317's verdict now carry the corrected number with the wrong one kept and marked, and the correction was posted to the sibling campaigns (news nf80ff1) that had been told 2.3x. Mid-run health of both arm-T finetunes at 12,800 of 28,000 rows (step 200 of 437, 0.46 epoch): seed 42 (205425) train loss .591->.376, held-out .3109; seed 43 (205426) .561->.319, held-out .2932; grad norm 0.10-0.84, 0 NaN / 0 OOM / 0 traceback, config check 0 unexpected at launch. Both end about 05:30 on 2026-12-26, inside --time 27:00:00. Preserved step-100 and step-200 checkpoints of both seeds (12.4 GB, 0 GPU-h, file sizes verified) before save_total_limit=2 rotates them tonight. Planning win recorded for the next wake: ft_P's photographs / MRQA / HotpotQA-k10 control reads in expQ/firstshot/ctl_P_s4{2,3}/eval already carry today's md5s, so gate 2's guards need no control re-read (~2 GPU-h and a wake saved); all gate-2 read lines and their measured --time are written into STATE.md. Spend 6.45 of 115 GPU-h, 43.2 in flight, 17 of 32 cells, disk 965 G free.","launched":[],"verdicts":[{"jobid":"205317","verdict":"best","note":"verdict text corrected, not re-decided: the 20-step smoke's 175 s/step is 2.00x the reference finetune, not the 2.30x first recorded (the reference runs 88.7 s/step over its own steps 100-200; 75 s/it was tqdm's smoothed display). Compressor tokens per document row (2.33x) are a ceiling on a whole cell's ratio, not an explanation of it."}],"gripes":["+1 of 362c119a: expmon handoff tell refused a 664-char correction outright, so it had to be re-worded and re-sent as a second command; a truncation hint or auto-split would cost one send instead of two","+1 of 94ce7e6a: 'expmon probe --help' prints nothing at all (exit 0, no usage, no error), so the probe syntax is only findable in 'expmon help'"]}
+== rc=0 secs=985
+== verify: 11/14
+== codereview: none
