@@ -171,7 +171,9 @@ ones — the adopted reads, jobs 204646 / 204647 (`expQ/textarm/gate0/adopted_re
   ≥ +6 pt with the interval above 0 while the text arm is within ±2 pt of arm R; the **chunk limit** carries it in
   the mirror case; anything else means both matter. *Seed 42 says the rows (+8.5 vs +1.1). Seed 43 running.*
 - **gate B** (arm B, new page types): ≥ **+3 pt** with the interval above 0, at both seeds, on a 600-question
-  held-out set of tables, web pages, app screens and diagrams — behind the owner checkpoint, nothing trained yet.
+  held-out set of tables, web pages, app screens and diagrams. The owner authorised arm B on 2026-12-26 and its
+  seed-42 finetune is queued; **this bar is the one open question** — at 600 questions it is inside the noise
+  (table 2e), and a replacement is with the owner.
   *Its precondition is now measured and PASSES at both seeds on both versions of the set (table 2d).*
   The law also requires a **style check**: the same held-out pages with the page collections' OWN questions, so a
   gain cannot be the question generator's style. That second version is built (job 204963) and covers **450 of the
@@ -218,6 +220,35 @@ measure little for anyone.
 Health of all three reads: every row judged (600/600 and 450/450 each), `judge_unparseable` 0, no `exceeds` in any
 log, 0 of 3,150 answers over 1,200 characters. Jobs 205960 / 205961 / 205962, 0.40 + 0.39 + 0.28 = **1.07 GPU-h**
 of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm/gate_b/precondition.txt`.
+
+---
+
+## Table 2e — Are the bars themselves sound? (bar audit, owner REQUEST 2026-12-26; no GPU-hours)
+
+The owner's instruction, 2026-12-25: *"the bar threshold is often too high: you need to have a look at the
+literature whenever possible to fix it."* Every bar of this law that is not yet judged, against what published work
+gains for that kind of change, what this project has measured at two seeds, and the noise at the number's own n.
+
+| bar, as written | questions per seed | 95% interval half-width of a difference (pt) | published gain for this kind of change (paper, where) | measured here at two seeds (pt, documents unless stated) | verdict of the audit |
+|---|---|---|---|---|---|
+| **gate B** — +3 pt with the interval above 0 at **both** seeds, held-out page-type set | 600 | **±2.8 measured** model-vs-model, and the **same recipe at two seeds differs by +3.0 pt [+0.2, +5.8]** on this set (49 won / 31 lost, McNemar p .057, job 206329, 0 GPU-h); ±3.7 compressed-vs-uncompressed | LayoutLLM 2404.05225 **+1.96** on DocVQA (layout-aware SFT, its ablation table); DocR1 **+4.5 / +7.3** on TATDoc / MultiChartQA but with an RL reward and a format change; DocSkill 2610.36759 4.5–11.2 for removing whole agent skills — all single runs, no seed replicate, no paired interval | rebuild (fp32 stage-2 weights) **+3.3 / +2.1**; qv (questions + values) **+2.6 / +0.7**; this campaign's text arm vs the default finetune **+1.7 / +2.2**; firstshot (a whole new 160k-row stage 2) **−0.9 / 0.0**. No training change in this project has cleared +3 pt at both seeds | **BAR TOO HIGH — pure seed noise reproduces it.** The written +3.0 and the interval clause's +2.9 are the same number twice, at each of two seeds: a true +3 passes ≈ 25% of the time, a true +4 ≈ 55%, a true +5 ≈ 80%. One owner question, recommendation = the owner's own 2026-12-24 mark (pooled two seeds ≥ +2 pt, both positive), 0 GPU-h |
+| **gate A** — +2 pt with the interval above 0 at both seeds, multi-hop text **or** out-of-domain text | 1,500 | ±2.0 (multi-hop), ±1.1 to ±1.7 (out-of-domain) | RAFT 2403.10131 **+9.7** on HotpotQA (25.62 → 35.28) from a label-format change; compression recipe knobs 3–4 pt (COCOM 2407.09252, xRAG 2405.13792, DEX-Comp 2609.05152) | the first 4,000 text rows bought **+9.7 / +9.1** on multi-hop text; tripling them gives **+3.3** at seed 42 | **SOUND, unchanged.** The bar is at the interval half-width and far below what the change gains; seed 42 already cleared it |
+| **gate C** — rows carry it at ≥ +6 pt with the interval above 0 while the other difference stays inside ±2 pt | 1,500 | ±2.0 | an attribution rule between two measured differences, not a pass mark | seed 42 separated them cleanly, **+8.5** vs **+1.1** | **SOUND, unchanged.** +6 and ±2 are three half-widths apart |
+
+Also audited, nothing asked: the four cost guards are guards with an interval clause (a strict −2 pt on photographs
+could never be met — their finetune seed floor is 1.5 / 3.3 pt); gate 0's 70% label bar is judged and passed (79.0 /
+79.6 / 86.0%); arm B's 20-step test has pass conditions, not a score bar; the campaign's headline target (+3 pt on
+documents at both seeds) decides nothing here, because no gate reads documents as a deciding set.
+
+Noise sources: per-seed standard error 1.0 pt at 1,500 questions and 0.77 pooled (`docs/eval_power_proposal.md`
+§1); **1.5 pt per seed measured at 600 questions** on gate B's own set this wake (job 206329,
+`expQ/textarm/cpu_206329.out`), i.e. 1.2 pt pooled over two seeds. The compressed-vs-uncompressed figures on the
+same set are re-derivable from `expQ/textarm/gate_b/precondition.txt` (jobs 205960 / 205961 / 205962).
+
+One structural point worth keeping, because it is not about this campaign: a pass mark of the form *"the point
+estimate clears +X at both seeds"* passes a change truly worth exactly +X about **one time in four at any test
+size** — each seed's estimate falls below its own true value half the time. Making the test bigger does not fix it;
+pooling the two seeds, or setting the bar below the effect being hunted, does.
 
 ---
 
