@@ -1,13 +1,13 @@
 # Text slots — do a page's own words, compressed into extra `<MEM>` slots, make a compressed RAG model answer better?
 
-Campaign `textslots` (armed 2026-12-24, owner's question in `campaign_textslots/QUESTION.md`). **Status 2026-12-25:
-nothing is trained yet. The untrained screen is finished and it PASSED, so the two finetunes are funded and their
-data is being built.**
+Campaign `textslots` (armed 2026-12-24, owner's question in `campaign_textslots/QUESTION.md`).
+**Status 2026-12-26: both models are trained, read at both seeds, and GATE 2 DOES NOT PASS.**
 
-**In one line:** a page's own words, written once by the model itself and handed to the compressor as extra slots,
-are worth **+3.5 points of judged answer accuracy** (pooled over two seeds, 1,500 document questions each, no
-training) — but **spending the same slot budget on the page image alone buys +3.1 of those points**, so the words'
-own contribution over that cheaper knob is **+0.3 points** and costs **+0.31 s of indexing per page**.
+**In one line:** training a model on pages that carry their own transcribed words as extra slots lifts judged
+answer accuracy on documents by **+2.7 points at one seed and +4.9 at the other** over the reference finetune
+(1,500 document questions each, paired) — short of the campaign's pass mark of **+5 points at both seeds** — and
+**the training added nothing**: the untrained model already got +3.3 / +3.7 from the same words, and spending the
+same slot budget on finer *image* slots (no transcription, +0.002 s per page) gets there too.
 
 Regime of every number below: judge accuracy (Qwen3-8B rubric judge, greedy) in **percent**, higher is better;
 **pt = 1 percentage point**; answer cap 512 tokens; pixel budget 1,003,520 px per page; 8 tokens per `<MEM>` slot
@@ -36,75 +36,96 @@ that failure is to use **one program on both sides** rather than to stop. That a
 44× cheaper (0.185 s/page instead of 8.2). The yardstick itself reproduces a known number, gives exactly zero when
 it compares a file with itself, and still sees a large known difference.
 
-## 2. The probe (arm P) — the same trained model, read three ways (CLOSED, gate 1 PASS)
+## 2. The probe (untrained, arm P) and the trained arm (arm T) on documents
 
-No weights changed between these rows: one reference finetune per seed reads the same 1,500 questions with
-different inputs. "Words" = the page's own text, transcribed offline, compressed into extra slots. Every
-difference inside a seed is between two files of the **same job**, read with the same evaluation code.
+"Words" = the page's own text, transcribed offline once per page by the uncompressed Qwen3.5-4B, compressed into
+extra `<MEM>` slots beside the page's image slots. Arm P rows change only what the **reference** model is given
+(no weights changed). Arm T rows are the two **new finetunes** trained on pages that carry both kinds of slots,
+each paired against the reference finetune of the **same seed**.
 
 | arm | seed | what the model is given | n pairs | judge accuracy ↑ (%) | baseline ↑ (%) | difference (pt, 95 % CI, McNemar p, won / lost) | uncompressed ↑ (%) same questions | gap to uncompressed ↓ (pt, 2-pt bar) | slots per question (8 tokens each) | slots per page | indexing cost per page ↓ (s: transcribe + compress) | answers at the 512-token cap ↓ | health | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | P image | 42 | page images only | 1,500 | **65.00** | — (this is the baseline) | — | 82.4 | **17.4** | 430.7 | 107.7 | 0.00 + 0.110 = **0.110** | 0 % | 1,500 judged, 0 unparseable, 0 empty | reference |
-| P image+text | 42 | page images **+ the page's words** | 1,500 | **68.27** | 65.00 (image only, same job) | **+3.27 [+1.3, +5.0]**, p .000, 119 / 70 | 82.4 | **14.1** | 655.0 (430.7 image + 224.3 text) | 163.8 | 0.185 + 0.238 = **0.423** | 0 % | same | **gate 1(i) PASS** |
+| P image+text | 42 | page images **+ the page's words**, untrained | 1,500 | **68.27** | 65.00 (image only, same job) | **+3.27 [+1.3, +5.0]**, p .000, 119 / 70 | 82.4 | **14.1** | 655.0 (430.7 image + 224.3 text) | 163.8 | 0.185 + 0.238 = **0.423** | 0 % | same | gate 1(i) PASS |
 | P image at 5 tokens per slot | 42 | page images only, finer slots | 1,500 | **67.80** | 65.00 (image only, same job) | +2.80 [+0.9, +4.6], p .003, 119 / 77 | 82.4 | 14.6 | 687.4 | 171.9 | 0.00 + 0.112 = **0.112** | 0 % | 1,500 judged, 0 unparseable, 0 empty | control |
-| P image+text − image at 5 tokens per slot | 42 | the words' own contribution | 1,500 | 68.27 | 67.80 | **+0.47 [−1.5, +2.5]**, p .696, 121 / 114 | — | — | 655.0 vs 687.4 | — | **+0.311** | — | same | gate 1(ii) PASS |
+| **T image+text** | **42** | **trained on both kinds of slots, read with both** | **1,500** | **67.67** | **65.00** (reference finetune, image slots) | **+2.67 [+0.4, +4.8]**, p .019, 159 / 119 | 82.4 | **14.7** | 655.0 | 163.8 | 0.185 + 0.238 = **0.423** | 0.04 % | 1,500 judged, 0 unparseable, 0 empty | **gate 2 FAILS (bar +5)** |
+| T image only | 42 | the trained model on pages with **no** transcription | 1,500 | **61.27** | 65.00 (reference finetune, same input) | **−3.73 [−5.8, −1.7]**, p .000, 95 / 151 | 82.4 | 21.1 | 430.7 | 107.7 | 0.00 + 0.110 = **0.110** | 0.04 % | same | reported — the training **costs** the image-only path |
 | P image | 43 | page images only | 1,500 | **64.53** | — | — | 82.4 | 17.9 | 430.7 | 107.7 | 0.00 + 0.110 = **0.110** | 0.07 % | 1,500 judged, 0 unparseable, 0 empty | reference |
-| P image+text | 43 | page images **+ the page's words** | 1,500 | **68.20** | 64.53 (image only, same job) | **+3.67 [+1.9, +5.5]**, p .000, 125 / 70 | 82.4 | **14.2** | 655.0 | 163.8 | 0.185 + 0.238 = **0.423** | 0 % | same | **gate 1(i) PASS** |
+| P image+text | 43 | page images **+ the page's words**, untrained | 1,500 | **68.20** | 64.53 (image only, same job) | **+3.67 [+1.9, +5.5]**, p .000, 125 / 70 | 82.4 | **14.2** | 655.0 | 163.8 | 0.185 + 0.238 = **0.423** | 0 % | same | gate 1(i) PASS |
 | P image at 5 tokens per slot | 43 | page images only, finer slots | 1,500 | **68.00** | 64.53 (image only, same job) | +3.47 [+1.7, +5.3], p .000, 118 / 66 | 82.4 | 14.4 | 687.4 | 171.9 | 0.00 + 0.112 = **0.112** | 0 % | 1,500 judged, 0 unparseable, 0 empty | control |
-| P image+text − image at 5 tokens per slot | 43 | the words' own contribution | 1,500 | 68.20 | 68.00 | **+0.20 [−1.8, +2.2]**, p .893, 113 / 110 | — | — | 655.0 vs 687.4 | — | **+0.311** | — | same | gate 1(ii) PASS |
-| **pooled, both seeds** | 42+43 | words over image at 8 tokens per slot | 3,000 | **68.23** | 64.77 | **+3.47 [+2.2, +4.6]**, p .000, 244 / 140 | 82.4 | **14.2** | 655.0 vs 430.7 | 163.8 | **+0.313** | 0.03 % | — | gate 1(i) |
-| **pooled, both seeds** | 42+43 | words over image at 5 tokens per slot | 3,000 | **68.23** | 67.90 | **+0.33 [−1.0, +1.7]**, p .674, 234 / 224 | — | — | 655.0 vs 687.4 | — | **+0.311** | — | — | gate 1(ii) |
-| **pooled, both seeds** | 42+43 | the cheaper knob alone: image at 5 vs at 8 tokens per slot | 3,000 | **67.90** | 64.77 | **+3.13 [+1.9, +4.4]**, p .000, 237 / 143 | 82.4 | 14.5 | 687.4 vs 430.7 | 171.9 | **+0.002** | — | — | free comparison |
+| **T image+text** | **43** | **trained on both kinds of slots, read with both** | **1,500** | **69.47** | **64.53** (reference finetune, image slots) | **+4.93 [+2.7, +7.1]**, p .000, 174 / 100 | 82.4 | **12.9** | 655.0 | 163.8 | 0.185 + 0.238 = **0.423** | 0.01 % | 1,500 judged, 0 unparseable, 0 empty | **gate 2 FAILS (bar +5)** |
+| T image only | 43 | the trained model on pages with **no** transcription | 1,500 | **63.13** | 64.53 (reference finetune, same input) | −1.40 [−3.5, +0.7], p .210, 117 / 138 | 82.4 | 19.3 | 430.7 | 107.7 | 0.00 + 0.110 = **0.110** | 0.01 % | same | reported |
+| **pooled, both seeds** | 42+43 | **T image+text over the reference's image slots** | **3,000** | **68.57** | 64.77 | **+3.80 [+2.2, +5.3]**, p .000, 333 / 219 | 82.4 | **13.8** | 655.0 vs 430.7 | 163.8 | **+0.313** | 0.03 % | — | second line only, decides nothing |
+| pooled, both seeds | 42+43 | T image only, over the reference's image slots | 3,000 | 62.20 | 64.77 | **−2.57 [−4.0, −1.1]**, p .001, 212 / 289 | 82.4 | 20.2 | 430.7 | 107.7 | 0.110 | 0.03 % | — | reported |
+| pooled, both seeds | 42+43 | the untrained words (arm P), over image slots | 3,000 | 68.23 | 64.77 | **+3.47 [+2.2, +4.6]**, p .000, 244 / 140 | 82.4 | 14.2 | 655.0 vs 430.7 | 163.8 | **+0.313** | 0.03 % | — | gate 1(i), for comparison |
+| pooled, both seeds | 42+43 | the cheaper knob alone: image at 5 vs at 8 tokens per slot | 3,000 | 67.90 | 64.77 | **+3.13 [+1.9, +4.4]**, p .000, 237 / 143 | 82.4 | 14.5 | 687.4 vs 430.7 | 171.9 | **+0.002** | — | — | free comparison |
 
-Per source, image+text − image, pooled over both seeds (deciding nothing): InfographicVQA **+4.9 pt [+2.5, +7.3]**,
-MP-DocVQA **+4.9 pt [+2.7, +7.3]**, SlideVQA **+0.6 pt [−1.2, +2.4]**. The slides gain nothing: their pages are
-already short and picture-like, and the words add little the image slots do not carry. Per source, the words over
-the cheaper knob: InfographicVQA **+2.7 pt [+0.2, +5.2]**, MP-DocVQA **−1.8 pt [−4.4, +0.8]**, SlideVQA +0.1 pt —
-so what is left of the words after the slot budget is paid for is an infographic effect, and it is not separated
-from noise at this size.
+**The three comparisons that explain the verdict** (each paired per question, same seed, same questions):
 
-Identity check (a bar, not a report): the image-only re-read reproduces the recorded reference file on
-**1,500 of 1,500 answers = 100.0 %** at both seeds (bar 99 %), so the 2026-12-11 evaluation-code change is a no-op
-on this path and the rebuilt question blocks carry the same pages as the recorded set. Every pairing above is
-therefore between two files read with the same code, and the recorded-file comparison gives the same numbers.
+| what is compared | seed 42 (pt) | seed 43 (pt) | reads as |
+|---|---|---|---|
+| **training vs not training on the words**: arm T image+text − arm P image+text | **−0.60 [−2.6, +1.5]**, p .596 | **+1.27 [−0.8, +3.3]**, p .244 | the finetune bought **nothing** over reading the same words untrained |
+| **the words vs the same slot budget spent on image**: arm T image+text − reference at 5 tokens per image slot | **−0.07 [−2.4, +2.1]**, p .952 | **+1.53 [−0.5, +3.5]**, p .171 | at a matched slot budget the words are worth **nothing measurable** |
+| **do the words still carry inside arm T?**: arm T image+text − arm T image only | **+6.40 [+4.5, +8.3]**, p .000 | **+6.33 [+4.4, +8.1]**, p .000 | yes — the trained model does read its text slots; it has simply become **worse without them** |
 
-Plain words: the words help, and they help about as much as the recorded untrained read said they would. The
-awkward number is the third row of each seed: giving the page image *finer* slots — no transcription, no extra
-pipeline, +0.002 s/page — buys +3.1 of the +3.5. The campaign trains anyway because its law funds training on
-these two bars, but the thing being tested from here is whether **training** on the words extracts more from them
-than reading them untrained does.
+Per source, arm T image+text − the reference's image slots, pooled over both seeds (deciding nothing):
+InfographicVQA **+6.3 pt [+3.6, +9.3]**, MP-DocVQA **+6.1 pt [+3.4, +8.8]**, SlideVQA **−1.0 pt [−3.3, +1.3]**.
+Same shape as the untrained probe: the gain is in text-dense pages, the slides gain nothing.
 
-## 3. The guards (photographs, multi-passage text, HotpotQA)
+Identity check (a bar, not a report): the image-only re-read of the **reference** model reproduces the recorded
+reference file on **1,500 of 1,500 answers = 100.0 %** at both seeds (bar 99 %), so the 2026-12-11 evaluation-code
+change is a no-op on this path and the rebuilt question blocks carry the same pages as the recorded set.
 
-Not read yet: guards are read at gate 2, on the trained arm. Nothing is trained.
+Plain words: the trained model does use the page's words — strip them and it loses 6.4 points. But the reference
+model already used them just as well without ever being trained on them, so a 43-GPU-hour finetune moved the
+headline by 0.6 points down at one seed and 1.3 up at the other, neither separable from noise. And the whole gain
+is still available from a knob that costs 0.002 s per page instead of 0.317: give the page image finer slots.
 
-## 4. The training set and the two finetunes (built; both cells running)
+## 3. The guards — does anything else get worse? (arm T − the reference finetune, same seed)
 
-| step | what | size | state 2026-12-26 03:30 | cost (GPU-h) |
+Bar: no guard may lose ≥ 2 pt with its 95 % interval wholly below 0. **No guard fails.**
+
+| guard | seed | n pairs | arm T ↑ (%) | reference ↑ (%) | difference (pt, 95 % CI, McNemar p, won / lost) | verdict |
+|---|---|---|---|---|---|---|
+| photographs `mm_naturalqa_1500` | 42 | 1,500 | 67.33 | 68.60 | −1.27 [−2.7, +0.3], p .113, 55 / 74 | within the bar (interval includes 0) |
+| photographs `mm_naturalqa_1500` | 43 | 1,500 | 68.40 | 67.93 | +0.47 [−1.1, +1.9], p .608, 72 / 65 | flat |
+| multi-passage text `text_mrqa_ood_1500` | 42 | 1,500 | 72.07 | 71.80 | +0.27 [−1.6, +2.1], p .832, 102 / 98 | flat |
+| multi-passage text `text_mrqa_ood_1500` | 43 | 1,500 | 72.47 | 71.87 | +0.60 [−1.3, +2.4], p .575, 106 / 97 | flat |
+| HotpotQA, 10 paragraphs per question | 42 | 1,500 | 64.27 | 60.27 | **+4.00 [+2.0, +6.0]**, p .000, 149 / 89 | gains |
+| HotpotQA, 10 paragraphs per question | 43 | 1,500 | 65.47 | 60.87 | **+4.60 [+2.6, +6.7]**, p .000, 156 / 87 | gains |
+
+Plain words: photographs and single-passage text are unchanged; multi-paragraph text question answering gains
+about 4 points at both seeds. Training on rows that hold 8 chunked documents instead of 4 whole ones is the one
+change plausibly behind that, and this campaign cannot separate it from the words — it is a lead, not a result.
+
+## 4. The training set and the two finetunes (COMPLETE)
+
+| step | what | size | state | cost (GPU-h) |
 |---|---|---|---|---|
-| transcription | every page of the 20,000 document finetune rows, first 4 pages each, same program / prompt / pixel budget / 1,024-token cap as the evaluation side | 19,380 distinct pages, 0 empty, 13.4% at the cap | **done**, job 205160, 0.189 s/page | **1.30** of the 12 budgeted |
-| row build | each page rewritten as image **then** its own transcription, every other column copied | 20,000 of 20,000 rows, 80,000 page slots, 691.9 `<MEM>` slots per row, longest decoder prompt 1,152 tokens | **done**, job 205246, CPU | 0 |
-| 20-step start-up test | the real data path, seed 42 | 1,280 rows | **passed**, job 205317: 0 NaN / OOM / traceback, config check 0 unexpected | 1.15 |
-| finetunes | arm T, seeds 42 and 43: the reference recipe with the three settings the row format forces (8 documents per row, chunked documents, a 1,152-token decoder window) | 28,000 rows = 437 steps = 1 epoch each | **running** (jobs 205425 / 205426), ≈ 85% of one epoch at 03:30, 0 NaN / OOM / traceback, end ≈ 05:25 | projected **43.2** for the pair (177 s/step = 2.00× the reference finetune) |
-| gate-2 reads | nine evaluation sets per seed: three image blocks, three image+text blocks, then the three guards | 3,000 + 4,500 questions | **queued on `afterok`** (jobs 206245 / 206247), start the minute each finetune ends | ≈ 4.7 for the pair |
+| transcription | every page of the 20,000 document finetune rows, first 4 pages each, same program / prompt / pixel budget / 1,024-token cap as the evaluation side | 19,380 distinct pages, 0 empty, 13.4 % at the cap | done, job 205160, 0.189 s/page | **1.30** of the 12 budgeted |
+| row build | each page rewritten as image **then** its own transcription, every other column copied | 20,000 of 20,000 rows, 80,000 page slots, 691.9 `<MEM>` slots per row, longest decoder prompt 1,152 tokens | done, job 205246, CPU | 0 |
+| 20-step start-up test | the real data path, seed 42 | 1,280 rows | passed, job 205317: 0 NaN / OOM / traceback, config check 0 unexpected | 1.15 |
+| finetune, seed 42 | arm T: the reference recipe with the three settings the row format forces (8 documents per row, chunked documents, a 1,152-token decoder window) | 28,000 rows = 437 steps = **1 epoch** | **done**, job 205425, COMPLETED 0:0 in 21:28:59, train_loss 0.3676, 0 NaN / OOM / traceback, config check 7 differences / **0 unexpected** | **21.48** |
+| finetune, seed 43 | the same, `hf_training.seed` 43 | 28,000 rows = 1 epoch | **done**, job 205426, COMPLETED 0:0 in 21:40:44, train_loss 0.3663, same health list | **21.68** |
+| gate-2 reads | nine evaluation sets per seed: three image blocks, three image+text blocks, then the three guards | 7,500 questions per seed | **done**, jobs 206245 / 206247, all nine `rc=0`, 0 unparseable, 0 empty, 0 over-length, 3 and 1 answers of 7,500 above 1,200 characters | **5.00** for the pair (3 preemption requeues; the launcher resumed from its per-set markers, so the final attempts were only 0.61 h each) |
+| second-line repeat reads | `eval_data/bigeval_docqa_imgtext_new`, 3,135 NEW document questions, both seeds — reports, decides nothing | 3,135 questions per seed | **running**, jobs 206674 / 206675 | ≈ 3.6 projected |
+
+Training on text slots costs **2.00× the reference finetune's time per step** (177 s against 88.7, like for like
+over steps 100→200 at the same evaluation and save cadence). Campaign spend after gate 2: **54.6 of 115 GPU-h** (gate 0 0.41 · the untrained probe 3.56 · transcription 1.30 · smokes 1.18 · the two finetunes 43.16 · the two nine-set reads 5.00).
 
 ## 5. Are the pass marks themselves sound? (bar audit, owner REQUEST 2026-12-26, 0 GPU-h)
 
 The owner's instruction, 2026-12-25: *"the bar threshold is often too high: you need to have a look at the
-literature whenever possible to fix it."* Every pass mark of this law **not yet judged**, against published gains
-for that kind of change, what this project has measured at two seeds, and the noise at the number's own n. Gate 0
-and gate 1 are judged and are not re-opened. **No bar was changed by this audit** — one owner question is open
-(`campaign_textslots/BLOCKED.md`).
+literature whenever possible to fix it."* Every pass mark of this law **not yet judged at the time of the audit**,
+against published gains for that kind of change, what this project has measured at two seeds, and the noise at the
+number's own n. **No bar was changed**, and gate 2 above was judged at **+5 pt at both seeds as written**: the
+owner's answer (`campaign_textslots/BLOCKED.md`, section 1) had not arrived when the data landed, and this law
+forbids re-reading a bar after its data.
 
 | pass mark, as written | n per seed | 95% half-width of a paired difference (pt) | published gain for this kind of change (paper, where) | measured in pisco at two seeds (pt, documents) | verdict of the audit |
 |---|---|---|---|---|---|
-| **gate 2 — PASS = +5 pt with the interval above 0 at BOTH seeds** | 1,500 | **±1.9 to ±2.0**; per-seed standard error 1.0, pooled 0.77; a re-read of the same model changes 0 of 1,500 verdicts | **DocVLM** (CVPR 2025, arXiv 2412.08746), the page's OCR text compressed into 64 learned queries on a frozen VLM: DocVQA **+6.8 pt** (Qwen2-VL 84.4 → 91.2) and **+30.6 pt** (InternVL2 56.0 → 86.6) at 448 px (abstract / Table 1); text-only supplement, raw OCR words 76.4 vs 85.5 for 64 compressed encodings (Table 7). Single runs, no seed replicate, no paired interval, ANLS not a judge. Whole-recipe compression knobs elsewhere: 3–4 pt (COCOM 2407.09252, xRAG 2405.13792, DEX-Comp 2609.05152) | the **untrained** version of this exact change on this exact chain: **+3.3 / +3.7** (gate 1). Trained changes here: rebuild **+3.3 / +2.1**, qv **+2.6 / +0.7**, textarm's text rows **+1.7 / +2.2**, firstshot **−0.9 / 0.0**. Only OSCAR-style question-dependent compression ever cleared +5 at both seeds (**+12.0 / +5.6**), a ruled-out direction | **ABOVE A SOUND GAIN, as a decision rule.** "+5 at each seed" passes a change truly worth +5 about **25%** of the time, +6 **70%**, +7 **95%**. Recommendation to the owner: the same ambition pooled — **≥ +4 pt pooled with both seeds positive** (true +5 passes 90%) |
-| **gate 3 — arm T − arm N ≥ +3 pt at both seeds → the WORDS; inside ±2 pt → the SLOTS** | 1,500 | ±1.9 to ±2.0 per seed, 1.5 pooled | no published wrong-text control of this kind found | our own nearest measurement: the words against an equal slot budget spent on finer image slots = **+0.47 / +0.20** (gate 1(ii)); the slot budget alone (rate 4) buys **+3.7 / +3.6** | **ABOVE A SOUND GAIN, same form** (+3 at both seeds = a 25% test), and its ±2 pt "it is the slots" band sits *inside* the per-seed half-width, so landing there means "cannot tell". Recommendation: ≥ +2 pt pooled with both seeds positive |
-
-Sound, nothing asked: the three **cost guards** at gate 2 (a loss counts only with its interval wholly below 0 —
-without that clause a −2 pt photograph bar could never be met against a 1.5 / 3.3 pt seed floor); the **second line**
-at gate 2 (pooled ≥ +2 pt, both seeds positive) which is the owner's own 2026-12-24 rule and decides nothing here;
-the **health bars**, which are pass conditions, not scores.
+| **gate 2 — PASS = +5 pt with the interval above 0 at BOTH seeds** | 1,500 | **±1.9 to ±2.0**; per-seed standard error 1.0, pooled 0.77; a re-read of the same model changes 0 of 1,500 verdicts | **DocVLM** (CVPR 2025, arXiv 2412.08746), the page's OCR text compressed into 64 learned queries on a frozen VLM: DocVQA **+6.8 pt** (Qwen2-VL 84.4 → 91.2) and **+30.6 pt** (InternVL2 56.0 → 86.6) at 448 px (abstract / Table 1). Single runs, no seed replicate, no paired interval, ANLS not a judge. Whole-recipe compression knobs elsewhere: 3–4 pt (COCOM 2407.09252, xRAG 2405.13792, DEX-Comp 2609.05152) | the **untrained** version of this exact change on this exact chain: **+3.3 / +3.7** (gate 1); **the trained version, measured here: +2.7 / +4.9**. Other trained changes here: rebuild **+3.3 / +2.1**, qv **+2.6 / +0.7**, textarm's text rows **+1.7 / +2.2**, firstshot **−0.9 / 0.0**. Only OSCAR-style question-dependent compression ever cleared +5 at both seeds (**+12.0 / +5.6**), a ruled-out direction | **ABOVE A SOUND GAIN, as a decision rule.** "+5 at each seed" passes a change truly worth +5 about **25%** of the time, +6 **70%**, +7 **95%**. Recommendation to the owner: the same ambition pooled — **≥ +4 pt pooled with both seeds positive** (true +5 passes 90%). **Under that pooled form this arm’s +3.80 pt would still not pass**; under the owner's 2026-12-24 future-campaign rule (**pooled ≥ +2, both seeds positive**) it would |
+| **gate 3 — arm T − arm N ≥ +3 pt at both seeds → the WORDS; inside ±2 pt → the SLOTS** | 1,500 | ±1.9 to ±2.0 per seed, 1.5 pooled | no published wrong-text control of this kind found | the words against an equal slot budget spent on finer image slots: **+0.47 / +0.20** untrained (gate 1(ii)) and **−0.07 / +1.53** trained (section 2) | **ABOVE A SOUND GAIN, same form** (+3 at both seeds = a 25% test), and its ±2 pt "it is the slots" band sits *inside* the per-seed half-width. **Now largely moot**: the slot-matched image control already answers gate 3's question for 0 extra GPU-hours |
 
 One structural point, not specific to this campaign: a mark of the form *"the point estimate clears +X at both
 seeds"* passes a change truly worth exactly +X about **one time in four**, at any test size — each seed's estimate
@@ -112,16 +133,16 @@ falls below its own true value half the time. A bigger test does not fix it; poo
 
 ## What decides next
 
-**Gate 1 PASSED at both seeds** and funded the two finetunes: (i) image+text − image ≥ +3 pt with the interval
-above 0 at both seeds — **met, +3.3 and +3.7**; and (ii) image+text − image at 5 tokens per slot ≥ 0 pt at both
-seeds with the pooled interval not wholly below 0 — **met, +0.5 and +0.2, pooled +0.3 [−1.0, +1.7]**.
+**Gate 2 is read at both seeds and does not pass.** Arm T − the reference finetune on 1,500 document questions:
+**+2.67 pt [+0.4, +4.8] at seed 42 and +4.93 pt [+2.7, +7.1] at seed 43**, against a pass mark of ≥ +5 pt at both
+seeds. It also falls 0.3 pt short of the law's PROMISING floor (+3 at both seeds). No guard fails. The second line
+the owner asked for (reports, decides nothing): pooled over both seeds **+3.80 pt [+2.2, +5.3] with both seeds
+positive**, which **passes** his 2026-12-24 future-campaign rule of pooled ≥ +2 pt; the same figure on the 3,135
+new questions, and pooled over all 4,635, is being read now (jobs 206674 / 206675).
 
-**Gate 2** is the decision, read at the next wake once jobs 206245 / 206247 finish: arm T read with text slots
-against the reference finetune at the same seed, 1,500 document questions, both seeds. **As the law stands**,
-PASS = **≥ +5 pt with the interval above 0 at both seeds** and no guard (photographs, multi-passage text, HotpotQA)
-losing ≥ 2 pt with its interval wholly below 0; +3 to +5 pt at both seeds is PROMISING and goes to the owner as one
-question. Section 5 asks the owner whether that mark should instead be the pooled form of the same ambition; until
-he answers, the mark above is what decides, and the pooled figure is reported beside it. Reported, deciding nothing
-in this law: the same difference on the owner's larger document test (3,135 new questions) and pooled over both
-sets, each against the bar his new rule sets for future campaigns (pooled two-seed difference ≥ +2 pt, both seeds
-positive).
+**The question the campaign was asked is answered, and the answer is no**: a model trained on pages that carry
+their own words does **not** gain 5 points at both seeds, the training adds nothing over reading those words
+untrained, and at a matched slot budget the words are worth nothing a cheaper image-slot setting does not give.
+One open owner decision remains — whether to spend the 42 GPU-hours of arm N (the wrong-words twin) to separate
+"the words" from "the extra slots" — and this campaign's recommendation is **no**: the slot-matched image control
+already measured that separation at **−0.1 / +1.5 pt** for 0 extra GPU-hours. See `campaign_textslots/BLOCKED.md`.

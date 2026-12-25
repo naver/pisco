@@ -58,3 +58,51 @@ follow it; it passes a true +3 90% of the time and a true 0 about 1 time in 200.
 
 **If you say nothing:** gate 2 is judged at the next wake under **+5 at both seeds as written**, with the pooled
 figure, the per-seed figures and the larger-test figures reported beside it. No GPU-hour depends on this answer.
+
+**Update, 2026-12-26 08:30 (the data landed before any answer came):** jobs 206245 / 206247 were read at 08:22.
+Gate 2 was therefore judged at **+5 at both seeds as written**, and it **does not pass**: arm T − the reference
+finetune on the 1,500 document questions is **+2.67 pt [+0.4, +4.8] at seed 42** and **+4.93 pt [+2.7, +7.1] at
+seed 43**. Pooled: **+3.80 pt [+2.2, +5.3], both seeds positive** — it would not have passed the pooled ≥ +4
+recommended above either; it would pass your 2026-12-24 rule of pooled ≥ +2. Your answer here changes nothing that
+has been decided; it is kept open because the question of the *form* of a pass mark outlives this campaign, and
+because gate 3's mark is still unjudged if you ever fund arm N (question 2 below).
+
+## 2. Arm N (42 GPU-hours) is the campaign's last unspent arm — and a control that cost nothing has already answered it
+
+**In plain words:** the campaign asked whether a page's own words, transcribed once and fed to the model as extra
+compressed slots, make a compressed document-QA model answer better. The two trained models are finished and read.
+The answer is **no at the bar you set**: +2.7 points at one training seed and +4.9 at the other, against the +5 at
+both seeds you asked for. Arm N was the planned follow-up — retrain the same models with *another page's* words, so
+the same number of slots carry the wrong text — to tell whether any gain came from the **words** or just from
+**having more slots**. It costs **42 GPU-hours**. A control that cost nothing has already answered it: giving the
+page image finer slots (5 tokens per slot instead of 8, same slot budget, no transcription at all) scores the same
+as the words — **−0.1 pt at seed 42 and +1.5 pt at seed 43**. If you say yes, you spend 42 GPU-hours to put an
+interval around a number we can already see is near zero. If you say no, the campaign closes with that finding.
+
+### What the campaign measured (all paired per question, judge accuracy, 1,500 document questions per seed)
+
+| what | seed 42 (pt) | seed 43 (pt) | reads as |
+|---|---|---|---|
+| **gate 2** — trained-on-words model − reference finetune | **+2.67 [+0.4, +4.8]** | **+4.93 [+2.7, +7.1]** | below the +5-at-both-seeds pass mark; pooled +3.80 [+2.2, +5.3] |
+| training on the words − just reading them untrained | −0.60 [−2.6, +1.5] | +1.27 [−0.8, +3.3] | **the 43 GPU-hours of training bought nothing** |
+| the words − the same slot budget spent on finer image slots | −0.07 [−2.4, +2.1] | +1.53 [−0.5, +3.5] | **this is gate 3's question, already answered: it is the slots, not the words** |
+| the trained model on pages with **no** transcription − reference | −3.73 [−5.8, −1.7] | −1.40 [−3.5, +0.7] | training on both kinds of slots **costs** the image-only path |
+| guards: photographs / multi-passage text / HotpotQA | −1.3 / +0.3 / **+4.0** | +0.5 / +0.6 / **+4.6** | nothing breaks; HotpotQA gains (a lead, confounded with the row format) |
+
+Indexing cost of the recipe: **+0.317 s per page** (0.189 s to transcribe + 0.128 s of extra compression), against
+**+0.002 s per page** for the finer-image-slot knob that scores the same.
+
+### Options
+
+| option | GPU-h | what you learn | what it changes |
+|---|---|---|---|
+| **A — do not fund arm N; close the campaign** (recommended) | **0** | nothing new: the slot-matched image control already separates "words" from "slots" at −0.1 / +1.5 pt | the campaign closes with "the page's own words are not worth their indexing cost at this compression rate"; arm N stays available if you disagree |
+| B — fund arm N as written | 42 | a 95 % interval around the words-vs-wrong-words difference, at two seeds | a tighter version of a number already measured near zero; the campaign runs ~2 more days |
+| C — spend the 42 GPU-h on the HotpotQA lead instead | ~42 | whether the +4.0 / +4.6 pt gain on multi-paragraph text questions comes from the **words** or from the row format (8 chunked documents per row instead of 4 whole ones) | a new one-knob arm (row format only, no transcription), which is a different question from the one this campaign was armed for — it needs its own law |
+
+**Recommendation: option A, 0 GPU-hours.** Arm N's whole purpose is to separate the words from the slots, and the
+rate-5 control already does that for free and in the direction that makes arm N uninformative. It is undoable:
+nothing is deleted, and arm N can be armed later from the same files.
+
+**If you say nothing:** the two repeat reads (3,135 new document questions, both seeds, jobs 206674 / 206675) land
+and are reported, and the campaign then waits — arm N is behind your checkpoint and the wake may not start it.
