@@ -229,7 +229,7 @@ of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm
 | **ft_D** (the default finetune, trained earlier) | 20,000 document pages + 8,000 photographs | 28,000 | 437 | 256 | — (done) | baseline of gate C |
 | **R** — the rows at the old text cut (part c) | same 32,000 as T-full | 32,000 | 499 | **256** | 26 | **seed 42 done** (31,936 rows = 1 epoch, 18.3 GPU-h over two jobs, read in table 2a); **seed 43 running** (job 205959, 212 of 499 steps = 13,568 of 31,936 rows, ends ≈ 12:20 on 2026-12-26; its read 205969 is chained behind it) |
 | **W** — more text rows (part a) | 20,000 document pages + 8,000 photographs + **12,000** text | **40,000** | 624 | 1,024 | 34 | **seed 42 done** (39,936 rows = 1 epoch, 13.8 GPU-h, read in table 2b); **seed 43 running** (job 205957, 344 of 624 steps = 22,016 of 40,000 rows, ends ≈ 07:25 on 2026-12-26; its six-set read is chained as 205958) |
-| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **AUTHORISED by the owner, 2026-12-26** — every check passes, its precondition passes (table 2d), and its 4,000 teacher training answers are written (job 206036, 0.61 GPU-h). Its 20-step start-up test is queued (job 206202), held until a training slot frees at ~07:25; the two real finetunes follow it |
+| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | 563 | 1,024 | 34 | **AUTHORISED by the owner, 2026-12-26** — every check passes, its precondition passes (table 2d), and its 4,000 teacher training answers are written (job 206036, 0.61 GPU-h). Its 20-step start-up test is queued (job 206202), held until a training slot frees at ~07:40, and **seed 42's full finetune is already chained behind it** (job 206259, `--dependency afterok:206202`, 563 steps, `--time` 29 h): a failed start-up test blocks it. Seed 43 waits for seed 42's read, as the law's seed order requires |
 | **S** — same-size twin of whichever arm passes | the winner's new rows, document-page rows removed to keep 32,000 | 32,000 | 499 | 1,024 | 28 | **DROPPED by the owner, 2026-12-26** — its question (is a gain the new rows' content, or merely more rows?) is parked, not answered |
 
 **Spend: about 41.9 GPU-hours of the 120 budgeted, with another 34 running.** Done: baseline reads 2.4, gate 0
@@ -237,8 +237,8 @@ of the 1.5 the recommendation asked for. Numbers re-derivable from `expQ/textarm
 read 42.4), teacher labelling for arm W 1.5, arm R seed 42 18.3 (15.0 + a 3.3 h resume), arm W seed 42 13.8, the
 two seed-42 reads 3.0, arm B's precondition read 1.1, arm B's teacher labelling 0.6 (job 206036: it asked 2 h and
 used 37 min). Running: arm R seed 43 ≈ 17.6 (212 of 499 steps at 01:46), arm W seed 43 ≈ 13.0 (344 of 624), arm W's
-seed-43 read ≈ 2, arm R's seed-43 read ≈ 1, arm B's 20-step start-up test ≈ 0.5. **Still to come, now that the owner
-has authorised arm B and dropped arm S: arm B's two finetunes ≈ 27 and their two reads ≈ 3, so the campaign
+seed-43 read ≈ 2, arm R's seed-43 read ≈ 1, arm B's 20-step start-up test ≈ 0.5, arm B seed 42's finetune ≈ 13.5 (queued
+behind that test, 563 steps). **Still to come: arm B seed 43 ≈ 13.5 and the two arm-B reads ≈ 3, so the campaign
 projects to about 106 GPU-hours of the 120** (about 138 had arm S run too, which is why it was dropped).
 
 ---
