@@ -1,0 +1,157 @@
+== campaign textonly wake 2026-12-25_2134  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798202041 live=205956:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=38.8 idle_h=0.0 min_util=89 alert=0 unpushed=0 cron=16 daemon=1 disk_gb=938 sig=05d211d7 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=5 uplaw=0 push_rc=0 next=wake-when_job:205955,205740_max_8h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== wait condition met: job:205955,205740 (ended)   (NEXT was: wake-when job:205955,205740 max 8h)
+== session 5f068d71-6a65-4337-9d36-d6218fbe4b03  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ # Wake brief — campaign textonly — 2026-12-25_2134   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+139 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && cat CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: wc -l CAMPAIGN.md && sed -n '1,45p' CAMPAIGN.md | cut -c1-600
+  ↳ 196 CAMPAIGN.md (+45 lines)
+→ Bash: sed -n '46,110p' CAMPAIGN.md | cut -c1-700
+  ↳ (a) **CPU, 0 GPU-h, the stopper.** On files already on disk, `scripts/paired_judge.py` must re-derive T-full − ft_D on HotpotQA = **+9.7 pt (s42)** and **+9.1 pt (s43)** within ±0.1 pt (`docs/firstsho (+64 lines)
+→ Bash: sed -n '110,196p' CAMPAIGN.md | cut -c1-700
+  ↳ - **`textslots` — drafted, not armed** (`campaign_textslots/CAMPAIGN.md`; page transcription as extra slots). Same tree and machines, `CAMP_PARTITIONS='gpu'`, `CAMP_GPU_TYPE='a100'`, `CAMP_MAX_TRAIN=2 (+86 lines)
+→ Bash: wc -l STATE.md && cat STATE.md | cut -c1-600
+  ↳ 149 STATE.md (+149 lines)
+→ Bash: head -60 known_issues.md | cut -c1-400; echo "=== tail"; tail -30 known_issues.md | cut -c1-400
+  ↳ <persisted-output> (+20 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/textonly/ft_S1_s42/eval/ 2>/dev/null; echo "=== S2 dir"; ls expQ/textonly/ 2>/dev/null; echo "=== logs"; ls -la expQ/textonly/*.out 2>/dev/null | tail -20
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+63 lines)
+→ Bash: sacct -j 205955,205740 -o JobID,JobName,State,ExitCode,Elapsed,NodeList,MaxRSS -X 2>/dev/null
+  ↳ JobID           JobName      State ExitCode    Elapsed        NodeList     MaxRSS  (+3 lines)
+→ Bash: L=$(ls expQ/textonly/ft_S1_s42/eval/../../eval_seq_205955.out 2>/dev/null || ls expQ/textonly/eval_seq_205955.out 2>/dev/null || find expQ -name 'eval_seq_205955*' -maxdepth 3 2>/dev/null | head); echo "LOG=$L"; ls expQ/205955 2>/dev/null |…
+  ↳ LOG=expQ/longdoc/eval_seq_205955.out
+→ Bash: f=expQ/longdoc/eval_seq_205955.out; wc -l $f; grep -n -i "judge accuracy\|judge_unparseable\|exceeds\|Traceback\|error" $f | head -40
+  ↳ 5197 expQ/longdoc/eval_seq_205955.out
+→ Bash: f=expQ/longdoc/eval_seq_205955.out; sed -n '1,30p' $f | cut -c1-300; echo "=== grep judge"; grep -n "judge" $f | head -20
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+55 lines)
+→ Bash: f=expQ/longdoc/eval_seq_205955.out; grep -n "=== eval_seq set\|^  judge \|^  judge/" $f | sed -n '1,80p'
+  ↳ 4:=== eval_seq set 1: eval_data/text_mrqa_ood_1500  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+22 lines)
+→ Bash: f=expQ/longdoc/eval_seq_205955.out; echo "exceeds: $(grep -c -i exceed $f)"; echo "traceback: $(grep -c -i traceback $f)"; echo "oom: $(grep -c -i 'out of memory' $f)"; grep -n "rc=" $f | head
+  ↳ exceeds: 0 (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_S1_s42/eval && for j in *.json; do python3 -I -c " ⏎ import json,sys ⏎ d=json.load(open('$j')) ⏎ rows=d['results'] if isinstance(d,dict) and 'results' in d else d ⏎ if isinstance(rows,d…
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json dict 2 (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json,glob ⏎ for j in sorted(glob.glob('*.json')): ⏎     d=json.load(open(j)) ⏎     print(j) ⏎     print('  top keys:', list(d.keys())) ⏎     for k,v in d.items(): ⏎         if isinstance(v,list): ⏎             print…
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+11 lines)
+→ Bash: python3 -I -c " ⏎ import json,glob ⏎ for j in sorted(glob.glob('*.json')): ⏎     d=json.load(open(j)); r=d['records']; s=d['summary'] ⏎     judged=sum(1 for x in r if x.get('judge') is not None) ⏎     unp=sum(1 for x in r if x.get('judge') …
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && f=expQ/textonly/ft_to_205740.out; sed -n '1,25p' $f | cut -c1-260
+  ↳ FACTORS kind=ft_text arm=S2 seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+24 lines)
+→ Bash: f=expQ/textonly/ft_to_205740.out; echo "nan: $(grep -ci nan $f)"; echo "oom: $(grep -ci 'out of memory' $f)"; echo "traceback: $(grep -ci traceback $f)"; grep -o "'loss': [0-9.]*" $f | head -20 | tr '\n' ' '; echo; echo "=== last lines"; ta…
+  ↳ nan: 0 (+32 lines)
+→ Bash: ls expQ/textonly/ft_S2_s42/ && head -30 expQ/textonly/gate1/armF_s42_pairings.txt | cut -c1-200
+  ↳ checkpoint-781 (+34 lines)
+→ Bash: grep -n "paired_judge" expQ/textonly/gate1/*.sh 2>/dev/null | head; grep -rn "python3 .*paired_judge" campaign_textonly/STATE.md 2>/dev/null | head -3; python3 -I scripts/paired_judge.py --help 2>&1 | head -25
+  ↳ (eval):1: no matches found: expQ/textonly/gate1/*.sh (+16 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s42/eval/ | grep -i "text_" ; echo "=== ft_D_s42"; ls expQ/firstshot/ft_D_s42/eval/ | grep -i "text_"
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+8 lines)
+→ Bash: S1=expQ/textonly/ft_S1_s42/eval; F=expQ/textonly/ft_F_s42/eval; OUT=expQ/textonly/gate1/gate1_s42_S1_pairings.txt ⏎ mkdir -p expQ/textonly/gate1 ⏎ { ⏎ echo "# GATE 1 at seed 42 — arm S1 (text pretraining + the finetune) read by job 205955, …
+  ↳ # GATE 1 at seed 42 — arm S1 (text pretraining + the finetune) read by job 205955, wake 6 2026-12-25 (+36 lines)
+→ Bash: S1=expQ/textonly/ft_S1_s42/eval; D=expQ/firstshot/ft_D_s42/eval; T=expQ/firstshot/ft_Tfull_s42/eval; J=expQ/ft_100K_4b_5M_144096/eval; OUT=expQ/textonly/gate1/gate1_s42_S1_pairings.txt ⏎ { ⏎ echo ⏎ echo "## reported, decides nothing — S1 - …
+  ↳ ## reported, decides nothing — S1 - ft_D_s42 (today's page finetune) on MRQA 256-token chunks (+34 lines)
+→ Bash: expmon ledger 8 2>/dev/null | grep -A3 "205955\|205956" | cut -c1-400
+  ↳ (Bash completed with no output)
+→ Bash: grep -n "205955\|205956\|205740" EXPERIMENTS.md | tail -20 | cut -c1-500
+  ↳ 2809:- 2026-12-25 12:41 [job 205740] ROUND 1 cell — arm S2 seed 42, page pretraining + the same finetune. ft_to.sbatch S2 42: start expQ/firstshot/D/model with ++model_config_overrides.torch_dtype=bfl (+5 lines)
+→ Bash: expmon runs --exp textonly 2>/dev/null | tail -15 | cut -c1-300; echo "=== cmd record"; grep -rl "205955" .expmon/ 2>/dev/null | head -5
+  ↳ === cmd record
+→ Bash: expmon runs 2>/dev/null | head -20 | cut -c1-250
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+19 lines)
+→ Bash: sacct -j 205955 -o JobID,SubmitLine%300 -X 2>/dev/null | cut -c1-400
+  ↳ JobID                                                                                                                                                                                                    (+2 lines)
+→ Bash: sacct -j 205956,205740,205120 -o JobID,SubmitLine%200 -X 2>/dev/null | cut -c1-260
+  ↳ JobID                                                                                                                                                                                                    (+4 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -20
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon verdict 205955 best "ROUND 1 READ of arm S1 seed 42 (text pretraining + the paper finetune), three parts in one cell: COMPLETED 0:0 03:26:16 homer-019 = 3.44 GPU-h. Judge accuracy (Qwen3-8B rubric, cap 512, n 1500 each): MRQA in 256-…
+  ↳ verdict recorded: 205955 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 205740 best "ROUND 1 cell — arm S2 seed 42 (page pretraining expQ/firstshot/D/model + the same finetune), TRAINING ONLY, no score yet: COMPLETED 0:0 08:45:32 homer-007 = 8.76 GPU-h (projection 8.7). 781/781 steps = 99,936 row…
+  ↳ verdict recorded: 205740 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 205955 mrqa_chunked=0.7133 mrqa_onechunk=0.7180 hotpotqa_k10=0.7080 2>&1 | tail -2; expmon note -j 205740 "launching arm S2 seed 42's three-part read now; the free training slot goes to arm S1 seed 43" 2>&1 | tail -2
+  ↳ probe recorded: 205955 (mrqa_chunked=0.7133 mrqa_onechunk=0.7180 hotpotqa_k10=0.7080)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+1 lines)
+Now the two launches — dry-run first.
+→ Bash: expmon launch --exp textonly --stage R1 --dry-run -p gpu-be -x 'homer-[005-009]' --requeue --time 5:00:00 --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 eval_data/text_mrqa_ood_15…
+  ↳ would submit: sbatch -p gpu-be -x homer-[005-009] --requeue --time 5:00:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 eval_data/text_mrqa_ood_1500 CML=256 CHUNK=1 eva (+4 lines)
+→ Bash: expmon launch --exp textonly --stage R1 -p gpu-be -x 'homer-[005-009]' --requeue --time 5:00:00 --env MNT=512 --env PX=1003520 --note "ROUND 1 READ — arm S2 seed 42 (expQ/textonly/ft_S2_s42/model, page pretraining + the same finetune), the …
+  ↳ (--dependency afterok) waits with it. Refused when no wake of that campaign is running: nothing would release the job. (+5 lines)
+→ Bash: expmon launch --help 2>&1 | head -40
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: expmon launch --exp textonly --stage R1 -p gpu-be -x 'homer-[005-009]' --requeue --time 5:00:00 --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 eval_data/text_mrqa_ood_1500 CML=256…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=5:00:00 (+5 lines)
+→ Bash: expmon note -j 206055 "ROUND 1 READ — arm S2 seed 42 (expQ/textonly/ft_S2_s42/model, page pretraining + the same finetune), the three-part line; carries gate 1's SECOND deciding difference S2 - S1 at seed 42. Identical to reads 205741 (arm …
+  ↳ expmon note: 96 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp textonly --stage R1 --dry-run -p gpu --time 11:00:00 scripts/textonly/ft_to.sbatch S1 43 2>&1 | tail -6
+  ↳ would submit: sbatch -p gpu --time 11:00:00 scripts/textonly/ft_to.sbatch S1 43 (+3 lines)
+→ Bash: expmon launch --exp textonly --stage R1 -p gpu --time 11:00:00 scripts/textonly/ft_to.sbatch S1 43 2>&1 | tail -6
+  ↳ job id:  206056 (+5 lines)
+→ Bash: expmon note -j 206056 --did "ROUND 1 cell: arm S1 seed 43, the replicate of the text-pretraining rung" --saw "ft_to.sbatch S1 43 = the exact line of 205120 plus the launcher's own +hf_training.seed=43 branch; same start expQ/archq3/pt_text_…
+  ↳ expmon note: 104 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && grep -n "Prediction, written before any cell" -A3 CAMPAIGN.md | cut -c1-900
+  ↳ 164:**Prediction, written before any cell, kept and marked if wrong:** at 100,000 rows arm F (no pretraining, random connector) lands 3 to 8 pt under S1 on MRQA; S2 − S1 is inside ±2 pt on both sets a (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ 164	**Prediction, written before any cell, kept and marked if wrong:** at 100,000 rows arm F (no pretraining, random connector) lands 3 to 8 pt under S1 on MRQA; S2 − S1 is inside ±2 pt on both sets a
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md has been updated successfully.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && wc -l docs/textonly_reference.md && cat docs/textonly_reference.md | cut -c1-250
+  ↳ 145 docs/textonly_reference.md (+145 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon display --exp textonly 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textonly.html   (12 rows: 0 results + 12 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the 
+→ Bash: expmon gripe --open --search launch note 2>&1 | head -20
+  ↳ == 21 open report(s) matching 'launch note', every machine, newest first == (+19 lines)
+→ Bash: expmon gripe --same 170bc90d "textonly wake 6, 2026-12-25: no longer crashes with 'unbound variable' — launch --note now prints the full usage block instead, but with NO line naming the offending flag, so from a tail of the output (what a w…
+  ↳ logged as a +1 of 170bc90d (entry 2f3104d6) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: OUT=expQ/textonly/gate1/chunk_regime_paired.txt ⏎ { ⏎ echo "# Paired per-question test of the READ REGIME (256-token chunks vs one chunk of up to 4,096) on MRQA, same model, same job, wake 6 2026-12-25" ⏎ echo "# answers the verifier's ask …
+  ↳ # Paired per-question test of the READ REGIME (256-token chunks vs one chunk of up to 4,096) on MRQA, same model, same job, wake 6 2026-12-25 (+16 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note --did "wake 6: gate 1's FIRST deciding difference at seed 42 — text pretraining earns its place by a landslide" --saw "S1 - F, n 1,500 paired each: chunked MRQA +33.5 pt [+30.7,+36.4] p.000 (577 won/74 lost), HotpotQA +41.5 pt […
+  ↳ expmon note: 115 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon handoff tell "PROVISIONAL, seed 42 only: on plain text, text pretraining before the question finetune is worth +33.5 pt on MRQA (256-token chunks) and +41.5 pt on HotpotQA against the IDENTICAL finetune with no pretraining (n 1,500 p…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 651): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "PROVISIONAL, seed 42 only: on plain text, text pretraining before the question finetune is worth +33.5 pt MRQA and +41.5 pt HotpotQA against the IDENTICAL finetune with no pretraining (n 1,500 paired, p .000). That rung…
+  ↳ news nea2b17 posted by pisco:textonly: PROVISIONAL, seed 42 only: on plain text, text pretraining before the question finetune is worth +33.5 pt MRQA and +41.5 pt HotpotQA against the IDENTICAL finetu (+1 lines)
+→ Bash: expmon handoff tell "Settled with a control (seed 42): reading a text passage as 256-token chunks instead of one 4,096-token chunk changes nothing for a model trained at 256 (+0.1 pt no-pretrain, -0.5 pt text-pretrained, both ns), while the…
+  ↳ news nd48f74 posted by pisco:textonly: Settled with a control (seed 42): reading a text passage as 256-token chunks instead of one 4,096-token chunk changes nothing for a model trained at 256 (+0.1 pt (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && grep -n "note\|usage" known_issues.md | cut -c1-180 | head -20
+  ↳ 28:| LLM wake rc=1 in seconds (or mid-wake), tick log ends `You've hit your 5-hour limit · resets <time>` (wakes 2026-11-11 00:30 / 01:00 / 01:30) or `usage-limit: weekly limit · r (+5 lines)
+→ Bash: sed -n '93,96p' known_issues.md | cut -c1-400; echo "=== tail 3"; tail -3 known_issues.md | cut -c1-300
+  ↳ | `expmon launch … -o <path> -e <path> <script> …` prints the whole usage text and submits NOTHING, with no line naming `-o` (wake 10, 2026-12-17, the arm-T eval) | `-o` / `-e` are not in expmon's for (+7 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | `expmon launch … --note "<intent>" <script> …` prints the usage block and submits NOTHING, with no line naming `--note` in the tail a wake reads (wake 6, 2026-12-25) | `--note` is not an expmon launch flag…
+  ↳ | `expmon launch … --note "<intent>" <script> …` prints the usage block and submits NOTHING, with no line naming `--note
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign report --section leaves 2>&1 | head -40 | cut -c1-250
+  ↳ **Settled** (+12 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && printf 'wake-when job:205956,206055 max 8h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:205956,206055 max 8h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon status 2>&1 | grep -E "205956|206055|206056" ; echo "---"; ls -la expQ/textonly/ft_to_206056.out expQ/longdoc/eval_seq_206055.out 2>&1 | cut -c40-200
+  ↳ 205956         ft_to.sbatch  RUNNING     5:01:36       gpu homer-019 (+5 lines)
+→ Bash: head -22 expQ/textonly/ft_to_206056.out | cut -c1-220; echo "=== read log head"; head -5 expQ/longdoc/eval_seq_206055.out | cut -c1-120
+  ↳ FACTORS kind=ft_text arm=S1 seed=43 max_steps=full start=S1 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+27 lines)
+Wake complete. Both waited-on jobs landed, the campaign's first deciding comparison is measured, and two new cells are running.
+
+**Text pretraining is the step that makes compression work on plain text — at seed 42.** The paper's question finetune with no pretraining answers 37.8 % of MRQA and 29.3 % of HotpotQA; the identical recipe with 5M chunks of text pretraining in front answers 71.3 % and 70.8 %. Paired on the same 1,500 questions: **+33.5 pt** [+30.7, +36.4] on MRQA and **+41.5 pt** [+38.7, +44.4] on HotpotQA, both p .000. The law's bar is +2 pt at both seeds; seed 43 is training now.
+
+Also measured this wake:
+- That text rung is the **best HotpotQA reading on record** for this project (70.8 % vs 67.5 %, +3.3 pt [+0.9, +5.8] p .011) and level with the page-trained models on MRQA. It is still **8.9 / 10.4 pt** under the uncompressed decoder — no rung is near the owner's 2-pt bar.
+- The read-regime worry is closed with a control: reading passages as 256-token chunks instead of one 4,096-token chunk changes nothing for either rung (+0.1 / −0.5 pt, both ns), while the July text model shows the recorded +8.8 pt. So the test can see that effect and finds none here.
+- Arm S2 (page pretraining) seed 42 trained healthy, 781/781 steps = 1 epoch, 8.76 GPU-h; its read is running and carries gate 1's second difference.
+- The law's written prediction ("arm F lands 3 to 8 pt under S1") is now **marked wrong in CAMPAIGN.md** with the measurement, as the law requires.
+
+Running: arm F seed 43 (ends ≈ 01:35), arm S1 seed 43 (launched), arm S2 seed 42's read (launched). Spend 34.0 of 185 GPU-h, 12 of 30 cells.
+→ StructuredOutput: {"summary": "Gate 1's first deciding difference is measured at seed 42: text pretraining before the paper's question finetune is worth +33.5 pt on MRQA (256-token chunks, the deciding read) and +41.5 pt on HotpotQA against the identical fin…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.4532 turns=67 is_error=False denials=0
+== declared: {"summary": "Gate 1's first deciding difference is measured at seed 42: text pretraining before the paper's question finetune is wort…", "next": "wake-when", "wake_when": "job:205956,206055 max 8h", "launched": ["206055 — arm S2 seed 42 three-part read (MRQA one chunk, MRQA 256-token chunks, HotpotQA at 10 paragraphs), -p gpu-be -x…", "206056 — arm S1 seed 43 finetune, ft_to.sbatch S1 43, -p gpu --time 11:00:00, 781 steps = 99,936 rows = 1 epoch"], "verdicts": [{"jobid": "205955", "verdict": "best", "note": "Arm S1 seed 42 three-part read, COMPLETED 0:0 in 3:26:16 = 3.44 GPU-h. Judge accuracy n 1,500 per part: MRQA 256-token c…"}, {"jobid": "205740", "verdict": "best", "note": "Arm S2 seed 42 finetune, training only, COMPLETED 0:0 in 8:45:32 = 8.76 GPU-h. 781/781 steps = 99,936 rows = 1 epoch, 0 …"}], "gripes": ["+1 of 170bc90d: expmon launch --note now prints the full usage block instead of crashing, but no line names the offendin…"]}
+== final:
+{"summary":"Gate 1's first deciding difference is measured at seed 42: text pretraining before the paper's question finetune is worth +33.5 pt on MRQA (256-token chunks, the deciding read) and +41.5 pt on HotpotQA against the identical finetune with no pretraining, n 1,500 paired each, p .000 (arm S1 .7133/.7080 vs arm F .3780/.2927). That rung is also the best HotpotQA text reading on record (+3.3 pt over ft_Tfull_s42, p .011) and sits 8.9/10.4 pt under the uncompressed decoder, so no rung meets the owner's 2-pt bar. Arm S2 seed 42 trained healthy (781/781 steps = 1 epoch, 8.76 GPU-h) and its read is running. The read-regime worry is closed with a control: chunked minus one-chunk is +0.1 pt (arm F) and -0.5 pt (arm S1), both ns, while the July text model gives the recorded +8.8 pt. The law's prediction that arm F would land 3-8 pt under S1 is marked wrong in CAMPAIGN.md with the measurement. Verdicts recorded for 205955 and 205740; deliverable docs/textonly_reference.md rewritten whole, display refreshed, known_issues gained one row. Spend 34.0 of 185 GPU-h, 12 of 30 cells, 2 of 2 submissions used.","next":"wake-when","wake_when":"job:205956,206055 max 8h","launched":["206055 — arm S2 seed 42 three-part read (MRQA one chunk, MRQA 256-token chunks, HotpotQA at 10 paragraphs), -p gpu-be -x homer-[005-009] --time 5:00:00, carries gate 1's second deciding difference S2 - S1","206056 — arm S1 seed 43 finetune, ft_to.sbatch S1 43, -p gpu --time 11:00:00, 781 steps = 99,936 rows = 1 epoch"],"verdicts":[{"jobid":"205955","verdict":"best","note":"Arm S1 seed 42 three-part read, COMPLETED 0:0 in 3:26:16 = 3.44 GPU-h. Judge accuracy n 1,500 per part: MRQA 256-token chunks .7133, MRQA one chunk .7180, HotpotQA at 10 paragraphs .7080. All rows judged, judge_unparseable 0, 0 'exceeds', 0 of 4,500 answers over 1,200 characters, six eval-code md5s equal to reference read 204778's."},{"jobid":"205740","verdict":"best","note":"Arm S2 seed 42 finetune, training only, COMPLETED 0:0 in 8:45:32 = 8.76 GPU-h. 781/781 steps = 99,936 rows = 1 epoch, 0 NaN / 0 OOM / 0 traceback, config check 3 differences / 0 unexpected (all on the law's allow-list), loss 0.7603 -> 0.5710, model saved. No score until read 206055 lands."}],"gripes":["+1 of 170bc90d: expmon launch --note now prints the full usage block instead of crashing, but no line names the offending flag, so from the output tail a wake sees the submission looks refused by the partition check; suggested printing 'unknown flag --note' as the first stderr line."]}
+== rc=0 secs=766
+== verify: 12/16
+== codereview: none
