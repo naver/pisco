@@ -55,11 +55,23 @@ Two further readings this job settled for free:
 pages, so it can screen a longer stage 2 before a whole training chain is paid for. It says nothing about whether
 more passes help — no model with more than one pass exists yet.
 
-## 2. Gate 0(b) — the instrument on a checkpoint: **not run yet**
+## 2. Gate 0(b) — the instrument on a checkpoint: **RUNNING** (job 206364, started 2026-12-26 03:58 on homer-010)
 
-Rebuilds the same 360 pages from two checkpoints of the existing one-pass run (`checkpoint-2250` = 90% of the pass,
-`checkpoint-2489` = the whole pass) in one job, to prove the launcher produces 360 records from a checkpoint
-directory, and to read the late-schedule slope. Projected 3.2 GPU-h, from 460 pages in 2:04:07 measured on job 200735.
+Rebuilds the same 360 gold document pages from two checkpoints of the existing one-pass run — `checkpoint-2250`
+(90% of the pass = 144,000 of the 159,353 rows seen) and `checkpoint-2489` (the whole pass) — in **one** job, on one
+node, so the two pair. What it must show (the campaign's last stop condition before any training is paid for): the
+5-page plumbing pass prints slot stride 8 and non-empty rebuilt text, and **both** passes write 360 records.
+
+Cost, from measurement rather than estimate: a 360-page pass took 5,067 s / 5,098 s / 4,816 s in jobs 198524 and
+200735 (about 85 min each), and a model load plus the 5-page plumbing pass took 3:08 in job 204717 — so 3 + 88 + 88 =
+179 min, and `--time 3:45:00` is 1.25 x that. Expected spend about **3.0 GPU-h** of the campaign's 200.
+(Wake 1's projection of 3.2 GPU-h came from a per-page rate; the per-pass measurement above replaces it.)
+
+**How its slope must be read.** The difference between the two checkpoints is reported and decides nothing. Over
+those 239 steps the learning-rate schedule has already fallen to near zero — 3.05e-6 at step 2250, 1.3e-7 at step
+2480, against a 3e-5 peak — and the training loss is flat there (mean of the last 10 logged points 0.8542 at
+checkpoint-2250, 0.8559 at checkpoint-2489, `trainer_state.json` of each). A flat slope at a near-zero rate says
+nothing about a second pass run at full rate.
 
 ## 3. Gate 1 — do more passes change what the slots hold? **not run yet**
 
@@ -81,3 +93,15 @@ Reference points already on disk, for the reader's bearings — judge accuracy (
 
 The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions. The owner's "good enough"
 bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it on documents today.
+
+### What is already paid for, at 0 GPU-h, so the deciding reads can pair
+
+- **The code the reads depend on has not moved.** The nine checksums the page-rebuild read prints are identical today
+  to those of job 198524, which wrote the one-pass model's rebuild files (`expQ/passes/g0b_md5_check.txt`, 9 of 9).
+  Of the six the answer reads depend on, the four the read launcher prints are identical to all three control reads'
+  own logs (jobs 199747, 199748, 201221), and the remaining two are identical to job 198524's log
+  (`expQ/passes/armC_md5_check.txt`). So no control model has to be re-read, and the 4 GPU-h the law reserves for
+  that stays unspent.
+- **The two control finetunes are ready to be read on the 5,000 questions**, which has never been done: the pointer
+  directories `expQ/passes/ctl_D_s42` and `ctl_D_s43` exist, so their answer files land inside this campaign's own
+  output directory instead of the previous campaign's.

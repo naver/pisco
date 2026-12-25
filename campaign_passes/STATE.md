@@ -1,6 +1,6 @@
 # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 1 · 2026-12-26 02:55 · model claude-opus-5 · window open until 2027-03-24
+Wake 2 · 2026-12-26 04:05 · model claude-opus-5 · window open until 2027-03-24
 
 ## TL;DR — where this leaves the question (readable as an email)
 
@@ -9,62 +9,85 @@ Wake 1 · 2026-12-26 02:55 · model claude-opus-5 · window open until 2027-03-2
   label-and-value check reproduces this project's recorded known positive to the decimal: numbers rebuilt with both
   neighbours in order, old stage-2 dataset 39.0% → new 44.9% = **+5.9 pt [+2.8, +9.1]**, n 330 pages, against a
   **≥ +2.8 pt** bar. Its two controls pass: reference transcription against itself 98.7% (bar ≥ 95) and the
-  shuffled floor 6.0 / 6.2 / 7.2% (bar ≤ 10).
+  shuffled floor 6.0 / 6.2 / 7.2% (bar ≤ 10). Numbers in `expQ/passes/g0a_206311.out`.
 - **The two stored reads of the old dataset are interchangeable (same job 206311).** `expQ/rebuild/recall/p_docqa.json`
   and `expQ/firstshot/recall/p2_docqa.json` agree to 0.1 pt on all six paired metrics, so the law's unresolvable path
-  is a typo, not a missing file — CAMPAIGN.md:42 corrected this wake (a clarification, no bar touched).
-- **Pairing protection holds, checked at 0 GPU-h before any cell.** All nine recall code checksums today equal those
-  of job 198524, the job that wrote the files being compared (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35,
-  judge_mm_docqa 02bc8748, paired_judge b1b5135d, model 2a1cc007, mm_collator 5a8bb256, mem_recall 9f241620,
-  probe_mem_recall 14730fed, recall.sbatch ca2c425b).
+  is a typo, not a missing file — CAMPAIGN.md:42 corrected in wake 1 (a clarification, no bar touched).
+- **Gate 0(b)'s plumbing half is CLEARED (job 206364, 4 minutes in).** The 5-page pass on `checkpoint-2250` printed
+  `pages 5 words [78, 56, 18, 18, 32] stride {8}` (`expQ/passes/recall_206364.out:43`) — slot stride 8 and non-empty
+  rebuilt text, the launcher's own `exit 4` condition not triggered. The other half of the stop condition (both
+  passes write 360 records) is what the next wake reads.
+- **Pairing protection holds, and it is now an artifact on disk, not a tick-log line** (wake 1's version was
+  downgraded to provisional by the verifier for exactly that reason). Two files, both 0 GPU-h:
+  `expQ/passes/g0b_md5_check.txt` — the nine recall checksums today against job 198524's log (`diff` empty, 9 of 9);
+  `expQ/passes/armC_md5_check.txt` — the answer-read checksums against all three control reads' logs (199747, 199748,
+  201221), 4 of 4 of those the launcher prints, plus the two it does not (`paired_judge.py` b1b5135d,
+  `mm_collator.py` 5a8bb256) against job 198524's log. **No control re-read is owed**, so the 4 GPU-h the law
+  reserves for one stays unspent. Posted to the three sibling campaigns as news `n12b6ea`.
+- **The control finetunes can be read on the 5,000 questions as soon as a submission is free (arm C).** The pointer
+  directories `expQ/passes/ctl_D_s42` and `ctl_D_s43` now exist (each a `model` symlink to
+  `expQ/firstshot/ft_D_s<seed>/model`), so their answer files land in this campaign's own output directory.
 
 **Open, and running**
-- Nothing is running. Gate 0(b) — the instrument on a checkpoint — is ready to launch and is the next cell.
+- **Gate 0(b) — job 206364, RUNNING on homer-010 since 03:58**, 360 gold pages from `checkpoint-2250` then 360 from
+  `checkpoint-2489`, one job, one node. Due about **07:00**. It is the campaign's last stop condition before any
+  training is paid for.
 - **No model with more than one stage-2 pass exists yet.** Nothing is known about the campaign's actual question.
 
-## Owned jobs (jobid | arm | state | elapsed | epoch or step/total | eta | note)
+## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
+| 206364 | gate 0(b) | RUNNING homer-010 | since 03:58 | plumbing 5/5 pages done; pass 1 of 2 (360 pages from `checkpoint-2250`) under way | `--time 3:45:00`, about 3.0 GPU-h; `--requeue`, and a pass whose json exists is skipped, so a preemption resumes |
 | 206311 | gate 0(a) | COMPLETED 0:0 | 00:00:31 | 360 pages scored, 4 rebuild sets | verdict `best`, PASS on all three bars, 0 GPU-h (`--gres=gpu:0`) |
-| 206313 | gate 0(b) | CANCELLED at 0 s by this wake | 00:00:00 | — | verdict `closed`, 0 GPU-h spent, nothing written — see "Deviations" below |
+| 206313 | gate 0(b), first try | CANCELLED at 0 s in wake 1 | 00:00:00 | — | verdict `closed`, 0 GPU-h, nothing written: it broke the 1-submission cap and `afterok` cannot gate on numbers (known_issues row 105) |
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
-None. 13 jobs of this project run under the labels `textarm`, `textonly`, `textslots` or none (205425, 205426, 205957,
-205958, 205959, 205969, 206056, 206202, 206225, 206228, 206245, 206247, 206259) plus the Reranking project's jobs and
-the expmon daemon 204808. They are not this campaign's work and were not touched.
+None. The project's other jobs run under the labels `textarm`, `textonly`, `textslots` or none (205425, 205426,
+205957-205959, 205969, 206056, 206202, 206225, 206228, 206245, 206247, 206259, 206340) plus the Reranking project's
+jobs and the expmon daemon 204808. None was touched.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
-| **G0. feasibility** | (a) **PASSED** (206311). (b) not run | launch (b): one job, 360 gold pages rebuilt from `checkpoint-2250` and `checkpoint-2489`. Its plumbing pass and 360-record counts are the remaining STOP condition |
-| **A. two passes** (fresh from stage 1, one linear schedule) | not started; blocked on gate 0(b) | after gate 0(b): the CPU config check + a 20-step smoke, then the 4,978-step run (2 passes = 318,578 rows) |
+| **G0. feasibility** | (a) **PASSED** (206311). (b) running (206364), plumbing half cleared | read both record counts (`360` each) in `expQ/passes/recall/c2250_docqa.json` and `c2489_docqa.json`; if both are 360, gate 0 is closed and arm A may start |
+| **A. two passes** (fresh from stage 1, one linear schedule) | not started; waiting on gate 0(b) | next submission after gate 0 closes: the **20-step smoke**, `expmon launch --exp passes --stage A_smoke --time 1:30:00 scripts/passes/pt_passes.sbatch 2 20` (the launcher runs its own config check and exits 3 on any difference but `num_train_epochs` + `max_steps`). The full run follows one wake later: `… --stage A --time 3-12:00:00 scripts/passes/pt_passes.sbatch 2` (4,978 steps = 318,578 rows = 2 passes). The cap of 1 submission per wake forbids chaining them in one wake |
 | **A-ft. finetunes from A**, seeds 42 / 43 | not started | gated by gate 1 |
-| **C. control reads on the 5,000 questions** | not started | runs during arm A's training (law: "while waiting"); 3 GPU-h; buys `ft_D_s42` / `ft_D_s43` on the deciding set, which has never been read |
+| **C. control reads on the 5,000 questions** | not started; pointer dirs ready | runs during arm A's training (law: "while waiting"), 3 GPU-h, one submission per seed: `expmon launch --exp passes --stage C_s42 --env MNT=512 --exclude='homer-[005-009]' --time <measured> scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/passes/ctl_D_s42/model pisco PX=1003520 /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_5000_bal_1m` |
 | **B. four passes** | behind the single owner checkpoint | not reachable before arm A answers |
 
 ## Health evidence this wake (numbers, not adjectives)
-- `expmon check`: no ✗ line for this campaign. Daemon 204808 RUNNING, last scan 23 min before the wake.
-- Capacity at launch: 30 free GPUs across `gpu`/`gpu-be`; 835 G free under the project root (floor 200 G).
-- Idle CPUs on `gpu-be` outside the excluded `homer-[005-009]`: 2 to 6 per node, so the cell asked for 2
-  (known_issues row 39). It landed on homer-010 immediately and ran 31 s inside its 45-minute limit.
-- Gate 0(a) record counts: 360 pages read; 336 carry a number, 330 one with both neighbours, 353 a capitalised name.
+- `expmon check`: no ✗ line for this campaign (one acknowledged `CANCELLED OK (self-cancelled)` for 206313).
+  Daemon 204808 RUNNING, last scan 21 min before the wake.
+- Gate 0(b) landed immediately on homer-010 and was past model load, LoRA merge and the plumbing pass at 4 minutes.
+- Capacity at launch: 5 free GPUs across `gpu`/`gpu-be`; 826 G free under the project root (floor 200 G).
+- Wall-time basis, measured not guessed: a 360-page document pass took 5,067 s / 5,098 s / 4,816 s (jobs 198524,
+  200735) and a load + 5-page plumbing pass 3:08 (job 204717) ⇒ 179 min, `--time 3:45:00` = 1.25 ×.
+- Context for gate 0(b)'s slope, which reports and decides nothing: between the two checkpoints the schedule has
+  fallen to near zero (learning rate 3.05e-6 at step 2250, 1.27e-7 at 2480, against a 3e-5 peak) and the loss is flat
+  there (mean of the last 10 logged points 0.8542 vs 0.8559; `expQ/firstshot/D/checkpoint-*/trainer_state.json`).
+  A flat slope there says nothing about a second pass run at full rate.
 
 ## Spend
-- **0.0 GPU-h of 200** (gate 0(a) ran with `--gres=gpu:0`; the cancelled cell spent nothing). 2 cells of CAMP_MAX_CELLS=26.
-- **Correction to the law's cost estimate, for the next wake:** gate 0(b) is projected at **≈ 3.2 GPU-h**, not the
-  2.5 the arms table carries. Basis: job 200735 read 460 pages (360 + 100) in 2:04:07 on one A100 including two model
-  loads and a plumbing pass ⇒ ≈ 0.25 min/page; gate 0(b) reads 720 pages plus three loads and a plumbing pass ≈ 3:10,
-  so `--time 4:00:00` (× 1.25) and ≈ 3.2 GPU-h of real spend. Whole-campaign budget unchanged at 200 GPU-h.
+- **0.0 GPU-h of 200 spent; about 3.0 GPU-h in flight** (gate 0(b)). 3 cells of CAMP_MAX_CELLS=26, 1 submission this
+  wake of CAMP_MAX_SUBMIT_PER_WAKE=1.
+- Wake 1's projection of 3.2 GPU-h for gate 0(b) is replaced by 3.0, from per-pass rather than per-page measurement.
+- The pre-authorised control re-read (≤ 4 GPU-h) is **not** triggered: every checksum matches.
+
+### The four preflight jobs under `expQ/passes/` (the verifier's second point, answered)
+`204714`, `204715`, `204716` (CPU config checks, 41 / 40 / 46 s, no GPU) and `204717` (the 5-page plumbing smoke,
+3:08 on one A100) ran on **2026-12-24 at git 1317c1b under the label `evalcheck`, stage `smoke_passes`**
+(`.expmon/runs.jsonl:1562-1565`) — the pisco chat's own preflight of the three launchers, before this campaign was
+armed. They are therefore correctly absent from this campaign's grid and from its spend line; the law names
+`evalcheck` and `bigeval` as the chats' labels. What they prove, and this campaign relies on: all three config checks
+read `1 difference / 0 unexpected` for arm A, `2 / 0` for arm B continued and `3 / 0` for a finetune from A, and the
+recall launcher's plumbing pass already cleared on `checkpoint-2250`.
 
 ## Deviations this wake, stated plainly
-- This wake made **2 submissions against CAMP_MAX_SUBMIT_PER_WAKE=1**: 206311, then 206313 chained
-  `--dependency afterok:206311`. Nothing refused it (griped as a defect). The wake killed 206313 at 0 s, before any
-  resource was used, for two reasons: it broke the cap, and the chain was unsound anyway — `afterok` tests only the
-  exit status, and `binding.py` exits 0 whether or not gate 0(a) meets its +2.8-pt bar, so 3.2 GPU-h would have been
-  spent even on a FAIL the law says STOPS the campaign. Gate 0(b) is relaunched as its own cell next wake.
-- Gate 0(a) needed a CPU runner, and this campaign owns none. It ran `scripts/qgen/cpu.sbatch` **unedited**
-  (`--gres=gpu:0` is baked into it) with `-o` / `-e` redirecting its log into `expQ/passes/g0a_206311.out`, so every
-  write of this campaign stayed inside its own directory. No code was written or edited this wake.
+- None. One submission, inside the cap; no code written or edited (CAMP_PATCH_LINES=0 respected); the two new files
+  under `expQ/passes/` are check artifacts and two `model` symlinks, not code.
+- One wasted turn: a long `expmon note` was refused for length and had to be re-sent with `--long`. That is
+  known_issues row 98, which this wake did not consult first. Two new rows were added (the four-of-six md5 finding,
+  the 400-character news cap).
 
 ## Blockers / needs the owner
 None. No BLOCKED.md. The single owner checkpoint of this law (arm B, four passes) is far off — arm A has not started.
