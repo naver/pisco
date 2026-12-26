@@ -104,5 +104,15 @@ Indexing cost of the recipe: **+0.317 s per page** (0.189 s to transcribe + 0.12
 rate-5 control already does that for free and in the direction that makes arm N uninformative. It is undoable:
 nothing is deleted, and arm N can be armed later from the same files.
 
-**If you say nothing:** the two repeat reads (3,135 new document questions, both seeds, jobs 206674 / 206675) land
-and are reported, and the campaign then waits — arm N is behind your checkpoint and the wake may not start it.
+**If you say nothing:** the campaign waits — arm N is behind your checkpoint and the wake may not start it.
+
+**Update, 2026-12-26 10:45 — the two repeat reads landed and change no recommendation.** Jobs 206674 / 206675
+read 3,135 document questions never read before (`eval_data/bigeval_docqa_imgtext_new`), both seeds, 3.01 GPU-h,
+every row judged, 0 unparseable. The trained-on-words model beats the reference finetune by **+3.19 pt
+[+1.8, +4.6] at seed 42 and +4.66 pt [+3.3, +6.2] at seed 43** there (pooled **+3.92 [+2.9, +4.9]**, n 6,270);
+over all 4,635 questions per seed, pooled **+3.88 pt [+3.1, +4.7]**. So the effect **replicates** on fresh
+questions and clears your 2026-12-24 pooled ≥ +2 pt rule — it is below this campaign's +5-at-each-seed mark, it is
+still **not bought by the training**, and it is still **matched by the finer-image-slot knob at 1/170th of the
+indexing cost**. Option A stays the recommendation; if the replication makes you want the words after all, the
+question to fund is not arm N but a cheaper transcriber or stage-2 training on text slots, both named
+out-of-scope here and both needing their own law.
