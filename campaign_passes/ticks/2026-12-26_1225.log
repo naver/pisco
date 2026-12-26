@@ -1,0 +1,183 @@
+== campaign passes wake 2026-12-26_1225  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798255502 live=206620:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=11.0 idle_h=0.0 min_util=100 alert=1 unpushed=0 cron=18 daemon=1 disk_gb=698 sig=5c042d36 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_job:206773_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:206773 (ended)   (NEXT was: wake-when job:206773 max 3h)
+== session 6972d449-03b0-40c7-b321-44cf2fe502ca  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-26_1225   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+123 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ # CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Bash: sed -n '120,220p' CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+132 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat campaign_passes/known_issues.md | head -130
+  ↳ <persisted-output> (+16 lines)
+→ Bash: expmon runs --exp passes 2>/dev/null | tail -20; echo "=== sacct ==="; sacct -j 206773 -o JobID,JobName,State,ExitCode,Elapsed,NodeList,AllocTRES%40 2>/dev/null | head -10
+  ↳ === sacct === (+5 lines)
+→ Bash: ls -la expQ/lowrate/eval_rate_206773.out 2>/dev/null; echo "=== head ==="; sed -n '1,12p' expQ/lowrate/eval_rate_206773.out; echo "=== tail 40 ==="; tail -40 expQ/lowrate/eval_rate_206773.out
+  ↳ -rw-r--r-- 1 hdejean hdejean 400954 Dec 26 11:56 expQ/lowrate/eval_rate_206773.out (+54 lines)
+→ Bash: L=expQ/lowrate/eval_rate_206773.out; echo "exceeds: $(grep -c exceeds $L)"; echo "traceback: $(grep -ci traceback $L)"; echo "OOM: $(grep -ci 'out of memory' $L)"; echo "--- mems/timing lines ---"; grep -iE 'mems_used|n_images|compress|deco…
+  ↳ exceeds: 0 (+17 lines)
+→ Bash: L=expQ/lowrate/eval_rate_206773.out; grep -nE '^\s{2}[a-z_]+ +[0-9.]+' $L | sed -n '1,40p'
+  ↳ 5532:  anls                         0.6553 (+10 lines)
+→ Bash: sed -n '5520,5560p' expQ/lowrate/eval_rate_206773.out
+  ↳ Setting `pad_token_id` to `eos_token_id`:248046 for open-end generation. (+42 lines)
+→ Bash: python3 -I -c " ⏎ import json,statistics ⏎ p='expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json' ⏎ d=json.load(open(p)) ⏎ print(type(d), list(d.keys())[:12] if isinstance(d,dict) else len(d)) ⏎ rows=d['res…
+  ↳ Exit code 1 (+5 lines)
+→ Bash: python3 -I -c " ⏎ import json,statistics ⏎ p='expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json' ⏎ d=json.load(open(p)) ⏎ recs=d['records'] ⏎ print('n records', len(recs)) ⏎ print('keys', sorted(recs[0].ke…
+  ↳ n records 5000 (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json,statistics ⏎ p='expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json' ⏎ d=json.load(open(p)); s=d['summary']; recs=d['records'] ⏎ print('n', s['n'], 'judge', s['judge'], 'unparse…
+  ↳ n 5000 judge 0.6684 unparseable 0 judge_prompt rubric judge_model Qwen/Qwen3-8B (+6 lines)
+→ Bash: ls expQ/firstshot/ft_D_s43/eval/ | head -20; echo "=== uncompressed 5000 file ==="; grep -rl 'mm_docqa_5000_bal_1m' --include='*.json' expQ/ 2>/dev/null | grep -iE 'base|204890|uncomp' | head
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+6 lines)
+→ Bash: cat expQ/passes/armC_s42_known_positive_5000.txt 2>/dev/null | head -20; echo "=== cmd used (from ledger/notes) ==="; expmon ledger 6 2>/dev/null | grep -iE '204890|known_positive' | head -5
+  ↳ [paired_judge] n: A 5000, B 5000, paired 5000 (+8 lines)
+→ Bash: cat expQ/passes/armC_s42_pairing_check.txt; echo "=== usage ==="; python3 -I scripts/paired_judge.py --help 2>&1 | head -30
+  ↳ [paired_judge] n: A 5000, B 1500, paired 1500 (+25 lines)
+Now the two law-required checks on the seed-43 control read.
+→ Bash: python3 -I scripts/paired_judge.py \ ⏎   expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json \ ⏎   expQ/firstshot/ft_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json \ ⏎   --names ctl_in_5000…
+  ↳ [paired_judge] n: A 5000, B 1500, paired 1500 (+8 lines)
+→ Bash: python3 -I scripts/paired_judge.py \ ⏎   expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_docqa_5000_bal_1m.json \ ⏎   expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json \ ⏎   --names uncompressed…
+  ↳ [paired_judge] n: A 5000, B 5000, paired 5000 (+7 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && ls -la VERIFY.md CODEREVIEW.md 2>/dev/null; echo "==="; cat VERIFY.md 2>/dev/null | head -60
+  ↳ -rw-r--r-- 1 hdejean hdejean 6236 Dec 26 08:43 VERIFY.md (+19 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -l expQ/passes/ctl_D_s42 expQ/passes/ctl_D_s43 2>&1 | tee expQ/passes/pointer_check.txt; echo "--- connector md5 ---" | tee -a expQ/passes/pointer_check.txt; md5sum expQ/firstshot/ft_D_s42/model/c…
+  ↳ expQ/passes/ctl_D_s42: (+11 lines)
+→ Bash: L=expQ/passes/pt_passes_206620.out; ls -l $L; echo "nan/inf: $(grep -ciE 'nan|\binf\b' $L)"; echo "oom: $(grep -ci 'out of memory' $L)"; echo "traceback: $(grep -ci traceback $L)"; echo "--- last progress ---"; tr '\r' '\n' < $L | grep -oE …
+  ↳ -rw-r--r-- 1 hdejean hdejean 246603 Dec 26 12:29 expQ/passes/pt_passes_206620.out (+8 lines)
+→ Bash: L=expQ/passes/pt_passes_206620.out; grep -oE "'loss': [0-9.]+[^}]*'epoch': [0-9.]+" $L | tail -5; echo "--- step rate from bar deltas ---"; tr '\r' '\n' < $L | grep -oE '(100|200|300|377)/4978 \[[0-9:]+<' | tail -6
+  ↳ --- step rate from bar deltas --- (+6 lines)
+→ Bash: L=expQ/passes/pt_passes_206620.out; grep -oE "loss[^,}]*" $L | tail -6; echo "--- raw lines with loss ---"; tr '\r' '\n' < $L | grep -i "'loss'" | tail -3
+  ↳ loss': '1.151' (+9 lines)
+→ Bash: expmon probe 206773 --step 1 judge_5000=0.6684 judge_infovqa=0.5117 judge_mpdocvqa=0.7377 judge_slidevqa=0.7558 n=5000 unparseable=0 pairing_verdicts_differ_of_1500=0 known_positive_pt=14.8 slots_per_page=107.1 2>&1 | tail -3
+  ↳ probe recorded: 206773 @1 (judge_5000=0.6684 judge_infovqa=0.5117 judge_mpdocvqa=0.7377 judge_slidevqa=0.7558 n=5000 unparseable=0 pairing_verdicts_differ_of_1500=0 known_positive_pt=14.8 slots_per_pa
+→ Bash: expmon verdict 206773 best "ARM C SEED 43 READ — THE DECIDING TEST NOW PAIRS AT BOTH CONTROL SEEDS, ARM C IS CLOSED. COMPLETED 0:0 01:25:47 homer-013 = 1.43 GPU-h. One-pass control finetune ft_D_s43 scores judge accuracy .6684 on the 5,000 …
+  ↳ verdict recorded: 206773 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 206620 --step 0.151 steps_done=377 rows_seen=24128 passes=2 total_steps=4978 s_per_step=45.8 loss=0.9214 ce=0.8126 kd=0.2177 grad_norm=5.66 nan=0 proj_hours=63.3 2>&1 | tail -2
+  ↳ probe recorded: 206620 @0.151 (steps_done=377 rows_seen=24128 passes=2 total_steps=4978 s_per_step=45.8 loss=0.9214 ce=0.8126 kd=0.2177 grad_norm=5.66 nan=0 proj_hours=63.3)   (-> /beegfs/scratch/user
+→ Bash: ls -l expQ/passes/recall/ 2>/dev/null; echo "=== recall_pair.py usage ==="; sed -n '1,40p' scripts/longdoc/recall_pair.py
+  ↳ total 1099 (+45 lines)
+→ Bash: time python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_docqa.json --a expQ/passes/recall/c2250_docqa.json --b expQ/passes/recall/c2489_docqa.json 2>&1 | tee expQ/passes/g0b_slope_recall.txt
+  ↳ ref 360 / A 360 / B 360 pages; paired on 360 (+7 lines)
+→ Bash: sed -n '1,30p' scripts/evalcheck/binding.py
+  ↳ """Label-and-value check: do the slots keep a value TOGETHER WITH what it refers to? (+29 lines)
+→ Bash: time python3 -I scripts/evalcheck/binding.py --ref expQ/rebuild/recall/ref_docqa.json --model C2250=expQ/passes/recall/c2250_docqa.json C2489=expQ/passes/recall/c2489_docqa.json --pair C2250,C2489 2>&1 | tee expQ/passes/g0b_slope_binding.tx…
+  ↳ pages / passages scored: 360   window W=5 (+18 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/firstshot/D/checkpoint-2489/trainer_state.json')) ⏎ h=[x for x in d['log_history'] if 'loss' in x] ⏎ print('D points', len(h)) ⏎ for x in h: ⏎     if 300 <= x['step'] <= 400: print('D s…
+  ↳ D points 248 (+11 lines)
+→ Bash: python3 -I -c " ⏎ import json,re,statistics ⏎ L='expQ/passes/pt_passes_206620.out' ⏎ txt=open(L,errors='ignore').read() ⏎ pts=[(float(m.group(2)),float(m.group(1))) for m in re.finditer(r\"'loss': '([0-9.]+)'.*?'epoch': '([0-9.]+)'\", txt)]…
+  ↳ arm A logged points 37 last epoch 0.1487 (+2 lines)
+→ Bash: expmon curves --exp passes 2>&1 | tail -15
+  ↳ expmon curves: EXP_CURVES_CMD not set in /beegfs/scratch/user/hdejean/pisco/.expmon.conf — author a series extractor (prints JSON {run: {metric: [[step,val],...]}}; the 'expmon' skill does this).
+→ Bash: expmon gripe --open --search curves extractor 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'curves extractor', every machine, newest first == (+4 lines)
+→ Bash: expmon gripe --same c83e537c "campaign passes, 2026-12-26: hit again on a 67-hour stage-2 run (job 206620). The law names 'expmon curves' as a wake deliverable for anything that trains, and .expmon.conf sits outside CAMP_WRITE_ROOTS, so the…
+  ↳ logged as a +1 of c83e537c (entry 772353bd) -> /home/hdejean/.claude/feedback/ncp.log
+Now the deliverable — `docs/passes_results.md`.
+→ Bash: wc -l docs/passes_results.md && cat docs/passes_results.md
+  ↳ 193 docs/passes_results.md (+193 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old_stands = """**Where it stands (2026-12-26 10:30).** The feasibility gate passed in both its parts, so the first trained arm — ⏎ t…
+  ↳ ok 1
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old = """**The slope between the two checkpoints is not scored yet** — a CPU reading costing no GPU time, queued behind the ⏎ trainin…
+  ↳ ok 2
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old = """| One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | **66.5** (job 206673, this wake) | 8 | 107.1 | ⏎ | One-pass sta…
+  ↳ ok 3
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old_head = """- **Arm C, the control reads on the deciding set: seed 42 is DONE and clean, seed 43 is running.** The two control ⏎   …
+  ↳ Exit code 1 (+3 lines)
+→ Bash: grep -n "Seed 42's read (job 206673) ran" docs/passes_results.md; grep -n "#### Seed 42" docs/passes_results.md; wc -l docs/passes_results.md
+  ↳ 185:  where image answers move excluded. Seed 42's read (job 206673) ran 1 h 25 min on one A100 = 1.43 GPU-hours. (+2 lines)
+→ Bash: sed -n '183,186p' docs/passes_results.md | cat -A | sed -n '1,6p' | cut -c1-120
+  ↳ `expQ/passes/ctl_D_s<seed>/eval/` M-bM-^@M-^T inside this campaign's own output directory. Each read repeats, flag for (+3 lines)
+→ Bash: sed -n '183,211p' docs/passes_results.md
+  ↳ `expQ/passes/ctl_D_s<seed>/eval/` — inside this campaign's own output directory. Each read repeats, flag for flag, (+28 lines)
+→ Bash: cat > /tmp/passes_block.md <<'MDEOF' ⏎   `expQ/passes/ctl_D_s<seed>/eval/` — inside this campaign's own output directory. Each read repeats, flag for flag, ⏎   the form every later arm read must use: one set per job, answer cap 512 tokens, …
+  ↳ lines now 216
+→ Bash: sed -n '176,216p' docs/passes_results.md | head -12; echo "...=== tail ==="; tail -4 docs/passes_results.md
+  ↳ Exact-McNemar p < 0.001 on every row. This re-derives the figure recorded on 2026-12-18 (+18.3 pt [+15.9, +20.5]) (+16 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old = "- **Arm C, the control reads on the deciding set: seed 42 is DONE and clean, seed 43 is running.** The two control" ⏎ new = "-…
+  ↳ ok (+1 lines)
+→ Bash: grep -n "48\.2\|66\.6\|219 of\|14,016\|2026-12-29" docs/passes_results.md
+  ↳ (Bash completed with no output)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old = """Nothing is known yet about the campaign's question: **no model with more than one pass of page pretraining exists.**""" ⏎ ne…
+  ↳ ok
+Now refresh the display page and post the result to the sibling campaigns.
+→ Bash: expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (7 rows: 0 results + 7 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: expmon handoff tell "Both one-pass control finetunes are now read on the 5,000 document questions: judge .6648 (seed 42) and .6684 (seed 43), 8 tokens per slot, 107.1 slots per page. The 1,500 gating rows inside each 5,000 read give back th…
+  ↳ news nae4409 posted by pisco:passes: Both one-pass control finetunes are now read on the 5,000 document questions: judge .6648 (seed 42) and .6684 (seed 43), 8 tokens per slot, 107.1 slots per page. T (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && tail -5 known_issues.md | cut -c1-200; echo "=== count rows ==="; grep -c '^| ' known_issues.md
+  ↳ | a run dir has no `training_config.yaml`, so the seed it trained at cannot be read from it (`expQ/firstshot/ft_D_s42`, campaign passes wake 3, 2026-12-26) | not a broken run: the finetune launcher wr (+6 lines)
+→ Bash: cat >> known_issues.md <<'KIEOF' ⏎ | `expmon curves` refuses with `EXP_CURVES_CMD not set in .expmon.conf` and the law names a curve as a wake deliverable for any training cell (campaign passes wake 7, 2026-12-26) | not fixable from a wake:…
+  ↳ 110
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/firstshot/recall/ expQ/rebuild/recall/ 2>/dev/null; echo "=== dense100 refs anywhere ==="; find expQ -name '*dense*' -maxdepth 3 2>/dev/null | head -20
+  ↳ expQ/firstshot/recall/: (+65 lines)
+→ Bash: cat scripts/passes/recall_passes.sbatch
+  ↳ #!/bin/bash (+65 lines)
+→ Bash: ls -d eval_data/slotcheck_dense100_heldout eval_data/mm_docqa_1500_1m 2>&1; echo "=== D model dir ==="; ls -d expQ/firstshot/D/model 2>&1; echo "=== arm A outdir ==="; ls expQ/passes/A/ 2>/dev/null | head
+  ↳ eval_data/mm_docqa_1500_1m (+8 lines)
+→ Bash: ls expQ/qgen/D_s2/eval/ 2>/dev/null; echo "=== dense100 eval refs for pairing ==="; ls -l expQ/rebuild/recall/ref_dense100.json expQ/rebuild/recall/ref_docqa.json 2>&1 | cut -c30-
+  ↳ mm_docqa_pisco_k1_px1003520_mnt512_qgen_probe_2400.json (+6 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/qgen/D_s2/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'))['summary'] ⏎ print('n',d['n'],'judge',d['judge'],'prompt',d['judge_prompt'],'model',d['judge_model'],'px',d['imag…
+  ↳ n 1500 judge 0.6033333333333334 prompt rubric model Qwen/Qwen3-8B px 1003520
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'STEOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 7 · 2026-12-26 12:40 · model claude-opus-5 · window open until 2…
+  ↳ 160 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --help 2>&1 | head -25
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --exp passes --did "wake 7: arm C CLOSED - the deciding 5,000-question test pairs at BOTH control seeds; gate 0's last reporting reading scored at 0 GPU-h; nothing submitted, arm A keeps training" --saw "control ft_D_s43 .6684 o…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp passes --did "wake 7: arm C CLOSED, the deciding 5,000-question test pairs at both control seeds; gate 0's slope scored at 0 GPU-h; nothing submitted" --saw "ft_D_s43 .6684 (job 206773): 5,000/5,000 judged, 0 of 1,500 gati…
+  ↳ expmon note: 101 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Now the NEXT contract.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:206620 max 60h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:206620 max 60h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon grid passes 2>&1 | cut -c1-120; echo "=== results ==="; expmon results --exp passes 2>&1 | head -8
+  ↳ RUN        STG  PARENT   STATE     VERDICT    kind     script   args     passes   px       backbone init     samples  bs (+9 lines)
+→ Bash: which pixi 2>&1; ls -d ~/.pixi/bin/pixi 2>&1; grep -n 'EXP_RESULTS_CMD' .expmon.conf | cut -c1-160
+  ↳ pixi not found (+1 lines)
+→ Bash: grep -nE 'RESULTS|pixi' .expmon.conf | cut -c1-200 | head
+  ↳ 8:EXP_ENV='env CONDA_OVERRIDE_CUDA=12.7 pixi run'
+→ Bash: PATH=$HOME/.pixi/bin:$PATH expmon results --exp passes 2>&1 | head -10
+  ↳ RUN | MODEL            | MODE  | DATA         | CHUNK | RATE |     CKPT |   N |  MATCH |     F1 |  MEMS |  COMPR (+9 lines)
+→ Bash: PATH=$HOME/.pixi/bin:$PATH expmon display --exp passes 2>&1 | tail -3
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (91 rows: 84 results + 7 runs; 0 media files)
+→ Bash: grep -oE 'ctl_D_s4[23]|mm_docqa_5000|passes' display_passes.html | sort | uniq -c | head
+  ↳ 1 ctl_D_s42 (+3 lines)
+→ Bash: expmon gripe --open --search results filter 2>&1 | head -12; echo "=== pixi PATH ==="; expmon gripe --open --search pixi PATH 2>&1 | head -8
+  ↳ == 3 open report(s) matching 'results filter', every machine, newest first == (+15 lines)
+→ Bash: expmon gripe --same 57f13677 "campaign passes wake 7, ncp/pisco, 2026-12-26: same root cause one level up — a headless wake's shell has no ~/.pixi/bin on PATH, so 'expmon results' (EXP_ENV='env CONDA_OVERRIDE_CUDA=12.7 pixi run' in .expmon.…
+  ↳ logged as a +1 of 57f13677 (entry 790227fd) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat >> known_issues.md <<'KIEOF' ⏎ | `expmon display --exp passes` reports `0 results + 7 runs — no results table (the results command printed no row)`, so the law's deliverable page …
+  ↳ ok (+1 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('STATE.md') ⏎ t = p.read_text() ⏎ old = """- `expmon curves` is unusable here (`EXP_CURVES_CMD not set`, and `.expmon.conf` is outside `CAMP_WRITE_ROOTS`), so ⏎   the law's curve de…
+  ↳ ok
+→ Bash: python3 -I -c " ⏎ import pathlib ⏎ p=pathlib.Path('STATE.md'); t=p.read_text() ⏎ t=t.replace('\`pointer_check.txt\`, \`known_issues.md\` (2 new rows)', '\`pointer_check.txt\`, \`known_issues.md\` (3 new rows)') ⏎ p.write_text(t) ⏎ "; grep -…
+  ↳ 160:  `g0b_slope_binding.txt`, `pointer_check.txt`, `known_issues.md` (3 new rows), `display_passes.html`, this file.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && echo "--- NEXT ---"; cat campaign_passes/NEXT; echo "--- arm A still running? ---"; squeue -j 206620 -h -o '%i %T %M' 2>/dev/null; echo "--- campaign files touched ---"; ls -l campaign_passes/STATE.m…
+  ↳ --- NEXT --- (+19 lines)
+→ Bash: cat expQ/passes/ctl_pointers.txt
+  ↳ # Arm C pointer directories — resolved targets and seed identity   (wake 3, 2026-12-26; answers VERIFY.md 2026-12-26_0355, claim 5) (+16 lines)
+→ Bash: cat >> expQ/passes/ctl_pointers.txt <<'EOF' ⏎  ⏎ ## 4. The two targets are DIFFERENT models — connector checksums (wake 7, 2026-12-26) ⏎   6b8d9d2362b53f38f0bb77c70c3e76d1  expQ/firstshot/ft_D_s42/model/connector.pt ⏎   f3bc774d7c2db3b39228…
+  ↳ ok campaign_passes/STATE.md (+1 lines)
+Wake complete. Final state:
+
+**Done this wake (no submission spent, 0 new GPU-hours):**
+- **Arm C is closed — the deciding test now pairs at both control seeds.** The second control read (job 206773, COMPLETED 0:0, 1 h 26 min = 1.43 GPU-h) gives the one-pass control finetune `ft_D_s43` **judge accuracy .6684** on the 5,000 document questions, and all three law-required checks pass: 5,000/5,000 judged with 0 unparseable and 0 answers near the cap; the 1,500 gating rows inside the 5,000 reproduce the stored 1,500-question file with **0 of 1,500 verdicts differing**; uncompressed decoder .817 beats it by **+14.8 pt [+13.7, +16.0]** (bar ≥ +10).
+- The two control seeds land **0.4 pt apart** (.6648 / .6684) against a per-seed standard error of 0.56 pt.
+- **Gate 0's last reporting reading is scored** (CPU, 0 GPU-h): the late-schedule slope `checkpoint-2489` − `checkpoint-2250` over 360 pages is +0.2 pt page words [−1.8, +2.2], −1.4 pt ordered numbers [−3.5, +0.6] — every interval covers 0, at a learning rate near zero, so it says nothing about a full-rate second pass.
+- **Arm A (two passes) is healthy**: 24,128 of 318,578 rows seen, 45.8 s/step → 63.3 h of the 84 asked for, 0 NaN/OOM/traceback, and its loss tracks the control's at the same rows seen (1.0145 vs 1.0188 — plumbing, not a result).
+- Deliverables refreshed: `docs/passes_results.md`, `display_passes.html` (rebuilt with pixi on PATH after it first shipped without its results table), STATE.md, 3 new `known_issues.md` rows, two expmon +1s.
+
+**Nothing is known yet about the campaign's question** — no model with more than one pass of page pretraining exists.
+→ StructuredOutput: {"blocked": "", "gripes": ["+1 on open gripe c83e537c (entry 772353bd): expmon curves refuses with EXP_CURVES_CMD not set and .expmon.conf is outside CAMP_WRITE_ROOTS, so the wake extracted a 67-hour run's loss curve by hand; suggested a bu…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.6566 turns=79 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["+1 on open gripe c83e537c (entry 772353bd): expmon curves refuses with EXP_CURVES_CMD not set and .expmon.conf is outsid…", "+1 on open gripe 57f13677 (entry 790227fd): a headless wake has no ~/.pixi/bin on PATH while .expmon.conf sets EXP_ENV='…"], "launched": [], "next": "wake-when", "summary": "Arm C closed: the second control read (job 206773, 1.43 GPU-h) scores the one-pass control finetune ft_D_s43 at judge ac…", "verdicts": [{"jobid": "206773", "verdict": "best", "note": "Arm C seed 43 control read on the 5,000 document questions: COMPLETED 0:0, 1:25:47 on homer-013 = 1.43 GPU-h, judge .668…"}], "wake_when": "job:206620 max 60h"}
+== final:
+{"blocked":"","gripes":["+1 on open gripe c83e537c (entry 772353bd): expmon curves refuses with EXP_CURVES_CMD not set and .expmon.conf is outside CAMP_WRITE_ROOTS, so the wake extracted a 67-hour run's loss curve by hand; suggested a built-in --from-log fallback parsing HF Trainer's {'loss','epoch'} dicts and trainer_state.json log_history.","+1 on open gripe 57f13677 (entry 790227fd): a headless wake has no ~/.pixi/bin on PATH while .expmon.conf sets EXP_ENV='... pixi run', so expmon results dies with \"env: 'pixi': No such file or directory\" and expmon display silently shipped the campaign's deliverable page with no results table; suggested failing loudly on an unresolvable EXP_ENV binary and prepending ~/.pixi/bin in the tick's wake environment. Also noted that expmon results --exp <label> ignores --exp."],"launched":[],"next":"wake-when","summary":"Arm C closed: the second control read (job 206773, 1.43 GPU-h) scores the one-pass control finetune ft_D_s43 at judge accuracy .6684 on the 5,000 document questions, and all three control-read checks pass — 5,000/5,000 judged, 0 unparseable, 0 answers near the 512-token cap; the 1,500 gating rows inside the 5,000 give back the stored 1,500-question file with 0 of 1,500 verdicts differing; uncompressed .817 beats it by +14.8 pt [+13.7, +16.0] against a +10 bar. Both control seeds are now read (.6648 / .6684, 0.4 pt apart vs SE 0.56 pt), so the deciding yardstick is complete and proven to pair. Gate 0's last reporting reading was scored in the wake at 0 GPU-h: checkpoint-2489 minus checkpoint-2250 over 360 pages is +0.2 pt page words [-1.8,+2.2] and -1.4 pt ordered numbers [-3.5,+0.6], every interval covering 0 at a near-zero learning rate, which the law reads as deciding nothing about a full-rate second pass. Arm A (two passes) is training and healthy: 24,128 of 318,578 rows seen, 45.8 s/step projecting 63.3 of the 84 hours asked for, 0 NaN / 0 OOM / 0 traceback, and its loss tracks the control's over the same rows seen (1.0145 vs 1.0188, plumbing only). No submission was spent: every gate-1 cell needs arm A's final model, and an afterok chain cannot test the health list the law puts before gate 1's 3 GPU-h. Spend 6.08 GPU-h of 200, 7 cells of 26. Nothing is known yet about the campaign's question.","verdicts":[{"jobid":"206773","verdict":"best","note":"Arm C seed 43 control read on the 5,000 document questions: COMPLETED 0:0, 1:25:47 on homer-013 = 1.43 GPU-h, judge .6684 (infographics .5117, scanned .7377, slides .7558), 107.1 slots per page at 8 tokens per slot. Health, pairing (0 of 1,500 verdicts differ) and known positive (+14.8 pt) all pass; arm C closes."}],"wake_when":"job:206620 max 60h"}
+== rc=0 secs=924
+== verify: 9/11
+== codereview: none
