@@ -1,0 +1,90 @@
+== verifier 2026-12-26_1034  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/VERIFY_INPUT.md
+== session 560b9b4d-ca91-4dbc-99f4-f143e7b03ed9  model claude-opus-5  tools 29
+I'll start by reading the verifier input file.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign textonly (+229 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/VERIFY_INPUT.md
+  ↳ 231	| L s43 | not started | launch when a training slot frees (after 206769 ends ≈ 14:00, keeping CAMP_MAX_TRAIN=2) | (+111 lines)
+Now let me check the backing files for the key numbers.
+→ Glob: {"pattern": "expQ/textonly/gate1/*"}
+→ Glob: {"pattern": "expQ/textonly/gate0/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/gate1_s43_S1_pairings.txt
+  ↳ 1	# GATE 1 at seed 43 — arm S1 (text pretraining + the finetune) read by job 206339, wake 10 2026-12-26 (+74 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/gate1_s42_S1_pairings.txt
+  ↳ 1	# GATE 1 at seed 42 — arm S1 (text pretraining + the finetune) read by job 205955, wake 6 2026-12-25 (+73 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt
+  ↳ 1	# GAP TO THE UNCOMPRESSED DECODER, paired per question — wake 7, 2026-12-26 (+73 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/gate1_s43_gap_to_uncompressed.txt
+  ↳ 1	# GAP TO THE UNCOMPRESSED DECODER at seed 43 — wake 10, 2026-12-26 (CPU, 0 GPU-h) (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/chunk_regime_paired.txt
+  ↳ 1	# Paired per-question test of the READ REGIME (256-token chunks vs one chunk of up to 4,096) on MRQA, same model, same job, wake 6 2026-12-25 (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate1/gate1_s42_S2_pairings.txt
+  ↳ 1	# GATE 1 at seed 42 — arm S2 (page pretraining expQ/firstshot/D/model + the same finetune) read by job 206055, wake 7 2026-12-26 (+92 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/instrument.txt
+  ↳ 1	# gate 0(a) instrument check — campaign textonly — 2026-12-25T01:37:27+09:00 (+50 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ 155	- **never:** `pisco/**`, `pisco/configs/**`, `test_*.py`, `eval_mm_4b.sh`, `ft_mm_4b.sh`, `pt_mm_4b.sh`, `scripts/eval_mm_docqa.py`, `scripts/judge_*.py`, `scripts/judge_prompts.py`, `scripts/pair (+24 lines)
+→ Grep: {"pattern": "0\\.13|0\\.00|overlap|matched|questions", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0", "output_mode": "content", "head_limit": 40}
+  ↳ expQ/textonly/gate0/instrument.txt:9:ALL             1500   0.675   0.578   +0.097   0.011 [+0.076, +0.117]     204      59    0.000 (+30 lines)
+→ Grep: {"pattern": "judge_unparseable|exceeds|rows judged|1500/1500", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 1678:[1500/1500] em=0.009 f1=0.168 anls=0.015 match=0.767  3692s (+2 lines)
+→ Grep: {"pattern": "judge_unparseable", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out", "output_mode": "content", "-n": true, "head_limit": 10}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/smoke_overlap.json
+  ↳ 1	{ (+73 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out
+  ↳ 1730	  judge/mrqa_BioASQ            0.8720 (+13 lines)
+→ Grep: {"pattern": "unparse|exceeds", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out", "output_mode": "content", "-n": true, "head_limit": 15}
+  ↳ 1737:  unparseable: 0 (+2 lines)
+→ Grep: {"pattern": "^\\s+judge\\s|judge_acc|^\\s+judge:", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 1729:  judge                        0.7293 (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206340.out
+  ↳ 1	FACTORS kind=ft_text arm=Z28 seed=42 max_steps=full start=S2 rows=28000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+39 lines)
+→ Grep: {"pattern": "219/219|'loss':|nan|OOM|Traceback|train_loss", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206340.out", "output_mode": "content", "-n": true, "head_limit": 25}
+  ↳ 4366:[Omitted long matching line] (+19 lines)
+→ Grep: {"pattern": "7[0-9][0-9]/781|78[0-1]/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "count"}
+  ↳ expQ/textonly/ft_to_206228.out:1 (+2 lines)
+→ Grep: {"pattern": "FACTORS|config_check|unexpected", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "content", "-n": true, "head_limit": 8}
+  ↳ 1:FACTORS kind=ft_text arm=S2 seed=43 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+3 lines)
+→ Grep: {"pattern": "7[0-9][0-9]/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "content", "-o": true, "head_limit": 30}
+  ↳ 4412:700/781 (+31 lines)
+→ Grep: {"pattern": "7[0-9][0-9]/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "content", "-o": true, "offset": 55, "head_limit": 30}
+  ↳ 4412:753/781 (+17 lines)
+→ Grep: {"pattern": "FACTORS|learning_rate: |config_check\\] [0-9]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206616.out", "output_mode": "content", "-n": true, "head_limit": 8}
+  ↳ 1:FACTORS kind=ft_text arm=L seed=42 max_steps=full start=S2 rows=100000 lr=2e-5 bs=4 accum=32 cml=256 dml=512 (+3 lines)
+→ Grep: {"pattern": "1[0-9][0-9]/781|2[0-9][0-9]/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206616.out", "output_mode": "content", "-o": true, "offset": 40, "head_limit": 10}
+  ↳ 4368:139/781 (+11 lines)
+→ Grep: {"pattern": "[0-9]+/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206616.out", "output_mode": "content", "-o": true, "offset": 160, "head_limit": 10}
+  ↳ 4368:157/781 (+6 lines)
+→ Grep: {"pattern": "\\[[0-9]+/1500\\]|eval_seq set|FACTORS", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206768.out", "output_mode": "content", "-n": true, "head_limit": 15}
+  ↳ 4:=== eval_seq set 1: eval_data/text_mrqa_ood_1500  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+16 lines)
+→ Grep: {"pattern": "\\[[0-9]+/1500\\]", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206768.out", "output_mode": "content", "-o": true, "offset": 45, "head_limit": 15}
+  ↳ 535:[460/1500] (+16 lines)
+→ Grep: {"pattern": "206615|206769|206768|206616", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks", "output_mode": "content", "-n": true, "head_limit": 30}
+  ↳ campaign_textonly/ticks/2026-12-26_1004.verify.log:34:→ Grep: {"pattern": "116/781", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206616.out", "output_mode": "count"} (+31 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks/2026-12-26_1004.log
+  ↳ 78	  ↳ would submit: sbatch --time 4:20:00 -p gpu-be --exclude=homer-[005-009] --requeue scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_Z28_s42/model pisco CML=4096 eval_data/text_mrqa_ood_1500 CML= (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/ticks/2026-12-26_0634.log
+  ↳ 62	  ↳ 110 campaign_textonly/known_issues.md (+9 lines) (+13 lines)
+→ Grep: {"pattern": "nan|out of memory|Traceback", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "count", "-i": true}
+  ↳ No matches found (+2 lines)
+→ Grep: {"pattern": "'loss':", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206228.out", "output_mode": "content", "head_limit": 20}
+  ↳ 4369:[Omitted long matching line] (+7 lines)
+→ Grep: {"pattern": "config_check\\] [0-9]|781/781|RESULT arm|'loss': '0.77|'loss': '0.5711'", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_206056.out", "output_mode": "content", "-n": true, "head_limit": 12}
+  ↳ 19:[config_check] 2 difference(s), 0 unexpected -> OK (+16 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206339.out
+  ↳ 1	a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+9 lines)
+→ Grep: {"pattern": "[0-9a-f]{32}", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_204778.out", "output_mode": "content", "-n": true, "head_limit": 8}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_206768.out
+  ↳ 568	[490/1500] em=0.000 f1=0.148 anls=0.001 match=0.786  1158s (+1 lines)
+I have checked every claim against the files. Writing the verification now.
+→ StructuredOutput: {"summary": "Twelve of the fifteen Settled bullets and all six \"Open, and running\" headline claims check out against the pairing files, job logs and the grid: gate 1's first deciding difference (S1 − F = +33.5 / +41.5 pt at seed 42 and +3…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.1863 turns=41 is_error=False denials=0
+== declared: {"summary": "Twelve of the fifteen Settled bullets and all six \"Open, and…", "claims": [{"claim": "GATE 1's FIRST DECIDING DIFFERENCE IS CLOSED AT BOTH SEEDS —…", "status": "supported", "reason": "Every figure is in the pairing files at the stated n: expQ/t…"}, {"claim": "Where the gain sits replicates across seeds (chunked MRQA, 2…", "status": "supported", "reason": "All twelve per-source numbers are read off the same two file…"}, {"claim": "The law's first written prediction is WRONG at BOTH seeds an…", "status": "supported", "reason": "campaign_textonly/CAMPAIGN.md:164 carries the prediction and…"}, {"claim": "ARM S1 SEED 43 IS READ AND THE READ IS HEALTHY — job 206339,…", "status": "supported", "reason": "expQ/longdoc/eval_seq_206339.out:1729,3467,5190 print judge …"}, "… +16 more"]}
+== final:
+{"summary":"Twelve of the fifteen Settled bullets and all six \"Open, and running\" headline claims check out against the pairing files, job logs and the grid: gate 1's first deciding difference (S1 − F = +33.5 / +41.5 pt at seed 42 and +31.7 / +40.7 pt at seed 43, n 1,500 paired per set per seed, every CI far above the +2 pt bar) is correctly closed, gate 0 is re-derived number for number, and the nine gap-to-uncompressed readings (+7.7 to +10.4 pt, all p .000) are exactly as the two gap files print them. Two claims are downgraded — the comparison with the July best text model (`ft_Tfull`) mixes start weights, training set and stage set, so it reads as a waypoint not a controlled result — and one TL;DR headline is contradicted by the campaign's own files: arm F is a measured rung and sits about 43 pt below the uncompressed decoder, not inside the \"7.7 to 10.4\" range, although the conclusion drawn from it (no rung meets the owner's 2-pt bar) stands.","claims":[{"claim":"GATE 1's FIRST DECIDING DIFFERENCE IS CLOSED AT BOTH SEEDS — text pretraining EARNS its cost. S1 minus F: chunked MRQA +33.5 pt [+30.7, +36.4] p .000, 577/74 (seed 42) and +31.7 pt [+28.9, +34.3] p .000, 542/67 (seed 43); HotpotQA +41.5 pt [+38.7, +44.4] 687/64 and +40.7 pt [+37.7, +43.8] 680/70 → PASS on both sets at both seeds.","status":"supported","reason":"Every figure is in the pairing files at the stated n: expQ/textonly/gate1/gate1_s42_S1_pairings.txt:9 (0.713 vs 0.378, +0.335 [+0.307,+0.364], 577/74) and :22 (+0.415 [+0.387,+0.444], 687/64); gate1_s43_S1_pairings.txt:10 (+0.317 [+0.289,+0.343], 542/67) and :23 (+0.407 [+0.377,+0.438], 680/70), each header reading 'n: A 1500, B 1500, paired 1500' and carrying paired_judge md5 b1b5135d. The four backing jobs are in the grid as ended/best (205119, 205741, 205120, 205955, 205956, 206225, 206056, 206339), the deciding read is the 256-token-chunk MRQA the law names, and the bar (≥ +2 pt with CI above 0 on either set at both seeds) is cleared by 16x with every CI far above 0. The pooled statement is an inference, not a computed pooled test, but cannot change the pass/fail verdict at these margins."},{"claim":"Where the gain sits replicates across seeds (chunked MRQA, 250 questions per source, s42 / s43): RelationExtraction +48.4 / +45.6, DuoRC +45.6 / +44.0, DROP +40.8 / +38.0, RACE +36.8 / +37.2, TextbookQA +8.8 / +6.8, BioASQ +20.8 / +18.4; HotpotQA bridge +50.2 / +49.2, comparison +7.3 / +6.9.","status":"supported","reason":"All twelve per-source numbers are read off the same two files at n 250 per source: gate1_s42_S1_pairings.txt:10-15 (+0.484, +0.456, +0.408, +0.368, +0.088, +0.208) and :23-24 (bridge +0.502 n 1,197, comparison +0.073 n 303); gate1_s43_S1_pairings.txt:11-16 (+0.456, +0.440, +0.380, +0.372, +0.068, +0.184) and :24-25 (+0.492, +0.069). The denominators are printed next to each row."},{"claim":"The law's first written prediction is WRONG at BOTH seeds and the marking in CAMPAIGN.md:164 now says so (it predi
+== rc=0

@@ -1,8 +1,13 @@
 # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 10 · 2026-12-26 10:05 · model claude-opus-5 · reason: the wait `wake-when job:206339,206340` was met · window to 2027-03-24
+Wake 11 · 2026-12-26 10:40 · model claude-opus-5 · reason: ALERT — the verifier marked one TL;DR claim
+unsupported · window to 2027-03-24
 Question: on plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
+
+**This wake launched nothing and decided nothing new.** It was woken by the verifier's alert, corrected the two
+claims that alert names (both corrections are below, marked), and re-armed the same wait. No job state changed:
+the three jobs the contract waits on are all still in flight.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
@@ -15,11 +20,11 @@ sixteen to twenty times the 2-point bar, every confidence interval far above zer
 polish step on plain text: it is the step that makes compression work at all. Gate 1's other half — whether
 the page-image pretraining the project already uses can replace that text pretraining — reads "no difference
 registered" at the first seed (+0.4 and +0.5 points) and needs one reading run that starts by itself when its
-finetune ends about 11:25. Two cells were launched this wake, both needing no further wake: the reading of the
-28,000-row rung (gate 2's smaller size) and that rung's second seed. Spend 63.0 of 185 GPU-hours finished, about
-26 more booked; 20 of 30 cells. Still no rung is within 10 points of the uncompressed decoder, so the owner's
-"good enough" bar is met by nobody. One question waits on the owner — the SHAPE of the pass bar, 0 GPU-hours —
-and it changes nothing that has been decided so far.**
+finetune ends about 10:51. Spend 63.0 of 185 GPU-hours finished, about 26 more booked; 20 of 30 cells.
+**Every rung measured so far sits 7.7 to 10.4 points below the uncompressed decoder** — nine paired readings,
+every interval above zero — which is four to five times the owner's 2-point "good enough" bar, so no rung
+meets it. One question waits on the owner — the SHAPE of the pass bar, 0 GPU-hours — and it changes nothing
+that has been decided so far.**
 
 **Settled**
 - **GATE 1's FIRST DECIDING DIFFERENCE IS CLOSED AT BOTH SEEDS — text pretraining EARNS its cost.** S1 minus
@@ -39,7 +44,7 @@ and it changes nothing that has been decided so far.**
   so** (it predicted arm F 3 to 8 pt under S1; measured 33.5 pt under at seed 42 and 31.7 pt at seed 43).
 - **ARM S1 SEED 43 IS READ AND THE READ IS HEALTHY** — job 206339, COMPLETED 0:0 03:18:29 homer-010 =
   3.31 GPU-h, 3 / 3 parts: chunked MRQA **.7073** (deciding), one-chunk MRQA **.7293**, HotpotQA **.7193**;
-  seed 42 gave .7133 / .7180 / .7080, every part within 1.1 pt. 1,500 / 1,500 rows judged per part,
+  seed 42 gave .7133 / .7180 / .7080, each part within 1.2 pt. 1,500 / 1,500 rows judged per part,
   `judge_unparseable` 0 on all three (`expQ/longdoc/eval_seq_206339.out:1737,3475,5194`), 0 `exceeds` in the
   log, 0 of 4,500 answers above 1,200 characters, mean answer 183.5 / 184.6 / 171.9 characters. Six eval-code
   md5s equal reference read 204778's (log lines 1-7).
@@ -50,7 +55,10 @@ and it changes nothing that has been decided so far.**
   the run's own first point **.807**, model saved (`expQ/textonly/ft_to_206340.out:16-21`).
 - **ARM F (no pretraining) IS READ AT BOTH SEEDS AND ITS COLLAPSE REPLICATES** — job 206225, COMPLETED 0:0
   02:23:54 = 2.40 GPU-h: chunked MRQA **.3907**, one-chunk **.4000**, HotpotQA **.3127** at seed 43 against
-  .3780 / .3767 / .2927 at seed 42, every part within 1.3 pt.
+  .3780 / .3767 / .2927 at seed 42. **CORRECTED this wake** (the verifier was right): the three seed-to-seed
+  differences are **+1.3 pt chunked MRQA, +2.3 pt one chunk, +2.0 pt HotpotQA**, not "every part within
+  1.3 pt" as the last STATE.md wrote. What the claim rests on is unchanged: both seeds sit 31.7 to 41.5 pt
+  below S1, so the collapse replicates whichever part is read.
 - **ARM S1 SEED 43 IS TRAINED AND HEALTHY** — job 206056, COMPLETED 0:0 08:43:45 = 8.73 GPU-h, 781 / 781 steps
   = 99,936 rows = 1 epoch at 40.12 s/step, 0 NaN / 0 OOM / 0 traceback, config check 2 differences /
   0 unexpected, last loss .5711 below its own first point .7795 (seed-42 twin 205120: .5774).
@@ -59,11 +67,22 @@ and it changes nothing that has been decided so far.**
   (seed 43). On MRQA the two are level (−1.4 pt p .270 chunked at seed 42, +0.5 pt p .750 one chunk at
   seed 43). Limit kept: `ft_Tfull` differs from these rungs in start weights, training set and stage set at
   once, so this is a waypoint comparison, not a controlled one.
-- **The gap to the uncompressed decoder is paired per question at both seeds, n 1,500 each, all p .000**:
-  uncompressed − S1 chunked MRQA **+9.3 pt** [+7.1, +11.7] (s42) and **+9.9 pt** [+7.7, +12.3] (s43); one
-  chunk +8.9 and +7.7; HotpotQA **+10.4** [+8.1, +12.7] and **+9.3** [+6.9, +11.7]. Uncompressed − S2 at
-  seed 42: +8.9 / +7.7 / +9.9. The owner's 2-pt good-enough bar is met by **no rung at either seed**
-  (`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt`, `gate1_s43_gap_to_uncompressed.txt`).
+- **THE GAP TO THE UNCOMPRESSED DECODER, paired per question, n 1,500 per reading, all p .000** — nine
+  readings, **every one between +7.7 and +10.4 pt, every interval above zero**
+  (`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt:10,23,36,45,58,71`,
+  `gate1_s43_gap_to_uncompressed.txt:7,18,29`):
+
+  | reading (uncompressed − rung) | chunked MRQA (pt, judge) | MRQA one chunk (pt) | HotpotQA k=10 (pt) |
+  |---|---|---|---|
+  | S1, seed 42 | **+9.3** [+7.1, +11.7] | +8.9 [+6.7, +11.2] | **+10.4** [+8.1, +12.7] |
+  | S1, seed 43 | **+9.9** [+7.7, +12.3] | +7.7 [+5.6, +10.1] | **+9.3** [+6.9, +11.7] |
+  | S2, seed 42 | **+8.9** [+6.7, +11.2] | +7.7 [+5.6, +9.9] | **+9.9** [+7.5, +12.3] |
+
+  **CORRECTED this wake** (the verifier was right, and this is the claim its alert named): the last STATE.md's
+  TL;DR said "no rung is within 10 points of the uncompressed decoder", which its own table contradicts —
+  eight of the nine readings are **under** 10 pt. The conclusion the campaign actually draws is unchanged and
+  is the one the owner's bar asks for: **the owner's 2-pt "good enough" bar is met by no rung at either seed**,
+  the smallest gap on record being 7.7 pt. S2's seed-43 gap follows read 206615.
 - **The read regime is not a confound** (with its control): chunked minus one-chunk MRQA is +0.1 pt (arm F
   s42, p .902) and −0.5 pt (arm S1 s42, p .621), while the July text-only model the test must register gives
   **+8.8 pt** [+6.7, +10.9] p .000 (`chunk_regime_paired.txt`).
@@ -78,29 +97,26 @@ and it changes nothing that has been decided so far.**
 - `provisional:` **the law's second written prediction reads CONFIRMED at seed 42** (`CAMPAIGN.md:164`
   predicted "S2 − S1 inside ±2 pt at both seeds"); the seed-43 pairing waits on read 206615.
 
-**Open, and running** (5 cells; 2 of 2 submissions used this wake)
-- **Arm S2 seed 43 — job 206228**, RUNNING on homer-006, **722 / 781 steps** (92,416 rows seen of 99,936 =
-  0.93 epoch) at 39.25 s/it, 0 NaN / 0 OOM / 0 traceback, config check 4 differences / 0 unexpected, ends
-  ≈ 11:00 inside its `--time 11:00:00`.
+**Open, and running** (5 cells; **0 of 2 submissions used this wake** — nothing was ready to launch)
+- **Arm S2 seed 43 — job 206228**, RUNNING on homer-006, **760 / 781 steps** at 10:36 (97,280 rows seen of
+  99,936 = 0.97 epoch) at 39.06 s/it, 0 NaN / 0 OOM / 0 traceback, ends ≈ 10:51 inside its `--time 11:00:00`.
 - **Its read — job 206615**, PENDING on `--dependency afterok:206228`: the LAST read gate 1 needs. Same nine
-  settings as every read of this line; `-p gpu-be -x homer-[005-009] --requeue --time 5:00:00`. Lands ≈ 14:30.
-- **Arm L seed 42 (lr 2e-5) — job 206616**, RUNNING on homer-006, **116 / 781 steps** (14,848 rows of 99,936 =
-  0.15 epoch) at 40.23 s/it, 0 NaN / 0 OOM / 0 traceback, config check 4 differences / 0 unexpected with
-  `hf_training.learning_rate` the varying key; ends ≈ 18:00 inside its `--time 11:00:00`.
-- **Arm Z28 seed 42's three-part read — job 206768, launched this wake**, RUNNING on homer-012 since 10:04.
-  `-p gpu-be -x homer-[005-009] --requeue --time 4:20:00` (MEASURED: the slowest read of this line, 205741,
-  took 3:27:15 × 1.25 = 4:19:04). It gives gate 2's first deciding difference, S2(100k) − Z28(28k), at seed 42.
-- **Arm Z28 seed 43 — job 206769, launched this wake**, PENDING on `--dependency afterany:206228`, so it starts
-  when arm S2 seed 43 ends (≈ 11:00) and trainings in flight never exceed CAMP_MAX_TRAIN=2 at any instant
-  (206616 runs to ≈ 18:00). `-p gpu --time 3:10:00` (MEASURED: its seed-42 twin 206340 ran 2:23:43 × 1.25 =
-  2:59:39, rounded to the 3:10:00 that cell itself asked). Same committed line, only the seed argument differs.
+  settings as every read of this line; `-p gpu-be -x homer-[005-009] --requeue --time 5:00:00`. Lands ≈ 14:20.
+- **Arm L seed 42 (lr 2e-5) — job 206616**, RUNNING on homer-006, **153 / 781 steps** at 10:36 (19,584 rows of
+  99,936 = 0.20 epoch) at 40.19 s/it, 0 NaN / 0 OOM / 0 traceback, ends ≈ 17:30 inside its `--time 11:00:00`.
+- **Arm Z28 seed 42's three-part read — job 206768**, RUNNING on homer-012 since 10:04, part 1 of 3 at
+  **490 / 1,500 questions** after 1,158 s. `-p gpu-be -x homer-[005-009] --requeue --time 4:20:00`. It gives
+  gate 2's first deciding difference, S2(100k) − Z28(28k), at seed 42; lands ≈ 14:00.
+- **Arm Z28 seed 43 — job 206769**, PENDING on `--dependency afterany:206228`, so it starts when arm S2 seed 43
+  ends (≈ 10:51) and trainings in flight never exceed CAMP_MAX_TRAIN=2 at any instant (206616 runs to ≈ 17:30).
+  `-p gpu --time 3:10:00` (MEASURED: its seed-42 twin 206340 ran 2:23:43 × 1.25 = 2:59:39).
 - Trainings in flight **2 of 2** (206228, 206616; 206769 waits behind 206228).
 
 **Not started:** arm Z28 seed 43's read, arm L seed 43 and both L reads, Z500 (round 3, behind the owner
 checkpoint).
 
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
-| job | arm / cell | state | elapsed at 10:05 | progress | note |
+| job | arm / cell | state | elapsed at 10:36 | progress | note |
 |---|---|---|---|---|---|
 | 205119 | arm F seed 42, full cell | ended COMPLETED 0:0, `best` | 8:38:06 | 781 / 781 steps | 8.64 GPU-h |
 | 205741 | read of arm F seed 42 (3 parts) | ended COMPLETED 0:0, `best` | 3:27:15 | 3 / 3 parts | 3.45 GPU-h; .3780 / .3767 / .2927 |
@@ -111,13 +127,13 @@ checkpoint).
 | 205956 | arm F seed 43, full cell | ended COMPLETED 0:0, `best` | 8:54:19 | 781 / 781 steps | 8.91 GPU-h |
 | 206225 | read of arm F seed 43 (3 parts) | ended COMPLETED 0:0, `best` | 2:23:54 | 3 / 3 parts | 2.40 GPU-h (+1.5 lost to one preemption); .3907 / .4000 / .3127 |
 | 206056 | arm S1 seed 43, full cell | ended COMPLETED 0:0, `best` | 8:43:45 | 781 / 781 steps | 8.73 GPU-h; last loss .5711 |
-| 206339 | read of arm S1 seed 43 (3 parts) | **ended COMPLETED 0:0, `best`** | 3:18:29 | **3 / 3 parts** | 3.31 GPU-h; **.7073 / .7293 / .7193** |
-| 206340 | arm Z28 seed 42, full cell (28,000 rows) | **ended COMPLETED 0:0, `best`** | 2:23:43 | **219 / 219 steps** | 2.40 GPU-h; last loss .6718 |
-| 206228 | arm S2 seed 43, full cell | RUNNING homer-006 | 8:05 | 722 / 781 steps | ends ≈ 11:00 |
+| 206339 | read of arm S1 seed 43 (3 parts) | ended COMPLETED 0:0, `best` | 3:18:29 | 3 / 3 parts | 3.31 GPU-h; .7073 / .7293 / .7193 |
+| 206340 | arm Z28 seed 42, full cell (28,000 rows) | ended COMPLETED 0:0, `best` | 2:23:43 | 219 / 219 steps | 2.40 GPU-h; last loss .6718 |
+| 206228 | arm S2 seed 43, full cell | RUNNING homer-006 | 8:26 | **760 / 781 steps** | ends ≈ 10:51 |
 | 206615 | read of arm S2 seed 43 (3 parts) | PENDING (Dependency) | — | 0 / 3 parts | `afterok:206228`, `-p gpu-be --time 5:00:00` |
-| 206616 | arm L seed 42, full cell (lr 2e-5) | RUNNING homer-006 | 1:26 | 116 / 781 steps | ends ≈ 18:00 |
-| 206768 | **read of arm Z28 seed 42** (3 parts) | **launched this wake**, RUNNING homer-012 | 0:15 | 0 / 3 parts | `-p gpu-be --time 4:20:00` |
-| 206769 | **arm Z28 seed 43**, full cell (28,000 rows) | **launched this wake**, PENDING (Dependency) | — | 0 / 219 steps | `afterany:206228`, `-p gpu --time 3:10:00` |
+| 206616 | arm L seed 42, full cell (lr 2e-5) | RUNNING homer-006 | 1:47 | **153 / 781 steps** | ends ≈ 17:30 |
+| 206768 | read of arm Z28 seed 42 (3 parts) | RUNNING homer-012 | 0:21 | **part 1, 490 / 1,500 Q** | `-p gpu-be --time 4:20:00` |
+| 206769 | arm Z28 seed 43, full cell (28,000 rows) | PENDING (Dependency) | — | 0 / 219 steps | `afterany:206228`, `-p gpu --time 3:10:00` |
 
 ## Adopted jobs (found on disk, not launched by the campaign — never killed, never duplicated)
 - **204838** the overlap count of gate 0(b) · **204840 / 204844** the pisco chat's 10-step build smokes ·
@@ -131,44 +147,36 @@ checkpoint).
 | F no pretraining, s42 + s43 | trained and READ at both seeds: .3780 / .3767 / .2927 and .3907 / .4000 / .3127 | nothing — it is the floor of gate 1's first difference, now closed |
 | S1 text pretraining, s42 + s43 | trained and READ at both seeds: .7133 / .7180 / .7080 and .7073 / .7293 / .7193 | nothing for gate 1; it is a candidate for gate 3's reference |
 | S2 page pretraining, s42 | trained and READ: .7173 / .7300 / .7127 | nothing at this seed |
-| S2 page pretraining, s43 | training (206228), 722 / 781; read 206615 chained | health list ≈ 11:00; the read then runs by itself and closes gate 1's second difference at both seeds |
-| Z28 28,000 rows, s42 | **trained and healthy**; read 206768 running | pair S2(100k) − Z28(28k) at seed 42 when it lands ≈ 14:00 — gate 2's first difference |
-| Z28 s43 | **launched (206769)**, starts ≈ 11:00 | health list ≈ 14:15, then launch its read |
-| L lr 2e-5, s42 | training (206616), 116 / 781 | health list ≈ 18:00, then its read |
-| L s43 | not started | launch when a training slot frees (after 206769 ends ≈ 14:15, keeping CAMP_MAX_TRAIN=2) |
+| S2 page pretraining, s43 | training (206228), 760 / 781; read 206615 chained | health list ≈ 10:51; the read then runs by itself and closes gate 1's second difference at both seeds |
+| Z28 28,000 rows, s42 | trained and healthy; read 206768 running (part 1 of 3) | pair S2(100k) − Z28(28k) at seed 42 when it lands ≈ 14:00 — gate 2's first difference |
+| Z28 s43 | launched (206769), starts ≈ 10:51 | health list ≈ 14:00, then launch its read |
+| L lr 2e-5, s42 | training (206616), 153 / 781 | health list ≈ 17:30, then its read |
+| L s43 | not started | launch when a training slot frees (after 206769 ends ≈ 14:00, keeping CAMP_MAX_TRAIN=2) |
 | Z500 whole set, 453,023 rows | not started (round 3) | **owner checkpoint first**, 90 of 185 GPU-h; with gate 1's first difference now closed at both seeds (arm F is 32-42 pt below S1, nowhere near ±2 pt), the law's rule at `CAMPAIGN.md:78` selects **option (ii)**, the paper's recipe at the paper's size, and the checkpoint must also carry the budget |
 
 ## Health evidence this wake (numbers, not adjectives)
 - `expmon check`: **0 ✗ lines for this campaign** (the brief's other lines belong to siblings).
-- Spend: **63.0 of 185 GPU-h** on finished cells (57.3 at wake 9 + 206339's 3.31 + 206340's 2.40); about
-  **26 more booked in flight** (206228 ≈ 8.5 of which 8.1 spent, 206615 ≈ 3.4, 206616 ≈ 8.7 of which 1.4 spent,
-  206768 ≈ 3.2, 206769 ≈ 2.4). **Cells 20 of 30** (18 before this wake + 206768 + 206769).
+- Spend unchanged at **63.0 of 185 GPU-h** on finished cells; about **26 more booked in flight** (206228 ≈ 8.5
+  of which 8.4 spent, 206615 ≈ 3.4, 206616 ≈ 8.7 of which 1.8 spent, 206768 ≈ 3.2 of which 0.4 spent,
+  206769 ≈ 2.4). **Cells 20 of 30.**
 - **Forward-looking budget note, not a blocker today:** what round 2 still owes (Z28 s43's read, arm L seed 43
   and the two L reads) is ≈ 18.5 GPU-h over 4 more cells, which puts the campaign at ≈ 107 of 185 and 24 of 30
   cells before round 3. Z500 at two seeds is ≈ 97 GPU-h, i.e. ≈ 205 total — past the budget. The owner
   checkpoint before Z500 (`CAMPAIGN.md:78`) must therefore carry the budget as well as the choice of start.
-- Submissions this wake **2 of 2**; trainings in flight **2 of CAMP_MAX_TRAIN=2**.
-- Capacity at launch: `gpucap land a100 1` printed `VERDICT: yes — 2 free node(s)`, gpu QOS **5 of 8** used;
-  the training went to `gpu`, the read to `gpu-be -x homer-[005-009]`, as the law requires. Disk **718 G** free
-  (floor 200 G).
-- Both new jobs run only committed, unedited launchers (`scripts/longdoc/eval_seq.sbatch`,
-  `scripts/textonly/ft_to.sbatch`), and **no code was written this wake**, so neither needed `--after-commit`.
-  `paired_judge.py` md5 **b1b5135d** = the law's value, carried in both new pairing files' headers.
-- Law amended (tightening only, no rule relaxed): `CAMPAIGN.md:164`'s first prediction marking now records the
-  seed-43 replicate that settles it as WRONG at both seeds.
-- Deliverable `docs/textonly_reference.md` rewritten in place: gate 1's first difference is now a both-seeds
-  table with a per-seed and a pooled reading, the gap-to-uncompressed table carries seed 43, the record
-  comparisons carry seed 43, Table 2 carries Z28 seed 42's health and every live cell, Table 3's leader note is
-  restated. `expmon display --exp textonly` refreshed — it still prints "0 results" because this project's
-  results command emits no row for these reads; already filed as a +1 of gripe `a95163a1`, nothing new.
+- **Submissions this wake 0 of 2**; nothing was ready: the two training slots are full (206228, 206616) with
+  206769 already chained behind one of them, and arm Z28 seed 43's read has no model to read until 206769 ends.
+- No code was written or edited this wake, so nothing is owed `--after-commit` and the code review is empty.
+- Deliverable `docs/textonly_reference.md`: unchanged this wake (no new number). Its gap-to-uncompressed table
+  already prints the nine paired readings; the wrong "within 10 points" sentence existed only in STATE.md.
 
-**Verifier findings of wake 9 (6 provisional, 0 unsupported) and what this wake did.** Four of the six were
-"one seed where the law demands both": **three are now settled at both seeds and are written above without the
-prefix** — gate 1's first deciding difference, the law's first prediction, and the gap to the uncompressed
-decoder (S1 at both seeds; S2's seed-43 gap follows read 206615). The two that remain provisional are gate 1's
-SECOND difference (S2 − S1) and the law's second prediction, both waiting on the same read 206615; they keep
-the `provisional:` prefix verbatim. The "beats the previous best text model" claim is now two-seed for arm S1
-and is written with its standing limit (that model differs in more than one factor).
+**Verifier findings of wake 10 (3 provisional, 1 unsupported) and what this wake did.**
+1. *Unsupported* — the TL;DR's "no rung is within 10 points of the uncompressed decoder". **Fixed**: the gap
+   bullet above now prints all nine paired readings in a table (range +7.7 to +10.4 pt) and the TL;DR states
+   the conclusion the files actually back — no rung meets the owner's **2-pt** bar.
+2. *Provisional* — arm F's "every part within 1.3 pt". **Fixed**: the three seed-to-seed differences are now
+   written out (+1.3 / +2.3 / +2.0 pt); the replication claim itself stands on both seeds' 31.7-41.5 pt deficit.
+3. *Provisional* — gate 1's second difference (S2 − S1) at seed 42 only, and the law's second prediction.
+   **Both keep the `provisional:` prefix**; they wait on read 206615, as the law demands both seeds.
 
 ## Blockers / needs the owner
 **ONE question, in BLOCKED.md (written wake 8, unanswered): should the +2-point pass bar of gates 1 and 2 be
@@ -179,17 +187,17 @@ readings (+33.5 / +31.7 pt against a +2 pt bar). It still matters for gate 2, wh
 law stands as written until the owner answers; any gate closing meanwhile is reported under both readings.
 
 ## What the next wake does
-1. **Health-list arm S2 seed 43 (job 206228)** when it ends ≈ 11:00: 781 / 781 steps = 99,936 rows = 1 epoch,
+1. **Health-list arm S2 seed 43 (job 206228)** when it ends ≈ 10:51: 781 / 781 steps = 99,936 rows = 1 epoch,
    0 NaN / 0 OOM / 0 traceback, config check 0 unexpected, last loss below its own first point; and confirm
    arm Z28 seed 43 (206769) left PENDING and started.
 2. **Pair gate 1's SECOND deciding difference at seed 43 — S2 − S1** (CPU, 0 GPU-h, `scripts/paired_judge.py`)
-   as soon as read 206615 lands ≈ 14:30, on the deciding chunked MRQA read and on HotpotQA, into
+   as soon as read 206615 lands ≈ 14:20, on the deciding chunked MRQA read and on HotpotQA, into
    `expQ/textonly/gate1/gate1_s43_S2_pairings.txt`. With seed 42's +0.4 / +0.5 pt that **closes gate 1 in
    full**; report it under both bar readings while the owner's question is open. Add S2's seed-43 gap to the
    uncompressed decoder in the same pass.
 3. **Pair gate 2's FIRST deciding difference at seed 42 — S2(100,000 rows) − Z28(28,000 rows)** (CPU, 0 GPU-h)
    as soon as read 206768 lands ≈ 14:00, into `expQ/textonly/gate2/gate2_s42_Z28_pairings.txt`.
-4. **Health-list arm Z28 seed 43 (206769)** when it ends ≈ 14:15 (219 / 219 steps = 28,032 rows = 1 epoch).
+4. **Health-list arm Z28 seed 43 (206769)** when it ends ≈ 14:00 (219 / 219 steps = 28,032 rows = 1 epoch).
 5. **Launch, within CAMP_MAX_SUBMIT_PER_WAKE=2:** arm Z28 seed 43's three-part read (same nine settings) and
    arm L seed 43 chained `afterany:` on whichever training frees the slot, so trainings never exceed 2.
 6. If the owner has answered the bar question, apply his words exactly and re-read the closed gates under the

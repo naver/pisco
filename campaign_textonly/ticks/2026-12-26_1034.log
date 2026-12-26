@@ -1,0 +1,70 @@
+== campaign textonly wake 2026-12-26_1034  reasons=alert  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798248841 live=206769:PENDING,206616:RUNNING,206228:RUNNING,206615:PENDING,206768:RUNNING running=3 pending=2 problems=0 problems_other=0 new=0 gpuh24=60.7 idle_h=0.0 min_util=100 alert=1 unpushed=0 cron=18 daemon=1 disk_gb=718 sig=843852e5 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:206615,206768,206769_max_6h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== session 5e739701-4542-4b81-b7e9-04e316edd06c  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ <persisted-output> (+17 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/5e739701-4542-4b81-b7e9-04e316edd06c/tool-results/b2scwigol.txt
+  ↳ <persisted-output> (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ 10	 (+149 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ 159	## Capacity (+37 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md
+  ↳ 1	# STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) (+196 lines)
+→ Bash: date && cat campaign_textonly/NEXT 2>/dev/null; echo "--- VERIFY ---"; cat .expmon/campaign/textonly/VERIFY.md 2>/dev/null | head -60
+  ↳ Sat Dec 26 10:35:46 AM KST 2026 (+3 lines)
+→ Bash: ls .expmon/campaign/textonly/ && echo "--- gap s42 ---" && cat expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt | head -30
+  ↳ alert.seen (+78 lines)
+→ Bash: for f in expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt expQ/textonly/gate1/gate1_s43_gap_to_uncompressed.txt; do echo "=== $f ==="; grep -n -E '^## |^ALL ' $f; done
+  ↳ === expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt === (+19 lines)
+→ Bash: tail -12 campaign_textonly/known_issues.md && echo "=== head ===" && head -8 campaign_textonly/known_issues.md
+  ↳ | a gate with two question sets passes on one set at one seed and fails on the other at both (gate 3, wake 16: MRQA −2.3 pt s42 / −1.2 pt s43 — the second inside the bar — against HotpotQA −4.6 / −4.5 (+20 lines)
+→ Bash: squeue -u hdejean -h -o "%i %T %M %R" | grep -E '^(206228|206615|206616|206768|206769) ' ; echo "--- 206228 progress ---"; grep -o "'epoch': [0-9.]*" expQ/textonly/ft_to_206228.out 2>/dev/null | tail -1; ls -la expQ/textonly/ft_to_206228.ou…
+  ↳ 206769 PENDING 0:00 (Dependency) (+7 lines)
+→ Bash: tail -c 400 expQ/textonly/ft_to_206228.out | tr '\r' '\n' | tail -3; echo "--- 206616 ---"; tail -c 400 expQ/textonly/ft_to_206616.out | tr '\r' '\n' | tail -3; echo "--- 206768 ---"; tail -5 expQ/longdoc/eval_seq_206768.out 2>/dev/null || …
+  ↳ 97%|█████████▋| 758/781 [8:22:39<14:58, 39.06s/it] (+10 lines)
+Nothing new to launch — the contract's three jobs are still in flight. This wake fixes the verifier's findings in STATE.md.
+→ Bash: cat > campaign_textonly/STATE.md <<'EOF' ⏎ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 11 · 2026-12-26 10:40 · model claude-opus-5 · reason: ALERT — the verifier marked one TL;DR claim ⏎ uns…
+  ↳ 204 campaign_textonly/STATE.md
+→ Bash: cat >> campaign_textonly/known_issues.md <<'EOF' ⏎ | the verifier marks a TL;DR sentence `unsupported` although every number under it is right (wake 11, 2026-12-26: "still no rung is within 10 points of the uncompressed decoder", with a bul…
+  ↳ | a three-part `scripts/longdoc/eval_seq.sbatch` read is PREEMPTED on `gpu-be` and requeued: known_issues row 26 says every attempt regenerates from scratch, which would cost the whole read (job 20622
+→ Bash: expmon note --did "WAKE 11 (alert only): the verifier's finding fixed in STATE.md; nothing launched, nothing decided." --saw "The unsupported claim was the TL;DR's 'no rung is within 10 points of the uncompressed decoder'. The nine paired g…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --did "WAKE 11 (alert only): the verifier's finding fixed in STATE.md; nothing launched, nothing decided." --saw "The unsupported claim was the TL;DR's 'no rung is within 10 points of the uncompressed decoder'. The nine paired g…
+  ↳ expmon note: 149 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:206615,206768,206769 max 5h\nfull\n' > campaign_textonly/NEXT && cat campaign_textonly/NEXT
+  ↳ wake-when job:206615,206768,206769 max 5h (+1 lines)
+**Wake 11 — alert only: the verifier's finding is fixed, nothing launched, nothing decided.**
+
+## Done
+- **Corrected the one unsupported claim.** The previous state file's summary said *"no rung is within 10 points of the uncompressed decoder."* Its own paired files contradict that: the nine gap readings (uncompressed answer accuracy minus the compressed rung's, judge-scored, 1,500 paired questions each) run **+7.7 to +10.4 points**, eight of them *below* 10. The state file now prints all nine in a table and states the conclusion the files back — **no rung meets the owner's 2-point "good enough" bar, smallest gap 7.7 points**.
+- **Corrected one loose quantifier** the verifier flagged: the no-pretraining arm's seed-to-seed differences are **+1.3 / +2.3 / +2.0 points** across the three reads, not "every part within 1.3". The claim it supports is unchanged — that arm collapses at both seeds, 31.7 to 41.5 points below the text-pretrained rung.
+- Added one row to `known_issues.md`: never write a universal "no X is within N points" in a summary; quote the measured range and name the bar by its own value.
+
+## Running now (no change since the brief)
+| job | what it is | progress at 10:36 | ends |
+|---|---|---|---|
+| 206228 | page-pretrained arm, seed 43, question finetune | 760 / 781 steps | ≈ 10:51 |
+| 206768 | read of the 28,000-row rung, seed 42 | part 1 of 3, 490 / 1,500 questions | ≈ 14:00 |
+| 206769 | 28,000-row rung, seed 43 (chained) | not started | ≈ 14:00 |
+| 206615 | read of 206228 (chained) — the last read gate 1 needs | not started | ≈ 14:20 |
+| 206616 | learning-rate arm 2e-5, seed 42 | 153 / 781 steps | ≈ 17:30 |
+
+Submissions used: **0 of 2** — both training slots are full and the seed-43 rung has no saved model to read yet. Spend unchanged at 63.0 of 185 GPU-hours, 20 of 30 cells.
+
+## Next
+Same wait, re-armed: `wake-when job:206615,206768,206769 max 5h` (full model). Then: health-check the two finishing trainings, pair gate 1's second difference at seed 43 (closes gate 1 in full), pair gate 2's first difference at seed 42, and launch the two remaining round-2 cells.
+
+## Your action
+Nothing needed for this fix. **One question still waits on you** (in `campaign_textonly/BLOCKED.md`, written 2026-12-26 03:45, 0 GPU-hours): should the +2-point pass bar be read on the two training seeds **pooled** (3,000 questions) instead of on each seed separately? It changes nothing already decided; it matters for the size-of-finetune gate now running.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:206615,206768,206769 max 5h", "summary": "Alert-only wake: fixed the verifier's two findings in STATE.md and launched nothing. (1) The unsupported TL;DR claim \"no rung is within 10 points of the unco…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=1.9630 turns=18 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:206615,206768,206769 max 5h", "summary": "Alert-only wake: fixed the verifier's two findings in STATE.md and launched nothing. (1) The unsupported TL;DR claim \"no rung is within 10 points of the uncompressed decoder\" was false on its own files — the nine paired gap readings (expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt:10,23,36,45,58,71 and gate1_s43_...:7,18,29) run +7.7 to +10.4 pt, eight of nine below 10; STATE.md now prints a…", "launched": [], "verdicts": [], "gripes": [], "blocked": "One question still open for the owner in campaign_textonly/BLOCKED.md (written wake 8, 2026-12-26 03:45, unanswered): should the +2-point pass bar of gates 1 and 2 be read on the two seeds pooled (3,000 questions) instead of at each seed separately? Cost 0 GPU-hours, undoable, weakens no judge or guard. It changes nothing already decided (gate 1's first difference passes identically either way) bu…"}
+== final:
+{"next":"wake-when","wake_when":"job:206615,206768,206769 max 5h","summary":"Alert-only wake: fixed the verifier's two findings in STATE.md and launched nothing. (1) The unsupported TL;DR claim \"no rung is within 10 points of the uncompressed decoder\" was false on its own files — the nine paired gap readings (expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt:10,23,36,45,58,71 and gate1_s43_...:7,18,29) run +7.7 to +10.4 pt, eight of nine below 10; STATE.md now prints all nine in a table and states the backed conclusion: no rung meets the owner's 2-pt good-enough bar, smallest gap 7.7 pt. (2) Arm F's \"every part within 1.3 pt\" corrected to the three measured seed-to-seed differences +1.3 / +2.3 / +2.0 pt; the collapse still replicates (both seeds 31.7-41.5 pt below S1). The two remaining provisional items (gate 1's second difference S2-S1 at seed 42 only, and the law's second prediction) keep their prefix — they wait on read 206615. One known_issues row added (never write a universal \"no X is within N pt\" in a summary; quote the measured range and name the bar by its own value). Job states unchanged: 206228 at 760/781 steps (ends ~10:51), 206616 at 153/781 (~17:30), 206768 part 1 at 490/1500 questions (~14:00), 206615 and 206769 PENDING on dependencies. 0 of 2 submissions used — both training slots full, and the seed-43 28k rung has no saved model to read yet. Spend unchanged at 63.0 of 185 GPU-h, 20 of 30 cells.","launched":[],"verdicts":[],"gripes":[],"blocked":"One question still open for the owner in campaign_textonly/BLOCKED.md (written wake 8, 2026-12-26 03:45, unanswered): should the +2-point pass bar of gates 1 and 2 be read on the two seeds pooled (3,000 questions) instead of at each seed separately? Cost 0 GPU-hours, undoable, weakens no judge or guard. It changes nothing already decided (gate 1's first difference passes identically either way) but binds gate 2, whose cells are running now."}
+== rc=0 secs=251
+== verify: 16/20
+== codereview: none
