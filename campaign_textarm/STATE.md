@@ -1,235 +1,208 @@
 # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 13 — 2026-12-26 03:15 → 03:50. Woken by an owner `REQUEST` (two of them), not by the wait condition: both
-seed-43 finetunes are still training and neither chained read has started. Work done this wake: **both owner
-requests executed** — the budget answer recorded (nothing left to do, wake 11 had already executed the same words),
-and the **bar audit against the literature and the measured noise**, which found **one bar unsound (gate B) and two
-sound (gates A and C)** and put one question to the owner. One CPU cell launched, 0 GPU-h, which measured the
-number the audit was missing: **the finetune seed floor on gate B's own deciding set, +3.0 pt**. No gate decided.
+Wake 14 — 2026-12-26 10:15 → 11:05. Woken by the wait condition (`job:205958,206202` both ended), no ALERT and no
+owner REQUEST. **GATE A IS DECIDED AT BOTH SEEDS AND PASSES** — the campaign's first gate read at two seeds. Arm B's
+20-step start-up test passed, its seed-42 finetune is training, and its six-set read is now chained behind it
+(1 submission of the 3 allowed). Gate C's seed-43 finetune is at 442 of 499 steps with its read chained.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
 **Settled**
-- **THE SAME RECIPE AT TWO SEEDS MOVES GATE B'S DECIDING SET BY +3.0 pt — the size of its whole pass mark.**
-  Job **206329** (CPU, 0 GPU-h, files already on disk), paired per question, 10,000 bootstrap: T-full seed 42 minus
-  T-full seed 43 on the 600-question held-out page-type set = **.692 vs .662 = +3.0 pt [+0.2, +5.8]**, SE 1.5 pt,
-  49 won / 31 lost, McNemar p .057, n 600 paired. Not one page type: app screens +4.0, hierarchical tables +10.5,
-  web pages +2.0, diagrams +1.3, financial tables −3.0, TAT-QA tables −3.2. So at n 600 the model-vs-model 95%
-  half-width is **±2.8 pt** (80 discordant pairs of 600 = 13.3%, beside gate A's 15.1% at n 1,500) and **1.2 pt
-  pooled over two seeds**. This is the law's required "finetune seed floor" column for this set, which had none.
-- **THE BAR AUDIT (owner REQUEST 2026-12-26 03:09) IS DONE: one bar of three is above what a sound change gains.**
-  Full table in `docs/textarm_results.md` table 2e; the question is `BLOCKED.md` 1.
-  - **gate B — TOO HIGH.** "+3 pt with the 95% interval above 0 at both seeds" on 600 questions: the interval
-    clause needs +2.9 pt and the written bar +3.0 pt, so they are the same number twice, and seed noise alone
-    reproduces it (above). A true +3 passes ≈ 25% of the time, a true +4 ≈ 55%, a true +5 ≈ 80%. Published work on
-    this kind of change: LayoutLLM 2404.05225 **+1.96 pt on DocVQA** for a layout-aware SFT addition (its ablation
-    table), DocR1 **+4.5 / +7.3** on TATDoc / MultiChartQA but with an RL reward *and* a format change
-    (`docs/data_review.md:94`), DocSkill 2610.36759 4.5–11.2 pt for removing whole agent skills (not an added-rows
-    ablation; our card's "+5.5" is unconfirmed by a search of the paper) — all single runs, no seed replicate, no
-    paired interval. Measured in this project at two seeds, on documents: **+3.3 / +2.1** (rebuild, fp32 stage-2
-    weights), **+2.6 / +0.7** (qv), **+1.7 / +2.2** (this campaign's own text arm vs the default finetune),
-    **−0.9 / 0.0** (firstshot, a whole new 160k-row stage 2). **No training change in this project has ever
-    cleared +3 pt at both seeds.**
-  - **gate A — SOUND, untouched.** +2 pt with the interval above 0 at both seeds, n 1,500, half-width ±2.0 pt
-    (multi-hop text) / ±1.1 to ±1.7 (out-of-domain). The change it judges is worth far more than the bar: the first
-    4,000 text rows bought +9.7 / +9.1 pt on multi-hop text, tripling them gives +3.3 pt at seed 42. Published
-    comparison: RAFT 2403.10131 +9.7 pt on HotpotQA (25.62 → 35.28) from a label-format change; compression recipe
-    knobs 3–4 pt (COCOM 2407.09252, xRAG 2405.13792, DEX-Comp 2609.05152).
-  - **gate C — SOUND, untouched.** Its ±2 pt / +6 pt thresholds are an attribution rule between two measured
-    differences, three half-widths apart; seed 42 separated them cleanly (+8.5 vs +1.1).
-  - Also audited, nothing asked: the four cost guards (guards with an interval clause — a strict −2 pt on
-    photographs could never be met, seed floor 1.5 / 3.3 pt); gate 0's 70% label bar (judged, passed: 79.0 / 79.6 /
-    86.0%); arm B's 20-step test (pass conditions, not a score bar); the campaign's headline target of +3 pt on
-    documents (`CAMPAIGN.md:13`), which decides nothing here because no gate reads documents as a deciding set.
-  - **Structural finding, kept in the deliverable:** a bar of the form "the point estimate clears +X at **both**
-    seeds" passes a change truly worth exactly +X about **25% of the time at any test size** — each seed's estimate
-    falls below its own true value half the time. A bigger test does not fix it; pooling the two seeds does
-    (`docs/eval_power_proposal.md:50`).
-- **THE BUDGET QUESTION IS CLOSED.** `REQUEST` 2026-12-26 03:09 repeats the 01:28 answer verbatim: *"option (ii),
-  keep the 120 GPU-hours, run arm B, drop arm S; the job-count limit is already 34 in campaign.conf"*. Wake 11 had
-  already executed exactly that (`CAMPAIGN.md:22` carries "S. same-size twin — DROPPED by the owner, 2026-12-26";
-  `campaign.conf:41` reads `CAMP_MAX_CELLS=34`, set by the owner — the wake may never edit that file). Nothing was
-  left to do; its `BLOCKED.md` section is now deleted, and `REQUEST` and the empty `GATE` with it.
-- **Arm B's 4,000 teacher training answers are written** — job **206036**, COMPLETED 0:0, 00:36:51 on homer-010 =
-  **0.61 GPU-h**. `data/textarm_pagetype_ft_4k_teacher` holds 4,000 rows; columns `docs, doc_images, query,
-  answers, gold_positions, source, query_id, gold_label, mistral_label`, one of each, in the directory layout arm W
-  trained on. Teacher answer byte-identical to the stored answer on ~1,595 of 4,000 rows (39.9%); the bar that
-  matters was gate 0(d)'s **86.0% contains-the-answer** on 100 sampled rows (job 204974, bar 70%).
-- **GATE B'S PRECONDITION PASSES AT BOTH SEEDS, ON BOTH VERSIONS OF THE SET** (unchanged). Paired per question,
-  uncompressed decoder minus the text arm: the **600-question** held-out page-type set **.9167 vs .6917 = +22.5 pt**
-  [+18.8, +26.3] (s42) and **.9167 vs .6617 = +25.5 pt** [+21.8, +29.3] (s43); the **450-question** annotation
-  style check **.7822 vs .6356 = +14.7 pt** (s42) and **.7822 vs .6378 = +14.4 pt** (s43). Bar ≥ +10 pt at both
-  seeds. Jobs 205960 / 205961 / 205962, 1.07 GPU-h, `expQ/textarm/gate_b/precondition.txt`, deliverable table 2d.
-  Headroom is in tables (+45 to +56 pt), web pages (+23 to +25) and diagrams (+19 to +21); app screens are
-  saturated (+1.3 / +5.3).
-- **GATE 0 PASSES ON EVERY CHECK RUN; CLOSED for arms R and W**, 1.2 GPU-h of the 1.5 budgeted (table 1). Load
-  bearing: the pairing tool re-derives **+9.7 pt** (s42) / **+9.1 pt** (s43), gives **+0.000** on a self-pair, and
-  recovers **+18.3 pt** uncompressed − default finetune on documents (`expQ/textarm/gate0/instrument.txt` lines
-  7 / 15 / 23 / 32); **41.4%** of the 4,000 text training rows are cut at the 256-token limit (job 204721); arm W's
-  rows label **79.0%** of 12,000 against a 70% bar (204934); arm B's four new sets give **0 images confirmed by
-  pixels** against all 8 evaluation sets (204972); arm B's own rows label **86.0%** (204974). **Arm B's last
-  gate-0 item is its 20-step test** (206202, queued behind arm W seed 43).
-- **provisional (seed 42 only): GATE C SEPARATES THE TEXT ARM'S TWO CHANGES, AND THE ROWS CARRY IT.** Multi-hop
-  text at 10 paragraphs, paired n 1,500: **the 4,000 text rows alone** (arm R − default finetune, both at the
-  256-token cut) = **.6633 vs .5780 = +8.5 pt** [+6.5, +10.6] p .000, 187 won / 59 lost; **the chunk limit alone**
-  (T-full − arm R) = **.6753 vs .6633 = +1.1 pt** [−0.3, +2.6] p .168, 76 / 59. They sum to the recorded +9.7 pt.
-  Job 205804, `expQ/textarm/gate_c/armR_s42_pairings.txt`. **Seed 43 (205959) must replicate.** Listed second
-  difference: arm R trains 499 optimizer steps against the default finetune's 437, so this pair cannot separate
-  "4,000 text rows" from "4,000 more rows of any kind" — that was arm S's job, and arm S is dropped, so **that
-  follow-up is parked, not answered**.
-- **provisional (seed 42 only): GATE A CLEARS ITS BAR — 12,000 text rows beat 4,000.** Arm W − T-full, same seed,
-  paired n 1,500: multi-hop text **.7073 vs .6753 = +3.3 pt** [+1.3, +5.2] p .001, 138 / 89. Out-of-domain text
-  +1.1 pt [−0.7, +2.9]. Cost guard holds: documents −1.4 pt [−3.3, +0.3], photographs +0.3 pt [−1.3, +1.8].
-  Against the default finetune: +12.9 pt multi-hop, +3.4 pt out-of-domain, flat on documents and photographs. All
-  of it in bridge questions (+4.2 pt, n 1,197); comparison −0.3 pt (n 303). Job 205797,
-  `expQ/textarm/gate_a/armW_s42_vs_Tfull.txt`. **Seed 43 (205957) running.** Watch item, deciding nothing:
-  held-out documents −3.8 pt [−8.2, +0.3] (n 365).
-- **Both seed-42 finetunes are complete and healthy, 1 epoch each.** Arm W (204936) 624/624 steps = 39,936 of
-  40,000 rows, 13.8 GPU-h, 0 NaN / 0 OOM / 0 traceback, config check `6 difference(s), 0 unexpected -> OK`,
-  last-10 training loss mean .354 beside T-full s42's .3673 (health only). Arm R (204810 + 205796) 499/499 steps =
-  31,936 rows, 18.3 GPU-h, `5 difference(s), 0 unexpected -> OK`, last-10 loss mean .380.
+- **GATE A PASSES AT BOTH SEEDS: tripling the question finetune's text rows (4,000 → 12,000) buys text accuracy.**
+  Arm W minus the text arm `ft_Tfull` at the **same** seed, paired per question, Qwen3-8B rubric judge, cap 512:
+  - **multi-hop text (HotpotQA, 10 paragraphs, n 1,500 per seed)** — .7073 vs .6753 = **+3.3 pt [+1.3, +5.2]**
+    p .001 (138 won / 89 lost) at seed 42; .7013 vs .6760 = **+2.5 pt [+0.9, +4.3]** p .005 (106 / 68) at seed 43.
+    Bar ≥ +2 pt with the interval above 0 at both seeds → **PASS**.
+  - **out-of-domain text (MRQA, 6 sources, n 1,500)** — +1.1 pt [−0.7, +2.9] p .252 (s42) and **+2.1 pt
+    [+0.6, +3.6]** p .006 (s43). Passes at seed 43 only; the law's "MRQA **or** HotpotQA" does not need it.
+  - **Pooled over the two seeds (n 3,000 question-seed pairs; reported, no bar in this law):** multi-hop
+    **+2.9 pt [+1.6, +4.2]** p .000 (244 / 157), out-of-domain **+1.6 pt [+0.5, +2.8]** p .007, both seeds positive
+    on both sets — so it would also clear the owner's 2026-12-24 mark (pooled ≥ +2 pt, both seeds positive).
+  - Jobs **205797** (seed 42) and **205958** (seed 43); artefacts `expQ/textarm/gate_a/armW_s43_vs_Tfull.txt`,
+    `armW_pooled_vs_Tfull.txt`, `armW_s4{2,3}_vs_ftD.txt`, pooled inputs `gate_a/pool_{W,Tfull}_<set>.json`.
+- **THE COST, REPORTED AND NOT HIDDEN: about 1.5 pt of documents, all of it infographics.** The per-seed cost guard
+  holds as the law words it (each ≥ −2 pt, or its interval not wholly below 0): documents −1.4 pt [−3.3, +0.3] (s42)
+  and −1.6 pt [−3.5, +0.4] (s43); photographs +0.3 and +1.5 pt. **Pooled at n 3,000 the document cost is −1.5 pt
+  [−2.8, −0.2] p .027 — an interval wholly below 0** — and it is entirely infographics (−3.0 pt [−5.4, −0.6],
+  n 1,000); scanned documents −0.5 and slides −1.0 are inside the noise. The law's own prediction said "cost nothing
+  on documents": that half is now **marked WRONG** in `CAMPAIGN.md:154`, its size half (+1 to +3 pt on HotpotQA)
+  marked right.
+- **AGAINST THE RECIPE A NEW CHAIN WOULD REPLACE (the default finetune `ft_D`), at both seeds:** multi-hop text
+  **+12.9 / +11.7 pt**, out-of-domain **+3.4 / +3.1 pt**, documents **+0.3 / +0.6 pt (flat)**, photographs
+  −0.8 / +1.1 pt (flat). **Arm W therefore does NOT meet the campaign's headline target of ≥ +3 pt over `ft_D` on
+  documents at both seeds (`CAMPAIGN.md:13`)** — it is flat there. More text rows buy text, not documents.
+- **Not a length artefact, and both reads healthy.** Arm W writes SHORTER answers than its baseline on every set at
+  seed 43 (45.9 vs 49.5 characters multi-hop, 37.2 vs 41.2 out-of-domain, 15.2 vs 16.1 documents, 34.7 vs 39.3
+  photographs). Every row judged on all 12 files, `judge_unparseable` 0, 0 `exceeds` in either log, 2 of 13,730
+  answers over 1,200 characters (0.01%, bar 5%), 0 empty predictions. The seven eval-code md5s of job 205958 equal
+  the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35,
+  judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d).
+- **ARM W SEED 43 TRAINED AND HEALTHY** — job **205957**, COMPLETED 0:0 13:25:20 homer-006 = **13.4 GPU-h**, 624/624
+  steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN / 0 OOM / 0 traceback, config check `6 difference(s), 0 unexpected
+  -> OK` (`ft_ta_205957.out:98`), last-10 training loss mean **.3498** beside T-full s43's .3676 (health only), final
+  eval_loss .5053 Rouge-L .7255, 76–78 s/step throughout. The two seeds train to the same place (.354 / .3498).
+- **ARM B MAY TRAIN, AND IS TRAINING: its 20-step start-up test PASSED** — job **206202**, COMPLETED 0:0 00:33:28 =
+  0.56 GPU-h, 20/20 steps = 1,280 rows, config check `7 difference(s), 0 unexpected` (the 7th is the smoke's own
+  `max_steps`, `known_issues.md` row 96 — read the allow-list, not the count), loss .5181 → .4804, grad_norm .21–.29,
+  0 NaN / 0 OOM / 0 traceback, **83.6 s/step** read from the bar's own deltas. Plumbing: it decides nothing.
+  **Gate 0 is now CLOSED for all three arms**, 1.8 GPU-h against the 1.5 budgeted.
+- **GATE B'S PASS MARK IS UNSOUND AND IS WITH THE OWNER** (unchanged this wake, `BLOCKED.md` 1). The same recipe at
+  two seeds moves gate B's own 600-question deciding set by **+3.0 pt [+0.2, +5.8]**, SE 1.5, 49 won / 31 lost,
+  McNemar p .057 (job **206329**, CPU, 0 GPU-h) — pure seed noise reproduces the whole written bar at one seed. A
+  true +3 passes "+3 at both seeds" about 25% of the time. Recommendation on record: the owner's own 2026-12-24 mark
+  (two seeds pooled ≥ +2 pt, both positive) on the same set, 0 extra GPU-hours.
+- **GATE B'S PRECONDITION PASSES AT BOTH SEEDS ON BOTH VERSIONS OF THE SET** (unchanged). Uncompressed decoder minus
+  the text arm: 600-question held-out page-type set **+22.5 pt** [+18.8, +26.3] (s42) and **+25.5 pt** [+21.8, +29.3]
+  (s43); the 450-question annotation-style twin **+14.7 pt** (s42) and **+14.4 pt** (s43). Bar ≥ +10 pt at both
+  seeds. Jobs 205960 / 205961 / 205962, 1.07 GPU-h, `expQ/textarm/gate_b/precondition.txt`.
+- **ARM B'S 4,000 TEACHER TRAINING ANSWERS ARE WRITTEN** — job **206036**, 0.61 GPU-h,
+  `data/textarm_pagetype_ft_4k_teacher`, 4,000 rows, one of each column, `[relabel] 4000/4000 2084s`. The quality bar
+  that matters is gate 0(d)'s **86.0%** contains-the-answer on 100 sampled rows (job 204974, bar 70%).
+- **GATE 0 PASSES ON EVERY CHECK** (table 1 of the deliverable). Load bearing: the pairing tool re-derives +9.7 pt
+  (s42) / +9.1 pt (s43), gives +0.000 on a self-pair and recovers +18.3 pt uncompressed − default finetune on
+  documents (`expQ/textarm/gate0/instrument.txt` lines 7 / 15 / 23 / 32); **41.4%** of the 4,000 text training rows
+  are cut at the 256-token limit (204721); arm W's rows label 79.0% of 12,000 and its 8,000 NEW rows 76.2–81.2%
+  (204934 / 204960 / `gate0/new_rows_bound.txt`); arm B's four new sets give **0 images confirmed by pixels** against
+  all 8 evaluation sets (204972) and label 86.0% (204974).
+- **THE BUDGET QUESTION IS CLOSED** (owner REQUEST 2026-12-26 01:28, repeated 03:09): *"option (ii), keep the 120
+  GPU-hours, run arm B, drop arm S; the job-count limit is already 34 in campaign.conf"*. Executed at wake 11:
+  `CAMPAIGN.md:22` carries the drop, `campaign.conf:41` reads `CAMP_MAX_CELLS=34` (set by the owner — the wake may
+  never edit that file).
+- **provisional (seed 42 only): GATE C SEPARATES THE TEXT ARM'S TWO CHANGES, AND THE ROWS CARRY IT.** Multi-hop text,
+  paired n 1,500: the 4,000 text rows alone (arm R − default finetune) = **+8.5 pt** [+6.5, +10.6] p .000, 187 / 59;
+  the chunk limit alone (T-full − arm R) = **+1.1 pt** [−0.3, +2.6] p .168, 76 / 59. They sum to the recorded +9.7 pt.
+  Job 205804. **Seed 43 (205959 → read 205969) must replicate.** Listed second difference: arm R trains 499 optimizer
+  steps against the default finetune's 437, so this pair cannot separate "4,000 text rows" from "4,000 more rows of
+  any kind" — arm S was to do that and is dropped, so that follow-up is **parked, not answered**.
 - **provisional: the step rate tracks neither machine nor recipe** (the verifier calls the causal reading an
-  uncontrolled inference, and the deliverable says so): arm R's seed-42 cell ran 120–148 s/step over steps 21–320
-  and 86–94 over 321–439, one node, one recipe, restart 0; arm W's own cell holds 75–82 s/step throughout. The
-  operational consequence stands whatever the cause: `--time` is sized from the slowest regime an arm's OWN full
-  cell has shown — which is where arm B's 29 h comes from.
-- **The hand-off `e84bf8` is DONE and nothing has to be re-run** (`scripts/relabel_mm_teacher.py` keeps an existing
-  `gold_label`; pisco chat, test job 206231, 13/13 checks, committed at HEAD 856ffb7). Arm B's own labelling ran
-  before the fix and did not need it: its source `data/textarm_pagetype_ft_4k` carries no `gold_label` column.
+  uncontrolled inference, and the deliverable says so): arm R's seed-42 cell ran 120–148 s/step over steps 21–320 and
+  86–94 over 321–439, one node, one recipe, restart 0; arm W's cells hold 75–82 s/step. The operational consequence
+  stands whatever the cause: `--time` is sized from the slowest regime an arm's OWN full cell has shown.
 
 **Open, and running**
-- **Arm W seed 43 — job 205957**, at **417 of 624 steps** (26,688 of 40,000 rows) after 8 h 57, 75 s/step, ≈ 4 h 20
-  of steps left → ends ≈ **07:35 on 2026-12-26**, inside `--time 18:30:00`. Loss .3708, grad norm .33, epoch 0.657,
-  0 NaN / 0 OOM / 0 traceback.
-- **Arm W seed 43's gate-A read — job 205958**, chained `afterok:205957`, the same six sets in the same order as
-  205797, `--time 3:00:00` on `gpu-be`. Starts ≈ 07:35, ends ≈ 09:35.
-- **Arm R seed 43 — job 205959**, at **252 of 499 steps** (16,128 of 31,936 rows) after 8 h 56, 123 s/step, ≈ 8 h 25
-  of steps left → ends ≈ **12:20 on 2026-12-26**, inside `--time 26:30:00`. Loss .3829, grad norm .30, epoch 0.501,
-  0 NaN / 0 OOM / 0 traceback. Still the off-GPU-bound regime of its seed-42 twin (`known_issues.md` row 107) — not
-  a hang, no action.
-- **Arm R seed 43's gate-C read — job 205969**, chained `afterok:205959`, mirrors 205804 token for token.
-- **Arm B's 20-step start-up test — job 206202**, `--dependency afterany:205957`: starts ≈ 07:35, ends ≈ 08:05.
-  Pass conditions, fixed at wake 11: config check `0 unexpected`, loss finite, 0 NaN, no OOM; its **per-step
-  deltas** (never the tqdm bar's first-ten average, `known_issues.md` row 106) are read beside arm B's `--time`.
-- **Arm B seed 42's full finetune — job 206259**, `scripts/textarm/ft_ta.sbatch B 42`, 563 steps = 36,000 rows,
-  `-p gpu`, `--time 29:00:00`, `--dependency afterok:206202`, so a config-check failure (launcher exit 3) or any
-  non-zero training exit **blocks** it. Expected start ≈ 08:10, end between 21:30 today and 08:00 tomorrow.
-- **Arm B seed 43 is NOT submitted on purpose** — the law's seed order: seed 43 follows only once seed 42's
-  deciding read shows its CI is not wholly below 0.
-- **Gate B's pass mark is with the owner** (`BLOCKED.md` 1). It blocks nothing today: arm B has not run a step, and
-  the bar is needed only at its read, ≈ 24 h away. The owner's REQUEST says in as many words to keep the rest of
-  the law running meanwhile, so `NEXT` is a wait on the jobs, not `waiting-owner`.
+- **Arm R seed 43 — job 205959**, at **442 of 499 steps** (28,288 of 31,936 rows) after 15 h 57, 125 s/step, ≈ 2 h of
+  steps left → ends ≈ **12:20 today**, inside `--time 26:30:00`. Loss .3782, grad norm .14, epoch 0.882, 0 NaN / 0 OOM
+  / 0 traceback. Still the off-GPU-bound regime of its seed-42 twin (`known_issues.md` row 107) — not a hang.
+- **Arm R seed 43's gate-C read — job 205969**, chained `afterok:205959`, mirrors 205804 token for token. Starts
+  ≈ 12:20, ends ≈ 13:20. **It decides gate C.**
+- **Arm B seed 42 — job 206259**, at **79 of 562 steps** (5,056 of 35,968 rows) after 1 h 54, 85–88 s/step → ends
+  ≈ **21:50 today**, far inside `--time 29:00:00`. Loss .4398, grad norm .17, epoch 0.125, 0 NaN / 0 OOM / 0
+  traceback, config check `6 difference(s), 0 unexpected -> OK`.
+- **Arm B seed 42's gate-B read — job 206772, submitted this wake**, chained `afterok:206259`, six sets in one job
+  with the two DECIDING ones first so a requeue keeps them: `data/textarm_pagetype_ft_4k_holdout` (600),
+  `…_holdout_annot` (450), then the four cost guards (documents, photographs, `CML=4096` MRQA, `TOPK=10` HotpotQA).
+  `--time 2:45:00` from measurement (the page-type pair took 23:30 for 1,050 questions in job 205961; the four guards
+  are job 205958's 1:58:05 less its two held-out sets), `-p gpu-be --exclude='homer-[005-009]'`.
+- **Arm B seed 43 is NOT submitted on purpose** — the law's seed order: seed 43 follows only once seed 42's deciding
+  read shows its interval is not wholly below 0.
+- **Gate B's pass mark is with the owner** (`BLOCKED.md` 1). It blocks nothing until job 206772 lands tonight.
 
 ## Owned jobs (jobid | arm | state | elapsed | epoch or rows seen | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| 206329 | bar audit, CPU | COMPLETED 0:0, `best` | seconds | 600 paired questions | **0 GPU-h**; seed floor on gate B's set +3.0 pt [+0.2, +5.8] |
-| 206259 | B, seed 42, full | PENDING (Dependency) | — | 563 steps = 36,000 rows | `afterok:206202`, `--time 29:00:00` |
-| 206202 | B, seed 42, 20-step test | PENDING (Dependency) | — | 20 steps = 1,280 rows | `afterany:205957`, `--time 1:10:00` |
-| 205957 | W, seed 43, full | RUNNING `gpu` homer-006 | 8 h 57 | 417 of 624 steps = 26,688 of 40,000 rows | healthy, ends ≈ 07:35 |
-| 205958 | W, seed 43, gate-A read | PENDING (Dependency) | — | 6 sets: 1,500 / 1,500 / 365 / 500 / 1,500 / 1,500 | `afterok:205957`, `--time 3:00:00` |
-| 205959 | R, seed 43, full | RUNNING `gpu` homer-008 | 8 h 56 | 252 of 499 steps = 16,128 of 31,936 rows | healthy, ends ≈ 12:20 |
-| 205969 | R, seed 43, gate-C read | PENDING (Dependency) | — | 2 sets × 1,500 questions | `afterok:205959`, `--time 1:30:00` |
+| 206772 | B, seed 42, gate-B read | PENDING (Dependency) | — | 6 sets: 600 / 450 / 1,500 × 4 | `afterok:206259`, `--time 2:45:00`, submitted this wake |
+| 206259 | B, seed 42, full | RUNNING `gpu` homer-006 | 1 h 54 | 79 of 562 steps = 5,056 of 35,968 rows | healthy, ends ≈ 21:50 today |
+| 205959 | R, seed 43, full | RUNNING `gpu` homer-008 | 15 h 57 | 442 of 499 steps = 28,288 of 31,936 rows | healthy, ends ≈ 12:20 today |
+| 205969 | R, seed 43, gate-C read | PENDING (Dependency) | — | 2 sets × 1,500 questions | `afterok:205959`; decides gate C |
+| 206202 | B, seed 42, 20-step test | COMPLETED 0:0, `best` | 00:33:28 | 20 steps = 1,280 rows | 0.56 GPU-h; all pass conditions met |
+| 205957 | W, seed 43, full | COMPLETED 0:0, `best` | 13:25:20 | 624 of 624 steps = 39,936 rows | 13.4 GPU-h, `expQ/textarm/ft_W_s43/model` |
+| 205958 | W, seed 43, gate-A read | COMPLETED 0:0, `best` | 01:58:05 | 6 sets, 6,865 answers | 2.0 GPU-h; gate A decided |
+| 206329 | bar audit, CPU | COMPLETED 0:0, `best` | seconds | 600 paired questions | 0 GPU-h; seed floor on gate B's set +3.0 pt |
 | 206036 | B, teacher labels | COMPLETED 0:0, `best` | 00:36:51 | 4,000 of 4,000 rows | 0.61 GPU-h; dataset written, columns clean |
 | 205960 / 205961 / 205962 | B precondition | COMPLETED 0:0, `best` | 00:23:45 / 00:23:30 / 00:16:41 | 600 + 450 questions each | 1.07 GPU-h; precondition PASSES |
-| 204936 | W, seed 42, full | COMPLETED 0:0, `best` | 13:50:11 | 624 of 624 steps = 39,936 rows | 13.8 GPU-h, `expQ/textarm/ft_W_s42/model` |
+| 204936 | W, seed 42, full | COMPLETED 0:0, `best` | 13:50:11 | 624 of 624 steps = 39,936 rows | 13.8 GPU-h |
 | 205796 | R, seed 42, full (resume) | COMPLETED 0:0, `best` | 03:20:35 | 400 → 499 steps = 31,936 rows | 3.3 GPU-h; whole cell 18.3 GPU-h |
-| 205797 | W, seed 42, gate-A read | COMPLETED 0:0, `best` | 02:00:19 | 6 sets, 6,865 answers | 2.0 GPU-h, gate A table 2b |
-| 205804 | R, seed 42, gate-C read | COMPLETED 0:0, `best` | 00:58:10 | 2 sets, 3,000 answers | 1.0 GPU-h, gate C table 2a |
-| 204810 | R, seed 42, full (take 1) | TIMEOUT 0:0, `closed` | 15:00:24 | 439 of 499 steps | superseded by 205796; 1 of the 2 allowed relaunches spent |
+| 205797 | W, seed 42, gate-A read | COMPLETED 0:0, `best` | 02:00:19 | 6 sets, 6,865 answers | 2.0 GPU-h |
+| 205804 | R, seed 42, gate-C read | COMPLETED 0:0, `best` | 00:58:10 | 2 sets, 3,000 answers | 1.0 GPU-h |
+| 204810 | R, seed 42, full (take 1) | TIMEOUT 0:0, `closed` | 15:00:24 | 439 of 499 steps | superseded by 205796; 1 of 2 allowed relaunches spent |
 | 204972 / 204974 / 204973 / 204963 / 204962 | B, gate-0 and set builds | ended, `best` | 26 / 4 / 4 / 2 min, 50 s | 22,600 images; 100 rows; 800 rows; 450 Q; 5,200 rows | 0 pixel matches; 86.0%; 0 failing rows; `gold_pages_shared=0` |
 | 204960 / 204934 / 204827 | W, gate 0(d) | ended (`best`, `best`, `closed`) | seconds / 10 s / 2:30 | 4,000 / 12,000 rows | 79.6% / 79.0%; 204827 superseded (duplicated column) |
-| 204935 / 204809 | 20-step tests, arms W / R | COMPLETED 0:0, `best` | 29:27 / 33:54 | 20 steps = 1,280 rows each | 0.49 GPU-h; 84.3 s/step |
+| 204935 / 204809 | 20-step tests, arms W / R | COMPLETED 0:0, `best` | 29:27 / 33:54 | 20 steps = 1,280 rows each | 0.49 GPU-h |
 | 204826 | W, teacher labels | COMPLETED 0:0, `best` | 1:31:35 | 12,000 rows | 1.53 GPU-h |
 | 204811 / 204723 / 204733 / 204734 / 204721 | G0 prep cells | ended, verdicts recorded | — | — | gate 0 table 1 |
 
 ## Adopted jobs (found in this project, not launched by the campaign — never killed, never duplicated)
-- **204646 / 204647** — the baseline reads of T-full seeds 42 / 43 on documents, photographs, held-out documents
-  and held-out charts. Verdicts recorded with their numbers; the paired table is `docs/textarm_results.md` 2c.
-- **204718–204724, 204733, 204734, 204780, 204811–204813, 204823, 204824, 204915, 204916** — gate-0 prep, the
-  arm-B trial builds, the annotation-set smoke and the containment measurement, run by the pisco chat under its
-  own label with outputs under `expQ/textarm/`. Adopted as evidence.
+- **204646 / 204647** — the baseline reads of T-full seeds 42 / 43 on documents, photographs, held-out documents and
+  held-out charts. Verdicts recorded with their numbers; the paired table is `docs/textarm_results.md` 2c.
+- **204718–204724, 204733, 204734, 204780, 204811–204813, 204823, 204824, 204915, 204916** — gate-0 prep, the arm-B
+  trial builds, the annotation-set smoke and the containment measurement, run by the pisco chat under its own label
+  with outputs under `expQ/textarm/`. Adopted as evidence.
 
 ## Open arms and the next decision for each
 | arm | what varies | gate | status this wake |
 |---|---|---|---|
-| G0 feasibility | — | gate 0(a) stops the campaign on failure | **PASS on every check run**; only arm B's 20-step test is owed (206202, queued) |
-| R — text cut 1024 → 256 (part c) | `collator_kwargs.compressor_max_length` | gate C vs T-full **and** vs the default finetune | **seed 42: the ROWS carry it** (+8.5 vs +1.1 pt). Seed 43 at 252 of 499 steps, read chained (205969). Bar audited **sound** |
-| W — text rows 4,000 → 12,000 (part a) | the text rows (+ a 4.9% label refresh of the shared 4,000) | gate A vs T-full, same seed | **seed 42 CLEARS the bar** (+3.3 pt). Seed 43 at 417 of 624 steps, read chained (205958). Bar audited **sound** |
-| B — +4,000 page-type rows (part b) | the new rows | gate B on the 600-question held-out new-type set | finetune queued (206259 behind the test 206202); precondition passes at both seeds on both versions; **its bar is the one open owner question** — seed noise alone moves this set +3.0 pt |
+| G0 feasibility | — | gate 0(a) stops the campaign on failure | **CLOSED, PASS on every check** — arm B's 20-step test was the last item (206202) |
+| R — text cut 1024 → 256 (part c) | `collator_kwargs.compressor_max_length` | gate C vs T-full **and** vs the default finetune | **seed 42: the ROWS carry it** (+8.5 vs +1.1 pt). Seed 43 at 442 of 499 steps, read chained (205969), decides today. Bar audited **sound** |
+| W — text rows 4,000 → 12,000 (part a) | the text rows (+ a 4.9% label refresh of the shared 4,000) | gate A vs T-full, same seed | **DECIDED, PASS at both seeds** (+3.3 / +2.5 pt multi-hop text; pooled +2.9). Flat on documents vs `ft_D`; −1.5 pt pooled on documents vs T-full, all infographics |
+| B — +4,000 page-type rows (part b) | the new rows | gate B on the 600-question held-out new-type set | **seed 42 TRAINING** (206259, 79 of 562 steps), read chained (206772). Precondition passes at both seeds on both versions; **its bar is the one open owner question** |
 | S — same-size twin | total rows back to 32,000 | gate S | **DROPPED by the owner 2026-12-26**; its question is parked, not answered |
 
 ## Health evidence this wake (numbers, not adjectives)
-- Both seed-43 finetunes read from their OWN logs, not from a verdict: `grep -c -iE 'nan|out of memory|Traceback'`
-  returns **0** in each; per-step tqdm deltas `415 → 416 → 417/624 [8:57:23<4:19:37, 75.26s/it]` (205957) and
-  `250 → 251 → 252/499 [8:56:28<8:28:56, 123.63s/it]` (205959); last logged losses `0.3708 / grad_norm 0.3281 /
-  epoch 0.6571` (205957) and `0.3829 / 0.3027 / 0.5010` (205959) — all finite.
-- Job 206329 before it ran: `expmon launch --dry-run` printed `partition=gpu-be constraint=- exclude=-
-  time=0:20:00`; both input files exist and are **different** (md5 `27baee48` vs `cde89ce6`, equal byte size is a
-  coincidence of the fixed JSON shape); `scripts/paired_judge.py` md5 **b1b5135d**, unchanged from gate 0(a), so the
-  number pairs with every other read of this campaign. Exit code 0, `n: A 600, B 600, paired 600`.
-- **Spend: about 41.9 GPU-h of 120 done** (unchanged — this wake's only cell cost 0 GPU-h), **about 47 queued or
-  running**, **≈ 106 projected** of 120.
-- **Cells: 31 launched of CAMP_MAX_CELLS=34.** Arm B still needs 3 (seed 43 + 2 reads) = 34 exactly, so **the spare
-  that covered the law's pre-authorised relaunch is now spent** on 206329. Submissions this wake: **1 of 3**.
+- All three training logs read directly, not from a verdict: `grep -c -iE 'nan|out of memory|Traceback'` returns **0**
+  in each of `ft_ta_205957.out`, `ft_ta_206202.out`, `ft_ta_206259.out`; config check `0 unexpected` in all three
+  (lines 98 / 101 / 102); per-step deltas `623 → 624/624 [13:23:09, 77.23s/it]` (205957), `20/20 [31:28, 83.59s/it]`
+  (206202), `75 → 79/562 [1:54:24, 87.73s/it]` (206259).
+- Gate-A read 205958: six `eval_seq set N rc=0`, `unparseable: 0` six times, **0** matches for `exceeds` in the log,
+  6/6 result files with n = 1500/1500/365/500/1500/1500, 2 answers over 1,200 characters of 6,865, 0 empty.
+- Pooling checked before it was used: the two pooled files hold **3,000** records each and `paired_judge` reports
+  `n: A 3000, B 3000, paired 3000` — the per-seed `#s42` / `#s43` suffix is what keeps the ids from colliding (new
+  `known_issues.md` row; a naive concatenation reports 1,500 with no warning).
+- **Spend: about 57.9 GPU-h of 120 done, about 34.5 running or queued, ≈ 108 projected** of 120.
+- **Cells: 32 launched of CAMP_MAX_CELLS=34.** Exactly the two arm-B seed-43 cells are left, so a pre-authorised
+  relaunch of any cell would need a cap raise only the owner can make (flagged below, not yet a question).
+  Submissions this wake: **1 of 3**.
 
 ## Alerts handled this wake
-- **Two owner REQUESTs, both executed, then `REQUEST` and the empty `GATE` deleted** (`known_issues.md`: an empty
-  `GATE` written in the same minute as a `REQUEST` is a by-product of `expmon campaign resolve`, not a second owner
-  message — open gripes 5ed90ed7 / 8e2c2ac4, already +1'd; not +1'd again this wake, nothing new to add).
-- **The answered budget question is deleted from `BLOCKED.md`**, which the owner's REQUEST authorises; earlier wakes
-  had to leave it byte-for-byte because the tick restored it unanswered.
-- No ALERT. The verifier (12/16) marked 4 claims `provisional` and **0 unsupported**; all four are carried with the
-  `provisional:` prefix above, and the one it questioned hardest (the owner's answer being in and executed) is
-  restated as the three checkable facts it rests on — `CAMPAIGN.md:22`, `campaign.conf:41`, the 01:28 REQUEST text.
+- None. No ALERT, no REQUEST, no GATE. The verifier marked 5 claims `provisional` and **0 unsupported** at the last
+  pass; the two it questioned hardest are restated above with the files they rest on, and the "39.9% teacher-identical"
+  denominator it called wrong is replaced by the bar that matters (86.0% contains-the-answer, job 204974).
 
 ## Law changes this wake
-- **None, by design.** A bar may only be changed by the owner (the REQUEST says so in as many words: *"Do NOT
-  change a bar yourself"*), so gate B's bar is proposed in `BLOCKED.md`, not edited in `CAMPAIGN.md`.
-- `known_issues.md`: one row added — a bar written as "≥ +X pt **with the interval above 0**" is really a bar of
-  `max(X, 1.96 × SE)`, which at a smaller-than-usual n is the interval clause, not X; compute the half-width from an
-  existing read on that set before the cell runs.
+- **`CAMPAIGN.md:54` corrected:** arm B is **562** steps for one epoch, not 563 — 36,000 rows at batch 64 drop the
+  last partial batch, exactly as arm W's 624 (not 625) did. Measured on job 206259's own progress bar. A correction of
+  arithmetic, not a relaxed bar.
+- **`CAMPAIGN.md:154` prediction marked half WRONG and kept:** "arm W's 12,000 rows … cost nothing on documents or
+  photos" — photographs cost nothing, documents do not (pooled −1.5 pt [−2.8, −0.2], all infographics). Its size half
+  (+1 to +3 pt on HotpotQA over T-full) is right (+3.3 / +2.5).
+- `known_issues.md`: one row added — nothing in expmon pools two seeds, and `paired_judge.py` keys records by
+  `query_id`, so concatenating two seeds silently gives 1,500 pairs instead of 3,000 unless each id is suffixed.
 
 ## Deliverable
-- `docs/textarm_results.md`: **new table 2e, the bar audit** (each unjudged bar × the noise at its n × the
-  published gain for that kind of change × what pisco measured at two seeds × verdict), the structural note that a
-  both-seeds point-estimate bar has ≈ 25% power at a true gain equal to the bar, and table 2c's gate-B line
-  rewritten (owner checkpoint answered, finetune queued, bar with the owner).
-- `BLOCKED.md`: one question, four options with their pass rates, one recommendation costing 0 GPU-hours.
-- Posted to the sibling campaigns (`passes`, `textonly`, `textslots`), which all judge on two seeds:
-  news `n8fb91e` — the +3.0 pt seed floor at n 600 and the 25%-at-any-n property, proof job 206329.
-- `display_textarm.html` not refreshed: no arm decided this wake.
+- `docs/textarm_results.md` rewritten whole: **table 2b is now the decided gate A at both seeds**, with the pooled
+  column the law asks for, the difference to the default finetune at both seeds, the per-source split
+  (bridge +3.4 pooled, comparison +1.0), the infographics cost, mean answer length and the cap share; table 1 closed
+  for all three arms; table 3 and the spend updated; one new operational note on pooling.
+- `expmon display --exp textarm` refreshed (32 run rows; it still prints "0 results" — `expmon results` has no row for
+  this campaign, +1 on gripe `a95163a1`).
+- Posted to the siblings (`passes`, `textonly`, `textslots`, all judging on two seeds): news **nce6979** — gate A
+  decided at both seeds, with the document cost named, proof jobs 205797 / 205958 and the three pairing artefacts.
+- Gripes: +1 on `58298520` (no pooled multi-seed paired read; the concrete suggestion is a per-file id namespace),
+  +1 on `a95163a1` (the display page shows no number on the wake a gate decides).
 
 ## Blockers / needs the owner
-- **`BLOCKED.md` 1 — gate B's pass mark.** Recommendation: the owner's own 2026-12-24 mark (two seeds pooled
-  ≥ +2 pt, both seeds positive) on the same 600-question set, 0 extra GPU-hours. Not waiting on it: arms R and W
-  keep running and their reads decide gates C and A under bars this audit found sound.
-- **Not a question yet, but it will be if a cell dies:** the job counter is now exactly consumed by the three arm-B
-  cells still owed (31 + 3 = 34), so a pre-authorised relaunch would need `CAMP_MAX_CELLS` raised — a
-  campaign.conf change only the owner can make. Flagged here so it is not a surprise.
-
-## Why the "gates read at both seeds" point still reads 0/3
-It cannot move before the two chained reads land: gate A at seed 43 is job 205958 (`afterok` a cell at 417 of 624
-steps, ≈ 4 h 20 of steps left) and gate C at seed 43 is job 205969 (`afterok` a cell at 252 of 499). Both are
-submitted and both start by themselves. There is no cheaper diagnostic to substitute — the number is a paired judge
-read of a finetune that has to finish first.
+- **`BLOCKED.md` 1 — gate B's pass mark** (unchanged, left byte-for-byte). Recommendation: the owner's own 2026-12-24
+  mark (two seeds pooled ≥ +2 pt, both seeds positive) on the same 600-question set, 0 extra GPU-hours. Nothing waits
+  on it today: arm B trains until ≈ 21:50 and its read lands tonight.
+- **Not a question yet:** the job counter is exactly consumed by the two arm-B seed-43 cells still owed (32 + 2 = 34),
+  so any pre-authorised relaunch would need `CAMP_MAX_CELLS` raised — a campaign.conf change only the owner can make.
 
 ## What the next wake does, in order
-1. **Read arm B's 20-step test (job 206202)** — config check `0 unexpected`, loss finite, 0 NaN, no OOM, and its
-   **per-step deltas** (`tr '\r' '\n' < log | grep -oE '[0-9]+/[0-9]+ \[.*s/it\]' | tail -20`). If it FAILED, job
-   206259 is blocked by `afterok` and must be cancelled with `expmon kill` and diagnosed before anything else.
-2. **Confirm 206259 started** and took the training slot (`expmon runs --running`), 0 NaN in its first steps.
-3. **Decide gate A at seed 43** (job 205958): health first (every row judged, `judge_unparseable` 0, 0 `exceeds` in
-   the LOG), then pair arm W s43 against `expQ/firstshot/ft_Tfull_s43/eval/` on all six sets — bar ≥ +2 pt with the
-   CI above 0 on MRQA or HotpotQA, cost guard documents and photographs ≥ −2 pt or the CI not wholly below 0. Tee
-   into `expQ/textarm/gate_a/armW_s43_vs_Tfull.txt`. If it passes, **gate A is decided at both seeds**: rewrite
-   `docs/textarm_results.md` whole, refresh `expmon display`, post it with `expmon handoff tell`.
-4. **Decide gate C at seed 43** when job 205969 ends (≈ 13:20) against the pre-written thresholds (rows ≥ +6 pt with
-   the CI above 0 AND limit inside ±2 pt). Tee into `expQ/textarm/gate_c/armR_s43_pairings.txt`.
-5. **Launch arm B seed 43** only after gate B's seed-42 read, as the law's seed order requires — not before.
-6. **If the owner answered the bar question**, write his words into `CAMPAIGN.md` and table 2e before any arm-B
-   read is paired.
+1. **Decide gate C at seed 43** (job 205969, ends ≈ 13:20): health first (every row judged, `judge_unparseable` 0,
+   0 `exceeds` in the LOG), then pair arm R s43 against `expQ/firstshot/ft_D_s43/eval/` and against
+   `ft_Tfull_s43/eval/` on multi-hop text and out-of-domain text, teeing into
+   `expQ/textarm/gate_c/armR_s43_pairings.txt`. Pre-written thresholds: the **rows** carry it if R − `ft_D` ≥ +6 pt
+   with the interval above 0 AND T-full − R is inside ±2 pt. If it replicates seed 42, **gate C is decided at both
+   seeds** → rewrite `docs/textarm_results.md` whole, refresh the display, post `expmon handoff tell`, and the point
+   `gates-read-both-seeds` goes to 2/3.
+2. **Check arm B seed 42 (206259)** is still healthy and on track for ≈ 21:50 (per-step deltas, 0 NaN).
+3. **When job 206772 lands tonight: read gate B at seed 42** on BOTH versions of the held-out page-type set (the law
+   needs them to agree in sign) plus the four cost guards, against `ft_Tfull_s4{2,3}` already on disk. Then **launch
+   arm B seed 43** unless the seed-42 interval is wholly below 0 — the last two cells of the campaign.
+4. **If the owner answered the gate-B bar question**, write his words into `CAMPAIGN.md` and table 2e *before* any
+   arm-B read is paired.
 
-**NEXT written this wake:** `wake-when job:205958,206202 max 12h` + `full`. The wait is on arm W's seed-43 gate-A
-read and on arm B's 20-step test; both start when 205957 ends (≈ 07:35), the test ending ≈ 08:05 and the read
-≈ 09:35. That wake decides gate A at seed 43 and checks the two arm-B jobs, so it needs the pinned model.
+**NEXT written this wake:** `wake-when job:205969 max 6h` + `full`. The wait is on gate C's seed-43 read alone
+(ends ≈ 13:20): a `wake-when` on several jobs fires only when ALL of them have left the queue, and arm B's finetune
+does not end until ≈ 21:50 — waiting on both would hold the gate-C verdict back by eight hours for nothing. Arm B's
+own read (206772) is chained and cannot start before then, so the wake after this one picks it up. The step after
+this wait needs the pinned model: a gate verdict at two seeds, and possibly arm B seed 43's launch.
