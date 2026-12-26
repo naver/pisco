@@ -8,20 +8,28 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-26 (wake 10): gate 1's first question is answered at both training seeds — text pretraining
-before the question finetune is what makes compression work on plain text at all.** The same finetune with no
-pretraining answers 37.8 % / 29.3 % of the two question sets at the first seed and 39.1 % / 31.3 % at the
-second; with text pretraining first it answers 71.3 % / 70.8 % and 70.7 % / 71.9 %. Question by question that
-is **+33.5 and +41.5 points** at the first seed and **+31.7 and +40.7 points** at the second — sixteen to
-twenty times the 2-point bar, with every confidence interval far above zero, and it reads the same whether the
-bar is applied per seed or to the two seeds pooled. **Gate 1's second question — whether the page-image
-pretraining the project already uses can replace that text pretraining — reads "no difference registered" at
-the first seed (+0.4 and +0.5 points, inside the ±2-point band); its second seed waits on one reading run that
-starts by itself around 11:25.** Every rung is still 8 to 10 points short of the same decoder reading the text
-uncompressed (now measured question by question at both seeds), so the owner's 2-point good-enough bar is met
-by nobody. Spend 63.0 of 185 GPU-h on finished cells, about 32 more booked in flight; 20 of 30 cells used. One
-question waits on the owner (the SHAPE of the pass bar, 0 GPU-h, in `campaign_textonly/BLOCKED.md`); it holds
-up nothing that is running, and it cannot change the answer above.
+**Status 2026-12-26 (wake 12): gate 1 is CLOSED in full, at both training seeds.**
+1. **One pretraining stage before the question finetune is what makes compression work on plain text at all.**
+   The same finetune with no pretraining answers 37.8 % / 29.3 % of the two question sets at the first seed and
+   39.1 % / 31.3 % at the second; with text pretraining first it answers 71.3 % / 70.8 % and 70.7 % / 71.9 %.
+   Question by question that is **+33.5 and +41.5 points** at the first seed and **+31.7 and +40.7 points** at
+   the second — sixteen to twenty times the 2-point bar, every confidence interval far above zero.
+2. **Which corpus that pretraining used does not matter here.** Page-image pretraining in place of text
+   pretraining, same finetune after it, moves **+0.4 and +0.5 points** at the first seed and **+0.9 and −1.0
+   points** at the second: all four inside the law's ±2-point band, so the reading is "no difference
+   registered at n 1,500", at both seeds.
+
+**Gate 2 (how large the finetune must be) has its first difference at one seed only.** 100,000 rows minus
+28,000 rows, same start and recipe: **+0.9 points** on the deciding out-of-domain set (inside the band) and
+**+2.3 points** on the multi-hop set (interval above zero, so it clears the bar on that set). The second seed
+is reading now; the law needs both seeds before 100,000 rows can be recommended over 28,000.
+
+Every rung that has a pretraining stage is still **7.7 to 12.2 points** short of the same decoder reading the
+text uncompressed — measured question by question, fourteen paired readings, every interval above zero — so the
+owner's 2-point good-enough bar is met by **no rung**. The rung with no pretraining (arm F) is 41.6 to 51.9
+points short. Spend **80.6 of 185 GPU-h** on finished cells, about 20.7 more booked in flight; **22 of 30
+cells** used. One question waits on the owner (the SHAPE of the pass bar, 0 GPU-h, in
+`campaign_textonly/BLOCKED.md`); it holds up nothing that is running and it changes no verdict taken so far.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -57,36 +65,39 @@ Evidence: `expQ/textonly/gate0/instrument.txt` (0(a), CPU, 0 GPU-h); job 204838 
 `expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (0(d)).
 
 Measured speed, for sizing later runs: **40.1 seconds per optimiser step** at effective batch 128 on one A100
-(smoke 204967), confirmed on four full cells — arm F seed 42 781 steps in 8 h 38 min = **39.7 s/step**, arm S1
-seed 42 in 8 h 40 min = **40.0 s/step**, arm S2 seed 42 in 8 h 45 min = **40.2 s/step**, arm F seed 43 in
-8 h 54 min = **40.8 s/step**. One 100,000-row finetune = 781 steps = **8.6 to 8.9 GPU-h**. A full three-part
-judge read (both sets, three parts in one job) measured **3 h 13 min to 3 h 27 min = 3.22 to 3.45 GPU-h**
-(jobs 205741, 205955, 206055; a fourth, 206225, took 2 h 24 min after a preemption that cost it 1.5 h and
-kept its finished first part; a fifth, 206339, 3 h 18 min). Arm S1 seed 43 ran 781 steps in 8 h 44 min =
-**40.1 s/step**. The 28,000-row rung is 219 steps and ran in **2 h 24 min = 39.4 s/step = 2.40 GPU-h**
-(job 206340).
+(smoke 204967), confirmed on seven full cells — the six 781-step cells ran at **39.7 to 40.8 s/step**
+(8.6 to 8.9 GPU-h each: arm F 205119 / 205956, arm S1 205120 / 206056, arm S2 205740 / 206228) and the two
+219-step cells at **38.5 to 39.4 s/step** (2.37 to 2.40 GPU-h: Z28 206340 / 206769). A full three-part judge
+read (both sets, three parts in one job) measured **3 h 13 min to 3 h 27 min = 3.22 to 3.45 GPU-h** over seven
+reads (205741, 205955, 206055, 206339, 206615, 206768; an eighth, 206225, took 2 h 24 min after a preemption
+that cost it 1.5 h and kept its finished first part).
 
-**Health of the six trained rungs, reported because a score alone can hide a bug.** The five 100,000-row rungs
-ran 781 / 781
-optimiser steps = **99,936 rows seen = 1 epoch**, 0 NaN / 0 out-of-memory / 0 traceback, config check
-**0 unexpected**, model written, and a training loss ending below its own first logged point (the law's
-"collapse" case does not apply). Arm F seed 42 (job 205119): loss 1.418 → 1.207, final mean 1.27. Arm S1 seed 42
-(job 205120): 0.774 → 0.577, final mean 0.625. Arm S2 seed 42 (job 205740): 0.760 → 0.571, final mean 0.617,
-grad-norm 0.031–0.043 throughout. Arm F seed 43 (job 205956): 1.408 → 1.185, final mean 1.266, grad-norm
-0.016–0.027 — the seed-42 twin's signature to within 0.004 of final loss. Arm S1 seed 43 (job 206056):
-0.780 → 0.571, final mean 0.625 — its seed-42 twin ended at 0.577 / 0.625. The sixth rung, **Z28 seed 42**
-(job 206340, 28,000 rows), ran 219 / 219 steps = **28,032 rows seen = 1 epoch**, 0 NaN / 0 OOM / 0 traceback,
-config check **4 differences, 0 unexpected** (all on the law's allow list), loss 0.807 → 0.672, final mean
-0.717, model written. A training loss is **not** a result and decides nothing here.
+**Health of the eight trained rungs, reported because a score alone can hide a bug.** The six 100,000-row rungs
+ran 781 / 781 optimiser steps = **99,936 rows seen = 1 epoch** and the two 28,000-row rungs 219 / 219 steps =
+**28,032 rows seen = 1 epoch**; all eight: 0 NaN / 0 out-of-memory / 0 traceback, config check **0 unexpected**
+differences outside the law's allow list, model written, and a training loss ending below its own first logged
+point (the law's "collapse" case does not apply to any of them).
 
-**Health of the five reads so far (jobs 205741 arm F s42, 205955 arm S1 s42, 206055 arm S2 s42, 206225 arm F
-s43, 206339 arm S1 s43).** Three parts each, three distinct files each, 1,500 / 1,500 rows judged on every part,
-`judge_unparseable` **0** on every part, **0** `exceeds` in any log, mean answer length 202 / 205 / 188
-characters (arm F s42), 181 / 182 / 171 (arm S1 s42), 178 / 179 / 171 (arm S2 s42), 207 / 212 / 190
-(arm F s43) and 185 / 184 / 172 (arm S1 s43), **0 of 22,500** answers above 1,200 characters. Slots actually used per
-question: **53.3** on the one-chunk MRQA read, 54.6 in 256-token chunks, 177.3 on HotpotQA at 10 paragraphs.
-The eval-code md5s all five jobs printed are identical to the reference read's (job 204778), so their files
-pair with every adopted read.
+| rung | job | steps / rows seen | first → last logged loss | mean training loss | GPU-h |
+|---|---|---|---|---|---|
+| F seed 42 (no pretraining) | 205119 | 781 / 99,936 | 1.418 → 1.207 | 1.270 | 8.64 |
+| F seed 43 | 205956 | 781 / 99,936 | 1.408 → 1.185 | 1.266 | 8.91 |
+| S1 seed 42 (text pretraining) | 205120 | 781 / 99,936 | 0.774 → 0.577 | 0.625 | 8.67 |
+| S1 seed 43 | 206056 | 781 / 99,936 | 0.780 → 0.571 | 0.625 | 8.73 |
+| S2 seed 42 (page pretraining) | 205740 | 781 / 99,936 | 0.760 → 0.571 | 0.617 | 8.76 |
+| S2 seed 43 | 206228 | 781 / 99,936 | 0.763 → 0.565 | 0.617 | 8.66 |
+| Z28 seed 42 (28,000 rows) | 206340 | 219 / 28,032 | 0.807 → 0.672 | 0.717 | 2.40 |
+| Z28 seed 43 | 206769 | 219 / 28,032 | 0.805 → 0.677 | 0.717 | 2.37 |
+
+A training loss is **not** a result and decides nothing here.
+
+**Health of the seven reads so far** (205741 F s42, 205955 S1 s42, 206055 S2 s42, 206225 F s43, 206339 S1 s43,
+206615 S2 s43, 206768 Z28 s42). Three parts each, three distinct files each, 1,500 / 1,500 rows judged on every
+part, `judge_unparseable` **0** on every part, **0** `exceeds` in any log, mean answer length 168 to 212
+characters per part, **1 of 31,500** answers above 1,200 characters. Slots actually used per question:
+**53.3** on the one-chunk MRQA read, 54.6 in 256-token chunks, 177.3 on HotpotQA at 10 paragraphs. The
+eval-code md5s all seven jobs printed are identical to the reference read's (job 204778), so their files pair
+with every adopted read.
 
 ---
 
@@ -94,31 +105,32 @@ pair with every adopted read.
 
 Compression is the same in every row: **8 text tokens per slot, 53.3 slots per question**.
 Uncompressed decoder on the same questions: **MRQA 80.7 %**, **HotpotQA 81.2 %**. The owner's good-enough bar is
-a gap of **≤ 2 pt** to that decoder. Rows above the rule are reads already on disk that every new rung is paired
-against; rows below it are this campaign's own rungs.
+a gap of **≤ 2 pt** to that decoder. The gap columns are taken on the **deciding** reads (MRQA in 256-token
+chunks where that read exists, else the one-chunk read, marked ᵒ). Rows above the rule are reads already on
+disk that every new rung is paired against; rows below it are this campaign's own rungs.
 
-| model (what it is) | start | rows of question finetune | lr | seed | MRQA judge accuracy ↑ (%, full system, one chunk) | MRQA ↑ (%, 256-token chunks — the deciding read) | HotpotQA judge accuracy ↑ (%, 10 paragraphs) | MRQA gap to uncompressed ↓ (pt, bar 2) | HotpotQA gap ↓ (pt, bar 2) | GPU-h (train + read) | job |
+| model (what it is) | start | rows of question finetune | lr | seed | MRQA ↑ (%, one chunk) | MRQA ↑ (%, 256-token chunks — the deciding read) | HotpotQA ↑ (%, 10 paragraphs) | MRQA gap ↓ (pt, bar 2) | HotpotQA gap ↓ (pt, bar 2) | GPU-h (train + read) | job |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | uncompressed decoder (no compression) | — | — | — | — | **80.7** | — | **81.2** | 0.0 | 0.0 | — | `expQ/base_qwen35_4b` |
 | **floor**: compressed model, WRONG documents | page pretraining | 28,000 | 2e-5 | 42 | — | **25.7** | **24.0** | — | — | — | 204875 |
 | **floor**: uncompressed decoder, WRONG documents | — | — | — | — | **7.5** | — | **4.5** | — | — | — | 204874 |
-| page stage 2, no question finetune | page pretraining | 0 | — | — | 68.0 | — | — | 12.7 | — | — | `expQ/qgen/D_s2` |
-| text pretraining, no question finetune | 5M text chunks | 0 | — | — | 67.4 | — | — | 13.3 | — | — | 204696 + 204822 |
+| page stage 2, no question finetune | page pretraining | 0 | — | — | 68.0 | — | — | 12.7ᵒ | — | — | `expQ/qgen/D_s2` |
+| text pretraining, no question finetune | 5M text chunks | 0 | — | — | 67.4 | — | — | 13.3ᵒ | — | — | 204696 + 204822 |
 | July text-only model (old slot layout) | 5M text chunks | 100,000 | 1e-4 | 42 | 57.7 | **66.5** | 64.5 | 14.2 | 16.7 | — | 204778 / 204871 |
-| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 42 | 71.2 | **70.1** | 57.8 | 9.5 | 23.4 | — | adopted / 204868 |
-| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 43 | 71.5 | — | 58.5 | 9.2 | 22.7 | — | adopted |
-| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 7.2 | 13.7 | 0.4 | adopted / 204966 |
-| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2 | 13.6 | — | adopted |
+| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 42 | 71.2 | **70.1** | 57.8 | 10.6 | 23.4 | — | adopted / 204868 |
+| default page finetune `ft_D` (firstshot arm A) | page pretraining | 28,000 | 2e-5 | 43 | 71.5 | — | 58.5 | 9.2ᵒ | 22.7 | — | adopted |
+| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 42 | 73.5 | **72.7** | 67.5 | 8.0 | 13.7 | 0.4 | adopted / 204966 |
+| extra-text-rows finetune `ft_Tfull` | page pretraining | 32,000 | 2e-5 | 43 | 72.5 | — | 67.6 | 8.2ᵒ | 13.6 | — | adopted |
 | **F — no pretraining** | new model from the config | 100,000 | 1e-4 | **42** | **37.7** | **37.8** | **29.3** | **42.9** | **51.9** | 8.6 + 3.5 | **205119 / 205741** |
 | **F — no pretraining** | new model from the config | 100,000 | 1e-4 | **43** | **40.0** | **39.1** | **31.3** | **41.6** | **49.9** | 8.9 + 2.4 | **205956 / 206225** |
-| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | **42** | **71.8** | **71.3** | **70.8** | **8.9** | **10.4** | 8.7 + 3.4 | **205120 / 205955** |
-| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | **43** | **72.9** | **70.7** | **71.9** | **7.7** | **9.3** | 8.7 + 3.3 | **206056 / 206339** |
-| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | **42** | **73.0** | **71.7** | **71.3** | **7.7** | **9.9** | 8.8 + 3.2 | **205740 / 206055** |
-| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | 43 | training, 722 / 781 steps | — | — | — | — | 8.0 of 12 | 206228 / read 206615 chained |
-| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 42 | trained; read running | read running | read running | — | — | 2.4 + read | 206340 / read 206768 |
-| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 43 | launched, starts when 206228 ends | — | — | — | — | 0 of 5 | 206769 |
-| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42 | training, 116 / 781 steps | — | — | — | — | 1.3 of 12 | 206616 |
-| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 43 | not started | not started | not started | — | — | 0 of 20 | — |
+| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | **42** | **71.8** | **71.3** | **70.8** | **9.3** | **10.4** | 8.7 + 3.4 | **205120 / 205955** |
+| **S1 — text pretraining** | `archq3/pt_text_5M_spread` | 100,000 | 1e-4 | **43** | **72.9** | **70.7** | **71.9** | **9.9** | **9.3** | 8.7 + 3.3 | **206056 / 206339** |
+| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | **42** | **73.0** | **71.7** | **71.3** | **8.9** | **9.9** | 8.8 + 3.2 | **205740 / 206055** |
+| **S2 — page pretraining** | `firstshot/D` | 100,000 | 1e-4 | **43** | **71.7** | **71.7** | **70.9** | **9.0** | **10.3** | 8.7 + 3.3 | **206228 / 206615** |
+| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | **42** | **71.1** | **70.9** | **69.0** | **9.8** | **12.2** | 2.4 + 3.3 | **206340 / 206768** |
+| **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | 43 | trained; read running | read running | read running | — | — | 2.4 + read | 206769 / read 206850 |
+| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 42 | training, 517 / 781 steps | — | — | — | — | 5.8 of 12 | 206616 |
+| **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | 43 | launched | — | — | — | — | 0 of 12 | 206851 |
 | **Z500** the whole set | owner's choice of start | 453,023 | 1e-4 | 42, 43 | behind an owner checkpoint | — | — | — | — | 0 of 92 | — |
 
 ### Gate 1's first deciding difference — does text pretraining earn its cost? **CLOSED, both seeds: YES**
@@ -138,9 +150,8 @@ Bar: **≥ +2 pt with the 95 % interval above 0 on MRQA or HotpotQA at BOTH seed
 
 The two seeds agree to within 1.8 pt on every line, so the size of the effect is a property of the recipe, not
 of one run. **Either way of reading the bar gives the same verdict** — per seed (both seeds clear +2 pt with
-the interval above zero) or pooled over the two seeds (3,000 questions: the per-seed estimates are +33.5 and
-+31.7 pt on MRQA, +41.5 and +40.7 pt on HotpotQA, so any pooling of them lands far above the bar) — so the
-owner's open question about the bar's shape does not touch this gate.
+the interval above zero) or pooled over the two seeds — so the owner's open question about the bar's shape does
+not touch this gate.
 
 By question source, chunked MRQA (250 questions each, seed 42 / seed 43): the gain is largest exactly where the
 passage is indispensable — RelationExtraction **+48.4 / +45.6 pt**, DuoRC **+45.6 / +44.0**, DROP
@@ -151,28 +162,63 @@ TextbookQA **+8.8 / +6.8**, BioASQ **+20.8 / +18.4**. On HotpotQA the multi-hop 
 In plain words: a compressed model given only the question finetune, with no pretraining at all, does not learn
 to build usable slots. Pretraining is not a polish step here — it is the step that makes compression work.
 
-### Gate 1's second deciding difference — does page pretraining earn its cost on text? (seed 42 only)
+### Gate 1's second deciding difference — does page pretraining beat text pretraining on text? **CLOSED, both seeds: NO DIFFERENCE REGISTERED**
 
-Same bar. Source: `expQ/textonly/gate1/gate1_s42_S2_pairings.txt`, n 1,500 paired per row. The two rungs differ
-only in which pretrained checkpoint the identical finetune starts from (plus the two dtype overrides the law's
-allow-list requires of any arm starting from `expQ/firstshot/D/model`).
+Same bar. Sources: `expQ/textonly/gate1/gate1_s42_S2_pairings.txt` and `gate1_s43_S2_pairings.txt`, n 1,500
+paired per row. The two rungs differ only in which pretrained checkpoint the identical finetune starts from
+(plus the two dtype overrides the law's allow-list requires of any arm starting from `expQ/firstshot/D/model`).
 
-| comparison (set, read) | S2 ↑ (%) | S1 ↑ (%) | difference (pt) | 95 % CI | McNemar p | won / lost |
+| comparison (set, read) | seed | S2 ↑ (%) | S1 ↑ (%) | difference (pt) | 95 % CI | McNemar p | won / lost |
+|---|---|---|---|---|---|---|---|
+| **S2 − S1, MRQA 256-token chunks (the deciding read)** | 42 | 71.7 | 71.3 | **+0.4** | [−1.3, +2.1] | .705 | 90 / 84 |
+| **S2 − S1, MRQA 256-token chunks (the deciding read)** | 43 | 71.7 | 70.7 | **+0.9** | [−0.7, +2.7] | .322 | 93 / 79 |
+| **S2 − S1, HotpotQA at 10 paragraphs** | 42 | 71.3 | 70.8 | **+0.5** | [−1.3, +2.2] | .646 | 89 / 82 |
+| **S2 − S1, HotpotQA at 10 paragraphs** | 43 | 70.9 | 71.9 | **−1.0** | [−2.7, +0.7] | .293 | 81 / 96 |
+| S2 − S1, MRQA one chunk (reported) | 42 | 73.0 | 71.8 | +1.2 | [−0.5, +2.8] | .184 | 91 / 73 |
+| S2 − S1, MRQA one chunk (reported) | 43 | 71.7 | 72.9 | −1.3 | [−3.2, +0.6] | .193 | 86 / 105 |
+
+All four deciding differences sit inside the law's ±2 pt band, at both seeds, so the reading is **"no
+difference registered at n 1,500"** — never "the two pretrainings are equal", because ±2 pt is inside
+HotpotQA's own half-width. The verdict is the same whether the bar is read per seed or on the two seeds pooled:
+a pooled estimate lies between two per-seed estimates that are themselves inside the band.
+
+No question source moves either. The largest per-source difference on chunked MRQA is ±1.6 pt at seed 42 and
+±2.8 pt at seed 43 (TextbookQA +2.8), every interval crossing zero. One subset is worth naming because its
+interval does not cross zero at one seed: HotpotQA **bridge** questions give **+0.4 pt** at seed 42 and
+**−2.2 pt** [−4.2, −0.3] p .032 at seed 43 (n 1,197), while **comparison** questions give +0.7 and +3.6 pt. The
+two seeds disagree in sign on both subsets, which is what a null looks like at this n — but it is reported, not
+hidden.
+
+**This is the campaign's second written prediction and it came out right at both seeds** (`CAMPAIGN.md:164`).
+
+Reported beside it, deciding nothing: S2 − F is **+33.9 / +32.6 pt** on chunked MRQA and **+42.0 / +39.7 pt**
+on HotpotQA (seed 42 / seed 43, p .000 everywhere) — within 1.0 pt of S1 − F at each seed, as expected if the
+two pretrainings are interchangeable here.
+
+### Gate 2's first deciding difference — are 100,000 finetune rows worth more than 28,000? (seed 42 only, PROVISIONAL)
+
+Bar for recommending the larger set: **≥ +2 pt with the 95 % interval above 0 on MRQA or HotpotQA at BOTH
+seeds**; the smaller set wins if the step up is inside ±2 pt on both sets at both seeds. Source:
+`expQ/textonly/gate2/gate2_s42_Z28_pairings.txt`, n 1,500 paired per row. The two rungs differ only in
+`data.samples` (100,000 → 28,000); same start `expQ/firstshot/D/model`, same recipe, same seed.
+
+| comparison (set, read) | 100k ↑ (%) | 28k ↑ (%) | difference (pt) | 95 % CI | McNemar p | won / lost |
 |---|---|---|---|---|---|---|
-| **S2 − S1, MRQA 256-token chunks (the deciding read)** | 71.7 | 71.3 | **+0.4** | [−1.3, +2.1] | .705 | 90 / 84 |
-| **S2 − S1, HotpotQA at 10 paragraphs** | 71.3 | 70.8 | **+0.5** | [−1.3, +2.2] | .646 | 89 / 82 |
-| S2 − S1, MRQA one chunk (reported) | 73.0 | 71.8 | +1.2 | [−0.5, +2.8] | .184 | 91 / 73 |
+| **100k − 28k, MRQA 256-token chunks (the deciding read)** | 71.7 | 70.9 | **+0.9** | [−1.1, +2.9] | .434 | 124 / 111 |
+| **100k − 28k, HotpotQA at 10 paragraphs** | 71.3 | 69.0 | **+2.3** | [+0.2, +4.4] | .042 | 149 / 115 |
+| 100k − 28k, MRQA one chunk (reported) | 73.0 | 71.1 | +1.9 | [+0.1, +3.8] | .048 | 115 / 86 |
 
-Both deciding differences sit inside the law's ±2 pt band, so at this seed the reading is **"no difference
-registered at n 1,500"** — never "the two pretrainings are equal", because ±2 pt is inside HotpotQA's own
-half-width. No question source moves either: the largest per-source difference on chunked MRQA is ±1.6 pt
-(BioASQ +1.6, DROP −1.2, DuoRC +1.6, RACE +0.4, RelationExtraction +0.4, TextbookQA −0.4), and on HotpotQA
-bridge +0.4 / comparison +0.7. **This is what the law predicted before the cells ran, and it is the first of
-the campaign's two written predictions to come out right.**
+At this seed the multi-hop set clears the bar (+2.3 pt, interval above zero) and the out-of-domain set does
+not (+0.9 pt, inside the band); the law's OR needs only one set, but it needs it at **both** seeds, and seed 43
+is being read now (job 206850 on the model from job 206769). The gain on HotpotQA sits entirely in the
+multi-hop **bridge** questions, **+3.3 pt** [+0.8, +5.6] p .009 (n 1,197), while **comparison** questions give
+−1.7 pt [−6.3, +3.0] (n 303). On MRQA only BioASQ moves (+4.0 pt [+0.8, +7.6]) and TextbookQA moves the other
+way (−4.8 pt [−9.2, −0.4]).
 
-Reported beside it, deciding nothing: S2 − F is **+33.9 pt** [+31.1, +36.7] on chunked MRQA and **+42.0 pt**
-[+39.1, +44.9] on HotpotQA (p .000 both) — within 0.5 pt of S1 − F, as expected if the two pretrainings are
-interchangeable here.
+So on present evidence **3.6 times the finetune rows buy about 2 points of multi-hop text and nothing
+out-of-domain**, and that reading will stand or fall on the second seed. This half of the law's third
+prediction ("100,000 beat 28,000 by more than +2 to +5 pt on MRQA") is already **wrong on MRQA at seed 42** and
+is marked so in `CAMPAIGN.md:164`.
 
 ### The two 100,000-row rungs against the models already on record (reported, decides no gate)
 
@@ -192,7 +238,7 @@ interchangeable here.
 | S1 − July text-only model, MRQA one chunk (seed 42) | **+14.1** | [+11.5, +16.5] | .000 | 304 / 92 |
 | S1 − July text-only model, HotpotQA (seed 42) | **+6.3** | [+4.1, +8.4] | .000 | 189 / 94 |
 
-In plain words: the text-pretrained 100,000-row rung now holds the **best HotpotQA readings this project has
+In plain words: the text-pretrained 100,000-row rung holds the **best HotpotQA readings this project has
 measured, at both seeds** (70.8 % and 71.9 % against 67.5 % and 67.6 % for the previous best, +3.3 and +4.3 pt
 with both intervals above zero), and it sits level with the page-trained models on MRQA (every difference
 inside the noise band). The caveat stays: `ft_Tfull` differs from these rungs in start weights, training set
@@ -201,7 +247,9 @@ and stage set at once, so this is a waypoint comparison, not a controlled one.
 ### The gap to the uncompressed decoder — measured question by question
 
 Earlier wakes quoted this gap as a difference of two averages. It is now a paired test on the same 1,500
-questions (`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt`), which is what the owner's 2-pt bar needs.
+questions (`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt`,
+`gate1_s43_gap_to_uncompressed.txt`, `expQ/textonly/gate2/gate2_s42_Z28_pairings.txt`), which is what the
+owner's 2-pt bar needs.
 
 | rung | seed | set and read | uncompressed ↑ (%) | rung ↑ (%) | gap (pt) ↓, bar 2 | 95 % CI | McNemar p | won / lost |
 |---|---|---|---|---|---|---|---|---|
@@ -212,14 +260,19 @@ questions (`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt`), which is wh
 | S1 text pretraining | 42 | HotpotQA, 10 paragraphs | 81.2 | 70.8 | **10.4** | [+8.1, +12.7] | .000 | 257 / 101 |
 | S1 text pretraining | 43 | HotpotQA, 10 paragraphs | 81.2 | 71.9 | **9.3** | [+6.9, +11.7] | .000 | 253 / 114 |
 | S2 page pretraining | 42 | MRQA, 256-token chunks | 80.7 | 71.7 | **8.9** | [+6.7, +11.2] | .000 | 227 / 93 |
+| S2 page pretraining | 43 | MRQA, 256-token chunks | 80.7 | 71.7 | **9.0** | [+6.9, +11.3] | .000 | 222 / 87 |
 | S2 page pretraining | 42 | MRQA, one chunk | 80.7 | 73.0 | **7.7** | [+5.6, +9.9] | .000 | 206 / 91 |
+| S2 page pretraining | 43 | MRQA, one chunk | 80.7 | 71.7 | **9.0** | [+7.0, +11.1] | .000 | 221 / 86 |
 | S2 page pretraining | 42 | HotpotQA, 10 paragraphs | 81.2 | 71.3 | **9.9** | [+7.5, +12.3] | .000 | 253 / 104 |
+| S2 page pretraining | 43 | HotpotQA, 10 paragraphs | 81.2 | 70.9 | **10.3** | [+7.8, +12.6] | .000 | 262 / 108 |
+| Z28, 28,000 rows | 42 | MRQA, 256-token chunks | 80.7 | 70.9 | **9.8** | [+7.6, +12.0] | .000 | 228 / 81 |
+| Z28, 28,000 rows | 42 | HotpotQA, 10 paragraphs | 81.2 | 69.0 | **12.2** | [+9.6, +14.7] | .000 | 295 / 112 |
 
 In plain words: the best text-only rung this campaign has built still loses about one question in eleven to the
 uncompressed decoder, and that loss is real at every reading and **at both seeds** — the confidence interval
-never touches zero. The owner's good-enough bar (within 2 pt at 8 tokens per slot) is met by **no rung**, and the remaining
-arms (28,000 rows, lower learning rate, the whole 453,023-row set) change the finetune size, not the gap's
-source.
+never touches zero. The owner's good-enough bar (within 2 pt at 8 tokens per slot) is met by **no rung**. The
+rung with no pretraining at all (arm F) is not in this table because it is a different order of magnitude:
+41.6 to 51.9 pt behind the uncompressed decoder.
 
 ### Why arm F fails, and the controls that rule out a read artefact
 
@@ -248,29 +301,29 @@ seed 42: DuoRC 55.2 % / 56.8 %, RACE 52.8 % / 53.2 %, RelationExtraction 86.4 % 
 
 | field | value |
 |---|---|
-| model directory | **not decided yet** — gate 3 picks the healthy rung with the highest MRQA + HotpotQA at both seeds. Leader on the seeds read so far: arm S1, which has both seeds (142.1 at seed 42, 142.6 at seed 43, on the deciding chunked MRQA plus HotpotQA); arm S2 leads at seed 42 (143.0) and its seed-43 read has not run. The rungs are separated by less than the instrument can resolve |
+| model directory | **not decided yet** — gate 3 picks the healthy rung with the highest MRQA + HotpotQA at both seeds. On the deciding chunked MRQA plus HotpotQA the three 100,000-row rungs are separated by less than the instrument can resolve: S2 **143.0 / 142.6**, S1 **142.1 / 142.6**, and the 28,000-row rung Z28 **139.9 / —** (seed 42 / seed 43). Arm L (lower learning rate) is still training |
 | launcher line | `expmon launch --exp textonly --stage <arm> --time <measured> scripts/textonly/ft_to.sbatch <arm> <seed>` |
 | rows / lr / seeds | to be filled by gate 3 |
 | both sets' judge accuracy, gap to uncompressed | to be filled by gate 3 |
 | compression | 8 text tokens per slot, 53.3 slots per question |
 | GPU-h | to be filled by gate 3 |
-| read code (md5) | `eval_seq a0a2a212`, `eval_mnt 900ddc3e`, `eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007` (printed by every eval job, reference job 204778, re-confirmed by jobs 205741, 205955, 206055, 206225 and 206339) + `paired_judge b1b5135d` |
+| read code (md5) | `eval_seq a0a2a212`, `eval_mnt 900ddc3e`, `eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007` (printed by every eval job, reference job 204778, re-confirmed by jobs 205741, 205955, 206055, 206225, 206339, 206615 and 206768) + `paired_judge b1b5135d` |
 | git SHA | filled at gate 3 |
 
 In plain words: there is no reference model yet. It will be whichever rung answers best on both sets at both
 seeds, and from then on a new recipe is compared with **that read**, never with a number quoted from elsewhere.
-If seed 43 confirms that the two pretrainings are interchangeable (its one remaining read starts by itself
-around 11:25), the choice between them becomes a question of which checkpoint the page chain already owns, not
-of which answers better.
+Now that the two pretrainings are shown interchangeable here at both seeds, the choice between S1 and S2 is a
+question of which checkpoint the page chain already owns, not of which answers better.
 
 ---
 
 Sources: `campaign_textonly/CAMPAIGN.md` (the law), `campaign_textonly/STATE.md` (live state),
 `expQ/textonly/gate0/instrument.txt` and `expQ/textonly/gate0/gate0d_chunked_mrqa.txt` (gate 0 output),
 `expQ/textonly/gate1/gate1_s42_S1_pairings.txt` and `gate1_s43_S1_pairings.txt` (gate 1's first deciding
-difference, both seeds), `expQ/textonly/gate1/gate1_s43_gap_to_uncompressed.txt`,
-`expQ/textonly/gate1/gate1_s42_S2_pairings.txt` (gate 1's second deciding difference),
-`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt` (the paired gap to the uncompressed decoder),
-`expQ/textonly/gate1/armF_s42_pairings.txt` and `chunk_regime_paired.txt` (arm F's pairings and the read-regime
-control), `docs/firstshot_results.md:142,148,228-231` (the adopted reads). Live page:
-`expmon display --exp textonly`.
+difference, both seeds), `expQ/textonly/gate1/gate1_s42_S2_pairings.txt` and `gate1_s43_S2_pairings.txt`
+(gate 1's second deciding difference, both seeds),
+`expQ/textonly/gate2/gate2_s42_Z28_pairings.txt` (gate 2's first deciding difference, seed 42),
+`expQ/textonly/gate1/gate1_s42_gap_to_uncompressed.txt` and `gate1_s43_gap_to_uncompressed.txt` (the paired gap
+to the uncompressed decoder), `expQ/textonly/gate1/armF_s42_pairings.txt` and `chunk_regime_paired.txt` (arm F's
+pairings and the read-regime control), `docs/firstshot_results.md:142,148,228-231` (the adopted reads). Live
+page: `expmon display --exp textonly`.
