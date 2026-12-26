@@ -1,0 +1,145 @@
+== campaign textarm wake 2026-12-27_0014  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798298041 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=38.6 idle_h=0.5 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=579 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:206772_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== wait condition met: job:206772 (ended)   (NEXT was: wake-when job:206772 max 12h)
+== session bec1f74c-6521-4ac9-8006-71a40f98f4e1  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/bec1f74c-6521-4ac9-8006-71a40f98f4e1/tool-results/bxmggq9io.txt
+  ↳ <persisted-output> (+25 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/bec1f74c-6521-4ac9-8006-71a40f98f4e1/tool-results/bxmggq9io.txt
+  ↳ 1	# Wake brief — campaign textarm — 2026-12-27_0014   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+146 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && wc -l CAMPAIGN.md STATE.md known_issues.md BLOCKED.md 2>/dev/null; ls
+  ↳ 186 CAMPAIGN.md (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+186 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md
+  ↳ 1	# STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+212 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 206259,206772 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End -X 2>/dev/null
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList               Start                 End  (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/VERIFY.md
+  ↳ 1	# VERIFY — campaign textarm — 2026-12-26_1344   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+26 lines)
+→ Bash: ls -la expQ/textarm/ft_B_s42/ 2>/dev/null; echo "--- eval dir ---"; ls -la expQ/textarm/ft_B_s42/eval/ 2>/dev/null; echo "--- logs ---"; ls -la expQ/textarm/*206259* expQ/textarm/*206772* expQ/206772* 2>/dev/null | head -20
+  ↳ total 12 (+24 lines)
+→ Bash: ls -la expQ/206772/ 2>/dev/null | head; echo "=== find log ==="; find expQ -maxdepth 2 -name "*206772*" -newermt "2026-12-26" 2>/dev/null | head
+  ↳ === find log === (+1 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206772.out && echo "lines: $(wc -l < $L)"; echo "=== set rc ==="; grep -n "eval_seq set" $L; echo "=== unparseable ==="; grep -n "unparseable" $L; echo "=== exceeds ==="; grep -c "exceeds" $L; echo "=== nan/oom/trace…
+  ↳ lines: 8214 (+24 lines)
+→ Bash: L=expQ/textarm/ft_ta_206259.out && ls -la $L && echo "=== config check ===" && grep -n "config_check" $L | head -5 && echo "=== nan/oom/tb ===" && grep -c -iE 'nan|out of memory|Traceback' $L && echo "=== last steps ===" && grep -oE "56[0-9…
+  ↳ Exit code 1 (+7 lines)
+→ Bash: L=expQ/textarm/ft_ta_206259.out && echo "=== final step line ===" && grep -oE "5[0-9][0-9]/562 \[[^]]*\]" $L | tail -3; echo "=== runtime ==="; grep -oE "train_runtime[^,]*" $L | tail -2; echo "=== eval metrics ==="; grep -oE "eval_loss[^,]…
+  ↳ === final step line === (+17 lines)
+→ Bash: L=expQ/textarm/ft_ta_206259.out && grep -oE "\{'loss': '[0-9.]+'" $L | tail -10 | sed "s/.*'loss': '//;s/'//" | awk '{s+=$1;n++} END{printf "last-10 mean loss = %.4f over %d points\n", s/n, n}'; echo "=== eval block ==="; grep -nE "eval_rou…
+  ↳ last-10 mean loss = 0.3602 over 10 points (+18 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s42/eval/ | sed 's/^/  /'
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+8 lines)
+→ Bash: head -40 expQ/textarm/gate_a/armW_s42_vs_Tfull.txt
+  ↳ ######## W_s42 - Tfull_s42 : MRQA (+39 lines)
+→ Bash: grep -rn "paired_judge.py" campaign_textarm/ticks/2026-12-2*.log 2>/dev/null | grep -i "Tfull" | head -4
+  ↳ campaign_textarm/ticks/2026-12-24_1947.draft.log:70:{"law":"# CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append)\n\ncreated 2026-12-24 · kind **train** · r (+3 lines)
+→ Bash: grep -n "add_argument" scripts/paired_judge.py | sed -n '1,30p'
+  ↳ 61:    ap.add_argument("a") (+5 lines)
+→ Bash: mkdir -p expQ/textarm/gate_b && A=expQ/textarm/ft_B_s42/eval && B=expQ/firstshot/ft_Tfull_s42/eval && OUT=expQ/textarm/gate_b/armB_s42_pairings.txt && : > $OUT && \ ⏎ for spec in "pagetype_600:mm_docqa_pisco_px1003520_mnt512_textarm_pagetyp…
+  ↳ ######## B_s42 - Tfull_s42 : pagetype_600 (+60 lines)
+→ Bash: L=expQ/textarm/ft_ta_206259.out && grep -oE "[0-9]+/562 \[[0-9:]+<[0-9:]+, +[0-9.]+s/it\]" $L | awk -F'[][ ,]+' '{print $1, $(NF-1)}' | awk '{split($1,a,"/"); print a[1], $2}' | awk 'NR%40==1 || $1>555' | sed 's/s\/it//' | head -30
+  ↳ 1 211.31 (+26 lines)
+→ Bash: L=expQ/textarm/ft_ta_206259.out && grep -oE "[0-9]+/562 \[[0-9:]+<" $L | sed 's|/562 \[|,|; s|<||' | awk -F, '{n=$1; split($2,t,":"); e=(length(t)==3? t[1]*3600+t[2]*60+t[3] : t[1]*60+t[2]); if(n>pn && pn>0){d=(e-pe)/(n-pn); if(d>mx){mx=d; …
+  ↳ max per-step delta = 141.0 s at step 101
+→ Bash: L=expQ/textarm/ft_ta_206259.out && grep -oE "[0-9]+/562 \[[0-9:]+<" $L | sed 's|/562 \[|,|; s|<||' | awk -F, '{n=$1; split($2,t,":"); e=(length(t)==3? t[1]*3600+t[2]*60+t[3] : t[1]*60+t[2]); if(n!=pn){ if(pn>0 && n-b0>=40){printf "steps %d-…
+  ↳ steps 1-41: 85.5 s/step (+14 lines)
+→ Bash: grep -n "expmon launch --exp textarm" campaign_textarm/ticks/2026-12-26_*.log | grep -vE "dry-run|draft" | tail -8
+  ↳ campaign_textarm/ticks/2026-12-26_0144.log:56:→ Bash: expmon launch --exp textarm --stage B --time 1:10:00 --dependency afterany:205957 scripts/textarm/ft_ta.sbatch B 42 20 2>&1 | tail -6 (+3 lines)
+→ Bash: sed -n '90,100p' campaign_textarm/ticks/2026-12-26_1014.log
+  ↳ ↳ 440/499 [15:52:54<2:02:35, 124.66s/it] (+5 lines) (+10 lines)
+→ Bash: expmon runs --exp textarm 2>/dev/null | head -3; echo "=== row 206772 ==="; expmon runs --exp textarm --json 2>/dev/null | python3 -c " ⏎ import sys,json ⏎ d=json.load(sys.stdin) ⏎ rows=d if isinstance(d,list) else d.get('runs',d) ⏎ for r i…
+  ↳ === row 206772 === (+1 lines)
+→ Bash: head -6 expQ/longdoc/eval_seq_206772.out
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+5 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: grep -n "eval_seq: export" expQ/longdoc/eval_seq_206772.out
+  ↳ 4758:eval_seq: export CML=4096 (+1 lines)
+→ Bash: python3 -c " ⏎ import json,glob,os ⏎ sets={ ⏎  'pagetype_600':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json', ⏎  'pagetype_annot':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout_annot.json', ⏎  'docume…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/textarm/ft_B_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json')) ⏎ print(type(d), list(d.keys())[:12] if isinstance(d,dict) else len(d)) ⏎ if isinstance(d,dict)…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ d=json.load(open('expQ/textarm/ft_B_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json')) ⏎ print('record keys:', list(d['records'][0].keys())) ⏎ "
+  ↳ record keys: ['query_id', 'source', 'query', 'answers', 'prediction', 'em', 'f1', 'anls', 'match', 'mems_used', 'n_images', 'decoder_prompt_tokens', 'judge', 'judge_raw']
+→ Bash: python3 -c " ⏎ import json,os ⏎ sets={ ⏎  'pagetype_600':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json', ⏎  'pagetype_annot':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout_annot.json', ⏎  'documents':…
+  ↳ B_s42      pagetype_600    n=  600 mean_chars=   12.8 empty=0 over1200=0 judged=600 (+11 lines)
+→ Bash: grep -n "model.py\|paired_judge" expQ/longdoc/eval_seq_206772.out | head -4; echo "=== ft_ta.sbatch head ==="; sed -n '1,50p' scripts/textarm/ft_ta.sbatch
+  ↳ 7:2a1cc007186b6558eaeb00a1f6c2f8a3  pisco/model.py (+54 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -15
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon note -j 206259 "ARM B SEED 42 FINETUNE COMPLETE AND HEALTHY — COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch at 85.44 s/it average (slowest 40-step block 86.7 s/step, ft_ta_206259.out)…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon verdict 206259 best "ARM B SEED 42 (+4,000 page-type question rows) COMPLETE AND HEALTHY. COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, 85.44 s/it average, slowest 40-step block 86.7…
+  ↳ verdict recorded: 206259 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 206772 best "GATE B READ AT SEED 42 — HEALTHY, SIX SETS IN ONE JOB. COMPLETED 0:0 02:04:36 homer-012 = 2.08 GPU-h. All six 'eval_seq set N rc=0', judge_unparseable 0 six times, 0 matches for 'exceeds' in the LOG, every row ju…
+  ↳ verdict recorded: 206772 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+Now the seed-43 launch — dry run first.
+→ Bash: expmon launch --dry-run --exp textarm --stage B --time 29:00:00 scripts/textarm/ft_ta.sbatch B 43 2>&1 | tail -8
+  ↳ would submit: sbatch --time 29:00:00 scripts/textarm/ft_ta.sbatch B 43 (+3 lines)
+→ Bash: expmon note -j 206259 --next "ROUND 2 CELL — arm B seed 43 (the +4,000 page-type question rows at the second seed), launched this wake. --time 29:00:00: the law's measured rule on arm B's OWN full cell (206259) gives 562 steps x 86.7 s/step…
+  ↳ expmon note: 150 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp textarm --stage B --time 29:00:00 scripts/textarm/ft_ta.sbatch B 43 2>&1 | tail -8
+  ↳ Submitted batch job 206915 (+6 lines)
+→ Bash: expmon launch --dry-run --exp textarm --stage B --parent 206915 --env MNT=512 --env PX=1003520 --time 2:45:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:206915 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/h…
+  ↳ would submit: sbatch --time 2:45:00 -p gpu-be --exclude=homer-[005-009] --dependency afterok:206915 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_B_s43/m (+4 lines)
+→ Bash: expmon launch --exp textarm --stage B --parent 206915 --env MNT=512 --env PX=1003520 --time 2:45:00 -p gpu-be --exclude='homer-[005-009]' --dependency afterok:206915 --requeue scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pis…
+  ↳ slurm:   partition=gpu-be constraint=- exclude=homer-[005-009] time=2:45:00 (+5 lines)
+→ Bash: expmon note -j 206916 "ROUND 2 READ — arm B seed 43's gate-B read, chained afterok:206915. Argv is the seed-42 twin 206772's argv for argv, only the model dir changes (ft_B_s43 for ft_B_s42): six sets, the two DECIDING page-type sets first …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon note --exp textarm --long --did "GATE B AT SEED 42 ONLY (no claim is made on one seed, CAMPAIGN.md:52): arm B = the text arm plus 4,000 question rows on tables / web pages / screens / diagrams, 36,000 rows, 562 steps = 1 epoch, again…
+  ↳ expmon note: 385 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: grep -n "^#\|^##\|^###" docs/textarm_results.md; echo "--- lines: $(wc -l < docs/textarm_results.md)"
+  ↳ 1:# Campaign textarm — widening the question finetune (results) (+10 lines)
+→ Bash: sed -n '1,30p' docs/textarm_results.md
+  ↳ # Campaign textarm — widening the question finetune (results) (+29 lines)
+→ Bash: sed -n '234,351p' docs/textarm_results.md
+  ↳ ## Table 2d — Arm B's precondition: can the new page-type set detect a training gain at all? (PASS, 1.07 GPU-h) (+117 lines)
+→ Bash: python3 - <<'PYEOF' ⏎ import re, io ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎  ⏎ old_head = """**Last rewritten 2026-12-26 14:00 (wake 15). GATE C IS NOW DECIDED AT BOTH SEEDS — table 2a: the 4,000 text rows ⏎ carry the text arm's …
+  ↳ header + parts table updated
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎  ⏎ anchor = "---\n\n## Table 3 — the finetune sets each arm trains on" ⏎ assert anchor in s ⏎  ⏎ table2f = """--- ⏎  ⏎ ## Table 2f — Gate B: do 4,000 questions on tables…
+  ↳ table 2f inserted
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎  ⏎ old = "| **B** — the missing page types (part b) | 32,000 of T-full + **4,000** on tables / web pages / screens / diagrams (1,000 each) | 36,000 | **562** (the law's …
+  ↳ table 3 + spend updated; lines = 415
+→ Bash: python3 - <<'PYEOF' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎ old = """**What follows operationally:** ask for wall-clock time from the *slowest* speed that arm's own full run has shown, not ⏎ its average and never a smoke.""" ⏎ ne…
+  ↳ operational note updated
+→ Bash: expmon display --exp textarm 2>&1 | tail -6; echo "=== status ==="; expmon status 2>&1 | head -14
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (34 rows: 0 results + 34 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+14 lines)
+→ Bash: timeout 90 expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cat > campaign_textarm/STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 16 — 2026-12-27 00:14 → 00:45. Woken by the wait condition (`job:206772` ended), no ALERT and no owner ⏎ …
+  ↳ 217 campaign_textarm/STATE.md
+→ Bash: expmon gripe --open --search "argv launcher" 2>&1 | head -20; echo "=== search 2 ==="; expmon gripe --open --search "exact command" 2>&1 | head -20
+  ↳ == 9 open report(s) matching 'argv launcher', every machine, newest first == (+28 lines)
+→ Bash: expmon gripe --same e7209df7 "textarm wake 16, the same case again and it cost real turns: arm B's seed-43 read is its seed-42 read (job 206772) on another checkpoint. 'expmon runs' shows the row but not the recorded argv, 'expmon runs --js…
+  ↳ logged as a +1 of e7209df7 (entry 6829ec7d) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: grep -n "^| *10[0-9] *|" campaign_textarm/known_issues.md | tail -5; echo "--- tail ---"; tail -6 campaign_textarm/known_issues.md
+  ↳ --- tail --- (+6 lines)
+→ Bash: cat >> campaign_textarm/known_issues.md <<'EOF' ⏎ | a twin read must repeat a finished read's command "exactly" on another checkpoint, but the argv is nowhere readable: `expmon runs` prints the row without it, `expmon runs --json` is not a …
+  ↳ | the law's deliverable requires a "two seeds pooled paired difference" column (and the owner's 2026-12-24 pass mark is
+→ Bash: expmon campaign point gates-read-both-seeds "2/3" "gate C and gate A are read at both seeds; gate B has seed 42 (+2.0 pt [-1.2,+5.0] on its deciding set) and its seed-43 cells are the campaign's last two, running now (206915 + 206916)" 2>&1…
+  ↳ point gates-read-both-seeds = 2/3
+→ Bash: printf 'wake-when job:206916 max 20h\nfull\n' > campaign_textarm/NEXT && cat campaign_textarm/NEXT; echo "=== queue ==="; squeue -j 206915,206916 -o "%.8i %.12j %.9T %.10M %.9P %R" 2>/dev/null
+  ↳ wake-when job:206916 max 20h (+5 lines)
+→ Bash: L=expQ/textarm/ft_ta_206915.out; if [ -f $L ]; then echo "lines: $(wc -l < $L)"; grep -n "config_check\|training_dataset\|seed\|samples" $L | head -12; else echo "log not yet written"; fi
+  ↳ lines: 4418 (+11 lines)
+→ Bash: grep -n "^## " docs/textarm_results.md; echo "--- lines: $(wc -l < docs/textarm_results.md)"; echo "--- queue recheck ---"; squeue -j 206915 -o "%.8i %.9T %.10M" -h
+  ↳ 11:## What this campaign asks, in plain words (+12 lines)
+Everything is in place. Final summary of this wake.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:206916 max 20h", "summary": "Gate B now has its first seed, and the campaign's last two cells are running.\n\nWHAT LANDED. Arm B seed 42 — the question finetune plus 4,000 new training questions on ta…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.7363 turns=64 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:206916 max 20h", "summary": "Gate B now has its first seed, and the campaign's last two cells are running.\n\nWHAT LANDED. Arm B seed 42 — the question…", "launched": ["206915 — arm B seed 43 finetune (36,000 rows, 562 steps = 1 epoch), -p gpu 1 A100, --time 29:00:00", "206916 — arm B seed 43's six-set gate-B read, chained afterok:206915, --time 2:45:00, -p gpu-be --exclude=homer-[005-009…"], "verdicts": [{"jobid": "206259", "verdict": "best", "note": "Arm B seed 42 finetune complete and healthy: COMPLETED 0:0 13:22:21 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows…"}, {"jobid": "206772", "verdict": "best", "note": "Gate B's seed-42 read healthy: COMPLETED 0:0 02:04:36 = 2.08 GPU-h, all six sets rc=0, judge_unparseable 0 six times, 0 …"}], "gripes": ["+1 on e7209df7 (entry 6829ec7d): no way to replay a recorded run with a new argv. Arm B's seed-43 read is its seed-42 re…"]}
+== final:
+{"next":"wake-when","wake_when":"job:206916 max 20h","summary":"Gate B now has its first seed, and the campaign's last two cells are running.\n\nWHAT LANDED. Arm B seed 42 — the question finetune plus 4,000 new training questions on tables, web pages, app screens and diagrams — finished training (job 206259, 35,968 rows = 1 epoch, 13.4 GPU-h) and its six-set read finished (job 206772, 2.1 GPU-h). Both healthy: config check 0 unexpected, 0 NaN / out-of-memory / traceback, every evaluation row judged, no unparseable judge verdict, 5 of 7,050 answers over 1,200 characters.\n\nTHE NUMBER. On its deciding set — 600 held-out questions on exactly those four page types — arm B scores 71.2% judge accuracy against the text arm's 69.2%: +2.0 points, 95% interval [−1.2, +5.0], McNemar p .271, 56 questions won / 44 lost, paired per question. The style check (the same 600 pages asked with the page collections' own 450 questions) agrees in sign at +0.7 points, which this campaign's law requires. All four cost guards pass: documents −0.4, photographs −0.3, out-of-domain text −0.6, multi-hop text +0.7 points, none with an interval wholly below zero. So the 4,000 rows buy whatever they buy for free. The movement sits where the headroom was measured (hierarchical tables +7.0, diagrams +3.3, web pages +3.3) and not where there was none (app screens, already at 94%, −0.7). Mean answer length 12.8 characters against the baseline's 12.4, so this is not a length artefact.\n\nONE SEED IS NOT A CLAIM. Under the bar written in the law (+3 points with the interval above zero, at both seeds) gate B already fails at seed 42. Under the bar the owner set on 2026-12-24 (two seeds pooled at least +2 points, both seeds positive) it is still open and seed 43 decides. That choice of bar is the one open owner question (BLOCKED.md 1, unchanged, left byte-for-byte) — it is now live rather than theoretical.\n\nLAUNCHED. Arm B seed 43 (job 206915, running, 29 h wall, ending ≈ 14:00 today) and its chained six-set read (job 206916, afterok). These are the campaign's last two cells: the counter is now exactly consumed at 34 of 34, so a failed cell could not be relaunched without an owner cap raise. Spend ≈ 92 GPU-hours of 120 done, ≈ 107 projected.\n\nDeliverable docs/textarm_results.md rewritten with a new table 2f; STATE.md rewritten; display refreshed; one known_issues row added; one gripe +1.","launched":["206915 — arm B seed 43 finetune (36,000 rows, 562 steps = 1 epoch), -p gpu 1 A100, --time 29:00:00","206916 — arm B seed 43's six-set gate-B read, chained afterok:206915, --time 2:45:00, -p gpu-be --exclude=homer-[005-009]"],"verdicts":[{"jobid":"206259","verdict":"best","note":"Arm B seed 42 finetune complete and healthy: COMPLETED 0:0 13:22:21 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, config check 6 differences / 0 unexpected, 0 NaN / 0 OOM / 0 traceback, last-10 training loss .3602 beside the text arm's .3673 (health only), eval loss .3773 Rouge-L .8138."},{"j
+== rc=0 secs=723
+== verify: 11/16
+== news ne97228 posted for pisco:textarm by its tick: ARM B SEED 42 TRAINED AND HEALTHY — job 206259, COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, config check `6 difference(s), 0 unexpected -> OK` (ft_ta_206259.out:102), 0 NaN / 0 OOM / 0 traceback, last-10 training loss mean .3602, final held-out eval_loss .3773 Rouge-L .8138, step rate 84.5 to 86.7 s/step in every one of its fourteen 40-step …
+== news n215334 posted for pisco:textarm by its tick: GATE B'S SEED-42 READ WAS HEALTHY — job 206772, COMPLETED 0:0 02:04:36 = 2.08 GPU-h, all six `eval_seq set N rc=0`, `judge_unparseable` 0 six times, 0 matches for `exceeds` in the log, every row judged (600 / 450 / 1,500 x4), 0 empty answers of 7,050, 5 over 1,200 characters, six eval-code md5s equal the frozen reference set.
+== news n86da36 posted for pisco:textarm by its tick: GATE A PASSES AT BOTH SEEDS: tripling the text rows 4,000 → 12,000 buys text accuracy — arm W − T-full at the same seed, multi-hop text +3.3 pt [+1.3,+5.2] p .001 (s42) and +2.5 pt [+0.9,+4.3] p .005 (s43); out-of-domain text +1.1 (s42) and +2.1 pt [+0.6,+3.6] (s43); pooled multi-hop +2.9 pt [+1.6,+4.2]. Jobs 205797 / 205958.
+== codereview: none
