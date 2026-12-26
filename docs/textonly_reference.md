@@ -41,8 +41,8 @@ on the out-of-domain set and −0.6 on the multi-hop set.
 Every rung that has a pretraining stage is still **7.7 to 12.2 points** short of the same decoder reading the
 text uncompressed — measured question by question, **twenty-three** paired readings, every interval above
 zero — so the owner's 2-point good-enough bar is met by **no rung**. The rung with no pretraining (arm F) is
-40.7 to 51.9 points short, also measured question by question. Spend **107.7 of 185 GPU-h** on finished cells,
-about 1.1 more booked in flight; **25 of 30 cells** used. **Two questions wait on the owner**: the SHAPE of the
+40.7 to 51.9 points short, also measured question by question. Spend **110.3 of 185 GPU-h**, all on finished
+cells, nothing in flight; **26 of 30 cells** used. **Two questions wait on the owner**: the SHAPE of the
 pass bar (0 GPU-h) and whether to spend about **85 GPU-h** on the 500,000-row rung at two seeds, which would
 overrun the 185-GPU-h budget by about 8 hours — both in `campaign_textonly/BLOCKED.md`. Neither holds up
 anything that is running, and the pass-bar question changes exactly one verdict taken so far (the size answer).
@@ -89,10 +89,13 @@ read (both sets, three parts in one job) measured **3 h 11 min to 3 h 27 min = 3
 reads (205741, 205955, 206055, 206339, 206615, 206768, 206850, 206866, 206867; a tenth, 206225, took 2 h 24 min
 after a preemption that cost it 1.5 h and kept its finished first part). A two-part floor read (wrong
 documents, both sets) costs **what the model writes, not what the set contains**: on `ft_D_s42` it measured
-**1 h 03 min = 1.05 GPU-h** (job 204875, 0.89 s of decoding per question), on the reference `ft_S2_s42`
-**1 h 12 min for the FIRST set alone** (job 206936, 2.76 s per question) — the reference answers a wrong
-document with 234.4 characters against `ft_D_s42`'s 71.1, so a wall sized from 204875's total times out.
-Size a wrong-document read at **≈ 2.8 s per question per set**, never from another model's total.
+**1 h 03 min = 1.05 GPU-h** for both sets (job 204875, 0.89 s of decoding per question), on the reference
+`ft_S2_s42` **1 h 12 min for the first set** (job 206936, 2.76 s per question) and **1 h 17 min for the
+second** (job 206990, 2.62 s per question) = **2.62 GPU-h for the pair** — the reference answers a wrong
+document with 225 to 234 characters against `ft_D_s42`'s 71, so a wall sized from 204875's total times out.
+Size a wrong-document read at **≈ 2.8 s per question per set** taken from the model's own
+`time_decode_mean_s`, never from another model's total: the 2:05:00 wall derived that way for job 206990 held
+with 48 min to spare.
 
 **Health of the ten trained rungs, reported because a score alone can hide a bug.** The eight 100,000-row rungs
 ran 781 / 781 optimiser steps = **99,936 rows seen = 1 epoch** and the two 28,000-row rungs 219 / 219 steps =
@@ -122,7 +125,9 @@ in any log, mean answer length 166 to 212 characters per part, **5 of 45,000** a
 and **0** empty. Slots actually used per question:
 **53.3** on the one-chunk MRQA read, 54.6 in 256-token chunks, 177.3 on HotpotQA at 10 paragraphs. The
 eval-code md5s all ten jobs printed are identical to the reference read's (job 204778), so their files pair
-with every adopted read.
+with every adopted read. The two **floor** reads of the reference (206936 part 1, 206990) pass the same list:
+1,500 / 1,500 rows judged each, `judge_unparseable` **0**, **0** empty predictions, **0** of 3,000 answers
+above 1,200 characters, mean answer 234.4 and 224.9 characters, `rc=0`, the same six md5s.
 
 ---
 
@@ -138,7 +143,7 @@ disk that every new rung is paired against; rows below it are this campaign's ow
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | uncompressed decoder (no compression) | — | — | — | — | **80.7** | — | **81.2** | 0.0 | 0.0 | — | `expQ/base_qwen35_4b` |
 | **floor**: compressed model `ft_D`, WRONG documents | page pretraining | 28,000 | 2e-5 | 42 | **25.7** | — | **24.0** | — | — | 1.05 | 204875 |
-| **floor**: THE REFERENCE `ft_S2_s42`, WRONG documents | page pretraining | 100,000 | 1e-4 | 42 | **12.6** | — | read running, 206990 | — | — | 1.33 so far | **206936** |
+| **floor**: THE REFERENCE `ft_S2_s42`, WRONG documents | page pretraining | 100,000 | 1e-4 | 42 | **12.6** | — | **9.5** | — | — | 2.62 | **206936 + 206990** |
 | **floor**: uncompressed decoder, WRONG documents | — | — | — | — | **7.5** | — | **4.5** | — | — | — | 204874 |
 | page stage 2, no question finetune | page pretraining | 0 | — | — | 68.0 | — | — | 12.7ᵒ | — | — | `expQ/qgen/D_s2` |
 | text pretraining, no question finetune | 5M text chunks | 0 | — | — | 67.4 | — | — | 13.3ᵒ | — | — | 204696 + 204822 |
@@ -386,7 +391,9 @@ is a read artefact.
 **71.2 % / 70.8 %** and BioASQ **66.0 % / 69.2 %**, where the decoder can answer from its own knowledge (the
 measured wrong-document floor **depends on which model is asked**: `ft_D_s42` answers BioASQ 45.6 % and
 TextbookQA 59.2 % from wrong documents (job 204875), the reference `ft_S2_s42` only 25.2 % and 32.4 %
-(job 206936), so a floor is quoted with its model, never as one number). The
+(job 206936); on multi-hop text the same split shows comparison questions 59.7 % against 34.0 % and bridge
+questions 15.0 % against 3.3 % (jobs 204875 / 206990) — so a floor is quoted with its model, never as one
+number, and a two-way question is guessable whichever model answers it. The
 pattern is the same at both seeds, no source moving more than 3.2 pt. Arms S1 and S2 repair exactly those at
 seed 42: DuoRC 55.2 % / 56.8 %, RACE 52.8 % / 53.2 %, RelationExtraction 86.4 % / 86.8 %.
 
@@ -409,7 +416,7 @@ the owner funds the 500,000-row rung it is re-chosen when that rung is read; oth
 | HotpotQA ↑ (%, 10 paragraphs) | **71.3** (seed 42) and **70.9** (seed 43) |
 | uncompressed decoder on the same questions ↑ (%) | MRQA **80.7**, HotpotQA **81.2** |
 | gap to uncompressed ↓ (pt, paired, owner's bar 2) | MRQA **8.9** [+6.7, +11.2] and **9.0** [+6.9, +11.3]; HotpotQA **9.9** [+7.5, +12.3] and **10.3** [+7.8, +12.6]; all p .000 — **the bar is NOT met** |
-| floor (same questions, another question's documents) ↑ (%) | MRQA **12.6** (job 206936, n 1,500, one chunk, judge on every row, `judge_unparseable` 0) — **less than half** the comparable read of `ft_D_s42` (25.7, job 204875), so the reference leans less on what the decoder already knows; HotpotQA read running, job **206990** (`ft_D_s42` gave 24.0) |
+| floor (same questions, another question's documents) ↑ (%) | MRQA **12.6** (job 206936) and HotpotQA **9.5** (job 206990), n 1,500 each, judge on every row, `judge_unparseable` 0. Against the comparable read of the page model `ft_D_s42` (25.7 / 24.0, job 204875, same sets and same argv), **paired per question**: **−13.1 pt** [−15.1, −10.9] on MRQA and **−14.5 pt** [−16.6, −12.4] on HotpotQA, McNemar p .000 both (`expQ/textonly/nodoc/floor_S2_minus_D_mrqa.txt`, `floor_S2_minus_D_hotpotqa.txt`) — the reference answers from parametric memory far less often, so its 71.7 / 71.3 is more credible, not less |
 | compression | **8 text tokens per slot, 53.3 slots per question** (54.6 in 256-token chunks, 177.3 on HotpotQA at 10 paragraphs) |
 | mean answer length | **170.5 to 183.3 characters** per set (measured on the reference's own six result files); **0 empty answers of 9,000**, 1 answer above 1,200 characters, 0 `exceeds` in either read log |
 | GPU-h | **8.76 + 3.22** (seed 42, jobs 205740 + 206055) and **8.66 + 3.26** (seed 43, jobs 206228 + 206615) = **23.9 GPU-h** for the pair |
