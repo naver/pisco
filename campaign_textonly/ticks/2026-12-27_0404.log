@@ -1,0 +1,151 @@
+== campaign textonly wake 2026-12-27_0404  reasons=problems,problems-standing,condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798311842 live=- running=0 pending=0 problems=1 problems_other=0 new=0 gpuh24=54.4 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=533 sig=a690efc9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:206936_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== wait condition met: job:206936 (ended)   (NEXT was: wake-when job:206936 max 3h)
+== session 73f20594-538c-4d49-b5b1-8f1fc585477d  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ # Wake brief — campaign textonly — 2026-12-27_0404   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+156 lines)
+→ Bash: cat campaign_textonly/CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '1,120p' campaign_textonly/CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: grep -n '^## \|^### ' campaign_textonly/CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '15,120p' campaign_textonly/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '40,86p' campaign_textonly/CAMPAIGN.md | cut -c1-2000
+  ↳ ## Decision gates (+45 lines)
+→ Bash: sed -n '87,200p' campaign_textonly/CAMPAIGN.md | cut -c1-1200
+  ↳ ## Dead ends — do not retry (each with its source) (+109 lines)
+→ Bash: cat campaign_textonly/STATE.md | cut -c1-1500
+  ↳ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) (+220 lines)
+→ Bash: grep -n -i "timeout\|preempt\|floor\|206936\|exceed" campaign_textonly/known_issues.md | head -40
+  ↳ 7:| gpu-be job shows CANCELLED then RUNNING again, Restarts>0, checkpoints keep advancing | benign preemption + requeue | verify world size (`sacct -j J -o AllocTRES`); no action | (+13 lines)
+→ Bash: sacct -j 206936 -D -X -o JobID,JobName%20,State,ExitCode,Elapsed,Start,End,NodeList,Timelimit 2>/dev/null; echo "=== steps ==="; sacct -j 206936 -o JobID,State,ExitCode,Elapsed,MaxRSS 2>/dev/null | head -20
+  ↳ JobID                     JobName      State ExitCode    Elapsed               Start                 End        NodeList  Timelimit  (+8 lines)
+→ Bash: expmon logs 206936 60 2>&1 | tail -60
+  ↳ Decoder Pad token <|endoftext|> (+65 lines)
+→ Bash: ls -la expQ/206936/ 2>/dev/null | head; echo "=== log file ==="; ls -la eval_seq_206936.out eval_mm_4b_206936.out 2>/dev/null; echo "=== progress lines ==="; grep -n "^\[[0-9]*/1500\]\|eval_seq set\|wrote \|judge\|Namespace\|rc=" eval_seq_2…
+  ↳ === log file === (+1 lines)
+→ Bash: expmon runs --json 2>/dev/null | python3 -c " ⏎ import json,sys ⏎ d=json.load(sys.stdin) ⏎ rs=d if isinstance(d,list) else d.get('runs',[]) ⏎ for r in rs: ⏎     if str(r.get('jobid'))=='206936': print(json.dumps(r,indent=1)) ⏎ " 2>/dev/null…
+  ↳ (Bash completed with no output)
+→ Bash: expmon runs 2>/dev/null | grep -n "206936\|206866" | head; echo "=== find logs ==="; find . -maxdepth 2 -name "*206936*" -newermt "2026-12-26" 2>/dev/null | head -20
+  ↳ 1729:206866     ended     -           textonly       45dad65+dirty  eval_seq.sbatch  kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_L_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10  (+2 lines)
+→ Bash: ls -la slurm-206936* 2>/dev/null; ls -lat *.out 2>/dev/null | head -10; echo "=== expQ dirs ==="; ls -lat expQ/ | head -8
+  ↳ (eval):1: no matches found: slurm-206936* (+19 lines)
+→ Bash: ls -lat expQ/longdoc/ | head -6; find expQ/longdoc -maxdepth 2 -name "*206936*" 2>/dev/null | head
+  ↳ total 18986 (+6 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206936.out; grep -n "eval_seq\|^\[[0-9]\+/1500\]\|wrote \|unparseable\|md5\|Namespace\|DATA=\|set " $L | grep -v "pad_token_id" | head -40; echo "=== last progress ==="; grep -n "^\[[0-9]\+/1500\]" $L | tail -3
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+43 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206936.out; sed -n '1,10p' $L; echo "..."; grep -n "set 1\|set 2\|rc=\|wrote\|unparseable\|judge\|Wrote\|saved" $L | grep -vi "pad_token" | head -30
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+35 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206936.out; sed -n '1700,1716p' $L; echo "=== 204875 ==="; ls -la expQ/longdoc/eval_seq_204875.out 2>/dev/null; sacct -j 204875 -D -X -o JobID,State,Elapsed,Timelimit,NodeList 2>/dev/null
+  ↳ f1/mrqa_RelationExtraction   0.0268 (+23 lines)
+→ Bash: L=expQ/longdoc/eval_seq_204875.out; grep -n "=== eval_seq set\|rc=\|time_decode_mean_s\|time_compress_mean_s\|  judge  " $L | head -20; echo "=== last gen progress per set ==="; grep -n "^\[1500/1500\]" $L
+  ↳ 4:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/nodoc/text_mrqa_ood_1500_shuf  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+12 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206936.out; grep -n "^\[1500/1500\]\|^\[14[0-9]0/1500\]" $L | tail -3; echo "=== set2 start timing ==="; sed -n '1740,1780p' $L | grep -v pad_token | head -25
+  ↳ 1657:[1480/1500] em=0.000 f1=0.034 anls=0.000 match=0.209  4237s (+34 lines)
+→ Bash: grep -n "done\|restart\|SLURM_RESTART\|already done\|reusing" eval_mm_4b.sh | head -30
+  ↳ 58:CFGARG=""; [[ -n "${CFG:-}" ]] && { for kv in $CFG; do CFGARG="$CFGARG --config_override $kv"; done; SUF="${SUF}_cfg$(printf '%s' "$CFG" | md5sum | cut -c1-6)"; }   # env CFG="mem_position_stride=8 (+5 lines)
+→ Bash: sed -n '60,100p' eval_mm_4b.sh
+  ↳ SAMPARG=""; JSAMP=""; [[ "$NSAMP" != "0" ]] && { SAMPARG="--num_samples $NSAMP --temperature ${TEMP:-1.0} --top_p ${TOPP:-0.95}"; JSAMP="--samples"; SUF="${SUF}_s${NSAMP}"; } (+34 lines)
+→ Bash: cat scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: expmon runs --json 2>/dev/null | head -c 300; echo; echo "=== note/cmd ==="; expmon note --list 2>/dev/null | grep -n "206936" | head -5; echo "=== search state dir ==="; grep -rn "206936" .expmon/ 2>/dev/null | grep -i "cmd\|launch\|eval_s…
+  ↳ === note/cmd === (+1 lines)
+→ Bash: expmon help 2>&1 | grep -i "cmd\|show\|info" | head -20
+  ↳ Prints a one-time ⚠ per project when EXP_PROFILE_CMD / EXP_FACTORS_CMD (+17 lines)
+→ Bash: F=expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500_shuf.json; ls -la $F; python3 -I -c " ⏎ import json ⏎ d=json.load(open('$F')) ⏎ rows=d['results'] if isinstance(d,dict) and 'results' in d else (d if …
+  ↳ Exit code 1 (+5 lines)
+→ Bash: F=expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500_shuf.json; python3 -I -c " ⏎ import json ⏎ d=json.load(open('$F')) ⏎ rows=d['records'] ⏎ print('n rows', len(rows)) ⏎ print('row keys', list(rows[0]))…
+  ↳ n rows 1500 (+6 lines)
+→ Bash: grep -c "exceeds" expQ/longdoc/eval_seq_206936.out; F2=expQ/firstshot/ft_D_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500_shuf.json; ls -la $F2 2>/dev/null && python3 -I -c " ⏎ import json ⏎ d=json.load(open('$F2')); ro…
+  ↳ 0 (+2 lines)
+→ Bash: expmon launch --exp textonly --dry-run --env MNT=512 --env PX=1003520 -p gpu-be --exclude='homer-[005-009]' --requeue --time 2:05:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 TOPK=10 expQ/textonly/nodoc/te…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --requeue --time 2:05:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 TOPK=10 expQ/textonly/nodoc/text_hotpotqa (+4 lines)
+→ Bash: ls -d expQ/textonly/nodoc/text_hotpotqa_1500_shuf && ls expQ/textonly/ft_S2_s42/eval/ | head -20
+  ↳ expQ/textonly/nodoc/text_hotpotqa_1500_shuf (+4 lines)
+→ Bash: expmon launch --exp textonly --env MNT=512 --env PX=1003520 -p gpu-be --exclude='homer-[005-009]' --requeue --time 2:05:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 TOPK=10 expQ/textonly/nodoc/text_hotpotq…
+  ↳ Submitted batch job 206990 (+7 lines)
+→ Bash: expmon note -j 206990 "RELAUNCH of 206936's unfinished part ONLY (gate 3's floor read, HotpotQA with another question's documents). 206936 TIMEOUT 01:20:04 of --time 1:20:00 (sacct, homer-012): its set 1 (MRQA shuffled) is COMPLETE and heal…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note -j 206990 --long "RELAUNCH of 206936's unfinished part ONLY (gate 3's floor read, HotpotQA with another question's documents). 206936 TIMEOUT 01:20:04 of --time 1:20:00 (sacct, homer-012): its set 1 (MRQA shuffled) is COMPLETE a…
+  ↳ expmon note: 188 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 206936 closed "PARTIAL — TIMEOUT at the wall, part 1 KEPT and healthy, part 2 relaunched as 206990. TIMEOUT 0:0 01:20:04 of --time 1:20:00 on homer-012 (sacct -D -X). PART 1 (gate 3's floor read of the reference on out-of-dom…
+  ↳ verdict recorded: 206936 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 206936 floor_mrqa_shuf_judge=0.1260 floor_mrqa_shuf_n=1500 floor_mrqa_shuf_mean_chars=234.4 2>&1 | tail -3
+  ↳ probe recorded: 206936 (floor_mrqa_shuf_judge=0.1260 floor_mrqa_shuf_n=1500 floor_mrqa_shuf_mean_chars=234.4)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+→ Bash: grep -n "floor\|shuf\|204875\|206936" docs/textonly_reference.md | head -20; echo "=== sections ==="; grep -n "^## \|^### " docs/textonly_reference.md
+  ↳ 52:with a bootstrap 95% confidence interval and an exact McNemar test; *pt* = percentage point; *floor* = the same (+17 lines)
+→ Bash: sed -n '388,420p' docs/textonly_reference.md | cut -c1-400
+  ↳ ## Table 3 — the fixed reference (+32 lines)
+→ Bash: sed -n '125,145p' docs/textonly_reference.md | cut -c1-260
+  ↳ ## Table 2 — the ladder and the finetune sizes (+20 lines)
+→ Bash: sed -n '84,95p' docs/textonly_reference.md | cut -c1-300
+  ↳ (smoke 204967), confirmed on seven full cells — the six 781-step cells ran at **39.7 to 40.8 s/step** (+11 lines)
+Now I'll update the reference document with the measured floor and the corrected cost rule.
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p='docs/textonly_reference.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎  ⏎ old="""documents, both sets) measured **1 h 03 min = 1.05 GPU-h** (job 204875).""" ⏎ new="""documents, both sets) costs **what the …
+  ↳ ok
+→ Bash: grep -n "measured wrong-document floor" docs/textonly_reference.md | head -3; sed -n '378,392p' docs/textonly_reference.md | cut -c1-300
+  ↳ 387:measured wrong-document floor of a compressed model is BioASQ 45.6 %, TextbookQA 59.2 %, job 204875). The (+14 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p='docs/textonly_reference.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ old="""measured wrong-document floor of a compressed model is BioASQ 45.6 %, TextbookQA 59.2 %, job 204875). The""" ⏎ new="""measured …
+  ↳ ok
+Now the new symptom goes into `known_issues.md` as one row.
+→ Bash: tail -3 campaign_textonly/known_issues.md | cut -c1-300; echo "=== count ==="; wc -l campaign_textonly/known_issues.md
+  ↳ | a three-part `scripts/longdoc/eval_seq.sbatch` read is PREEMPTED on `gpu-be` and requeued: known_issues row 26 says every attempt regenerates from scratch, which would cost the whole read (job 20622 (+4 lines)
+→ Bash: cat >> campaign_textonly/known_issues.md <<'EOF' ⏎ | a multi-set read whose `--time` was copied from the SAME read on another model ends TIMEOUT with the first set complete and the next at `[30/1500]` (floor read 206936, wake 15, 2026-12-27…
+  ↳ | a multi-set read whose `--time` was copied from the SAME read on another model ends TIMEOUT with the first set complet
+→ Bash: expmon gripe --open --search "factors eval_seq" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "partial timeout" 2>&1 | head -20
+  ↳ == 1 open report(s) matching 'factors eval_seq', every machine, newest first == (+12 lines)
+→ Bash: expmon gripe --same 4e86225e "+1 from pisco/textonly wake 15 (2026-12-27), same shape on a READ: job 206936 ended TIMEOUT and 'expmon check' printed one bare line, '206936 TIMEOUT ✗ TIMEOUT'. Its FIRST of two sets was fully complete on disk…
+  ↳ logged as a +1 of 4e86225e (entry c913ac09) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe --open --search "time measured" 2>&1 | head -12
+  ↳ == 8 open report(s) matching 'time measured', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe --same ec336139 "+1 from pisco/textonly wake 15 (2026-12-27), the EVAL side of the same gap: a read's wall has to be sized as 'measured seconds per question x rows x sets x 1.25', and expmon gives no way to read seconds per que…
+  ↳ logged as a +1 of ec336139 (entry 06654279) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon display --exp textonly 2>&1 | tail -5; echo "=== queue ==="; squeue -j 206990 -o "%i %T %R" 2>/dev/null
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textonly.html   (26 rows: 0 results + 26 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the  (+3 lines)
+→ Bash: timeout 110 expmon campaign report --section leaves 2>&1 | head -60 | cut -c1-260
+  ↳ **Settled** (+10 lines)
+→ Bash: timeout 60 expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"
+→ Bash: grep -rn "gate-stays-closed\|gate-is-answered\|every-question-this" .expmon/campaign/textonly/ 2>/dev/null | head -5 | cut -c1-200
+  ↳ .expmon/campaign/textonly/hook.log:682:2026-12-26 18:18:21	full	Bash	allow		expmon campaign point 2>&1 | head -5; expmon campaign point gate-is-answered-at-both-training "9/185" "Gate 1 closed at both (+4 lines)
+→ Bash: expmon campaign point gate-stays-closed-at-both-seeds 109.0/185 "GPU-h spent of the budget; +1.33 this wake for the reference's floor read (206936, part 1 complete), ~1.6 more booked for its relaunched part 2 (206990)" 2>&1 | tail -2; expmo…
+  ↳ point gate-stays-closed-at-both-seeds = 109.0/185 (+1 lines)
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cat > campaign_textonly/STATE.md <<'MDEOF' ⏎ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 15 · 2026-12-27 04:10 · model claude-opus-5 · reason: the wait `job:206936` ended, and it ended TIMEO…
+  ↳ 232 campaign_textonly/STATE.md
+→ Bash: expmon note --exp textonly --did "WAKE 15 - the reference's floor read hit its wall; half of it is complete, the other half relaunched (1 of 2 submissions). No gate changed, no code written." --saw "THE REFERENCE'S WRONG-DOCUMENT FLOOR ON O…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp textonly --long --did "WAKE 15 - the reference's floor read hit its wall; half of it is complete, the other half relaunched (1 of 2 submissions). No gate changed, no code written." --saw "THE REFERENCE'S WRONG-DOCUMENT FLO…
+  ↳ expmon note: 211 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:206990 max 4h\nfull\n' > campaign_textonly/NEXT && cat campaign_textonly/NEXT
+  ↳ wake-when job:206990 max 4h (+1 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ s=io.open('docs/textonly_reference.md',encoding='utf-8').read().split('\n') ⏎ hdr=None ⏎ for i,l in enumerate(s): ⏎     if l.startswith('| model (what it is) | start |'): hdr=i; break ⏎ n=s[hdr].count('|') …
+  ↳ header pipes 13 rows checked to line 160 (+5 lines)
+→ Bash: squeue -j 206990 -o "%i %T %R %l" 2>/dev/null; git status --short docs/textonly_reference.md campaign_textonly/ 2>/dev/null | head
+  ↳ JOBID STATE NODELIST(REASON) TIME_LIMIT (+7 lines)
+## Done this wake
+
+**The one failure, diagnosed to a measured cause.** Job 206936 (the floor read of the campaign's reference model — the same questions answered from *another question's documents*, which measures how much the model answers from memory rather than the text) ended **TIMEOUT 0:0, 1:20:04 of a 1:20:00 wall** on homer-012. Its first of two parts is complete and healthy; its second reached question 30 of 1,500.
+
+The wall had been derived from the same read on a *different* model (job 204875, total 1:02:50 × 1.25). Generation time is set by how much the model writes, not by the question set: on wrong documents the reference writes **234.4 characters per answer against the other model's 71.1**, so mean decode is **2.7575 s per question against 0.8863** (`eval_seq_206936.out:1711` vs `eval_seq_204875.out:1711`) and part 1's generation alone took 4,310 s. No node, code, NaN or memory fault; the six eval-code checksums are the frozen reference set.
+
+**Result kept.** The reference's wrong-document floor on out-of-domain text is **12.6 %** (n 1,500, a judge verdict on every row, 0 unparseable) — **less than half** the 25.7 % of the page model it replaces (BioASQ 25.2 vs 45.6, TextbookQA 32.4 vs 59.2). It leans much less on what the decoder already knows, which makes its 71.7 % more credible. Written into `docs/textonly_reference.md`.
+
+**Relaunched: only the unfinished half** (job 206990, `--time 2:05:00`, pending). Part 1 was deliberately not re-run: `eval_mm_4b.sh`'s resume markers carry the job id (`eval_mm_4b.sh:68-70`), so a fresh two-part job regenerates and overwrites a good file — about 1.3 GPU-hours wasted. New wall re-derived from this model's own rate (5,125 s generation, confirmed independently by part 2's own 3.33 s/question over its first 30 rows).
+
+Science unchanged: every gate still reads as it did. Spend **109.0 of 185 GPU-hours, 26 of 30 cells**, 1 of 2 submissions used. No code written or edited. One `known_issues.md` row added; two expmon +1s filed.
+
+**Your action:** the same two questions still wait in `campaign_textonly/BLOCKED.md` — the shape of the pass bar (0 GPU-hours, changes exactly one verdict) and whether to fund the 500,000-row rung (~42.5 GPU-hours at one seed).
+→ StructuredOutput: {"blocked": "Two owner questions remain open and unanswered in campaign_textonly/BLOCKED.md (both written in earlier wakes, neither touched this wake): (1) should the +2-point pass bar of gates 1 and 2 be read on the two seeds POOLED (3,000…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.0372 turns=62 is_error=False denials=0
+== declared: {"blocked": "Two owner questions remain open and unanswered in campaign_textonly/BLOCKED.md (both written in earlier wakes, neither t…", "gripes": ["+1 of 4e86225e (wish): a run that ends TIMEOUT with some of its parts complete is reported as a bare '206936 TIMEOUT - T…", "+1 of ec336139 (gap): the eval side of 'expmon gives no way to read the rate a wall should be sized from'. A read's wall…"], "launched": ["206990 — floor read of gate 3's reference, part 2 only (HotpotQA answered from another question's documents): expmon lau…"], "next": "wake-when", "summary": "Job 206936 (the floor read of the campaign's reference model — the same questions answered from another question's docum…", "verdicts": [{"jobid": "206936", "verdict": "closed", "note": "PARTIAL — TIMEOUT 0:0 01:20:04 of --time 1:20:00 on homer-012. Part 1 (MRQA with wrong documents) COMPLETE and healthy: …"}, {"jobid": "206990", "verdict": "launched", "note": "Floor read part 2 (HotpotQA, wrong documents). --time 2:05:00 re-derived: part 1's 4,310 s generation x the 1.19 part2/p…"}], "wake_when": "job:206990 max 4h"}
+== final:
+{"blocked":"Two owner questions remain open and unanswered in campaign_textonly/BLOCKED.md (both written in earlier wakes, neither touched this wake): (1) should the +2-point pass bar of gates 1 and 2 be read on the two seeds POOLED (3,000 questions) instead of at each seed separately — 0 GPU-hours, undoable, changes exactly one verdict (28,000 to 100,000 finetune rows); (2) the Z500 owner checkpoint — should the 500,000-row question finetune run, and in which form; recommended option (ii) 500,000 rows with no pretraining at ONE seed first, about 42.5 GPU-hours, inside the remaining 74 of 185. Neither blocks this wake's work; the floor read finishes regardless.","gripes":["+1 of 4e86225e (wish): a run that ends TIMEOUT with some of its parts complete is reported as a bare '206936 TIMEOUT - TIMEOUT'; its first of two sets was fully complete on disk (1,500/1,500 rows, judge on every row, unparseable 0) and the wake had to read the raw log and result json by hand to learn that. Suggested an 'EXPMON_PART <name> ok' convention (like EXPMON_PROGRESS) so check/grid print 'TIMEOUT, 1 of 2 parts complete' and the wake relaunches the remainder, not the cell.","+1 of ec336139 (gap): the eval side of 'expmon gives no way to read the rate a wall should be sized from'. A read's wall must be seconds-per-question x rows x sets x 1.25, and the previous wake sized it from the TOTAL elapsed of the same read on another model, which timed out. The eval already prints time_decode_mean_s in its own summary; suggested EXP_RATE_KEY in .expmon.conf plus 'expmon rate <jobid>' / 'launch --time-from <jobid>'."],"launched":["206990 — floor read of gate 3's reference, part 2 only (HotpotQA answered from another question's documents): expmon launch --exp textonly --env MNT=512 --env PX=1003520 -p gpu-be --exclude='homer-[005-009]' --requeue --time 2:05:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 TOPK=10 expQ/textonly/nodoc/text_hotpotqa_1500_shuf  (relaunch 1 of the 2 the law allows for this cell; PENDING Resources)"],"next":"wake-when","summary":"Job 206936 (the floor read of the campaign's reference model — the same questions answered from another question's documents) ended TIMEOUT 0:0 at 1:20:04 of a 1:20:00 wall. Diagnosed to a measured cause, not a guess: the wall had been derived from the same read on a DIFFERENT model (job 204875, total 1:02:50 x 1.25), but generation time follows what the model writes — the reference writes 234.4 characters per answer against the other model's 71.1, so mean decode is 2.7575 s/question against 0.8863 (eval_seq_206936.out:1711 vs eval_seq_204875.out:1711) and part 1's generation alone took 4,310 s (:1679). No node, code, NaN or memory fault; the six eval-code md5s are the frozen reference set. Part 1 (out-of-domain text) is COMPLETE and healthy and its number is kept: the reference's wrong-document floor is 12.6 % (n 1,500, a judge on every row, judge_unparseable 0, 0 empty, 0 answers over 1,200 charac
+== rc=0 secs=678
+== verify: 14/17
+== codereview: none
