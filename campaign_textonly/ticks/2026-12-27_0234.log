@@ -1,0 +1,224 @@
+== campaign textonly wake 2026-12-27_0234  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798306442 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=56.2 idle_h=0.1 min_util=- alert=1 unpushed=0 cron=18 daemon=1 disk_gb=541 sig=260cc69f same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:206866,206867_max_11h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== wait condition met: job:206866,206867 (ended)   (NEXT was: wake-when job:206866,206867 max 11h)
+== session 32af59c7-78a4-4782-9fe6-b648d0d30633  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/32af59c7-78a4-4782-9fe6-b648d0d30633/tool-results/bmzar6hor.txt
+  ↳ <persisted-output> (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ 1	# Wake brief — campaign textonly — 2026-12-27_0234   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+173 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN textonly — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+196 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md
+  ↳ 1	# STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) (+205 lines)
+→ Bash: sed -n '1,400p' campaign_textonly/known_issues.md | head -120
+  ↳ <persisted-output> (+20 lines)
+→ Bash: sacct -j 206851,206866,206867 --format=JobID%20,JobName%20,State,ExitCode,Elapsed,NodeList%15,MaxRSS -X 2>/dev/null
+  ↳ JobID              JobName      State ExitCode    Elapsed        NodeList     MaxRSS  (+4 lines)
+→ Bash: ls -la expQ/textonly/ 2>/dev/null | tail -20; echo "--- find logs"; ls -la expQ/textonly/ft_to_206851.out expQ/longdoc/eval_seq_206866.out expQ/longdoc/eval_seq_206867.out 2>/dev/null; echo "--- search"; find expQ -maxdepth 2 -name "*206851…
+  ↳ -rw-r--r--   1 hdejean hdejean 210729 Dec 25 02:00 ft_to_204967.out (+27 lines)
+→ Bash: L=expQ/textonly/ft_to_206851.out; echo "=== config check"; grep -n "config_check" $L | head -5; echo "=== NaN/OOM/traceback"; grep -c -i "nan" $L; grep -c -i "out of memory" $L; grep -c -i "traceback" $L; echo "=== first/last loss"; grep -o…
+  ↳ === config check (+23 lines)
+→ Bash: L=expQ/textonly/ft_to_206851.out; grep -o "'loss': [0-9.]\+" $L | head -3; echo "---last"; grep -o "'loss': [0-9.]\+" $L | tail -12; echo "=== eval_loss"; grep -o "'eval_loss': [0-9.]\+" $L | tail -2; grep -o "'eval_rougeL': [0-9.]\+" $L | …
+  ↳ ---last (+2 lines)
+→ Bash: L=expQ/textonly/ft_to_206851.out; grep -n "loss" $L | head -8; echo "...."; grep -n "loss" $L | tail -8
+  ↳ 4370: (+440 lines)
+→ Bash: L=expQ/textonly/ft_to_206851.out; grep -o "{'eval_loss':[^}]*}" $L | tail -2; echo "=== model dir"; ls -la expQ/textonly/ft_L_s43/model/ 2>/dev/null | head -12
+  ↳ {'eval_loss': '0.6361', 'eval_Rouge-1': '0.7707', 'eval_Rouge-2': '0.5678', 'eval_Rouge-L': '0.765', 'eval_precision': '0.7436', 'eval_recall': '0.7382', 'eval_M': '0.01562', 'eval_runtime': '15.64',  (+12 lines)
+Now the two reads.
+→ Bash: for J in 206866 206867; do L=expQ/longdoc/eval_seq_$J.out; echo "=== job $J"; grep -n "eval_seq set .* rc=" $L; echo "-- unparseable"; grep -c "unparseable: 0" $L; grep -n "unparseable:" $L | head -8; echo "-- exceeds"; grep -c "exceeds" $L…
+  ↳ === job 206866 (+31 lines)
+→ Bash: for J in 206866 206867; do L=expQ/longdoc/eval_seq_$J.out; echo "=== job $J judge scores"; grep -n "judge:" $L | head -8; echo "-- n judged"; grep -n "judged\b\|scored" $L | head -8; done
+  ↳ === job 206866 judge scores (+3 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206866.out; sed -n '1725,1745p' $L
+  ↳ [judge] mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json 1296/1500 (+20 lines)
+→ Bash: for J in 206866 206867; do L=expQ/longdoc/eval_seq_$J.out; echo "########## job $J"; grep -A3 "^=== expQ/textonly/ft_L_s4" $L | grep -E "^=== expQ|  judge  " ; done
+  ↳ ########## job 206866 (+13 lines)
+→ Bash: for J in 204778 206866 206867; do echo "=== $J"; grep -E "^[0-9a-f]{32}  " expQ/longdoc/eval_seq_$J.out | sort -u; done
+  ↳ === 204778 (+20 lines)
+→ Bash: python3 -I -c " ⏎ import json,glob,statistics ⏎ for d in ['ft_L_s42','ft_L_s43']: ⏎     for f in sorted(glob.glob('expQ/textonly/%s/eval/*text_*1500.json'%d)): ⏎         r=json.load(open(f)) ⏎         rows=r['results'] if isinstance(r,dict)…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ f='expQ/textonly/ft_L_s42/eval/mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json' ⏎ r=json.load(open(f)) ⏎ print(type(r), list(r.keys())[:10] if isinstance(r,dict) else len(r)) ⏎ if isinstance(r…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json,glob,statistics ⏎ for d in ['ft_L_s42','ft_L_s43']: ⏎     for f in sorted(glob.glob('expQ/textonly/%s/eval/*text_*1500.json'%d)): ⏎         r=json.load(open(f)); rows=r['records'] ⏎         preds=[(x.get('predi…
+  ↳ ft_L_s42 k10_px1003520_cml4096_mnt512_text_hotpotqa_ n=1500 judged=1500 empty=0 meanlen=171.7 over1200=1 (+5 lines)
+→ Bash: ls -la expQ/textonly/gate2/ expQ/textonly/gate1/ && echo "=== head of a pairing file" && head -40 expQ/textonly/gate2/gate2_s42_Z28_pairings.txt
+  ↳ expQ/textonly/gate1/: (+62 lines)
+→ Bash: python3 -I scripts/paired_judge.py --help 2>&1 | head -40; echo "=== md5"; md5sum scripts/paired_judge.py
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+17 lines)
+→ Bash: ls expQ/base_qwen35_4b/eval/ 2>/dev/null | head -20; echo "=== gap file head"; head -20 expQ/textonly/gate1/gate1_s43_gap_to_uncompressed.txt
+  ↳ mm_docqa_base.json (+40 lines)
+→ Bash: grep -n "base_qwen35_4b" expQ/textonly/gate1/gate1_s43_gap_to_uncompressed.txt | head; echo "=== find the exact base files used"; ls expQ/base_qwen35_4b/eval/ | grep -E "text_mrqa_ood_1500|text_hotpotqa_1500"
+  ↳ 2:# paired_judge.py md5: b1b5135d; uncompressed read = expQ/base_qwen35_4b/eval/ (one read, used against both chunk regimes) (+14 lines)
+→ Bash: expmon verdict 206851 best "ARM L SEED 43 (lr 2e-5) TRAINED AND HEALTHY — COMPLETED 0:0 08:38:28 homer-006 = 8.64 GPU-h, 781/781 steps = 99,936 rows = 1 epoch at 39.70 s/it. 0 NaN / 0 OOM / 0 traceback (grep over its own log). Config check …
+  ↳ verdict recorded: 206851 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 206866 best "ARM L SEED 42 READ COMPLETE AND HEALTHY — COMPLETED 0:0 03:10:39 homer-012 = 3.18 GPU-h, 3/3 parts rc=0 (eval_seq_206866.out:1740,3479,5199): chunked MRQA .7227 (deciding), one-chunk MRQA .7267, HotpotQA k10 .711…
+  ↳ verdict recorded: 206866 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+Now gate 2's learning-rate pairings (CPU, 0 GPU-h).
+→ Bash: for S in 42 43; do ⏎ OUT=expQ/textonly/gate2/gate2_s${S}_L_pairings.txt ⏎ JOB=$([ $S = 42 ] && echo 206866 || echo 206867) ⏎ SJOB=$([ $S = 42 ] && echo 206055 || echo 206615) ⏎ { ⏎ echo "# GATE 2 at seed ${S} — at which learning rate: L (lr…
+  ↳ wrote expQ/textonly/gate2/gate2_s42_L_pairings.txt (+7 lines)
+→ Bash: ls -la expQ/textonly/gate2/pooled/ && head -12 expQ/textonly/gate2/gate2_pooled_Z28_pairings.txt
+  ↳ total 11219 (+20 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ specs={ ⏎  'chunkmrqa':'mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json', ⏎  'onechunk':'mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json', ⏎  'hotpotqa':'mm_docqa_pisco_k1…
+  ↳ chunkmrqa n=3000 pooled=0.7180 avg_of_seeds=0.7180 (+2 lines)
+→ Bash: OUT=expQ/textonly/gate2/gate2_pooled_L_pairings.txt && { ⏎ echo "# GATE 2's LEARNING-RATE DIFFERENCE, POOLED OVER THE TWO SEEDS (REPORTED, DECIDING NOTHING under the law as written — the law reads each seed separately; the SHAPE of that bar…
+  ↳ wrote expQ/textonly/gate2/gate2_pooled_L_pairings.txt (+3 lines)
+→ Bash: OUT=expQ/textonly/gate2/gate2_L_gap_to_uncompressed.txt && { ⏎ echo "# GAP TO THE UNCOMPRESSED DECODER for arm L (lr 2e-5, 100,000 rows), both seeds — wake 14, 2026-12-27 (CPU, 0 GPU-h)" ⏎ echo "# uncompressed read = expQ/base_qwen35_4b/eva…
+  ↳ wrote expQ/textonly/gate2/gate2_L_gap_to_uncompressed.txt (+12 lines)
+→ Bash: cat .expmon/campaign/textonly/campaign.conf 2>/dev/null || find . -name campaign.conf -path "*textonly*" 2>/dev/null
+  ↳ ./campaign_textonly/campaign.conf
+→ Bash: grep -E "CAMP_(AUTO_ACCEPT|MAX_SUBMIT|MAX_CELLS|MAX_TRAIN|UNTIL|BUDGET|RETRY|GPU_TYPE|PARTITIONS|PATCH)" campaign_textonly/campaign.conf
+  ↳ CAMP_UNTIL='2027-03-24'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/BLOCKED.md
+  ↳ 1	# BLOCKED — campaign textonly   (one `## ` section per question; the owner answers with `expmon answer` or a REQUEST) (+105 lines)
+→ Bash: ls expQ/textonly/nodoc/ && echo "=== job 204875 runs row" && expmon runs 2>/dev/null | grep -E "^204875|^204874" ; echo "=== note/ledger for 204875"; grep -n "204875" EXPERIMENTS.md | head -10
+  ↳ text_hotpotqa_1500_nodoc (+8 lines)
+→ Bash: L=expQ/longdoc/eval_seq_204875.out; ls -la $L 2>/dev/null || find expQ -name "eval_seq_204875.out" 2>/dev/null; echo "=== argv"; sed -n '1,20p' $(find expQ -name "eval_seq_204875.out" 2>/dev/null | head -1)
+  ↳ -rw-rw-r-- 1 hdejean hdejean 246418 Dec 25 00:17 expQ/longdoc/eval_seq_204875.out (+25 lines)
+→ Bash: grep -n "=== eval_seq set" expQ/longdoc/eval_seq_204875.out; echo "=== elapsed"; sacct -j 204875 -X --format=JobID,State,Elapsed,NodeList 2>/dev/null; echo "=== results"; grep -A3 "^=== expQ/.*shuf" expQ/longdoc/eval_seq_204875.out | grep -…
+  ↳ 4:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/nodoc/text_mrqa_ood_1500_shuf  (TOPK= CML=4096 DML= KEEPF= KEEPM= MNT=512) (+8 lines)
+→ Bash: grep -B1 -A2 "  judge  " expQ/longdoc/eval_seq_204875.out | grep -E "^===|judge " | head -20
+  ↳ judge                        0.2567 (+1 lines)
+→ Bash: expmon launch --exp textonly --dry-run -p gpu-be --exclude='homer-[005-009]' --requeue --time 1:20:00 --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 expQ/textonly/nodoc/text_mrqa_…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --requeue --time 1:20:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 expQ/textonly/nodoc/text_mrqa_ood_1500_sh (+4 lines)
+→ Bash: expmon note "GATE 3's FLOOR READ OF THE REFERENCE CELL — arm S2 seed 42 (expQ/textonly/ft_S2_s42/model), the law's 1-GPU-h floor read (CAMPAIGN.md:37, owner 2026-12-25: 'every table carries the floor of its set, and the reference cell of ga…
+  ↳ expmon note: 93 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp textonly -p gpu-be --exclude='homer-[005-009]' --requeue --time 1:20:00 --env MNT=512 --env PX=1003520 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_S2_s42/model pisco CML=4096 expQ/textonly/nodoc/text_mrqa_ood_1500_s…
+  ↳ Submitted batch job 206936 (+7 lines)
+→ Bash: expmon note --did "GATE 2's LEARNING-RATE DIFFERENCE IS READ AT BOTH SEEDS — L (lr 2e-5) minus S2 (lr 1e-4), both 100,000 rows = 781 steps = 1 epoch, one start expQ/firstshot/D/model, n 1,500 paired per set per seed (jobs 206866+206055 s42,…
+  ↳ expmon note: 156 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+Now I'll mark the law's learning-rate prediction wrong (a tightening/marking the law explicitly requires).
+→ Bash: grep -c "and lr 1e-4 beats 2e-5 at 100,000 rows" campaign_textonly/CAMPAIGN.md
+  ↳ 1
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: wc -l docs/textonly_reference.md && head -30 docs/textonly_reference.md
+  ↳ 369 docs/textonly_reference.md (+30 lines)
+→ Bash: sed -n '30,120p' docs/textonly_reference.md
+  ↳ p .011, which does clear it. The learning-rate difference is the last one left: the lower-rate rung is trained (+90 lines)
+→ Bash: sed -n '120,250p' docs/textonly_reference.md
+  ↳ |---|---|---|---|---|---|---|---|---|---|---|---| (+129 lines)
+→ Bash: sed -n '250,369p' docs/textonly_reference.md
+  ↳ So on the full evidence **3.6 times the finetune rows buy about 1 to 2 points of multi-hop text and nothing (+118 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ 10	 (+29 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+Now update Table 2's arm L rows and the health tables.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+Now add the learning-rate section after gate 2's size section.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+Now the gap table gets arm L's six readings.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+Now Table 3 — the reference itself.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+Now the Z500 owner checkpoint. I'll add it as a second section, leaving the open pass-bar question untouched.
+→ Bash: cat >> campaign_textonly/BLOCKED.md <<'EOF' ⏎  ⏎ --- ⏎  ⏎ ## Owner checkpoint: should the 500,000-row finetune run, and in which form? (about 85 GPU-h for two seeds, ~9 h past the budget) ⏎  ⏎ **In plain words:** the campaign has answered e…
+  ↳ written (+5 lines)
+→ Bash: grep -n "Z500\|^ARM\|case \|F)\|S1)\|S2)" scripts/textonly/ft_to.sbatch | head -40
+  ↳ 21:#   Z500  the whole set (data.samples=500000; the set holds 453,023 rows), save_steps 500; start S2's, or (+15 lines)
+→ Bash: sed -n '33,75p' scripts/textonly/ft_to.sbatch
+  ↳ ARM=${1:?arm F|S1|S2|Z28|L|Z500}; SEED=${2:?seed 42|43}; STEPS=${3:-} (+42 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/BLOCKED.md has been updated successfully. (note: the file had been modified on disk since you last read it — the edit applied cleanly, but
+→ Bash: grep -n "^## \|^---$" campaign_textonly/BLOCKED.md && echo "=== tail 15" && tail -15 campaign_textonly/BLOCKED.md
+  ↳ 3:## Should the +2-point pass bar be read on the two seeds POOLED (3,000 questions) instead of on each seed separately? (+18 lines)
+→ Bash: expmon display --exp textonly 2>&1 | tail -6 && echo "=== grid rows" && expmon grid textonly 2>&1 | wc -l
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textonly.html   (25 rows: 0 results + 25 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the  (+2 lines)
+→ Bash: expmon gripe --open --search "results table" 2>&1 | head -20
+  ↳ == 22 open report(s) matching 'results table', every machine, newest first == (+19 lines)
+→ Bash: expmon gripe --same a95163a1 "campaign textonly wake 14: same on this campaign — 'expmon display --exp textonly' writes '25 rows: 0 results + 25 runs' and prints 'no results table (the results command printed no row)', while 'expmon grid te…
+  ↳ logged as a +1 of a95163a1 (entry d8a28e9a) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe --open --search "paired_judge pooled" 2>&1 | head -12; echo "-----"; expmon gripe --open --search "pooled seeds" 2>&1 | head -8
+  ↳ == 1 open report(s) matching 'paired_judge pooled', every machine, newest first == (+8 lines)
+→ Bash: expmon gripe --same 58298520 "campaign textonly wake 14 (ncp/pisco): the pooled two-seed read is now needed for EVERY gate of this campaign (the owner's house bar on three sibling campaigns is 'pooled difference of two seeds >= +2 pt, both …
+  ↳ logged as a +1 of 58298520 (entry e825a226) -> /home/hdejean/.claude/feedback/ncp.log
+Now rewrite STATE.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon campaign point --help 2>&1 | head -20; echo "=== list"; expmon campaign report --section points 2>&1 | head -20
+  ↳ point <id> <value> ["what it counts"]  |  point <id> --close "<why>" (+25 lines)
+→ Bash: expmon campaign point gate-is-answered-at-both-training 4/5 "deciding differences read at BOTH seeds, of the 5 this law names: S1-F, S2-S1, S2-Z28 and L-S2 are read and closed; only Z500-S2 is left and it waits on the owner (BLOCKED.md sect…
+  ↳ point gate-is-answered-at-both-training = 4/5
+→ Bash: expmon campaign point gate-stays-closed-at-both-seeds 107.7/185 "GPU-h spent of the budget; round 2 finished at 107.7, gate 3's reference written, only Z500 (85 h at two seeds, 43 at one) is left and it waits on the owner" 2>&1 | tail -3
+  ↳ point gate-stays-closed-at-both-seeds = 107.7/185
+Now a known-issues row for the one new thing this wake had to resolve.
+→ Bash: tail -6 campaign_textonly/known_issues.md
+  ↳ | a wake computing read health by hand hits `KeyError: 0` on an eval result json (`d[0]`), or `len(d)` returns 2 | the file is a dict `{"summary": …, "records": [...]}`, not a list of rows (checked on (+5 lines)
+→ Bash: cat >> campaign_textonly/known_issues.md <<'EOF' ⏎ | gate 3's selection rule "the healthy cell with the **highest** MRQA + HotpotQA **at both seeds**" (CAMPAIGN.md:57) selects NO rung: one rung leads at seed 42 (L, 143.4 of 200 points summe…
+  ↳ ok
+→ Bash: expmon note --did "WAKE 14 — ROUND 2 IS FINISHED. Gate 2's learning-rate difference closed at both seeds, gate 3's reference written into docs/textonly_reference.md, the reference's floor read launched (1 of 2 submissions), the Z500 owner c…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --did "WAKE 14 — ROUND 2 IS FINISHED. Gate 2's learning-rate difference closed at both seeds, gate 3's reference written into docs/textonly_reference.md, the reference's floor read launched (1 of 2 submissions), the Z500 …
+  ↳ expmon note: 234 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:206936 max 3h\nfull\n' > campaign_textonly/NEXT && cat campaign_textonly/NEXT && echo "--- job state" && squeue -j 206936 -o "%.10i %.9T %.10M %.20R" 2>/dev/null
+  ↳ wake-when job:206936 max 3h (+4 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for s in ('42','43'): ⏎     for tag,fn in (('chunked','mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json'),('onechunk','mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json'),('h…
+  ↳ S2 s42 chunked 0.7173 (+5 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textonly/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon note "CORRECTION to the wake-14 entry above: gate 3's reference arm S2 reads chunked MRQA .7173 at seed 42 (not .7167; .7167 is seed 43), verified in expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: python3 -I -c " ⏎ import json,glob,statistics ⏎ for s in ('42','43'): ⏎     for f in sorted(glob.glob('expQ/textonly/ft_S2_s%s/eval/*text_*1500.json'%s)): ⏎         d=json.load(open(f)); rows=d['records'] ⏎         preds=[(r.get('prediction…
+  ↳ S2 s42 k10_px1003520_cml4096_mnt512_text_h n=1500 empty=0 mean=170.5 max=633 over1200=0 (+5 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md has been updated successfully.
+→ Bash: git status --short | grep -E "campaign_textonly|docs/textonly|display_textonly" ; echo "=== new pairing files"; ls -la expQ/textonly/gate2/ | tail -8; echo "=== NEXT"; cat campaign_textonly/NEXT
+  ↳ M campaign_textonly/BLOCKED.md (+19 lines)
+Round 2 is finished and the text-only reference is written. Here is the state.
+
+## Done this wake
+
+**Gate 2's learning-rate comparison is closed at both training seeds.** Training the same 100,000 question rows at a learning rate of 0.00002 instead of 0.0001 (jobs 206866+206055 seed 42, 206867+206615 seed 43, 1,500 questions paired per set per seed):
+
+| comparison (judge accuracy, pt) | seed 42 | seed 43 | pooled (3,000 q) |
+|---|---|---|---|
+| out-of-domain text (MRQA, 256-token chunks — deciding) | +0.5 [−1.4, +2.5] | −0.3 [−2.3, +1.6] | +0.1 [−1.3, +1.5] |
+| multi-hop text (HotpotQA, 10 paragraphs) | −0.1 [−2.2, +1.9] | −1.0 [−3.1, +1.1] | −0.6 [−2.0, +0.9] |
+
+All six readings inside the ±2-point band, no interval excluding zero → **no difference registered; the page chain's 2e-5 stands**. Unlike the row-count answer, this one does not flip with the shape of the pass bar. The law's fourth prediction ("1e-4 beats 2e-5") is marked wrong at both seeds.
+
+**Gate 3's reference is written** (`docs/textonly_reference.md`): arm **S2** — page pretraining + the pinned 100,000-row finetune at lr 1e-4, `expQ/textonly/ft_S2_s4{2,3}/model`. Out-of-domain **71.7 / 71.7 %**, multi-hop **71.3 / 70.9 %**, **8.9 to 10.3 points behind the uncompressed decoder** on the same questions (paired, all p .000) at 8 tokens per slot, 23.9 GPU-h for the pair. The law's "highest at both seeds" rule selects no rung literally (the lower-rate rung leads at seed 42, the text-pretrained one at seed 43), so the tie-break is written down with its arithmetic: S2 is the only rung within 0.4 pt of the best at both seeds and has the highest two-seed total (285.6 of 400). Those three rungs sit inside the instrument's resolution — a tie-break, not a measured win.
+
+Three jobs health-listed and verdicted (`best`): arm L seed 43's finetune (781/781 steps = 99,936 rows = 1 epoch, 0 NaN/OOM/traceback, loss .826 → .6149) and both of its reads (3/3 parts rc=0, every row judged, 0 unparseable, six eval-code md5s equal the reference read's). Arm L's six paired gap readings bring the gap-to-uncompressed evidence to 23 readings, every one 7.7 to 12.2 pt — **no rung meets the owner's 2-point bar**.
+
+**Launched** (1 of 2 submissions): job 206936, the reference's own floor read — same questions with another question's documents, `--time 1:20:00` measured from job 204875's 1:02:50.
+
+## Your action — two questions in `campaign_textonly/BLOCKED.md`
+
+1. **The shape of the pass bar** (open since 2026-12-26, 0 GPU-hours). Changes exactly one verdict: 28,000 → 100,000 rows is "not earned" read per seed, "earned on multi-hop text" read pooled (+2.0 pt [+0.5, +3.4], p .011).
+2. **The 500,000-row finetune — the only rung left** (written this wake). Two seeds cost ≈ 85 GPU-hours against ≈ 76 left of 185. The law's rule selects running it *without* pretraining (the paper's recipe at the paper's size, testing PISCO Section 4.3's claim that pretraining stops mattering at 450k questions), because the no-pretraining rung came out 31.7 to 41.5 points below the pretrained one. **Recommended: that form at one seed first, ≈ 42.5 GPU-hours, inside the remaining budget and needing no budget decision**; fund the second seed only if the first lands within 10 points. Declining costs 0 and closes the campaign today.
+
+Nothing else in the law is launchable. NEXT is `wake-when job:206936 max 3h` / `full`; after that read is written up it becomes `waiting-owner`.
+→ StructuredOutput: {"blocked": "Two owner questions in campaign_textonly/BLOCKED.md: (1) the shape of the +2-pt pass bar (per seed vs pooled over two seeds, 0 GPU-h, changes exactly one verdict — the 28k->100k row answer); (2) the Z500 owner checkpoint — shou…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=10.9216 turns=89 is_error=False denials=0
+== declared: {"blocked": "Two owner questions in campaign_textonly/BLOCKED.md: (1) the shape of the +2-pt pass bar (per seed vs pooled over two se…", "gripes": ["+1 on a95163a1: expmon display --exp textonly writes '0 results + 25 runs, no results table' while expmon grid lists 25 …", "+1 on 58298520: no verb for a pooled two-seed paired read, now the owner's house bar on three sibling campaigns; this wa…"], "launched": ["206936 — floor read of gate 3's reference cell (expQ/textonly/ft_S2_s42/model on the two _shuf sets, same questions with…"], "next": "wake-when", "summary": "Round 2 finished. Gate 2's learning-rate comparison is closed at both seeds: lr 2e-5 minus lr 1e-4 at 100,000 rows gives…", "verdicts": [{"jobid": "206851", "note": "Arm L seed 43 (lr 2e-5) trained and healthy — COMPLETED 0:0 08:38:28 homer-006 = 8.64 GPU-h, 781/781 steps = 99,936 rows…", "verdict": "best"}, {"jobid": "206866", "note": "Arm L seed 42 read complete and healthy — 3.18 GPU-h, 3/3 parts rc=0: chunked MRQA .7227 (deciding), one chunk .7267, Ho…", "verdict": "best"}, {"jobid": "206867", "note": "Arm L seed 43 read complete and healthy — 3.18 GPU-h, 3/3 parts rc=0: chunked MRQA .7133 (deciding), one chunk .7253, Ho…", "verdict": "best"}], "wake_when": "job:206936 max 3h"}
+== final:
+{"blocked":"Two owner questions in campaign_textonly/BLOCKED.md: (1) the shape of the +2-pt pass bar (per seed vs pooled over two seeds, 0 GPU-h, changes exactly one verdict — the 28k->100k row answer); (2) the Z500 owner checkpoint — should the 500,000-row finetune run and in which form (85 GPU-h at two seeds against ~76 left of 185; recommended: the no-pretraining form at ONE seed, 42.5 GPU-h, inside budget). Nothing else in the law is launchable without an answer.","gripes":["+1 on a95163a1: expmon display --exp textonly writes '0 results + 25 runs, no results table' while expmon grid lists 25 cells carrying judge numbers, so every number of gates 1-3 had to be hand-written into docs/textonly_reference.md; suggestion: fall back to the grid's RESULT/probe columns when EXP_RESULTS_CMD returns nothing","+1 on 58298520: no verb for a pooled two-seed paired read, now the owner's house bar on three sibling campaigns; this wake hand-built the pooled inputs twice with inline python that suffixes query_id '#s42'/'#s43' and concatenates; suggestion: 'expmon paired --pool <A_s42> <A_s43> -- <B_s42> <B_s43>' printing per-seed and pooled rows in one table"],"launched":["206936 — floor read of gate 3's reference cell (expQ/textonly/ft_S2_s42/model on the two _shuf sets, same questions with another question's documents), -p gpu-be --exclude=homer-[005-009] --requeue --time 1:20:00 (measured: job 204875 ran 1:02:50 x1.25), --env MNT=512 --env PX=1003520"],"next":"wake-when","summary":"Round 2 finished. Gate 2's learning-rate comparison is closed at both seeds: lr 2e-5 minus lr 1e-4 at 100,000 rows gives +0.5 / -0.3 pt on out-of-domain text and -0.1 / -1.0 pt on multi-hop text (n 1,500 paired per set per seed), all six readings inside the +/-2 pt band and pooled too (+0.1 and -0.6, n 3,000) — no difference registered, the page chain's 2e-5 stands, and this answer does not flip with the bar's shape. The law's fourth prediction is marked wrong at both seeds. Gate 3's reference is written into docs/textonly_reference.md: arm S2 (page pretraining + the pinned 100,000-row finetune at lr 1e-4), expQ/textonly/ft_S2_s4{2,3}/model, out-of-domain 71.7 / 71.7 %, multi-hop 71.3 / 70.9 %, 8.9 to 10.3 pt behind the uncompressed decoder, 23.9 GPU-h for the pair; the law's \"highest at both seeds\" rule selects no rung (L leads at seed 42, S1 at seed 43) so the tie-break is written down with its arithmetic (S2 is the only rung within 0.4 pt of the best at both seeds, highest two-seed total 285.6) and named a tie-break, not a measured win. Three jobs health-listed and verdicted best; arm L's six paired gap readings make 23 in all, every one 7.7 to 12.2 pt, so no rung meets the owner's 2-pt bar. Spend 107.7 of 185 GPU-h, 25 of 30 cells. One submission used (the reference's floor read); two questions wait on the owner.","verdicts":[{"jobid":"206851","note":"Arm L seed 43 (lr 2e-5) trained and healthy — COMPLETED 0:0 08:38:28 homer-006 = 8.64 GPU-h, 781/781 steps = 99,936 rows = 
+== rc=0 secs=1078
+== verify: 13/16
+== codereview: none

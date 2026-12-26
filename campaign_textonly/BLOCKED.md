@@ -103,3 +103,78 @@ campaigns, so one house rule covers every campaign; it weakens no judge, no guar
 no read, no launch and no budget line; and it can be undone by restoring two lines of `CAMPAIGN.md`. Until the
 answer arrives the law stands as written, every cell keeps running, and both readings are reported side by side
 for any gate that closes meanwhile.
+
+---
+
+## Owner checkpoint: should the 500,000-row finetune run, and in which form? (about 85 GPU-h for two seeds, ~9 h past the budget)
+
+**In plain words:** the campaign has answered every question it can answer from models already on disk, and the
+last rung — the question finetune at the paper's full size, 453,023 rows instead of 100,000 — is the one the law
+put behind your decision because it costs about **85 GPU-hours at two seeds, roughly 9 hours more than the
+185-GPU-hour budget has left**. Saying no costs nothing and closes the campaign today with a reference model
+written and four of five questions answered; saying yes buys the one reading that would test the PISCO paper's
+own claim that pretraining stops mattering at 450,000 training questions. **My recommendation is the middle
+option: run it at ONE seed first (about 43 GPU-hours, inside the remaining budget), and fund the second seed only
+if the first lands close.**
+
+### What is already answered (no GPU-hour left to spend on these)
+
+**Gate 1 — which training stages earn their cost. CLOSED at both seeds.** n 1,500 questions paired per set per
+seed, Qwen3-8B rubric judge, answer cap 512 tokens.
+
+| difference | out-of-domain text (MRQA, 256-token chunks) ↑ pt | multi-hop text (HotpotQA, 10 paragraphs) ↑ pt | verdict at the law's bar |
+|---|---|---|---|
+| **text pretraining vs none** (S1 − F), seed 42 | **+33.5** [+30.7, +36.4] | **+41.5** [+38.7, +44.4] | **earned**, 16× the bar |
+| **text pretraining vs none** (S1 − F), seed 43 | **+31.7** [+28.9, +34.3] | **+40.7** [+37.7, +43.8] | **earned**, 16× the bar |
+| page pretraining vs text pretraining (S2 − S1), seed 42 | +0.4 [−1.3, +2.1] | +0.5 [−1.3, +2.2] | no difference registered |
+| page pretraining vs text pretraining (S2 − S1), seed 43 | +0.9 [−0.7, +2.7] | −1.0 [−2.7, +0.7] | no difference registered |
+
+**Gate 2 — how large the finetune must be, and at which rate. Both trained comparisons read at both seeds.**
+
+| difference | out-of-domain text ↑ pt | multi-hop text ↑ pt | verdict at the law's bar (≥ +2 pt, interval above 0, BOTH seeds) |
+|---|---|---|---|
+| 100,000 − 28,000 rows, seed 42 | +0.9 [−1.1, +2.9] | **+2.3** [+0.2, +4.4] | met on multi-hop at this seed only |
+| 100,000 − 28,000 rows, seed 43 | +1.3 [−0.7, +3.3] | +1.7 [−0.3, +3.7] | not met → **100,000 not recommended over 28,000 under the law as written** |
+| the same, **pooled over the two seeds** (3,000 questions) | +1.1 [−0.3, +2.5] | **+2.0** [+0.5, +3.4] p .011 | **met** → the answer flips with the shape of the bar (the question above) |
+| lr 2e-5 − lr 1e-4, seed 42 | +0.5 [−1.4, +2.5] | −0.1 [−2.2, +1.9] | no difference registered |
+| lr 2e-5 − lr 1e-4, seed 43 | −0.3 [−2.3, +1.6] | −1.0 [−3.1, +1.1] | no difference registered; the page chain's 2e-5 stands |
+| the same, pooled over the two seeds | +0.1 [−1.3, +1.5] | −0.6 [−2.0, +0.9] | unchanged — this one does **not** flip with the bar's shape |
+
+**Gate 3 — the reference — is written** (`docs/textonly_reference.md`): arm **S2**, page pretraining plus the
+pinned 100,000-row finetune, `expQ/textonly/ft_S2_s4{2,3}/model`, out-of-domain **71.7 / 71.7 %** and multi-hop
+**71.3 / 70.9 %**, **8.9 to 10.3 points behind the uncompressed decoder** on the same questions, at 8 tokens per
+slot, 23.9 GPU-h for the pair. Its floor read (same questions, another question's documents) is running.
+
+### What the 500,000-row rung would add, and what it would cost
+
+Measured cost: **39.3 GPU-h of training** per seed (3,539 optimiser steps at the measured 40 s/step, effective
+batch 128) plus **3.2 GPU-h** for its three-part read = **42.5 GPU-h per seed**, **85.1 GPU-h for two seeds**.
+Budget left after this wake: **about 76 GPU-h of 185** (107.7 spent, 1.1 booked). So two seeds **overrun by about
+9 GPU-h**; one seed fits with 33 h to spare.
+
+| option | what it answers | cost (GPU-h) | what it cannot answer |
+|---|---|---|---|
+| **(i)** 500,000 rows from `expQ/firstshot/D/model` (the recommended stage set) | how large the finetune must be for the rung actually in use | 85 at two seeds, 43 at one | nothing about the paper's no-pretraining claim. On the measured size curve (3.6× the rows bought +1 to +2 pt) the next 4.5× is likely to land **at the bar's edge**, i.e. probably ambiguous for 85 GPU-h |
+| **(ii)** 500,000 rows with NO pretraining (the paper's recipe at the paper's size) | whether the paper's claim holds here — PISCO, Findings of ACL 2025, Section 4.3: *"pretraining … is not useful at 450k samples"*. Our 100,000-row reading says the opposite by **31.7 to 41.5 points** | 85 at two seeds, **43 at one** | nothing about the size ladder for the stage set in use |
+| **(iii)** decline, close the campaign today | — | **0** | the size question stays answered only between 28,000 and 100,000 rows, and the paper's 450k claim stays untested here |
+
+The law's own rule (`CAMPAIGN.md:78`) selects **(ii)**: it says recommend (i) only if gate 1 put the
+no-pretraining rung inside ±2 pt of the text-pretrained one, and it is 31.7 to 41.5 pt below it instead. The
+evidence agrees with the rule for a second reason: (ii) is the test with the **large** expected effect — either
+4.5× the rows close most of a 32-to-42-point hole or they do not, an unmissable difference — while (i) is
+expected to land inside the noise, which is the worst value per GPU-hour of the three.
+
+### Recommendation — option (ii) at ONE seed first: about 43 GPU-hours, inside the remaining budget
+
+The committed launcher already supports it with no code change — `expmon launch --exp textonly -p gpu --requeue
+--time 2-12:00:00 --env START_ARM=F scripts/textonly/ft_to.sbatch Z500 42` — which builds a new model from the
+config (no pretraining, the gate-0-verified identity check), trains 453,023 rows = 3,539 steps = 1 epoch at
+lr 1e-4 with `save_steps` 500 so a preemption loses at most 500 steps, and writes
+`expQ/textonly/ft_Z500fromF_s42`; then its standard three-part read. **Total 42.5 GPU-h**, leaving about 33 h
+of the 185 unspent, so **no budget decision is needed for this step**. Fund the second seed (another 42.5 GPU-h,
+which does overrun the budget by about 9 h) **only if seed 42 lands within 10 points of the text-pretrained
+rung** — i.e. only if the paper's claim is actually in play. If seed 42 stays 25 points or more behind, one seed
+has already settled it at twenty times the noise and the campaign closes there.
+
+Reply with one of: `Z500 (ii) one seed` · `Z500 (ii) both seeds` · `Z500 (i) one seed` · `Z500 (i) both seeds` ·
+`no Z500, close the campaign`.
