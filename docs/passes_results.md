@@ -11,11 +11,15 @@ does that reach the answers after the question finetune?
 finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
 and both seeds above 0, no other test set losing.
 
-**Where it stands (2026-12-26 08:40).** The feasibility gate passed in both its parts and both cheap pre-checks
-cleared, so the first trained arm — two passes — is **training**: 67 of its 4,978 optimizer steps done at 08:30, about
-68 GPU-hours, due 2026-12-29. Beside it, the one-pass control finetune of seed 42 is being read on the deciding 5,000
-questions for the first time (job 206673, about 1.5 GPU-hours). No model with more than one pass exists yet, so
-nothing is known about the question itself.
+**Where it stands (2026-12-26 10:30).** The feasibility gate passed in both its parts, so the first trained arm —
+two passes — is **training**: 219 of its 4,978 optimizer steps done (14,016 of the 318,578 rows it will see) at 10:28,
+48.2 seconds per step, which projects 66.6 of the 84 GPU-hours asked for and finishes 2026-12-29 in the early
+morning. Beside it, the one-pass control finetune of seed 42 is now **read** on the deciding 5,000 document
+questions for the first time — judge accuracy **66.5%** (job 206673, 1.43 GPU-hours) — and it passed all three checks
+the law puts on a control read, including the one that could have stopped the campaign: its 1,500 gating rows inside
+the 5,000 give back its stored 1,500-question file with **0 of 1,500 verdicts differing**. Seed 43's read started at
+10:30 (job 206773). No model with more than one pass of page pretraining exists yet, so nothing is known about the
+campaign's question itself.
 
 ---
 
@@ -121,15 +125,16 @@ multi-paragraph text), and the compression column (tokens per slot, slots per pa
 
 Reference points already on disk, for the reader's bearings — judge accuracy (%, higher is better) on documents:
 
-| Model | 1,500 gating document questions (%) | 5,000 document questions (%) | Tokens per slot |
-|---|---|---|---|
-| Uncompressed decoder (no compression at all) | 82.4 | 81.7 | — |
-| One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | not read yet | 8 |
-| One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | not read yet | 8 |
-| One-pass stage 2, read with no finetune at all | 60.3 | — | 8 |
+| Model | 1,500 gating document questions (%) | 5,000 document questions (%) | Tokens per slot | Slots per page |
+|---|---|---|---|---|
+| Uncompressed decoder (no compression at all) | 82.4 | 81.7 | — | — |
+| One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | **66.5** (job 206673, this wake) | 8 | 107.1 |
+| One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | reading now (job 206773) | 8 | 107.1 |
+| One-pass stage 2, read with no finetune at all | 60.3 | — | 8 | 107.1 |
 
-The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions. The owner's "good enough"
-bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it on documents today.
+The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions and **15.2 pt** on the 5,000
+(81.7 − 66.5, seed 42). The owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is
+far from it on documents today.
 
 ### What is already paid for, at 0 GPU-h, so the deciding reads can pair
 
@@ -153,10 +158,36 @@ bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it 
   Exact-McNemar p < 0.001 on every row. This re-derives the figure recorded on 2026-12-18 (+18.3 pt [+15.9, +20.5])
   to the decimal, which is what the law asks for before any answer read is paid for.
 
-- **The two control finetunes have never been read on the 5,000 questions; seed 42's read started this wake**
-  (job 206673, `expQ/lowrate/eval_rate_206673.out`, due about 10:30). The pointer directories
-  `expQ/passes/ctl_D_s42` and `ctl_D_s43` are symbolic links to the two finetunes
-  (`ls -l` prints the targets; their connector weights differ, 6b8d9d23 against f3bc774d, so the two pointers really
-  hold two different models), and the read writes into `expQ/passes/ctl_D_s42/eval/` — inside this campaign's own
-  output directory, not the previous campaign's. The read repeats, flag for flag, the form every later arm read must
-  use: one set per job, answer cap 512 tokens, 1,003,520-pixel pages, the nodes where image answers move excluded.
+- **Arm C, the control reads on the deciding set: seed 42 is DONE and clean, seed 43 is running.** The two control
+  finetunes had never been read on the 5,000 questions. The pointer directories `expQ/passes/ctl_D_s42` and
+  `ctl_D_s43` are symbolic links to the two finetunes (`ls -l` prints the targets; their connector weights differ,
+  6b8d9d23 against f3bc774d, so the two pointers really hold two different models), and each read writes into
+  `expQ/passes/ctl_D_s<seed>/eval/` — inside this campaign's own output directory. Each read repeats, flag for flag,
+  the form every later arm read must use: one set per job, answer cap 512 tokens, 1,003,520-pixel pages, the nodes
+  where image answers move excluded. Seed 42's read (job 206673) ran 1 h 25 min on one A100 = 1.43 GPU-hours.
+
+#### Seed 42's control read, the three checks the law puts on it (`CAMPAIGN.md`, gate 2 "Control reads")
+
+| Check | What it had to show | Measured | Verdict |
+|---|---|---|---|
+| Health of the read | every row judged, 0 unparseable judge replies, 0 `exceeds` in the log, ≤ 5% of answers at the 512-token cap | 5,000 / 5,000 rows judged, `judge_unparseable` 0, 0 `exceeds`, 0 answers near the cap (longest 761 characters, mean 16.1), 0 traceback / 0 out-of-memory | **PASS** |
+| **Pairing** — do the two reads of the same model agree? | the 1,500 gating rows inside the 5,000 give back the model's stored 1,500-question file, **0 verdicts differing** | 64.1% vs 64.1%, difference **+0.000 pt** [+0.000, +0.000], 0 questions won / 0 lost, identical per source (infographics 48.0, scanned pages 73.8, slides 70.4) | **PASS** |
+| Known positive on this set | uncompressed decoder beats this control by ≥ +10 pt on the same questions | **+15.2 pt** [+14.0, +16.4], 937 won / 177 lost, exact-McNemar p < 0.001 | **PASS** |
+
+| Known positive, judge accuracy (%, higher better), 5,000 document questions, paired question by question | Uncompressed decoder (%) | One-pass control, seed 42 (%) | Difference (pt, + = uncompressed better) | 95% interval (pt) | Questions won / lost |
+|---|---|---|---|---|---|
+| All three sources (n = 5,000 paired) | 81.7 | **66.5** | **+15.2** | [+14.0, +16.4] | 937 / 177 |
+| Infographics (n = 1,667) | 71.1 | 49.4 | +21.8 | [+19.2, +24.2] | 442 / 79 |
+| Scanned document pages (n = 1,666) | 88.5 | 74.4 | +14.2 | [+12.3, +16.0] | 277 / 41 |
+| Slides (n = 1,667) | 85.4 | 75.7 | +9.7 | [+7.8, +11.6] | 218 / 57 |
+
+  Files: `expQ/passes/armC_s42_pairing_check.txt`, `armC_s42_known_positive_5000.txt`, read log
+  `expQ/lowrate/eval_rate_206673.out`, answers
+  `expQ/passes/ctl_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json`.
+  Five of the six checksums the answer reads depend on are printed by job 206673's own log and all equal the control
+  reads' (`eval_rate_206673.out:2-7`); the judge is the Qwen3-8B rubric judge in both files.
+
+  **Why the pairing check mattered.** Reads of the same model made in different batch shapes can disagree on 9 to
+  10% of verdicts in bf16 (`docs/batching_diagnosis.md`). Here they disagree on **none of 1,500**, so the arms' reads
+  of the 5,000 questions can be paired against these control reads without a correction — and the comparison the
+  campaign will decide on rests on reads made alike.
