@@ -8,9 +8,12 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-27 (wake 14): gate 1 is CLOSED in full at both training seeds; both of gate 2's trained
-comparisons — how many question rows, and at which learning rate — are now read at both seeds. Only the
-500,000-row rung is left, and it waits on the owner.**
+**Status 2026-12-27 (wake 17): gate 1 is CLOSED in full at both training seeds; both of gate 2's trained
+comparisons — how many question rows, and at which learning rate — are read and closed. The owner answered the
+two open questions the same day: every pass mark of this campaign is now read on the two training seeds
+POOLED into one 3,000-question test (same +2-point level), and the 500,000-row rung runs at ONE seed in the
+form the owner chose — the paper's recipe at the paper's size, with NO pretraining (job 207829, about 40 hours
+of one A100; its read is already chained behind it, job 207830).**
 1. **One pretraining stage before the question finetune is what makes compression work on plain text at all.**
    The same finetune with no pretraining answers 37.8 % / 29.3 % of the two question sets at the first seed and
    39.1 % / 31.3 % at the second; with text pretraining first it answers 71.3 % / 70.8 % and 70.7 % / 71.9 %.
@@ -21,14 +24,18 @@ comparisons — how many question rows, and at which learning rate — are now r
    points** at the second: all four inside the law's ±2-point band, so the reading is "no difference
    registered at n 1,500", at both seeds.
 
-**Gate 2 (how large the finetune must be): the size difference is read at both seeds, and the answer depends on
-the shape of the bar.** 100,000 rows minus 28,000 rows, same start and same recipe, question by question:
-**+0.9 and +1.3 points** on the deciding out-of-domain set and **+2.3 and +1.7 points** on the multi-hop set
-(first seed / second seed). All four readings are positive, but the law's bar — at least +2 points with the
-interval above zero, at **both** seeds — is met at the first seed only, so **100,000 rows are not recommended
-over 28,000 by the law as written**. Read the other way, on the two seeds pooled into one 3,000-question test
-(the shape of the bar is the open owner question), the multi-hop set gives **+2.0 points** [+0.5, +3.4],
-p .011, which does clear it.
+**Gate 2 (how large the finetune must be): CLOSED — 3.6 times the question rows are not worth their cost, and
+the answer is the same whichever way the bar is read.** 100,000 rows minus 28,000 rows, same start and same
+recipe, question by question: **+0.9 and +1.3 points** on the deciding out-of-domain set and **+2.3 and +1.7
+points** on the multi-hop set (first seed / second seed). All four readings are positive and none is large.
+On the two seeds pooled into one 3,000-question test — the shape the owner fixed on 2026-12-27 — the multi-hop
+set gives **+1.97 points** (290 questions won against 231 lost, i.e. 59 net of 3,000), interval [+0.5, +3.4],
+p .011, and the out-of-domain set +1.1 points. **+1.97 is below the +2-point level by 0.03 of a point — one
+net question in three thousand — so the larger finetune is still not recommended**, while its direction is
+real (the interval excludes zero). What the pooled reading does change: 28,000 rows now qualify as "the
+smallest size whose step to the next size up is inside ±2 points", which the per-seed reading denied.
+Honest summary: **the step from 28,000 to 100,000 rows buys about 1 to 2 points of multi-hop text and nothing
+out-of-domain — real, but smaller than the level this campaign calls worth its cost.**
 
 **Gate 2 (at which learning rate): CLOSED at both seeds — no difference registered.** Training the same
 100,000 rows at a learning rate of 0.00002 instead of 0.0001 moves **+0.5 and −0.3 points** on the deciding
@@ -41,11 +48,12 @@ on the out-of-domain set and −0.6 on the multi-hop set.
 Every rung that has a pretraining stage is still **7.7 to 12.2 points** short of the same decoder reading the
 text uncompressed — measured question by question, **twenty-three** paired readings, every interval above
 zero — so the owner's 2-point good-enough bar is met by **no rung**. The rung with no pretraining (arm F) is
-40.7 to 51.9 points short, also measured question by question. Spend **110.3 of 185 GPU-h**, all on finished
-cells, nothing in flight; **26 of 30 cells** used. **Two questions wait on the owner**: the SHAPE of the
-pass bar (0 GPU-h) and whether to spend about **85 GPU-h** on the 500,000-row rung at two seeds, which would
-overrun the 185-GPU-h budget by about 8 hours — both in `campaign_textonly/BLOCKED.md`. Neither holds up
-anything that is running, and the pass-bar question changes exactly one verdict taken so far (the size answer).
+40.7 to 51.9 points short, also measured question by question. Spend **110.3 of 185 GPU-h** on finished cells
+plus about **43 GPU-h now running** (the 500,000-row rung and its chained read) = about 154 of 185; **28 of 30
+cells** used. **Nothing waits on the owner.** Both questions were answered on 2026-12-27: the pass mark is
+read on the two seeds pooled at the same +2-point level, and the 500,000-row rung runs at one seed with no
+pretraining. A second seed of that rung would overrun the budget and goes back to the owner first; the rule
+the owner set for asking is that the first seed lands within 10 points of the text-pretrained 100,000-row rung.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -162,11 +170,12 @@ disk that every new rung is paired against; rows below it are this campaign's ow
 | **Z28** smaller finetune | `firstshot/D` | 28,000 | 1e-4 | **43** | **71.8** | **70.4** | **69.3** | **10.3** | **11.9** | 2.4 + 3.3 | **206769 / 206850** |
 | **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | **42** | **72.7** | **72.3** | **71.1** | **8.4** | **10.1** | 8.8 + 3.2 | **206616 / 206866** |
 | **L** lower learning rate | `firstshot/D` | 100,000 | 2e-5 | **43** | **72.5** | **71.3** | **69.9** | **9.3** | **11.3** | 8.6 + 3.2 | **206851 / 206867** |
-| **Z500** the whole set | owner's choice of start | 453,023 | 1e-4 | 42, 43 | behind an owner checkpoint | — | — | — | — | 0 of 85 | — |
+| **Z500** the whole set, **NO pretraining** | new model from the config (arm F's start) | 452,959 (= the whole published set minus its 64-row in-training eval split) | 1e-4 | **42 only** | RUNNING since 2026-12-27 23:4x, 3,539 steps = 1 epoch, about 40 h | — | — | — | — | ≈ 40 + 3.2 | **207829 / 207830 (chained)** |
 
 ### Gate 1's first deciding difference — does text pretraining earn its cost? **CLOSED, both seeds: YES**
 
-Bar: **≥ +2 pt with the 95 % interval above 0 on MRQA or HotpotQA at BOTH seeds**. Cleared on **both** sets at
+Bar (its pooled form, owner 2026-12-27): **≥ +2 pt on the two seeds pooled, pooled interval above 0, on MRQA or
+HotpotQA, and positive at both seeds**. Cleared on **both** sets at
 **both** seeds, by sixteen to twenty times. Sources: `expQ/textonly/gate1/gate1_s42_S1_pairings.txt` and
 `gate1_s43_S1_pairings.txt`, n 1,500 paired per row.
 
@@ -243,29 +252,31 @@ same seed.
 | 100k − 28k, MRQA one chunk (reported) | 42 | 73.0 | 71.1 | +1.9 | [+0.1, +3.8] | .048 | 115 / 86 |
 | 100k − 28k, MRQA one chunk (reported) | 43 | 71.7 | 71.8 | −0.1 | [−2.3, +1.8] | .949 | 123 / 125 |
 
-**Verdict under the law as written: 100,000 rows are NOT recommended over 28,000.** The bar needs one set at
-+2 pt or more with its interval above zero at **both** seeds; only the multi-hop set at seed 42 does that
-(+2.3 pt), and the same comparison at seed 43 gives +1.7 pt with an interval that crosses zero. The law's other
-clause — "the recommended size is the smallest whose difference to the next size up is inside ±2 pt on both
-sets at both seeds" — also fails for 28,000 rows, because seed 42's multi-hop +2.3 pt is outside that band. So
-no size is recommended by that clause until the 500,000-row rung is read, and 100,000 is the smallest size not
-excluded.
-
-**Reported beside it, deciding nothing under the law as written: the two seeds pooled** into one
-3,000-question-seed test (every `query_id` suffixed `#s42` / `#s43`; file
+**THE DECIDING READ IS THE POOLED ONE** (owner, 2026-12-27: the +2-point level stays, read on the two seeds
+pooled into one 3,000-question-seed test — every `query_id` suffixed `#s42` / `#s43`; file
 `expQ/textonly/gate2/gate2_pooled_Z28_pairings.txt`, built from the same four result files, each arm's pooled
-mean equal to the average of its two per-seed means).
+mean equal to the average of its two per-seed means). The per-seed rows above are reported beside it.
 
 | comparison (set, read), **pooled over the two seeds** | n pairs | 100k ↑ (%) | 28k ↑ (%) | difference (pt) | 95 % CI | McNemar p | won / lost |
 |---|---|---|---|---|---|---|---|
-| 100k − 28k, HotpotQA at 10 paragraphs | 3,000 | 71.1 | 69.1 | **+2.0** | [+0.5, +3.4] | .011 | 290 / 231 |
-| 100k − 28k, MRQA 256-token chunks | 3,000 | 71.7 | 70.6 | +1.1 | [−0.3, +2.5] | .152 | 250 / 218 |
+| **100k − 28k, HotpotQA at 10 paragraphs (the deciding pooled read)** | 3,000 | 71.1 | 69.1 | **+1.97** | [+0.5, +3.4] | .011 | 290 / 231 |
+| 100k − 28k, MRQA 256-token chunks | 3,000 | 71.7 | 70.6 | +1.07 | [−0.3, +2.5] | .152 | 250 / 218 |
 | 100k − 28k, MRQA one chunk | 3,000 | 72.3 | 71.4 | +0.9 | [−0.4, +2.2] | .220 | 238 / 211 |
 
-**This is the first gate of the campaign whose answer flips with the shape of the bar**: per seed the step from
-28,000 to 100,000 rows is not earned, pooled over the two seeds it is (on multi-hop text, at exactly +2.0 pt).
-That is the question already waiting with the owner in `campaign_textonly/BLOCKED.md`, and it costs 0 GPU-h to
-settle either way. Nothing else in this document changes with it.
+**Verdict under the pooled bar the owner fixed on 2026-12-27: 100,000 rows are NOT recommended over 28,000,
+and 28,000 is the recommended size of the two.** The deciding pooled difference is **+1.97 pt**, not the
+"+2.0" a one-decimal table prints: it is 290 questions won minus 231 lost = **59 net of 3,000 pairs**, and
+59 / 3,000 = 1.967 pt. One more net question would have made it +2.00. So the point estimate falls **0.03 pt
+below the +2-pt level**, with its interval above zero — the step is real in direction, short of the level this
+campaign calls worth its cost. (Exact figure cross-checked by the pisco chat, job 207818,
+`expQ/evalcheck/bar_review/bar_review.txt` section 1, which re-derives it per question from the same files and
+reports +1.97 [+0.3, +3.5] under a normal approximation.)
+
+**What the pooled shape did change**: the law's other clause — "the recommended size is the smallest whose
+difference to the next size up is inside ±2 pt" — now **selects 28,000 rows**, because pooled both differences
+(+1.07 and +1.97 pt) are inside that band, whereas per seed the multi-hop +2.3 pt at seed 42 put 28,000
+outside it and the clause then selected no size at all. **The pass-bar question therefore changed no verdict
+about 100,000 rows; it only let the smaller size be named.**
 
 Where the gain sits, at both seeds: the multi-hop **bridge** questions, **+3.3 pt** [+0.8, +5.6] p .009 at seed
 42 and **+2.2 pt** [−0.3, +4.4] p .093 at seed 43 (n 1,197), while **comparison** questions give −1.7 and
@@ -274,12 +285,32 @@ Where the gain sits, at both seeds: the multi-hop **bridge** questions, **+3.3 p
 
 So on the full evidence **3.6 times the finetune rows buy about 1 to 2 points of multi-hop text and nothing
 out-of-domain**. The law's third prediction ("100,000 beat 28,000 by more than +2 to +5 pt on MRQA") is
-**wrong on MRQA at both seeds** (+0.9 and +1.3 pt) and is marked so in `CAMPAIGN.md:164`.
+**wrong on MRQA at both seeds** (+0.9 and +1.3 pt) and is marked so in `CAMPAIGN.md`.
+
+### Gate 2's third difference — the whole published question set, with no pretraining: **RUNNING, one seed**
+
+The owner funded this rung on 2026-12-27 in one form: **the paper's recipe at the paper's size** — all
+452,959 rows of the published finetune set, **no pretraining stage at all**, one training seed, about 40 hours
+of one A100 (job 207829; the three-part read is already queued behind it, job 207830). What it asks: the same
+finetune at 100,000 rows with no pretraining collapsed to 37.8 % / 29.3 % — **can 4.5 times the question rows
+build the compressor-to-decoder connector that 100,000 rows could not?**
+
+How it will be read, fixed here before it lands:
+- **Deciding, one knob changed: this rung minus the 100,000-row rung with no pretraining** (arm F seed 42,
+  jobs 205119 + 205741). Both start from a new model built from the config; only the number of rows differs.
+- **Reported, and the rule for a second seed: this rung minus the text-pretrained 100,000-row rung** (arm S1
+  seed 42, jobs 205120 + 205955). The owner funds a second seed only if the first lands within 10 points of
+  that rung, and a second seed overruns the 185-GPU-hour budget, so it goes back to the owner before anything
+  is launched.
+- **Not read as the size question.** This rung differs from the 100,000-row rung of gate 2 in two things at
+  once — rows *and* starting weights — so it cannot close "how large must the finetune be" on the page chain's
+  start. **That question stays open above 100,000 rows**, and this document records it as a limit of the
+  campaign, not as a result. At one seed no pooled verdict is possible either: a pooled reading needs two.
 
 ### Gate 2's second deciding difference — does the learning rate matter at 100,000 rows? **CLOSED, both seeds: NO DIFFERENCE REGISTERED**
 
 Same bar as the size difference: a rate is recommended over the other only at **≥ +2 pt with the 95 % interval
-above 0 on MRQA or HotpotQA at BOTH seeds**, else "no difference registered; the page chain's 2e-5 stands"
+above 0, pooled over the two seeds and positive at each**, else "no difference registered; the page chain's 2e-5 stands"
 (`CAMPAIGN.md:56`). Sources: `expQ/textonly/gate2/gate2_s42_L_pairings.txt` and `gate2_s43_L_pairings.txt`,
 n 1,500 paired per row. The two rungs differ only in `hf_training.learning_rate` (1e-4 → 2e-5); same start
 `expQ/firstshot/D/model`, same 100,000 rows = 781 steps = 1 epoch, same seed.
@@ -401,8 +432,10 @@ seed 42: DuoRC 55.2 % / 56.8 %, RACE 52.8 % / 53.2 %, RelationExtraction 86.4 % 
 
 ## Table 3 — the fixed reference
 
-`provisional:` the reference below is chosen from the four rungs gates 1 and 2 have closed (S1, S2, Z28, L). If
-the owner funds the 500,000-row rung it is re-chosen when that rung is read; otherwise it is final.
+`provisional:` the reference below is chosen from the four rungs gates 1 and 2 have closed (S1, S2, Z28, L).
+The 500,000-row rung now running cannot replace it on its own: gate 3 picks the best rung **at both seeds**,
+and the owner funded that rung at **one** seed. It re-opens the choice only if the owner later funds its
+second seed; otherwise this reference is final.
 
 | field | value |
 |---|---|
