@@ -1,0 +1,764 @@
+{
+ "label": "textarm",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_textarm",
+ "generated": "2026-12-28 02:51",
+ "mission": "Successor of campaign 'firstshot' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner 2026-12-24, `campaign_textarm/QUESTION.md`): the question finetune (stage 3) holds 20,000 document-page rows and 8,000 photo rows \u2014 no text, table, web page, screen, diagram or slide row (`expQ/evalcheck/stage_data.json`, job 204690). Widen it.** (a) **text questions**: 4,000 already bought HotpotQA +9.7 / +9.1 pt \u2014 do more buy more? (b) **questions on the page types the finetune lacks** \u2014 do they raise anything, and on which set? (c) of the text arm's two changes \u2014 the 4,000 rows and the text chunk limit 256 \u2192 1,024 \u2014 **which one carries the gain?** The decision it serves: the default finetune set of the next chains. **The number that decides each part**, paired per question against that arm's named baseline, at BOTH seeds: (a) and (c) judge accuracy on `eval_data/text_hotpotqa_1500` (10 paragraphs) and `eval_data/text_mrqa_ood_1500`; (b) judge accuracy on the **held-out new-type set** of 600 questions on tables, web pages, screens and diagrams (`data/textarm_pagetype_ft_4k_holdout`, built before arm B runs, gate B) \u2014 the document set `eval_data/mm_docqa_1500_1m` holds none of those page types: for part (b) it is read beside as a cost guard and never decides.",
+ "window": [
+  "2026-12-24",
+  "2026-12-28"
+ ],
+ "until": "2027-03-24",
+ "over": false,
+ "ticks": 154,
+ "wakes": 19,
+ "wakes_bad": 0,
+ "gpu_h": 113.6,
+ "card_h": 0,
+ "idle_max_h": 7.3,
+ "idle_flag": false,
+ "settled": [
+  {
+   "jobid": "207861",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "note": "adoption read cell 4 of 4: the CONTROL T-full seed 43 (expQ/firstshot/ft_Tfull_s43/model, 32,000 rows incl. 4,000 text) on the 5,000-question balanced document test. COMPLETED 0:0 in 01:26:18 on homer-012, 1.44 GPU-h. judge 0.6736 (infovqa .5057 / mpdocvqa .7485 / slidevqa .7666), 5000/5000 rows judged, unparseable 0, 0 empty answers, mean answer 17.6 chars, 1 of 5000 over 1200 chars, 0 matches for exceeds|Traceback|OOM in the log. Six eval-code md5s equal 207814/207815/207817 and the frozen reference set, so the four files pair.",
+   "text": "adoption read cell 4 of 4: the CONTROL T-full seed 43 (expQ/firstshot/ft_Tfull_s43/model, 32,000 rows incl. 4,000 text) on the 5,000-question balanced document test. COMPLETED 0:0 in 01:26:18 on homer-012, 1.44 GPU-h. judge 0.6736 (infovqa .5057 / mpdocvqa .7485 / slidevqa .7666), 5000/5000 rows judged, unparseable 0, 0 empty answers, mean answer 17.6 chars, 1 of 5000 over 1200 chars, 0 matches for exceeds|Traceback|OOM in the log. Six eval-code md5s equal 207814/207815/207817 and the frozen reference set, so the four files pair. \u2014 job 207861, best",
+   "jobs": [
+    "207861"
+   ]
+  },
+  {
+   "jobid": "207817",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "note": "ADOPTION READ, CONTROL T-FULL SEED 42 \u2014 COMPLETED 0:0 01:26:57 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 empty answers, mean answer length 17.2 characters, 0 over 1,200. RESULT: judge .6740 (infovqa .5135, mpdocvqa .7443, slidevqa .7642). PAIRED against 207814: arm W minus T-full at seed 42 on the 5,000 balanced document questions = -0.9 pt [-2.0, +0.0] McNemar p .070 (300 won / 347 lost); infographics -1.0 pt [-2.9, +1.0], MP-DocVQA -0.7 [-2.4, +1.1], slides -1.1 [-2.5, +0.2]. File expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt.",
+   "text": "ADOPTION READ, CONTROL T-FULL SEED 42 \u2014 COMPLETED 0:0 01:26:57 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 empty answers, mean answer length 17.2 characters, 0 over 1,200. RESULT: judge .6740 (infovqa .5135, mpdocvqa .7443, slidevqa .7642). PAIRED against 207814: arm W minus T-full at seed 42 on the 5,000 balanced document questions = -0.9 pt [-2.0, +0.0] McNemar p .070 (300 won / 347 lost); infographics -1.0 pt [-2.9, +1.0], MP-DocVQA -0.7 [-2.4, +1.1], slides -1.1 [-2.5, +0.2]. File expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt. \u2014 job 207817, best",
+   "jobs": [
+    "207817"
+   ]
+  },
+  {
+   "jobid": "207815",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s43 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "note": "ADOPTION READ, ARM W SEED 43 \u2014 COMPLETED 0:0 01:27:01 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.8 characters, 1 answer of 5,000 over 1,200 characters (0.02%, bar 5%). RESULT: judge .6740 (infovqa .5117, mpdocvqa .7467, slidevqa .7636), ANLS .6612, EM .5578. Pairs with 207861 (the seed-43 control), launched this wake.",
+   "text": "ADOPTION READ, ARM W SEED 43 \u2014 COMPLETED 0:0 01:27:01 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.8 characters, 1 answer of 5,000 over 1,200 characters (0.02%, bar 5%). RESULT: judge .6740 (infovqa .5117, mpdocvqa .7467, slidevqa .7636), ANLS .6612, EM .5578. Pairs with 207861 (the seed-43 control), launched this wake. \u2014 job 207815, best",
+   "jobs": [
+    "207815"
+   ]
+  },
+  {
+   "jobid": "207814",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s42 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "note": "ADOPTION READ, ARM W SEED 42 \u2014 COMPLETED 0:0 01:27:17 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 rows judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.9 characters, longest 675, 0 answers over 1,200 characters (bar 5%). Six eval-code md5s equal the frozen reference set. RESULT on eval_data/mm_docqa_5000_bal_1m: judge .6646 (infovqa .5033, mpdocvqa .7377, slidevqa .7528), ANLS .6479, EM .5490.",
+   "text": "ADOPTION READ, ARM W SEED 42 \u2014 COMPLETED 0:0 01:27:17 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 rows judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.9 characters, longest 675, 0 answers over 1,200 characters (bar 5%). Six eval-code md5s equal the frozen reference set. RESULT on eval_data/mm_docqa_5000_bal_1m: judge .6646 (infovqa .5033, mpdocvqa .7377, slidevqa .7528), ANLS .6479, EM .5490. \u2014 job 207814, best",
+   "jobs": [
+    "207814"
+   ]
+  },
+  {
+   "jobid": "206916",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B \u2014 COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. All six 'eval_seq set N rc=0' (expQ/longdoc/eval_seq_206916.out:743,1313,3035,4757,6495,8213), 'unparseable: 0' six times (:741,1311,3033,4755,6493,8211), 0 matches for 'exceeds' in the LOG, 0 OOM / traceback, every row judged (600 / 450 / 1,500 x4 = 7,050 answers), 0 empty answers, 1 of 7,050 over 1,200 characters (0.01%, bar 5%). Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). RESULT: on the 600-question deciding set .703 vs T-full s43's .662 = +4.2 pt [+1.5,+7.0] McNemar p .006 (51 won / 26 lost); on the 450-question annotation twin of the same pages .633 vs .638 = -0.4 pt [-4.2,+3.3] p .901. The two versions DO NOT agree in sign at this seed, which CAMPAIGN.md:51 makes decisive.",
+   "text": "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B \u2014 COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. All six 'eval_seq set N rc=0' (expQ/longdoc/eval_seq_206916.out:743,1313,3035,4757,6495,8213), 'unparseable: 0' six times (:741,1311,3033,4755,6493,8211), 0 matches for 'exceeds' in the LOG, 0 OOM / traceback, every row judged (600 / 450 / 1,500 x4 = 7,050 answers), 0 empty answers, 1 of 7,050 over 1,200 characters (0.01%, bar 5%). Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). RESULT: on the 600-question deciding set .703 vs T-full s43's .662 = +4.2 pt [+1.5,+7.0] McNemar p .006 (51 won / 26 lost); on the 450-question annotation twin of the same pages .633 vs .638 = -0.4 pt [-4.2,+3.3] p .901. The two versions DO NOT agree in sign at this seed, which CAMPAIGN.md:51 makes decisive. \u2014 job 206916, best",
+   "jobs": [
+    "206916"
+   ]
+  },
+  {
+   "jobid": "206915",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "note": "ARM B SEED 43 TRAINED AND HEALTHY \u2014 COMPLETED 0:0 13:26:55 homer-006 = 13.45 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch at 85.88 s/it average. 0 NaN / 0 OOM / 0 traceback (grep -c -iE over its own log ft_ta_206915.out = 0). Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206915.out:104). Last-10 training loss mean .3695 beside T-full s43's .3676 (health only, different row stream), first logged loss .5904, train_loss .3911, final held-out eval_loss .3831. Model expQ/textarm/ft_B_s43/model. Step rate steady, no slow regime, like its seed-42 twin.",
+   "text": "ARM B SEED 43 TRAINED AND HEALTHY \u2014 COMPLETED 0:0 13:26:55 homer-006 = 13.45 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch at 85.88 s/it average. 0 NaN / 0 OOM / 0 traceback (grep -c -iE over its own log ft_ta_206915.out = 0). Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206915.out:104). Last-10 training loss mean .3695 beside T-full s43's .3676 (health only, different row stream), first logged loss .5904, train_loss .3911, final held-out eval_loss .3831. Model expQ/textarm/ft_B_s43/model. Step rate steady, no slow regime, like its seed-42 twin. \u2014 job 206915, best",
+   "jobs": [
+    "206915"
+   ]
+  },
+  {
+   "jobid": "206772",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE B READ AT SEED 42 \u2014 HEALTHY, SIX SETS IN ONE JOB. COMPLETED 0:0 02:04:36 homer-012 = 2.08 GPU-h. All six 'eval_seq set N rc=0', judge_unparseable 0 six times, 0 matches for 'exceeds' in the LOG, every row judged (600 / 450 / 1500 / 1500 / 1500 / 1500), 0 empty predictions of 7,050, 5 of 7,050 answers over 1,200 characters (0.07%, bar 5%). Mean answer length: page-type 600 12.8 chars, annotation 450 25.9, documents 15.3, photographs 40.4, MRQA 37.4, HotpotQA 47.5. Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007).",
+   "text": "GATE B READ AT SEED 42 \u2014 HEALTHY, SIX SETS IN ONE JOB. COMPLETED 0:0 02:04:36 homer-012 = 2.08 GPU-h. All six 'eval_seq set N rc=0', judge_unparseable 0 six times, 0 matches for 'exceeds' in the LOG, every row judged (600 / 450 / 1500 / 1500 / 1500 / 1500), 0 empty predictions of 7,050, 5 of 7,050 answers over 1,200 characters (0.07%, bar 5%). Mean answer length: page-type 600 12.8 chars, annotation 450 25.9, documents 15.3, photographs 40.4, MRQA 37.4, HotpotQA 47.5. Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). \u2014 job 206772, best",
+   "jobs": [
+    "206772"
+   ]
+  },
+  {
+   "jobid": "206259",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "note": "ARM B SEED 42 (+4,000 page-type question rows) COMPLETE AND HEALTHY. COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, 85.44 s/it average, slowest 40-step block 86.7 s/step, max single-step delta 141 s at the step-100 checkpoint write. Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206259.out:102). 0 NaN / 0 OOM / 0 traceback. Last-10 training loss mean .3602 beside T-full s42's .3673 (health only). Final eval_loss .3773 Rouge-L .8138. Model expQ/textarm/ft_B_s42/model.",
+   "text": "ARM B SEED 42 (+4,000 page-type question rows) COMPLETE AND HEALTHY. COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, 85.44 s/it average, slowest 40-step block 86.7 s/step, max single-step delta 141 s at the step-100 checkpoint write. Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206259.out:102). 0 NaN / 0 OOM / 0 traceback. Last-10 training loss mean .3602 beside T-full s42's .3673 (health only). Final eval_loss .3773 Rouge-L .8138. Model expQ/textarm/ft_B_s42/model. \u2014 job 206259, best",
+   "jobs": [
+    "206259"
+   ]
+  },
+  {
+   "jobid": "205969",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_R_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE-C READ, ARM R SEED 43, BOTH TEXT SETS COMPLETE AND HEALTHY. COMPLETED 0:0 00:48:34 homer-018 = 0.81 GPU-h, both 'eval_seq set N rc=0'. Health: 2/2 result files under expQ/textarm/ft_R_s43/eval/, every row judged (1,500 out-of-domain text MRQA at CML 4096, 1,500 multi-hop text HotpotQA at TOPK 10), judge_unparseable 0 on both, 0 empty predictions of 3,000, 0 'exceeds' in the log, 1 of 3,000 answers over 1,200 characters (0.03%, bar 5%). Mean answer length 40.4 characters multi-hop / 35.3 out-of-domain \u2014 LONGER than the default finetune ft_D s43's 24.2 / 24.2 and SHORTER than T-full s43's 49.5 / 41.2: reported as the law asks, the gain is read beside it, not corrected for it. Eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: multi-hop .6687, out-of-domain .7267.",
+   "text": "GATE-C READ, ARM R SEED 43, BOTH TEXT SETS COMPLETE AND HEALTHY. COMPLETED 0:0 00:48:34 homer-018 = 0.81 GPU-h, both 'eval_seq set N rc=0'. Health: 2/2 result files under expQ/textarm/ft_R_s43/eval/, every row judged (1,500 out-of-domain text MRQA at CML 4096, 1,500 multi-hop text HotpotQA at TOPK 10), judge_unparseable 0 on both, 0 empty predictions of 3,000, 0 'exceeds' in the log, 1 of 3,000 answers over 1,200 characters (0.03%, bar 5%). Mean answer length 40.4 characters multi-hop / 35.3 out-of-domain \u2014 LONGER than the default finetune ft_D s43's 24.2 / 24.2 and SHORTER than T-full s43's 49.5 / 41.2: reported as the law asks, the gain is read beside it, not corrected for it. Eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: multi-hop .6687, out-of-domain .7267. \u2014 job 205969, best",
+   "jobs": [
+    "205969"
+   ]
+  },
+  {
+   "jobid": "205959",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "ARM R SEED 43 TRAINED AND HEALTHY \u2014 the second and last cell of part (c). COMPLETED 0:0 18:08:01 homer-008 = 18.1 GPU-h, 499/499 steps = 31,936 of 32,000 rows = 1 epoch (last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, collator_kwargs.compressor_max_length=256 (the ONE factor), 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '5 difference(s), 0 unexpected -> OK' (ft_ta_205959.out:103) against expQ/ft_mm_4b_184780/training_config.yaml, last-10 training loss mean .3764 beside T-full s43's .3676 (health only), final eval_loss .4841 Rouge-L .7327. Step rate 128-131 s/step throughout \u2014 the same off-GPU-bound regime as its seed-42 twin (known_issues row 107), not a hang; --time 26:30:00 held with 8 h to spare. Model written to expQ/textarm/ft_R_s43/model.",
+   "text": "ARM R SEED 43 TRAINED AND HEALTHY \u2014 the second and last cell of part (c). COMPLETED 0:0 18:08:01 homer-008 = 18.1 GPU-h, 499/499 steps = 31,936 of 32,000 rows = 1 epoch (last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, collator_kwargs.compressor_max_length=256 (the ONE factor), 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '5 difference(s), 0 unexpected -> OK' (ft_ta_205959.out:103) against expQ/ft_mm_4b_184780/training_config.yaml, last-10 training loss mean .3764 beside T-full s43's .3676 (health only), final eval_loss .4841 Rouge-L .7327. Step rate 128-131 s/step throughout \u2014 the same off-GPU-bound regime as its seed-42 twin (known_issues row 107), not a hang; --time 26:30:00 held with 8 h to spare. Model written to expQ/textarm/ft_R_s43/model. \u2014 job 205959, best",
+   "jobs": [
+    "205959"
+   ]
+  },
+  {
+   "jobid": "206202",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "note": "ARM B'S 20-STEP START-UP TEST PASSES - PLUMBING, IT DECIDES NOTHING (CAMPAIGN.md:55). COMPLETED 0:0 00:33:28 homer-006 = 0.56 GPU-h, 20/20 steps = 1,280 rows of the 36,000-row arm-B set. Every pass condition fixed at wake 11 is met: config check '7 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184778/training_config.yaml, the 7th being the smoke's own hf_training.max_steps (known_issues row 96, the allow-list not the count); loss finite and falling .5181 -> .4804, grad_norm .21-.29, 0 NaN, 0 OOM, 0 traceback. Per-step rate read from the bar's own deltas, never the first-ten average (known_issues row 106): 83.6 s/step at step 20. That rate is why the full cell 206259 asked 29:00:00, and the full cell is now running at 85-88 s/step, i.e. the smoke did not understate it.",
+   "text": "ARM B'S 20-STEP START-UP TEST PASSES - PLUMBING, IT DECIDES NOTHING (CAMPAIGN.md:55). COMPLETED 0:0 00:33:28 homer-006 = 0.56 GPU-h, 20/20 steps = 1,280 rows of the 36,000-row arm-B set. Every pass condition fixed at wake 11 is met: config check '7 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184778/training_config.yaml, the 7th being the smoke's own hf_training.max_steps (known_issues row 96, the allow-list not the count); loss finite and falling .5181 -> .4804, grad_norm .21-.29, 0 NaN, 0 OOM, 0 traceback. Per-step rate read from the bar's own deltas, never the first-ten average (known_issues row 106): 83.6 s/step at step 20. That rate is why the full cell 206259 asked 29:00:00, and the full cell is now running at 85-88 s/step, i.e. the smoke did not understate it. \u2014 job 206202, best",
+   "jobs": [
+    "206202"
+   ]
+  },
+  {
+   "jobid": "205958",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE-A READ, ARM W SEED 43, SIX SETS COMPLETE AND HEALTHY. COMPLETED 0:0 01:58:05 homer-019 = 2.0 GPU-h, all six 'eval_seq set N rc=0'. Health: 6/6 result files written under expQ/textarm/ft_W_s43/eval/, every row judged (1,500 documents / 1,500 photographs / 365 held-out documents / 500 held-out charts / 1,500 MRQA / 1,500 HotpotQA at TOPK 10), judge_unparseable 0 on all six, 0 empty predictions of 6,865, 0 'exceeds' in the log, 2 of 6,865 answers over 1,200 characters (0.03%, bar 5% at the cap). Mean answer length 45.9 characters HotpotQA / 37.2 MRQA / 15.2 documents / 34.7 photographs - SHORTER than T-full s43's 49.5 / 41.2 / 16.1 / 39.3, so the judge gain is not a length artefact. The seven eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: HotpotQA .7013, MRQA .7460, documents .6520, photographs .6927, held-out documents .6384, held-out charts .3700.",
+   "text": "GATE-A READ, ARM W SEED 43, SIX SETS COMPLETE AND HEALTHY. COMPLETED 0:0 01:58:05 homer-019 = 2.0 GPU-h, all six 'eval_seq set N rc=0'. Health: 6/6 result files written under expQ/textarm/ft_W_s43/eval/, every row judged (1,500 documents / 1,500 photographs / 365 held-out documents / 500 held-out charts / 1,500 MRQA / 1,500 HotpotQA at TOPK 10), judge_unparseable 0 on all six, 0 empty predictions of 6,865, 0 'exceeds' in the log, 2 of 6,865 answers over 1,200 characters (0.03%, bar 5% at the cap). Mean answer length 45.9 characters HotpotQA / 37.2 MRQA / 15.2 documents / 34.7 photographs - SHORTER than T-full s43's 49.5 / 41.2 / 16.1 / 39.3, so the judge gain is not a length artefact. The seven eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: HotpotQA .7013, MRQA .7460, documents .6520, photographs .6927, held-out documents .6384, held-out charts .3700. \u2014 job 205958, best",
+   "jobs": [
+    "205958"
+   ]
+  },
+  {
+   "jobid": "205957",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "note": "ARM W SEED 43 TRAINED AND HEALTHY, THE CAMPAIGN'S SECOND 12,000-TEXT-ROW FINETUNE. COMPLETED 0:0 13:25:20 homer-006 = 13.4 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch (the last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, CML 1024, 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54 met: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '6 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184780/training_config.yaml (ft_ta_205957.out:98), last-10 training loss mean .3498 beside T-full s43's .3676 (health only), final eval_loss .5053 Rouge-L .7255, step rate 76-78 s/step throughout. Model written to expQ/textarm/ft_W_s43/model. The two seeds train to the same place (.354 / .3498).",
+   "text": "ARM W SEED 43 TRAINED AND HEALTHY, THE CAMPAIGN'S SECOND 12,000-TEXT-ROW FINETUNE. COMPLETED 0:0 13:25:20 homer-006 = 13.4 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch (the last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, CML 1024, 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54 met: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '6 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184780/training_config.yaml (ft_ta_205957.out:98), last-10 training loss mean .3498 beside T-full s43's .3676 (health only), final eval_loss .5053 Rouge-L .7255, step rate 76-78 s/step throughout. Model written to expQ/textarm/ft_W_s43/model. The two seeds train to the same place (.354 / .3498). \u2014 job 205957, best",
+   "jobs": [
+    "205957"
+   ]
+  },
+  {
+   "jobid": "206329",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=paired_judge.py args=expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json_expQ/firstshot/ft_T",
+   "note": "THE FINETUNE SEED FLOOR ON GATE B'S DECIDING SET, 0 GPU-h, files already on disk (the law's deliverable table 2 requires this column and this set had none). COMPLETED 0:0, CPU, paired per question with scripts/paired_judge.py b1b5135d, 10,000 bootstrap: T-full s42 minus T-full s43 on data/textarm_pagetype_ft_4k_holdout = .692 vs .662 = +3.0 pt [+0.2, +5.8] SE 1.5, 49 won / 31 lost, McNemar p .057, n 600 paired. THE SAME RECIPE AT TWO SEEDS REPRODUCES GATE B'S WHOLE PASS MARK (+3 pt with the interval above 0) at one seed. Per page type: app screens +4.0 [+0.7,+8.0], hierarchical tables +10.5 [+0.0,+20.9], diagrams +1.3, web pages +2.0, financial tables -3.0, TAT-QA tables -3.2 - so the floor is not one page type. Model-vs-model half-width on this set = 2.8 pt (80 discordant pairs of 600 = 13.3%, beside gate A's 15.1% at n 1,500); pooled over two seeds 1.2 pt. Feeds the owner question on gate B's bar (BLOCKED.md 1, owner REQUEST 2026-12-26 03:09). Log expQ/textarm/cpu_206329.out",
+   "text": "THE FINETUNE SEED FLOOR ON GATE B'S DECIDING SET, 0 GPU-h, files already on disk (the law's deliverable table 2 requires this column and this set had none). COMPLETED 0:0, CPU, paired per question with scripts/paired_judge.py b1b5135d, 10,000 bootstrap: T-full s42 minus T-full s43 on data/textarm_pagetype_ft_4k_holdout = .692 vs .662 = +3.0 pt [+0.2, +5.8] SE 1.5, 49 won / 31 lost, McNemar p .057, n 600 paired. THE SAME RECIPE AT TWO SEEDS REPRODUCES GATE B'S WHOLE PASS MARK (+3 pt with the interval above 0) at one seed. Per page type: app screens +4.0 [+0.7,+8.0], hierarchical tables +10.5 [+0.0,+20.9], diagrams +1.3, web pages +2.0, financial tables -3.0, TAT-QA tables -3.2 - so the floor is not one page type. Model-vs-model half-width on this set = 2.8 pt (80 discordant pairs of 600 = 13.3%, beside gate A's 15.1% at n 1,500); pooled over two seeds 1.2 pt. Feeds the owner question on gate B's bar (BLOCKED.md 1, owner REQUEST 2026-12-26 03:09). Log expQ/textarm/cpu_206329.out \u2014 job 206329, best",
+   "jobs": [
+    "206329"
+   ]
+  },
+  {
+   "jobid": "206036",
+   "verdict": "best",
+   "arm": "kind=label_label src=textarm_pagetype_ft_4k n=all px=1003520 cap=48 bar=0.70",
+   "note": "arm B teacher labels written: 4,000/4,000 page-type rows relabelled by the uncompressed decoder into data/textarm_pagetype_ft_4k_teacher. COMPLETED 0:0 00:36:51 homer-010 = 0.61 GPU-h against the 2:00:00 asked (1.09 s/row measured on job 204974 overestimated: the real rate was 0.52 s/row). Healthy: [relabel] 4000/4000 2084s, 3 shards saved, merge clean, exit 0, columns docs/doc_images/query/answers/gold_positions/source/query_id/gold_label/mistral_label (one of each - the duplicated gold_label that killed arm W's first check, job 204827, is absent). Teacher answer byte-identical to the stored answer on ~1,595 of 4,000 sampled rows (39.9%); the quality bar that matters was gate 0(d)'s 86.0% contains-the-answer on 100 sampled rows (job 204974, bar 70%)",
+   "text": "arm B teacher labels written: 4,000/4,000 page-type rows relabelled by the uncompressed decoder into data/textarm_pagetype_ft_4k_teacher. COMPLETED 0:0 00:36:51 homer-010 = 0.61 GPU-h against the 2:00:00 asked (1.09 s/row measured on job 204974 overestimated: the real rate was 0.52 s/row). Healthy: [relabel] 4000/4000 2084s, 3 shards saved, merge clean, exit 0, columns docs/doc_images/query/answers/gold_positions/source/query_id/gold_label/mistral_label (one of each - the duplicated gold_label that killed arm W's first check, job 204827, is absent). Teacher answer byte-identical to the stored answer on ~1,595 of 4,000 sampled rows (39.9%); the quality bar that matters was gate 0(d)'s 86.0% contains-the-answer on 100 sampled rows (job 204974, bar 70%) \u2014 job 206036, best",
+   "jobs": [
+    "206036"
+   ]
+  },
+  {
+   "jobid": "205962",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "arm-B precondition read, UNCOMPRESSED decoder (MODE=base, the same two sets and settings): COMPLETED 0:0 00:16:41 homer-010 = 0.28 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds', 0 answers over 1,200 characters (max 174 / 987). Judge accuracy: generated-question version .9167, annotation version .7822. GATE B PRECONDITION PASSES AT BOTH SEEDS ON BOTH VERSIONS, paired per question: generated-question set (n 600) uncompressed - T-full = +22.5 pt [+18.8,+26.3] (s42) and +25.5 pt [+21.8,+29.3] (s43); annotation twin (n 450) +14.7 pt [+10.2,+18.9] (s42) and +14.4 pt [+10.2,+18.7] (s43). Law's bar >= +10 pt at both seeds: met with 4 to 15 pt of margin. The whole read cost 1.07 GPU-h of the 1.5 budgeted. Output expQ/textarm/gate_b/precondition.txt",
+   "text": "arm-B precondition read, UNCOMPRESSED decoder (MODE=base, the same two sets and settings): COMPLETED 0:0 00:16:41 homer-010 = 0.28 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds', 0 answers over 1,200 characters (max 174 / 987). Judge accuracy: generated-question version .9167, annotation version .7822. GATE B PRECONDITION PASSES AT BOTH SEEDS ON BOTH VERSIONS, paired per question: generated-question set (n 600) uncompressed - T-full = +22.5 pt [+18.8,+26.3] (s42) and +25.5 pt [+21.8,+29.3] (s43); annotation twin (n 450) +14.7 pt [+10.2,+18.9] (s42) and +14.4 pt [+10.2,+18.7] (s43). Law's bar >= +10 pt at both seeds: met with 4 to 15 pt of margin. The whole read cost 1.07 GPU-h of the 1.5 budgeted. Output expQ/textarm/gate_b/precondition.txt \u2014 job 205962, best",
+   "jobs": [
+    "205962"
+   ]
+  },
+  {
+   "jobid": "205961",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "arm-B precondition read, T-full seed 43, both versions: COMPLETED 0:0 00:23:30 homer-010 = 0.39 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 152 / 723). Judge accuracy: generated-question version .6617, annotation version .6378",
+   "text": "arm-B precondition read, T-full seed 43, both versions: COMPLETED 0:0 00:23:30 homer-010 = 0.39 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 152 / 723). Judge accuracy: generated-question version .6617, annotation version .6378 \u2014 job 205961, best",
+   "jobs": [
+    "205961"
+   ]
+  },
+  {
+   "jobid": "205960",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "arm-B precondition read, T-full seed 42, both versions of the held-out page-type set: COMPLETED 0:0 00:23:45 homer-010 = 0.40 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 144 / 683, mean 12 / 30). Judge accuracy: generated-question version .6917, annotation version .6356. Per page type on the generated version: screens .940, diagrams .713, web pages .653, tables .45-.48",
+   "text": "arm-B precondition read, T-full seed 42, both versions of the held-out page-type set: COMPLETED 0:0 00:23:45 homer-010 = 0.40 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 144 / 683, mean 12 / 30). Judge accuracy: generated-question version .6917, annotation version .6356. Per page type on the generated version: screens .940, diagrams .713, web pages .653, tables .45-.48 \u2014 job 205960, best",
+   "jobs": [
+    "205960"
+   ]
+  },
+  {
+   "jobid": "205804",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_R_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "arm R seed 42 gate-C read, both text sets: COMPLETED 0:0 00:58:10 homer-012 = 1.0 GPU-h. Healthy: 1500/1500 rows judged on each set, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 over 1,200 characters. Judge accuracy: MRQA .7260, HotpotQA .6633. GATE C AT SEED 42, on HotpotQA at 10 paragraphs, paired n 1,500: the 4,000 text rows alone (arm R minus the default finetune, both at the 256-token cut) = +8.5 pt [+6.5,+10.6] McNemar p .000, 187 won / 59 lost; raising the text cut 256 -> 1024 alone (T-full minus arm R) = +1.1 pt [-0.3,+2.6] p .168. They sum to the known T-full minus default +9.7 pt. The law's bar for 'the rows carry it' (rows >= +6 pt CI above 0 AND limit inside +/-2 pt) is met at this seed; seed 43 (job 205959) replicates it.",
+   "text": "arm R seed 42 gate-C read, both text sets: COMPLETED 0:0 00:58:10 homer-012 = 1.0 GPU-h. Healthy: 1500/1500 rows judged on each set, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 over 1,200 characters. Judge accuracy: MRQA .7260, HotpotQA .6633. GATE C AT SEED 42, on HotpotQA at 10 paragraphs, paired n 1,500: the 4,000 text rows alone (arm R minus the default finetune, both at the 256-token cut) = +8.5 pt [+6.5,+10.6] McNemar p .000, 187 won / 59 lost; raising the text cut 256 -> 1024 alone (T-full minus arm R) = +1.1 pt [-0.3,+2.6] p .168. They sum to the known T-full minus default +9.7 pt. The law's bar for 'the rows carry it' (rows >= +6 pt CI above 0 AND limit inside +/-2 pt) is met at this seed; seed 43 (job 205959) replicates it. \u2014 job 205804, best",
+   "jobs": [
+    "205804"
+   ]
+  },
+  {
+   "jobid": "205797",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "arm W seed 42 gate-A read, all six sets: COMPLETED 0:0 02:00:19 homer-019 = 2.0 GPU-h. Healthy: every row judged (1500/1500 documents, photographs, MRQA, HotpotQA; 365 held-out documents; 500 held-out charts), judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters of 6,865. Judge accuracy: HotpotQA .7073, MRQA .7460, documents .6440, photographs .6833, held-out documents .6055, held-out charts .3660.",
+   "text": "arm W seed 42 gate-A read, all six sets: COMPLETED 0:0 02:00:19 homer-019 = 2.0 GPU-h. Healthy: every row judged (1500/1500 documents, photographs, MRQA, HotpotQA; 365 held-out documents; 500 held-out charts), judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters of 6,865. Judge accuracy: HotpotQA .7073, MRQA .7460, documents .6440, photographs .6833, held-out documents .6055, held-out charts .3660. \u2014 job 205797, best",
+   "jobs": [
+    "205797"
+   ]
+  },
+  {
+   "jobid": "205796",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "arm R seed 42 COMPLETE after the resume: COMPLETED 0:0 03:20:35 homer-008 = 3.3 GPU-h for the 99 steps it owed, so the whole cell = 499/499 steps = 31,936 rows = 1 epoch at 18.3 GPU-h (15.0 in take 1 + 3.3 here). Resumed from checkpoint-400 with all connector keys matched; 0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected -> OK, last-10 training loss mean .380 beside T-full s42's .3673 (health only), final held-out eval loss .5281 Rouge-L .7830. Model saved at expQ/textarm/ft_R_s42/model.",
+   "text": "arm R seed 42 COMPLETE after the resume: COMPLETED 0:0 03:20:35 homer-008 = 3.3 GPU-h for the 99 steps it owed, so the whole cell = 499/499 steps = 31,936 rows = 1 epoch at 18.3 GPU-h (15.0 in take 1 + 3.3 here). Resumed from checkpoint-400 with all connector keys matched; 0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected -> OK, last-10 training loss mean .380 beside T-full s42's .3673 (health only), final held-out eval loss .5281 Rouge-L .7830. Model saved at expQ/textarm/ft_R_s42/model. \u2014 job 205796, best",
+   "jobs": [
+    "205796"
+   ]
+  },
+  {
+   "jobid": "204936",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "note": "arm W seed 42 COMPLETE and HEALTHY: COMPLETED 0:0 13:50:11 homer-008 = 13.8 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected -> OK, last-10 training loss mean .354 beside T-full s42's .3673 (health only), final held-out eval loss .5199 Rouge-L .7417. Step rate 76.9-82.6 s/step over 29 twenty-step blocks (one node, one recipe) - a 1.07x spread, against arm R's 1.72x on the same machine. Model saved at expQ/textarm/ft_W_s42/model.",
+   "text": "arm W seed 42 COMPLETE and HEALTHY: COMPLETED 0:0 13:50:11 homer-008 = 13.8 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected -> OK, last-10 training loss mean .354 beside T-full s42's .3673 (health only), final held-out eval loss .5199 Rouge-L .7417. Step rate 76.9-82.6 s/step over 29 twenty-step blocks (one node, one recipe) - a 1.07x spread, against arm R's 1.72x on the same machine. Model saved at expQ/textarm/ft_W_s42/model. \u2014 job 204936, best",
+   "jobs": [
+    "204936"
+   ]
+  },
+  {
+   "jobid": "204810",
+   "verdict": "closed",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "TIMEOUT from a wall-time misestimate, superseded by the resume 205796 (relaunch 1 of 2, pre-authorised). Not a failure of the science: it reached step 439 of 499 = 28,096 of 31,936 rows (88% of its one epoch) in 15:00:24 on homer-008 = 15.0 GPU-h, healthy to the last step (0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected, loss .5858 -> .3706/.3916/.4023, held-out eval at step 400 loss .5283 Rouge-L .7705). Its checkpoint-400 is on disk and 205796 resumed from it ('Resuming from .../checkpoint-400'), so the arm owes 99 steps, not 499. It also settles the law's open question about the step rate: this ONE cell ran 120-148 s/step over steps 21-320 and 86-94 over steps 321-439 - one node, one recipe, one data stream, restart 0 - ending at T-full's own 86 s/step, so the rate tracks neither the machine nor the recipe (CAMPAIGN.md 'Budget and caps' and known_issues row 105 corrected, both earlier versions kept and marked).",
+   "text": "TIMEOUT from a wall-time misestimate, superseded by the resume 205796 (relaunch 1 of 2, pre-authorised). Not a failure of the science: it reached step 439 of 499 = 28,096 of 31,936 rows (88% of its one epoch) in 15:00:24 on homer-008 = 15.0 GPU-h, healthy to the last step (0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected, loss .5858 -> .3706/.3916/.4023, held-out eval at step 400 loss .5283 Rouge-L .7705). Its checkpoint-400 is on disk and 205796 resumed from it ('Resuming from .../checkpoint-400'), so the arm owes 99 steps, not 499. It also settles the law's open question about the step rate: this ONE cell ran 120-148 s/step over steps 21-320 and 86-94 over steps 321-439 - one node, one recipe, one data stream, restart 0 - ending at T-full's own 86 s/step, so the rate tracks neither the machine nor the recipe (CAMPAIGN.md 'Budget and caps' and known_issues row 105 corrected, both earlier versions kept and marked). \u2014 job 204810, closed",
+   "jobs": [
+    "204810"
+   ]
+  },
+  {
+   "jobid": "204972",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=page_hash.py args=--out_dedup_pagetype_--num_proc_4_--extra_pagetype=data/textarm_pagetype_ft_4k_pagetype_holdout=data/textarm_pagetype_ft",
+   "note": "GATE 0(c) PAGE-OVERLAP CHECK PASSES for arm B's four new sets - 0 confirmed page matches anywhere. CPU, 0 GPU-h, scripts/dedup/page_hash.py (frozen tool, RUN never edited), exit 3 = the tool's accepted HEALTH FAIL line (known_issues row 24, owner 2026-12-11), launched --ok-exit 3. Each new set against all 8 evaluation sets (docs_1500 1500 rows, docs_longdoc 500, docs_retr10 1500, photos_1500 1500, longdoc_pages_p40 1407, heldout_docs 365, heldout_charts 500, recall_pages 267): training rows data/textarm_pagetype_ft_4k (4,000 rows / 16,000 images), the deciding held-out set (600 / 2,400), the repeat set holdout2 (600 / 2,400) and the annotation twin (450 / 1,800) all give 0 images confirmed by pixels, 0 exact hashes, 0 training rows and 0 eval rows touched. The hash-only hits (pagetype 399, holdout 31, holdout2 73, annot 24, all against recall_pages) are rejected at the pixel stage - same template, not the same page. The tool's own control on this run recovers 295 of 300 planted copies (correlation p50 .9998) and passes 8 of 300 near-identical different pages, the accepted false-positive rate. Question TEXT, reported beside and deciding nothing: the 4,000 training rows share 10 question strings with the photographs eval set and the repeat set shares 4 - generic questions on disjoint pages, no answer leak. expQ/textarm/gate0/dedup_pagetype/dedup.json",
+   "text": "GATE 0(c) PAGE-OVERLAP CHECK PASSES for arm B's four new sets - 0 confirmed page matches anywhere. CPU, 0 GPU-h, scripts/dedup/page_hash.py (frozen tool, RUN never edited), exit 3 = the tool's accepted HEALTH FAIL line (known_issues row 24, owner 2026-12-11), launched --ok-exit 3. Each new set against all 8 evaluation sets (docs_1500 1500 rows, docs_longdoc 500, docs_retr10 1500, photos_1500 1500, longdoc_pages_p40 1407, heldout_docs 365, heldout_charts 500, recall_pages 267): training rows data/textarm_pagetype_ft_4k (4,000 rows / 16,000 images), the deciding held-out set (600 / 2,400), the repeat set holdout2 (600 / 2,400) and the annotation twin (450 / 1,800) all give 0 images confirmed by pixels, 0 exact hashes, 0 training rows and 0 eval rows touched. The hash-only hits (pagetype 399, holdout 31, holdout2 73, annot 24, all against recall_pages) are rejected at the pixel stage - same template, not the same page. The tool's own control on this run recovers 295 of 300 planted copies (correlation p50 .9998) and passes 8 of 300 near-identical different pages, the accepted false-positive rate. Question TEXT, reported beside and deciding nothing: the 4,000 training rows share 10 question strings with the photographs eval set and the repeat set shares 4 - generic questions on disjoint pages, no answer leak. expQ/textarm/gate0/dedup_pagetype/dedup.json \u2014 job 204972, best",
+   "jobs": [
+    "204972"
+   ]
+  },
+  {
+   "jobid": "204974",
+   "verdict": "best",
+   "arm": "kind=label_check src=textarm_pagetype_ft_4k n=100 px=1003520 cap=48 bar=0.70",
+   "note": "gate 0(d) PASSES on arm B's REAL draw: the uncompressed decoder, answering 100 sampled rows of data/textarm_pagetype_ft_4k from the RAW pages (1,003,520 px, 48-token cap, same script as the teacher labels), reproduces the stored answer on 86.0% of them against a bar of 70% (the 200-row trial draw gave 91.0%, job 204734). COMPLETED 0:0 in about 4 min on homer-019 = 0.07 GPU-h. Several of the 14 misses are wording, not content ('0' for '0 Followers', 'Sunlight' for 'Energy from Sunlight', '12' for '12 soldiers'), so 86% is a floor. expQ/textarm/gate0/label_check_pagetype/label_agree.json",
+   "text": "gate 0(d) PASSES on arm B's REAL draw: the uncompressed decoder, answering 100 sampled rows of data/textarm_pagetype_ft_4k from the RAW pages (1,003,520 px, 48-token cap, same script as the teacher labels), reproduces the stored answer on 86.0% of them against a bar of 70% (the 200-row trial draw gave 91.0%, job 204734). COMPLETED 0:0 in about 4 min on homer-019 = 0.07 GPU-h. Several of the 14 misses are wording, not content ('0' for '0 Followers', 'Sunlight' for 'Energy from Sunlight', '12' for '12 soldiers'), so 86% is a floor. expQ/textarm/gate0/label_check_pagetype/label_agree.json \u2014 job 204974, best",
+   "jobs": [
+    "204974"
+   ]
+  },
+  {
+   "jobid": "204973",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=dryrun_ft.py args=--out_dryrun_pagetype.json_--n_200_--cml_1024_--max_len_1024_--set_pagetype=data/textarm_pagetype_ft_4k_holdout=data/tex",
+   "note": "gate 0(c) PASSES on arm B's REAL sets, CPU 0 GPU-h, COMPLETED 0:0 in 4 min: all four sets read through the real MultimodalFineTuningCollator at the finetune's own settings (text chunk limit 1,024, decoder prompt budget 1,024), n=200 sampled rows each = 800 rows. Training rows (4,000): 0 without a target, longest prompt 567 tokens, 0 over the budget, 0 collator errors, 335.8 compressed slots per row. Deciding held-out set (600): 0 / 567 / 0 / 0, 323.2 slots. Repeat set (600): 0 / 578 / 0 / 0, 319.5 slots. Annotation style-check set (450): 0 / 585 / 0 / 0, 327.0 slots. RESULT sets=4 failing_rows=0. expQ/textarm/gate0/dryrun_pagetype.json",
+   "text": "gate 0(c) PASSES on arm B's REAL sets, CPU 0 GPU-h, COMPLETED 0:0 in 4 min: all four sets read through the real MultimodalFineTuningCollator at the finetune's own settings (text chunk limit 1,024, decoder prompt budget 1,024), n=200 sampled rows each = 800 rows. Training rows (4,000): 0 without a target, longest prompt 567 tokens, 0 over the budget, 0 collator errors, 335.8 compressed slots per row. Deciding held-out set (600): 0 / 567 / 0 / 0, 323.2 slots. Repeat set (600): 0 / 578 / 0 / 0, 319.5 slots. Annotation style-check set (450): 0 / 585 / 0 / 0, 327.0 slots. RESULT sets=4 failing_rows=0. expQ/textarm/gate0/dryrun_pagetype.json \u2014 job 204973, best",
+   "jobs": [
+    "204973"
+   ]
+  },
+  {
+   "jobid": "204963",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=build_pagetype_annot.py args=--holdout_data/textarm_pagetype_ft_4k_holdout_--out_data/textarm_pagetype_ft_4k_holdout_annot HF_HUB_OFFLINE=0",
+   "note": "arm B's style-check twin of the held-out set is BUILT, CPU 0 GPU-h, COMPLETED 0:0: data/textarm_pagetype_ft_4k_holdout_annot = 450 of the 600 held-out pages carrying the page collections' OWN question and answer - diagrams (ai2d) 150/150, web pages (visualmrc) 150/150, tables 150/150 (hitab 86 + finqa 33 + tat_qa 31), app screens (screen2words) 0 of 150, no_annotation=150: screen2words stores captions, not questions, exactly as the 80-page smoke (job 204823) predicted. So the law's style check (gate B passes only if the generated-question version and the annotation version agree in sign at both seeds) will rest on 450 questions over 3 of the 4 page types, and app screens will be judged on the generated questions alone. 0.13 GiB, expQ/textarm/cpu_204963.out",
+   "text": "arm B's style-check twin of the held-out set is BUILT, CPU 0 GPU-h, COMPLETED 0:0: data/textarm_pagetype_ft_4k_holdout_annot = 450 of the 600 held-out pages carrying the page collections' OWN question and answer - diagrams (ai2d) 150/150, web pages (visualmrc) 150/150, tables 150/150 (hitab 86 + finqa 33 + tat_qa 31), app screens (screen2words) 0 of 150, no_annotation=150: screen2words stores captions, not questions, exactly as the 80-page smoke (job 204823) predicted. So the law's style check (gate B passes only if the generated-question version and the annotation version agree in sign at both seeds) will rest on 450 questions over 3 of the 4 page types, and app screens will be judged on the generated questions alone. 0.13 GiB, expQ/textarm/cpu_204963.out \u2014 job 204963, best",
+   "jobs": [
+    "204963"
+   ]
+  },
+  {
+   "jobid": "204962",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=build_pagetype_ft.py args=--out_data/textarm_pagetype_ft_4k_--n_4000_--holdout_150_--holdout_sets_2",
+   "note": "arm B's REAL sets are built, CPU 0 GPU-h, COMPLETED 0:0 in 50 s: data/textarm_pagetype_ft_4k = 4,000 training rows, exactly 1,000 per page type (tables, web pages, app screens, diagrams), 1.20 GiB; data/textarm_pagetype_ft_4k_holdout = gate B's deciding set, 600 questions, 150 pages per type, 0.18 GiB; data/textarm_pagetype_ft_4k_holdout2 = the repeat set, 600 questions on pages disjoint from both, 0.17 GiB. gold_pages_shared=0 - no page of either held-out block appears in a training row, gold or distractor. Pages available per type before the draw: table 2,280 / web 2,954 / screen 3,889 / diagram 2,197 with a usable question, so every type had room for 1,000 + 300. The 200-row trial build (job 204733) is superseded. Still owed before arm B could train, all next wake: scripts/dedup/page_hash.py against every eval set, dryrun_ft.py through the real collator, and the n-100 label check on THIS draw (the trial gave 91.0%)",
+   "text": "arm B's REAL sets are built, CPU 0 GPU-h, COMPLETED 0:0 in 50 s: data/textarm_pagetype_ft_4k = 4,000 training rows, exactly 1,000 per page type (tables, web pages, app screens, diagrams), 1.20 GiB; data/textarm_pagetype_ft_4k_holdout = gate B's deciding set, 600 questions, 150 pages per type, 0.18 GiB; data/textarm_pagetype_ft_4k_holdout2 = the repeat set, 600 questions on pages disjoint from both, 0.17 GiB. gold_pages_shared=0 - no page of either held-out block appears in a training row, gold or distractor. Pages available per type before the draw: table 2,280 / web 2,954 / screen 3,889 / diagram 2,197 with a usable question, so every type had room for 1,000 + 300. The 200-row trial build (job 204733) is superseded. Still owed before arm B could train, all next wake: scripts/dedup/page_hash.py against every eval set, dryrun_ft.py through the real collator, and the n-100 label check on THIS draw (the trial gave 91.0%) \u2014 job 204962, best",
+   "jobs": [
+    "204962"
+   ]
+  },
+  {
+   "jobid": "204960",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=label_agree.py args=data/firstshot_text_ft_4k_teacher_--bar_0.70_--out_expQ/textarm/gate0/label_agree_text4k.json",
+   "note": "gate 0(d) LIKE-FOR-LIKE CONTROL done, CPU 0 GPU-h, COMPLETED 0:0 in seconds: the SAME check on data/firstshot_text_ft_4k_teacher - the exact 4,000 text rows T-full already trains on - gives 79.6% (n 4,000) against arm W's 79.0% (n 12,000, job 204934). Difference -0.6 pt, so the 8,000 NEW rows are labelled as well as the rows in use (implied new-row rate about 78.7% by arithmetic on the two overalls, approximate because the shared 4,000 were re-labelled in arm W's run). Per source the two sets agree within 3 pt everywhere: SQuAD 89.2 vs 89.7, HotpotQA bridge 83.8 vs 83.2, comparison 74.9 vs 77.9, SearchQA 79.2 vs 77.4, TriviaQA-web 77.2 vs 75.6, NaturalQuestions 75.0 vs 73.7, NewsQA 64.0 vs 62.6. 'More text rows do not help' can no longer be read as 'the new labels are worse'. expQ/textarm/gate0/label_agree_text4k.json",
+   "text": "gate 0(d) LIKE-FOR-LIKE CONTROL done, CPU 0 GPU-h, COMPLETED 0:0 in seconds: the SAME check on data/firstshot_text_ft_4k_teacher - the exact 4,000 text rows T-full already trains on - gives 79.6% (n 4,000) against arm W's 79.0% (n 12,000, job 204934). Difference -0.6 pt, so the 8,000 NEW rows are labelled as well as the rows in use (implied new-row rate about 78.7% by arithmetic on the two overalls, approximate because the shared 4,000 were re-labelled in arm W's run). Per source the two sets agree within 3 pt everywhere: SQuAD 89.2 vs 89.7, HotpotQA bridge 83.8 vs 83.2, comparison 74.9 vs 77.9, SearchQA 79.2 vs 77.4, TriviaQA-web 77.2 vs 75.6, NaturalQuestions 75.0 vs 73.7, NewsQA 64.0 vs 62.6. 'More text rows do not help' can no longer be read as 'the new labels are worse'. expQ/textarm/gate0/label_agree_text4k.json \u2014 job 204960, best",
+   "jobs": [
+    "204960"
+   ]
+  },
+  {
+   "jobid": "204935",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "note": "arm W seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 29:27 on homer-008 = 0.49 GPU-h: config check 7 difference(s) / 0 unexpected (the 7th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5202 -> .4338 over the two logged points, grad norm .16-.86, 0 NaN, 0 OOM, 0 traceback, held-out eval loss .6503 Rouge-L .6811. Step rate 76-88 s/step (train_runtime 1768 s / 20 steps = 88.4 incl. one mid-run eval), NOT the 137 s/step the last wake read off the tqdm bar at step 2 - that was a cumulative average inflated by a 220 s first step (expQ/textarm/ft_ta_204935.out:4420)",
+   "text": "arm W seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 29:27 on homer-008 = 0.49 GPU-h: config check 7 difference(s) / 0 unexpected (the 7th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5202 -> .4338 over the two logged points, grad norm .16-.86, 0 NaN, 0 OOM, 0 traceback, held-out eval loss .6503 Rouge-L .6811. Step rate 76-88 s/step (train_runtime 1768 s / 20 steps = 88.4 incl. one mid-run eval), NOT the 137 s/step the last wake read off the tqdm bar at step 2 - that was a cumulative average inflated by a 220 s first step (expQ/textarm/ft_ta_204935.out:4420) \u2014 job 204935, best",
+   "jobs": [
+    "204935"
+   ]
+  },
+  {
+   "jobid": "204934",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=label_agree.py args=data/textarm_text_ft_12k_teacher_--bar_0.70_--out_expQ/textarm/gate0/label_agree_text12k.json",
+   "note": "GATE 0(d) PASSES for arm W's text rows at the FULL n, CPU 0 GPU-h, COMPLETED 0:0 in 10 s: on data/textarm_text_ft_12k_teacher the uncompressed decoder's answer (the stored training label, written from the raw documents by job 204826) CONTAINS the row's reference answer on 79.0% of 12,000 rows, bar >= 70%. Per source: SQuAD 89.7%, HotpotQA bridge 83.2%, comparison 77.9%, SearchQA 77.4%, TriviaQA-web 75.6%, NaturalQuestions 73.7%, NewsQA 62.6% (n 1,112-4,888 each) - inside the 51-82% band the finetune's own labels show in expQ/evalcheck/stage_data.json. Strict containment, so this is a floor: of the 12 printed misses, 'six' vs '6' and 'Dangerous album' vs 'Dangerous' are normalisation, not wrong labels. expQ/textarm/gate0/label_agree_text12k.json",
+   "text": "GATE 0(d) PASSES for arm W's text rows at the FULL n, CPU 0 GPU-h, COMPLETED 0:0 in 10 s: on data/textarm_text_ft_12k_teacher the uncompressed decoder's answer (the stored training label, written from the raw documents by job 204826) CONTAINS the row's reference answer on 79.0% of 12,000 rows, bar >= 70%. Per source: SQuAD 89.7%, HotpotQA bridge 83.2%, comparison 77.9%, SearchQA 77.4%, TriviaQA-web 75.6%, NaturalQuestions 73.7%, NewsQA 62.6% (n 1,112-4,888 each) - inside the 51-82% band the finetune's own labels show in expQ/evalcheck/stage_data.json. Strict containment, so this is a floor: of the 12 printed misses, 'six' vs '6' and 'Dangerous album' vs 'Dangerous' are normalisation, not wrong labels. expQ/textarm/gate0/label_agree_text12k.json \u2014 job 204934, best",
+   "jobs": [
+    "204934"
+   ]
+  },
+  {
+   "jobid": "204809",
+   "verdict": "best",
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "note": "arm R seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 33:54 on homer-012 = 0.57 GPU-h: config check 6 difference(s) / 0 unexpected (the 6th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5431 -> .5581 over the two logged points, grad norm .16-.20, 0 NaN, 0 OOM, 0 traceback, 84.3 s/step",
+   "text": "arm R seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 33:54 on homer-012 = 0.57 GPU-h: config check 6 difference(s) / 0 unexpected (the 6th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5431 -> .5581 over the two logged points, grad norm .16-.20, 0 NaN, 0 OOM, 0 traceback, 84.3 s/step \u2014 job 204809, best",
+   "jobs": [
+    "204809"
+   ]
+  },
+  {
+   "jobid": "204827",
+   "verdict": "closed",
+   "arm": "kind=label_check src=textarm_text_ft_12k_teacher n=100 px=1003520 cap=48 bar=0.70",
+   "note": "gate 0(d) take 1 CRASHED, no result, 0.04 GPU-h (FAILED 1:0 after 2:30 on homer-012): the 100 generations finished ('[relabel] 100/100 100s') and then scripts/relabel_mm_teacher.py:113 raised ValueError: The table can't have duplicated columns but columns ['gold_label'] are duplicated - ds.add_column('gold_label', ds['mistral_label']) on a source that ALREADY has gold_label, because the source data/textarm_text_ft_12k_teacher is itself the output of a relabel (job 204826). Not a data fault and nothing to rebuild. Re-done as 204934 without the redundant regeneration (label_agree.py read directly on the teacher set); hand-off filed for the one-line guard in the frozen script",
+   "text": "gate 0(d) take 1 CRASHED, no result, 0.04 GPU-h (FAILED 1:0 after 2:30 on homer-012): the 100 generations finished ('[relabel] 100/100 100s') and then scripts/relabel_mm_teacher.py:113 raised ValueError: The table can't have duplicated columns but columns ['gold_label'] are duplicated - ds.add_column('gold_label', ds['mistral_label']) on a source that ALREADY has gold_label, because the source data/textarm_text_ft_12k_teacher is itself the output of a relabel (job 204826). Not a data fault and nothing to rebuild. Re-done as 204934 without the redundant regeneration (label_agree.py read directly on the teacher set); hand-off filed for the one-line guard in the frozen script \u2014 job 204827, closed",
+   "jobs": [
+    "204827"
+   ]
+  },
+  {
+   "jobid": "204828",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=dryrun_ft.py args=--set_text12k=data/textarm_text_ft_12k_teacher_--n_200_--cml_1024_--max_len_1024_--out_expQ/textarm/gate0/dryrun_text12k",
+   "note": "gate 0(c) at the size the law asks PASSES for arm W's text rows, CPU 0 GPU-h, exit 0 in 45 s: scripts/textarm/dryrun_ft.py read 200 sampled rows of data/textarm_text_ft_12k_teacher through the real MultimodalFineTuningCollator at CML 1024 / decoder_max_length 1024 - 0 rows without a target, longest decoder prompt 311 tokens, 0 over 1,024, 0 collator errors, 71.7 <MEM>s per row (expQ/textarm/cpu_204828.out:12). The 40-row sample of job 204723 is superseded",
+   "text": "gate 0(c) at the size the law asks PASSES for arm W's text rows, CPU 0 GPU-h, exit 0 in 45 s: scripts/textarm/dryrun_ft.py read 200 sampled rows of data/textarm_text_ft_12k_teacher through the real MultimodalFineTuningCollator at CML 1024 / decoder_max_length 1024 - 0 rows without a target, longest decoder prompt 311 tokens, 0 over 1,024, 0 collator errors, 71.7 <MEM>s per row (expQ/textarm/cpu_204828.out:12). The 40-row sample of job 204723 is superseded \u2014 job 204828, best",
+   "jobs": [
+    "204828"
+   ]
+  },
+  {
+   "jobid": "204826",
+   "verdict": "best",
+   "arm": "kind=relabel what=firstshot_text src=textarm_text_ft_12k",
+   "note": "arm W teacher labels DONE and healthy: COMPLETED 0:0 in 1:31:35 on homer-007 = 1.53 GPU-h, 12,000/12,000 rows relabelled by the uncompressed decoder from the raw documents (scripts/firstshot/relabel_text.sbatch, frozen), merged to data/textarm_text_ft_12k_teacher, exit 0; teacher == stored reference answer verbatim on ~872 of ~2,000 sampled rows (43.6%, wording differences expected - containment is what gate 0(d) measures)",
+   "text": "arm W teacher labels DONE and healthy: COMPLETED 0:0 in 1:31:35 on homer-007 = 1.53 GPU-h, 12,000/12,000 rows relabelled by the uncompressed decoder from the raw documents (scripts/firstshot/relabel_text.sbatch, frozen), merged to data/textarm_text_ft_12k_teacher, exit 0; teacher == stored reference answer verbatim on ~872 of ~2,000 sampled rows (43.6%, wording differences expected - containment is what gate 0(d) measures) \u2014 job 204826, best",
+   "jobs": [
+    "204826"
+   ]
+  },
+  {
+   "jobid": "204811",
+   "verdict": "best",
+   "arm": "kind=textarm_cpu script=build_text_ft.py args=--n_hotpot_2000_--scale_3_--out_data/textarm_text_ft_12k",
+   "note": "arm W's 12,000-row text set is BUILT and healthy, CPU 0 GPU-h, EXIT CODE 0 (expQ/textarm/cpu_204811.out): 12,000 rows = 6,000 HotpotQA (4,888 bridge / 1,112 comparison) + 1,200 each of SQuAD, NaturalQuestions, TriviaQA-web, SearchQA, NewsQA; 35 HotpotQA rows dropped as malformed, 172 MRQA rows over the 1,000-token cut; document tokens per row p10 157 / p50 471 / p90 884 / max 1,067. Text dedup against every eval set is inside the builder (it blocks the questions of text_hotpotqa_1500, text_mrqa_ood_1500, longdoc_text_1500, mm_docqa_1500_1m, mm_naturalqa_1500): 0 rows hit the block list. Teacher labels launched as 204826.",
+   "text": "arm W's 12,000-row text set is BUILT and healthy, CPU 0 GPU-h, EXIT CODE 0 (expQ/textarm/cpu_204811.out): 12,000 rows = 6,000 HotpotQA (4,888 bridge / 1,112 comparison) + 1,200 each of SQuAD, NaturalQuestions, TriviaQA-web, SearchQA, NewsQA; 35 HotpotQA rows dropped as malformed, 172 MRQA rows over the 1,000-token cut; document tokens per row p10 157 / p50 471 / p90 884 / max 1,067. Text dedup against every eval set is inside the builder (it blocks the questions of text_hotpotqa_1500, text_mrqa_ood_1500, longdoc_text_1500, mm_docqa_1500_1m, mm_naturalqa_1500): 0 rows hit the block list. Teacher labels launched as 204826. \u2014 job 204811, best",
+   "jobs": [
+    "204811"
+   ]
+  },
+  {
+   "jobid": "204647",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=heldout_charts_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "ADOPTED baseline read, T-full seed 43 on the same 4 sets, COMPLETED 0:0 1:12:26 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds'. Paired vs ft_D_s43: documents .668 vs .646 = +2.2 pt [+0.5,+3.9] p .017; photographs .678 vs .681 = -0.3 pt [-1.9,+1.2] p .735; held-out documents (n 365) .625 vs .603 = +2.2 pt [-1.4,+5.8] p .291; held-out charts (n 500) .384 vs .360 = +2.4 pt [-0.4,+5.2] p .119. Baseline of gates A/B/C.",
+   "text": "ADOPTED baseline read, T-full seed 43 on the same 4 sets, COMPLETED 0:0 1:12:26 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds'. Paired vs ft_D_s43: documents .668 vs .646 = +2.2 pt [+0.5,+3.9] p .017; photographs .678 vs .681 = -0.3 pt [-1.9,+1.2] p .735; held-out documents (n 365) .625 vs .603 = +2.2 pt [-1.4,+5.8] p .291; held-out charts (n 500) .384 vs .360 = +2.4 pt [-0.4,+5.2] p .119. Baseline of gates A/B/C. \u2014 job 204647, best",
+   "jobs": [
+    "204647"
+   ]
+  },
+  {
+   "jobid": "204646",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=heldout_charts_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "ADOPTED baseline read, T-full seed 42 on 4 sets (documents, photographs, held-out documents, held-out charts), COMPLETED 0:0 1:11:51 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds' in the log. Paired vs the default finetune ft_D_s42 (n as shown, judge, cap 512): documents .658 vs .641 = +1.7 pt [-0.1,+3.7] p .080; photographs .681 vs .691 = -1.1 pt [-2.7,+0.6] p .233; held-out documents (n 365) .644 vs .600 = +4.4 pt [+0.3,+8.2] p .040; held-out charts (n 500) .380 vs .366 = +1.4 pt [-0.8,+3.8] p .296. This is the baseline of gates A/B/C, not a gate itself.",
+   "text": "ADOPTED baseline read, T-full seed 42 on 4 sets (documents, photographs, held-out documents, held-out charts), COMPLETED 0:0 1:11:51 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds' in the log. Paired vs the default finetune ft_D_s42 (n as shown, judge, cap 512): documents .658 vs .641 = +1.7 pt [-0.1,+3.7] p .080; photographs .681 vs .691 = -1.1 pt [-2.7,+0.6] p .233; held-out documents (n 365) .644 vs .600 = +4.4 pt [+0.3,+8.2] p .040; held-out charts (n 500) .380 vs .366 = +1.4 pt [-0.8,+3.8] p .296. This is the baseline of gates A/B/C, not a gate itself. \u2014 job 204646, best",
+   "jobs": [
+    "204646"
+   ]
+  }
+ ],
+ "open": [],
+ "void": [],
+ "findings": [
+  "adoption read cell 4 of 4: the CONTROL T-full seed 43 (expQ/firstshot/ft_Tfull_s43/model, 32,000 rows incl. 4,000 text) on the 5,000-question balanced document test. COMPLETED 0:0 in 01:26:18 on homer-012, 1.44 GPU-h. judge 0.6736 (infovqa .5057 / mpdocvqa .7485 / slidevqa .7666), 5000/5000 rows judged, unparseable 0, 0 empty answers, mean answer 17.6 chars, 1 of 5000 over 1200 chars, 0 matches for exceeds|Traceback|OOM in the log. Six eval-code md5s equal 207814/207815/207817 and the frozen reference set, so the four files pair. (job 207861, best)",
+  "ADOPTION READ, CONTROL T-FULL SEED 42 \u2014 COMPLETED 0:0 01:26:57 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 empty answers, mean answer length 17.2 characters, 0 over 1,200. RESULT: judge .6740 (infovqa .5135, mpdocvqa .7443, slidevqa .7642). PAIRED against 207814: arm W minus T-full at seed 42 on the 5,000 balanced document questions = -0.9 pt [-2.0, +0.0] McNemar p .070 (300 won / 347 lost); infographics -1.0 pt [-2.9, +1.0], MP-DocVQA -0.7 [-2.4, +1.1], slides -1.1 [-2.5, +0.2]. File expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt. (job 207817, best)",
+  "ADOPTION READ, ARM W SEED 43 \u2014 COMPLETED 0:0 01:27:01 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.8 characters, 1 answer of 5,000 over 1,200 characters (0.02%, bar 5%). RESULT: judge .6740 (infovqa .5117, mpdocvqa .7467, slidevqa .7636), ANLS .6612, EM .5578. Pairs with 207861 (the seed-43 control), launched this wake. (job 207815, best)",
+  "ADOPTION READ, ARM W SEED 42 \u2014 COMPLETED 0:0 01:27:17 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 rows judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.9 characters, longest 675, 0 answers over 1,200 characters (bar 5%). Six eval-code md5s equal the frozen reference set. RESULT on eval_data/mm_docqa_5000_bal_1m: judge .6646 (infovqa .5033, mpdocvqa .7377, slidevqa .7528), ANLS .6479, EM .5490. (job 207814, best)",
+  "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B \u2014 COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. All six 'eval_seq set N rc=0' (expQ/longdoc/eval_seq_206916.out:743,1313,3035,4757,6495,8213), 'unparseable: 0' six times (:741,1311,3033,4755,6493,8211), 0 matches for 'exceeds' in the LOG, 0 OOM / traceback, every row judged (600 / 450 / 1,500 x4 = 7,050 answers), 0 empty answers, 1 of 7,050 over 1,200 characters (0.01%, bar 5%). Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). RESULT: on the 600-question deciding set .703 vs T-full s43's .662 = +4.2 pt [+1.5,+7.0] McNemar p .006 (51 won / 26 lost); on the 450-question annotation twin of the same pages .633 vs .638 = -0.4 pt [-4.2,+3.3] p .901. The two versions DO NOT agree in sign at this seed, which CAMPAIGN.md:51 makes decisive. (job 206916, best)"
+ ],
+ "wrong": [
+  "Alert raised: crontab has no 'campaign tick' line \u2014 the loop is not armed |2026-12-24.",
+  "Alert raised: crontab has no 'campaign tick' line \u2014 the loop is not armed |2026-12-25.",
+  "Alert raised: crontab has no 'campaign tick' line \u2014 the loop is not armed |2026-12-26.",
+  "Alert raised: crontab has no 'campaign tick' line \u2014 the loop is not arme|2026-12-26.",
+  "1 tick(s) could not push the campaign state.",
+  "3 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 204810 204827 204972.",
+  "BLOCKED.md is standing: BLOCKED."
+ ],
+ "arms": [
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=heldout_charts_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "204646",
+   "state": "COMPLETED",
+   "gpu_h": 1.2,
+   "verdict": "best",
+   "headline": "ADOPTED baseline read, T-full seed 42 on 4 sets (documents, photographs, held-out documents, held-out charts), COMPLETED 0:0 1:11:51 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds' in the log. Paired vs the default finetune ft_D_s42 (n as shown, judge, cap 512): documents .658 vs .641 = +1.7 pt [-0.1,+3.7] p .080; photographs .681 vs .691 = -1.1 pt [-2.7,+0.6] p .233; held-out documents (n 365) .644 vs .600 = +4.4 pt [+0.3,+8.2] p .040; held-out charts (n 500) .380 vs .366 = +1.4 pt [-0.8,+3.8] p .296. This is the baseline of gates A/B/C, not a gate itself."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=heldout_charts_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "204647",
+   "state": "COMPLETED",
+   "gpu_h": 1.2,
+   "verdict": "best",
+   "headline": "ADOPTED baseline read, T-full seed 43 on the same 4 sets, COMPLETED 0:0 1:12:26 homer-006 = 1.2 GPU-h; health: every row judged, judge_unparseable 0, 0 'exceeds'. Paired vs ft_D_s43: documents .668 vs .646 = +2.2 pt [+0.5,+3.9] p .017; photographs .678 vs .681 = -0.3 pt [-1.9,+1.2] p .735; held-out documents (n 365) .625 vs .603 = +2.2 pt [-1.4,+5.8] p .291; held-out charts (n 500) .384 vs .360 = +2.4 pt [-0.4,+5.2] p .119. Baseline of gates A/B/C."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "204809",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "best",
+   "headline": "arm R seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 33:54 on homer-012 = 0.57 GPU-h: config check 6 difference(s) / 0 unexpected (the 6th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5431 -> .5581 over the two logged points, grad norm .16-.20, 0 NaN, 0 OOM, 0 traceback, 84.3 s/step"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "204810",
+   "state": "TIMEOUT",
+   "gpu_h": 15.0,
+   "verdict": "closed",
+   "headline": "TIMEOUT from a wall-time misestimate, superseded by the resume 205796 (relaunch 1 of 2, pre-authorised). Not a failure of the science: it reached step 439 of 499 = 28,096 of 31,936 rows (88% of its one epoch) in 15:00:24 on homer-008 = 15.0 GPU-h, healthy to the last step (0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected, loss .5858 -> .3706/.3916/.4023, held-out eval at step 400 loss .5283 Rouge-L .7705). Its checkpoint-400 is on disk and 205796 resumed from it ('Resuming from .../checkpoint-400'), so the arm owes 99 steps, not 499. It also settles the law's open question about the step rate: this ONE cell ran 120-148 s/step over steps 21-320 and 86-94 over steps 321-439 - one node, one recipe, one data stream, restart 0 - ending at T-full's own 86 s/step, so the rate tracks neither the machine nor the recipe (CAMPAIGN.md 'Budget and caps' and known_issues row 105 corrected, both earlier versions kept and marked)."
+  },
+  {
+   "arm": "kind=textarm_cpu script=build_text_ft.py args=--n_hotpot_2000_--scale_3_--out_data/textarm_text_ft_12k",
+   "jobid": "204811",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "arm W's 12,000-row text set is BUILT and healthy, CPU 0 GPU-h, EXIT CODE 0 (expQ/textarm/cpu_204811.out): 12,000 rows = 6,000 HotpotQA (4,888 bridge / 1,112 comparison) + 1,200 each of SQuAD, NaturalQuestions, TriviaQA-web, SearchQA, NewsQA; 35 HotpotQA rows dropped as malformed, 172 MRQA rows over the 1,000-token cut; document tokens per row p10 157 / p50 471 / p90 884 / max 1,067. Text dedup against every eval set is inside the builder (it blocks the questions of text_hotpotqa_1500, text_mrqa_ood_1500, longdoc_text_1500, mm_docqa_1500_1m, mm_naturalqa_1500): 0 rows hit the block list. Teacher labels launched as 204826."
+  },
+  {
+   "arm": "kind=relabel what=firstshot_text src=textarm_text_ft_12k",
+   "jobid": "204826",
+   "state": "COMPLETED",
+   "gpu_h": 1.5,
+   "verdict": "best",
+   "headline": "arm W teacher labels DONE and healthy: COMPLETED 0:0 in 1:31:35 on homer-007 = 1.53 GPU-h, 12,000/12,000 rows relabelled by the uncompressed decoder from the raw documents (scripts/firstshot/relabel_text.sbatch, frozen), merged to data/textarm_text_ft_12k_teacher, exit 0; teacher == stored reference answer verbatim on ~872 of ~2,000 sampled rows (43.6%, wording differences expected - containment is what gate 0(d) measures)"
+  },
+  {
+   "arm": "kind=label_check src=textarm_text_ft_12k_teacher n=100 px=1003520 cap=48 bar=0.70",
+   "jobid": "204827",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "gate 0(d) take 1 CRASHED, no result, 0.04 GPU-h (FAILED 1:0 after 2:30 on homer-012): the 100 generations finished ('[relabel] 100/100 100s') and then scripts/relabel_mm_teacher.py:113 raised ValueError: The table can't have duplicated columns but columns ['gold_label'] are duplicated - ds.add_column('gold_label', ds['mistral_label']) on a source that ALREADY has gold_label, because the source data/textarm_text_ft_12k_teacher is itself the output of a relabel (job 204826). Not a data fault and nothing to rebuild. Re-done as 204934 without the redundant regeneration (label_agree.py read directly on the teacher set); hand-off filed for the one-line guard in the frozen script"
+  },
+  {
+   "arm": "kind=textarm_cpu script=dryrun_ft.py args=--set_text12k=data/textarm_text_ft_12k_teacher_--n_200_--cml_1024_--max_len_1024_--out_expQ/textarm/gate0/dryrun_text12k",
+   "jobid": "204828",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "gate 0(c) at the size the law asks PASSES for arm W's text rows, CPU 0 GPU-h, exit 0 in 45 s: scripts/textarm/dryrun_ft.py read 200 sampled rows of data/textarm_text_ft_12k_teacher through the real MultimodalFineTuningCollator at CML 1024 / decoder_max_length 1024 - 0 rows without a target, longest decoder prompt 311 tokens, 0 over 1,024, 0 collator errors, 71.7 <MEM>s per row (expQ/textarm/cpu_204828.out:12). The 40-row sample of job 204723 is superseded"
+  },
+  {
+   "arm": "kind=textarm_cpu script=label_agree.py args=data/textarm_text_ft_12k_teacher_--bar_0.70_--out_expQ/textarm/gate0/label_agree_text12k.json",
+   "jobid": "204934",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "GATE 0(d) PASSES for arm W's text rows at the FULL n, CPU 0 GPU-h, COMPLETED 0:0 in 10 s: on data/textarm_text_ft_12k_teacher the uncompressed decoder's answer (the stored training label, written from the raw documents by job 204826) CONTAINS the row's reference answer on 79.0% of 12,000 rows, bar >= 70%. Per source: SQuAD 89.7%, HotpotQA bridge 83.2%, comparison 77.9%, SearchQA 77.4%, TriviaQA-web 75.6%, NaturalQuestions 73.7%, NewsQA 62.6% (n 1,112-4,888 each) - inside the 51-82% band the finetune's own labels show in expQ/evalcheck/stage_data.json. Strict containment, so this is a floor: of the 12 printed misses, 'six' vs '6' and 'Dangerous album' vs 'Dangerous' are normalisation, not wrong labels. expQ/textarm/gate0/label_agree_text12k.json"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "jobid": "204935",
+   "state": "COMPLETED",
+   "gpu_h": 0.5,
+   "verdict": "best",
+   "headline": "arm W seed 42, 20-step smoke PASSES, COMPLETED 0:0 in 29:27 on homer-008 = 0.49 GPU-h: config check 7 difference(s) / 0 unexpected (the 7th is the smoke's own max_steps), 20/20 steps = 1,280 rows, loss .5202 -> .4338 over the two logged points, grad norm .16-.86, 0 NaN, 0 OOM, 0 traceback, held-out eval loss .6503 Rouge-L .6811. Step rate 76-88 s/step (train_runtime 1768 s / 20 steps = 88.4 incl. one mid-run eval), NOT the 137 s/step the last wake read off the tqdm bar at step 2 - that was a cumulative average inflated by a 220 s first step (expQ/textarm/ft_ta_204935.out:4420)"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "jobid": "204936",
+   "state": "COMPLETED",
+   "gpu_h": 13.8,
+   "verdict": "best",
+   "headline": "arm W seed 42 COMPLETE and HEALTHY: COMPLETED 0:0 13:50:11 homer-008 = 13.8 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch, 0 NaN, 0 OOM, 0 traceback, config check 6 difference(s) / 0 unexpected -> OK, last-10 training loss mean .354 beside T-full s42's .3673 (health only), final held-out eval loss .5199 Rouge-L .7417. Step rate 76.9-82.6 s/step over 29 twenty-step blocks (one node, one recipe) - a 1.07x spread, against arm R's 1.72x on the same machine. Model saved at expQ/textarm/ft_W_s42/model."
+  },
+  {
+   "arm": "kind=textarm_cpu script=label_agree.py args=data/firstshot_text_ft_4k_teacher_--bar_0.70_--out_expQ/textarm/gate0/label_agree_text4k.json",
+   "jobid": "204960",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "gate 0(d) LIKE-FOR-LIKE CONTROL done, CPU 0 GPU-h, COMPLETED 0:0 in seconds: the SAME check on data/firstshot_text_ft_4k_teacher - the exact 4,000 text rows T-full already trains on - gives 79.6% (n 4,000) against arm W's 79.0% (n 12,000, job 204934). Difference -0.6 pt, so the 8,000 NEW rows are labelled as well as the rows in use (implied new-row rate about 78.7% by arithmetic on the two overalls, approximate because the shared 4,000 were re-labelled in arm W's run). Per source the two sets agree within 3 pt everywhere: SQuAD 89.2 vs 89.7, HotpotQA bridge 83.8 vs 83.2, comparison 74.9 vs 77.9, SearchQA 79.2 vs 77.4, TriviaQA-web 77.2 vs 75.6, NaturalQuestions 75.0 vs 73.7, NewsQA 64.0 vs 62.6. 'More text rows do not help' can no longer be read as 'the new labels are worse'. expQ/textarm/gate0/label_agree_text4k.json"
+  },
+  {
+   "arm": "kind=textarm_cpu script=build_pagetype_ft.py args=--out_data/textarm_pagetype_ft_4k_--n_4000_--holdout_150_--holdout_sets_2",
+   "jobid": "204962",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "arm B's REAL sets are built, CPU 0 GPU-h, COMPLETED 0:0 in 50 s: data/textarm_pagetype_ft_4k = 4,000 training rows, exactly 1,000 per page type (tables, web pages, app screens, diagrams), 1.20 GiB; data/textarm_pagetype_ft_4k_holdout = gate B's deciding set, 600 questions, 150 pages per type, 0.18 GiB; data/textarm_pagetype_ft_4k_holdout2 = the repeat set, 600 questions on pages disjoint from both, 0.17 GiB. gold_pages_shared=0 - no page of either held-out block appears in a training row, gold or distractor. Pages available per type before the draw: table 2,280 / web 2,954 / screen 3,889 / diagram 2,197 with a usable question, so every type had room for 1,000 + 300. The 200-row trial build (job 204733) is superseded. Still owed before arm B could train, all next wake: scripts/dedup/page_hash.py against every eval set, dryrun_ft.py through the real collator, and the n-100 label check on THIS draw (the trial gave 91.0%)"
+  },
+  {
+   "arm": "kind=textarm_cpu script=build_pagetype_annot.py args=--holdout_data/textarm_pagetype_ft_4k_holdout_--out_data/textarm_pagetype_ft_4k_holdout_annot HF_HUB_OFFLINE=0",
+   "jobid": "204963",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "arm B's style-check twin of the held-out set is BUILT, CPU 0 GPU-h, COMPLETED 0:0: data/textarm_pagetype_ft_4k_holdout_annot = 450 of the 600 held-out pages carrying the page collections' OWN question and answer - diagrams (ai2d) 150/150, web pages (visualmrc) 150/150, tables 150/150 (hitab 86 + finqa 33 + tat_qa 31), app screens (screen2words) 0 of 150, no_annotation=150: screen2words stores captions, not questions, exactly as the 80-page smoke (job 204823) predicted. So the law's style check (gate B passes only if the generated-question version and the annotation version agree in sign at both seeds) will rest on 450 questions over 3 of the 4 page types, and app screens will be judged on the generated questions alone. 0.13 GiB, expQ/textarm/cpu_204963.out"
+  },
+  {
+   "arm": "kind=textarm_cpu script=page_hash.py args=--out_dedup_pagetype_--num_proc_4_--extra_pagetype=data/textarm_pagetype_ft_4k_pagetype_holdout=data/textarm_pagetype_ft",
+   "jobid": "204972",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "GATE 0(c) PAGE-OVERLAP CHECK PASSES for arm B's four new sets - 0 confirmed page matches anywhere. CPU, 0 GPU-h, scripts/dedup/page_hash.py (frozen tool, RUN never edited), exit 3 = the tool's accepted HEALTH FAIL line (known_issues row 24, owner 2026-12-11), launched --ok-exit 3. Each new set against all 8 evaluation sets (docs_1500 1500 rows, docs_longdoc 500, docs_retr10 1500, photos_1500 1500, longdoc_pages_p40 1407, heldout_docs 365, heldout_charts 500, recall_pages 267): training rows data/textarm_pagetype_ft_4k (4,000 rows / 16,000 images), the deciding held-out set (600 / 2,400), the repeat set holdout2 (600 / 2,400) and the annotation twin (450 / 1,800) all give 0 images confirmed by pixels, 0 exact hashes, 0 training rows and 0 eval rows touched. The hash-only hits (pagetype 399, holdout 31, holdout2 73, annot 24, all against recall_pages) are rejected at the pixel stage - same template, not the same page. The tool's own control on this run recovers 295 of 300 planted copies (correlation p50 .9998) and passes 8 of 300 near-identical different pages, the accepted false-positive rate. Question TEXT, reported beside and deciding nothing: the 4,000 training rows share 10 question strings with the photographs eval set and the repeat set shares 4 - generic questions on disjoint pages, no answer leak. expQ/textarm/gate0/dedup_pagetype/dedup.json"
+  },
+  {
+   "arm": "kind=textarm_cpu script=dryrun_ft.py args=--out_dryrun_pagetype.json_--n_200_--cml_1024_--max_len_1024_--set_pagetype=data/textarm_pagetype_ft_4k_holdout=data/tex",
+   "jobid": "204973",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "gate 0(c) PASSES on arm B's REAL sets, CPU 0 GPU-h, COMPLETED 0:0 in 4 min: all four sets read through the real MultimodalFineTuningCollator at the finetune's own settings (text chunk limit 1,024, decoder prompt budget 1,024), n=200 sampled rows each = 800 rows. Training rows (4,000): 0 without a target, longest prompt 567 tokens, 0 over the budget, 0 collator errors, 335.8 compressed slots per row. Deciding held-out set (600): 0 / 567 / 0 / 0, 323.2 slots. Repeat set (600): 0 / 578 / 0 / 0, 319.5 slots. Annotation style-check set (450): 0 / 585 / 0 / 0, 327.0 slots. RESULT sets=4 failing_rows=0. expQ/textarm/gate0/dryrun_pagetype.json"
+  },
+  {
+   "arm": "kind=label_check src=textarm_pagetype_ft_4k n=100 px=1003520 cap=48 bar=0.70",
+   "jobid": "204974",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "gate 0(d) PASSES on arm B's REAL draw: the uncompressed decoder, answering 100 sampled rows of data/textarm_pagetype_ft_4k from the RAW pages (1,003,520 px, 48-token cap, same script as the teacher labels), reproduces the stored answer on 86.0% of them against a bar of 70% (the 200-row trial draw gave 91.0%, job 204734). COMPLETED 0:0 in about 4 min on homer-019 = 0.07 GPU-h. Several of the 14 misses are wording, not content ('0' for '0 Followers', 'Sunlight' for 'Energy from Sunlight', '12' for '12 soldiers'), so 86% is a floor. expQ/textarm/gate0/label_check_pagetype/label_agree.json"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "205796",
+   "state": "COMPLETED",
+   "gpu_h": 3.3,
+   "verdict": "best",
+   "headline": "arm R seed 42 COMPLETE after the resume: COMPLETED 0:0 03:20:35 homer-008 = 3.3 GPU-h for the 99 steps it owed, so the whole cell = 499/499 steps = 31,936 rows = 1 epoch at 18.3 GPU-h (15.0 in take 1 + 3.3 here). Resumed from checkpoint-400 with all connector keys matched; 0 NaN, 0 OOM, 0 traceback, config check 5 difference(s) / 0 unexpected -> OK, last-10 training loss mean .380 beside T-full s42's .3673 (health only), final held-out eval loss .5281 Rouge-L .7830. Model saved at expQ/textarm/ft_R_s42/model."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205797",
+   "state": "COMPLETED",
+   "gpu_h": 2.0,
+   "verdict": "best",
+   "headline": "arm W seed 42 gate-A read, all six sets: COMPLETED 0:0 02:00:19 homer-019 = 2.0 GPU-h. Healthy: every row judged (1500/1500 documents, photographs, MRQA, HotpotQA; 365 held-out documents; 500 held-out charts), judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters of 6,865. Judge accuracy: HotpotQA .7073, MRQA .7460, documents .6440, photographs .6833, held-out documents .6055, held-out charts .3660."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_R_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205804",
+   "state": "COMPLETED",
+   "gpu_h": 1.0,
+   "verdict": "best",
+   "headline": "arm R seed 42 gate-C read, both text sets: COMPLETED 0:0 00:58:10 homer-012 = 1.0 GPU-h. Healthy: 1500/1500 rows judged on each set, judge_unparseable 0, 0 'exceeds' in the log, 1 answer of 3,000 over 1,200 characters. Judge accuracy: MRQA .7260, HotpotQA .6633. GATE C AT SEED 42, on HotpotQA at 10 paragraphs, paired n 1,500: the 4,000 text rows alone (arm R minus the default finetune, both at the 256-token cut) = +8.5 pt [+6.5,+10.6] McNemar p .000, 187 won / 59 lost; raising the text cut 256 -> 1024 alone (T-full minus arm R) = +1.1 pt [-0.3,+2.6] p .168. They sum to the known T-full minus default +9.7 pt. The law's bar for 'the rows carry it' (rows >= +6 pt CI above 0 AND limit inside +/-2 pt) is met at this seed; seed 43 (job 205959) replicates it."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=40000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_text_ft_12k_teacher:12000",
+   "jobid": "205957",
+   "state": "COMPLETED",
+   "gpu_h": 13.4,
+   "verdict": "best",
+   "headline": "ARM W SEED 43 TRAINED AND HEALTHY, THE CAMPAIGN'S SECOND 12,000-TEXT-ROW FINETUNE. COMPLETED 0:0 13:25:20 homer-006 = 13.4 GPU-h, 624/624 steps = 39,936 of 40,000 rows = 1 epoch (the last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, CML 1024, 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54 met: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '6 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184780/training_config.yaml (ft_ta_205957.out:98), last-10 training loss mean .3498 beside T-full s43's .3676 (health only), final eval_loss .5053 Rouge-L .7255, step rate 76-78 s/step throughout. Model written to expQ/textarm/ft_W_s43/model. The two seeds train to the same place (.354 / .3498)."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205958",
+   "state": "COMPLETED",
+   "gpu_h": 2.0,
+   "verdict": "best",
+   "headline": "GATE-A READ, ARM W SEED 43, SIX SETS COMPLETE AND HEALTHY. COMPLETED 0:0 01:58:05 homer-019 = 2.0 GPU-h, all six 'eval_seq set N rc=0'. Health: 6/6 result files written under expQ/textarm/ft_W_s43/eval/, every row judged (1,500 documents / 1,500 photographs / 365 held-out documents / 500 held-out charts / 1,500 MRQA / 1,500 HotpotQA at TOPK 10), judge_unparseable 0 on all six, 0 empty predictions of 6,865, 0 'exceeds' in the log, 2 of 6,865 answers over 1,200 characters (0.03%, bar 5% at the cap). Mean answer length 45.9 characters HotpotQA / 37.2 MRQA / 15.2 documents / 34.7 photographs - SHORTER than T-full s43's 49.5 / 41.2 / 16.1 / 39.3, so the judge gain is not a length artefact. The seven eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: HotpotQA .7013, MRQA .7460, documents .6520, photographs .6927, held-out documents .6384, held-out charts .3700."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=32000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=firstshot_text_ft_4k_teacher:4000",
+   "jobid": "205959",
+   "state": "COMPLETED",
+   "gpu_h": 18.1,
+   "verdict": "best",
+   "headline": "ARM R SEED 43 TRAINED AND HEALTHY \u2014 the second and last cell of part (c). COMPLETED 0:0 18:08:01 homer-008 = 18.1 GPU-h, 499/499 steps = 31,936 of 32,000 rows = 1 epoch (last partial batch dropped), bs 1 x accum 64, lr 2e-5, bf16, collator_kwargs.compressor_max_length=256 (the ONE factor), 1,003,520 px, start expQ/firstshot/D/model, hf_training.seed 43. Health, every bar of CAMPAIGN.md:54: 0 NaN, 0 OOM, 0 traceback (grep -c on its own log), config check '5 difference(s), 0 unexpected -> OK' (ft_ta_205959.out:103) against expQ/ft_mm_4b_184780/training_config.yaml, last-10 training loss mean .3764 beside T-full s43's .3676 (health only), final eval_loss .4841 Rouge-L .7327. Step rate 128-131 s/step throughout \u2014 the same off-GPU-bound regime as its seed-42 twin (known_issues row 107), not a hang; --time 26:30:00 held with 8 h to spare. Model written to expQ/textarm/ft_R_s43/model."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205960",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "best",
+   "headline": "arm-B precondition read, T-full seed 42, both versions of the held-out page-type set: COMPLETED 0:0 00:23:45 homer-010 = 0.40 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 144 / 683, mean 12 / 30). Judge accuracy: generated-question version .6917, annotation version .6356. Per page type on the generated version: screens .940, diagrams .713, web pages .653, tables .45-.48"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205961",
+   "state": "COMPLETED",
+   "gpu_h": 0.4,
+   "verdict": "best",
+   "headline": "arm-B precondition read, T-full seed 43, both versions: COMPLETED 0:0 00:23:30 homer-010 = 0.39 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds' in the log, 0 answers over 1,200 characters (max 152 / 723). Judge accuracy: generated-question version .6617, annotation version .6378"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=base ckpt=base_qwen35_4b data=textarm_pagetype_ft_4k_holdout_annot limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205962",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "arm-B precondition read, UNCOMPRESSED decoder (MODE=base, the same two sets and settings): COMPLETED 0:0 00:16:41 homer-010 = 0.28 GPU-h. Healthy: 600/600 and 450/450 rows judged, judge_unparseable 0, 0 'exceeds', 0 answers over 1,200 characters (max 174 / 987). Judge accuracy: generated-question version .9167, annotation version .7822. GATE B PRECONDITION PASSES AT BOTH SEEDS ON BOTH VERSIONS, paired per question: generated-question set (n 600) uncompressed - T-full = +22.5 pt [+18.8,+26.3] (s42) and +25.5 pt [+21.8,+29.3] (s43); annotation twin (n 450) +14.7 pt [+10.2,+18.9] (s42) and +14.4 pt [+10.2,+18.7] (s43). Law's bar >= +10 pt at both seeds: met with 4 to 15 pt of margin. The whole read cost 1.07 GPU-h of the 1.5 budgeted. Output expQ/textarm/gate_b/precondition.txt"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_R_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "205969",
+   "state": "COMPLETED",
+   "gpu_h": 0.8,
+   "verdict": "best",
+   "headline": "GATE-C READ, ARM R SEED 43, BOTH TEXT SETS COMPLETE AND HEALTHY. COMPLETED 0:0 00:48:34 homer-018 = 0.81 GPU-h, both 'eval_seq set N rc=0'. Health: 2/2 result files under expQ/textarm/ft_R_s43/eval/, every row judged (1,500 out-of-domain text MRQA at CML 4096, 1,500 multi-hop text HotpotQA at TOPK 10), judge_unparseable 0 on both, 0 empty predictions of 3,000, 0 'exceeds' in the log, 1 of 3,000 answers over 1,200 characters (0.03%, bar 5%). Mean answer length 40.4 characters multi-hop / 35.3 out-of-domain \u2014 LONGER than the default finetune ft_D s43's 24.2 / 24.2 and SHORTER than T-full s43's 49.5 / 41.2: reported as the law asks, the gain is read beside it, not corrected for it. Eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, paired_judge b1b5135d). Judge accuracy: multi-hop .6687, out-of-domain .7267."
+  },
+  {
+   "arm": "kind=label_label src=textarm_pagetype_ft_4k n=all px=1003520 cap=48 bar=0.70",
+   "jobid": "206036",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "best",
+   "headline": "arm B teacher labels written: 4,000/4,000 page-type rows relabelled by the uncompressed decoder into data/textarm_pagetype_ft_4k_teacher. COMPLETED 0:0 00:36:51 homer-010 = 0.61 GPU-h against the 2:00:00 asked (1.09 s/row measured on job 204974 overestimated: the real rate was 0.52 s/row). Healthy: [relabel] 4000/4000 2084s, 3 shards saved, merge clean, exit 0, columns docs/doc_images/query/answers/gold_positions/source/query_id/gold_label/mistral_label (one of each - the duplicated gold_label that killed arm W's first check, job 204827, is absent). Teacher answer byte-identical to the stored answer on ~1,595 of 4,000 sampled rows (39.9%); the quality bar that matters was gate 0(d)'s 86.0% contains-the-answer on 100 sampled rows (job 204974, bar 70%)"
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "jobid": "206202",
+   "state": "COMPLETED",
+   "gpu_h": 0.6,
+   "verdict": "best",
+   "headline": "ARM B'S 20-STEP START-UP TEST PASSES - PLUMBING, IT DECIDES NOTHING (CAMPAIGN.md:55). COMPLETED 0:0 00:33:28 homer-006 = 0.56 GPU-h, 20/20 steps = 1,280 rows of the 36,000-row arm-B set. Every pass condition fixed at wake 11 is met: config check '7 difference(s), 0 unexpected -> OK' against expQ/ft_mm_4b_184778/training_config.yaml, the 7th being the smoke's own hf_training.max_steps (known_issues row 96, the allow-list not the count); loss finite and falling .5181 -> .4804, grad_norm .21-.29, 0 NaN, 0 OOM, 0 traceback. Per-step rate read from the bar's own deltas, never the first-ten average (known_issues row 106): 83.6 s/step at step 20. That rate is why the full cell 206259 asked 29:00:00, and the full cell is now running at 85-88 s/step, i.e. the smoke did not understate it."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "jobid": "206259",
+   "state": "COMPLETED",
+   "gpu_h": 13.4,
+   "verdict": "best",
+   "headline": "ARM B SEED 42 (+4,000 page-type question rows) COMPLETE AND HEALTHY. COMPLETED 0:0 13:22:21 homer-006 = 13.37 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch, 85.44 s/it average, slowest 40-step block 86.7 s/step, max single-step delta 141 s at the step-100 checkpoint write. Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206259.out:102). 0 NaN / 0 OOM / 0 traceback. Last-10 training loss mean .3602 beside T-full s42's .3673 (health only). Final eval_loss .3773 Rouge-L .8138. Model expQ/textarm/ft_B_s42/model."
+  },
+  {
+   "arm": "kind=textarm_cpu script=paired_judge.py args=expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json_expQ/firstshot/ft_T",
+   "jobid": "206329",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "THE FINETUNE SEED FLOOR ON GATE B'S DECIDING SET, 0 GPU-h, files already on disk (the law's deliverable table 2 requires this column and this set had none). COMPLETED 0:0, CPU, paired per question with scripts/paired_judge.py b1b5135d, 10,000 bootstrap: T-full s42 minus T-full s43 on data/textarm_pagetype_ft_4k_holdout = .692 vs .662 = +3.0 pt [+0.2, +5.8] SE 1.5, 49 won / 31 lost, McNemar p .057, n 600 paired. THE SAME RECIPE AT TWO SEEDS REPRODUCES GATE B'S WHOLE PASS MARK (+3 pt with the interval above 0) at one seed. Per page type: app screens +4.0 [+0.7,+8.0], hierarchical tables +10.5 [+0.0,+20.9], diagrams +1.3, web pages +2.0, financial tables -3.0, TAT-QA tables -3.2 - so the floor is not one page type. Model-vs-model half-width on this set = 2.8 pt (80 discordant pairs of 600 = 13.3%, beside gate A's 15.1% at n 1,500); pooled over two seeds 1.2 pt. Feeds the owner question on gate B's bar (BLOCKED.md 1, owner REQUEST 2026-12-26 03:09). Log expQ/textarm/cpu_206329.out"
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "206772",
+   "state": "COMPLETED",
+   "gpu_h": 2.1,
+   "verdict": "best",
+   "headline": "GATE B READ AT SEED 42 \u2014 HEALTHY, SIX SETS IN ONE JOB. COMPLETED 0:0 02:04:36 homer-012 = 2.08 GPU-h. All six 'eval_seq set N rc=0', judge_unparseable 0 six times, 0 matches for 'exceeds' in the LOG, every row judged (600 / 450 / 1500 / 1500 / 1500 / 1500), 0 empty predictions of 7,050, 5 of 7,050 answers over 1,200 characters (0.07%, bar 5%). Mean answer length: page-type 600 12.8 chars, annotation 450 25.9, documents 15.3, photographs 40.4, MRQA 37.4, HotpotQA 47.5. Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007)."
+  },
+  {
+   "arm": "kind=ft_mm init=D samples=36000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=textarm_pagetype_ft_4k_teacher:4000",
+   "jobid": "206915",
+   "state": "COMPLETED",
+   "gpu_h": 13.4,
+   "verdict": "best",
+   "headline": "ARM B SEED 43 TRAINED AND HEALTHY \u2014 COMPLETED 0:0 13:26:55 homer-006 = 13.45 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch at 85.88 s/it average. 0 NaN / 0 OOM / 0 traceback (grep -c -iE over its own log ft_ta_206915.out = 0). Config check '6 difference(s), 0 unexpected -> OK' (ft_ta_206915.out:104). Last-10 training loss mean .3695 beside T-full s43's .3676 (health only, different row stream), first logged loss .5904, train_loss .3911, final held-out eval_loss .3831. Model expQ/textarm/ft_B_s43/model. Step rate steady, no slow regime, like its seed-42 twin."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "206916",
+   "state": "COMPLETED",
+   "gpu_h": 2.1,
+   "verdict": "best",
+   "headline": "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B \u2014 COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. All six 'eval_seq set N rc=0' (expQ/longdoc/eval_seq_206916.out:743,1313,3035,4757,6495,8213), 'unparseable: 0' six times (:741,1311,3033,4755,6493,8211), 0 matches for 'exceeds' in the LOG, 0 OOM / traceback, every row judged (600 / 450 / 1,500 x4 = 7,050 answers), 0 empty answers, 1 of 7,050 over 1,200 characters (0.01%, bar 5%). Six eval-code md5s equal the frozen reference set (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). RESULT: on the 600-question deciding set .703 vs T-full s43's .662 = +4.2 pt [+1.5,+7.0] McNemar p .006 (51 won / 26 lost); on the 450-question annotation twin of the same pages .633 vs .638 = -0.4 pt [-4.2,+3.3] p .901. The two versions DO NOT agree in sign at this seed, which CAMPAIGN.md:51 makes decisive."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s42 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "jobid": "207814",
+   "state": "COMPLETED",
+   "gpu_h": 1.5,
+   "verdict": "best",
+   "headline": "ADOPTION READ, ARM W SEED 42 \u2014 COMPLETED 0:0 01:27:17 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 rows judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.9 characters, longest 675, 0 answers over 1,200 characters (bar 5%). Six eval-code md5s equal the frozen reference set. RESULT on eval_data/mm_docqa_5000_bal_1m: judge .6646 (infovqa .5033, mpdocvqa .7377, slidevqa .7528), ANLS .6479, EM .5490."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_W_s43 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "jobid": "207815",
+   "state": "COMPLETED",
+   "gpu_h": 1.5,
+   "verdict": "best",
+   "headline": "ADOPTION READ, ARM W SEED 43 \u2014 COMPLETED 0:0 01:27:01 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.8 characters, 1 answer of 5,000 over 1,200 characters (0.02%, bar 5%). RESULT: judge .6740 (infovqa .5117, mpdocvqa .7467, slidevqa .7636), ANLS .6612, EM .5578. Pairs with 207861 (the seed-43 control), launched this wake."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s42 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "jobid": "207817",
+   "state": "COMPLETED",
+   "gpu_h": 1.4,
+   "verdict": "best",
+   "headline": "ADOPTION READ, CONTROL T-FULL SEED 42 \u2014 COMPLETED 0:0 01:26:57 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 empty answers, mean answer length 17.2 characters, 0 over 1,200. RESULT: judge .6740 (infovqa .5135, mpdocvqa .7443, slidevqa .7642). PAIRED against 207814: arm W minus T-full at seed 42 on the 5,000 balanced document questions = -0.9 pt [-2.0, +0.0] McNemar p .070 (300 won / 347 lost); infographics -1.0 pt [-2.9, +1.0], MP-DocVQA -0.7 [-2.4, +1.1], slides -1.1 [-2.5, +0.2]. File expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Tfull_s43 data=mm_docqa_5000_bal_1m limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512",
+   "jobid": "207861",
+   "state": "COMPLETED",
+   "gpu_h": 1.4,
+   "verdict": "best",
+   "headline": "adoption read cell 4 of 4: the CONTROL T-full seed 43 (expQ/firstshot/ft_Tfull_s43/model, 32,000 rows incl. 4,000 text) on the 5,000-question balanced document test. COMPLETED 0:0 in 01:26:18 on homer-012, 1.44 GPU-h. judge 0.6736 (infovqa .5057 / mpdocvqa .7485 / slidevqa .7666), 5000/5000 rows judged, unparseable 0, 0 empty answers, mean answer 17.6 chars, 1 of 5000 over 1200 chars, 0 matches for exceeds|Traceback|OOM in the log. Six eval-code md5s equal 207814/207815/207817 and the frozen reference set, so the four files pair."
+  }
+ ],
+ "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/207861",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/207817",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/207815",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/207814",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206916",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206915",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206772",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206259",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205969",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205959",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206202",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205958",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205957",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206329",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/206036",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205962",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205961",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205960",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205804",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205797",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/205796",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204936",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204972",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204974",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204973",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204963",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204962",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204960",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204935",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204934",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204809",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204828",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204826",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204811",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204647",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/204646"
+ ],
+ "ledger_entries": 81
+}

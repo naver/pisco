@@ -1,16 +1,17 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-28 01:20 (wake 19). THREE OF THE FOUR ADOPTION READS ARE IN — table 4 carries the seed-42
-number: on the 5,000-question document test, tripling the text rows costs −0.9 points of judge accuracy, spread
-evenly over the three page types, every interval covering 0. The fourth read (the seed-43 control, job 207861) is
-running; the pooled answer follows next wake. Nothing is waiting for the owner.** The two questions he answered on
-2026-12-27 23:09 ("do as recommended") stay recorded below: (1) **Gate B's pass mark** is now the one
-he adopted on 2026-12-24 for documents: the two seeds **pooled at least +2 points, both seeds positive** (table 2e).
-Gate B's verdict is unchanged — it fails the style check, which no bar touches. (2) **Arm W's row set — 12,000 text
-rows, 40,000 in all — is ADOPTED as the default finetune set of the next training chains**, conditional on one read
-this campaign is now running: arm W at both seeds and its control at both seeds on the **5,000-question document
-test**, to state the document cost with **infographics apart** (table 4). Only the owner switches the set on; this
-campaign reports the cost and stops.
+**Last rewritten 2026-12-28 02:50 (wake 20) — THE CAMPAIGN IS FINISHED. The last read is in and table 4 carries
+the answer the owner asked for: on the 5,000 questions that decide documents in this project, tripling the question
+finetune's text rows (4,000 → 12,000; 32,000 → 40,000 rows in all) costs 0.45 points of judge accuracy pooled over
+two training seeds, interval −1.1 to +0.3 points — one seed −0.9, the other level. Infographics, the source the
+owner asked to see apart, are NOT where the cost sits: −0.21 points, the smallest of the three page types; the
+−3.0-point reading from the smaller 1,500-question set does not reproduce. Against +2.9 points pooled on multi-hop
+text, the document cost is about a sixth of the gain and does not separate from noise. Nothing is waiting for the
+owner; only he switches the set on.** The two questions he answered on 2026-12-27 23:09 ("do as recommended") stay
+recorded below: (1) **Gate B's pass mark** is now the one he adopted on 2026-12-24 for documents: the two seeds
+**pooled at least +2 points, both seeds positive** (table 2e). Gate B's verdict is unchanged — it fails the style
+check, which no bar touches. (2) **Arm W's row set — 12,000 text rows, 40,000 in all — is ADOPTED as the default
+finetune set of the next training chains**, conditional on the read that is now done (table 4).
 
 **Wake 17 (2026-12-27 16:40). GATE B IS DECIDED AT BOTH SEEDS AND IT DOES NOT PASS — table 2f:
 adding 4,000 question rows on tables, web pages, app screens and diagrams raises the held-out page-type set by
@@ -436,50 +437,78 @@ All three gates are read at both seeds, so the stop rule
 
 ---
 
-## Table 4 — the adoption read: arm W's document cost on the 5,000-question test (3 of 4 cells READ, 2026-12-28 01:20)
+## Table 4 — the adoption read: arm W's document cost on the 5,000-question test (ALL FOUR CELLS READ, DECIDED 2026-12-28)
 
 **Why.** The owner adopted arm W's row set on 2026-12-27 and asked for one check before it is switched on. Arm W's
-only cost is on documents, and that cost was read on a 1,500-question set whose pooled standard error is 0.77
+only cost is on documents, and that cost had been read on a 1,500-question set whose pooled standard error is 0.77
 points — about the size of the cost itself. The set that now decides documents in this project
 (`docs/big_document_test.md`, owner 2026-12-24) carries **5,000 questions** and a pooled standard error of **0.43
 points**, so it measures the same cost roughly **four times more precisely** (in variance). Nothing is trained.
 
 | what is read | model | questions | job | state | judge accuracy ↑ (%, whole system) | infographics ↑ (%) | scanned documents ↑ (%) | slides ↑ (%) | mean answer length (characters) |
 |---|---|---|---|---|---|---|---|---|---|
-| arm W, seed 42 | `expQ/textarm/ft_W_s42/model` | 5,000 | **207814** | read, healthy | 66.46 | 50.33 | 73.77 | 75.28 | 16.9 |
-| arm W, seed 43 | `expQ/textarm/ft_W_s43/model` | 5,000 | **207815** | read, healthy | 67.40 | 51.17 | 74.67 | 76.36 | 16.8 |
-| control (the text arm T-full), seed 42 | `expQ/firstshot/ft_Tfull_s42/model` | 5,000 | **207817** | read, healthy | 67.40 | 51.35 | 74.43 | 76.42 | 17.2 |
-| control (the text arm T-full), seed 43 | `expQ/firstshot/ft_Tfull_s43/model` | 5,000 | **207861** | running (≈ 1 h 27 min) | — | — | — | — | — |
+| arm W (12,000 text rows), seed 42 | `expQ/textarm/ft_W_s42/model` | 5,000 | **207814** | read, healthy | 66.46 | 50.33 | 73.77 | 75.28 | 16.9 |
+| arm W (12,000 text rows), seed 43 | `expQ/textarm/ft_W_s43/model` | 5,000 | **207815** | read, healthy | 67.40 | 51.17 | 74.67 | 76.36 | 16.8 |
+| control, the text arm T-full (4,000 text rows), seed 42 | `expQ/firstshot/ft_Tfull_s42/model` | 5,000 | **207817** | read, healthy | 67.40 | 51.35 | 74.43 | 76.42 | 17.2 |
+| control, the text arm T-full (4,000 text rows), seed 43 | `expQ/firstshot/ft_Tfull_s43/model` | 5,000 | **207861** | read, healthy | 67.36 | 50.57 | 74.85 | 76.66 | 17.6 |
 
-**The seed-42 difference, paired per question** (arm W minus its control, same seed, 5,000 pairs; file
-`expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt`):
+**The paired difference, arm W minus its control at the same seed** (files
+`expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt`, `armW_s43_vs_Tfull_5000.txt`, `armW_pooled_vs_Tfull_5000.txt`):
 
-| source | n pairs | arm W ↑ (%) | control T-full ↑ (%) | difference (pt) | 95% CI (pt) | McNemar p | won / lost |
-|---|---|---|---|---|---|---|---|
-| **all 5,000 questions** | 5,000 | 66.5 | 67.4 | **−0.9** | [−2.0, +0.0] | .070 | 300 / 347 |
-| infographics (InfographicVQA) | 1,667 | 50.3 | 51.3 | −1.0 | [−2.9, +1.0] | .331 | 127 / 144 |
-| scanned documents (MP-DocVQA) | 1,666 | 73.8 | 74.4 | −0.7 | [−2.4, +1.1] | .501 | 105 / 116 |
-| slides (SlideVQA) | 1,667 | 75.3 | 76.4 | −1.1 | [−2.5, +0.2] | .148 | 68 / 87 |
+| source | seed | n pairs | arm W ↑ (%) | control T-full ↑ (%) | difference (pt) | 95% CI (pt) | McNemar p | won / lost |
+|---|---|---|---|---|---|---|---|---|
+| **all 5,000 questions** | 42 | 5,000 | 66.46 | 67.40 | **−0.94** | [−2.0, +0.0] | .070 | 300 / 347 |
+| **all 5,000 questions** | 43 | 5,000 | 67.40 | 67.36 | **+0.04** | [−1.0, +1.1] | .969 | 324 / 322 |
+| **all 5,000 questions** | **both, pooled** | **10,000** | **66.93** | **67.38** | **−0.45** | **[−1.1, +0.3]** | **.221** | **624 / 669** |
+| infographics (InfographicVQA) | 42 | 1,667 | 50.33 | 51.35 | −1.02 | [−2.9, +1.0] | .331 | 127 / 144 |
+| infographics (InfographicVQA) | 43 | 1,667 | 51.17 | 50.57 | +0.60 | [−1.3, +2.6] | .591 | 145 / 135 |
+| **infographics, pooled** | **both** | **3,334** | **50.75** | **50.96** | **−0.21** | **[−1.5, +1.1]** | **.798** | **272 / 279** |
+| scanned documents (MP-DocVQA) | 42 | 1,666 | 73.77 | 74.43 | −0.66 | [−2.4, +1.1] | .501 | 105 / 116 |
+| scanned documents (MP-DocVQA) | 43 | 1,666 | 74.67 | 74.85 | −0.18 | [−1.9, +1.5] | .891 | 104 / 107 |
+| **scanned documents, pooled** | **both** | **3,332** | **74.22** | **74.64** | **−0.42** | **[−1.6, +0.7]** | **.532** | **209 / 223** |
+| slides (SlideVQA) | 42 | 1,667 | 75.28 | 76.42 | −1.14 | [−2.5, +0.2] | .148 | 68 / 87 |
+| slides (SlideVQA) | 43 | 1,667 | 76.36 | 76.66 | −0.30 | [−1.7, +1.1] | .748 | 75 / 80 |
+| **slides, pooled** | **both** | **3,334** | **75.82** | **76.54** | **−0.72** | **[−1.8, +0.3]** | **.191** | **143 / 167** |
 
-**What this already says, in plain words** (one seed of two, so it is not yet the answer): on the larger test the
-cost of tripling the text rows reads **−0.9 points of judge accuracy** at seed 42, and **the three page types lose
-the same small amount** — infographics −1.0, scanned documents −0.7, slides −1.1. That is a different picture from
-the 1,500-question read, where the loss looked concentrated in infographics (−3.0 points, interval −5.4 to −0.6).
-Every interval here covers 0. **The second seed and the pooled reading decide it** (next wake, job 207861).
+**The answer the owner asked for, in plain words.** Tripling the text rows of the question finetune (4,000 → 12,000
+text rows, 32,000 → 40,000 rows in all) costs **0.45 points of judge accuracy on documents**, pooled over the two
+training seeds on the 5,000 questions that decide documents in this project. The interval runs from −1.1 to +0.3
+points, so **a cost of more than about 1 point is ruled out and a cost of zero is not**: one seed reads −0.9 points
+and the other reads exactly level (+0.04). Against the gain the same two models buy on text — **+2.9 points pooled
+on multi-hop text questions** (table 2b) — the document cost is roughly a sixth of it and does not separate from
+noise.
+
+**Infographics are NOT where the cost sits — the earlier reading does not reproduce.** The 1,500-question read had
+infographics losing −3.0 points [−5.4, −0.6], the only source outside its own noise, which is why the owner ordered
+this larger read with that source stated apart. On 5,000 questions at two seeds infographics lose **−0.21 points**,
+the *smallest* of the three page types (scanned documents −0.42, slides −0.72), and no page type's interval
+excludes 0. The −3.0 reading was one of three per-source intervals with no multiplicity control on a set with a
+0.77-point standard error; it was chance.
+
+**What is NOT measured here.** Only documents. The text gain and the photograph / held-out guards were read on the
+1,500-question sets (tables 2b and 2c) and are unchanged. No cell trained arm W's text rows together with arm B's
+page-type rows, so a combined set remains an untested recipe.
 
 **Set:** `eval_data/mm_docqa_5000_bal_1m`, balanced 1,667 questions per source (infographics / scanned documents /
 slides), 4 pages per question. **Regime:** judge accuracy, Qwen3-8B rubric judge, answer cap 512, pixel budget
-1,003,520, `TOPK=4`, compression 8 tokens per slot and 107.7 slots per document page — **argv for argv the sibling
-campaign's reads of this same set** (jobs 206673 / 206773), and the six frozen eval-code checksums equal this
-campaign's reference set, so the files pair. **Cost:** 1.45 GPU-hours a read measured (01:27:17 / 01:27:01 /
-01:26:57), ≈ 5.8 for the four — the campaign ends at ≈ 112.8 of its 120 GPU-hours.
+1,003,520, `TOPK=4`; **compression 8 tokens per slot and 107.10 slots per page** (2,141,991 slots over 20,000 pages,
+measured on this exact set by the sibling campaign `passes`, `expQ/passes/armC_slots_per_page.txt`) — argv for argv
+that campaign's reads of the same set (jobs 206673 / 206773), and the six frozen eval-code checksums
+(`eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007`,
+`mm_collator 5a8bb256`, `eval_rate.sbatch 45f94e82`) are equal in all four logs, so the files pair.
+**Gap to the uncompressed decoder on this set:** the uncompressed decoder reads **81.7%** here
+(`docs/big_document_test.md`), so arm W sits **14.8 points** under it and its control 14.3 — both far outside the
+owner's 2-point "good enough" bar, as every compressed model on this set is today.
 
-**Health of the three finished reads:** 5,000 of 5,000 rows judged in each, `unparseable: 0` in each, 0 `exceeds` in
-each log, 0 OOM / traceback, 0 empty answers, 1 answer of 15,000 above 1,200 characters (0.007%, bar 5%).
+**Health, all four reads:** 5,000 of 5,000 rows judged in each, `unparseable: 0` in each, `rc=0` in each,
+0 matches for `exceeds` / `Traceback` / `OOM` in any log, 0 empty answers, 2 answers of 20,000 above 1,200
+characters (0.01%, bar 5%), mean answer 16.8 to 17.6 characters. Each cell COMPLETED 0:0 in 01:26 to 01:27 on
+homer-012 = 1.44 GPU-hours; **5.8 GPU-hours for the four**, and the campaign ends at **112.8 of its 120**.
 
-**What is still to be reported** (next wake, when the fourth file exists): the seed-43 difference and the two seeds
-pooled over 10,000 question-seed pairs, infographics apart. **The decision stays the owner's** — this campaign
-states the cost and switches nothing on.
+**The decision stays the owner's.** This campaign states the cost and switches nothing on: arm W's 40,000-row set
+is adopted on his word of 2026-12-27, and the condition he attached to it — read the document cost on the
+5,000-question test, infographics apart — is now met and reported.
+
 ---
 
 ## Operational note worth keeping
