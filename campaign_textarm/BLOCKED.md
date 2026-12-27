@@ -88,3 +88,49 @@ Two things to know before you answer:
 
 **Your decision:** (i), (ii), (iii) or (iv) for gate B — I recommend (ii). Nothing is waiting on you: arms R and W
 keep training and their seed-43 reads will decide gates C and A under bars this audit found sound.
+
+---
+
+## 2. One passing finetune set is ready to adopt or decline — arm W (text rows 4,000 → 12,000)
+
+**In plain words:** the campaign finished. One of its three changes earned a place in the next training runs and
+needs your yes or no: giving the last training stage **three times as many plain-text question rows** (4,000 →
+12,000, total 40,000 rows) makes the compressed model answer **multi-hop text questions +3.3 and +2.5 points
+better** at two training seeds, and **out-of-domain text +1.1 and +2.1** — but it makes **documents about 1.5
+points worse** when the two seeds are pooled — the only page source whose loss is bigger than its own noise is
+infographics (−3.0 points); the other two are also slightly negative but inside their noise. If you say yes, the next
+chains train from this row set instead of today's; if you say no, nothing changes. **It costs 0 GPU-hours either
+way** — both models are already trained and read (`expQ/textarm/ft_W_s4{2,3}/model`), and the campaign is not
+asking to run anything.
+
+### The numbers, paired per question, Qwen3-8B rubric judge, n 1,500 per set per seed
+
+| set | arm W vs today's text arm, seed 42 | seed 43 | pooled, n 3,000 | arm W vs the CURRENT default finetune |
+|---|---|---|---|---|
+| multi-hop text (HotpotQA, 10 paragraphs) | **+3.3 pt** [+1.3, +5.2] | **+2.5 pt** [+0.9, +4.3] | **+2.9 pt** [+1.6, +4.2] | **+12.9 / +11.7 pt** |
+| out-of-domain text (MRQA, 6 sources) | +1.1 pt [−0.7, +2.9] | **+2.1 pt** [+0.6, +3.6] | **+1.6 pt** [+0.5, +2.8] | +3.4 / +3.1 pt |
+| documents | −1.4 pt [−3.3, +0.3] | −1.6 pt [−3.5, +0.4] | **−1.5 pt** [−2.8, −0.2] | +0.3 / +0.6 pt (flat) |
+| photographs | +0.3 pt [−1.3, +1.8] | +1.5 pt [+0.0, +3.0] | +0.9 pt [−0.2, +1.9] | −0.8 / +1.1 pt |
+
+Gate A's bar (≥ +2 pt with the interval above 0 at both seeds, on either text set) is **met**. The four-set cost
+guard is met as worded (each ≥ −2 pt, no interval wholly below 0) — but pooling the two seeds puts documents at
+−1.5 pt with the interval below zero, and the campaign reports that rather than hiding it.
+
+### What you are choosing between
+
+| option | what happens | cost |
+|---|---|---|
+| **(i) adopt arm W's row set as the default** | the next chains train on 40,000 rows (20,000 document pages + 8,000 photographs + 12,000 text) at the 1,024-token text chunk limit | 0 GPU-h now |
+| (ii) decline | today's set stays; the text gain is on record and unused | 0 |
+| (iii) adopt but ask for the infographic cost to be checked first on the 5,000-question document test | a read of two trained models on the larger set | ≈ 4 GPU-h, no training |
+
+**Two things to know before you choose.** First, **no cell trained the text rows and the page-type rows together**
+— a combined set would be an untested recipe presented as a measured one, so it is not on offer. Second, **arm W
+does not meet this campaign's own headline target** of +3 points on documents over the current default: more text
+rows buy text, not documents (`docs/textarm_results.md` table 2b).
+
+**Your decision:** (i), (ii) or (iii) — I recommend **(iii)**: adopt, but spend about 4 GPU-hours reading both
+trained models on the 5,000-question document test you adopted on 2026-12-24, because the only cost this change has
+is on documents and that set measures documents four times more precisely than the one the cost was read on. It
+needs one cell beyond the 34 you allowed, so it cannot start without you. Nothing else in this campaign is waiting:
+every gate is read, the results are in `docs/textarm_results.md`, and the campaign will launch nothing further.

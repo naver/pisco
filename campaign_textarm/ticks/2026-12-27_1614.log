@@ -1,0 +1,203 @@
+== campaign textarm wake 2026-12-27_1614  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798355642 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=23.1 idle_h=0.3 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=476 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=5 uplaw=0 push_rc=0 next=wake-when_job:206916_max_20h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== wait condition met: job:206916 (ended)   (NEXT was: wake-when job:206916 max 20h)
+== session 6d6da030-4411-4d04-b239-b44c41657739  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ # Wake brief — campaign textarm — 2026-12-27_1614   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+132 lines)
+My wait ended: arm B's seed-43 read (job 206916) finished. Reading the law and state.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && cat CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: grep -n '^## ' CAMPAIGN.md && wc -l CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '39,110p' CAMPAIGN.md | cut -c1-1200
+  ↳ ## Decision gates (+71 lines)
+→ Bash: wc -l STATE.md known_issues.md && sed -n '1,80p' STATE.md
+  ↳ 217 STATE.md (+82 lines)
+→ Bash: sed -n '80,217p' STATE.md
+  ↳ (56 won / 44 lost). (+137 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 206915,206916 --format=JobID%14,JobName%22,State%14,Elapsed,ExitCode,NodeList%12,Start,End -X 2>/dev/null; echo ---; ls -la expQ/textarm/ft_B_s43/ 2>/dev/null | head -20
+  ↳ JobID                JobName          State    Elapsed ExitCode     NodeList               Start                 End  (+16 lines)
+Both completed cleanly. Health-checking the finetune and the read.
+→ Bash: ls expQ/textarm/*206915* expQ/textarm/*206916* 2>/dev/null; ls expQ/textarm/ | head -40
+  ↳ (eval):1: no matches found: expQ/textarm/*206916* (+40 lines)
+→ Bash: ls expQ/textarm/ | tail -15; echo "=== finetune health 206915 ==="; L=expQ/textarm/ft_ta_206915.out; wc -l $L; grep -c -iE 'nan|out of memory|Traceback' $L; grep -nE 'difference\(s\)' $L | head -3; grep -n 'RESULT' $L | tail -3; tail -5 $L
+  ↳ ft_W_s42_smoke20 (+23 lines)
+→ Bash: L=expQ/textarm/ft_ta_206915.out; grep -oE '5[0-9][0-9]/562 \[[^]]*\]' $L | tail -2; echo "--- eval_loss / rouge ---"; grep -oE "eval_loss[^,]*|eval_rougeL[^,]*|train_loss[^,]*" $L | tail -6; echo "--- last 10 train losses ---"; grep -oE "'l…
+  ↳ 562/562 [13:24:26<00:00, 72.11s/it] (+13 lines)
+→ Bash: L=expQ/textarm/ft_ta_206915.out; grep -oE "eval_rougeL[^,}]*" $L | tail -2; grep -niE 'saved|RESULT' $L | tail -4; echo "=== READ 206916 ==="; R=$(ls expQ/textarm/eval_seq_206916.out 2>/dev/null || ls expQ/*/eval_seq_206916.out 2>/dev/null)…
+  ↳ === READ 206916 === (+11 lines)
+→ Bash: R=expQ/longdoc/eval_seq_206916.out; wc -l $R; echo "--- rc lines ---"; grep -nE 'eval_seq set [0-9]+ rc=' $R; echo "--- unparseable ---"; grep -nE 'unparseable' $R; echo "--- exceeds ---"; grep -c 'exceeds' $R; echo "--- oom/traceback ---";…
+  ↳ 8214 expQ/longdoc/eval_seq_206916.out (+18 lines)
+→ Bash: R=expQ/longdoc/eval_seq_206916.out; grep -niE 'md5' $R | head -12
+  ↳ (Bash completed with no output)
+→ Bash: R=expQ/longdoc/eval_seq_206916.out; grep -niE 'a0a2a212|900ddc3e|b46cb720|ef3c2b35|02bc8748|2a1cc007|code_|frozen|hash' $R | head -12; echo "=== compare to 206772 ==="; grep -niE 'a0a2a212|code_|hash' expQ/longdoc/eval_seq_206772.out 2>/dev…
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+19 lines)
+→ Bash: ls -la expQ/textarm/gate_b/ expQ/textarm/gate_c/ 2>/dev/null | head -30; echo "=== how s42 pairings were made ==="; head -20 expQ/textarm/gate_b/armB_s42_pairings.txt
+  ↳ expQ/textarm/gate_b/: (+38 lines)
+→ Bash: head -30 scripts/paired_judge.py | grep -nE 'import|^#!' ; echo "--- which python ---"; which python3; python3 -c "import numpy, scipy; print('numpy', numpy.__version__)" 2>&1 | tail -2
+  ↳ 8:import argparse (+9 lines)
+→ Bash: python3 -I scripts/paired_judge.py --help 2>&1 | head -40
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+15 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s43/eval/ | grep -E 'pagetype|docqa_1500_1m|naturalqa_1500|mrqa_ood_1500|hotpotqa_1500'
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+5 lines)
+All six baseline files are in place. Recording intent, then running the seed-43 pairing.
+→ Bash: expmon note -j 206916 "intent: gate B at seed 43 — health passed (6 sets rc=0, unparseable 0 x6, 0 'exceeds', six eval-code md5s equal the frozen reference); now pairing arm B s43 against ft_Tfull_s43 on both versions of the held-out page-t…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: B=expQ/textarm/ft_B_s43/eval && T=expQ/firstshot/ft_Tfull_s43/eval && OUT=expQ/textarm/gate_b/armB_s43_pairings.txt && : > $OUT && for pair in \ ⏎  "pagetype_600:mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json" \ ⏎  "pag…
+  ↳ ######## B_s43 - Tfull_s43 : pagetype_600 (+60 lines)
+Seed 43 reads **+4.2 pt [+1.5, +7.0]** on the deciding set. Checking the law's wording on the style check, which disagrees in sign this seed.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && grep -n -iE 'annot|style|agree in sign|sign' CAMPAIGN.md | cut -c1-600
+  ↳ 9:**Regime of every number:** judge accuracy in [0, 1], pt = .01, Qwen3-8B rubric judge (`scripts/judge_mm_docqa.py`, greedy), answer cap `MNT=512`, `PX=1003520`, `TOPK=4` **except HotpotQA, `TOPK=10` (+9 lines)
+→ Bash: sed -n '51p' CAMPAIGN.md | fold -w 160 | tail -22
+  ↳ - **Arm B's deciding set, fixed before it runs (question review 2026-12-24): the held-out new-type set, 600 questions, 150 per page type** (tables, web pages, (+16 lines)
+Gate B's style check disagrees in sign at seed 43 — that is the clause the law makes decisive. Building the pooled two-seed reads now.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls scripts/textarm/; echo "--- gate_a pool files ---"; ls expQ/textarm/gate_a/ 2>/dev/null
+  ↳ build_pagetype_annot.py (+22 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ f='expQ/textarm/ft_B_s43/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json' ⏎ d=json.load(open(f)) ⏎ print('top keys:', list(d.keys())) ⏎ r=d['results'] if 'results' in d else None ⏎ pr…
+  ↳ Exit code 1 (+5 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ f='expQ/textarm/ft_B_s43/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json' ⏎ d=json.load(open(f)) ⏎ r=d['records'] ⏎ print('n records:', len(r)) ⏎ print('record keys:', list(r[0].keys(…
+  ↳ n records: 600 (+3 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json, os ⏎ SETS = { ⏎  'pagetype':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json', ⏎  'annot':'mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout_annot.json', ⏎  'documents':'mm…
+  ↳ expQ/textarm/gate_b/pool_B_pagetype.json  n=1200  judge=0.7075 (+11 lines)
+→ Bash: OUT=expQ/textarm/gate_b/armB_pooled_vs_Tfull.txt && : > $OUT && for tag in pagetype annot documents photos mrqa hotpotqa; do ⏎  echo "######## B_pooled(s42+s43) - Tfull_pooled : $tag" >> $OUT ⏎  python3 -I scripts/paired_judge.py --metric j…
+  ↳ ######## B_pooled(s42+s43) - Tfull_pooled : pagetype (+17 lines)
+→ Bash: sed -n '/pagetype$/,/^######## .*annot/p;/annot$/,/documents/p' expQ/textarm/gate_b/armB_pooled_vs_Tfull.txt | grep -vE '^judge:|^ *Tfull_pool ='
+  ↳ ######## B_pooled(s42+s43) - Tfull_pooled : pagetype (+20 lines)
+Gate B is decided. Reading the law's close-out and acceptance rules before recording.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && sed -n '110,140p' CAMPAIGN.md | cut -c1-900
+  ↳ ## Pre-authorised actions (the agent may do these without asking) and their loop guards (+29 lines)
+→ Bash: sed -n '184,186p' CAMPAIGN.md | cut -c1-1500; echo "=== acceptance tail (line 82) ==="; sed -n '82p' CAMPAIGN.md | fold -w 150 | tail -8
+  ↳ ## Close-out (after CAMP_UNTIL) (+3 lines)
+→ Bash: awk 'NR>=78 && NR<=82' CAMPAIGN.md | grep -n 'TIGHTENED wake 1' | head -2; grep -n 'TWO separate' CAMPAIGN.md | cut -c1-80; sed -n '81p' CAMPAIGN.md | fold -w 150 | tail -10
+  ↳ 4:- **On acceptance:** nothing is switched on by the wake. Default-on is refused because two of the five parts are missing: (1) frozen for the wake — **yes** (`pisco/**`, `scripts/judge_*.py`, `script (+11 lines)
+Now the remaining health numbers for the seed-43 read (answer lengths, answers at the cap).
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 -I - <<'PY' ⏎ import json, glob, os ⏎ d='expQ/textarm/ft_B_s43/eval' ⏎ tot=0; empty=0; long1200=0 ⏎ for f in sorted(glob.glob(d+'/*.json')): ⏎     r=json.load(open(f))['records'] ⏎     L=[len…
+  ↳ a_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json   n= 1500 mean_chars=   44.6 max= 1185 >1200=0 (+6 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for tag,fn in (('pagetype_600','mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json'),('annot_450','mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout_annot.json')): ⏎     r=json.l…
+  ↳ Tfull_s43 pagetype_600: mean 12.4 chars, max 152 (+1 lines)
+Health confirmed. Recording verdicts for both cells.
+→ Bash: expmon verdict 206915 best "ARM B SEED 43 TRAINED AND HEALTHY — COMPLETED 0:0 13:26:55 homer-006 = 13.45 GPU-h, 562/562 steps = 35,968 of 36,000 rows = 1 epoch at 85.88 s/it average. 0 NaN / 0 OOM / 0 traceback (grep -c -iE over its own log…
+  ↳ verdict recorded: 206915 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon verdict 206916 best "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B — COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. All six 'eval_seq set N rc=0' (expQ/longdoc/eval_seq_206916.out:743,1313,3035,4757,6495,8213), 'u…
+  ↳ verdict recorded: 206916 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note --help 2>&1 | head -25
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --exp textarm --long \ ⏎  --did "GATE B IS DECIDED AT BOTH SEEDS AND IT DOES NOT PASS — arm B = the text arm plus 4,000 question rows on tables / web pages / app screens / diagrams (36,000 rows, 562 steps = 1 epoch), against T-f…
+  ↳ expmon note: 422 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign point gates-read-both-seeds 3/3 "gate B read at seed 43 (job 206916): deciding set +4.2 pt [+1.5,+7.0], style check -0.4 pt; gates C, A and B are now each read at both seeds" 2>&1 | tail -3
+  ↳ point gates-read-both-seeds = 3/3
+Now the deliverable. Reading the current results doc to rewrite it whole.
+→ Bash: wc -l docs/textarm_results.md && grep -n '^#\|^##\|^###' docs/textarm_results.md
+  ↳ 418 docs/textarm_results.md (+11 lines)
+→ Bash: sed -n '1,30p' docs/textarm_results.md
+  ↳ # Campaign textarm — widening the question finetune (results) (+29 lines)
+→ Bash: sed -n '309,418p' docs/textarm_results.md
+  ↳ ## Table 2f — Gate B: do 4,000 questions on tables, web pages, app screens and diagrams raise anything? **SEED 42 ONLY — NOT A CLAIM YET** (+109 lines)
+→ Bash: sed -n '277,308p' docs/textarm_results.md | cut -c1-200
+  ↳ ## Table 2e — Are the bars themselves sound? (bar audit, owner REQUEST 2026-12-26; no GPU-hours) (+30 lines)
+Rewriting the deliverable whole with gate B decided.
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎ orig=len(s) ⏎  ⏎ # 1. header ⏎ old_head = s[s.index('**Last rewritten'):s.index('Rewritten whole each time a gate moves — never appended.')] ⏎ new_head = """…
+  ↳ header+parts rewritten, 41898 -> 42396
+→ Bash: cat > /tmp/t2f_new.md <<'EOF' ⏎ ## Table 2f — Gate B: do 4,000 questions on tables, web pages, app screens and diagrams raise anything? **DECIDED AT BOTH SEEDS — FAILS ITS STYLE CHECK** ⏎  ⏎ Arm B = the text arm's 32,000 rows **plus 4,000 q…
+  ↳ table 2f replaced; file now 44815 chars
+→ Bash: python3 -I - <<'PY' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎  ⏎ s = s.replace("""Pooled = ⏎ the two seeds'  ⏎ question-seed pairs paired as one set""", """Pooled = the two ⏎ seeds' question-seed pairs paired as one set""") ⏎  ⏎ # …
+  ↳ rewritten, 45338 chars (+1 lines)
+→ Bash: grep -n 'seed 43 training\|seed 43 LAUNCHED\|running or queued\|92 GPU\|is training now\|one open owner question' docs/textarm_results.md | cut -c1-180
+  ↳ (Bash completed with no output)
+→ Bash: sed -n '1,30p' docs/textarm_results.md
+  ↳ # Campaign textarm — widening the question finetune (results) (+29 lines)
+Posting the result to the sibling campaigns that depend on it.
+→ Bash: expmon handoff tell "Gate B decided at both seeds: adding 4,000 question rows on tables / web pages / app screens / diagrams raises the held-out page-type set by +3.1 pt pooled [+0.9,+5.2] (n 1,200) on questions written by the SAME generato…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 639): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Gate B, both seeds: 4,000 page-type question rows gain +3.1 pt pooled [+0.9,+5.2] (n 1,200) on questions from the SAME generator as the training rows, but +0.1 pt [-2.2,+2.4] (n 900) on the collections' OWN questions ab…
+  ↳ news n0ee7cc posted by pisco:textarm: Gate B, both seeds: 4,000 page-type question rows gain +3.1 pt pooled [+0.9,+5.2] (n 1,200) on questions from the SAME generator as the training rows, but +0.1 pt (+1 lines)
+→ Bash: sed -n '/## Table 2b/,/## Table 2c/p' docs/textarm_results.md | grep -nE 'Arm W =|^\| |data/|model' | cut -c1-260 | head -24
+  ↳ 8:| set read | role | n pairs per seed | arm W ↑ (%) s42 / s43 | text-arm baseline ↑ (%) s42 / s43 | difference (pt ↑, 95% CI) s42 | difference (pt ↑, 95% CI) s43 | McNemar p s42 / s43 | won / lost s4 (+6 lines)
+→ Bash: sed -n '/## Table 2b/,/| set read/p' docs/textarm_results.md | head -8 | cut -c1-400
+  ↳ ## Table 2b — Gate A: do 12,000 text rows buy more than 4,000? **DECIDED AT BOTH SEEDS — PASS** (+7 lines)
+Now the opt-in hand-off of the one passing set, with its recipe pinned.
+→ Bash: expmon handoff add --to pisco "CANDIDATE DEFAULT FINETUNE SET (opt-in, not switched on by the campaign): arm W = the text arm with its text rows tripled 4,000 -> 12,000, total 40,000 rows. It passed gate A at both seeds; arm B (page-type ro…
+  ↳ hand-off 433102 filed: pisco:textarm -> pisco (its chats): CANDIDATE DEFAULT FINETUNE SET (opt-in, not switched on by the campaign): arm W = the text arm with its text rows tripled 4,000 -> 12,000, to (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && grep -n '^## \|^# ' BLOCKED.md; wc -l BLOCKED.md; tail -6 BLOCKED.md | cut -c1-200
+  ↳ 1:# BLOCKED (+8 lines)
+→ Bash: cat >> BLOCKED.md <<'EOF' ⏎  ⏎ --- ⏎  ⏎ ## 2. One passing finetune set is ready to adopt or decline — arm W (text rows 4,000 → 12,000) ⏎  ⏎ **In plain words:** the campaign finished. One of its three changes earned a place in the next train…
+  ↳ 135
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon display --exp textarm 2>&1 | tail -5; echo "=== gripe search: pooling seeds ==="; expmon gripe --open --search "pool seeds" 2>&1 | tail -8
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (34 rows: 0 results + 34 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g (+6 lines)
+→ Bash: expmon gripe --same 58298520 "pisco/textarm wake 17: the pooled two-seed read is a REQUIRED column of this campaign's deliverable and had to be hand-built for all three gates — concatenate the two seeds' result jsons with every record id na…
+  ↳ logged as a +1 of 58298520 (entry aab511a7) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe --same a95163a1 "pisco/textarm wake 17 (campaign finished): 'expmon display --exp textarm' still prints '34 rows: 0 results + 34 runs ... no results table (the results command printed no row)'. The campaign ran its whole life —…
+  ↳ logged as a +1 of a95163a1 (entry 10d61ce5) -> /home/hdejean/.claude/feedback/ncp.log (+5 lines)
+→ Bash: head -4 campaign_textarm/known_issues.md | cut -c1-240
+  ↳ # Known issues — campaign textarm   (symptom → verdict → action; check here BEFORE diagnosing) (+2 lines)
+→ Bash: sed -n '5,6p' campaign_textarm/known_issues.md | cut -c1-300
+  ↳ | symptom | verdict | action | (+1 lines)
+→ Bash: cat >> campaign_textarm/known_issues.md <<'EOF' ⏎ | a new-task arm gains clearly on the held-out eval set built for it, and nothing on a second version of the SAME held-out pages whose questions come from the source collections' own annotat…
+  ↳ | a new-task arm gains clearly on the held-out eval set built for it, and nothing on a second version of the SAME held-o
+Campaign science is finished. Getting the canonical Settled/Open block for the state rewrite.
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+→ Bash: grep -A6 'documents' expQ/textarm/gate_a/armW_pooled_vs_Tfull.txt | grep -E '^ALL|infovqa|mpdocvqa|slidevqa' | head -5
+  ↳ ALL             3000   0.648   0.663   -0.015   0.007 [-0.028, -0.002]     177     222    0.027 (+3 lines)
+→ Bash: grep -n 'entirely infographic\|all of it infographic\|essentially all' docs/textarm_results.md campaign_textarm/BLOCKED.md | cut -c1-200
+  ↳ campaign_textarm/BLOCKED.md:100:points worse** when the two seeds are pooled, essentially all of that on infographics. If you say yes, the next
+→ Bash: python3 -I - <<'PY' ⏎ p='campaign_textarm/BLOCKED.md' ⏎ s=open(p).read() ⏎ s=s.replace("""points worse** when the two seeds are pooled, essentially all of that on infographics.""", ⏎ """points worse** when the two seeds are pooled — the onl…
+  ↳ fixed (+4 lines)
+→ Bash: sed -n '183,188p' docs/textarm_results.md
+  ↳ **So: more text rows buy text, not documents.** Arm W does NOT meet this campaign's headline target of ≥ +3 pt over (+5 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎ s=s.replace("""accuracy this project has measured from a finetune-set change, at no cost on photographs and about 1.5 pt of ⏎ infographics.""", ⏎ """accuracy this projec…
+  ↳ ok (+2 lines)
+Now rewriting STATE.md wholesale.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 17 — 2026-12-27 16:14 → 17:05. Woken by the wait condition (`job…
+  ↳ 190 STATE.md
+→ Bash: sed -n '149,156p' CAMPAIGN.md | cut -c1-400
+  ↳ ## The wake owns the science (+6 lines)
+→ Bash: sed -n '154p' CAMPAIGN.md | fold -w 150 | grep -n -A3 -iE 'third|arm B moves documents' | head -12
+  ↳ 13: as written (≥ −2 pt) passes; the prediction's "cost nothing on documents" does not —**; arm B moves documents by less than +3 pt because the page typ (+1 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p='CAMPAIGN.md' ⏎ s=open(p).read() ⏎ old = "arm B moves documents by less than +3 pt because the page types it adds are not in any evaluation set, and its real value is the guard reading." ⏎ new = ("arm B moves documen…
+  ↳ prediction marked
+→ Bash: python3 -I - <<'PY' ⏎ p='STATE.md' ⏎ s=open(p).read() ⏎ old = "the same pages). Not a candidate default |" ⏎ new = ("the same pages). Not a candidate default. **The law's \"promising, then ONE repeat\" rule (`CAMPAIGN.md:68`) does not apply…
+  ↳ ok
+→ Bash: printf 'waiting-owner\n' > NEXT && cat NEXT && echo "=== final check: no campaign jobs running ===" && cd /beegfs/scratch/user/hdejean/pisco && expmon runs --running 2>&1 | tail -4
+  ↳ waiting-owner (+3 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p='docs/textarm_results.md' ⏎ s=open(p).read() ⏎ s=s.replace("Reported as a\ngap in the tooling (gripe `a95163a1`'s sibling): pooling two seeds", ⏎             "Reported as a\ngap in the tooling (gripe `58298520`, +1'd…
+  ↳ ok (+1 lines)
+→ Bash: sed -n '/## Table 2f/,/role |/p' docs/textarm_results.md | head -14
+  ↳ ## Table 2f — Gate B: do 4,000 questions on tables, web pages, app screens and diagrams raise anything? **DECIDED AT BOTH SEEDS — FAILS ITS STYLE CHECK** (+9 lines)
+The campaign is finished. Here is where it lands.
+
+## Gate B is decided at both seeds and does not pass
+
+Arm B = PISCO's question finetune plus **4,000 new question rows on tables, web pages, app screens and diagrams** — page types that stage had none of. Measured against the same recipe without those rows, at two training seeds, paired question by question (local Qwen3-8B judge, answer cap 512 tokens):
+
+| Set read (what the questions are) | n pairs / seed | Judge accuracy difference, seed 42 (pt, 95% CI) | Judge accuracy difference, seed 43 (pt, 95% CI) | Pooled over both seeds (pt, 95% CI, n pairs) |
+|---|---|---|---|---|
+| **600 held-out page-type questions written by the same generator as the training rows** (deciding set) | 600 | **+2.0** [−1.2, +5.0], p .271 | **+4.2** [+1.5, +7.0], p .006 | **+3.1** [+0.9, +5.2], p .007, n 1,200 |
+| **The SAME 600 pages, questions written by the page collections themselves** (style check) | 450 | +0.7 [−2.7, +3.8] | **−0.4** [−4.2, +3.3] | **+0.1** [−2.2, +2.4], n 900 |
+| Documents (cost guard) | 1,500 | −0.4 [−2.3, +1.6] | −0.7 [−2.5, +1.2] | −0.6 [−1.8, +0.7], n 3,000 |
+| Photographs (cost guard) | 1,500 | −0.3 | +0.7 | +0.2, n 3,000 |
+| Out-of-domain text (cost guard) | 1,500 | −0.6 | +1.6 | +0.5, n 3,000 |
+| Multi-hop text (cost guard) | 1,500 | +0.7 | −0.1 | +0.3, n 3,000 |
+
+The rows teach the model to answer **that question generator's** questions about those pages, not the questions people wrote about the same pages. The one page type that moves beyond its own noise — hierarchical tables, +11.0 pt on generated questions — moves +1.7 pt on human-written questions about those same tables. The campaign law requires the two versions of the set to agree in sign at both seeds; at seed 43 they do not, so gate B fails. It fails the same way under both candidate pass marks, so **the owner question about which pass mark to use no longer changes the verdict**. All four cost guards pass: these rows cost nothing anywhere.
+
+A repeat on the second held-out block would not help — it comes from the same generated question file, so it tests the same style again.
+
+## Your decision: adopt or decline the one change that did pass
+
+Written up as question 2 in `campaign_textarm/BLOCKED.md`. **Arm W** — tripling the plain-text question rows from 4,000 to 12,000 — passed at both seeds: multi-hop text **+3.3 and +2.5 pt**, out-of-domain text +1.1 and +2.1, and **+12.9 / +11.7 pt** over today's default finetune. Its only cost is documents, −1.5 pt pooled, with infographics the one source losing more than its own noise (−3.0 pt). Options: (i) adopt, (ii) decline, (iii) adopt but first read both trained models on your 5,000-question document test (≈ 4 GPU-h, no training). **I recommend (iii)** — it needs one cell beyond the 34 you allowed, so it cannot start without you.
+
+Also recorded: all three gates read at both seeds, **107.0 of 120 GPU-hours spent, 13 under budget**, 34 of 34 cells each ended with a verdict, nothing running. Arm W went to the pisco chats as a candidate default with its recipe pinned (hand-off 433102), and the style-check finding went to the three sibling campaigns as news. `docs/textarm_results.md` is rewritten whole; `expmon campaign disarm` is yours to run when convenient — I deliberately did not stand the campaign down, because that would stop your answer on either question from ever being acted on.
+→ StructuredOutput: {"blocked": "Two owner questions are open in campaign_textarm/BLOCKED.md. (1) Gate B's pass mark — now MOOT for the verdict (gate B fails a clause independent of the bar); left byte-for-byte because only the owner closes a question. (2) NEW…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.7053 turns=77 is_error=False denials=0
+== declared: {"blocked": "Two owner questions are open in campaign_textarm/BLOCKED.md. (1) Gate B's pass mark — now MOOT for the verdict (gate B f…", "gripes": ["+1 of 58298520 (gap): the pooled two-seed paired read is a required column of this campaign's deliverable and had to be …", "+1 of a95163a1 (gap): 'expmon display --exp textarm' still prints '0 results + 34 runs ... no results table'. The campai…"], "launched": [], "next": "waiting-owner", "summary": "Gate B decided at both seeds and it FAILS its style check, closing the campaign's last open part. Arm B (the text arm pl…", "verdicts": [{"jobid": "206915", "note": "ARM B SEED 43 TRAINED AND HEALTHY - COMPLETED 0:0 13:26:55 homer-006 = 13.45 GPU-h, 562/562 steps = 35,968 of 36,000 row…", "verdict": "best"}, {"jobid": "206916", "note": "GATE B'S SEED-43 READ COMPLETE AND HEALTHY, AND IT DECIDES GATE B - COMPLETED 0:0 02:06:21 homer-010 = 2.11 GPU-h. Six '…", "verdict": "best"}]}
+== final:
+{"blocked":"Two owner questions are open in campaign_textarm/BLOCKED.md. (1) Gate B's pass mark — now MOOT for the verdict (gate B fails a clause independent of the bar); left byte-for-byte because only the owner closes a question. (2) NEW this wake — adopt or decline arm W's finetune row set (text rows 4,000 -> 12,000), the law's opt-in rule CAMPAIGN.md:81. Options: (i) adopt, (ii) decline, (iii) adopt but first read both trained models on the 5,000-question document test (~4 GPU-h, no training); recommended (iii), which needs one cell beyond the 34 the owner allowed, so it cannot start without him.","gripes":["+1 of 58298520 (gap): the pooled two-seed paired read is a required column of this campaign's deliverable and had to be hand-built for all three gates (concatenate both seeds' result jsons with record ids namespaced '#s42'/'#s43', else paired_judge.py silently collapses 3,000 pairs to 1,500). Suggested 'expmon pool <fileA> <fileB> --key query_id --tag s42,s43' or a --pool flag on paired_judge. Third campaign in a row writing it by hand.","+1 of a95163a1 (gap): 'expmon display --exp textarm' still prints '0 results + 34 runs ... no results table'. The campaign ran its whole life - 34 cells, three decided gates - with the canonical results table empty, so every number reached the owner only through a hand-written docs/textarm_results.md."],"launched":[],"next":"waiting-owner","summary":"Gate B decided at both seeds and it FAILS its style check, closing the campaign's last open part. Arm B (the text arm plus 4,000 question rows on tables / web pages / app screens / diagrams, 36,000 rows, 562 steps = 1 epoch) vs T-full at the same seed, paired per question, Qwen3-8B rubric judge, cap 512: on the 600-question held-out page-type set written by the SAME generator as the training rows it gains +2.0 pt [-1.2,+5.0] p .271 at seed 42 and +4.2 pt [+1.5,+7.0] p .006 at seed 43, pooled +3.1 pt [+0.9,+5.2] p .007 over 1,200 pairs; on the SAME 600 pages with the page collections' OWN annotation questions it gains +0.7 pt at seed 42 and -0.4 pt at seed 43, pooled +0.1 pt [-2.2,+2.4] over 900 pairs. CAMPAIGN.md:51 requires the two versions to agree in sign at both seeds, so gate B fails - and fails identically under the written +3-pt bar and under the owner's pooled +2-pt mark, making the open pass-mark question moot for the verdict. All four cost guards pass at both seeds and pooled (documents -0.6, photographs +0.2, out-of-domain text +0.5, multi-hop text +0.3 pt at n 3,000). Per page type pooled, the one mover is hierarchical tables +11.0 pt [+2.9,+18.0] on generated questions against +1.7 pt on human-written questions about the same tables. The seed-42 RelationExtraction outlier (-6.0 pt) did not repeat (+1.2 pt at seed 43). Both seed-43 cells healthy (206915: 562/562 steps, 13.45 GPU-h, 0 NaN/OOM/traceback, config check 0 unexpected; 206916: six sets rc=0, unparseable 0 x6, 0 'exceeds', 7,050 answers all judged, six eval-code md5s equal the frozen ref
+== rc=0 secs=943
+== verify: 10/15
+== codereview: none
