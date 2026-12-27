@@ -1,0 +1,125 @@
+== campaign textarm wake 2026-12-28_0114  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798388041 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=19.0 idle_h=0.4 min_util=- alert=0 unpushed=0 cron=17 daemon=1 disk_gb=2521 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:207814,207815,207817_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== wait condition met: job:207814,207815,207817 (ended)   (NEXT was: wake-when job:207814,207815,207817 max 4h)
+== session 297c173a-f479-442a-8f17-1762e54d244a  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ <persisted-output> (+24 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/297c173a-f479-442a-8f17-1762e54d244a/tool-results/bhke9x0f6.txt
+  ↳ <persisted-output> (+24 lines)
+→ Read: /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/297c173a-f479-442a-8f17-1762e54d244a/tool-results/bhke9x0f6.txt
+  ↳ 1	# Wake brief — campaign textarm — 2026-12-28_0114   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+163 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null; echo ---; cat CAMPAIGN.md
+  ↳ <persisted-output> (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+187 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md
+  ↳ 1	# STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+213 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon runs --exp textarm 2>/dev/null | head -8; echo "=== sacct ==="; sacct -D -X -j 207814,207815,207817 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList 2>/dev/null
+  ↳ === sacct === (+5 lines)
+→ Bash: ls -la expQ/lowrate/eval_rate_20781{4,5,7}.out 2>/dev/null; echo "=== grep ==="; for j in 207814 207815 207817; do f=expQ/lowrate/eval_rate_$j.out; echo "--- $j ($f) ---"; grep -nE "rc=|unparseable|judged|exceeds|Traceback|OOM|error" $f 2>/…
+  ↳ -rw-r--r-- 1 hdejean hdejean 401134 Dec 28 00:47 expQ/lowrate/eval_rate_207814.out (+12 lines)
+→ Bash: for j in 207814 207815 207817; do f=expQ/lowrate/eval_rate_$j.out; echo "=== $j ==="; sed -n '1,12p' $f; echo "..."; sed -n '5585,5600p' $f; done
+  ↳ === 207814 === (+86 lines)
+→ Bash: ls expQ/firstshot/ft_Tfull_s43/eval/ 2>/dev/null | grep -i 5000; echo "--- none above means no read exists ---"; ls -d expQ/firstshot/ft_Tfull_s43/model 2>/dev/null && ls expQ/firstshot/ft_Tfull_s43/model | head -20; echo "=== queue check f…
+  ↳ --- none above means no read exists --- (+15 lines)
+→ Bash: for j in 207834 207835 207836 207837 207838 207839; do f=$(ls expQ/*/eval_rate_$j.out 2>/dev/null | head -1); echo -n "$j: "; grep -m1 "^FACTORS" $f 2>/dev/null | sed 's/.*ckpt=\([^ ]*\) data=\([^ ]*\).*/ckpt=\1 data=\2/'; done
+  ↳ 207834: ckpt=ft_QV_s42 data=mm_docqa_5000_bal_1m (+5 lines)
+→ Bash: expmon launch --exp textarm --stage ADOPT_T_s43 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' --dry-run scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s43/model pisco PX=1003…
+  ↳ would submit: sbatch --time 2:05:00 -p gpu-be --exclude=homer-[005-009] scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s43/model pisco PX=1003520 /beegfs/s (+4 lines)
+→ Bash: expmon launch --exp textarm --stage ADOPT_T_s43 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s43/model pisco PX=1003520 /beegf…
+  ↳ Submitted batch job 207861 (+7 lines)
+→ Bash: expmon note -j 207861 "INTENT: the FOURTH and last cell of the adoption read the owner ordered (REQUEST 2026-12-27 23:09, option (iii)) — the control T-full seed 43 (expQ/firstshot/ft_Tfull_s43/model) on the 5,000-question balanced document…
+  ↳ expmon note: 133 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls -la expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json expQ/textarm/ft_W_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt51…
+  ↳ -rw-rw-r-- 1 hdejean hdejean 2536142 Dec 28 00:47 expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && grep -nE "^\| ?(68|89|121)" known_issues.md | head -10
+  ↳ (Bash completed with no output)
+→ Bash: grep -nE "\b(68|89|121)\b" known_issues.md | head -20
+  ↳ (Bash completed with no output)
+→ Bash: sed -n '1,20p' known_issues.md; echo "..."; grep -n "namespac\|#s42\|paired_judge\|exceeds" known_issues.md | head -20
+  ↳ # Known issues — campaign textarm   (symptom → verdict → action; check here BEFORE diagnosing) (+24 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && mkdir -p expQ/textarm/adopt && python3 -I - <<'PY' ⏎ import json ⏎ files = { ⏎  "armW_s42": "expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json", ⏎  "armW_s43": "exp…
+  ↳ armW_s42 TOP KEYS ['summary', 'records'] (+2 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json ⏎ files = { ⏎  "armW_s42": "expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json", ⏎  "armW_s43": "expQ/textarm/ft_W_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_ba…
+  ↳ armW_s42 record keys: ['anls', 'answers', 'decoder_prompt_tokens', 'em', 'f1', 'judge', 'judge_raw', 'match', 'mems_used', 'n_images', 'prediction', 'query', 'query_id', 'source'] (+3 lines)
+→ Bash: time python3 -I scripts/paired_judge.py expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json --by source 2>&1 | tee e…
+  ↳ usage: paired_judge.py [-h] [--metric METRIC] [--names NAMES NAMES] (+6 lines)
+→ Bash: sed -n '1,40p' expQ/textarm/gate_a/armW_pooled_vs_Tfull.txt
+  ↳ ### POOLED over seeds 42+43 (n 3,000 question-seed pairs; query_id suffixed #s42/#s43 so the pairing keeps both) (+39 lines)
+→ Bash: md5sum scripts/paired_judge.py && { echo "### ADOPTION READ — seed 42, n 5,000 balanced document questions (eval_data/mm_docqa_5000_bal_1m)"; echo "### arm W (12,000 text rows, 40,000 total) MINUS its control T-full (4,000 text rows, 32,000…
+  ↳ b1b5135d4460d605390729cb7ecc74e8  scripts/paired_judge.py (+13 lines)
+→ Bash: expmon verdict 207814 best "ADOPTION READ, ARM W SEED 42 — COMPLETED 0:0 01:27:17 homer-012 = 1.45 GPU-h. Health: 5,000/5,000 rows judged, 'unparseable: 0', 0 'exceeds' in the LOG, 0 OOM / traceback, 0 empty answers, mean answer length 16.9…
+  ↳ verdict recorded: 207814 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && ls -la CODEREVIEW.md VERIFY.md GATE REQUEST 2>/dev/null; echo "---"; git -C /beegfs/scratch/user/hdejean/pisco status --porcelain campaign_textarm docs/textarm_results.md scripts/tex…
+  ↳ -rw-r--r-- 1 hdejean hdejean 8608 Dec 27 23:35 VERIFY.md (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "^#\|^## \|^### " docs/textarm_results.md | head -40; echo "=== lines ==="; wc -l docs/textarm_results.md
+  ↳ 1:# Campaign textarm — widening the question finetune (results) (+13 lines)
+→ Bash: sed -n '1,24p' docs/textarm_results.md; echo "========== TABLE 4 =========="; sed -n '436,493p' docs/textarm_results.md
+  ↳ # Campaign textarm — widening the question finetune (results) (+82 lines)
+→ Bash: cat > /tmp/t4_new.md <<'EOF' ⏎ ## Table 4 — the adoption read: arm W's document cost on the 5,000-question test (3 of 4 cells READ, 2026-12-28 01:20) ⏎  ⏎ **Why.** The owner adopted arm W's row set on 2026-12-27 and asked for one check befo…
+  ↳ table 4 replaced; file lines: 511
+→ Bash: python3 -I - <<'PY' ⏎ p="docs/textarm_results.md" ⏎ s=open(p).read() ⏎ old="""**Last rewritten 2026-12-27 23:20 (wake 18). THE OWNER ANSWERED BOTH OPEN QUESTIONS ON 2026-12-27 23:09 ("do as ⏎ recommended"), and nothing in this campaign is w…
+  ↳ header updated (+16 lines)
+→ Bash: expmon note --exp textarm --did "ADOPTION READ, 3 OF 4 CELLS: on the 5,000-question balanced document test, tripling the question finetune's text rows (arm W, 12,000 text rows / 40,000 total) costs -0.9 pt of judge accuracy at seed 42 again…
+  ↳ expmon note: 145 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+2 lines)
+→ Bash: expmon campaign report --section leaves --exp textarm 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && cat > STATE.md <<'EOF' ⏎ # STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 19 — 2026-12-28 01:14 → 01:35. Woken by my own `wake-when job:20…
+  ↳ 206 STATE.md
+→ Bash: cat BLOCKED.md
+  ↳ # BLOCKED (+18 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="BLOCKED.md"; s=open(p).read() ⏎ s=s.replace("**No open question. Nothing in this campaign is waiting for the owner** (2026-12-27 23:14).", ⏎             "**No open question. Nothing in this campaign is waiting for t…
+  ↳ ok (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon gripe --open --search "outdir eval" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "grid RESULT" 2>&1 | head -20
+  ↳ == 3 open report(s) matching 'outdir eval', every machine, newest first == (+27 lines)
+→ Bash: expmon probe 207814 judge=0.6646 2>&1 | tail -2; expmon probe 207815 judge=0.6740 2>&1 | tail -2; expmon probe 207817 judge=0.6740 2>&1 | tail -2; echo "=== grid ==="; expmon grid textarm 2>/dev/null | awk 'NR<=4 || /ADOPT/' | cut -c1-40,35…
+  ↳ probe recorded: 207814 (judge=0.6646)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl) (+10 lines)
+→ Bash: expmon gripe -c defect "regression of 6aee9cc4 (FIXED a396871 2026-11-14, 'grid RESULT stays - for COMPLETED eval cells whose log ends with the judge summary'): it still happens for scripts/lowrate/eval_rate.sbatch cells. textarm 207814/207…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && printf '%s\n' '| a COMPLETED `scripts/lowrate/eval_rate.sbatch` read shows `RESULT -` in `expmon grid` although its log ends with the judge summary (`=== <path>.json` then `  judge  …
+  ↳ | a new-task arm gains clearly on the held-out eval set built for it, and nothing on a second version of the SAME held-out pages whose questions come from the source collections' own annotations (text (+2 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="STATE.md"; s=open(p).read() ⏎ old="""- `known_issues.md`: unchanged — no new symptom this wake. (`paired_judge.py` has no `--by source` flag; it prints ⏎   the per-source rows by itself from the records' `source` fi…
+  ↳ ok (+1 lines)
+→ Bash: sed -n '164,180p' STATE.md
+  ↳ gone (the brief reads `GATE: absent`), so it is not waking this campaign any more. (+16 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="STATE.md"; s=open(p).read() ⏎ s=s.replace("""## Law changes this wake ⏎ - **None.** `CAMPAIGN.md` is unchanged: no verdict moved, no rule needed tightening, and the adoption read is ⏎   running exactly as the law's …
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -j 207861 -o "%.8i %.8T %.10M %R" 2>/dev/null; echo "--- log head ---"; tail -3 expQ/lowrate/eval_rate_207861.out 2>/dev/null; echo "--- NEXT ---"; cat campaign_textarm/NEXT
+  ↳ JOBID    STATE       TIME NODELIST(REASON) (+8 lines)
+Wake complete. Everything the plan had left is either done or running.
+
+## Done this wake
+
+**The three adoption reads finished clean and the seed-42 answer is measured.** All three COMPLETED 0:0 in 1 h 27 min each on homer-012 (1.45 GPU-h each): 5,000 of 5,000 rows judged, `unparseable: 0`, no `exceeds` / OOM / traceback in any log, 0 empty answers, 1 answer of 15,000 above 1,200 characters.
+
+Arm W = the question finetune with its text rows tripled (4,000 → 12,000, 40,000 rows in all). Control = the same recipe at 4,000 text rows. Paired per question on the 5,000-question balanced document test:
+
+| Source | n pairs | Arm W, judge accuracy ↑ (%) | Control, judge accuracy ↑ (%) | Difference (pt) | 95% CI (pt) | McNemar p | Won / lost |
+|---|---|---|---|---|---|---|---|
+| All questions | 5,000 | 66.5 | 67.4 | **−0.9** | [−2.0, +0.0] | .070 | 300 / 347 |
+| Infographics | 1,667 | 50.3 | 51.3 | −1.0 | [−2.9, +1.0] | .331 | 127 / 144 |
+| Scanned documents | 1,666 | 73.8 | 74.4 | −0.7 | [−2.4, +1.1] | .501 | 105 / 116 |
+| Slides | 1,667 | 75.3 | 76.4 | −1.1 | [−2.5, +0.2] | .148 | 68 / 87 |
+
+**The notable finding so far:** the loss is *even across page types*. On the earlier 1,500-question set it looked concentrated in infographics (−3.0 pt, interval −5.4 to −0.6); on four times the questions infographics lose the same −1.0 as the rest, every interval covering 0. That is one seed of two, so no claim yet.
+
+**Launched:** job 207861, the fourth and last cell — the control at seed 43 on the same 5,000 questions, argv for argv the three twins, `--time 2:05:00` from their measured 1 h 27 min. Running, 240 rows in. 1 of 3 submissions used.
+
+**Also:** three verdicts and three `expmon probe judge=…` rows so the grid carries the numbers; `docs/textarm_results.md` table 4 rewritten with the health line and the seed-42 table; one new `known_issues.md` row and a gripe filed (the grid left `RESULT -` on all three reads although their logs end with the judge summary — a regression of a gripe closed on 2026-11-14).
+
+**Not posted to the sibling campaigns yet:** this campaign's law forbids a claim on one seed, so the hand-off note goes out next wake with the pooled number.
+
+**Nothing needed from you.** Next wake (when 207861 leaves the queue, at most 3 h) pairs seed 43, pools 10,000 question-seed pairs with infographics apart, reports, and then closes the campaign.
+→ StructuredOutput: {"blocked": "", "gripes": ["defect: regression of closed gripe 6aee9cc4 — expmon grid printed RESULT '-' for three COMPLETED scripts/lowrate/eval_rate.sbatch reads (207814/207815/207817) whose logs end with the judge summary block, so the c…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.8197 turns=44 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["defect: regression of closed gripe 6aee9cc4 — expmon grid printed RESULT '-' for three COMPLETED scripts/lowrate/eval_ra…"], "launched": ["207861 — ADOPT_T_s43, the fourth and last adoption read: control T-full seed 43 on eval_data/mm_docqa_5000_bal_1m, scrip…"], "next": "wake-when", "summary": "The three adoption reads the owner ordered ended COMPLETED 0:0 and healthy (5,000/5,000 judged each, unparseable 0, no e…", "verdicts": [{"jobid": "207814", "verdict": "best", "note": "Adoption read, arm W seed 42 — COMPLETED 0:0 01:27:17 = 1.45 GPU-h; 5,000/5,000 judged, unparseable 0, 0 exceeds in the …"}, {"jobid": "207815", "verdict": "best", "note": "Adoption read, arm W seed 43 — COMPLETED 0:0 01:27:01 = 1.45 GPU-h; 5,000/5,000 judged, unparseable 0, 1 answer of 5,000…"}, {"jobid": "207817", "verdict": "best", "note": "Adoption read, control T-full seed 42 — COMPLETED 0:0 01:26:57 = 1.45 GPU-h; judge .6740. Paired against 207814: arm W m…"}], "wake_when": "job:207861 max 3h"}
+== final:
+{"blocked":"","gripes":["defect: regression of closed gripe 6aee9cc4 — expmon grid printed RESULT '-' for three COMPLETED scripts/lowrate/eval_rate.sbatch reads (207814/207815/207817) whose logs end with the judge summary block, so the campaign's number existed only in verdict prose and the read-only verifier could not re-derive it; had to expmon probe each by hand. Suggested the log-tail matcher accept any launcher ending with '=== <file>.json' + two-space-indented metric lines, including metric/<source> rows."],"launched":["207861 — ADOPT_T_s43, the fourth and last adoption read: control T-full seed 43 on eval_data/mm_docqa_5000_bal_1m, scripts/lowrate/eval_rate.sbatch, MNT=512 PX=1003520, -p gpu-be --exclude=homer-[005-009], --time 2:05:00 (measured from its three twins' 01:27)"],"next":"wake-when","summary":"The three adoption reads the owner ordered ended COMPLETED 0:0 and healthy (5,000/5,000 judged each, unparseable 0, no exceeds/OOM/traceback, 1.45 GPU-h each). Seed 42 is measured: tripling the question finetune's text rows (arm W, 12,000 text rows / 40,000 total) costs -0.9 pt of judge accuracy against its control on the 5,000-question balanced document test (.665 vs .674, [-2.0, +0.0], McNemar p .070, 300 won / 347 lost), and the loss is EVEN across page types (infographics -1.0, scanned documents -0.7, slides -1.1, every interval covering 0) — which does NOT reproduce the infographics concentration (-3.0 pt) seen on the 1,500-question set. One seed of two, so no claim. Launched the fourth and last cell (207861, the seed-43 control; 1 of 3 submissions). Recorded 3 verdicts + 3 probes so the grid carries the numbers, rewrote docs/textarm_results.md table 4 with the seed-42 table and health line, refreshed the display, added one known_issues row and filed one gripe. No ALERT / GATE / REQUEST, no open owner question, no law change, no code changed. Spend 111.3 of 120 GPU-h, projecting 112.8. Next wake pairs seed 43, pools 10,000 question-seed pairs with infographics apart, reports to the siblings, closes hand-off 433102 and stands the campaign down.","verdicts":[{"jobid":"207814","verdict":"best","note":"Adoption read, arm W seed 42 — COMPLETED 0:0 01:27:17 = 1.45 GPU-h; 5,000/5,000 judged, unparseable 0, 0 exceeds in the log, mean answer 16.9 chars; judge .6646 (infovqa .5033, mpdocvqa .7377, slidevqa .7528)"},{"jobid":"207815","verdict":"best","note":"Adoption read, arm W seed 43 — COMPLETED 0:0 01:27:01 = 1.45 GPU-h; 5,000/5,000 judged, unparseable 0, 1 answer of 5,000 over 1,200 chars; judge .6740 (infovqa .5117, mpdocvqa .7467, slidevqa .7636); pairs with 207861"},{"jobid":"207817","verdict":"best","note":"Adoption read, control T-full seed 42 — COMPLETED 0:0 01:26:57 = 1.45 GPU-h; judge .6740. Paired against 207814: arm W minus control = -0.9 pt [-2.0, +0.0] p .070 (300/347) on 5,000 document questions; infographics -1.0, scanned documents -0.7, slides -1.1"}],"wake_when":"job:207861 max 3h"}
+== rc=0 secs=595
+== verify: 10/14
+== news n7c5751 posted for pisco:textarm by its tick: THE THREE FINISHED READS ARE HEALTHY: 5,000 of 5,000 rows judged in each, unparseable 0, 0 `exceeds` in each LOG, 0 OOM / traceback, 0 empty answers, 1 answer of 15,000 above 1,200 characters, mean answer length 16.8 / 16.9 / 17.2; six eval-code md5s equal the frozen reference set; jobs 207814 / 207815 / 207817 each COMPLETED 0:0 in 01:27 = 1.45 GPU-h.
+== news nc7abbe posted for pisco:textarm by its tick: GATE A'S COST ON THE 1,500-QUESTION SET, STATED EXACTLY: documents −1.4 and −1.6 pt per seed (the guard passes as worded); pooled at n 3,000 documents −1.5 pt [−2.8, −0.2] p .027. provisional: infographics the only source losing more than its own noise (−3.0 pt [−5.4, −0.6], n 1,000). The larger read does NOT reproduce the concentration: at seed 42 on 5,000 questions infographics lose −1.0 pt.
+== codereview: none

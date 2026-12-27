@@ -1,0 +1,71 @@
+== verifier 2026-12-28_0114  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/VERIFY_INPUT.md
+== session 916a291a-64f5-4da7-833b-5ad50f30454b  model claude-opus-5  tools 29
+I'll start by reading the verification input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign textarm (+208 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/VERIFY_INPUT.md
+  ↳ 210	## Open arms and the next decision for each (+174 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt
+  ↳ 1	### ADOPTION READ — seed 42, n 5,000 balanced document questions (eval_data/mm_docqa_5000_bal_1m) (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a/armW_pooled_vs_Tfull.txt
+  ↳ 1	### POOLED over seeds 42+43 (n 3,000 question-seed pairs; query_id suffixed #s42/#s43 so the pairing keeps both) (+40 lines)
+→ Glob: {"pattern": "expQ/textarm/**/*.txt"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_c/armR_pooled.txt
+  ↳ 1	######## POOLED (n 3,000 question-seed pairs) R - ftD : HotpotQA (+40 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "expQ/textarm/gate_c/*"}
+→ Glob: {"pattern": "expQ/textarm/gate_b/*"}
+→ Glob: {"pattern": "expQ/textarm/gate_a/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_b/armB_pooled_vs_Tfull.txt
+  ↳ 1	######## B_pooled(s42+s43) - Tfull_pooled : pagetype (+61 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_b/armB_s43_pairings.txt
+  ↳ 1	######## B_s43 - Tfull_s43 : pagetype_600 (+61 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_b/armB_s42_pairings.txt
+  ↳ 1	######## B_s42 - Tfull_s42 : pagetype_600 (+61 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/cpu_206329.out
+  ↳ 1	FACTORS kind=textarm_cpu script=paired_judge.py args=expQ/firstshot/ft_Tfull_s42/eval/mm_docqa_pisco_px1003520_mnt512_textarm_pagetype_ft_4k_holdout.json_expQ/firstshot/ft_T (+17 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a/armW_s42_pairings.txt
+  ↳ File does not exist. Note: your current working directory is /beegfs/scratch/user/hdejean/pisco.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/cpu_204721.out
+  ↳ 1	FACTORS kind=textarm_cpu script=cut_count.py args=--out_smoke_cut_count.json (+21 lines)
+→ Grep: {"pattern": "armW_s4|W_s42 - Tfull|W_s43 - Tfull", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a", "output_mode": "files_with_matches"}
+  ↳ Found 2 files (+2 lines)
+→ Grep: {"pattern": "^ALL|########|paired", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a/armW_s42_vs_Tfull.txt", "output_mode": "content"}
+  ↳ 1:######## W_s42 - Tfull_s42 : MRQA (+21 lines)
+→ Grep: {"pattern": "^ALL|########|paired", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a/armW_s43_vs_Tfull.txt", "output_mode": "content"}
+  ↳ 1:######## W_s43 - Tfull_s43 : MRQA (+17 lines)
+→ Grep: {"pattern": "ftD|ft_D", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ expQ/textarm/gate_a/armW_s43_vs_ftD.txt:1:######## W_s43 - ft_D_s43 : MRQA (+23 lines)
+→ Grep: {"pattern": "^ALL", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_a/armW_s43_vs_ftD.txt", "output_mode": "content", "-n": true}
+  ↳ 6:ALL             1500   0.746   0.715   +0.031   0.009 [+0.013, +0.050]     125      78    0.001 (+3 lines)
+→ Grep: {"pattern": "^ALL|####", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_c", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ expQ/textarm/gate_c/armR_s42_pairings.txt:1:######## R_s42 - ftD_s42 : MRQA (+23 lines)
+→ Grep: {"pattern": "unparseable|exceeds|judged|rc=", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207814.out", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 5596:  unparseable: 0 (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate0/instrument.txt
+  ↳ 1	### gate 0(a) instrument check — 2026-12-24 21:48 — campaign textarm (+35 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207814.out
+  ↳ 5580	[judge] mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json 3856/5000 (+20 lines)
+→ Grep: {"pattern": "76\\.2|81\\.2", "path": "/beegfs/scratch/user/hdejean/pisco", "glob": "*.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ EXPERIMENTS.md:863:- 2026-11-13 01:33 [job 189064] verdict: closed — A1 feasibility PASS: log 'freeze_part=compressor: froze 501 compressor tensors', Compressor trainable parameters 0 (total 176,958,9 (+21 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207814.out
+  ↳ 1	eval_rate: RATE=ckpt LIMIT=all MNT=512 PX= (+30 lines)
+→ Grep: {"pattern": "unparseable|exceeds|judge  |rc=0|Traceback|OOM", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207815.out", "output_mode": "content", "-n": true}
+  ↳ 5591:  judge                        0.6740 (+2 lines)
+→ Grep: {"pattern": "unparseable|exceeds|rc=0|Traceback|OOM", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207817.out", "output_mode": "content", "-n": true}
+  ↳ 5596:  unparseable: 0 (+1 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207861.out
+  ↳ 1	eval_rate: RATE=ckpt LIMIT=all MNT=512 PX= (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textarm/gate_b/precondition.txt
+  ↳ 1	=== GATE B PRECONDITION — jobs 205960 (T-full s42) / 205961 (T-full s43) / 205962 (uncompressed decoder), 2026-12-25 === (+53 lines)
+I've checked every Settled bullet and the one open headline against the files, logs and verdicts. Submitting the structured verdict.
+→ StructuredOutput: {"summary": "Every number in STATE.md re-derives from the files it cites: the seed-42 adoption read (.665 vs .674 = −0.9 pt [−2.0, +0.0], p .070, 300/347, n 5,000) matches `expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt:9` line for line, and…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.7834 turns=32 is_error=False denials=0
+== declared: {"summary": "Every number in STATE.md re-derives from the files it cites:…", "claims": [{"claim": "THE ADOPTION READ AT SEED 42: TRIPLING THE TEXT ROWS COSTS −…", "status": "provisional", "reason": "Every figure re-derives exactly from expQ/textarm/adopt/armW…"}, {"claim": "THE THREE FINISHED READS ARE HEALTHY: 5,000 of 5,000 rows ju…", "status": "supported", "reason": "Checked in the logs themselves: expQ/lowrate/eval_rate_2078{…"}, {"claim": "GATE B IS DECIDED AT BOTH SEEDS AND FAILS ITS STYLE CHECK: d…", "status": "supported", "reason": "All eight numbers match the files: gate_b/armB_s42_pairings.…"}, {"claim": "ARM B COSTS NOTHING ANYWHERE — all four guards pass at both …", "status": "supported", "reason": "Each of the twelve figures is on disk: armB_s42_pairings.txt…"}, "… +10 more"]}
+== final:
+{"summary":"Every number in STATE.md re-derives from the files it cites: the seed-42 adoption read (.665 vs .674 = −0.9 pt [−2.0, +0.0], p .070, 300/347, n 5,000) matches `expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt:9` line for line, and gates 0, A, B and C all match their pairing files (`gate0/instrument.txt`, `gate_a/armW_s4{2,3}_vs_Tfull.txt`, `gate_b/armB_s4{2,3}_pairings.txt` + `armB_pooled_vs_Tfull.txt`, `gate_c/armR_s4{2,3}_pairings.txt` + `armR_pooled.txt`) and clear the margins their law states. I downgraded the lead bullet to provisional — it is one seed of two, its interval covers 0, and the campaign's own rule forbids a claim on one seed — and left the four bullets the wake already marked provisional where they are; nothing in the grid or verdicts contradicts any claim.","claims":[{"claim":"THE ADOPTION READ AT SEED 42: TRIPLING THE TEXT ROWS COSTS −0.9 pt ON THE 5,000-QUESTION DOCUMENT TEST, AND THE LOSS IS EVEN ACROSS PAGE TYPES (.665 vs .674 = −0.9 pt [−2.0, +0.0] McNemar p .070, 300 won / 347 lost, n 5,000; infographics −1.0 [−2.9, +1.0], scanned −0.7, slides −1.1; jobs 207814 / 207817).","status":"provisional","reason":"Every figure re-derives exactly from expQ/textarm/adopt/armW_s42_vs_Tfull_5000.txt:9-12 (ALL 5000 .665/.674 −0.009 [−0.020,+0.000] p .070 300/347; infovqa n 1667 −0.010, mpdocvqa n 1666 −0.007, slidevqa n 1667 −0.011), and both jobs are `ended best` in the grid with probes judge=0.6646 / 0.6740. But it is one seed of two (the seed-43 control 207861 is still running), the interval covers 0 and p is .070, so the headline verb \"costs\" outruns the read; the wake's own caveat and CAMPAIGN.md:52 (\"no claim is made on one seed\") put it at provisional. \"Even across page types\" is three intervals that all cover 0 — a null, not a demonstration of evenness."},{"claim":"THE THREE FINISHED READS ARE HEALTHY: 5,000 of 5,000 rows judged in each, unparseable 0, 0 `exceeds` in each LOG, 0 OOM / traceback, 0 empty answers, 1 answer of 15,000 above 1,200 characters, mean answer length 16.8 / 16.9 / 17.2; six eval-code md5s equal the frozen reference set; jobs 207814 / 207815 / 207817 each COMPLETED 0:0 in 01:27 = 1.45 GPU-h.","status":"supported","reason":"Checked in the logs themselves: expQ/lowrate/eval_rate_2078{14,15,17}.out each end with `unparseable: 0` (:5596), `=== eval_rate set 1 rc=0` (:5598), EXIT CODE 0, the judge bar reaching 4976/5000 over the 5,000-row file, and no match for exceeds / Traceback / OOM; 207814 prints judge 0.6646 (:5591) and 207815 judge 0.6740. One imprecision, not a contradiction: the logs hash six files, of which five are the frozen reference set (eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007, mm_collator 5a8bb256) and the sixth is the launcher scripts/lowrate/eval_rate.sbatch 45f94e82, which is not in the law's reference set (that set names eval_seq a0a2a212) — the arm and control reads do share it, so they pair. Answer-length statistics are the wake
+== rc=0
