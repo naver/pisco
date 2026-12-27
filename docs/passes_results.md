@@ -8,14 +8,16 @@ does that reach the answers after the question finetune?
 
 **What decides it.** Judge accuracy (%, higher is better) on the 5,000 document questions of
 `eval_data/mm_docqa_5000_bal_1m`, two finetune seeds, each paired question by question against the one-pass control
-finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
-and both seeds above 0, no other test set losing.
+finetune of the same seed. **Pass bar, set by the owner on 2026-12-28 ("passes at +1", REQUEST of that day, and the
+project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two seeds is **≥ +1.0 pt** and both seeds are
+above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
+under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-27 13:00).** The feasibility gate passed in both its parts, so the first trained arm —
-two passes — is **training, healthy and 46% done**: 2,291 of its 4,978 optimizer steps (146,624 of the 318,578 rows
-it will see) at 12:56, 46.0 seconds per step, which projects 63.6 of the 84 GPU-hours asked for and leaves about
-**34 hours**, so it still finishes **2026-12-28 late evening**. It stands 0.92 of the way through its FIRST pass:
-the second pass — the thing this campaign is asking about — begins in about 2.5 hours.
+**Where it stands (2026-12-28 02:25).** The feasibility gate passed in both its parts, so the first trained arm —
+two passes — is **training, healthy and 67% done**: 3,348 of its 4,978 optimizer steps (214,272 of the 318,578 rows
+it will see) at 42:55, 46.1 seconds per step, which projects 63.7 of the 84 GPU-hours asked for and leaves about
+**21 hours**, so it finishes **2026-12-28 late evening**. **The second pass — the thing this campaign is asking
+about — is now under way**: the run is 0.35 of the way into it (epoch 1.35 of 2).
 Beside it, **both** one-pass control finetunes are now **read** on the deciding 5,000 document questions for the
 first time — judge accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773), 1.43 GPU-hours
 each — and each passed all three checks the law puts on a control read, including the one that could have stopped the
@@ -130,16 +132,19 @@ Wall time asked for the full run, measured not guessed: one pass of this exact r
 resumable: after a preemption it restarts in the same directory from its last saved checkpoint, losing at most 250
 steps (about 3.4 h).
 
-**Health at 146,624 of 318,578 rows seen** (step 2,291 of 4,978 = 0.92 of the first pass, 2026-12-27 12:56):
-0 NaN / 0 infinite loss points in all 229 logged points, 0 out-of-memory, 0 traceback, 46.0 seconds per step
-(measured over the 1,914 steps since the last wake), loss 0.924 at the last logged point.
+**Health at 214,272 of 318,578 rows seen** (step 3,348 of 4,978 = 0.35 of the SECOND pass, 2026-12-28 02:25):
+0 NaN / 0 infinite loss points in all 335 logged points, 0 out-of-memory, 0 traceback, 46.1 seconds per step
+(measured over the 1,057 steps since the last wake), loss 0.816 at the last logged point, `checkpoint-3250` on disk.
 
-Its first pass sees the control's rows in the control's order, so the two training losses must track each other — and
-they do, to within 0.02, all the way through the pass (`expQ/passes/armA_curve_vs_D.txt`, read from each run's own
-records, 0 GPU-h):
+Its first pass sees the control's rows in the control's order (same seed, same dataset; the run's own config check
+logged exactly one difference, `num_train_epochs` 1 → 2, and 0 unexpected ones), so the two training losses should
+track each other — and from the end of warm-up onwards they do, to **within 0.022**. In the warm-up window itself arm
+A sits **+0.057** above the control, because its warm-up is twice as long (`expQ/passes/armA_curve_vs_D.txt`, read from
+each run's own records, 0 GPU-h):
 
 | Rows seen (as a share of one pass) | Two-pass arm A: training loss | Arm A: learning rate | One-pass control D: training loss | Control D: learning rate | Arm A − control (loss) |
 |---|---|---|---|---|---|
+| 0–5% (warm-up) | 1.447 | 7.71e-6 | 1.390 | 1.54e-5 | +0.057 |
 | 10–15% | 1.029 | 2.96e-5 | 1.027 | 2.77e-5 | +0.001 |
 | 25–35% | 0.953 | 2.68e-5 | 0.950 | 2.21e-5 | +0.003 |
 | 45–55% | 0.875 | 2.37e-5 | 0.864 | 1.58e-5 | +0.011 |
@@ -151,13 +156,22 @@ schedule stretched over two passes still holds the learning rate at 1.76e-5 wher
 decayed to 3.49e-6, and a model still moving does not sit at the bottom of its loss. The same cause explains the
 gradient norms (median 1.65 for arm A against 0.96 for the control, 6 points above 20 against 2, largest 127.6
 against 31.7): both runs clip every gradient at norm 1.0 (`max_grad_norm: 1.0`), so a spike is bounded by
-construction and none of them moved the loss. **All of this is plumbing, not a result — a training loss decides
+construction. Around each of arm A's four largest spikes the logged loss stays inside the band the run shows
+everywhere else — 0.77 to 0.96 across the 17 points surrounding each one, with no step change (the 127.6 spike at
+epoch 0.739 sits between loss 0.768 and 0.805). **All of this is plumbing, not a result — a training loss decides
 nothing here (owner's rule); the campaign's question is settled by gate 1 and gate 2, after training.**
 
 One consequence of the single listed difference, written down so no later reader calls it an unlisted one: warm-up is
 configured as a *share* of the schedule (`warmup_steps: 0.05`), so arm A warms up over about 249 steps where the
 one-pass control took about 124. That is the same setting producing a longer schedule, which is exactly what "one
 linear schedule over two passes" means.
+
+**The second pass, 87 logged points in (epoch 1.00 → 1.35).** On its repeated rows the loss is lower than it was on
+the same rows the first time — mean 0.822 over the 25–35% window of pass 2 against 0.953 over the same window of pass 1
+(24 and 25 logged points). Two causes are mixed in that −0.13 and these records cannot separate them: the model has
+seen the rows before, AND the one stretched schedule has decayed the learning rate from 2.68e-5 to about 1.05e-5.
+Mean gradient norm over the second pass so far is 1.12, against a median of 1.65 over the first. Plumbing again: it
+says the second pass is really running on the repeated rows, and nothing about the answers.
 
 Nothing is known yet about the campaign's question: **no model with more than one pass of page pretraining exists.**
 
@@ -179,6 +193,11 @@ Reference points already on disk, for the reader's bearings — judge accuracy (
 | One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | **66.8** (job 206773) | 8 | 107.1 |
 | One-pass stage 2, read with no finetune at all | 60.3 | — | 8 | 107.1 |
 
+The compression column is recomputed, not carried over: on the deciding set every one of the 5,000 questions holds
+exactly 4 pages, and the two control reads each used 2,141,991 slots over those 20,000 pages = **107.10 slots per
+page** (mean 428.4 slots per question, min 168, max 488), at `compr_rate` 8 tokens per slot
+(`expQ/passes/armC_slots_per_page.txt`, both seeds identical, 0 GPU-h).
+
 The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions and **14.8 to 15.2 pt** on
 the 5,000. The owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it
 on documents today.
@@ -196,9 +215,11 @@ arm's gain has to beat (`expQ/passes/armC_seed_spread_5000.txt`, 0 GPU-h, 6 s):
 
 Two seeds of one recipe are therefore **not shown to differ** on the whole set (+0.4 pt, interval covering 0,
 p = 0.49), and the paired standard error measured here on these two models, 0.5 pt, matches the 0.54 pt the set's
-own power study measured on a different pair of finetunes (`docs/big_document_test.md` section 3). That is what makes
-the owner's bar — a pooled two-seed difference of at least +2 pt with both seeds positive — a bar an arm can only
-clear by moving something real. It also warns that a **single source** can swing nearly 2 pt between seeds
+own power study measured on a different pair of finetunes (`docs/big_document_test.md` section 3). That is what the owner's bar
+— a pooled two-seed difference of at least **+1 pt** with both seeds positive (lowered from +2 pt on 2026-12-28) —
+has to be read against: +1 pt is 2.3 pooled standard errors above 0, so a pass still means a change the set resolves,
+and the simulation on these measured errors puts a true 0 pt through the bar 1% of the time, a true +1 pt 50%, a true
++2 pt 99% (`expQ/passes/gate2_power_bar1.txt`). It also warns that a **single source** can swing nearly 2 pt between seeds
 (infographics +1.8), so per-source rows report and never decide.
 
 ### What is already paid for, at 0 GPU-h, so the deciding reads can pair
