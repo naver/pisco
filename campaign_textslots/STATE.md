@@ -40,9 +40,11 @@ the owner's checkpoint before arm N (`BLOCKED.md` section 2), so NEXT is `waitin
   - Per source on the repeat set, pooled: InfographicVQA **+3.5 pt [+1.8, +5.1]** (n 3,010), MP-DocVQA
     **+4.4 pt [+3.1, +5.6]** (n 3,260). **The repeat set holds no slide questions** — on the law's 1,500,
     SlideVQA was the one source the words did not help (−1.0 pt), so (b) measures the effect where it exists.
-  - **Caveat that does not apply to (a):** the two sides of (b) are different jobs (arm T read 2026-12-26, the
-    control read 2026-12-24). Their six evaluation-code md5s are identical, but `docs/batching_diagnosis.md`
-    allows a 0.5–0.7 pt systematic between reads of unlike batch shape, so treat (b)'s interval as that looser.
+  - **Caveat that applies to (a), (b) and (c) alike (verifier correction):** in every one the two sides are
+    different jobs. (a) pairs `pool_T_imgtext_s42.json` (job 206245, read 2026-12-26) against
+    `gate1/pool_img_s42.json` (job 204964, read 2026-12-25); (b) pairs 206674/206675 against the 2026-12-24
+    control reads. Their six evaluation-code md5s are identical, but `docs/batching_diagnosis.md` allows a
+    0.5–0.7 pt systematic between reads of unlike batch shape, so treat every interval above as that looser.
 - **BOTH REPEAT READS ARE COMPLETE AND HEALTHY** (jobs 206674 / 206675, `best`): COMPLETED 0:0 in **1:29:29**
   (homer-019) and **1:31:08** (homer-012) = **3.01 GPU-h** for the pair, no requeue, `eval_seq set 1 rc=0` in
   both. **3,135 of 3,135 rows judged** per read, `judge_unparseable` **0**, **0 empty** predictions, 0 and 2
