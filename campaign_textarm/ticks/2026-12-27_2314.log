@@ -1,0 +1,177 @@
+== campaign textarm wake 2026-12-27_2314  reasons=gate,request  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798380842 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=16.1 idle_h=7.3 min_util=- alert=0 unpushed=0 cron=17 daemon=1 disk_gb=1977 sig=3f0317b9 same=14 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/hook.log
+== session 74d96946-850e-4e68-8524-63ca76230f11  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/74d96946-850e-4e68-8524-63ca76230f11/tool-results/bjf26k1as.txt
+  ↳ <persisted-output> (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textarm/BRIEF.md
+  ↳ 1	# Wake brief — campaign textarm — 2026-12-27_2314   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+140 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && wc -l CAMPAIGN.md STATE.md known_issues.md BLOCKED.md REQUEST GATE 2>/dev/null; echo ---; cat GATE; echo "--- REQUEST ---"; cat REQUEST
+  ↳ 186 CAMPAIGN.md (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN textarm — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+186 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md
+  ↳ 1	# STATE — campaign textarm   (rewritten WHOLESALE by every LLM wake; never append) (+190 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '/## 2\./,$p' campaign_textarm/BLOCKED.md
+  ↳ ## 2. One passing finetune set is ready to adopt or decline — arm W (text rows 4,000 → 12,000) (+42 lines)
+→ Bash: ls eval_data/ | grep -i 5000; echo "=== existing reads of the 5000 set ==="; find expQ -path '*/eval/*5000*' -name '*.json' 2>/dev/null | head -50
+  ↳ mm_docqa_5000_1m (+10 lines)
+→ Bash: cat .expmon/campaign/textarm/campaign.conf 2>/dev/null || find .expmon -name campaign.conf -path '*textarm*' | head
+  ↳ (Bash completed with no output)
+→ Bash: find . -name 'campaign.conf' 2>/dev/null | head -20; echo ---; cat campaign_textarm/campaign.conf 2>/dev/null
+  ↳ ./campaign_instr/campaign.conf (+99 lines)
+→ Bash: sed -n '1,80p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: expmon runs --exp passes 2>/dev/null | head -40
+  ↳ (Bash completed with no output)
+→ Bash: expmon grid passes 2>&1 | head -30
+  ↳ RUN        STG  PARENT   STATE     VERDICT    kind     script   args     passes   px       backbone init     samples  bs       accum    vision_lora max_pixels rate     max_new_tokens mode     ckpt     (+7 lines)
+→ Bash: expmon show 206673 2>&1 | head -60
+  ↳ expmon.sh — generic SLURM experiment monitor (project-agnostic; stdlib/bash + SLURM only). (+59 lines)
+→ Bash: grep -h '206673\|206773' .expmon/manifest* 2>/dev/null | head -5; echo "=== manifest files ==="; ls .expmon/ | head -30
+  ↳ (eval):1: no matches found: .expmon/manifest* (+27 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: r=json.loads(ln) ⏎     except: continue ⏎     if str(r.get('jobid')) in ('206673','206773'): ⏎         for k in ('jobid','exp','stage','script','args','cmd','s…
+  ↳ jobid = 206673 (+13 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for ln in open('.expmon/runs.jsonl'): ⏎     try: r=json.loads(ln) ⏎     except: continue ⏎     if str(r.get('jobid'))=='206673': ⏎         print(json.dumps(r, indent=1)[:3000]) ⏎ "
+  ↳ { (+44 lines)
+→ Bash: sacct -D -X -j 206673,206773 --format=JobID,State,ExitCode,Elapsed,NodeList%15,ReqMem 2>&1 | head; echo "=== eval_rate.sbatch ==="; cat scripts/lowrate/eval_rate.sbatch
+  ↳ JobID             State ExitCode    Elapsed        NodeList     ReqMem  (+40 lines)
+→ Bash: for m in expQ/textarm/ft_W_s42/model expQ/textarm/ft_W_s43/model expQ/firstshot/ft_Tfull_s42/model expQ/firstshot/ft_Tfull_s43/model; do printf "%-45s " "$m"; [ -d "$m" ] && echo "OK $(ls $m | tr '\n' ' ' | cut -c1-80)" || echo MISSING; don…
+  ↳ expQ/textarm/ft_W_s42/model                   OK chat_template.jinja compressor config.json connector.pt decoder_state.pt tokeniz (+12 lines)
+→ Bash: head -12 expQ/lowrate/eval_rate_206673.out 2>/dev/null; echo "=== current md5s ==="; md5sum scripts/lowrate/eval_rate.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py pisco/model.py pisco/mm_collator.py scripts/paired…
+  ↳ eval_rate: RATE=ckpt LIMIT=all MNT=512 PX= (+19 lines)
+→ Bash: python3 -I -c " ⏎ import json,glob,statistics ⏎ for p in ['expQ/passes/ctl_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json', ⏎           'expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'…
+  ↳ Exit code 1 (+4 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ p='expQ/passes/ctl_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json' ⏎ d=json.load(open(p)) ⏎ print(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d)) ⏎ if isinstance(d,dict):…
+  ↳ <class 'dict'> ['summary', 'records'] (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ for p in ['expQ/passes/ctl_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json', ⏎           'expQ/textarm/ft_W_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json', ⏎           'e…
+  ↳ eval                   n=5000 meanchars=  16.1 judge=0.6648 (+4 lines)
+→ Bash: grep -nE 'eval_rate|5000|bal_1m|paired_judge|exceeds|TOPK|parts.json' campaign_textarm/known_issues.md | head -30
+  ↳ 68:| the eval health check "no `exceeds` error" greps a result JSON and finds matches (P-ft documents 194990: 3, 2026-12-03) | not an error: 3 mm_docqa questions contain "exceeding best weight"; the c (+4 lines)
+→ Bash: expmon launch --dry-run --exp textarm --stage ADOPT_W_s42 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_W_s42/model pisco PX=1003520 /b…
+  ↳ would submit: sbatch --time 2:05:00 -p gpu-be --exclude=homer-[005-009] scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_W_s42/model pisco PX=1003520 /beegfs/scratch (+4 lines)
+→ Bash: expmon launch --exp textarm --stage ADOPT_W_s42 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_W_s42/model pisco PX=1003520 /beegfs/scra…
+  ↳ Submitted batch job 207814 (+7 lines)
+→ Bash: expmon launch --exp textarm --stage ADOPT_W_s43 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/textarm/ft_W_s43/model pisco PX=1003520 /beegfs/scra…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207815.out (+3 lines)
+→ Bash: expmon launch --exp textarm --stage ADOPT_T_s42 --env MNT=512 --time 2:05:00 -p gpu-be --exclude='homer-[005-009]' scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/ft_Tfull_s42/model pisco PX=1003520 /beegf…
+  ↳ log:     /beegfs/scratch/user/hdejean/pisco/expQ/lowrate/eval_rate_207817.out (+3 lines)
+→ Bash: expmon note -j 207814 "INTENT (owner REQUEST 2026-12-27 23:09, option (iii) of BLOCKED.md 2): read arm W seed 42 (expQ/textarm/ft_W_s42/model) on the 5,000-question balanced document test eval_data/mm_docqa_5000_bal_1m, to measure arm W's O…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note -j 207814 --long "INTENT (owner REQUEST 2026-12-27 23:09, option (iii) of BLOCKED.md 2): read arm W seed 42 (expQ/textarm/ft_W_s42/model) on the 5,000-question balanced document test eval_data/mm_docqa_5000_bal_1m, to measure ar…
+  ↳ expmon note: 174 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon note -j 207815 --long "INTENT: arm W seed 43 (expQ/textarm/ft_W_s43/model) on eval_data/mm_docqa_5000_bal_1m. Same argv, env, partition, exclude and wall as 207814; cell 36. Pairs with 207818 (control T-full s43, to be launched next …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/CAMPAIGN.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/BLOCKED.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/BLOCKED.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && rm -f REQUEST && ls REQUEST 2>&1 | head -1; echo "REQUEST removed: $([ -e REQUEST ] && echo no || echo yes)"
+  ↳ ls: cannot access 'REQUEST': No such file or directory (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la campaign_textarm/GATE campaign_textonly/GATE campaign_textslots/GATE 2>/dev/null; echo "=== what the tooling says about GATE ==="; grep -rn "GATE" $(command -v expmon) 2>/dev/null | head -20
+  ↳ -rw-rw-r-- 1 hdejean hdejean 0 Dec 27 23:09 campaign_textarm/GATE (+4 lines)
+→ Bash: grep -rn '"GATE"\|/GATE\|GATE$' /home/hdejean/.local/share/expmon/*.py /home/hdejean/.local/share/expmon/**/*.py 2>/dev/null | head -20; echo "=== tick ==="; ls /home/hdejean/.local/share/expmon/ 2>/dev/null | head -30
+  ↳ (eval):1: no matches found: /home/hdejean/.local/share/expmon/*.py (+1 lines)
+→ Bash: grep -rln 'GATE' ~/.local/bin/ 2>/dev/null | head; echo ===; grep -n 'GATE' ~/.local/bin/expmon-campaign* 2>/dev/null | head -20; echo "=== search broadly ==="; grep -rn 'GATE' ~/.local/bin/* 2>/dev/null | grep -i 'camp\|gate file\|\$CAMP_D…
+  ↳ === (+2 lines)
+→ Bash: crontab -l 2>/dev/null | grep -i 'textarm\|campaign' | head -5
+  ↳ PreToolUse:Bash hook error: campaign guard: hard rule 3: a wake never edits or reads the crontab. Do not look for another spelling: note it in STATE.md (BLOCKED.md if it stops the plan) and move on.
+→ Bash: expmon status 2>&1 | head -12
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+10 lines)
+→ Bash: expmon handoff note 433102 "Owner's answer executed 2026-12-27 23:14: option (iii). The adoption read is RUNNING on the 5,000-question balanced document test eval_data/mm_docqa_5000_bal_1m, argv for argv the sibling passes reads (scripts/lo…
+  ↳ note added to hand-off 433102; both sides see it in show and in their next brief
+→ Bash: wc -l docs/textarm_results.md && grep -n '^#\|^##\|^###' docs/textarm_results.md | head -40
+  ↳ 452 docs/textarm_results.md (+11 lines)
+→ Bash: sed -n '1,34p' docs/textarm_results.md
+  ↳ # Campaign textarm — widening the question finetune (results) (+32 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md has been updated successfully.
+→ Bash: sed -n '289,330p' docs/textarm_results.md
+  ↳ --- (+41 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md has been updated successfully.
+→ Bash: sed -n '405,440p' docs/textarm_results.md
+  ↳ 02:06:21 = 2.11 GPU-h, all six sets `rc=0`, every row judged (600 / 450 / 1,500 × 4 = 7,050 answers), (+35 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md has been updated successfully.
+→ Edit: /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/docs/textarm_results.md has been updated successfully.
+→ Bash: ls .expmon/campaign/textarm/ && sed -n '1,60p' .expmon/campaign/textarm/VERIFY.md 2>/dev/null
+  ↳ Exit code 2 (+52 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/textarm/verify.result.json')) ⏎ s=d.get('result') or d.get('output') or json.dumps(d)[:200] ⏎ print(s[:4000] if isinstance(s,str) else json.dumps(s)[:4000]) ⏎ " 2>&1 | head …
+  ↳ {"claims":[{"claim":"GATE B IS DECIDED AT BOTH SEEDS AND FAILS ITS STYLE CHECK — deciding set +2.0 pt [−1.2,+5.0] p .271 (56/44) at s42 and +4.2 pt [+1.5,+7.0] p .006 (51/26) at s43, pooled +3.1 pt [+
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: expmon gripe --open --search "cell cap" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "MAX_CELLS" 2>&1 | head -20
+  ↳ == 47 open report(s) matching 'cell cap', every machine, newest first == (+26 lines)
+→ Bash: expmon gripe --same 676ec4a6 "ncp/pisco textarm wake 18, 2026-12-27: same shape, owner-written REQUEST this time. The owner answered BLOCKED.md with 'do as recommended' and the accepted recommendation said in writing 'it needs one cell beyo…
+  ↳ logged as a +1 of 676ec4a6 (entry 49537ff2) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon gripe --same 8e3b5dc6 "ncp/pisco textarm wake 18, 2026-12-27: what this adds is the cost in WAKES. The owner's REQUEST was prose ('read both trained arm W models and their control on the 5,000-question document test'), so it carried …
+  ↳ logged as a +1 of 8e3b5dc6 (entry 5d9d3fe4) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon display --exp textarm 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textarm.html   (37 rows: 0 results + 37 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the g
+→ Bash: expmon note --exp textarm --did "WAKE 18 - the owner answered BOTH open questions ('do as recommended', REQUEST 2026-12-27 23:09) and both answers are executed; 3 of 3 submissions used on the adoption read." --saw "(1) Gate B's pass mark be…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --exp textarm --long --did "WAKE 18 - the owner answered BOTH open questions ('do as recommended', REQUEST 2026-12-27 23:09) and both answers are executed; 3 of 3 submissions used on the adoption read." --saw "(1) Gate B's pass …
+  ↳ expmon note: 227 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textarm && printf 'wake-when job:207814,207815,207817 max 4h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:207814,207815,207817 max 4h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon status 207814 207815 207817 2>&1 | head -8
+  ↳ == 207814 ==  RUNNING 7:12 homer-012 (+5 lines)
+→ Bash: head -14 expQ/lowrate/eval_rate_207814.out 2>/dev/null
+  ↳ eval_rate: RATE=ckpt LIMIT=all MNT=512 PX= (+13 lines)
+→ Bash: expmon handoff tell "The owner adopted arm W's row set as the default question finetune (stage 3) set on 2026-12-27: 20,000 document pages + 8,000 photographs + 12,000 TEXT rows = 40,000 rows, text chunk limit 1,024. It buys multi-hop text …
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 904): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Owner adopted arm W as the default stage-3 finetune set 2026-12-27: 20k doc pages + 8k photos + 12k TEXT rows (40k, chunk limit 1024). Text +3.3/+2.5 pt multi-hop at two seeds; documents -1.5 pt pooled (infographics -3.…
+  ↳ news n66784c posted by pisco:textarm: Owner adopted arm W as the default stage-3 finetune set 2026-12-27: 20k doc pages + 8k photos + 12k TEXT rows (40k, chunk limit 1024). Text +3.3/+2.5 pt multi-hop (+1 lines)
+→ Bash: expmon handoff tell "Arm B NOT adopted: 4,000 question rows on tables/web pages/screens/diagrams gain +3.1 pt only on questions written by the same generator as the training rows, and +0.1 pt on the page collections' own questions about the…
+  ↳ news n7ad388 posted by pisco:textarm: Arm B NOT adopted: 4,000 question rows on tables/web pages/screens/diagrams gain +3.1 pt only on questions written by the same generator as the training rows, and (+1 lines)
+→ Edit: /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_textarm/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+Wake complete. Here is what happened.
+
+## Done
+
+**The owner answered both open questions ("do as recommended", 2026-12-27 23:09). Both answers are executed and the `REQUEST` file is deleted.**
+
+1. **Gate B's pass mark** → now the pooled two-seed form the owner adopted on 2026-12-24: *the two seeds pooled at least +2 points, both seeds positive*. Written into the law. **It changes no verdict** — gate B's deciding set clears the new mark (+3.1 pt pooled; +2.0 and +4.2 at the two seeds) and gate B still fails its style clause, which no bar touches. Cost: 0 GPU-hours.
+2. **Arm W's row set — 12,000 text rows, 40,000 in all — is adopted as the default question-finetune set**, conditional on one read first. Written into the law's "On acceptance", and into the deliverable as a new table 4.
+
+## Running now
+
+The adoption read, on the 5,000-question balanced document test (`eval_data/mm_docqa_5000_bal_1m`), argv for argv the sibling campaign's reads of that same set:
+
+| what | model | job | state |
+|---|---|---|---|
+| arm W, seed 42 | `expQ/textarm/ft_W_s42/model` | 207814 | running |
+| arm W, seed 43 | `expQ/textarm/ft_W_s43/model` | 207815 | running |
+| control (text arm T-full), seed 42 | `expQ/firstshot/ft_Tfull_s42/model` | 207817 | running |
+| control (text arm T-full), seed 43 | — | next wake | 3 submissions a wake is the cap |
+
+`--time 2:05:00` comes from the sibling's measured 01:25:50 on the identical set and launcher × 1.25; the five eval-code checksums match the frozen reference set, so the files pair. ≈ 5.7 GPU-hours for the four → ≈ 112.7 of the 120 budgeted.
+
+## Next
+
+`wake-when job:207814,207815,207817 max 4h` + `full`: launch the fourth read, health-check the three, pair arm W minus its control per seed and pooled over 10,000 question-seed pairs **with infographics stated apart**, report, then close the campaign.
+
+## Your action
+
+Nothing needed. `BLOCKED.md` now reads "no open question". One thing to know, not a question: the four reads are cells 35–38 and `campaign.conf` still says `CAMP_MAX_CELLS=34` (the wake may not edit it), so every brief will print "38 of 34" until you change the file.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:207814,207815,207817 max 4h", "summary": "Owner answered both open questions (\"do as recommended\"); both executed and REQUEST deleted. (1) Gate B's pass mark replaced by the pooled two-seed form (>=…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=7.3313 turns=69 is_error=False denials=1
+== declared: {"next": "wake-when", "wake_when": "job:207814,207815,207817 max 4h", "summary": "Owner answered both open questions (\"do as recommended\"); both executed and REQUEST deleted. (1) Gate B's pass mark replaced by the pooled two-seed form (>= +2 pt pooled, both seeds positive) — changes no verdict, gate B still fails its style clause. (2) Arm W's row set (12,000 text rows, 40,000 total) adopted as the default stage-3 finetune set, conditional on one document read first. Launched 3 …", "launched": ["207814 — arm W seed 42 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 35)", "207815 — arm W seed 43 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 36)", "207817 — control T-full seed 42 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 37)"], "verdicts": [], "gripes": ["+1 of 676ec4a6 — an owner REQUEST raised the cell cap (34 -> 38) but CAMP_MAX_CELLS stays 34 in campaign.conf, which the wake may not edit, so every brief will print '38 of 34'", "+1 of 8e3b5dc6 — a REQUEST written in prose carries no 'launch:' lines, so its 4 identical reads hit CAMP_MAX_SUBMIT_PER_WAKE=3 and the 4th costs a whole extra LLM wake out of the shared account quota"]}
+== final:
+{"next":"wake-when","wake_when":"job:207814,207815,207817 max 4h","summary":"Owner answered both open questions (\"do as recommended\"); both executed and REQUEST deleted. (1) Gate B's pass mark replaced by the pooled two-seed form (>= +2 pt pooled, both seeds positive) — changes no verdict, gate B still fails its style clause. (2) Arm W's row set (12,000 text rows, 40,000 total) adopted as the default stage-3 finetune set, conditional on one document read first. Launched 3 of the 4 reads of that condition on the 5,000-question balanced document test (207814 arm W s42, 207815 arm W s43, 207817 control T-full s42), argv for argv the sibling passes reads 206673/206773, --time 2:05:00 derived from 206673's measured 01:25:50 x 1.25, eval-code md5s equal the frozen reference set. The 4th read (control T-full s43) needs the next wake: CAMP_MAX_SUBMIT_PER_WAKE=3. CAMPAIGN.md updated in four places (gate B bar, acceptance, cell budget 34->38 by the REQUEST, stop rule), BLOCKED.md rewritten to \"no open question\", docs/textarm_results.md header + table 2e rewritten and table 4 added, STATE.md rewritten wholesale, display refreshed, hand-off 433102 noted, two news lines posted to the siblings. Spend 107.0 of 120 GPU-h, ~5.7 committed. One guard refusal recorded (crontab read, hard rule 3) — not routed around. An empty GATE file left in place deliberately: the law tells the wake to delete REQUEST, not GATE.","launched":["207814 — arm W seed 42 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 35)","207815 — arm W seed 43 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 36)","207817 — control T-full seed 42 on eval_data/mm_docqa_5000_bal_1m (adoption read, cell 37)"],"verdicts":[],"gripes":["+1 of 676ec4a6 — an owner REQUEST raised the cell cap (34 -> 38) but CAMP_MAX_CELLS stays 34 in campaign.conf, which the wake may not edit, so every brief will print '38 of 34'","+1 of 8e3b5dc6 — a REQUEST written in prose carries no 'launch:' lines, so its 4 identical reads hit CAMP_MAX_SUBMIT_PER_WAKE=3 and the 4th costs a whole extra LLM wake out of the shared account quota"]}
+== rc=0 secs=800
+== verify: 10/14
+== codereview: none

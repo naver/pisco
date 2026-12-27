@@ -1,6 +1,15 @@
 # Campaign textarm — widening the question finetune (results)
 
-**Last rewritten 2026-12-27 16:40 (wake 17). GATE B IS DECIDED AT BOTH SEEDS AND IT DOES NOT PASS — table 2f:
+**Last rewritten 2026-12-27 23:20 (wake 18). THE OWNER ANSWERED BOTH OPEN QUESTIONS ON 2026-12-27 23:09 ("do as
+recommended"), and nothing in this campaign is waiting for him any more.** (1) **Gate B's pass mark** is now the one
+he adopted on 2026-12-24 for documents: the two seeds **pooled at least +2 points, both seeds positive** (table 2e).
+Gate B's verdict is unchanged — it fails the style check, which no bar touches. (2) **Arm W's row set — 12,000 text
+rows, 40,000 in all — is ADOPTED as the default finetune set of the next training chains**, conditional on one read
+this campaign is now running: arm W at both seeds and its control at both seeds on the **5,000-question document
+test**, to state the document cost with **infographics apart** (table 4). Only the owner switches the set on; this
+campaign reports the cost and stops.
+
+**Wake 17 (2026-12-27 16:40). GATE B IS DECIDED AT BOTH SEEDS AND IT DOES NOT PASS — table 2f:
 adding 4,000 question rows on tables, web pages, app screens and diagrams raises the held-out page-type set by
 +2.0 points at one seed and +4.2 at the other (+3.1 pooled, interval +0.9 to +5.2), but on the SAME 600 pages with
 the page collections' OWN questions it raises nothing at either seed (+0.7 and −0.4, +0.1 pooled). The law
@@ -309,10 +318,12 @@ pooling the two seeds, or setting the bar below the effect being hunted, does. G
 makes the point: it passed at both seeds because its bar (+2) sits below the effect it hunts (+3), not because its
 test is large.
 
-**Resolved by the seed-43 read (2026-12-27):** this audit's recommendation no longer changes any verdict. Gate B
-fails its style-check condition, which is independent of the bar, so it fails under the written +3-pt mark and
-under the recommended pooled mark alike (table 2f). The question is left open in `BLOCKED.md` because only the
-owner closes a question; the campaign needs no answer to it.
+**ANSWERED BY THE OWNER, 2026-12-27 23:09:** he took the audit's recommendation. **Gate B's pass mark is now the
+two seeds pooled at least +2 points with both seeds positive** — the mark he adopted on 2026-12-24 for the
+5,000-question document test — and it is written into `CAMPAIGN.md`. It costs 0 GPU-hours: the pooled number was
+already a required column here. **It changes no verdict.** Gate B's deciding set clears the new mark (+3.1 pooled,
++2.0 and +4.2 at the two seeds, both positive) and gate B still fails, because it fails the style check, which is
+independent of any bar (table 2f).
 
 ---
 
@@ -414,9 +425,39 @@ three 20-step smokes included), teacher labelling for arm W 1.5, arm R seed 42 1
 seed 43 18.1, arm W seed 42 13.8 and seed 43 13.4, the three arm-W reads 4.0, arm R's two reads 1.8, arm B's
 precondition read 1.1, arm B's teacher labelling 0.6, arm B seed 42 13.4 with its six-set read 2.1, **arm B seed 43
 13.45 with its six-set read 2.11**. The campaign came in **13 GPU-hours under budget** (it would have been about
-139 had arm S run, which is why the owner dropped it). **Cells: 34 of the 34 the owner allows — exactly consumed**,
-and every one of them ended with a verdict. All three gates are read at both seeds, so the stop rule
-(`CAMPAIGN.md:100`) is met and the campaign launches nothing further.
+139 had arm S run, which is why the owner dropped it). **Cells: the 34 the owner allowed are exactly consumed and
+every one ended with a verdict; the four reads of table 4 are cells 35 to 38, authorised by his REQUEST of
+2026-12-27 23:09** (the recommendation he accepted said in writing that it needs cells beyond the 34).
+All three gates are read at both seeds, so the stop rule
+(`CAMPAIGN.md:100`) is met. **One read follows it, ordered by the owner on 2026-12-27 — table 4.**
+
+---
+
+## Table 4 — the adoption read: arm W's document cost on the 5,000-question test (RUNNING, 2026-12-27 23:20)
+
+**Why.** The owner adopted arm W's row set on 2026-12-27 and asked for one check before it is switched on. Arm W's
+only cost is on documents, and that cost was read on a 1,500-question set whose pooled standard error is 0.77
+points — about the size of the cost itself. The set that now decides documents in this project
+(`docs/big_document_test.md`, owner 2026-12-24) carries **5,000 questions** and a pooled standard error of **0.43
+points**, so it measures the same cost roughly **four times more precisely** (in variance). Nothing is trained.
+
+| what is read | model | questions | job | state |
+|---|---|---|---|---|
+| arm W, seed 42 | `expQ/textarm/ft_W_s42/model` | 5,000 | **207814** | running |
+| arm W, seed 43 | `expQ/textarm/ft_W_s43/model` | 5,000 | **207815** | running |
+| control (the text arm T-full), seed 42 | `expQ/firstshot/ft_Tfull_s42/model` | 5,000 | **207817** | running |
+| control (the text arm T-full), seed 43 | `expQ/firstshot/ft_Tfull_s43/model` | 5,000 | — | next wake (3 submissions a wake is the cap) |
+
+**Set:** `eval_data/mm_docqa_5000_bal_1m`, balanced 1,667 questions per source (infographics / scanned documents /
+slides), 4 pages per question. **Regime:** judge accuracy, Qwen3-8B rubric judge, answer cap 512, pixel budget
+1,003,520, `TOPK=4` — **argv for argv the sibling campaign's reads of this same set** (jobs 206673 / 206773), and
+the six frozen eval-code checksums equal this campaign's reference set, so the files pair. **Cost:** 1.43 GPU-hours
+a read measured on 206673 (01:25:50), ≈ 5.7 for the four — the campaign ends at ≈ 112.7 of its 120 GPU-hours.
+
+**What will be reported** (next wake, when all four files exist): arm W minus the control at each seed and pooled
+over 10,000 question-seed pairs, on all 5,000 questions and **with infographics stated apart from scanned documents
+and slides**, each with its 95% interval, McNemar p and won / lost counts. **The decision stays the owner's** — this
+campaign states the cost and switches nothing on.
 
 ---
 
