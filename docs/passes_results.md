@@ -11,9 +11,11 @@ does that reach the answers after the question finetune?
 finetune of the same seed. Pass bar set by the owner on 2026-12-24: pooled difference of the two seeds **≥ +2.0 pt**
 and both seeds above 0, no other test set losing.
 
-**Where it stands (2026-12-26 12:30).** The feasibility gate passed in both its parts, so the first trained arm —
-two passes — is **training**: 377 of its 4,978 optimizer steps done (24,128 of the 318,578 rows it will see) at 12:27,
-45.8 seconds per step, which projects 63.3 of the 84 GPU-hours asked for and finishes **2026-12-28 late evening**.
+**Where it stands (2026-12-27 13:00).** The feasibility gate passed in both its parts, so the first trained arm —
+two passes — is **training, healthy and 46% done**: 2,291 of its 4,978 optimizer steps (146,624 of the 318,578 rows
+it will see) at 12:56, 46.0 seconds per step, which projects 63.6 of the 84 GPU-hours asked for and leaves about
+**34 hours**, so it still finishes **2026-12-28 late evening**. It stands 0.92 of the way through its FIRST pass:
+the second pass — the thing this campaign is asking about — begins in about 2.5 hours.
 Beside it, **both** one-pass control finetunes are now **read** on the deciding 5,000 document questions for the
 first time — judge accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773), 1.43 GPU-hours
 each — and each passed all three checks the law puts on a control read, including the one that could have stopped the
@@ -128,11 +130,34 @@ Wall time asked for the full run, measured not guessed: one pass of this exact r
 resumable: after a preemption it restarts in the same directory from its last saved checkpoint, losing at most 250
 steps (about 3.4 h).
 
-**Health at 24,128 of 318,578 rows seen** (step 377 of 4,978, 2026-12-26 12:27): 0 NaN / 0 infinite loss points,
-0 out-of-memory, 0 traceback, gradient norm 5.7 at the last logged point, 45.8 seconds per step. Its first pass sees
-the control's rows in the control's order, so the two training losses must track each other, and they do: mean over
-the last ten logged points **1.0145** against the control's **1.0188** over the same rows seen (epochs 0.113 to
-0.149) — a plumbing signal, not a result; a training loss decides nothing here (owner's rule).
+**Health at 146,624 of 318,578 rows seen** (step 2,291 of 4,978 = 0.92 of the first pass, 2026-12-27 12:56):
+0 NaN / 0 infinite loss points in all 229 logged points, 0 out-of-memory, 0 traceback, 46.0 seconds per step
+(measured over the 1,914 steps since the last wake), loss 0.924 at the last logged point.
+
+Its first pass sees the control's rows in the control's order, so the two training losses must track each other — and
+they do, to within 0.02, all the way through the pass (`expQ/passes/armA_curve_vs_D.txt`, read from each run's own
+records, 0 GPU-h):
+
+| Rows seen (as a share of one pass) | Two-pass arm A: training loss | Arm A: learning rate | One-pass control D: training loss | Control D: learning rate | Arm A − control (loss) |
+|---|---|---|---|---|---|
+| 10–15% | 1.029 | 2.96e-5 | 1.027 | 2.77e-5 | +0.001 |
+| 25–35% | 0.953 | 2.68e-5 | 0.950 | 2.21e-5 | +0.003 |
+| 45–55% | 0.875 | 2.37e-5 | 0.864 | 1.58e-5 | +0.011 |
+| 65–75% | 0.870 | 2.06e-5 | 0.855 | 9.52e-6 | +0.015 |
+| 85–93% | 0.866 | 1.76e-5 | 0.844 | 3.49e-6 | +0.022 |
+
+Arm A's loss sits a little **above** the control's late in the pass for a reason that is the arm itself: one linear
+schedule stretched over two passes still holds the learning rate at 1.76e-5 where the one-pass control has already
+decayed to 3.49e-6, and a model still moving does not sit at the bottom of its loss. The same cause explains the
+gradient norms (median 1.65 for arm A against 0.96 for the control, 6 points above 20 against 2, largest 127.6
+against 31.7): both runs clip every gradient at norm 1.0 (`max_grad_norm: 1.0`), so a spike is bounded by
+construction and none of them moved the loss. **All of this is plumbing, not a result — a training loss decides
+nothing here (owner's rule); the campaign's question is settled by gate 1 and gate 2, after training.**
+
+One consequence of the single listed difference, written down so no later reader calls it an unlisted one: warm-up is
+configured as a *share* of the schedule (`warmup_steps: 0.05`), so arm A warms up over about 249 steps where the
+one-pass control took about 124. That is the same setting producing a longer schedule, which is exactly what "one
+linear schedule over two passes" means.
 
 Nothing is known yet about the campaign's question: **no model with more than one pass of page pretraining exists.**
 
@@ -156,16 +181,34 @@ Reference points already on disk, for the reader's bearings — judge accuracy (
 
 The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions and **14.8 to 15.2 pt** on
 the 5,000. The owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it
-on documents today. The two control seeds land 0.4 pt apart on the 5,000 questions (66.5 / 66.8), against a measured
-standard error of 0.56 pt per seed — the seed-to-seed spread of the one-pass recipe is inside the read's own noise,
-which is what makes a pooled two-seed difference of +2 pt a meaningful bar.
+on documents today.
+
+**How far apart two seeds of the SAME recipe land on the deciding set — measured here, not transferred.** The two
+control finetunes differ only in their training seed, so comparing them question by question measures the noise any
+arm's gain has to beat (`expQ/passes/armC_seed_spread_5000.txt`, 0 GPU-h, 6 s):
+
+| Judge accuracy (%, higher better), 5,000 document questions, paired question by question | Seed 43 (%) | Seed 42 (%) | Seed 43 − seed 42 (pt) | Paired SE (pt) | 95% interval (pt) | Won / lost | Exact McNemar p |
+|---|---|---|---|---|---|---|---|
+| All three sources (n = 5,000 paired) | 66.8 | 66.5 | **+0.4** | 0.5 | [−0.6, +1.3] | 307 / 289 | 0.486 |
+| Infographics (n = 1,667) | 51.2 | 49.4 | +1.8 | 0.9 | [+0.1, +3.7] | 131 / 101 | 0.057 |
+| Scanned document pages (n = 1,666) | 73.8 | 74.4 | −0.6 | 0.9 | [−2.5, +1.1] | 109 / 119 | 0.551 |
+| Slides (n = 1,667) | 75.6 | 75.7 | −0.1 | 0.7 | [−1.6, +1.3] | 67 / 69 | 0.932 |
+
+Two seeds of one recipe are therefore **not shown to differ** on the whole set (+0.4 pt, interval covering 0,
+p = 0.49), and the paired standard error measured here on these two models, 0.5 pt, matches the 0.54 pt the set's
+own power study measured on a different pair of finetunes (`docs/big_document_test.md` section 3). That is what makes
+the owner's bar — a pooled two-seed difference of at least +2 pt with both seeds positive — a bar an arm can only
+clear by moving something real. It also warns that a **single source** can swing nearly 2 pt between seeds
+(infographics +1.8), so per-source rows report and never decide.
 
 ### What is already paid for, at 0 GPU-h, so the deciding reads can pair
 
 - **The code the reads depend on has not moved.** The nine checksums the page-rebuild read prints are identical today
   to those of job 198524, which wrote the one-pass model's rebuild files (`expQ/passes/g0b_md5_check.txt`, 9 of 9).
-  Of the six the answer reads depend on, the four the read launcher prints are identical to all three control reads'
-  own logs (jobs 199747, 199748, 201221), and the remaining two are identical to job 198524's log
+  Of the six the answer reads depend on, **four** are printed by the earlier control reads' own logs (jobs 199747,
+  199748, 201221) and are byte-identical today; the other two — `pisco/mm_collator.py` and `scripts/paired_judge.py`
+  — are printed by no such log, so they rest on git provenance instead (no commit has touched either file since those
+  reads' commits and the working tree is clean for both), plus job 198524's log, which printed the same two values
   (`expQ/passes/armC_md5_check.txt`). So no control model has to be re-read, and the 4 GPU-h the law reserves for
   that stays unspent.
 - **The blocking known positive the pairing must recover, on files already on disk** (job-free, 1.9 s,
@@ -209,8 +252,11 @@ which is what makes a pooled two-seed difference of +2 pt a meaningful bar.
   `armC_s43_pairing_check.txt`, `armC_s42_known_positive_5000.txt` and `armC_s43_known_positive_5000.txt`, read logs
   `expQ/lowrate/eval_rate_206673.out` and `eval_rate_206773.out`, answers under
   `expQ/passes/ctl_D_s42/eval/` and `ctl_D_s43/eval/`.
-  Five of the six checksums the answer reads depend on are printed by each job's own log and all equal the control
-  reads' (`eval_rate_206673.out:2-7`, `eval_rate_206773.out:2-7`); the judge is the Qwen3-8B rubric judge in every
+  The arm-C launcher prints **five** of the six checksums in each job's own log, and those five are identical
+  between the two reads (`eval_rate_206673.out:3-7`, `eval_rate_206773.out:2-7`). Four of the five are also printed
+  by the earlier control reads' logs; the fifth, `pisco/mm_collator.py`, and the sixth, `scripts/paired_judge.py`,
+  appear in no control read's log and rest on git provenance, as the bullet above states — a correction to an earlier
+  wording here that said all five matched the control reads' logs. The judge is the Qwen3-8B rubric judge in every
   file. The two pointer directories resolve to two different models — connector weights 6b8d9d23 (seed 42) against
   f3bc774d (seed 43), `expQ/passes/ctl_pointers.txt` section 4.
 

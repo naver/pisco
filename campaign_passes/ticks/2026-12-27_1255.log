@@ -1,0 +1,98 @@
+== campaign passes wake 2026-12-27_1255  reasons=heartbeat,scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798343702 live=206620:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=24.0 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=18 daemon=1 disk_gb=486 sig=0318649e same=48 behind=0 upstream=0 upfiles=0 upmine=0 upsib=8 uplaw=0 push_rc=0 next=wake-when_job:206620_max_60h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session fc241d7f-bb71-409b-ac89-8250af365aaa  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-27_1255   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+98 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md && echo "=== known_issues.md ===" && cat known_issues.md 2>/dev/null | head -60 && echo "=== ls ===" && ls -la
+  ↳ <persisted-output> (+15 lines)
+→ Bash: wc -l CAMPAIGN.md STATE.md known_issues.md 2>/dev/null && sed -n '1,120p' CAMPAIGN.md
+  ↳ 191 CAMPAIGN.md (+123 lines)
+→ Bash: sed -n '120,191p' CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+166 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && cat .expmon/campaign/passes/VERIFY.md 2>/dev/null; echo "=== CODEREVIEW ==="; ls -la .expmon/campaign/passes/ 2>/dev/null
+  ↳ === CODEREVIEW === (+48 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('.expmon/campaign/passes/verify.result.json')) ⏎ def walk(o,p=''): ⏎     if isinstance(o,dict): ⏎         for k,v in o.items(): walk(v,p+'/'+k) ⏎     elif isinstance(o,list): ⏎         for i,…
+  ↳ /result :: {"claims":[{"claim":"THE YARDSTICK IS COMPLETE AND PROVEN TO PAIR AT BOTH SEEDS — arm C is CLOSED. Job 206773, ft_D_s43 scores judge accuracy .6684 on the 5,000 document questions of eval_d (+47 lines)
+→ Bash: L=expQ/passes/pt_passes_206620.out && ls -la $L && echo "--- last progress lines ---" && grep -oE '[0-9]+/4978 \[[0-9:]+<[0-9:]+, +[0-9.]+s/it\]' $L | tail -3 && echo "--- tail raw ---" && tail -c 1200 $L && echo && echo "--- checkpoints --…
+  ↳ -rw-r--r-- 1 hdejean hdejean 465652 Dec 27 12:56 expQ/passes/pt_passes_206620.out (+30 lines)
+→ Bash: ls expQ/passes/ && echo "--- ctl eval files ---" && find expQ/passes/ctl_D_s42 expQ/passes/ctl_D_s43 -name '*5000*json' 2>/dev/null
+  ↳ A (+29 lines)
+→ Bash: head -40 scripts/paired_judge.py
+  ↳ """Paired comparison of two eval outputs (scripts/eval_mm_docqa.py JSON, judge-scored) on the SAME questions. (+39 lines)
+→ Bash: time python3 -I scripts/paired_judge.py expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json expQ/passes/ctl_D_s42/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json --names ctl_s43 ctl_s42 2>&1 |…
+  ↳ [paired_judge] n: A 5000, B 5000, paired 5000 (+9 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json,re ⏎ # arm A logged points from its own log ⏎ txt=open('expQ/passes/pt_passes_206620.out').read() ⏎ pts=[] ⏎ for m in re.finditer(r"\{'loss': '([0-9.]+)', 'grad_norm': '([0-9.]+)', 'learning_rate': '([0-9.e…
+  ↳ arm A logged points: 229 last epoch 0.92 (+7 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import re ⏎ txt=open('expQ/passes/pt_passes_206620.out').read() ⏎ pts=[(float(m.group(6)),float(m.group(2)),float(m.group(1))) for m in re.finditer(r"\{'loss': '([0-9.]+)', 'grad_norm': '([0-9.]+)', 'learning_rate': '(…
+  ↳ points with grad_norm>20: [(0.1406, 24.44), (0.1647, 20.37), (0.7393, 127.6), (0.7593, 30.86), (0.7634, 24.82), (0.8558, 23.27)] (+6 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json,statistics ⏎ st=json.load(open('expQ/firstshot/D/checkpoint-2489/trainer_state.json')) ⏎ h=[x for x in st['log_history'] if 'grad_norm' in x] ⏎ g=[x['grad_norm'] for x in h] ⏎ print("D grad_norm: n",len(g),…
+  ↳ D grad_norm: n 248 median 0.957 max 31.725236892700195 count>20: 2 (+12 lines)
+→ Bash: grep -m3 -iE 'max_grad_norm' expQ/passes/pt_passes_206620.out ; grep -m2 -E 'config_check|num_train_epochs' expQ/passes/pt_passes_206620.out | head -5; echo "--- task counts ---"; grep -m1 -A2 'task counts' expQ/passes/pt_passes_206620.out
+  ↳ max_grad_norm: 1.0 (+5 lines)
+→ Bash: cat .expmon/campaign/passes/points.jsonl && echo "=== probe help ===" && expmon help 2>&1 | grep -iE 'probe|point' | head -20
+  ↳ {"ts": 1798241727, "stamp": "2026-12-26_0825", "id": "two-pass-stage-is-training-and", "label": "The two-pass stage 2 is TRAINING and healthy — job 206620 on homer-012, 67 of 4,978 optimizer steps (4, (+16 lines)
+→ Bash: expmon probe 206620 --step 0.92 total_steps=4978 passes=2 steps_done=2291 rows_seen=146624 s_per_step=46.0 loss=0.9242 ce=0.8422 kd=0.164 grad_norm=1.37 lr=1.706e-5 nan=0 proj_hours=63.6 hours_left=34.3 cfg_diffs=1 cfg_unexpected=0 2>&1 | t…
+  ↳ probe recorded: 206620 @0.92 (total_steps=4978 passes=2 steps_done=2291 rows_seen=146624 s_per_step=46.0 loss=0.9242 ce=0.8422 kd=0.164 grad_norm=1.37 lr=1.706e-5 nan=0 proj_hours=63.6 hours_left=34.3
+→ Bash: expmon campaign point two-pass-stage-is-training-and 2291/4978 "arm A, two passes: 2,291 of 4,978 optimizer steps = 146,624 of 318,578 rows seen (0.92 of the first pass), 46.0 s/step, 0 NaN, projects 63.6 h of the 84 asked, 34.3 h left" 2>&…
+  ↳ point two-pass-stage-is-training-and = 2291/4978
+→ Bash: python3 -I - <<'PY' > expQ/passes/armA_curve_vs_D.txt ⏎ import json,re,statistics ⏎ txt=open('expQ/passes/pt_passes_206620.out').read() ⏎ pts=[dict(loss=float(m.group(1)),gn=float(m.group(2)),lr=float(m.group(3)),ce=float(m.group(4)),kd=flo…
+  ↳ armA_curve_vs_D — written by wake 8, 2026-12-27, from each run's OWN records (0 GPU-h, read-only) (+23 lines)
+→ Bash: grep -m2 -iE 'warmup' expQ/passes/pt_passes_206620.out | head -5; python3 -I -c " ⏎ import json ⏎ st=json.load(open('expQ/firstshot/D/checkpoint-2489/trainer_state.json')) ⏎ h=[x for x in st['log_history'] if 'loss' in x][:6] ⏎ print([(roun…
+  ↳ warmup_steps: 0.05 (+1 lines)
+→ Bash: wc -l docs/passes_results.md && cat docs/passes_results.md
+  ↳ 221 docs/passes_results.md (+221 lines)
+→ Bash: cat expQ/passes/armC_md5_check.txt
+  ↳ # Answer-file pairing check — campaign passes, wake 2 (2026-12-26 04:00). 0 GPU-h, files only. (+54 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ def rep(old,new): ⏎     global s ⏎     assert s.count(old)==1, (s.count(old), old[:70]) ⏎     s=s.replace(old,new) ⏎  ⏎ rep("""**Where it stands (2026-12-26 12:30).** The…
+  ↳ ok 21845
+→ Bash: expmon handoff tell "Seed-to-seed noise measured on the 5,000-question document set, paired: two finetunes of ONE recipe differing only in seed land +0.4 pt apart (66.8 vs 66.5), paired SE 0.5 pt, 95% CI [-0.6,+1.3], 307 won / 289 lost, McN…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 425): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Seed noise on the 5,000-question document set, paired: two finetunes of ONE recipe differing only in seed land +0.4 pt apart (.668 vs .665), paired SE 0.5 pt, CI [-0.6,+1.3], p 0.49 - not shown to differ (confirms the s…
+  ↳ news n47eac4 posted by pisco:passes: Seed noise on the 5,000-question document set, paired: two finetunes of ONE recipe differing only in seed land +0.4 pt apart (.668 vs .665), paired SE 0.5 pt, CI [ (+1 lines)
+→ Bash: expmon note -j 206620 "wake 8 health read (0 GPU-h, log only): 2,291 of 4,978 steps = 146,624 of 318,578 rows = 0.92 of pass 1, 46.0 s/step over the 1,914 steps since wake 7, projects 63.6 h of the 84 asked, 34.3 h left, due 2026-12-28 late…
+  ↳ expmon note: 108 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: PATH=$HOME/.pixi/bin:$PATH expmon campaign report --section leaves --exp passes 2>&1 | head -40
+  ↳ **Settled** (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 8 · 2026-12-27 13:00 · model claude-opus-5 · window open until 202…
+  ↳ 159 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && PATH=$HOME/.pixi/bin:$PATH expmon display --exp passes 2>&1 | tail -4
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (91 rows: 84 results + 7 runs; 0 media files)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:206620 max 40h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:206620 max 40h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -o '"[^"]\{0,20\}ARM C SEED 42[^"]\{0,10\}' .expmon/verdicts.jsonl 2>/dev/null | head -2 || grep -rl 'ARM C SEED 42' .expmon/*.jsonl 2>/dev/null
+  ↳ "--long ARM C SEED 42 \u2014 TH
+→ Bash: expmon gripe --open --search "unknown flag" 2>&1 | head -15; echo "==="; expmon gripe --open --search "verdict text" 2>&1 | head -15
+  ↳ == 4 open report(s) matching 'unknown flag', every machine, newest first == (+25 lines)
+→ Bash: expmon gripe -c defect "expmon verdict absorbs an unknown --flag into the recorded verdict TEXT instead of rejecting it: a wake typed 'expmon verdict 206673 best --long \"ARM C SEED 42 ...\"' and the stored message now starts with the liter…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && head -8 known_issues.md && echo "..." && tail -6 known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+14 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a Settled bullet from `expmon campaign report --section leaves` (and the stored verdict behind it) begins with the literal `--long` (campaign passes wake 8, 2026-12-27, job 206673) | not a rendering fault …
+  ↳ | a Settled bullet from `expmon campaign report --section leaves` (and the stored verdict behind it) begins with the lit (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -u hdejean -h -o '%i %T %M %j' 2>/dev/null | grep -E '206620' ; ls campaign_passes/ALERT campaign_passes/REQUEST campaign_passes/BLOCKED.md 2>&1 | head -3; echo "--- doc sections ---"; grep -n…
+  ↳ 206620 RUNNING 1-05:33:42 pt_passes.sbatch (+9 lines)
+Wake complete. Nothing was submitted (the one allowed submission went unused on purpose — the only training cell needs no action for ~34 h, and every gate-1 cell needs a model that does not exist yet).
+
+**What I did**
+
+- **Arm A (two passes of page pretraining) is healthy and 46% done** — job 206620: 2,291 of 4,978 optimizer steps = 146,624 of 318,578 rows = 0.92 of its *first* pass, 46.0 s/step measured over the 1,914 steps since the last wake, projecting 63.6 h of the 84 asked for, **34.3 h left, due 2026-12-28 late evening**. 0 NaN/inf in 229 logged points, 0 OOM, 0 traceback, `checkpoint-2250` on disk. The second pass — the thing the campaign actually asks about — starts in ~2.5 h.
+- **Fixed both claims the verifier downgraded to provisional:**
+  - The "two seeds land 0.4 pt apart, inside the read's own noise" claim borrowed a standard error from another recipe. I measured it directly instead (6 s, CPU, stdlib): the two one-pass control finetunes, differing only in seed, land **+0.4 pt apart on the 5,000 document questions, paired SE 0.5 pt, 95% CI [−0.6, +1.3], 307 won / 289 lost, McNemar p 0.49 — not shown to differ**. That confirms the deciding set's own 0.54-pt power figure on *these* models. One caveat the same table shows: a single source can swing 1.8 pt between seeds (infographics), so per-source rows report and never decide.
+  - The "five eval-code checksums all equal the control reads'" claim overstated by one file. Corrected everywhere: four appear in the earlier control reads' own logs; the fifth and sixth rest on git provenance plus job 198524's log. The stronger evidence of pairing stands untouched — 0 of 1,500 verdicts differ at both seeds.
+- **New health artifact** (`expQ/passes/armA_curve_vs_D.txt`): arm A's loss tracks the one-pass control within 0.02 all through the shared first pass, sitting slightly *above* late on, because one linear schedule stretched over two passes still holds the learning rate at 1.76e-5 where the control has decayed to 3.49e-6. Same cause for higher gradient norms; all clipped at 1.0, so benign. Plumbing only — a training loss decides nothing here.
+- Updated the deliverable `docs/passes_results.md`, rewrote `STATE.md`, added 3 rows to `known_issues.md`, recorded the probe/point/note, refreshed the display page, posted the seed-noise result to the three sibling campaigns, and filed one expmon defect (`expmon verdict` absorbed an unknown `--long` flag into a recorded verdict's text).
+
+**Next:** waiting on arm A to finish (`wake-when job:206620 max 40h`, `full` — the step after is the health list plus gate 1's first launch). Nothing needed from the owner; the single owner checkpoint (arm B, four passes) is not reachable before arm A answers.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:206620 max 40h", "summary": "No submission (1 allowed, unused on purpose: the only training cell needs no action for ~34 h and every gate-1 cell needs expQ/passes/A/model, which does not exist yet). A…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.3595 turns=38 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:206620 max 40h", "summary": "No submission (1 allowed, unused on purpose: the only training cell needs no action for ~34 h and every gate-1 cell needs expQ/passes/A/model, which does not exist yet). Arm A (two passes) RUNNING and healthy: 2,291 of 4,978 steps = 146,624 of 318,578 rows = 0.92 of pass 1, 46.0 s/step, projects 63.6 h of the 84 asked, 34.3 h left, due 2026-12-28 late evening; 0 NaN/inf in 229 logged points, 0 OOM, 0 traceback, checkpoint-2250 written. Fixed both verifier-downgraded claims: (1) measured the seed-to-seed spread DIRECTLY on the deciding 5,000 document questions instead of borrowing a standard error — seed 43 minus seed 42 = +0.4 pt, paired SE 0.5 pt, CI [-0.6,+1.3], 307 won / 289 lost, McNemar p 0.486, not shown to differ, matching the set's own 0.54 pt power figure; (2) corrected the eval-code md5 wording (four of six appear in the control reads' own logs, the other two rest on git provenance). New artifacts expQ/passes/armC_seed_spread_5000.txt and armA_curve_vs_D.txt (arm A's loss tra…", "launched": [], "verdicts": [], "gripes": ["defect: expmon verdict absorbs an unknown --flag into the recorded verdict TEXT instead of rejecting it (a wake's '--long' now heads a Settled bullet of job 206673); same class as the fixed 035d9e28; suggestion: reject any unknown '--' argument in the message position with exit 2"]}
+== final:
+{"next":"wake-when","wake_when":"job:206620 max 40h","summary":"No submission (1 allowed, unused on purpose: the only training cell needs no action for ~34 h and every gate-1 cell needs expQ/passes/A/model, which does not exist yet). Arm A (two passes) RUNNING and healthy: 2,291 of 4,978 steps = 146,624 of 318,578 rows = 0.92 of pass 1, 46.0 s/step, projects 63.6 h of the 84 asked, 34.3 h left, due 2026-12-28 late evening; 0 NaN/inf in 229 logged points, 0 OOM, 0 traceback, checkpoint-2250 written. Fixed both verifier-downgraded claims: (1) measured the seed-to-seed spread DIRECTLY on the deciding 5,000 document questions instead of borrowing a standard error — seed 43 minus seed 42 = +0.4 pt, paired SE 0.5 pt, CI [-0.6,+1.3], 307 won / 289 lost, McNemar p 0.486, not shown to differ, matching the set's own 0.54 pt power figure; (2) corrected the eval-code md5 wording (four of six appear in the control reads' own logs, the other two rest on git provenance). New artifacts expQ/passes/armC_seed_spread_5000.txt and armA_curve_vs_D.txt (arm A's loss tracks the one-pass control within 0.02 through pass 1, sitting slightly above late because its stretched schedule holds lr 1.76e-5 where the control decayed to 3.49e-6; grad norms higher for the same reason, all clipped at max_grad_norm 1.0). Updated docs/passes_results.md, STATE.md, known_issues.md (3 rows), probe/point/note, display page, and posted the seed-noise number to the three sibling campaigns. Spend unchanged at 6.08 GPU-h of 200 finished plus arm A in flight; 7 cells of 26.","launched":[],"verdicts":[],"gripes":["defect: expmon verdict absorbs an unknown --flag into the recorded verdict TEXT instead of rejecting it (a wake's '--long' now heads a Settled bullet of job 206673); same class as the fixed 035d9e28; suggestion: reject any unknown '--' argument in the message position with exit 2"]}
+== rc=0 secs=531
+== verify: 10/12
+== codereview: none
