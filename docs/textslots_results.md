@@ -1,8 +1,10 @@
 # Text slots — do a page's own words, compressed into extra `<MEM>` slots, make a compressed RAG model answer better?
 
 Campaign `textslots` (armed 2026-12-24, owner's question in `campaign_textslots/QUESTION.md`).
-**Status 2026-12-26: both models are trained, read at both seeds, GATE 2 DOES NOT PASS, and the owner's
-second line is filled — the same difference re-measured on 3,135 document questions never read before.**
+**Status 2026-12-27: CLOSED. Both models are trained and read at both seeds, GATE 2 DOES NOT PASS, the owner's
+second line is filled (the same difference re-measured on 3,135 document questions never read before), and the
+owner has decided not to fund the last arm (the wrong-words twin, 42 GPU-hours): the campaign closes with the
+finding as written, at 57.6 of its 115 GPU-hours.**
 
 **In one line:** training a model on pages that carry their own transcribed words as extra slots lifts judged
 answer accuracy on documents by **+2.7 points at one seed and +4.9 at the other** over the reference finetune
@@ -158,16 +160,23 @@ change plausibly behind that, and this campaign cannot separate it from the word
 Training on text slots costs **2.00× the reference finetune's time per step** (177 s against 88.7, like for like
 over steps 100→200 at the same evaluation and save cadence). Campaign spend, everything this campaign may start now done: **57.6 of 115 GPU-h** (gate 0 0.41 · the untrained
 probe 3.56 · transcription 1.30 · smokes 1.18 · the two finetunes 43.16 · the two nine-set reads 5.00 · the two
-repeat reads 3.01). The remaining 57 GPU-h are unspent, and arm N's 42 of them sit behind the owner checkpoint.
+repeat reads 3.01). The remaining 57 GPU-h go back unspent: the owner released arm N's 42 of them on 2026-12-27
+without funding it.
 
 ## 6. Are the pass marks themselves sound? (bar audit, owner REQUEST 2026-12-26, 0 GPU-h)
 
 The owner's instruction, 2026-12-25: *"the bar threshold is often too high: you need to have a look at the
 literature whenever possible to fix it."* Every pass mark of this law **not yet judged at the time of the audit**,
 against published gains for that kind of change, what this project has measured at two seeds, and the noise at the
-number's own n. **No bar was changed**, and gate 2 above was judged at **+5 pt at both seeds as written**: the
-owner's answer (`campaign_textslots/BLOCKED.md`, section 1) had not arrived when the data landed, and this law
-forbids re-reading a bar after its data.
+number's own n.
+
+**ANSWERED by the owner on 2026-12-27 ("do as recommended"):** from that date every pass mark of this law is
+written **pooled over the two seeds with both seeds positive** — gate 2 PASS = pooled ≥ +4 pt, PROMISING =
+pooled +2 to +4 pt, gate 3 = pooled ≥ +2 pt. **Gate 2 is not re-read**: its data landed before the answer and this
+law forbids re-reading a bar after its data, so its verdict stays **DOES NOT PASS** at +2.67 / +4.93 pt
+(pooled +3.80 pt), by the owner's own instruction. Noted for the successor campaign and changing nothing here:
+under the pooled wording the same +3.80 pt would have fallen in the **PROMISING** band (+2 to +4), not PASS —
+which is why the audit was worth running even though it arrived too late to change this verdict.
 
 | pass mark, as written | n per seed | 95% half-width of a paired difference (pt) | published gain for this kind of change (paper, where) | measured in pisco at two seeds (pt, documents) | verdict of the audit |
 |---|---|---|---|---|---|
@@ -204,8 +213,19 @@ What the campaign did find, and did not ask for: multi-paragraph text question a
 paragraphs) **gains +4.0 / +4.6 pt** at both seeds. Arm T's rows hold 8 chunked documents instead of 4 whole
 ones, and this campaign cannot separate that change from the words. It is a lead for a new law, not a result.
 
-**One owner decision is open** (`campaign_textslots/BLOCKED.md`): whether to spend the 42 GPU-hours of arm N,
-the wrong-words twin, to separate "the page's words" from "the extra slots". This campaign recommends **no** —
-the slot-matched image control already measured that separation at **−0.1 / +1.5 pt** for 0 extra GPU-hours, so
-arm N would buy a tighter interval around a number already near zero. Until he answers, nothing else in this law
-is left to start.
+**The last owner decision is taken, and the campaign is closed** (2026-12-27, "do as recommended"): the
+42 GPU-hours of arm N — the wrong-words twin, which would have separated "the page's words" from "the extra
+slots" — are **not spent**. The slot-matched image control had already measured that separation at
+**−0.1 / +1.5 pt** for 0 extra GPU-hours, so arm N would only have bought a tighter interval around a number
+already near zero. Nothing of this campaign runs or is queued; **57.6 of 115 GPU-hours** and **21 of 32 cells**
+were used, and the remaining 57 GPU-hours go back unspent.
+
+**What a successor should take from here** (each number paired, two seeds, judged by the same frozen judge):
+
+| finding | number | what it costs | where it goes next |
+|---|---|---|---|
+| a page's own words as extra slots do help documents, repeatably | **+3.8 pt pooled** on the law's 1,500 questions, **+3.9 pt pooled** on 3,135 never-read ones | +0.32 to +0.34 s per page at indexing, 1.5× the slots | a candidate default **only** if its cost is acceptable; it clears the owner's standing pooled ≥ +2 pt rule |
+| training on those words adds nothing over reading them untrained | **−0.6 / +1.3 pt** for 43 GPU-h | 43 GPU-h | do not re-train this recipe; read the words with the existing model instead |
+| the same slot budget spent on finer **image** slots gets there too | **−0.1 / +1.5 pt** apart from the words | **+0.002 s** per page | the cheaper knob, already available, nothing to train |
+| training on both kinds of slots makes the image-only path worse | **−2.6 pt pooled** | every page must be transcribed, forever | a chain that adopts text slots cannot fall back to images alone |
+| multi-paragraph text question answering gained | **+4.0 / +4.6 pt** at both seeds | — | a **lead, not a result**: arm T's rows hold 8 chunked documents instead of 4 whole ones, and this campaign cannot separate that from the words. It needs its own law |
