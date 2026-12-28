@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 02:55).** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 03:55).** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
@@ -22,9 +22,9 @@ document pages the two-pass model rebuilds **79.4%** of the reference page's wor
 pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
 model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire: the campaign may pay for the
 finetunes. The 20-step plumbing smoke came back clean (job 208399, 20 of 20 steps, 0 NaN, config check 4
-differences and 0 unexpected = the three the law expects for a finetune plus the smoke's own step cap), so **the
-first real finetune of the two-pass model is now training** (job 208419, seed 42, 28,000 rows = 1 epoch, about
-11 GPU-hours); the seed-43 twin follows.
+differences and 0 unexpected = the three the law expects for a finetune plus the smoke's own step cap), so **both
+finetunes of the two-pass model are now training side by side** (job 208419 seed 42, job 208456 seed 43; 28,000 rows
+= 1 epoch each, about 11 GPU-hours each, both due 2026-12-29 in the afternoon).
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -35,7 +35,7 @@ The yardstick is in place and proven to pair.
 **What is still unknown — and it is the whole question.** Nothing here says the richer slots give better *answers*.
 This project has measured a stage-2 head start of +2.3 points vanish to −0.9 / 0.0 after the question finetune
 (`docs/firstshot_dataset.md`), which is why this campaign's law calls a pre-finetune gain a reason to continue and
-never a result. The answer comes from gate 2: one finetune is now running, one to start, and four judged reads follow.
+never a result. The answer comes from gate 2: both finetunes are now running, and four judged reads follow.
 
 ---
 
@@ -320,16 +320,28 @@ stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`d
 of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
 it. Gate 2 decides.
 
-## 4. Gate 2 — do more passes change the answers? **the first finetune is training** (job 208419)
+## 4. Gate 2 — do more passes change the answers? **both finetunes are training** (jobs 208419, 208456)
 
-**State, 2026-12-29 02:55.** Gate 1 released the finetunes. The 20-step plumbing smoke of the finetune recipe ran
-clean (job 208419's predecessor 208399: 20 of 20 steps at 87.5 s per step, config check 4 differences and
-0 unexpected — the three the law expects plus the smoke's own step cap — loss 0.482 → 0.468, 0 NaN, 0 OOM,
-0 traceback, exit 0, 0.59 GPU-hours). The **seed-42 finetune of the two-pass model is now training** (job 208419,
-`expQ/passes/ft_A_s42`, 28,000 rows = 437 optimizer steps = 1 epoch, batch 1 × accumulation 64, learning rate 2e-5,
-bf16, 1,003,520 pixels, wall limit 13 h 30 min from the measured step cost × 1.25). Its seed-43 twin is next; the
-two are independent and may train side by side. Four judged reads follow (per seed: the 5,000 document questions
-that decide, and the six house sets that guard the other modalities).
+**State, 2026-12-29 03:55.** Gate 1 released the finetunes, and **both seeds are now training side by side** —
+they do not depend on each other, and the campaign's law allows two trainings at once, which saves about 11 hours of
+wall clock. Each one takes the two-pass stage-2 model (`expQ/passes/A/model`, job 206620) through the control's own
+finetune recipe, unchanged except for that start model: 28,000 rows = 437 optimizer steps = 1 epoch, batch 1 ×
+accumulation 64, learning rate 2e-5, bf16, 1,003,520 pixels.
+
+| Finetune | Job | Seed | Started | Progress at 2026-12-29 03:55 | Wall limit | Pairs against |
+|---|---|---|---|---|---|---|
+| Arm A, two-pass stage 2 | 208419 | 42 | 02:53 | 34 of 437 steps = 2,176 of 28,000 rows, 90.1 s per step | 13 h 30 min | `expQ/firstshot/ft_D_s42` |
+| Arm A, two-pass stage 2 | 208456 | 43 | 03:55 | just started | 13 h 50 min | `expQ/firstshot/ft_D_s43` |
+
+Health of the seed-42 run so far (health only — a training loss decides nothing here): config check **3 differences,
+0 unexpected**, exactly what the law requires of a full finetune; training loss 0.522 → 0.477 → 0.389 over its first
+three logged points, gradient norm 0.32 to 0.87 and never zero, 0 NaN, 0 out-of-memory, 0 traceback. Before it ran,
+the 20-step plumbing smoke of this exact recipe came back clean (job 208399: 20 of 20 steps, config check 4
+differences and 0 unexpected — the three the law expects plus the smoke's own step cap — loss 0.482 → 0.468, exit 0,
+0.59 GPU-hours).
+
+Four judged reads follow, one submission per wake: per seed, the 5,000 document questions that decide and the six
+house sets that guard photographs, text and multi-paragraph text.
 
 The table here will carry, for every arm: judge accuracy on the 5,000 document questions per seed and pooled, the
 uncompressed decoder on the same questions (**.817**, job 204890) and the gap to it, the guards (photographs, text,

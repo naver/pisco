@@ -1,0 +1,84 @@
+== campaign passes wake 2026-12-29_0355  reasons=scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798484101 live=208419:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=23.1 idle_h=0.0 min_util=- alert=1 unpushed=0 cron=18 daemon=1 disk_gb=2143 sig=40a39187 same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-in_30
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session 5f77eb99-67d0-4a25-a7ba-b621a2599b20  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-29_0355   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+99 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && echo "=== STATE.md ===" && cat STATE.md && echo "=== VERIFY.md ===" && cat VERIFY.md 2>/dev/null | head -60
+  ↳ === STATE.md === (+196 lines)
+→ Bash: wc -l CAMPAIGN.md known_issues.md && sed -n '1,120p' CAMPAIGN.md
+  ↳ 191 CAMPAIGN.md (+122 lines)
+→ Bash: sed -n '120,191p' CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -lt expQ/passes/ | head -20 && echo "--- log ---" && ls -lt expQ/passes/ft_passes_208419.out 2>/dev/null || find expQ -name "*208419*" -maxdepth 3 2>/dev/null
+  ↳ total 1560 (+21 lines)
+→ Bash: L=expQ/passes/ft_passes_208419.out && grep -n "config_check\|difference(s)" $L | head -8 && echo "--- loss points ---" && grep -o "'loss': [0-9.]*" $L | tail -5 && echo "--- progress ---" && grep -oE "[0-9]+/437 \[[^]]*\]" $L | tail -2 && e…
+  ↳ 12:29ad1852  scripts/rebuild/config_check.py (+11 lines)
+→ Bash: grep -h "'loss'" expQ/passes/ft_passes_208419.out | tail -4
+  ↳ 0%|          | 1/437 [04:10<30:17:09, 250.07s/it] (+39 lines)
+→ Bash: sed -n '1,70p' scripts/passes/ft_passes.sbatch
+  ↳ #!/bin/bash (+69 lines)
+→ Bash: grep -rl "ft_D_s43" expQ/firstshot/*.out 2>/dev/null | head -3; for f in $(grep -rl "seed=43" expQ/firstshot/ft_fs_*.out 2>/dev/null | head -3); do echo "== $f"; grep -n "config_check\] .*difference" $f | head -3; done
+  ↳ expQ/firstshot/build_init_fs_200373.out (+4 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -12
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon launch --exp passes --stage A-ft --parent 206620 --time 13:50:00 --dry-run scripts/passes/ft_passes.sbatch A 43 2>&1 | tail -15
+  ↳ would submit: sbatch --time 13:50:00 scripts/passes/ft_passes.sbatch A 43 (+3 lines)
+→ Bash: expmon launch --exp passes --stage A-ft --parent 206620 --time 13:50:00 scripts/passes/ft_passes.sbatch A 43 2>&1 | tail -8
+  ↳ Submitted batch job 208456 (+6 lines)
+→ Bash: expmon note -j 208456 "ARM A, SEED-43 FINETUNE (the second of the two gate-2 finetunes), launched in parallel with seed 42 (208419) because CAMP_MAX_TRAIN=2 allows two trainings in flight and the two seeds do not depend on each other - it s…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note -j 208456 --long "ARM A, SEED-43 FINETUNE (the second of the two gate-2 finetunes), launched in parallel with seed 42 (208419): CAMP_MAX_TRAIN=2 allows two trainings in flight and the seeds do not depend on each other, which sav…
+  ↳ expmon note: 173 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon status 2>&1 | head -12 && echo "=== gripe search ===" && expmon gripe --open --search "note words" 2>&1 | head -20
+  ↳ JOBID                 NAME    STATE        TIME      PART NODE(REASON) (+29 lines)
+→ Bash: expmon gripe --same 560105ee "ncp/pisco campaign passes wake 13: same hard refusal on a launch-intent note (173 words) that campaign law REQUIRES to carry the measured --time derivation, the md5/config-check evidence and the gpucap verdict.…
+  ↳ logged as a +1 of 560105ee (entry 852e40f7) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: grep -n "^#\|^##" docs/passes_results.md | head -30 && echo "---- tail ----" && sed -n '280,340p' docs/passes_results.md
+  ↳ 1:# How many passes of page pretraining? — results (+74 lines)
+→ Bash: python3 - <<'PY' ⏎ import re,io ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ old_head="## 4. Gate 2 — do more passes change the answers? **the first finetune is training** (job 208419)" ⏎ new_head="## 4. Gate 2 — do more passes change …
+  ↳ ok
+→ Bash: sed -n '1,42p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+41 lines)
+→ Bash: python3 - <<'PY' ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ old="""**Where it stands (2026-12-29 02:55).**""" ⏎ s=s.replace(old,"""**Where it stands (2026-12-29 03:55).**""",1) ⏎ old2="""differences and 0 unexpected = the three the l…
+  ↳ ok
+→ Bash: expmon display --exp passes 2>&1 | tail -4
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (11 rows: 0 results + 11 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the gr
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 13 · 2026-12-29 03:55 · model claude-opus-5 · window open until 20…
+  ↳ 180 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --exp passes --did "WAKE 13 - launched the SECOND gate-2 finetune so both seeds train side by side (job 208456, seed 43, scripts/passes/ft_passes.sbatch A 43, --time 13:50:00 from the see…
+  ↳ expmon note: 142 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:208419 max 12h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:208419 max 12h (+1 lines)
+**Wake 13 — campaign passes.** One submission, no code touched, no blockers.
+
+## Done
+- **Launched the second gate-2 finetune** (job 208456, seed 43) so both seeds train side by side: `scripts/passes/ft_passes.sbatch A 43` from the two-pass stage-2 model, 28,000 rows = 1 epoch, `--time 13:50:00` derived from the seed-42 run's **measured** 90.06 s/step (not the smoke's 87.45). `gpucap`: 10 free A100 nodes, per-user cap 8 with 2 in use. Confirmed RUNNING on homer-018.
+- **Health-checked the seed-42 finetune** (208419): 34 of 437 steps = 2,176 of 28,000 rows, config check `3 difference(s), 0 unexpected` — exactly what the law requires of a full finetune — loss 0.522 → 0.477 → 0.389, gradient norm 0.32–0.87 and never 0, 0 NaN / 0 out-of-memory / 0 traceback.
+- **The ALERT is about the checker, not the campaign:** wake 12's verifier hit its own turn cap and did not run, so that STATE.md is unchecked and the tick retries. The newest verdict on disk (14 supported, 1 provisional) had its single provisional already fixed by wake 12.
+- Rewrote `docs/passes_results.md` (header + gate-2 section) to both finetunes with the live health table, refreshed `display_passes.html`, rewrote `campaign_passes/STATE.md`, logged one `+1` gripe.
+
+## Running now
+| Cell | Job | Rows seen | Due today |
+|---|---|---|---|
+| Arm A finetune, seed 42 | 208419 | 2,176 of 28,000 (1 epoch) | ≈ 14:00 |
+| Arm A finetune, seed 43 | 208456 | just started | ≈ 15:00 |
+
+## Next
+When seed 42 ends: health list, then one judged read per wake — seed-42's 5,000 deciding document questions, its six house sets, then seed 43's two. Spend 72.7 GPU-h of 200 finished, ~22 h in flight; the decision lands near 103 GPU-h.
+
+## Your action
+Nothing needed.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208419 max 12h", "summary": "Launched the seed-43 finetune of arm A (job 208456, --time 13:50:00 from the seed-42 run's measured 90.06 s/step) so both gate-2 finetunes train side by side, saving ~11 h…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.7109 turns=26 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208419 max 12h", "summary": "Launched the seed-43 finetune of arm A (job 208456, --time 13:50:00 from the seed-42 run's measured 90.06 s/step) so both gate-2 finetunes train side by side, saving ~11 h of wall clock; CAMP_MAX_TRAIN=2 allows it. Seed-42 finetune (208419) is healthy at 34 of 437 steps = 2,176 of 28,000 rows: config check 3 differences / 0 unexpected, loss 0.522 -> 0.389, grad_norm never 0, 0 NaN / OOM / traceback. The ALERT is the wake-12 verifier hitting its own turn cap (it did not run; the tick retries) — not a campaign fault, and its previous single downgrade was already fixed. Updated docs/passes_results.md, display_passes.html, STATE.md; 1 submission of 1 allowed, no code written or edited. Spend 72.7 GPU-h of 200 finished, ~22 h in flight, 11 cells of 26.", "launched": ["208456 — arm A finetune seed 43 (ft_passes.sbatch A 43, 28,000 rows = 437 steps = 1 epoch, ~11 GPU-h)"], "verdicts": [], "gripes": ["+1 on 560105ee: expmon note -j <id> \"<text>\" still hard-refuses a note over 80 words and prints only the usage block, discarding the text — cost a tool turn in a turn-capped headless wake"]}
+== final:
+{"next":"wake-when","wake_when":"job:208419 max 12h","summary":"Launched the seed-43 finetune of arm A (job 208456, --time 13:50:00 from the seed-42 run's measured 90.06 s/step) so both gate-2 finetunes train side by side, saving ~11 h of wall clock; CAMP_MAX_TRAIN=2 allows it. Seed-42 finetune (208419) is healthy at 34 of 437 steps = 2,176 of 28,000 rows: config check 3 differences / 0 unexpected, loss 0.522 -> 0.389, grad_norm never 0, 0 NaN / OOM / traceback. The ALERT is the wake-12 verifier hitting its own turn cap (it did not run; the tick retries) — not a campaign fault, and its previous single downgrade was already fixed. Updated docs/passes_results.md, display_passes.html, STATE.md; 1 submission of 1 allowed, no code written or edited. Spend 72.7 GPU-h of 200 finished, ~22 h in flight, 11 cells of 26.","launched":["208456 — arm A finetune seed 43 (ft_passes.sbatch A 43, 28,000 rows = 437 steps = 1 epoch, ~11 GPU-h)"],"verdicts":[],"gripes":["+1 on 560105ee: expmon note -j <id> \"<text>\" still hard-refuses a note over 80 words and prints only the usage block, discarding the text — cost a tool turn in a turn-capped headless wake"]}
+== rc=0 secs=365
+== verify: 14/16
+== news n32f874 posted for pisco:passes by its tick: NUMBERS AND NAMES STAY BOUND: numbers with both neighbours in order 44.9 → 52.8 = +7.9 pt [+5.4, +10.4] (n 330); numbers rebuilt +3.5 [+0.8, +6.2]; numbers with label words +6.7 [+4.0, +9.4]; names in order +6.2 [+4.2, +8.3]; shuffle floors 7.1% control / 7.7% arm; this is NOT a comparison with the first-shot rebuild's +5.9 pt
+== news nb62720 posted for pisco:passes by its tick: The realised task mix equals the control's to 0.1 pt on all five tasks (expQ/passes/armA_taskmix_pooled.txt), under either denominator (280,016 / 140,008 and 286,640 / 143,398 draws) — no unlisted second difference
+== news n3dd72f posted for pisco:passes by its tick: THE FINETUNE RECIPE IS PROVEN TO RUN FROM THE TWO-PASS MODEL (job 208399, 20-step smoke, 0.59 GPU-h; plumbing only): 20/20 steps at 87.45 s/step, loss 0.4822 → 0.4676, grad_norm 0.3965/0.3398, 0 NaN/inf/OOM/traceback, eval Rouge-1 .8156, config check 4 differences / 0 unexpected
+== codereview: none
