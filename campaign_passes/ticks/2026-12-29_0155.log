@@ -1,0 +1,147 @@
+== campaign passes wake 2026-12-29_0155  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798476902 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=23.6 idle_h=0.2 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=2170 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208321_max_4h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:208321 (ended)   (NEXT was: wake-when job:208321 max 4h)
+== session 0def54d3-ab17-4bce-9b72-81028eaaf120  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-29_0155   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+100 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ # CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Bash: sed -n '120,240p' CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+167 lines)
+→ Bash: cat known_issues.md 2>/dev/null | head -120
+  ↳ <persisted-output> (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon logs 208321 40 2>&1 | tail -50; echo "=== state ==="; sacct -j 208321 -o JobID,State,ExitCode,Elapsed,NodeList,AllocTRES -P 2>/dev/null | head -5
+  ↳ ==> /beegfs/scratch/user/hdejean/pisco/expQ/passes/recall_208321.out (last 40) <== (+46 lines)
+→ Bash: grep -n -i -E "md5|plumbing|pages .* words|stride|wrote |records|spec|Traceback|CUDA out of memory" expQ/passes/recall_208321.out | head -40
+  ↳ 14:=== plumbing: a_docqa 5 pages === (+7 lines)
+→ Bash: sed -n '1,16p' expQ/passes/recall_208321.out; echo "--- counts ---"; python3 -I -c " ⏎ import json ⏎ for f in ['expQ/passes/recall/a_docqa.json','expQ/passes/recall/a_heldout.json','expQ/firstshot/recall/d_docqa.json','expQ/firstshot/recall…
+  ↳ GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-bd3ac06b-91e1-0f29-7708-7b6c3d6e3617) (+22 lines)
+→ Bash: ls -la scripts/longdoc/recall_pair.py && head -40 scripts/longdoc/recall_pair.py && echo "=== usage ===" && grep -n "add_argument" scripts/longdoc/recall_pair.py
+  ↳ -rw-r--r-- 1 hdejean hdejean 3193 Nov 17 02:35 scripts/longdoc/recall_pair.py (+44 lines)
+→ Bash: ls expQ/firstshot/recall_198524.out 2>/dev/null || find expQ -maxdepth 2 -name "recall_198524*" 2>/dev/null | head
+  ↳ expQ/firstshot/recall_198524.out
+→ Bash: echo "--- 198524 md5 block ---" && grep -E "^[0-9a-f]{8}  " expQ/firstshot/recall_198524.out | sort > /tmp/md5_198524.txt && cat /tmp/md5_198524.txt && echo "--- 208321 ---" && grep -E "^[0-9a-f]{8}  " expQ/passes/recall_208321.out | sort >…
+  ↳ --- 198524 md5 block --- (+107 lines)
+→ Bash: mkdir -p expQ/passes/gate1 && python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_docqa.json --a expQ/firstshot/recall/d_docqa.json --b expQ/passes/recall/a_docqa.json 2>&1 | tee expQ/passes/gate1/gate1_gold_A_minus_D.tx…
+  ↳ ref 360 / A 360 / B 360 pages; paired on 360 (+5 lines)
+→ Bash: python3 -I scripts/longdoc/recall_pair.py --ref expQ/rebuild/recall/ref_heldout.json --a expQ/firstshot/recall/d_heldout.json --b expQ/passes/recall/a_heldout.json 2>&1 | tee expQ/passes/gate1/gate1_heldout_A_minus_D.txt; echo "=== null con…
+  ↳ ref 100 / A 100 / B 100 pages; paired on 100 (+10 lines)
+→ Bash: sed -n '1,30p' scripts/evalcheck/binding.py; grep -n "add_argument" scripts/evalcheck/binding.py
+  ↳ """Label-and-value check: do the slots keep a value TOGETHER WITH what it refers to? (+36 lines)
+→ Bash: timeout 900 python3 -I scripts/evalcheck/binding.py --ref expQ/rebuild/recall/ref_docqa.json --model D=expQ/firstshot/recall/d_docqa.json A=expQ/passes/recall/a_docqa.json --pair D,A 2>&1 | tee expQ/passes/gate1/gate1_binding_A_vs_D.txt
+  ↳ pages / passages scored: 360   window W=5 (+16 lines)
+→ Bash: cat scripts/passes/ft_passes.sbatch; echo "=== git status of launcher ==="; git log --oneline -1 -- scripts/passes/ft_passes.sbatch; git status --porcelain scripts/passes/
+  ↳ #!/bin/bash (+76 lines)
+→ Bash: ls -la expQ/passes/ | head -40; echo "=== any ft cfg/smoke ==="; ls -d expQ/passes/ft_* 2>/dev/null
+  ↳ total 1142 (+39 lines)
+→ Bash: cat expQ/passes/ft_passes_204716.out; echo "=== dir ==="; ls -la expQ/passes/ft_A_s42_cfg/
+  ↳ [config_check] /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_A_s42_cfg/training_config.yaml vs /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml; allowed: ['model_name_o (+11 lines)
+→ Bash: ls expQ/firstshot/ft_fs_*.out 2>/dev/null | head; sacct -j 201166,201167 -o JobID,JobName,State,Elapsed,NodeList -P 2>/dev/null | head -8
+  ↳ expQ/firstshot/ft_fs_196583.out (+10 lines)
+→ Bash: grep -a "task counts" expQ/passes/pt_passes_206620.out | tail -3; echo "---control---"; grep -a "task counts" expQ/firstshot/pt_fs_196755.out | tail -3
+  ↳ 94%|█████████▍| 4675/4978 [59:53:06<3:43:47, 44.31s/it][mm-pretrain] task counts pid=3378460 rows=35002: {'cauldron': {'find': 1657, 'image_ae': 3268, 'text': 8011, 'desc': 2431, 'image_cont': 838, 'i (+7 lines)
+→ Bash: cat > /tmp/taskmix.py <<'EOF' ⏎ import ast, re, sys, collections ⏎ def mix(path): ⏎     last={} ⏎     for line in open(path, errors='ignore'): ⏎         i=line.find('[mm-pretrain] task counts pid=') ⏎         if i<0: continue ⏎         s=li…
+  ↳ == arm A (2 passes, job 206620) (+15 lines)
+→ Bash: sed -n '60,75p' expQ/passes/armA_curve_vs_D.txt
+  ↳ loss band around arm A's four largest spikes (17 points each, no step change at any): (+11 lines)
+→ Bash: cat >> expQ/passes/armA_taskmix_pooled.txt <<'EOF' ⏎  ⏎ Re-derivation command (stdlib only, reads the two training logs; the script is /tmp/taskmix.py, reproduced in ⏎ campaign_passes/STATE.md): take the LAST "[mm-pretrain] task counts pid=…
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon launch --exp passes --stage A-ft_smoke --parent 206620 --time 1:10:00 --dry-run scripts/passes/ft_passes.sbatch A 42 20 2>&1 | tail -25
+  ↳ would submit: sbatch --time 1:10:00 scripts/passes/ft_passes.sbatch A 42 20 (+3 lines)
+→ Bash: expmon runs --exp passes 2>&1 | head -20
+  ↳ expmon runs: unknown argument '--exp' (+1 lines)
+→ Bash: expmon runs passes 2>&1 | head -20
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+8 lines)
+→ Bash: expmon launch --exp passes --stage A-ft_smoke --parent 206620 --time 1:10:00 scripts/passes/ft_passes.sbatch A 42 20 2>&1 | tail -10
+  ↳ Submitted batch job 208399 (+6 lines)
+→ Bash: expmon note -j 208399 "INTENT: the 20-step PLUMBING SMOKE the law requires before a full training run (CAMPAIGN.md Arms/Rules: 'Before a full training run: the CPU cfg cell and a 20-step smoke'), for the FIRST finetune of arm A (two passes …
+  ↳ expmon note: 147 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon verdict 208321 best "GATE 1(i), PAGE REBUILD, ARM A vs CONTROL D — COMPLETED 0:0 02:13:34 homer-018 = 2.23 GPU-h. Health: plumbing printed 'pages 5 words [79, 58, 18, 22, 32] stride {8}', both passes wrote their full record count (a_…
+  ↳ verdict recorded: 208321 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon probe 208321 gold_pages_n=360 gold_recall_A=0.794 gold_recall_D=0.749 gold_diff_pt=4.5 gold_ci_lo_pt=2.3 gold_ci_hi_pt=6.7 heldout_pages_n=100 heldout_recall_A=0.826 heldout_recall_D=0.699 heldout_diff_pt=12.7 num_ordered_diff_pt=7.9…
+  ↳ probe recorded: 208321 (gold_pages_n=360 gold_recall_A=0.794 gold_recall_D=0.749 gold_diff_pt=4.5 gold_ci_lo_pt=2.3 gold_ci_hi_pt=6.7 heldout_pages_n=100 heldout_recall_A=0.826 heldout_recall_D=0.699 
+→ Bash: expmon note --exp passes --did "WAKE 11 - gate 1(i) read and PASSED: a second pass of page pretraining makes the slots hold MORE of a page. Job 208321 (2.23 GPU-h) rebuilt 360 gold pages + 100 held-out dense pages from arm A's slots; paired…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp passes --did "WAKE 11 - gate 1(i) read and PASSED: a second pass of page pretraining makes the slots hold more of a page (job 208321, 2.23 GPU-h, 360 gold + 100 held-out dense pages, paired with scripts/longdoc/recall_pair…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --exp passes --did "WAKE 11 - gate 1(i) read and PASSED: a second pass of page pretraining makes the slots hold more of a page (job 208321, 2.23 GPU-h, 360 gold + 100 held-out dense pages, paired with scripts/longdoc/recall_pair…
+  ↳ expmon note: 124 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon handoff tell "Campaign passes, gate 1: a SECOND pass of the same page-pretraining rows (stage 2, 159k rows, one linear schedule, job 206620) raises what the slots rebuild of a page a lot — page word recall +4.5 pt on 360 gold documen…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 512): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Campaign passes, gate 1: a SECOND pass over the same stage-2 page rows raises page word recall +4.5 pt on 360 gold document pages (.794 vs .749, sign p 1.2e-12) and +12.7 pt on 100 held-out dense pages, so not memorisat…
+  ↳ news n76476d posted by pisco:passes: Campaign passes, gate 1: a SECOND pass over the same stage-2 page rows raises page word recall +4.5 pt on 360 gold document pages (.794 vs .749, sign p 1.2e-12) an (+1 lines)
+→ Bash: wc -l docs/passes_results.md && cat docs/passes_results.md
+  ↳ 356 docs/passes_results.md (+356 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import re, pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎  ⏎ old_start = "**Where it stands (2026-12-28 23:25).**" ⏎ old_end = "about two hours.\n" ⏎ i = t.index(old_start); j = t.index(o…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ i = t.index("## 3. Gate 1") ⏎ j = t.index("## 4. Gate 2") ⏎ new = """## 3. Gate 1 — do more passes change what the slots hold? **firs…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ p = pathlib.Path('docs/passes_results.md') ⏎ t = p.read_text() ⏎ old = """(286,640 task draws counted for arm A over 8 worker counters, 143,398 for the control over 4; the shares are draws, ⏎ so the…
+  ↳ ok (+1 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ import pathlib ⏎ a = pathlib.Path('expQ/passes/armA_taskmix_pooled.txt') ⏎ t = a.read_text().replace("the script is /tmp/taskmix.py, reproduced in\ncampaign_passes/STATE.md", "the script is copied verbatim at the en…
+  ↳ == arm A (2 passes, job 206620) (+7 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -8
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (9 rows: 0 results + 9 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the grid
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -c "^|" known_issues.md && tail -12 known_issues.md
+  ↳ 118 (+12 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | a wake compares the nine recall checksums its job printed against the control job's block with `diff` and the two blocks do not match (campaign passes wake 11, 2026-12-29, jobs 208321 vs 198524) | not a co…
+  ↳ rows: 120
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign report --section leaves 2>&1 | head -60; echo "=== queue ==="; squeue -u hdejean -o "%.9i %.14j %.8T %.10M %.9P %R" 2>/dev/null
+  ↳ **Settled** (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 11 · 2026-12-29 01:55 · model claude-opus-5 · window open until 20…
+  ↳ 164 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign point --help 2>&1 | head -20; echo "=== list ==="; expmon campaign point 2>&1 | head -20
+  ↳ point <id> <value> ["what it counts"]  |  point <id> --close "<why>" (+6 lines)
+→ Bash: expmon campaign point two-pass-stage-is-training-and --close "arm A finished 4,978/4,978 steps = 318,578 rows = 2 of 2 passes (job 206620, COMPLETED 0:0, 63.8 GPU-h); the training this point tracked is done" 2>&1 | tail -3; expmon campaign …
+  ↳ point two-pass-stage-is-training-and closed (+1 lines)
+→ Bash: expmon gripe --open --search "runs --exp" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "point id" 2>&1 | head -20
+  ↳ == 50 open report(s) matching 'runs --exp', every machine, newest first == (+40 lines)
+→ Bash: expmon gripe --same 2608fddf "pisco/passes wake 11, 2026-12-29: 'expmon campaign point gate2-answers-on-5000-questions 0/4' answered 'point gate-answers-on-questions = 0/4' — the 2 and the 5000 were stripped, so the id no longer names the g…
+  ↳ logged as a +1 of 2608fddf (entry ae51b523) -> /home/hdejean/.claude/feedback/ncp.log (+1 lines)
+→ Bash: PATH=$HOME/.pixi/bin:$PATH expmon display --exp passes 2>&1 | tail -4
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (93 rows: 84 results + 9 runs; 0 media files)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:208399 max 2h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:208399 max 2h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon check 2>&1 | tail -8; echo "=== smoke ==="; squeue -j 208399 -o "%.9i %.8T %.10M %R" 2>/dev/null; tail -3 expQ/passes/ft_passes_208399.out 2>/dev/null
+  ↳ 204808     RUNNING    OK (+11 lines)
+Gate 1's page-rebuild read is in, and it releases the gate.
+
+## Done this wake
+- **Gate 1(i) read and paired** (job 208321, COMPLETED, 2.23 GPU-h). A **second pass over the same page-pretraining rows** makes the compressed slots hold markedly more of a page:
+
+| Share of the reference page's words rebuilt from the slots alone (%, higher better), paired page by page | One-pass control (%) | Two-pass arm A (%) | Difference (pt) | 95% interval (pt) | Pages better / worse |
+|---|---|---|---|---|---|
+| 360 gold document pages (the deciding half) | 74.9 | 79.4 | **+4.5** | [+2.3, +6.7] | 210 / 88 |
+| 100 dense PDF pages no stage 2 ever trained on | 69.9 | 82.6 | **+12.7** | [+8.9, +16.6] | 87 / 13 |
+| Control file paired with itself (null control) | 74.9 | 74.9 | +0.000 | [0, 0] | 0 / 0 |
+
+- Numbers kept **with both neighbours in order**: 44.9 → 52.8 = **+7.9 pt** [+5.4, +10.4]. For scale, the whole first-shot dataset rebuild bought +5.9 pt on that same reading.
+- The gain is **not memorisation** — pages outside the training set gain nearly three times as much.
+- Gate 1 is a stop, and ±1.2 pt was the "no change" band, so it **does not fire**. The no-finetune answer read is demoted to a report.
+- Verifier's one downgrade from last wake fixed by measurement: the task mix is re-derived with a script written into the artifact (`expQ/passes/armA_taskmix_pooled.txt`) — arm A equals the control to 0.1 pt on all five tasks under either denominator.
+- Deliverable `docs/passes_results.md` rewritten (new status block, four gate-1 tables); display page rebuilt; one line posted to the dependent campaign `textonly`.
+
+## Running now
+- **20-step finetune smoke** (job 208399, homer-019) — the plumbing check the law requires before a full training run. 0.4 GPU-h, due ≈ 02:55.
+
+## Next
+Full finetune of arm A seed 42, then seed 43 (one submission per wake, 11 GPU-h each), then the four judged reads of gate 2 — which is what actually decides the campaign.
+
+**Still unknown, and it is the whole question:** nothing here says richer slots give better *answers*. This project has watched a +2.3-pt stage-2 head start become −0.9 / 0.0 pt after the question finetune.
+
+**Your action: nothing.** Spend 72.1 GPU-h of 200.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208399 max 2h", "summary": "Gate 1(i) came back and RELEASES the gate: a second pass over the same page-pretraining rows raises what the compressed slots rebuild of a page by +4.5 pt on 360 gold docum…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.7666 turns=55 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208399 max 2h", "summary": "Gate 1(i) came back and RELEASES the gate: a second pass over the same page-pretraining rows raises what the compressed …", "launched": ["208399 — 20-step finetune smoke of arm A seed 42 (scripts/passes/ft_passes.sbatch A 42 20), the plumbing check the law r…"], "verdicts": [{"jobid": "208321", "verdict": "best", "note": "Gate 1(i) page rebuild, arm A vs control D. COMPLETED 0:0, 02:13:34 homer-018 = 2.23 GPU-h. Health: plumbing printed 'pa…"}], "gripes": ["+1 on 2608fddf (defect): expmon campaign point silently strips digits from an id — 'gate2-answers-on-5000-questions' was…", "+1 on b265b8a7 (wish): expmon runs is still the only subcommand refusing '--exp <label>' while launch, display, grid and…"]}
+== final:
+{"next":"wake-when","wake_when":"job:208399 max 2h","summary":"Gate 1(i) came back and RELEASES the gate: a second pass over the same page-pretraining rows raises what the compressed slots rebuild of a page by +4.5 pt on 360 gold document pages (.794 vs the one-pass control's .749, [+2.3, +6.7], 210 better / 88 worse, sign p 1.2e-12) and by +12.7 pt on 100 dense PDF pages no stage 2 ever trained on (.826 vs .699), so it is a better page-rebuilding skill and not memorisation; the control file paired with itself gives exactly 0.000 pt. Numbers kept with both neighbours in order 44.9 -> 52.8 = +7.9 pt [+5.4, +10.4], against the +5.9 pt the whole first-shot dataset rebuild bought on the same reading. Job 208321 healthy (exit 0, 2.23 GPU-h, 360 + 100 records written, nine code md5s equal to the control job 198524's). Gate 1 is a stop and does not fire, so the finetunes are released and gate 1(ii), the no-finetune answer read, is demoted to a report. The wake's single allowed submission went to the 20-step finetune smoke the law requires before a full training run (208399, RUNNING). Last wake's verifier downgrade is fixed by measurement: the realised task mix is re-derived with a script written verbatim into expQ/passes/armA_taskmix_pooled.txt and equals the control's to 0.1 pt on all five tasks under either denominator. NOTHING is yet known about answers - gate 2 (two finetunes, four judged reads) decides, and this project has watched a +2.3-pt stage-2 head start become -0.9 / 0.0 pt after the question finetune. Spend 72.1 GPU-h of 200; 9 cells of 26.","launched":["208399 — 20-step finetune smoke of arm A seed 42 (scripts/passes/ft_passes.sbatch A 42 20), the plumbing check the law requires before a full training run; --time 1:10:00 from 86 s/step measured on control finetune 201166; ~0.4 GPU-h"],"verdicts":[{"jobid":"208321","verdict":"best","note":"Gate 1(i) page rebuild, arm A vs control D. COMPLETED 0:0, 02:13:34 homer-018 = 2.23 GPU-h. Health: plumbing printed 'pages 5 words [79, 58, 18, 22, 32] stride {8}', both passes wrote full record counts (360 gold, 100 held-out dense), 0 traceback, 0 OOM; nine code md5s equal job 198524's. Gold pages .794 vs .749 = +4.5 pt [+2.3, +6.7], 210/88, sign p 1.2e-12; held-out dense .826 vs .699 = +12.7 pt [+8.9, +16.6]; null self-pair exactly 0.0. Gate 1's stop does NOT fire."}],"gripes":["+1 on 2608fddf (defect): expmon campaign point silently strips digits from an id — 'gate2-answers-on-5000-questions' was stored as 'gate-answers-on-questions', losing the gate number and the test-set size; suggested accepting [a-z0-9-] or refusing with the id it would store","+1 on b265b8a7 (wish): expmon runs is still the only subcommand refusing '--exp <label>' while launch, display, grid and campaign all take it; the positional 'expmon runs passes' works"]}
+== rc=0 secs=722
+== verify: 14/15
+== codereview: none

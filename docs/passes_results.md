@@ -13,21 +13,26 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-28 23:25).** The feasibility gate passed in both its parts, and the first trained arm —
-**two passes of page pretraining — has finished training**: job 206620 ran 4,978 of 4,978 optimizer steps (318,578
-rows = 2 full passes of the 159,289 training rows) in 63.8 GPU-hours on one A100, in one segment with no preemption,
-and passed every line of the campaign's health list (table in section 2b). Its model is on disk at
-`expQ/passes/A/model`. **The first reading of it is now running** (job 208321, about 2.1 GPU-hours): gate 1, which
-asks whether a second pass changed what the compressed slots hold of a page — 360 gold document pages and 100
-held-out dense PDF pages, rebuilt from the slots alone and paired page by page against the one-pass control.
-Beside it, **both** one-pass control finetunes are **read** on the deciding 5,000 document questions — judge accuracy
-**66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773), 1.43 GPU-hours each — and each passed all
-three checks the law puts on a control read, including the one that could have stopped the campaign: the 1,500 gating
-rows inside the 5,000 give back each model's stored 1,500-question file with **0 of 1,500 verdicts differing, at both
-seeds**. So the yardstick is in place and proven to pair.
-**Still nothing is known about the campaign's question**: a trained model exists, but no reading of it does. A
-training loss decides nothing here (the owner's rule); gate 1 and gate 2 decide, and gate 1's first half lands in
-about two hours.
+**Where it stands (2026-12-29 01:55).** The feasibility gate passed in both its parts; the first trained arm —
+**two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
+rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
+**gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
+document pages the two-pass model rebuilds **79.4%** of the reference page's words against the one-pass control's
+**74.9%** = **+4.5 points** [+2.3, +6.7], 210 pages better and 88 worse (sign test p = 1.2e-12). On 100 dense PDF
+pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
+model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire: the campaign may pay for the
+finetunes, and the first of them — a 20-step plumbing smoke — is launched (job 208399).
+
+Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
+accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
+the law puts on a control read, including the one that could have stopped the campaign: the 1,500 gating rows inside
+the 5,000 give back each model's stored 1,500-question file with **0 of 1,500 verdicts differing, at both seeds**.
+The yardstick is in place and proven to pair.
+
+**What is still unknown — and it is the whole question.** Nothing here says the richer slots give better *answers*.
+This project has measured a stage-2 head start of +2.3 points vanish to −0.9 / 0.0 after the question finetune
+(`docs/firstshot_dataset.md`), which is why this campaign's law calls a pre-finetune gain a reason to continue and
+never a result. The answer comes from gate 2: two finetunes (11 GPU-hours each) and four judged reads away.
 
 ---
 
@@ -160,8 +165,14 @@ campaign changes the *number of passes* and nothing else, so a drifted mix would
 | Find on the page | 9.1 | 9.2 | .10 |
 | Page continuation | 4.6 | 4.6 | .05 |
 
-(286,640 task draws counted for arm A over 8 worker counters, 143,398 for the control over 4; the shares are draws,
-so they wander a few tenths around the configured share in both runs alike.)
+How to re-derive it (`expQ/passes/armA_taskmix_pooled.txt`, stdlib, 0 GPU-h): take the **last** `[mm-pretrain] task
+counts pid=…` line of **each** worker process in each run's own log and pool them. Arm A shows 8 worker counters
+because the data loader re-creates its 4 workers at the pass boundary; the one-pass control shows 4. The shares are
+draws, so they wander a few tenths around the configured share in both runs alike. The table above counts
+`image_ae_over_cap` as a draw of its own (286,640 draws for arm A, 143,398 for the control); folding it back into
+page rebuild instead (280,016 and 140,008 draws) reads text 53.0 / 52.9, page rebuild 18.8 / 18.9, describe
+14.1 / 14.1, find 9.4 / 9.4, continuation 4.8 / 4.7 — **equal to 0.1 pt on all five tasks under either denominator**,
+which is the claim.
 
 The model written at the end — `expQ/passes/A/model`, 1.89 GB decoder + 1.84 GB compressor + 84 MB connector — has a
 configuration **content-identical** to the one-pass control's model (same 8 tokens per slot, same spread slot layout,
@@ -218,32 +229,87 @@ instability, and says nothing about the answers — which gate 1 and gate 2 meas
 Nothing is known yet about the campaign's question: a two-pass model now **exists**, but **no reading of it does** —
 that is gate 1, running, and gate 2, after the finetunes.
 
-## 3. Gate 1 — do more passes change what the slots hold? **first half running** (job 208321)
+## 3. Gate 1 — do more passes change what the slots hold? **first half IN, and it releases the gate** (job 208321)
 
 Gate 1 is a **stop**, not a pass: the campaign only spends the 22 GPU-hours of finetunes if a second pass changed
-either what the slots rebuild of a page or what they answer without a finetune. It has two reads, and the campaign's
-cap of one submission per wake makes them serial.
+either what the slots rebuild of a page or what they answer without a finetune. **Stop rule, written before the data:**
+if *both* (i) on the gold pages and (ii) land inside ±1.2 points of the one-pass control, the campaign stops and goes
+to the owner. The same stop fires if page word recall *falls* by 3 points or more with its whole interval below zero.
+**Either read landing outside ±1.2 points releases the gate** — and read (i) lands at +4.5 points, so the gate is
+released and read (ii) becomes a report.
+
+Job 208321 ran both page-rebuild passes in one job on one node (homer-018, COMPLETED exit 0, 2 h 13 min = **2.23
+GPU-hours**), rebuilt each page from the compressed slots alone, and was paired page by page against the one-pass
+control's stored rebuild of the same pages. Health: the plumbing pass printed `pages 5 words [79, 58, 18, 22, 32]
+stride {8}`, both passes wrote their full record count (360 and 100), 0 traceback, 0 out-of-memory. The nine code
+checksums it printed are identical to those of job 198524, which wrote the control's files, so the two pair.
+
+### (i) Page words rebuilt from the slots alone — **+4.5 points**, outside the band
+
+| Judge-free reading: share of the reference page's words the slots alone rebuild (%, higher is better), paired page by page | One-pass control D (%) | Two-pass arm A (%) | Arm A − control (pt, + = more of the page kept) | 95% interval (pt) | Pages better / worse | Sign test p |
+|---|---|---|---|---|---|---|
+| **All three sources (n = 360 gold document pages)** | **74.9** | **79.4** | **+4.5** | **[+2.3, +6.7]** | **210 / 88** | **1.2e-12** |
+| Infographics (n = 120) | 60.5 | 65.9 | +5.4 | [+1.1, +9.8] | 85 / 28 | 7.3e-08 |
+| Scanned document pages (n = 120) | 79.3 | 83.6 | +4.3 | [+0.4, +8.2] | 73 / 35 | 3.3e-04 |
+| Slides (n = 120) | 84.8 | 88.8 | +3.9 | [+1.1, +6.8] | 52 / 25 | 2.8e-03 |
+| Pages whose own answer string appears in the rebuilt text (count of 360, higher better) | 208 | 225 | +17 pages | — | — | — |
+
+Null control run on the same code in the same minute: the control's file paired **against itself** gives exactly
+**+0.000 pt** on every row, 0 pages better and 0 worse — so the +4.5 is not an artefact of the pairing script
+(`expQ/passes/gate1/gate1_null_DvsD.txt`).
+
+### (i-bis) The same, on 100 dense pages no stage 2 ever trained on — **+12.7 points**, so it is not memorisation
+
+| Share of the reference page's words rebuilt (%, higher better), paired page by page | One-pass control D (%) | Two-pass arm A (%) | Difference (pt) | 95% interval (pt) | Pages better / worse | Sign test p |
+|---|---|---|---|---|---|---|
+| Held-out dense PDF pages (n = 100, `slotcheck_dense100_heldout`) | 69.9 | 82.6 | **+12.7** | [+8.9, +16.6] | 87 / 13 | 1.3e-14 |
+
+This is the reading that separates the two things a second pass could be doing. If the gain were the model
+*memorising* the 159,353 rows it now sees twice, pages outside that training set would gain nothing. They gain
+**almost three times as much** as the gold evaluation pages. What a second pass buys is a better page-rebuilding
+skill, not a stored copy of the pages it trained on.
+
+### Numbers and names kept **together with what they refer to** — reported, deciding nothing
+
+Same files, same 360 pages, scored by `scripts/evalcheck/binding.py` (the gate-0 instrument). "In order" = the value
+is rebuilt **and** its nearest neighbour on each side of the reference page is still beside it — the reading that
+catches two table cells swapped inside one row.
+
+| Reading (%, higher is better), paired per page | One-pass control D (%) | Two-pass arm A (%) | Difference (pt) | 95% interval (pt) | Pages |
+|---|---|---|---|---|---|
+| Numbers rebuilt at all | 73.9 | 77.4 | +3.5 | [+0.8, +6.2] | 336 |
+| Numbers rebuilt with at least half their label words beside them | 63.5 | 70.1 | +6.7 | [+4.0, +9.4] | 336 |
+| **Numbers with both neighbours in order** | **44.9** | **52.8** | **+7.9** | **[+5.4, +10.4]** | 330 |
+| Capitalised names rebuilt at all | 81.5 | 85.6 | +4.1 | [+2.0, +6.3] | 353 |
+| Capitalised names with both neighbours in order | 61.3 | 67.5 | +6.2 | [+4.2, +8.3] | 350 |
+
+Floors (the same score after the rebuilt text's own values are shuffled among their places, lower is better) stay far
+below both models on every row: numbers in order 7.1% for the control and 7.7% for arm A, names in order 9.8% and
+10.5% — so what moved is binding, not a larger bag of loose values. (Word recall reads 75.4 / 79.8% in this table
+against 74.9 / 79.4% above because this instrument scores only the 336 pages that carry at least one number.)
+
+For scale: the whole **first-shot dataset rebuild** — a new, larger, more varied stage-2 training set, the previous
+campaign's main effort — bought +5.9 pt on "numbers with both neighbours in order". **Running the OLD dataset a
+second time buys +7.9 pt on the same reading, on the same 330 pages, measured by the same code.**
+
+### (ii) Answers with no finetune at all — now a report, not a gate
 
 | Read | What it measures | n | Against | State |
 |---|---|---|---|---|
-| (i) Page rebuild, gold document pages | share of the page's words the slots alone rebuild (%, higher better) | 360 pages, 120 per source | the one-pass control D on the same pages (`expQ/firstshot/recall/d_docqa.json`, job 198524) | **running**, job 208321, ~2.1 GPU-h |
-| (i-bis) Page rebuild, held-out dense PDF pages — **reports only** | the same, on 100 dense pages no stage 2 ever trained on | 100 pages | the control D on the same pages (`expQ/firstshot/recall/d_heldout.json`, job 198525) | **running**, same job |
-| (ii) Answers with **no finetune at all** | judge accuracy (%, higher better) on the 1,500 gating document questions, straight from the stage-2 model | 1,500 questions | the control D's stored read, **60.3%** (job 201221) | not launched (next wake) |
+| (ii) Answers straight from the stage-2 model, **no finetune** | judge accuracy (%, higher better) on the 1,500 gating document questions | 1,500 questions | the control D's stored read, **60.3%** (job 201221) | not launched; the gate no longer depends on it |
 
-**The stop rule, written before the data:** if *both* (i) on the gold pages and (ii) land inside ±1.2 points of the
-one-pass control, the campaign stops and goes to the owner — a pass that changes neither what the slots rebuild nor
-what they answer leaves the finetune nothing new to use. The same stop fires if page word recall falls by 3 points or
-more with its whole confidence interval below zero (repeating rows would have cost the slots their general content).
-Either read landing outside ±1.2 points releases the gate.
+It is still worth its 1.3 GPU-hours, because it is the one reading that says whether richer slots already answer
+better *before* a finetune touches them — but it can no longer stop or release anything, so it queues behind the two
+finetunes, which are the critical path to gate 2.
 
-Two corrections to the launch plan, made this wake before any GPU-hour was spent, both cheapening the gate:
+### What gate 1 does and does not establish
 
-- The one-pass control's rebuild of the 100 held-out dense pages **is already on disk**
-  (`expQ/firstshot/recall/d_heldout.json`, 100 records, written by job 198525 whose nine code checksums are identical
-  to those of the job that wrote the gold-page file and to today's files). An earlier plan would have re-made it: that
-  saves a 40-minute pass.
-- The reference transcription for those held-out pages is `expQ/rebuild/recall/ref_heldout.json`, not
-  `ref_dense100.json`, which belongs to a different page set.
+It establishes, on 460 pages and with a null control at exactly zero, that **a second pass over the same page rows
+makes the compressed slots hold substantially more of a page**, on evaluation pages and three times more so on pages
+the training never saw. It establishes **nothing about answers**. This project has already watched a +2.3-point
+stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`docs/firstshot_dataset.md`), and the law
+of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
+it. Gate 2 decides.
 
 ## 4. Gate 2 — do more passes change the answers? **not run yet** (gated by gate 1)
 
