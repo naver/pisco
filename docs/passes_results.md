@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 01:55).** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 02:55).** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
@@ -21,7 +21,10 @@ document pages the two-pass model rebuilds **79.4%** of the reference page's wor
 **74.9%** = **+4.5 points** [+2.3, +6.7], 210 pages better and 88 worse (sign test p = 1.2e-12). On 100 dense PDF
 pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
 model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire: the campaign may pay for the
-finetunes, and the first of them — a 20-step plumbing smoke — is launched (job 208399).
+finetunes. The 20-step plumbing smoke came back clean (job 208399, 20 of 20 steps, 0 NaN, config check 4
+differences and 0 unexpected = the three the law expects for a finetune plus the smoke's own step cap), so **the
+first real finetune of the two-pass model is now training** (job 208419, seed 42, 28,000 rows = 1 epoch, about
+11 GPU-hours); the seed-43 twin follows.
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -32,7 +35,7 @@ The yardstick is in place and proven to pair.
 **What is still unknown — and it is the whole question.** Nothing here says the richer slots give better *answers*.
 This project has measured a stage-2 head start of +2.3 points vanish to −0.9 / 0.0 after the question finetune
 (`docs/firstshot_dataset.md`), which is why this campaign's law calls a pre-finetune gain a reason to continue and
-never a result. The answer comes from gate 2: two finetunes (11 GPU-hours each) and four judged reads away.
+never a result. The answer comes from gate 2: one finetune is now running, one to start, and four judged reads follow.
 
 ---
 
@@ -288,9 +291,15 @@ below both models on every row: numbers in order 7.1% for the control and 7.7% f
 10.5% — so what moved is binding, not a larger bag of loose values. (Word recall reads 75.4 / 79.8% in this table
 against 74.9 / 79.4% above because this instrument scores only the 336 pages that carry at least one number.)
 
-For scale: the whole **first-shot dataset rebuild** — a new, larger, more varied stage-2 training set, the previous
-campaign's main effort — bought +5.9 pt on "numbers with both neighbours in order". **Running the OLD dataset a
-second time buys +7.9 pt on the same reading, on the same 330 pages, measured by the same code.**
+For scale, and deciding nothing (this law lists the binding readings as "reported"): the same instrument, the same
+330 pages and the same code read **+5.9 pt [+2.8, +9.1]** for the step that *replaced* the stage-2 training set
+wholesale — the previous campaign's set 39.0% → the first-shot set shown once 44.9% (job 206311, gate 0) — and
+**+7.9 pt [+5.4, +10.4]** for the step that shows **that same first-shot set twice instead of once** (44.9% →
+52.8%). **These two numbers are not a comparison of two recipes.** They are two consecutive steps of one chain,
+measured from different baselines, they share the 44.9% point, their 95% intervals overlap over most of their
+width, and no test was run between the two differences. What they support is only this: a second pass over the
+rows the stage 2 already has moves this reading by an amount of the same ORDER as changing the dataset did. Which
+of the two is larger is not established here, and this campaign is not designed to establish it.
 
 ### (ii) Answers with no finetune at all — now a report, not a gate
 
@@ -311,7 +320,16 @@ stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`d
 of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
 it. Gate 2 decides.
 
-## 4. Gate 2 — do more passes change the answers? **not run yet** (gated by gate 1)
+## 4. Gate 2 — do more passes change the answers? **the first finetune is training** (job 208419)
+
+**State, 2026-12-29 02:55.** Gate 1 released the finetunes. The 20-step plumbing smoke of the finetune recipe ran
+clean (job 208419's predecessor 208399: 20 of 20 steps at 87.5 s per step, config check 4 differences and
+0 unexpected — the three the law expects plus the smoke's own step cap — loss 0.482 → 0.468, 0 NaN, 0 OOM,
+0 traceback, exit 0, 0.59 GPU-hours). The **seed-42 finetune of the two-pass model is now training** (job 208419,
+`expQ/passes/ft_A_s42`, 28,000 rows = 437 optimizer steps = 1 epoch, batch 1 × accumulation 64, learning rate 2e-5,
+bf16, 1,003,520 pixels, wall limit 13 h 30 min from the measured step cost × 1.25). Its seed-43 twin is next; the
+two are independent and may train side by side. Four judged reads follow (per seed: the 5,000 document questions
+that decide, and the six house sets that guard the other modalities).
 
 The table here will carry, for every arm: judge accuracy on the 5,000 document questions per seed and pooled, the
 uncompressed decoder on the same questions (**.817**, job 204890) and the gap to it, the guards (photographs, text,
