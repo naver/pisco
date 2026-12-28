@@ -8,12 +8,13 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-27 (wake 17): gate 1 is CLOSED in full at both training seeds; both of gate 2's trained
+**Status 2026-12-28 (wake 18): gate 1 is CLOSED in full at both training seeds; both of gate 2's trained
 comparisons — how many question rows, and at which learning rate — are read and closed. The owner answered the
-two open questions the same day: every pass mark of this campaign is now read on the two training seeds
-POOLED into one 3,000-question test (same +2-point level), and the 500,000-row rung runs at ONE seed in the
-form the owner chose — the paper's recipe at the paper's size, with NO pretraining (job 207829, about 40 hours
-of one A100; its read is already chained behind it, job 207830).**
+two open questions on 2026-12-27: every pass mark of this campaign is read on the two training seeds POOLED
+into one 3,000-question test (same +2-point level), and the 500,000-row rung runs at ONE seed in the form the
+owner chose — the paper's recipe at the paper's size, with NO pretraining. That rung is **half trained**:
+1,785 of 3,539 steps at 2026-12-28 20:05, 41.2 seconds per step, about 20 hours of training left and a
+3-hour read chained behind it (jobs 207829 and 207830). Nothing else is open.**
 1. **One pretraining stage before the question finetune is what makes compression work on plain text at all.**
    The same finetune with no pretraining answers 37.8 % / 29.3 % of the two question sets at the first seed and
    39.1 % / 31.3 % at the second; with text pretraining first it answers 71.3 % / 70.8 % and 70.7 % / 71.9 %.
@@ -35,7 +36,12 @@ net question in three thousand — so the larger finetune is still not recommend
 real (the interval excludes zero). What the pooled reading does change: 28,000 rows now qualify as "the
 smallest size whose step to the next size up is inside ±2 points", which the per-seed reading denied.
 Honest summary: **the step from 28,000 to 100,000 rows buys about 1 to 2 points of multi-hop text and nothing
-out-of-domain — real, but smaller than the level this campaign calls worth its cost.**
+out-of-domain — real, but smaller than the level this campaign calls worth its cost.** Read instead under the
+project-wide bar the owner lowered on 2026-12-28 (pooled gain of at least 2 standard errors, both seeds
+positive, and a pass on a test this small counts only as a *hint* to confirm elsewhere), the multi-hop step
+would clear that hint bar — +1.97 points is 2.58 standard errors — and the out-of-domain step would not
+(1.48). **This campaign keeps the bar written into its law before its cells ran, so its verdict is unchanged**;
+the full side-by-side is the table in "Gate 2's first deciding difference" below.
 
 **Gate 2 (at which learning rate): CLOSED at both seeds — no difference registered.** Training the same
 100,000 rows at a learning rate of 0.00002 instead of 0.0001 moves **+0.5 and −0.3 points** on the deciding
@@ -278,6 +284,26 @@ difference to the next size up is inside ±2 pt" — now **selects 28,000 rows**
 outside it and the clause then selected no size at all. **The pass-bar question therefore changed no verdict
 about 100,000 rows; it only let the smaller size be named.**
 
+**THE SAME READING UNDER THE PROJECT-WIDE BAR THE OWNER LOWERED ON 2026-12-28** (`CLAUDE.md`, "Setting a
+campaign's pass bar"; an armed campaign keeps the bar of its own law and reports the project reading beside
+it). That rule, for a test of 1,500 questions or fewer, is: **pooled gain ≥ 2 standard errors, both seeds
+positive — and a pass there is only a HINT, to be confirmed on other questions before anything is adopted.**
+Standard error of a paired difference = √(won + lost) / n pairs.
+
+| deciding set (pooled, n 3,000 pairs) | difference (pt) | standard error (pt) | difference ÷ standard error | 2-SE level (pt) | both seeds positive? | project rule (hint) | this law's +2-pt level |
+|---|---|---|---|---|---|---|---|
+| **HotpotQA at 10 paragraphs** | **+1.97** | 0.76 | **2.58** | +1.52 | yes (+2.3 / +1.7) | **passes (a hint)** | **misses by 0.03 pt** |
+| MRQA, 256-token chunks | +1.07 | 0.72 | 1.48 | +1.44 | yes (+0.9 / +1.3) | does not pass | misses |
+| MRQA, one chunk (reported) | +0.90 | 0.71 | 1.27 | +1.41 | no (+1.9 / −0.1) | does not pass | misses |
+
+**Nothing in this campaign changes.** The verdict of record stays the one above — 100,000 rows are not
+recommended over 28,000 — because an armed campaign keeps the bar written into its own law before the cells
+ran. What the project rule adds is one line of context for whoever re-uses these numbers: on multi-hop text
+the step up to 100,000 rows would clear the project's small-test hint bar, on out-of-domain text it would not,
+and the project's own rule calls that a hint needing confirmation on other questions, not an adoption. It is
+also a bar lowered **after** these numbers were on disk, which `CLAUDE.md` names as the thing not to go
+looking for — so it is reported here once, next to the pre-registered verdict, and never used to re-open it.
+
 Where the gain sits, at both seeds: the multi-hop **bridge** questions, **+3.3 pt** [+0.8, +5.6] p .009 at seed
 42 and **+2.2 pt** [−0.3, +4.4] p .093 at seed 43 (n 1,197), while **comparison** questions give −1.7 and
 −0.3 pt (n 303). On MRQA no source moves at both seeds in the same direction beyond the noise: BioASQ +4.0 /
@@ -294,6 +320,12 @@ The owner funded this rung on 2026-12-27 in one form: **the paper's recipe at th
 of one A100 (job 207829; the three-part read is already queued behind it, job 207830). What it asks: the same
 finetune at 100,000 rows with no pretraining collapsed to 37.8 % / 29.3 % — **can 4.5 times the question rows
 build the compressor-to-decoder connector that 100,000 rows could not?**
+
+**Progress at 2026-12-28 20:05** (training only; nothing is read yet): **1,785 of 3,539 steps = 50 %**,
+228,480 of 452,959 rows seen, 41.2 seconds per step, so about **20 hours left** of a 60-hour wall. Health:
+training loss **1.318 → 0.625** (first to latest logged point), in-training eval loss **1.218 → 1.035 →
+0.625** at steps 400 / 800 / 1,200, gradient norms 0.03 to 0.07 (never 0), **0 NaN, 0 out-of-memory, 0
+traceback** in its own log, checkpoints written at steps 1,000 and 1,500.
 
 How it will be read, fixed here before it lands:
 - **Deciding, one knob changed: this rung minus the 100,000-row rung with no pretraining** (arm F seed 42,

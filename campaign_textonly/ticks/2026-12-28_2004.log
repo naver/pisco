@@ -1,0 +1,111 @@
+== campaign textonly wake 2026-12-28_2004  reasons=scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798455842 live=207829:RUNNING,207830:PENDING running=1 pending=1 problems=0 problems_other=0 new=0 gpuh24=20.4 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=18 daemon=1 disk_gb=2298 sig=a4e9d804 same=40 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=wake-when_job:207829,207830_max_20h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== session fb22c24f-9bdf-47eb-a613-e7be361cffec  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ # Wake brief — campaign textonly — 2026-12-28_2004   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+122 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && ls -la && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+28 lines)
+→ Bash: grep -n '^## ' CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '40,200p' CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '104,160p' CAMPAIGN.md
+  ↳ ## Budget and caps (+56 lines)
+→ Bash: cat VERIFY.md
+  ↳ # VERIFY — campaign textonly — 2026-12-27_2334   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+20 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) (+245 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/textonly/ft_to_207829.out && tail -5 expQ/textonly/ft_to_207829.out && echo "=== grep errors ===" && grep -ciE 'error|traceback|out of memory|nan' expQ/textonly/ft_to_207829.out && echo "…
+  ↳ Exit code 1 (+184 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -d expQ/textonly/ft_Z500fromF_s42/checkpoint-* 2>/dev/null | tail -5; echo "=== loss lines ==="; grep -oE "\{'loss': [0-9.]+, 'grad_norm': [0-9.e+-]+, 'learning_rate': [0-9.e-]+, 'epoch': [0-9.]+\…
+  ↳ expQ/textonly/ft_Z500fromF_s42/checkpoint-1000 (+6 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -o "'loss': [0-9.]*" expQ/textonly/ft_to_207829.out | head -3; echo "---tail---"; grep -o "'loss': [0-9.]*" expQ/textonly/ft_to_207829.out | tail -4; echo "=== eval ==="; grep -o "eval_loss[^,]*…
+  ↳ 'loss':  (+13 lines)
+→ Bash: grep -n "'loss'" expQ/textonly/ft_to_207829.out | tail -8 | cut -c1-400
+  ↳ 4520:{'loss': '0.6638', 'grad_norm': '0.04248', 'learning_rate': '6.811e-05', 'epoch': '0.3532'} (+7 lines)
+→ Bash: grep -n "'loss'" expQ/textonly/ft_to_207829.out | head -3 | cut -c1-200; echo "=== eval_loss lines ==="; grep -n "eval_loss" expQ/textonly/ft_to_207829.out | cut -c1-260
+  ↳ 4384: (+25 lines)
+→ Bash: ls expQ/textonly/gate2/ && echo "=== pooled Z28 ===" && cat expQ/textonly/gate2/gate2_pooled_Z28_pairings.txt
+  ↳ gate2_L_gap_to_uncompressed.txt (+47 lines)
+→ Bash: for f in gate2_s42_Z28_pairings.txt gate2_s43_Z28_pairings.txt; do echo "=== $f ==="; grep -E "^##|^ALL" expQ/textonly/gate2/$f; done
+  ↳ === gate2_s42_Z28_pairings.txt === (+25 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && sed -n '/Gate 2/,/Gate 3/p' CAMPAIGN.md | head -60
+  ↳ - **Gate 2 — how large the finetune must be, and at which rate (n 1,500 per set per seed, paired, read POOLED over the two seeds as gate 1 now is; one start `expQ/firstshot/D/model`).** Differences: * (+5 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && wc -l docs/textonly_reference.md && grep -n '^#\|^##\|^###' docs/textonly_reference.md
+  ↳ 490 docs/textonly_reference.md (+12 lines)
+→ Bash: sed -n '238,292p' docs/textonly_reference.md
+  ↳ ### Gate 2's first deciding difference — are 100,000 finetune rows worth more than 28,000? **READ AT BOTH SEEDS** (+54 lines)
+→ Bash: sed -n '/^## Setting a campaign.s pass bar/,/^## /p' CLAUDE.md | head -30
+  ↳ ## Setting a campaign's pass bar (+15 lines)
+→ Bash: cd /tmp && python3 -c " ⏎ import math ⏎ for name,b,c,n in [('HotpotQA pooled',290,231,3000),('MRQA chunked pooled',250,218,3000),('MRQA onechunk pooled',238,211,3000)]: ⏎     d=(b-c)/n; se=math.sqrt(b+c)/n ⏎     print(f'{name}: diff={d*100:…
+  ↳ HotpotQA pooled: diff=1.967 pt  SE=0.761 pt  ratio=2.58 SE  bar2SE=1.52 pt (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "Where the gain sits, at both seeds" docs/textonly_reference.md && sed -n '278,284p' docs/textonly_reference.md
+  ↳ 281:Where the gain sits, at both seeds: the multi-hop **bridge** questions, **+3.3 pt** [+0.8, +5.6] p .009 at seed (+7 lines)
+→ Bash: cat > /tmp/to_insert.md <<'EOF' ⏎ **THE SAME READING UNDER THE PROJECT-WIDE BAR THE OWNER LOWERED ON 2026-12-28** (`CLAUDE.md`, "Setting a ⏎ campaign's pass bar"; an armed campaign keeps the bar of its own law and reports the project readin…
+  ↳ inserted at line 281
+→ Bash: sed -n '1,64p' docs/textonly_reference.md
+  ↳ # Text-only PISCO — the reference read (campaign `textonly`) (+62 lines)
+→ Bash: python3 - <<'PY' ⏎ p='docs/textonly_reference.md' ⏎ s=open(p).read() ⏎  ⏎ old_status = """**Status 2026-12-27 (wake 17): gate 1 is CLOSED in full at both training seeds; both of gate 2's trained ⏎ comparisons — how many question rows, and a…
+  ↳ ok
+→ Bash: sed -n '/^### Gate 2.s third difference/,/^### Gate 2.s second deciding/p' docs/textonly_reference.md
+  ↳ ### Gate 2's third difference — the whole published question set, with no pretraining: **RUNNING, one seed** (+20 lines)
+→ Bash: python3 - <<'PY' ⏎ p='docs/textonly_reference.md' ⏎ s=open(p).read() ⏎ old = """How it will be read, fixed here before it lands:""" ⏎ new = """**Progress at 2026-12-28 20:05** (training only; nothing is read yet): **1,785 of 3,539 steps = 5…
+  ↳ ok
+→ Bash: expmon help 2>&1 | grep -iE "^\s*(probe|note|handoff|point)" | head -20
+  ↳ probe / note / verdict and shows in grid / display like a SLURM run. Runs nothing itself (+5 lines)
+→ Bash: expmon probe 207829 --step 1785 s_per_step=41.2 train_loss=0.6248 eval_loss=0.6251 rows_seen=228480 pct=50 2>&1 | tail -3
+  ↳ probe recorded: 207829 @1785 (s_per_step=41.2 train_loss=0.6248 eval_loss=0.6251 rows_seen=228480 pct=50)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+→ Bash: expmon note -j 207829 "HALF-WAY HEALTH CHECK, no action taken (wake 18, scheduled: the previous wake's 'max 20h' cap fired while both jobs are still live). 1,785 of 3,539 steps = 50% = 228,480 of 452,959 rows seen, 41.2 s/step measured over…
+  ↳ expmon note: 121 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon gripe --open --search "wake-when max" 2>&1 | head -30; echo "=== search2 ==="; expmon gripe --open --search "light model" 2>&1 | head -30
+  ↳ == 9 open report(s) matching 'wake-when max', every machine, newest first == (+21 lines)
+→ Bash: expmon gripe -c gap "campaign tick (textonly wake 18, 2026-12-28_2004): a wake-when whose MAX CAP fires — no condition met, no new results, no alert, and no 'full' second line in NEXT — still ran tier=full on the pinned claude-opus-5. The h…
+  ↳ logged (gap) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: expmon handoff tell "Under the project bar lowered on 2026-12-28 (pooled gain >= 2 standard errors on a small test, both seeds positive = a HINT), campaign textonly's one pre-registered size reading flips label but not verdict: tripling tex…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 555): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "Sizing a text question finetune: 28,000 -> 100,000 rows is +1.97 pt on multi-hop text (2.58 SE, both seeds positive = hint-level pass under the project's new bar) and +1.07 pt out-of-domain (1.48 SE, no pass). textonly …
+  ↳ news nafcc29 posted by pisco:textonly: Sizing a text question finetune: 28,000 -> 100,000 rows is +1.97 pt on multi-hop text (2.58 SE, both seeds positive = hint-level pass under the project's new bar (+1 lines)
+→ Bash: expmon display --exp textonly 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textonly.html   (28 rows: 0 results + 28 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the 
+→ Bash: timeout 120 expmon campaign report --section leaves --exp textonly 2>&1 | head -40
+  ↳ **Settled** (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && cat > STATE.md <<'ENDSTATE' ⏎ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 18 · 2026-12-28 20:04 · model claude-opus-5 · reason: the…
+  ↳ 243 STATE.md
+→ Bash: printf 'wake-when job:207829,207830 max 26h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:207829,207830 max 26h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '/THE SAME READING UNDER THE PROJECT-WIDE BAR/,/^### /p' docs/textonly_reference.md | head -32 && echo "...[file lines:]" && wc -l docs/textonly_reference.md && git status --short docs/textonl…
+  ↳ **THE SAME READING UNDER THE PROJECT-WIDE BAR THE OWNER LOWERED ON 2026-12-28** (`CLAUDE.md`, "Setting a (+35 lines)
+Nothing needed from you — the campaign is mid-run and healthy.
+
+## Done this wake (no job launched, no GPU-hour spent)
+
+**Why I was up:** the previous wake's 20-hour safety cap fired while both jobs are still live. No alert, no owner file, no new result.
+
+**The 500,000-row text finetune is half trained and healthy** (job 207829): 1,785 of 3,539 steps = 228,480 of 452,959 rows, 41.2 seconds per step, about 20 hours of training left inside a 60-hour wall. Training loss 1.318 → 0.625, in-training eval loss 1.218 → 1.035 → 0.625, gradient norms never zero, zero errors/NaN/out-of-memory in its log, checkpoints saved at steps 1,000 and 1,500. Its three-part reading job (207830) stays chained behind it.
+
+**Three CPU-only pieces of bookkeeping:**
+
+1. The verifier's one downgrade from the last wake is applied: the size verdict now carries `provisional:` (the *recommendation* turns on 0.03 of a point — one question in 3,000; the *direction* does not).
+2. The campaign's size reading is now reported under the project-wide bar the owner lowered on 2026-12-28, beside this campaign's own verdict, which does not change:
+
+| Deciding set (two seeds pooled, n = 3,000 pairs) | Gain of 100,000 over 28,000 rows (pt, judge accuracy) | Standard error (pt) | Gain ÷ standard error | Project bar (2 SE = a hint) | This campaign's law (+2 pt) |
+|---|---|---|---|---|---|
+| Multi-hop text (HotpotQA, 10 paragraphs) | **+1.97** | 0.76 | **2.58** | **passes — a hint only** | misses by 0.03 pt |
+| Out-of-domain text (MRQA, 256-token chunks) | +1.07 | 0.72 | 1.48 | does not pass | misses |
+
+Both caveats are written down: the project bar was lowered *after* these numbers existed, and the project's own rule calls a pass on a test this small a hint to confirm elsewhere — so it is reported once, never used to re-open the verdict.
+3. `docs/textonly_reference.md` updated (status, the table above, the running rung's progress); display refreshed; one expmon gap filed (a cap-fired wake with nothing new ran the expensive model); one news line posted to the sibling campaigns.
+
+## Next
+Waiting on both jobs (`wake-when job:207829,207830 max 26h`). When they end: health-check the cell, pair it against the no-pretraining 100,000-row rung (deciding) and the text-pretrained one (the owner's second-seed condition), write the result, then close the campaign.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:207829,207830 max 26h", "summary": "No-op wake on the science (the previous wake's 20h cap fired; nothing new, no owner file, no failure). The 500,000-row text finetune (job 207829) is 1,785 of 3,539 …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.0893 turns=39 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:207829,207830 max 26h", "summary": "No-op wake on the science (the previous wake's 20h cap fired; nothing new, no owner file, no failure). The 500,000-row text finetune (job 207829) is 1,785 of 3,539 steps = 50%, 41.2 s/step, ~20.1 h left of a 60 h wall; loss 1.318 -> 0.625, eval loss 1.218 -> 1.035 -> 0.625, grad_norm never 0, 0 error/NaN/OOM/traceback, checkpoints at steps 1000 and 1500; its chained read 207830 stays PENDING (afterok). 0 of 2 submissions used, 0 GPU-h spent. CPU-only work: (1) applied the verifier's one downgrade — the pooled size verdict now carries `provisional:` in STATE.md and the deliverable (the recommendation turns on 0.03 pt = one question of 3,000; the direction does not); (2) reported the campaign's pre-registered size reading under the project bar lowered 2026-12-28, beside this law's verdict, which is unchanged: 100k - 28k rows = +1.97 pt on multi-hop text (2.58 SE, both seeds positive -> clears the project's small-test HINT bar) and +1.07 pt out-of-domain (1.48 SE, no pass), with both cave…", "launched": [], "verdicts": [], "gripes": ["gap: a wake-when whose max cap fires (no condition met, nothing new, no `full` line in NEXT) still ran the pinned claude-opus-5 instead of the light bookkeeping model; suggestion: default such a wake to light and print its reason as `cap`, not `scheduled`"]}
+== final:
+{"next":"wake-when","wake_when":"job:207829,207830 max 26h","summary":"No-op wake on the science (the previous wake's 20h cap fired; nothing new, no owner file, no failure). The 500,000-row text finetune (job 207829) is 1,785 of 3,539 steps = 50%, 41.2 s/step, ~20.1 h left of a 60 h wall; loss 1.318 -> 0.625, eval loss 1.218 -> 1.035 -> 0.625, grad_norm never 0, 0 error/NaN/OOM/traceback, checkpoints at steps 1000 and 1500; its chained read 207830 stays PENDING (afterok). 0 of 2 submissions used, 0 GPU-h spent. CPU-only work: (1) applied the verifier's one downgrade — the pooled size verdict now carries `provisional:` in STATE.md and the deliverable (the recommendation turns on 0.03 pt = one question of 3,000; the direction does not); (2) reported the campaign's pre-registered size reading under the project bar lowered 2026-12-28, beside this law's verdict, which is unchanged: 100k - 28k rows = +1.97 pt on multi-hop text (2.58 SE, both seeds positive -> clears the project's small-test HINT bar) and +1.07 pt out-of-domain (1.48 SE, no pass), with both caveats written down (bar lowered after the data existed; a small-test pass is a hint, not an adoption); (3) rewrote docs/textonly_reference.md (status block, project-bar table, running-rung progress), refreshed the display, recorded a probe and a ledger note on 207829, posted one news line to the siblings. Nothing waits on the owner; BLOCKED.md absent.","launched":[],"verdicts":[],"gripes":["gap: a wake-when whose max cap fires (no condition met, nothing new, no `full` line in NEXT) still ran the pinned claude-opus-5 instead of the light bookkeeping model; suggestion: default such a wake to light and print its reason as `cap`, not `scheduled`"]}
+== rc=0 secs=544
+== verify: 8/13
+== codereview: none
