@@ -26,8 +26,7 @@ deleting the `GUESS:` marker; `expmon campaign preflight` refuses while one is l
 - L78: - **On acceptance:** nothing is switched on by the wake. Of the five parts of a proper judge this project has three: the judge is frozen for the wake (`scripts/judge_*.py`, `scripts/paired_judge.py` are "never" in "## Patchable" and `CAMP_PATCH_LINES=0`), its blocking known positive runs at every gate (uncompressed − `ft_D_s42` ≥ +10 pt on documents), and every comparison is paired per question on sets no arm tuned …
 
 ## Always yours: what live campaigns already use
-- textarm: - **Set in campaign.conf by the pisco chat on 2026-12-26 (the wake may not edit it, hard rule 3):** `CAMP_PARTITIONS='gpu gpu-be'` (the reads and CPU cells run on `gpu-be`), `CAMP_COMMIT_PATHS='scripts/passes docs/passes_results.md'`, `CAMP_RELATED='textarm' …
 - textonly: - **Three campaigns of this project are live (2026-12-26):** `textslots` (page transcription as extra slots; 2 finetunes ending, then reads), `textarm` (more text rows in the finetune; 2 finetunes running, 2 more to come from `expQ/firstshot/D/model`) and `t …
 
 ## Checker findings
-- ⚠ retros: 7 of 14 past retro(s) are never named: instr, longchunk, longread, qafreeze, qcomp, qmem, spread
+- ⚠ retros: 7 of 15 past retro(s) are never named: instr, longchunk, longread, qafreeze, qcomp, qmem, spread

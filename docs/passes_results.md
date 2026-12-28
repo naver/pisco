@@ -13,18 +13,21 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-28 02:25).** The feasibility gate passed in both its parts, so the first trained arm —
-two passes — is **training, healthy and 67% done**: 3,348 of its 4,978 optimizer steps (214,272 of the 318,578 rows
-it will see) at 42:55, 46.1 seconds per step, which projects 63.7 of the 84 GPU-hours asked for and leaves about
-**21 hours**, so it finishes **2026-12-28 late evening**. **The second pass — the thing this campaign is asking
-about — is now under way**: the run is 0.35 of the way into it (epoch 1.35 of 2).
-Beside it, **both** one-pass control finetunes are now **read** on the deciding 5,000 document questions for the
-first time — judge accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773), 1.43 GPU-hours
-each — and each passed all three checks the law puts on a control read, including the one that could have stopped the
-campaign: the 1,500 gating rows inside the 5,000 give back each model's stored 1,500-question file with **0 of 1,500
-verdicts differing, at both seeds**. So the yardstick the campaign will be decided against is in place and proven to
-pair. No model with more than one pass of page pretraining exists yet, so nothing is known about the campaign's
-question itself.
+**Where it stands (2026-12-28 23:25).** The feasibility gate passed in both its parts, and the first trained arm —
+**two passes of page pretraining — has finished training**: job 206620 ran 4,978 of 4,978 optimizer steps (318,578
+rows = 2 full passes of the 159,289 training rows) in 63.8 GPU-hours on one A100, in one segment with no preemption,
+and passed every line of the campaign's health list (table in section 2b). Its model is on disk at
+`expQ/passes/A/model`. **The first reading of it is now running** (job 208321, about 2.1 GPU-hours): gate 1, which
+asks whether a second pass changed what the compressed slots hold of a page — 360 gold document pages and 100
+held-out dense PDF pages, rebuilt from the slots alone and paired page by page against the one-pass control.
+Beside it, **both** one-pass control finetunes are **read** on the deciding 5,000 document questions — judge accuracy
+**66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773), 1.43 GPU-hours each — and each passed all
+three checks the law puts on a control read, including the one that could have stopped the campaign: the 1,500 gating
+rows inside the 5,000 give back each model's stored 1,500-question file with **0 of 1,500 verdicts differing, at both
+seeds**. So the yardstick is in place and proven to pair.
+**Still nothing is known about the campaign's question**: a trained model exists, but no reading of it does. A
+training loss decides nothing here (the owner's rule); gate 1 and gate 2 decide, and gate 1's first half lands in
+about two hours.
 
 ---
 
@@ -111,7 +114,7 @@ because it is the only thing the two existing checkpoints can say, and because i
 believable null: the two unpaired means the job itself prints (189 rebuilt words per page against 195,
 `expQ/passes/recall_206364.out:444` and `:846`) looked like a 6-word gain and, paired page by page, are +0.2 pt.
 
-## 2b. Arm A — two passes of page pretraining: **TRAINING** (job 206620, started 2026-12-26 07:32)
+## 2b. Arm A — two passes of page pretraining: **TRAINED, HEALTHY** (job 206620, 2026-12-26 07:32 → 2026-12-28 23:19, 63.8 GPU-h)
 
 Arm A is a fresh run from the same stage-1 model with **one** linear schedule over **two** passes of the same
 159,353 rows (4,978 optimizer steps = 318,578 rows seen), every other setting identical to the one-pass control.
@@ -132,9 +135,37 @@ Wall time asked for the full run, measured not guessed: one pass of this exact r
 resumable: after a preemption it restarts in the same directory from its last saved checkpoint, losing at most 250
 steps (about 3.4 h).
 
-**Health at 214,272 of 318,578 rows seen** (step 3,348 of 4,978 = 0.35 of the SECOND pass, 2026-12-28 02:25):
-0 NaN / 0 infinite loss points in all 335 logged points, 0 out-of-memory, 0 traceback, 46.1 seconds per step
-(measured over the 1,057 steps since the last wake), loss 0.816 at the last logged point, `checkpoint-3250` on disk.
+**The run finished.** It ended COMPLETED (exit 0) on 2026-12-28 at 23:19 after 2 days 15 h 48 min on one A100 =
+**63.8 GPU-hours**, against 84 asked for and 63.7 projected two days earlier — one segment, no preemption, no resume.
+Every line of the campaign's health list passes (`expQ/passes/armA_health_206620.txt`):
+
+| Health line the law requires before gate 1 | Required | Measured | Verdict |
+|---|---|---|---|
+| Passes completed (rows seen, never bare steps) | 2 of 2 passes = 318,578 rows | 2 of 2 passes = 318,578 rows (4,978 of 4,978 steps, final epoch 2.0) | **PASS** |
+| Loss points that are not a number | 0 | 0 of 527 logged points (loss, gradient norm, rate, cross-entropy, distillation all finite) | **PASS** |
+| Out-of-memory events | 0 | 0 | **PASS** |
+| Tracebacks | 0 | 0 | **PASS** |
+| Configuration against the one-pass control's | 1 difference, 0 unexpected | `1 difference(s), 0 unexpected -> OK` (`num_train_epochs` 1 → 2, the arm's one knob) | **PASS** |
+| Realised task mix equals the control's | the control's mix | equal to **0.1 pt on all five tasks** (below) | **PASS** |
+| After any resume, the step counter rises | — | not applicable: one segment, no resume | **PASS** |
+
+The task mix is the check that the longer run still drew the same training tasks in the same proportions — the
+campaign changes the *number of passes* and nothing else, so a drifted mix would be an unlisted second difference:
+
+| Training task | Two-pass arm A (% of draws) | One-pass control D (% of draws) | Configured share |
+|---|---|---|---|
+| Text rehearsal | 51.8 | 51.7 | .50 |
+| Page rebuild (image auto-encode) | 20.7 | 20.8 | .20 |
+| Describe the page | 13.7 | 13.7 | .15 |
+| Find on the page | 9.1 | 9.2 | .10 |
+| Page continuation | 4.6 | 4.6 | .05 |
+
+(286,640 task draws counted for arm A over 8 worker counters, 143,398 for the control over 4; the shares are draws,
+so they wander a few tenths around the configured share in both runs alike.)
+
+The model written at the end — `expQ/passes/A/model`, 1.89 GB decoder + 1.84 GB compressor + 84 MB connector — has a
+configuration **content-identical** to the one-pass control's model (same 8 tokens per slot, same spread slot layout,
+same pixel budget, same precision), so the two can be read by the same code and paired.
 
 Its first pass sees the control's rows in the control's order (same seed, same dataset; the run's own config check
 logged exactly one difference, `num_train_epochs` 1 → 2, and 0 unexpected ones), so the two training losses should
@@ -154,11 +185,12 @@ each run's own records, 0 GPU-h):
 Arm A's loss sits a little **above** the control's late in the pass for a reason that is the arm itself: one linear
 schedule stretched over two passes still holds the learning rate at 1.76e-5 where the one-pass control has already
 decayed to 3.49e-6, and a model still moving does not sit at the bottom of its loss. The same cause explains the
-gradient norms (median 1.65 for arm A against 0.96 for the control, 6 points above 20 against 2, largest 127.6
-against 31.7): both runs clip every gradient at norm 1.0 (`max_grad_norm: 1.0`), so a spike is bounded by
-construction. Around each of arm A's four largest spikes the logged loss stays inside the band the run shows
-everywhere else — 0.77 to 0.96 across the 17 points surrounding each one, with no step change (the 127.6 spike at
-epoch 0.739 sits between loss 0.768 and 0.805). **All of this is plumbing, not a result — a training loss decides
+gradient norms over the shared first pass (median 1.56 for arm A against 0.95 for the control, 6 logged points above
+20 against 2, largest 127.6 against 31.7, n 248 and 278 points): both runs clip every gradient at norm 1.0
+(`max_grad_norm: 1.0`), so a spike is bounded by construction. Around each of arm A's four largest spikes the logged
+loss stays inside the band the run shows at that point in its schedule, with no step change: 0.768–0.957 across the
+17 points surrounding each of the three spikes near epoch 0.74–0.76 (the 127.6 one included), and 0.921–1.151 around
+the fourth at epoch 0.14, where the loss was still falling. **All of this is plumbing, not a result — a training loss decides
 nothing here (owner's rule); the campaign's question is settled by gate 1 and gate 2, after training.**
 
 One consequence of the single listed difference, written down so no later reader calls it an unlisted one: warm-up is
@@ -166,18 +198,54 @@ configured as a *share* of the schedule (`warmup_steps: 0.05`), so arm A warms u
 one-pass control took about 124. That is the same setting producing a longer schedule, which is exactly what "one
 linear schedule over two passes" means.
 
-**The second pass, 87 logged points in (epoch 1.00 → 1.35).** On its repeated rows the loss is lower than it was on
-the same rows the first time — mean 0.822 over the 25–35% window of pass 2 against 0.953 over the same window of pass 1
-(24 and 25 logged points). Two causes are mixed in that −0.13 and these records cannot separate them: the model has
-seen the rows before, AND the one stretched schedule has decayed the learning rate from 2.68e-5 to about 1.05e-5.
-Mean gradient norm over the second pass so far is 1.12, against a median of 1.65 over the first. Plumbing again: it
-says the second pass is really running on the repeated rows, and nothing about the answers.
+**The second pass, complete (epoch 1.00 → 2.00).** The logged training loss is lower over the second pass than over
+the first — mean **0.797** across its 279 logged points against **0.945** across the first pass's 248, and 0.822
+against 0.953 in matched 25–35% windows. **This is not a comparison of the same rows.** Three things change between
+the two passes and none of them can be separated out of these records:
 
-Nothing is known yet about the campaign's question: **no model with more than one pass of page pretraining exists.**
+1. the model has seen the rows before — the effect the campaign is asking about;
+2. the one stretched learning-rate schedule has decayed across the span (2.68e-5 at 30% of pass 1, about 1.05e-5 at
+   30% of pass 2, 5.7e-8 at the last point);
+3. **the rows themselves differ**: the Trainer re-permutes the dataset at every epoch and the pretraining collator
+   draws each row's task (text rehearsal / page rebuild / continuation / describe / find) at random, so the same
+   window of the two passes holds different pages with different targets.
 
-## 3. Gate 1 — do more passes change what the slots hold? **not run yet**
+*(Point 3 was added by the read-only verifier of 2026-12-28, which rightly downgraded the earlier wording "lower on
+the repeated rows".)* Over the whole run the average training loss is 0.8718, and the median gradient norm falls from
+1.56 over the first pass to 0.77 over the second. All of it is plumbing: it says the second pass ran, with no
+instability, and says nothing about the answers — which gate 1 and gate 2 measure.
 
-## 4. Gate 2 — do more passes change the answers? **not run yet**
+Nothing is known yet about the campaign's question: a two-pass model now **exists**, but **no reading of it does** —
+that is gate 1, running, and gate 2, after the finetunes.
+
+## 3. Gate 1 — do more passes change what the slots hold? **first half running** (job 208321)
+
+Gate 1 is a **stop**, not a pass: the campaign only spends the 22 GPU-hours of finetunes if a second pass changed
+either what the slots rebuild of a page or what they answer without a finetune. It has two reads, and the campaign's
+cap of one submission per wake makes them serial.
+
+| Read | What it measures | n | Against | State |
+|---|---|---|---|---|
+| (i) Page rebuild, gold document pages | share of the page's words the slots alone rebuild (%, higher better) | 360 pages, 120 per source | the one-pass control D on the same pages (`expQ/firstshot/recall/d_docqa.json`, job 198524) | **running**, job 208321, ~2.1 GPU-h |
+| (i-bis) Page rebuild, held-out dense PDF pages — **reports only** | the same, on 100 dense pages no stage 2 ever trained on | 100 pages | the control D on the same pages (`expQ/firstshot/recall/d_heldout.json`, job 198525) | **running**, same job |
+| (ii) Answers with **no finetune at all** | judge accuracy (%, higher better) on the 1,500 gating document questions, straight from the stage-2 model | 1,500 questions | the control D's stored read, **60.3%** (job 201221) | not launched (next wake) |
+
+**The stop rule, written before the data:** if *both* (i) on the gold pages and (ii) land inside ±1.2 points of the
+one-pass control, the campaign stops and goes to the owner — a pass that changes neither what the slots rebuild nor
+what they answer leaves the finetune nothing new to use. The same stop fires if page word recall falls by 3 points or
+more with its whole confidence interval below zero (repeating rows would have cost the slots their general content).
+Either read landing outside ±1.2 points releases the gate.
+
+Two corrections to the launch plan, made this wake before any GPU-hour was spent, both cheapening the gate:
+
+- The one-pass control's rebuild of the 100 held-out dense pages **is already on disk**
+  (`expQ/firstshot/recall/d_heldout.json`, 100 records, written by job 198525 whose nine code checksums are identical
+  to those of the job that wrote the gold-page file and to today's files). An earlier plan would have re-made it: that
+  saves a 40-minute pass.
+- The reference transcription for those held-out pages is `expQ/rebuild/recall/ref_heldout.json`, not
+  `ref_dense100.json`, which belongs to a different page set.
+
+## 4. Gate 2 — do more passes change the answers? **not run yet** (gated by gate 1)
 
 The table here will carry, for every arm: judge accuracy on the 5,000 document questions per seed and pooled, the
 uncompressed decoder on the same questions (**.817**, job 204890) and the gap to it, the guards (photographs, text,
