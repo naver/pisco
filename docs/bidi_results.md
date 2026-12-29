@@ -6,7 +6,9 @@ directions** give the decoder better slots to answer from? One variable: the com
 only, at 8 text tokens per slot, against the recorded text-only reference of campaign textonly.
 
 **State: the answer is not in yet.** The code and the measuring instrument are proven; the one trained model the
-question needs started on 2026-12-30 00:52 (job 208747, about 8.7 GPU-h) and has not been read.
+question needs started on 2026-12-30 00:52 (job 208747, about 8.7 GPU-h; 67 of 781 steps at 01:42, on track for
+about 8.7 h) and has not been read. The last gate-0 check — do this campaign's read script and the recorded one
+give the same verdicts on the same model — is running since 01:47 (job 208765, about 2.5 GPU-h).
 Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 
 ## Table 1 — gate 0: is the test sound before any training hour is spent?
@@ -24,7 +26,7 @@ Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 | 0(b) no padding leak | smallest slot cosine, a passage alone against the same passage padded in a batch of 8, fp32 | 1,749 slots | **1.000000** | ≥ 0.999 | **PASS** |
 | 0(c) wiring: does the mask reach the slots | slot cosine with the flag ON against OFF, fp32, on the start model (reported, never a stop rule — owner 2026-12-30) | 1,749 slots | median **0.9713**, minimum 0.8223, 91.0% under 0.99 | minimum under 0.99 | **PASS (wiring confirmed)** |
 | 0(d) plumbing | a 20-step smoke of each arm: steps run, config check, saved flag, speed | 20 steps = 2,560 rows | 20/20, config check 0 unexpected, training loss 1.334 (B) / 1.283 (K), `bidi_slots=true` in the saved model, 40 s/step | the path runs and the model carries its arm | **PASS** |
-| 0(e) do the two read paths pair | verdicts differing between this campaign's read script and the recorded read of the SAME reference model, both deciding sets | 1,500 + 1,500 | **not read yet** | 0 of 1,500 on each | — |
+| 0(e) do the two read paths pair | verdicts differing between this campaign's read script and the recorded read of the SAME reference model, both deciding sets | 1,500 + 1,500 | **running** (job 208765, launched 2026-12-30 01:47) | 0 of 1,500 on each | — |
 
 Jobs: 0(a) 208746 (`expQ/bidi/gate0/instrument.txt`); 0(b) and 0(c) 208673 / 208703 / 208704 and the unit tests
 208672 (6 of 6); 0(d) 208674 / 208679 / 208675. In plain words: the yardstick still measures what it is supposed
