@@ -13,7 +13,9 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 23:30) — GATE 2 IS COMPLETE AND PASSED, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-30 01:00) — GATE 2 IS COMPLETE AND PASSED for two passes, and the OWNER HAS ORDERED THE FOUR-PASS ARM.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. Four passes are therefore now training (section 7), in the cheaper of the two costed forms — two more passes continued from the trained two-pass model — and the new-pages control (same training length on pages the model has never seen) waits until after it. Everything below about two passes stands unchanged.
+
+**Gate 2 for two passes, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
@@ -54,6 +56,8 @@ seeds) **gains** here, at both seeds (+3.7 and +2.1 pt).
 
 **So gate 2 passes on both of its halves, and the campaign's question has its answer: running the SAME page
 pretraining a second time is worth about +2 points of document answers, and costs nothing on photographs or text.**
+
+**One replicate is missing, by design, and it is the main caveat on that sentence.** The finetune is replicated — two seeds on each side — but the **page pretraining is not**: both arms rest on ONE stage-2 training run per side (seed 43 in each case), the two-pass run 206620 against the one-pass run that campaign `firstshot` left on disk. So what is measured is two seeds of the *finetune* around a single pair of stage-2 runs, and the campaign's own `known_issues.md` row says what follows from that: **a pass here is a candidate stage-2 recipe that still needs one repeat, not an adopted default.** A repeat means re-running the two-pass stage 2 at another seed (≈ 64 GPU-hours) and reading it through the same two finetunes; it is not funded in this campaign and no one has run it.
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -697,19 +701,56 @@ that moves document answers after the finetune: changing the *content* of the st
 no guard lost**. The amount of page pretraining, not the content of its dataset, is the lever that moved.
 
 **What it does not say.** It does not say that more is better without limit: 2 passes is one point on a curve whose
-next point (4 passes) is the campaign's arm B, and the law puts that behind its single owner checkpoint because it
-is the larger half of the budget. It also does not separate "more practice on these pages" from "memorising these
-pages" at the level of answers — the page-rebuild read argues against memorisation (+12.7 pt on 100 dense pages no
-stage 2 ever saw), but the proper control is the same number of steps on NEW pages, which the law puts out of scope
-as its own campaign.
+next point (4 passes) the owner ordered on 2026-12-30 and which is training now (section 7). It also does not
+separate "more practice on these pages" from "memorising these pages" at the level of answers — the page-rebuild
+read argues against memorisation (+12.7 pt on 100 dense pages no stage 2 ever saw), but the proper control is the
+same number of steps on NEW pages; the owner's words on 2026-12-30 were *"wait for the new pages"*, so that control
+becomes its own campaign after arm B, and the page set it needs still has to be built. And, as stated above, the
+page pretraining itself is run once per side: the result is a candidate recipe awaiting one repeat.
 
-**Spend so far: 102.7 GPU-hours of the 200 the owner budgeted**, over 16 cells (63.8 of them the two-pass
-training itself). Everything the law funds without
-the owner is now finished.
+**Spend so far: 102.7 GPU-hours of the 210 the owner budgeted** (200 until 2026-12-30, raised by him that day),
+over 17 cells — 63.8 of them the two-pass training itself, and the seventeenth a 58-second config check that cost
+no GPU time.
 
-**Open: one owner decision, and nothing else.** Arm B (four passes) is written up in `campaign_passes/BLOCKED.md`
-with its two costed options (continue the two-pass model for two more passes, ≤ 96 GPU-hours and inside the
-budget; or train four passes from scratch, 160 GPU-hours, which needs the budget raised to about 265) and a
-recommendation; beside it sits the question of whether the new-pages control (the same number of steps on pages
-the stage 2 has never seen) opens as its own campaign, and before or after arm B. The campaign launches nothing
-toward either until the owner answers.
+---
+
+## 7. Arm B — four passes: ordered by the owner on 2026-12-30, training now
+
+**What the owner decided.** Two answers, both on 2026-12-30, both recorded in `campaign_passes/CAMPAIGN.md`:
+
+| His question | His answer (verbatim) | What it means |
+|---|---|---|
+| Four passes — run it, and in which form? | *"run four passes, take your recommendation"* | the recommended form **B1**: two more passes **continued** from the trained two-pass model, ≤ 96 GPU-hours, inside the budget |
+| Open the new-pages control next, before or after? | *"raise the budget to 210, wait for the new pages"* | the campaign's budget goes **200 → 210 GPU-hours**; the new-pages control waits until after arm B |
+
+**What is running.** `scripts/passes/pt_passes.sbatch cont 2` — the same first-shot stage-2 recipe, the same
+159,353 rows, the same seed, started from the trained two-pass model `expQ/passes/A/model` and run for **two more
+passes**, so **four in total**. Three cells were submitted as one chain, each held until the one before it succeeds:
+
+| Cell | Job | What it checks or does | Cost | State at 2026-12-30 01:00 |
+|---|---|---|---|---|
+| Config check (CPU) | 208750 | the recipe differs from the one-pass control's in **exactly 2 fields**, both allowed: number of passes 1 → 2 and the start model | **0 GPU-h** (58 s) | **PASSED**: 2 differences, 0 unexpected |
+| 20-step smoke | 208751 | plumbing only: the continued run starts, steps and writes no NaN | ≈ 0.5 GPU-h | queued behind the config check |
+| The training | 208752 | 4,978 optimizer steps = **318,578 rows = 2 more passes**, one A100 | ≈ 64 GPU-h (wall ≈ 64 h) | queued behind the smoke |
+
+**Why this form, and the one thing it cannot settle.** The clean version of the experiment (train four passes from
+scratch, one learning-rate schedule) costs 160 GPU-hours and would have needed the budget raised to about 265; the
+continued version costs 96 and is the recipe anyone would actually run. The price of the cheaper form is **one extra
+difference**: the linear learning-rate schedule restarts when training resumes from the two-pass model. So a **win**
+at four passes will be unambiguous, while a **null** would be ambiguous between "four passes stop helping" and
+"restarting the schedule hurt" — and will be written that way.
+
+**Is it worth it?** The step from one pass to two bought +2.1 pt for 32 GPU-hours of extra training. If two more
+passes follow the usual diminishing return and are worth about +1 pt, the deciding test passes them only half the
+time (measured: a true +3 pt passes 100% of the time, +2 pt 99%, +1.5 pt 88%, +1 pt 50%, +0.5 pt 12%). It is a real
+bet, which is why the law put it behind the owner.
+
+**What it must clear.** The same two gates as arm A, on the same sets, at the same bars: gate 1 (page words rebuilt
+from the slots, and an answer read with no finetune — if **both** are inside ±1.2 pt the arm is stopped before its
+22 GPU-hours of finetunes are paid for), then gate 2 (the 5,000 document questions at seeds 42 and 43, pooled
+difference ≥ +1.0 pt with both seeds positive, no guard set losing). Arm B is compared against **arm A**, the
+two-pass model — not against the one-pass control.
+
+**Budget after it.** 102.7 spent + 96 for arm B = **198.7 of 210 GPU-hours**, leaving about 11 hours of margin for
+one preemption (a resumed training segment loses up to 3.4 GPU-hours). If gate 1 stops arm B, only 67.6 of the 96
+are spent.

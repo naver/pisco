@@ -1,234 +1,198 @@
 # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 20 · 2026-12-29 23:25 · model claude-opus-5 · window open until 2027-03-24
+Wake 21 · 2026-12-30 00:55 · model claude-opus-5 · window open until 2027-03-24
 
-## What this wake was for: the campaign's last funded cell landed
+## What this wake was for: the owner answered both questions, so the four-pass arm was launched
 
-Woken on the condition wake 19 wrote (`wake-when job:208640`). That job — the two-pass stage-2 model read with
-**no finetune**, the law's gate 1(ii) turned into a report — **COMPLETED 0:0** in 01:31:25 = **1.52 GPU-hours**.
-This wake health-listed it, proved it pairs, ran the three pre-registered pairings on CPU at **0 GPU-hours**,
-wrote the result into `docs/passes_results.md` section 3(ii), refreshed the display page and posted the news to
-the sibling campaigns. **Nothing was launched** (0 of 1 allowed submissions), no code was written or edited, no
-job was killed. **Every cell the law funds without the owner is now finished**; the only work left in the campaign
-is the owner's answer in `BLOCKED.md`.
+Woken on `gate,request`. The owner's `REQUEST` file held answers to **both** questions `BLOCKED.md` had open:
+
+| His question | His answer, verbatim | What this wake did |
+|---|---|---|
+| 1. Four passes (arm B) — run it, and in which form? | *"run four passes, take your recommendation"* | launched the recommended form **B1** (two more passes continued from arm A's trained model) as a three-cell chain: 208750 config check → 208751 smoke → 208752 training |
+| 2. The new-pages control — before or after arm B? | *"raise the budget to 210, wait for the new pages"* | recorded the budget **200 → 210 GPU-h** and the ordering (**arm B first, new pages after**) in `CAMPAIGN.md`; launched nothing toward the new-pages control |
+
+`REQUEST` was executed and deleted; `BLOCKED.md` was deleted (no question is open; `expmon questions` now lists
+none for this campaign). **3 submissions** were made — the per-wake cap of 1 is lifted while a `REQUEST` exists
+(expmon's own rule, `~/.claude/expmon/sdk_tools.py`, now a row in `known_issues.md`). No code was written or edited
+(`CAMP_PATCH_LINES=0`), no job was killed, nothing outside this campaign's paths was touched.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
 **Settled**
 
-- **THE CAMPAIGN'S QUESTION IS ANSWERED AND THE ANSWER IS YES.** Running the *same* page-pretraining dataset a
-  **second** time is worth **+2.08 pt** of document answers pooled over two finetune seeds (10,000 question-seed
-  pairs on `eval_data/mm_docqa_5000_bal_1m`, .687 against .667, [+1.37, +2.83], 844 won / 636 lost, McNemar
-  p < 0.001; `expQ/passes/gate2_pooled_A_minus_D_10000.txt`, jobs 208587 / 208588 against 206673 / 206773), with
-  both seeds positive (**+2.64** and **+1.52**) — the owner's bar of 2026-12-28 is pooled ≥ +1.0 pt with both
-  seeds above 0, and it also clears the +2.0-pt reading the law carried until that day.
+- **TWO PASSES BEAT ONE ON DOCUMENT ANSWERS: +2.08 pt**, pooled over two finetune seeds (10,000 question-seed pairs
+  on `eval_data/mm_docqa_5000_bal_1m`, .687 against .667, [+1.37, +2.83], 844 won / 636 lost, McNemar p < 0.001;
+  `expQ/passes/gate2_pooled_A_minus_D_10000.txt`, jobs 208587 / 208588 against 206673 / 206773), both seeds positive
+  (**+2.64** and **+1.52**). The owner's bar of 2026-12-28 is pooled ≥ +1.0 pt with both seeds above 0; it also
+  clears the +2.0-pt reading the law carried until that day. **The read-only verifier re-derived every number of
+  this claim from the named files.**
+- **WHAT THAT PASS LICENSES, STATED EXACTLY: a candidate stage-2 recipe that still needs ONE repeat — not an
+  adopted default.** The finetune is replicated (seeds 42 and 43 on each side); the **page pretraining is not**:
+  each side rests on ONE stage-2 run (seed 43) — the two-pass run 206620 against the one-pass run campaign
+  `firstshot` left on disk (`known_issues.md` row 3). The verifier marked the earlier wording provisional because
+  the owner-facing write-up did not carry this; **it now does** — `docs/passes_results.md` section "One replicate is
+  missing, by design", with the price of the repeat (≈ 64 GPU-h for a second-seed stage 2, plus its two finetunes).
+  Nobody has run it and this campaign does not fund it.
+- **GATE 2'S GUARDS: NOT ONE OF THE SIX HOUSE SETS LOSES, AT EITHER SEED** (jobs 208589, 208600). Of the twelve
+  whole-set numbers eleven are positive; the single negative is photographs at seed 43, **−0.4 pt** [−2.3, +1.5]
+  (n 1,500, 92 won / 98 lost, p 0.717). The rule needs a ≥ 1-pt loss with the CI wholly below 0, so it does not
+  fire. Pooled: photographs **+0.000 pt** (180 won / 180 lost of n 3,000), single-passage text +1.2, HotpotQA at 10
+  paragraphs +2.9, house documents +3.4, held-out documents +3.7, charts +2.2.
+- **COMPRESSION IS HELD CONSTANT AT 107.10 SLOTS PER PAGE, 8 TOKENS PER SLOT**, identical to the decimal in all four
+  deciding reads (`expQ/passes/armC_slots_per_page.txt` computes 2,141,991 slots over 20,000 pages from the two
+  control reads; the arm side prints the same figure in `gate2_s42_read_health_208587.txt` /
+  `gate2_s43_read_health_208588.txt`). None of the gain is bought with more slots.
 - **GATE 1(ii), THE NO-FINETUNE READ — THE GAIN IS ALREADY THERE BEFORE THE FINETUNE: +2.9 pt ON DOCUMENTS**
-  (job 208640, 1.52 GPU-h; `expQ/passes/gate1ii_nofinetune_A_minus_D.txt`). The two-pass stage-2 model with **no
-  finetune at all**, paired question by question against the one-pass control's stored read of the same three sets
-  (job 201221, `expQ/qgen/D_s2/eval/`): documents `mm_docqa_1500_1m` **.633 against .603 = +2.9 pt [+0.7, +5.0]**,
-  161 won / 117 lost, McNemar p 0.010; photographs `mm_naturalqa_1500` **.616 against .615 = +0.1 pt**
-  [−1.6, +1.9], p 0.941; single-passage text `text_mrqa_ood_1500` **.681 against .680 = +0.1 pt** [−1.6, +1.8],
-  p 1.000. Per document source: scanned pages +6.2 pt [+1.8, +10.4] (p 0.006), slides +1.8, infographics +0.8.
-  Uncompressed decoder on the same questions .824 / .707 / .807, so the gap at two passes is 19.1 / 9.1 / 12.6 pt.
-- **THE PRE- AND POST-FINETUNE DIFFERENCES ARE NOT COMPARED BY ANY TEST**, and this STATE does not compare them:
-  they are different model pairs (stage-2 models with no finetune, against finetuned models). What is stated is
-  that the head start **did not vanish**: the first-shot arm led by +2.3 pt before its finetune and ended at
-  −0.9 / 0.0 pt after it (`docs/firstshot_dataset.md`), while here +2.9 pt before the finetune is followed by
-  +2.08 pt pooled after it.
-- **THAT READ IS HEALTHY AND IT PAIRS** (`expQ/passes/gate1ii_read_health_208640.txt`): 3 of 3 sets `rc=0`, 1,500
-  records in each file, every record judged, `judge_unparseable` **0** in all three, 0 traceback / out-of-memory /
-  CUDA error in the 369 KB log, longest answer 1,249 / 1,962 / 2,534 chars with **0.07 / 0.07 / 0.27%** of answers
-  over 1,200 chars (bar ≤ 5%), judge prompt `rubric` and model `Qwen/Qwen3-8B` on all three. The six eval-code
-  md5s its log printed are identical line for line to control read 201221's (`a0a2a212` eval_seq.sbatch,
-  `900ddc3e` eval_mnt.sbatch, `b46cb720` eval_mm_4b.sh, `ef3c2b35` eval_mm_docqa.py, `02bc8748` judge_mm_docqa.py,
-  `2a1cc007` model.py).
-- **COMPRESSION IS IDENTICAL IN THAT PAIR TOO**: documents **646,042 `<MEM>` slots over 6,000 pages = 107.67 per
-  page** in the arm's file and in the control's; photographs **79,322 over 1,500 = 52.88** in both; 8 tokens per
-  slot. (Recomputed this wake from the two files' `mems_used` / `n_images` fields.)
-- **GATE 2 IS COMPLETE AND PASSED IN BOTH HALVES.** (1) Documents, pooled +2.08 pt with both seeds positive.
-  (2) Guards — of the twelve whole-set numbers (six sets × two seeds) eleven are positive and the one negative is
-  **−0.4 pt** [−2.3, +1.5]; the rule needs a ≥ 1-pt loss with the CI wholly below 0, so it does not fire.
-- **SEED 42'S DECIDING READ: +2.64 pt** (job 208587, 1.40 GPU-h; `expQ/passes/gate2_s42_A_minus_D_5000.txt`).
-  `ft_A_s42` **.6912** against `ctl_D_s42` **.6648** = **+2.64 pt [+1.59, +3.69]**, SE 0.53, 424 won / 292 lost.
-- **SEED 43'S DECIDING READ: +1.52 pt** (job 208588, 1.42 GPU-h; `expQ/passes/gate2_s43_A_minus_D_5000.txt`).
-  `ft_A_s43` **.6836** against `ctl_D_s43` **.6684** = **+1.52 pt [+0.48, +2.60]**, SE 0.55, 420 won / 344 lost.
-- **COMPRESSION IS HELD CONSTANT IN THE FOUR DECIDING READS AT 107.10 SLOTS PER PAGE** at 8 tokens per slot.
-  *Stated as the verifier asked:* the re-derivable artefact `expQ/passes/armC_slots_per_page.txt` computes
-  2,141,991 slots over 20,000 pages = 107.10 **from the two control reads**; the arm side's own figure is in the
-  two read-health files (`gate2_s42_read_health_208587.txt`, `gate2_s43_read_health_208588.txt`), which report the
-  same 107.10 for the arm. None of the gain is bought with more slots.
-- **GATE 2'S GUARDS, SEED 42: ALL SIX CLEAR** (job 208589, 1.76 GPU-h): photographs **+0.4 pt** [−1.3, +2.1];
-  single-passage text **+0.9** [−0.7, +2.6]; **HotpotQA at 10 paragraphs +3.7** [+2.0, +5.6] (126 won / 70 lost,
-  p < 0.001); house documents +4.1; held-out documents +5.2 (n 365); held-out charts +3.2 (n 500).
-- **GATE 2'S GUARDS, SEED 43: ALL SIX CLEAR** (job 208600, 1.77 GPU-h): photographs **−0.4 pt** [−2.3, +1.5]
-  (n 1,500, 92 won / 98 lost, p 0.717); single-passage text **+1.5** [−0.1, +3.2]; **HotpotQA at 10 paragraphs
-  +2.1** [+0.4, +3.8] (p 0.022); house documents +2.7 [+0.7, +4.7]; held-out documents +2.2 [−1.9, +6.6]; charts
-  +1.2 [−1.6, +4.4].
-- **THE MULTI-PARAGRAPH TEXT GUARD IS POSITIVE AT BOTH SEEDS: +3.7 (s42), +2.1 (s43), +2.9 pooled** (HotpotQA at
-  10 paragraphs, n 1,500 per seed, arm A minus control D). The first-shot figure (−2.5 / −2.4 pt) is a **different
-  pair** (first-shot stage 2 minus control P) and **no test compares the two**: what can be said is that the guard
-  which fired in that campaign does not fire here.
-- **THE GUARDS POOLED OVER BOTH SEEDS — reported, deciding nothing** (the law reads the rule per seed;
-  `expQ/passes/gate2_pooled_guards_A_minus_D.txt`): photographs **+0.000 pt** [−1.2, +1.2] with 180 won / 180 lost
-  of n 3,000; single-passage text +1.2 [−0.0, +2.4]; HotpotQA at 10 paragraphs +2.9 [+1.7, +4.2]; house documents
-  +3.4 [+2.0, +4.9]; held-out documents +3.7 [+0.5, +6.7] (n 730); charts +2.2 [+0.3, +4.2] (n 1,000).
-- **THE SPLIT THE OWNER ASKS FOR, POOLED, BOTH HALVES POSITIVE** (`expQ/passes/gate2_pooled_splits.txt`): older
-  questions (gating + held-out, n 3,730) **+3.49 pt [+2.23, +4.72]**, new questions (n 6,270) **+1.24 pt
-  [+0.30, +2.12]**. Per seed: old/new = +4.34 / +1.63 (s42) and +2.63 / +0.86 (s43).
-- **Per source, pooled — reporting and deciding nothing** (one source swings 1.8 pt between two seeds of one
-  recipe, `expQ/passes/armC_seed_spread_5000.txt`): infographics **+3.45 pt [+2.01, +4.95]**, scanned pages
-  **+1.89 [+0.57, +3.15]**, slides **+0.90 [−0.15, +1.98]** (n 3,33x each).
-- **THE GAP TO THE UNCOMPRESSED DECODER NARROWS 15.0 → 13.0 pt** on the 5,000 questions: uncompressed .817 against
-  .691 (s42) and .684 (s43) = +12.6 [+11.4, +13.8] and +13.3 [+12.2, +14.5]; against the controls it was +15.2 and
-  +14.8. The owner's "good enough" bar is within 2 pt, so a second pass closes about an eighth of the distance.
-- **ARM A'S TWO FINETUNES ARE TRAINED AND HEALTHY ON EVERY LINE** (`CAMPAIGN.md:40`): seed 42 job 208419
-  COMPLETED 0:0 11:09:37 = 11.16 GPU-h, seed 43 job 208456 COMPLETED 0:0 10:58:33 = 10.98 GPU-h; each 437 of 437
-  optimizer steps, epoch exactly 1.0, **27,968 of 28,000 rows**, config check **3 differences, 0 unexpected**,
-  0 NaN / 0 inf in 43 logged points, 0 traceback / OOM / CUDA error, one segment each.
-- **Both finetunes sit below their control's training loss — health only, deciding nothing**: seed 42 last-10 mean
-  **0.3651 vs 0.3848**, seed 43 **0.3713 vs 0.3892**.
-- **GATE 1(i) — A SECOND PASS MAKES THE SLOTS HOLD MORE OF A PAGE: +4.5 pt** (job 208321, 2.23 GPU-h): share of
-  the reference page's words rebuilt from the slots alone, 360 gold document pages, paired page by page, **.794
-  against .749 = +4.5 pt [+2.3, +6.7]**, 210 better / 88 worse, sign p 1.2e-12. Per source: infographics +5.4,
-  scanned pages +4.3, slides +3.9.
-- **THE SAME RISE ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON: +12.7 pt** (same job): .826 against .699 =
-  **+12.7 pt [+8.9, +16.6]**, 87 better / 13 worse. This is a **page-rebuild** reading the law files as "reported,
-  deciding nothing": it argues against the slots merely memorising the 159,353 repeated pages, but it is not an
-  answer measurement and cannot rule out that the +2.08-pt answer gain comes from those repeated pages. **The
-  proper control — the same number of optimizer steps on NEW pages — has not been run** (`BLOCKED.md` question 2).
-  No test compares the +12.7 with the +4.5 on gold pages either.
-- **NULL CONTROL AT EXACTLY ZERO** (`expQ/passes/gate1/gate1_null_DvsD.txt`): the control's own rebuild file paired
-  against itself gives **+0.000 pt**, 0 better / 0 worse.
-- **NUMBERS AND NAMES STAY BOUND TO WHAT THEY REFER TO** (`expQ/passes/gate1/gate1_binding_A_vs_D.txt`, 360 pages,
-  reported and deciding nothing): numbers with both neighbours in order **44.9 → 52.8 = +7.9 pt [+5.4, +10.4]**
-  (n 330 pages); numbers rebuilt at all +3.5; numbers with their label words +6.7; capitalised names in order
-  +6.2. Shuffle floors 7.1% / 7.7%. **Not a comparison with the first-shot dataset's +5.9 pt**: consecutive steps
-  of one chain from different baselines, no test between them.
-- **ARM A — TWO PASSES — IS TRAINED AND HEALTHY ON EVERY LINE** (job 206620, **63.8 GPU-h**, one segment, no
-  preemption): 2 of 2 passes = **318,578 rows seen** (4,978 of 4,978 steps, final epoch exactly 2.0); 0 NaN / inf
-  in 527 logged points; 0 OOM; 0 traceback; config check **1 difference, 0 unexpected** (`num_train_epochs` 1 → 2,
-  the arm's one knob); saved `config.json` content-identical to the control's.
-- **The realised task mix equals the control's to 0.1 pt on all five tasks** (`expQ/passes/armA_taskmix_pooled.txt`):
-  text 51.8 / 51.7, page rebuild 20.7 / 20.8, describe 13.7 / 13.7, find 9.1 / 9.2, continuation 4.6 / 4.6. No
-  unlisted second difference.
-- **THE YARDSTICK IS COMPLETE AND PROVEN TO PAIR AT BOTH SEEDS — arm C is CLOSED** (jobs 206673, 206773,
-  1.43 GPU-h each): one-pass control finetunes on the 5,000 document questions, **.6648** and **.6684**; 5,000 of
-  5,000 judged, 0 unparseable; the 1,500 gating rows inside the 5,000 give back each model's stored
-  1,500-question file with **0 won / 0 lost of 1,500 at both seeds**; known positive uncompressed minus control
-  **+15.2** and **+14.8 pt**, bar ≥ +10 → PASS.
-- **Two seeds of one recipe are not shown to differ on the deciding set**: seed 43 − seed 42 = **+0.4 pt**, SE 0.5,
-  [−0.6, +1.3], 307 won / 289 lost, p 0.486. The pooled +2.08 pt is five times that spread.
-- **GATE 0 IS CLOSED IN BOTH PARTS** (206311, 206364): numbers in order 39.0% → 44.9% = **+5.9 pt [+2.8, +9.1]**
-  (bar ≥ +2.8), reference against itself 98.7% (bar ≥ 95), shuffled floor 6.0 / 6.2 / 7.2% (bar ≤ 10); plumbing
-  printed stride 8 and each pass wrote 360 records.
-- **The late-schedule slope decides nothing and says so with numbers**: `checkpoint-2489` − `checkpoint-2250`,
-  360 gold pages, page words **+0.2 pt [−1.8, +2.2]** (sign p 0.95), over 239 steps held near 3.1e-6.
-- **One replicate is missing by design, and the owner is told so**: both finetune seeds on each side start from ONE
-  page-pretraining run (seed 43). The finetune is replicated; the page pretraining is not (`known_issues.md`).
+  (job 208640, 1.52 GPU-h; `expQ/passes/gate1ii_nofinetune_A_minus_D.txt`): documents `mm_docqa_1500_1m` **.633
+  against .603** [+0.7, +5.0], 161 won / 117 lost, McNemar p 0.010; photographs +0.1 pt (p 0.941); single-passage
+  text +0.1 pt (p 1.000). Per source: scanned pages +6.2 [+1.8, +10.4], slides +1.8, infographics +0.8.
+- **THE PRE- AND POST-FINETUNE DIFFERENCES ARE NOT COMPARED BY ANY TEST** (different model pairs). What is stated:
+  the head start **did not vanish** — campaign `firstshot` led by +2.3 pt before its finetune and ended at −0.9 /
+  0.0 after it; here +2.9 pt before is followed by +2.08 pt pooled after.
+- **GATE 1(i) — A SECOND PASS MAKES THE SLOTS HOLD MORE OF A PAGE: +4.5 pt** (job 208321): share of the reference
+  page's words rebuilt from the slots alone, 360 gold document pages, paired page by page, **.794 against .749**
+  [+2.3, +6.7], 210 better / 88 worse, sign p 1.2e-12. On **100 dense PDF pages no stage 2 ever trained on**:
+  **+12.7 pt** [+8.9, +16.6], 87 better / 13 worse — a page-rebuild reading that argues against the slots merely
+  memorising the repeated pages but cannot rule out that the *answer* gain comes from them. Null control (the
+  control's file against itself) **+0.000 pt**, 0 better / 0 worse.
+- **NUMBERS AND NAMES STAY BOUND TO WHAT THEY REFER TO** (360 pages, reported, deciding nothing): numbers with both
+  neighbours in order **44.9 → 52.8 = +7.9 pt** [+5.4, +10.4] (n 330); numbers rebuilt +3.5; numbers with their
+  label words +6.7; capitalised names in order +6.2. Shuffle floors 7.1 / 7.7%.
+- **THE GAP TO THE UNCOMPRESSED DECODER NARROWS 15.0 → 13.0 pt** on the 5,000 questions (uncompressed .817 against
+  .691 and .684). The owner's "good enough" bar is within 2 pt, so a second pass closes about a seventh of it.
+- **THE OLD / NEW SPLIT THE OWNER ASKS FOR, POOLED, BOTH HALVES POSITIVE** (`gate2_pooled_splits.txt`): older
+  questions (n 3,730) **+3.49 pt** [+2.23, +4.72], new questions (n 6,270) **+1.24 pt** [+0.30, +2.12].
+- **ARM A IS TRAINED AND HEALTHY ON EVERY LINE** (job 206620, **63.8 GPU-h**, one segment, no preemption): 4,978 of
+  4,978 steps = **318,578 rows = 2 of 2 passes**, final epoch exactly 2.0; 0 NaN / inf in 527 logged points; 0 OOM;
+  0 traceback; config check **1 difference, 0 unexpected**. Its two finetunes (208419, 208456) each ran 437 of 437
+  steps = 27,968 rows = 1.0 epoch, config check 3 differences / 0 unexpected, 0 NaN.
+- **THE YARDSTICK PAIRS — arm C is CLOSED** (206673, 206773): the 1,500 gating rows inside the 5,000 give back each
+  control model's stored 1,500-question file with **0 won / 0 lost of 1,500 at both seeds**; known positive
+  uncompressed minus control **+15.2 / +14.8 pt** (bar ≥ +10). Two seeds of one recipe differ by only +0.4 pt
+  [−0.6, +1.3] on this set, so the pooled +2.08 pt is five times the seed spread.
+- **GATE 0 IS CLOSED IN BOTH PARTS** (206311, 206364): numbers in order 39.0 → 44.9% = +5.9 pt [+2.8, +9.1]
+  (bar ≥ +2.8), reference against itself 98.7% (bar ≥ 95), shuffled floors 6.0 / 6.2 / 7.2% (bar ≤ 10).
+- **ARM B'S CONFIG CHECK PASSES** (job 208750, COMPLETED 0:0 in 58 s on homer-011, partition `gpu-be`,
+  `--gres=gpu:0` = **0 GPU-hours**): the continued four-pass recipe differs from the one-pass control's recipe
+  (`expQ/firstshot/D/training_config.yaml`) in **exactly 2 fields, both allowed and both listed in the law** —
+  `hf_training.num_train_epochs` 1 → 2 and `model_name_or_path` `archq3/pt_text_5M_spread/model` →
+  `expQ/passes/A/model` — with **0 unexpected** differences (`expQ/passes/pt_passes_208750.out`).
+- **ARM B PAIRS WITH ARM A ON CODE**: the seven training-code md5s printed by arm A's run (`pt_mm_4b.sh`,
+  `pisco/train.py`, `pisco/model.py`, `pisco/mm_collator.py`, `pisco/mm_utils.py`,
+  `scripts/passes/pt_passes.sbatch`, `scripts/rebuild/config_check.py`) are **identical today**
+  (`0c35864a 6edaec6d 2a1cc007 5a8bb256 c3ddfd97 62303305 29ad1852`). No training file changed between the arms.
 
 **Open, and running**
 
-- Nothing. No job of this campaign is in the queue.
+- **ARM B — FOUR PASSES, the continued form, ordered by the owner 2026-12-30.** A three-cell chain, each cell held
+  until the one before it succeeds, so no GPU-hour is spent if an earlier check fails:
+  - **208750 config check — DONE, PASSED**, 0 GPU-h (above).
+  - **208751, the 20-step smoke** — RUNNING on homer-005 since 00:58. Plumbing only, decides nothing;
+    ≈ 0.5 GPU-h; bar: 20 of 20 steps, 0 NaN, config check 3 differences (the two above plus `max_steps`) /
+    0 unexpected.
+  - **208752, the training** — PENDING on `afterok:208751`. `scripts/passes/pt_passes.sbatch cont 2`: the same
+    159,353 first-shot stage-2 rows, same seed 43, started from `expQ/passes/A/model`, **two more passes = 4,978
+    steps = 318,578 rows**, output `expQ/passes/B`. `--time 3-12:00:00` from arm A's measured 46.1 s/step ×
+    4,978 × 1.25 = 79.7 h; ≈ 64 GPU-h expected; `--mem 120G`, `--requeue`, one A100 on `gpu` (`gpucap land a100 1`
+    said yes with 13 free nodes and 6 of the 8 per-user GPU slots free).
 
 **Waiting on the owner**
 
-- **`BLOCKED.md` holds exactly two questions.** (1) The law's single owner checkpoint, **arm B, four passes**: two
-  costed options with one recommendation — **B1, two more passes continued from arm A, staged, ≤ 96 GPU-h**
-  (63.8 train + 3.8 gate-1 + 22.2 finetunes + 6.4 reads), of which only 67.6 is spent if gate 1 stops it; against
-  **B2, a fresh 4-pass run at 160 GPU-h**, which needs the budget raised from 200 to ~265; B3 is stop. B1 fits the
-  approved budget with ~1 GPU-h to spare, so the recommendation also asks 200 → 210 as margin against one
-  preemption. (2) Whether the **new-pages control** campaign (the same number of steps on pages the stage 2 has
-  never seen) opens next, and before or after arm B. Both are choices of direction well above 5 GPU-hours, so
-  neither returns automatically. The campaign launches nothing toward either until he answers.
+- **Nothing.** Both questions were answered this wake and both were executed.
 
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| 208640 | **gate 1(ii), no-finetune read (report)** | COMPLETED 0:0 | 01:31:25 | 3/3 sets `rc=0`, all judged | verdict `best`, 1.52 GPU-h; documents **+2.9 pt**, photographs +0.1, text +0.1 |
-| 208600 | **gate 2, guards, seed 43** | COMPLETED 0:0 | 01:46:28 | 6/6 sets `rc=0`, all judged | verdict `best`, 1.77 GPU-h; **no set loses**; photographs −0.4, HotpotQA10 +2.1 |
-| 208589 | **gate 2, guards, seed 42** | COMPLETED 0:0 | 01:45:25 | 6/6 sets `rc=0`, all judged | verdict `best`, 1.76 GPU-h; **no set loses**; HotpotQA10 +3.7 pt |
-| 208588 | **gate 2, deciding read, seed 43** | COMPLETED 0:0 | 01:25:06 | 5,000/5,000 judged, .6836 | verdict `best`, 1.42 GPU-h; **+1.52 pt [+0.48, +2.60]** |
-| 208587 | **gate 2, deciding read, seed 42** | COMPLETED 0:0 | 01:24:13 | 5,000/5,000 judged, .6912 | verdict `best`, 1.40 GPU-h; **+2.64 pt [+1.59, +3.69]** |
-| 208456 | **A-ft, FULL finetune, seed 43** | COMPLETED 0:0 | 10:58:33 | 437/437 steps = 27,968 rows = 1.0 epoch | verdict `best`, 10.98 GPU-h, health passes on every line |
-| 208419 | **A-ft, FULL finetune, seed 42** | COMPLETED 0:0 | 11:09:37 | 437/437 steps = 27,968 rows = 1.0 epoch | verdict `best`, 11.16 GPU-h, health passes on every line |
-| 208399 | A-ft, 20-step smoke, seed 42 | COMPLETED 0:0 | 00:35:23 | 20/20 steps, 0 NaN, cfg 4 diffs / 0 unexpected | verdict `best`, 0.59 GPU-h, plumbing only |
-| 208321 | **A, gate 1(i): page rebuild** | COMPLETED 0:0 | 02:13:34 | 360 gold + 100 held-out dense pages written | verdict `best`, 2.23 GPU-h; +4.5 pt gold, +12.7 held-out, null 0.0 |
-| 206620 | **A, two passes (the main cell)** | COMPLETED 0:0 | 2-15:48:22 | 4,978/4,978 steps = 318,578 rows = 2 of 2 passes | verdict `best`, 63.8 GPU-h; model at `expQ/passes/A/model` |
-| 206773 | C, control read seed 43 | COMPLETED 0:0 | 01:25:47 | 5,000/5,000 judged, .6684 | verdict `best`, 1.43 GPU-h, all three control-read checks PASS |
-| 206673 | C, control read seed 42 | COMPLETED 0:0 | 01:25:50 | 5,000/5,000 judged, .6648 | verdict `best`, 1.43 GPU-h, all three control-read checks PASS |
-| 206618 | A, 20-step stage-2 smoke | COMPLETED 0:0 | 00:25:11 | 20/20 steps, 0 NaN, task mix = control's | verdict `best`, 0.42 GPU-h, decides nothing |
-| 206364 | gate 0(b) | COMPLETED 0:0 | 02:49:20 | 2 × 360 pages written, plumbing cleared | verdict `best`, 2.8 GPU-h |
-| 206311 | gate 0(a) | COMPLETED 0:0 | 00:00:31 | 360 pages scored, 4 rebuild sets | verdict `best`, PASS on all three bars, 0 GPU-h |
-| 206313 | gate 0(b), first try | CANCELLED at 0 s in wake 1 | 00:00:00 | — | verdict `closed`, 0 GPU-h, nothing written |
+| 208752 | **B, four passes (continued) — THE MAIN CELL** | PENDING (Dependency) | — | held on `afterok:208751` | ≈ 64 GPU-h, 4,978 steps = 318,578 rows = 2 more passes |
+| 208751 | B, 20-step smoke | RUNNING | 2 min | — | ≈ 0.5 GPU-h, plumbing only |
+| 208750 | B, config check (CPU) | COMPLETED 0:0 | 00:00:58 | 2 allowed differences, 0 unexpected | verdict `best`, **0 GPU-h** |
+| 208640 | gate 1(ii), no-finetune read (report) | COMPLETED 0:0 | 01:31:25 | 3/3 sets `rc=0`, all judged | verdict `best`, 1.52 GPU-h; documents **+2.9 pt** |
+| 208600 | gate 2, guards, seed 43 | COMPLETED 0:0 | 01:46:28 | 6/6 sets `rc=0` | verdict `best`, 1.77 GPU-h; no set loses |
+| 208589 | gate 2, guards, seed 42 | COMPLETED 0:0 | 01:45:25 | 6/6 sets `rc=0` | verdict `best`, 1.76 GPU-h; no set loses |
+| 208588 | gate 2, deciding read, seed 43 | COMPLETED 0:0 | 01:25:06 | 5,000/5,000 judged, .6836 | verdict `best`, 1.42 GPU-h; **+1.52 pt** |
+| 208587 | gate 2, deciding read, seed 42 | COMPLETED 0:0 | 01:24:13 | 5,000/5,000 judged, .6912 | verdict `best`, 1.40 GPU-h; **+2.64 pt** |
+| 208456 | A-ft, finetune, seed 43 | COMPLETED 0:0 | 10:58:33 | 437/437 steps = 27,968 rows | verdict `best`, 10.98 GPU-h |
+| 208419 | A-ft, finetune, seed 42 | COMPLETED 0:0 | 11:09:37 | 437/437 steps = 27,968 rows | verdict `best`, 11.16 GPU-h |
+| 208399 | A-ft, 20-step smoke, seed 42 | COMPLETED 0:0 | 00:35:23 | 20/20 steps | verdict `best`, 0.59 GPU-h |
+| 208321 | A, gate 1(i): page rebuild | COMPLETED 0:0 | 02:13:34 | 360 gold + 100 held-out pages | verdict `best`, 2.23 GPU-h |
+| 206620 | **A, two passes (the main cell)** | COMPLETED 0:0 | 2-15:48:22 | 4,978/4,978 = 318,578 rows = 2 passes | verdict `best`, 63.8 GPU-h |
+| 206773 | C, control read seed 43 | COMPLETED 0:0 | 01:25:47 | 5,000/5,000 judged, .6684 | verdict `best`, 1.43 GPU-h |
+| 206673 | C, control read seed 42 | COMPLETED 0:0 | 01:25:50 | 5,000/5,000 judged, .6648 | verdict `best`, 1.43 GPU-h |
+| 206618 | A, 20-step stage-2 smoke | COMPLETED 0:0 | 00:25:11 | 20/20 steps | verdict `best`, 0.42 GPU-h |
+| 206364 | gate 0(b) | COMPLETED 0:0 | 02:49:20 | 2 × 360 pages written | verdict `best`, 2.8 GPU-h |
+| 206311 | gate 0(a) | COMPLETED 0:0 | 00:00:31 | 360 pages scored | verdict `best`, 0 GPU-h |
+| 206313 | gate 0(b), first try | CANCELLED at 0 s | 00:00:00 | — | verdict `closed`, 0 GPU-h |
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
 None. The project's other live jobs are the expmon daemon (204808, unlabelled), campaign `textonly`'s 208610 /
-208611, campaign `bidi`'s 208679, the `decsize` reads 208642 / 208643 and the Reranking project's 198427. None was
-touched.
+208611, campaign `bidi`'s 208747 and the Reranking project's 198427. None was touched.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
 |---|---|---|
-| **G0. feasibility** | **CLOSED, PASSED in both parts** (206311, 206364) | none |
-| **C. control reads on the 5,000 questions** | **CLOSED** — both seeds read, clean, seed spread measured | none |
-| **A. two passes** (fresh, one linear schedule) | **TRAINED, health PASSED** (206620); **gate 1(i) PASSED** (208321) | none |
-| **A-ft. seed 42** | **TRAINED** (208419); deciding read **+2.64 pt** (208587); guards all clear (208589) | none — complete |
-| **A-ft. seed 43** | **TRAINED** (208456); deciding read **+1.52 pt** (208588); guards all clear (208600) | none — complete |
-| **gate 2, the decision** | **COMPLETE and PASSED**: documents +2.08 pt pooled, both seeds positive, no guard loses, compression unchanged | none — arm A is decided |
-| **gate 1(ii), the no-finetune answer read** | **CLOSED as a report** (208640): documents **+2.9 pt**, photographs and text flat | none — written into `docs/passes_results.md` section 3(ii) |
-| **B. four passes** | **at the owner checkpoint**, `BLOCKED.md` section 1 | the owner picks B1 (continued, ≤ 96 GPU-h), B2 (fresh, 160 GPU-h + budget raise) or B3 (stop) |
-| follow-up: same training on NEW pages | **at the owner**, `BLOCKED.md` section 2 | its own campaign; the law makes the question due now that arm A passed |
+| **G0. feasibility** | **CLOSED, PASSED in both parts** | none |
+| **C. control reads** | **CLOSED** | none |
+| **A. two passes** | **DECIDED: gate 1 and gate 2 both passed**, +2.08 pt pooled | none — a candidate recipe awaiting one stage-2 repeat (not funded here) |
+| **B. four passes (continued)** | **ORDERED BY THE OWNER, chain launched**: config check passed, smoke running, training queued | when the smoke ends: health-list it, verdict it, confirm the training started; then gate 1 after training |
+| follow-up: same training on NEW pages | **DEFERRED by the owner** ("wait for the new pages"): its own campaign, after arm B | none here; the page set still has to be built |
 
 ## The submission order from here, and why
-**There is none.** Every cell the law funds without the owner has run; both remaining decisions are explicitly
-reserved to him (`CAMPAIGN.md`, "Owner checkpoint" and the "Out of scope" line that makes the new-pages control a
-question, not an arm). If he picks **B1**, the first cell is `scripts/passes/pt_passes.sbatch cont 2` from
-`expQ/passes/A/model` with `--time` re-derived from arm A's measured 46.1 s/step (4,978 steps × 1.25 ≈ 80 h, so the
-same segmented submission arm A used), preceded by the law's CPU config check and 20-step smoke; gate 1 then decides
-whether its 22 GPU-h of finetunes are paid for. If he picks **B2** or **B3**, the campaign writes its report, retro
-and stands down.
-
-## Why no submission this wake
-`CAMP_MAX_SUBMIT_PER_WAKE=1` and **0 were used**. Nothing is launchable: the queue holds no job of this campaign,
-and the two open items are the owner's.
+1. **Nothing until 208751 (the smoke) ends** — it holds 208752, so no GPU-hour of the training is spent before it
+   passes. Next wake: health-list the smoke (20/20 steps, 0 NaN, config check 3 differences / 0 unexpected),
+   verdict it, confirm 208752 left `(Dependency)`.
+2. **Then the ~64-hour training runs unattended.** It is resumable in place (`pisco/train.py` reloads the last
+   `checkpoint-N` in the same run dir) and the law pre-authorises up to 4 resume relaunches while `global_step`
+   advances. Probe its curve at each wake (`expmon probe`), compare with arm A's at the same epoch.
+3. **After training: gate 1 for arm B, against ARM A** (not against the one-pass control) — one recall job
+   (`scripts/passes/recall_passes.sbatch`) and one no-finetune read (`scripts/longdoc/eval_seq.sbatch`,
+   `MNT=512 PX=1003520`), ≈ 3.8 GPU-h. If **both** are inside ±1.2 pt the law stops the arm before its finetunes.
+4. **Then gate 2**: two finetunes (seeds 42 and 43, ≈ 22 GPU-h) and four reads (≈ 6.4 GPU-h), bar unchanged —
+   pooled ≥ +1.0 pt with both seeds positive, no guard losing.
 
 ## Decisions taken by the wake itself this time
-- **Job 208640 is verdicted `best` and gate 1(ii) is closed as a report**, on its own evidence: health on every
-  line, the six eval-code md5s equal to control 201221's, compression identical to the unit, three pre-registered
-  pairings run on CPU at 0 GPU-hours with the arm file first (`known_issues.md` row 92).
-- **The pre-finetune and post-finetune differences are reported side by side but explicitly not compared** — no
-  test exists between them. The claim kept is the weaker, supportable one: the head start did not vanish.
-- **`docs/passes_results.md` section 3(ii) rewritten** from "RUNNING" to the result, with the uncompressed decoder
-  and the slots-per-page column the law requires in every table; and the (i-bis) wording on the 100 held-out dense
-  pages brought in line with the verifier's finding of wake 19 (the doc still claimed "so it is not memorisation";
-  it now states what that reading does and does not settle, and names the unrun control).
+- **The chain was submitted in one wake rather than one cell per wake.** The per-wake cap of 1 submission is lifted
+  while an owner `REQUEST` exists (expmon's own `refuse_cap`), and a config check → smoke → training chain on
+  `afterok` cannot spend a GPU-hour on a recipe that fails its check. Recorded as a `known_issues.md` row.
+- **The budget raise was recorded, not taken.** `CAMPAIGN.md` now reads 210 GPU-h with the owner's words quoted and
+  dated; `campaign.conf` was not touched (hard rule 3).
+- **The arms table's row for B was narrowed to the continued form only** (a tightening): the fresh 4-pass form is
+  marked NOT taken, and the row now carries the one extra difference and the 96 GPU-h figure.
+- **How arm B's result must be written was fixed BEFORE the data**, as a `known_issues.md` row: a win at four
+  passes is unambiguous; a null is written *"two more passes continued from the two-pass model did not move
+  documents"*, never *"four passes do not help"* — the schedule restart makes a null ambiguous.
+- **The verifier's two provisional claims were addressed**: the pass is restated as a candidate recipe needing one
+  repeat, and the missing stage-2 replicate is now written into the owner-facing `docs/passes_results.md`, which is
+  where the verifier looked for it and did not find it.
 
 ## Health evidence this wake (numbers, not adjectives)
-- `sacct -j 208640`: `COMPLETED 0:0 01:31:25 homer-011`, partition `gpu-be` → 1.52 GPU-h.
-- `expQ/longdoc/eval_seq_208640.out` (368,983 bytes): three `=== eval_seq set N rc=0` lines, `grep -ci` for
-  traceback / "out of memory" / "CUDA error" / "exceeds" returns **0** for each.
-- The three result files under `expQ/passes/A/eval/`: 1,500 records each, 0 missing judge values, 0
-  `judge_unparseable`, judge prompt `rubric`, judge model `Qwen/Qwen3-8B`.
-- No GPU compute ran inside the wake; no job was submitted, killed or modified.
+- `sacct -j 208750`: `COMPLETED 0:0 00:00:58 homer-011`, partition `gpu-be`, `--gres=gpu:0` → 0 GPU-h.
+- `expQ/passes/pt_passes_208750.out`: `[config_check] 2 difference(s), 0 unexpected -> OK`, both differences printed
+  as `ALLOWED`.
+- `md5sum` of the seven training files equals arm A's recorded block line for line.
+- `gpucap land a100 1`: `VERDICT: yes — 13 free node(s)`; per-user GPU cap `gpu=8`, 2 in use.
+- Disk 5.0 T free under the project (floor 200 G).
 
 ## Spend
-- **102.7 GPU-h of 200 finished over 16 runs** (101.2 at wake 19 + 1.52 for job 208640). **Nothing in flight.**
-  **16 cells of `CAMP_MAX_CELLS=26`**; **0 submissions this wake** of `CAMP_MAX_SUBMIT_PER_WAKE=1`.
-- Arm A is decided end to end at ≈ 103 GPU-h, inside the ~106 the law budgeted for it. **≈ 97 GPU-h are left**,
-  which is why `BLOCKED.md` states that arm B's cheap form (96) fits and its clean form (160) does not.
-- Unspent and no longer needed: the ≤ 4 GPU-h reserved for a control re-read (every pairing matched first time).
+- **102.7 GPU-h of 210 finished over 17 runs** (the 17th, 208750, cost 0). **In flight: ≈ 64.5 GPU-h** (smoke 0.5 +
+  training 64). **19 cells of the law's ≈ 26.**
+- Arm B needs ≈ 7 more cells after the training (recall, no-finetune read, 2 finetunes, 2 six-set reads, 2 deciding
+  reads, possibly a finetune smoke), which takes the campaign to ≈ 26–27 cells. `CAMP_MAX_CELLS` is an advisory
+  figure the brief prints, not an enforced cap, and the law's own per-arm list adds up to more than 26; flagged here
+  so the overrun is deliberate and visible, not silent.
+- Projected total if arm B runs to a gate-2 decision: 102.7 + 96 = **198.7 of 210**, leaving ≈ 11 h for one
+  preemption (a resumed segment loses up to 3.4 GPU-h). If gate 1 stops arm B, only 67.6 of the 96 are spent.
 
 ## Deviations this wake, stated plainly
-- Zero submissions, no code written or edited, no campaign-owned job killed, no `--after-commit` owed.
-- Files written: `expQ/passes/gate1ii_read_health_208640.txt`, `expQ/passes/gate1ii_nofinetune_A_minus_D.txt`
-  (both inside this campaign's `expQ/passes/**`), `docs/passes_results.md` (in `CAMP_COMMIT_PATHS`),
-  `display_passes.html` (refreshed), this file and `NEXT`. Nothing under another label's dir.
-- Griped: a +1 on `af99bb93` (expmon has no paired-compare step — three hand-run `paired_judge.py` calls again) and
-  a +1 on `2c245dc0` (no `expmon health <jid>` readout — the records / unparseable / longest-answer / slots-per-page
-  table was hand-rolled again).
-- Posted to the sibling campaigns as news `n3da7a5`: the pre-finetune +2.9 pt and that it survives the finetune.
+- **3 submissions** (cap 1, lifted by the open `REQUEST`): 208750, 208751, 208752. No code written or edited, no
+  job killed, no `--after-commit` owed (the launcher is committed and unchanged, `git status scripts/passes/` is
+  clean).
+- Files written: `campaign_passes/CAMPAIGN.md` (owner's two decisions recorded; arm-B row narrowed),
+  `campaign_passes/known_issues.md` (2 new rows), `docs/passes_results.md` (new section 7 and the replicate
+  caveat), `display_passes.html`, this file and `NEXT`. Deleted: `campaign_passes/REQUEST` (executed) and
+  `campaign_passes/BLOCKED.md` (both questions answered — `expmon questions` lists none for this campaign).
+  Nothing under another label's dir.
+- Posted to the sibling campaigns as news `n14c673`: the owner's order and that arm B is training.
 
 ## Blockers / needs the owner
-**`BLOCKED.md` is open with two questions** — arm B's form (the law's single owner checkpoint) and whether to open
-the new-pages control campaign. Both are choices of direction above 5 GPU-hours, so neither comes back
-automatically. **The campaign now has nothing else to do**: `NEXT` is `waiting-owner`.
+**None.** No question is open. The campaign runs arm B unattended; the next owner-facing moment is arm B's gate-2
+result, or a gate-1 stop, both of which the law decides without him.

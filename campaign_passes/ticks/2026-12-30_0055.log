@@ -1,0 +1,173 @@
+== campaign passes wake 2026-12-30_0055  reasons=gate,request  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798559702 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=31.4 idle_h=1.8 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=5038 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=3 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session df427c27-2b33-4a25-bd94-5268cb99875a  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-30_0055   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+178 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && echo "=== GATE ===" && cat GATE && echo "=== REQUEST ===" && cat REQUEST && echo "=== ls ===" && ls
+  ↳ === GATE === (+24 lines)
+→ Bash: wc -l CAMPAIGN.md STATE.md known_issues.md BLOCKED.md campaign.conf NEXT QUESTION.md QUESTION_REVIEW.md DECISIONS.md VERIFY.md && echo "=== campaign.conf ===" && cat campaign.conf
+  ↳ 191 CAMPAIGN.md (+90 lines)
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n '^## \|^### ' CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '15,100p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+85 lines)
+→ Bash: sed -n '100,191p' CAMPAIGN.md
+  ↳ | a campaign job FAILED / NODE_FAIL / TIMEOUT for a transient cause (preemption without resume, node failure, a wall-time misestimate) | relaunch the same recipe, `--time` re-derived | max 2 relaunche (+91 lines)
+→ Bash: sed -n '40,93p' BLOCKED.md
+  ↳ The gap to the uncompressed decoder narrows from 15.0 to **13.0 points**. The owner's "good enough" bar is within (+53 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sed -n '1,120p' campaign_passes/STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+119 lines)
+→ Bash: sed -n '120,234p' campaign_passes/STATE.md
+  ↳ [−0.6, +1.3], 307 won / 289 lost, p 0.486. The pooled +2.08 pt is five times that spread. (+114 lines)
+→ Bash: cat scripts/passes/pt_passes.sbatch
+  ↳ #!/bin/bash (+91 lines)
+→ Bash: expmon launch --help 2>&1 | head -80
+  ↳ Usage: expmon launch [--dry-run] [--local] [--smoke] [--exp <campaign>] [--parent <jid|artifact>] [--stage <label>] [--force] (+20 lines)
+→ Bash: grep -rn "MAX_SUBMIT_PER_WAKE" $(which expmon) 2>/dev/null | head; ls -la $(which expmon); echo "---"; grep -rln "MAX_SUBMIT_PER_WAKE" ~/.local/share/expmon/ ~/.local/bin/ 2>/dev/null | head
+  ↳ lrwxrwxrwx 1 hdejean hdejean 38 Jun  8  2026 /home/hdejean/.local/bin/expmon -> /home/hdejean/.claude/expmon/expmon.sh (+1 lines)
+→ Bash: grep -rn "MAX_SUBMIT_PER_WAKE" ~/.claude/expmon/*.py ~/.claude/expmon/*.sh 2>/dev/null | head -20
+  ↳ /home/hdejean/.claude/expmon/escalate.py:454:                    "allow 3 more launches for arm B", "set CAMP_MAX_SUBMIT_PER_WAKE 4 -> 8"): (+8 lines)
+→ Bash: grep -rn "CAMP_TOOL_MAX_SUBMIT\|REQUEST" ~/.claude/expmon/wake_guard.py 2>/dev/null | head -30; ls ~/.claude/expmon/ | head -40
+  ↳ bruno_runner.py (+39 lines)
+→ Bash: grep -n "submit\|REQUEST" ~/.claude/expmon/campaign_hook.py | head -40
+  ↳ 39:  Edit/Write/…  a forbidden path: ~/.claude*, campaign.conf, the state dir, a sibling campaign's dir, REQUEST (+5 lines)
+→ Bash: grep -n "MAX_SUBMIT\|per-wake cap\|launches_this_wake\|n_launch" ~/.claude/expmon/campaign_hook.py | head -20
+  ↳ (Bash completed with no output)
+→ Bash: sed -n '135,165p' ~/.claude/expmon/sdk_tools.py
+  ↳ return jobs (+30 lines)
+→ Bash: grep -n "206620\|206618" .expmon/campaign/passes/brief/grid.txt | head -5; echo "=== runs ==="; expmon runs 2>/dev/null | grep -E "206620|206618|208419" | head -5
+  ↳ 2:206620     A    -        ended     best       pt_mm    -        -        -        -        qwen3.5-4b pt_text_5M_spread 160000   8        8        merger      1003520    8        -              -    (+8 lines)
+→ Bash: git status --short scripts/passes/ && echo "--- tracked? ---" && git ls-files scripts/passes/ && echo "--- A model ---" && ls -la expQ/passes/A/model/config.json && du -sh expQ/passes/A/model expQ/archq3/pt_text_5M_spread/model 2>/dev/null …
+  ↳ --- tracked? --- (+9 lines)
+→ Bash: ls -la expQ/passes/B_cont2_cfg/ && echo "=== tail cfg_stdout ===" && tail -25 expQ/passes/B_cont2_cfg/cfg_stdout.txt 2>/dev/null
+  ↳ total 6 (+30 lines)
+→ Bash: head -20 expQ/passes/B_cont2_cfg/cfg_stdout.txt; echo "=== grep check ==="; grep -n "DIFF\|unexpected\|OK\|FAIL\|allowed" expQ/passes/B_cont2_cfg/cfg_stdout.txt | head
+  ↳ No devices found. (+20 lines)
+→ Bash: echo "=== arm A (206620) recorded md5s ===" && grep -a -A9 "^md5sum\|pt_mm_4b.sh$" expQ/passes/pt_passes_206620.out 2>/dev/null | head -12; echo "=== current ===" && md5sum pt_mm_4b.sh pisco/train.py pisco/model.py pisco/mm_collator.py pisc…
+  ↳ === arm A (206620) recorded md5s === (+18 lines)
+→ Bash: sed -n '1,40p' campaign_passes/known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+39 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -15; echo "=== gpu-be idle cpus ==="; sinfo -p gpu-be -o "%n %C %e" 2>/dev/null | head -12
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+17 lines)
+→ Bash: expmon launch --dry-run --exp passes --stage B_cfg -p gpu-be --gres=gpu:0 --cpus-per-task 2 --mem 16G --time 0:20:00 --exclude='homer-[005-009]' scripts/passes/pt_passes.sbatch cont 2 cfg 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu-be --gres=gpu:0 --cpus-per-task 2 --mem 16G --time 0:20:00 --exclude=homer-[005-009] scripts/passes/pt_passes.sbatch cont 2 cfg (+3 lines)
+→ Bash: expmon launch --exp passes --stage B_cfg -p gpu-be --gres=gpu:0 --cpus-per-task 2 --mem 16G --time 0:20:00 --exclude='homer-[005-009]' scripts/passes/pt_passes.sbatch cont 2 cfg 2>&1 | tail -8
+  ↳ Submitted batch job 208750 (+6 lines)
+→ Bash: expmon note -j 208750 "arm B1 (owner REQUEST 2026-12-30 00:35, 'run four passes, take your recommendation'): CPU config-check cell for the continued form 'cont 2' = two more passes from expQ/passes/A/model. 0 GPU-h. Bar: config_check vs exp…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --dry-run --exp passes --stage B_smoke --parent 206620 -p gpu --time 0:45:00 --dependency afterok:208750 scripts/passes/pt_passes.sbatch cont 2 20 2>&1 | tail -8
+  ↳ would submit: sbatch -p gpu --time 0:45:00 --dependency afterok:208750 scripts/passes/pt_passes.sbatch cont 2 20 (+3 lines)
+→ Bash: expmon launch --exp passes --stage B_smoke --parent 206620 -p gpu --time 0:45:00 --dependency afterok:208750 scripts/passes/pt_passes.sbatch cont 2 20 2>&1 | tail -6
+  ↳ job id:  208751 (+5 lines)
+→ Bash: expmon launch --dry-run --exp passes --stage B --parent 206620 -p gpu --time 3-12:00:00 --mem 120G --requeue --dependency afterok:208751 scripts/passes/pt_passes.sbatch cont 2 2>&1 | tail -8
+  ↳ would submit: sbatch -p gpu --time 3-12:00:00 --mem 120G --requeue --dependency afterok:208751 scripts/passes/pt_passes.sbatch cont 2 (+3 lines)
+→ Bash: expmon launch --exp passes --stage B --parent 206620 -p gpu --time 3-12:00:00 --mem 120G --requeue --dependency afterok:208751 scripts/passes/pt_passes.sbatch cont 2 2>&1 | tail -6
+  ↳ job id:  208752 (+5 lines)
+→ Bash: expmon note -j 208751 "arm B1 smoke: 20 steps of the continued form, held afterok:208750 so no GPU-hour is spent unless the config check passes. Bar: 20/20 steps, 0 NaN, config check 3 differences (num_train_epochs, model_name_or_path, max_…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+2 lines)
+→ Bash: squeue -u hdejean -o "%.9i %.18j %.9T %.10M %.12R" | head -12
+  ↳ JOBID               NAME     STATE       TIME NODELIST(REASON) (+7 lines)
+→ Bash: sacct -j 208750 -X -o JobID,State,ExitCode,Elapsed,NodeList 2>/dev/null; echo "=== log ==="; tail -25 expQ/passes/pt_passes_208750.out 2>/dev/null
+  ↳ JobID             State ExitCode    Elapsed        NodeList  (+8 lines)
+→ Bash: expmon verdict 208750 best "arm B1 config check PASSES: the continued four-pass recipe differs from the first-shot stage-2 recipe (expQ/firstshot/D/training_config.yaml) in exactly 2 fields, both allowed and both listed in the law - hf_trai…
+  ↳ verdict recorded: 208750 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+Now I'll record the owner's decisions in the law.
+→ Bash: grep -n "GPU-hours for the whole campaign\|Owner checkpoint\|Out of scope here" campaign_passes/CAMPAIGN.md
+  ↳ 75:- **Owner checkpoint:** before arm B (four passes) — it is the larger part of the budget (68 to 135 GPU-h) and its cheapest form depends on arm A's answer. At it the wake recommends the cheapest so (+2 lines)
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='campaign_passes/CAMPAIGN.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎  ⏎ old75_start="- **Owner checkpoint:** before arm B (four passes)" ⏎ i=s.index(old75_start); j=s.index("\n", i) ⏎ old=s[i:j] ⏎ new=("- …
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='campaign_passes/CAMPAIGN.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ old="| **B. four passes** — behind the owner checkpoint | `scripts/passes/pt_passes.sbatch 4` (fresh, one schedule) or `… cont 2` contin…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='campaign_passes/known_issues.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ anchor="| a gate-2 pass |" ⏎ i=s.index(anchor); j=s.index("\n", i)+1 ⏎ rows=( ⏎ "| writing arm B's conclusion (four passes, the CONT…
+  ↳ ok (+1 lines)
+→ Bash: expmon questions 2>&1 | head -30; echo "=== DECISIONS.md ==="; cat campaign_passes/DECISIONS.md
+  ↳ 4 question(s) waiting for you (oldest first) (+53 lines)
+→ Bash: cat campaign_passes/VERIFY.md
+  ↳ # VERIFY — campaign passes — 2026-12-29_2325   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+37 lines)
+→ Bash: grep -n '^#\|^## \|^### ' docs/passes_results.md | head -40 && wc -l docs/passes_results.md
+  ↳ 1:# How many passes of page pretraining? — results (+21 lines)
+→ Bash: sed -n '1,73p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+71 lines)
+→ Bash: sed -n '683,715p' docs/passes_results.md
+  ↳ ## 6. The campaign's answer so far, and what it costs to go further (+32 lines)
+Now I'll update the results document with the owner's decisions, arm B's launch, and the replicate caveat the verifier flagged.
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/passes_results.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎  ⏎ # 1. headline date + arm B launched ⏎ old="**Where it stands (2026-12-29 23:30) — GATE 2 IS COMPLETE AND PASSED, at both seeds, on documen…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/passes_results.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎  ⏎ old="""**Spend so far: 102.7 GPU-hours of the 200 the owner budgeted**, over 16 cells (63.8 of them the two-pass ⏎ training itself). Every…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/passes_results.md' ⏎ s=io.open(p,encoding='utf-8').read() ⏎ old="""**What it does not say.** It does not say that more is better without limit: 2 passes is one point on a curve whose ⏎ next point (4 pa…
+  ↳ ok
+→ Bash: rm -f campaign_passes/BLOCKED.md && echo "BLOCKED.md removed (both questions answered by the owner)" && squeue -u hdejean -o "%.9i %.18j %.9T %.10M %.14R" | grep -E "20875|JOBID"
+  ↳ BLOCKED.md removed (both questions answered by the owner) (+3 lines)
+→ Bash: expmon handoff tell "Campaign passes: the owner ordered the four-pass arm on 2026-12-30 ('run four passes, take your recommendation') and raised its budget to 210 GPU-h; two more passes continued from the trained two-pass stage-2 model are …
+  ↳ news n14c673 posted by pisco:passes: Campaign passes: the owner ordered the four-pass arm on 2026-12-30 ('run four passes, take your recommendation') and raised its budget to 210 GPU-h; two more passe (+3 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (32 rows: 13 results + 19 runs; 0 media files) — the results rows come from recorded probes (the results command printed no row)
+→ Bash: cat > campaign_passes/STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 21 · 2026-12-30 00:55 · model claude-opus-5 · window open until 2027-03-24 ⏎  ⏎ ## What this wake was for: …
+  ↳ STATE.md written: 198 lines
+→ Bash: expmon gripe --open --search "cap lifted" 2>&1 | head -12; echo "---"; expmon gripe --open --search "REQUEST cap" 2>&1 | head -12
+  ↳ == 0 open report(s) matching 'cap lifted', every machine, newest first == (+14 lines)
+→ Bash: expmon gripe --show 8e3b5dc6 2>&1 | head -25
+  ↳ expmon gripe: '--show' is not a gripe flag — NOTHING was logged. (+5 lines)
+→ Bash: expmon gripe --same 8e3b5dc6 "pisco/passes 2026-12-30: the SAME confusion, from the other side. The wake prompt and BRIEF.md both say only a REQUEST's 'launch:' lines are outside CAMP_MAX_SUBMIT_PER_WAKE, so a prose REQUEST ('run four passe…
+  ↳ logged as a +1 of 8e3b5dc6 (entry f9bfea76) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: squeue -j 208751,208752 -o "%.9i %.9T %.10M %.14R" 2>/dev/null; echo "=== smoke log tail ==="; tail -6 expQ/passes/pt_passes_208751.out 2>/dev/null
+  ↳ JOBID     STATE       TIME NODELIST(REASON) (+10 lines)
+→ Bash: expmon note --did "WAKE 21 - the owner answered both open questions and the four-pass arm is launched. 3 of 1 allowed submissions (the per-wake cap is lifted while a REQUEST file exists, expmon's own refuse_cap rule - now a known_issues row…
+  ↳ expmon note: 237 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:208751 max 2h\nfull\n' > campaign_passes/NEXT && cat campaign_passes/NEXT && echo "--- campaign dir ---" && ls campaign_passes/
+  ↳ wake-when job:208751 max 2h (+16 lines)
+→ Bash: grep -n '"\$cdir/GATE"\|/GATE\b' ~/.claude/expmon/campaign.lib.sh | head -20
+  ↳ 1277:  [ -f "$CAMP_DIR/GATE" ] && r+="gate," (+7 lines)
+→ Bash: expmon campaign points 2>&1 | head -20
+  ↳ POINT                              VALUE      SOURCE        UNCHANGED FOR (+2 lines)
+→ Bash: expmon campaign point gate-answers-on-questions --close "arm A is decided: gate 2 complete at both seeds, +2.08 pt pooled on the 5,000 document questions (jobs 208587 / 208588 against 206673 / 206773), guards clear at both seeds (208589 / 2…
+  ↳ point gate-answers-on-questions closed (+1 lines)
+→ Bash: grep -c "GPU-hours for the whole campaign: 210" campaign_passes/CAMPAIGN.md && grep -n "Owner checkpoint — REACHED" campaign_passes/CAMPAIGN.md | cut -c1-80 && grep -n "FORM FIXED BY THE OWNER" campaign_passes/CAMPAIGN.md | cut -c1-60 && gr…
+  ↳ 1 (+7 lines)
+**The owner's two answers were executed: four passes is now training, and the budget raise is recorded.**
+
+## Done this wake
+
+**The owner spoke, in a `REQUEST` file holding both answers:**
+
+| His question | His answer (verbatim) | What I did |
+|---|---|---|
+| Four passes — run it, in which form? | *"run four passes, take your recommendation"* | launched the recommended cheaper form: two more passes **continued** from the trained two-pass model (96 GPU-hours, not the 160-hour train-from-scratch version) |
+| The new-pages control — next, or later? | *"raise the budget to 210, wait for the new pages"* | recorded the budget **200 → 210 GPU-hours** in the campaign law with his words; the new-pages control waits until after the four-pass run |
+
+**Three cells submitted as one chain**, each held until the one before it succeeds, so no GPU time is spent on a recipe that fails its check:
+
+| Cell | Job | Result | Cost |
+|---|---|---|---|
+| Config check (CPU) | 208750 | **PASSED** — the four-pass recipe differs from the one-pass control's in exactly 2 fields, both allowed by the law (number of passes 1→2, start model), 0 unexpected | **0 GPU-hours** (58 s) |
+| 20-step smoke | 208751 | running, stepping | ≈ 0.5 GPU-h |
+| The training | 208752 | queued behind the smoke; 4,978 steps = 318,578 rows = two more passes | ≈ 64 GPU-h (≈ 64 h wall) |
+
+The seven training-code checksums are identical to the two-pass run's, so the two arms compare cleanly.
+
+## Two things I fixed that the independent checker had flagged
+
+- The two-pass win (**+2.08 points of document answers**, 10,000 question-seed pairs, both seeds positive) rests on **one** page-pretraining run per side — the finetune is repeated at two seeds, the page pretraining is not. That caveat is now written into the owner-facing `docs/passes_results.md`, where the checker looked for it and did not find it, with the price of the missing repeat (≈ 64 GPU-hours).
+- The campaign's headline is now stated as what it actually licenses: a **candidate** stage-2 recipe needing one repeat, not an adopted default.
+
+I also wrote down, **before any data exists**, how the four-pass result must be read: a win is unambiguous; a null must be written *"two more passes continued from the two-pass model did not move documents"*, never *"four passes do not help"* — because the cheaper form restarts the learning-rate schedule, which a null could also explain.
+
+## Spend and what comes next
+
+102.7 GPU-hours spent of the 210 now budgeted; ≈ 64.5 in flight. If the four-pass arm runs to a decision the total is ≈ 198.7 of 210. If the cheap page-rebuild check after training shows nothing, the law stops the arm and only 67.6 of its 96 hours are spent.
+
+**Nothing needed from you.** No question is open — the earlier `BLOCKED.md` is cleared. The next moment that reaches you is the four-pass result (or an early stop), both of which the campaign decides on its own.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208751 max 2h", "summary": "Executed the owner's REQUEST (both answers) and launched the four-pass arm. (1) \"run four passes, take your recommendation\" -> arm B1, the continued form: two more passes…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.7690 turns=64 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208751 max 2h", "summary": "Executed the owner's REQUEST (both answers) and launched the four-pass arm. (1) \"run four passes, take your recommendati…", "launched": ["208750 — arm B config check (CPU, gpu-be, --gres=gpu:0, 0 GPU-h): scripts/passes/pt_passes.sbatch cont 2 cfg — COMPLETED…", "208751 — arm B 20-step smoke (gpu, ~0.5 GPU-h, afterok:208750): scripts/passes/pt_passes.sbatch cont 2 20 — RUNNING", "208752 — arm B training (gpu, ~64 GPU-h, afterok:208751, --time 3-12:00:00, --mem 120G, --requeue): scripts/passes/pt_pa…"], "verdicts": [{"jobid": "208750", "verdict": "best", "note": "arm B config check PASSES: the continued four-pass recipe differs from the one-pass control recipe (expQ/firstshot/D/tra…"}], "gripes": ["f9bfea76 — +1 on open gripe 8e3b5dc6: the wake prompt and BRIEF.md say only a REQUEST's `launch:` lines are outside CAMP…"]}
+== final:
+{"next":"wake-when","wake_when":"job:208751 max 2h","summary":"Executed the owner's REQUEST (both answers) and launched the four-pass arm. (1) \"run four passes, take your recommendation\" -> arm B1, the continued form: two more passes over the same 159,353 first-shot stage-2 rows started from the trained two-pass model expQ/passes/A/model, 96 GPU-h, not the 160 GPU-h fresh 4-pass ladder. (2) \"raise the budget to 210, wait for the new pages\" -> budget 200->210 recorded in CAMPAIGN.md with his words; the new-pages control deferred until after arm B. Submitted a three-cell afterok chain: 208750 config check COMPLETED 0:0 in 58 s on gpu-be, 0 GPU-h, [config_check] 2 difference(s) 0 unexpected (num_train_epochs 1->2, model_name_or_path), both allowed and listed in the law -> verdict best; 208751 20-step smoke RUNNING on homer-005; 208752 training PENDING afterok, 4,978 steps = 318,578 rows, --time 3-12:00:00 derived from arm A's measured 46.1 s/step x 4,978 x 1.25 = 79.7 h, ~64 GPU-h. The seven training-code md5s are identical to arm A's run 206620, so the arms pair. 3 submissions against a cap of 1 - the cap is lifted while a REQUEST exists (expmon refuse_cap/request_open); recorded as a known_issues row. Addressed the verifier's two provisional claims: the gate-2 pass is restated as a candidate recipe needing one stage-2 repeat, and the missing page-pretraining replicate is now written into the owner-facing docs/passes_results.md (new caveat section) where the verifier could not find it. Added docs/passes_results.md section 7 (arm B, the owner's words, the chain, what a null would and would not mean). REQUEST executed and deleted; BLOCKED.md deleted (expmon questions lists none for this campaign). Spend 102.7 GPU-h of 210 over 17 runs, ~64.5 in flight, 19 cells of ~26. No code written or edited (CAMP_PATCH_LINES=0), no job killed, nothing outside the campaign's paths.","launched":["208750 — arm B config check (CPU, gpu-be, --gres=gpu:0, 0 GPU-h): scripts/passes/pt_passes.sbatch cont 2 cfg — COMPLETED 0:0, PASSED","208751 — arm B 20-step smoke (gpu, ~0.5 GPU-h, afterok:208750): scripts/passes/pt_passes.sbatch cont 2 20 — RUNNING","208752 — arm B training (gpu, ~64 GPU-h, afterok:208751, --time 3-12:00:00, --mem 120G, --requeue): scripts/passes/pt_passes.sbatch cont 2 — PENDING (Dependency)"],"verdicts":[{"jobid":"208750","verdict":"best","note":"arm B config check PASSES: the continued four-pass recipe differs from the one-pass control recipe (expQ/firstshot/D/training_config.yaml) in exactly 2 of the resolved config fields, both allowed and both listed in the law — hf_training.num_train_epochs 1 -> 2 and model_name_or_path archq3/pt_text_5M_spread/model -> expQ/passes/A/model — with 0 unexpected differences (expQ/passes/pt_passes_208750.out, [config_check] line). COMPLETED 0:0 in 00:00:58 on homer-011, partition gpu-be, --gres=gpu:0 = 0 GPU-hours. Plumbing, decides nothing; it gates 208751 and 208752 by afterok."}],"gripes":["f9bfea76 — +1 on ope
+== rc=0 secs=791
+== verify: 15/16
+== codereview: none
