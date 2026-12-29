@@ -1,0 +1,117 @@
+== campaign passes wake 2026-12-29_1425  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798521902 live=208456:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=33.3 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=18 daemon=1 disk_gb=1989 sig=a2642110 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208419_max_12h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:208419 (ended)   (NEXT was: wake-when job:208419 max 12h)
+== session 1f74255a-c7cc-40a5-9234-89e65795fc1b  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-29_1425   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+96 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+179 lines)
+→ Bash: sed -n '1,200p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n "" CAMPAIGN.md | sed -n '1,60p'
+  ↳ 1:# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+59 lines)
+→ Bash: grep -n "" CAMPAIGN.md | sed -n '60,160p'
+  ↳ 60:  next wake re-derives them from `expmon grid`. (+100 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon check 2>&1 | head -40; echo "=== sacct ==="; sacct -j 208419,208456 --format=JobID,JobName%20,State,ExitCode,Elapsed,Start,End,NodeList%15 2>&1 | head -20
+  ↳ 204808     RUNNING    OK (+24 lines)
+→ Bash: L=expQ/passes/ft_passes_208419.out; ls -la $L; echo "=== cfg check ==="; grep -n -i "difference(s)" $L | head; echo "=== errors ==="; grep -c -i -E "traceback|out of memory|CUDA error|nan|inf\b" $L; echo "=== last 25 lines ==="; tail -25 $L
+  ↳ -rw-r--r-- 1 hdejean hdejean 261807 Dec 29 14:09 expQ/passes/ft_passes_208419.out (+35 lines)
+→ Bash: echo "=== model dir ==="; ls -la expQ/passes/ft_A_s42/ 2>&1 | head -20; echo "--- model ---"; ls -la expQ/passes/ft_A_s42/model 2>&1 | head -20
+  ↳ === model dir === (+22 lines)
+→ Bash: echo "=== control seed42 ft log ==="; ls -la expQ/firstshot/ft_fs_*.out expQ/firstshot/ft_D_s42 2>&1 | head -20; echo; for f in expQ/firstshot/ft_fs_*.out; do echo "--- $f"; grep -m1 -o "ft_D_s4[23]" $f | head -2; done 2>/dev/null
+  ↳ === control seed42 ft log === (+22 lines)
+→ Bash: echo "=== control s42 (199247) final + last10 loss ==="; grep -o "{'train_runtime'.*}" expQ/firstshot/ft_fs_199247.out | tail -1; grep -o "{'loss': '[0-9.]*'[^}]*}" expQ/firstshot/ft_fs_199247.out | tail -10; echo "=== arm A s42 last10 ==="…
+  ↳ === control s42 (199247) final + last10 loss === (+22 lines)
+→ Bash: L=expQ/passes/ft_passes_208456.out; echo "=== cfg ==="; grep -n -i "difference(s)" $L; echo "=== err count ==="; grep -c -i -E "traceback|out of memory|CUDA error|nan|inf\b" $L; echo "=== progress ==="; grep -o "[0-9]*/437 \[[^]]*\]" $L | t…
+  ↳ === cfg === (+12 lines)
+→ Bash: expmon note --list -j 206673 2>/dev/null | head -40 || expmon notes 206673 2>&1 | head -40
+  ↳ (Bash completed with no output)
+→ Bash: grep -n "206673\|ctl_D_s42" EXPERIMENTS.md | head -20
+  ↳ 2977:- 2026-12-26 08:30 ARM C, CONTROL READ SEED 42 — the first read of a control finetune on the deciding 5,000 document questions, and the campaign's earliest chance to catch a pairing fault before  (+7 lines)
+→ Bash: md5sum eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py; echo "=== git status on those ==="; git status --porcelain eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/j…
+  ↳ b46cb7209f623dde8cc2c0b31aa24f7f  eval_mm_4b.sh (+18 lines)
+→ Bash: md5sum scripts/lowrate/eval_rate.sbatch; git status --porcelain scripts/lowrate/eval_rate.sbatch; echo "=== runs row 206673 ==="; expmon runs --exp passes 2>&1 | head -20
+  ↳ 45f94e827fc916a8599dd759d994e1eb  scripts/lowrate/eval_rate.sbatch (+3 lines)
+→ Bash: expmon runs passes 2>&1 | head -20; echo "=== cmd stored? ==="; ls .expmon/runs/ 2>/dev/null | head; 
+  ↳ JOBID      STATE     ELAPSED     EXP            GIT            LAUNCHER         FACTORS | SLURM | OUTDIR (+12 lines)
+→ Bash: ls expQ/206673/ 2>/dev/null; echo "---"; cat expQ/206673/cmd 2>/dev/null || cat expQ/206673/*.json 2>/dev/null | head -40
+  ↳ --- (+1 lines)
+→ Bash: grep -rn "206673" .expmon/*.tsv .expmon/*.jsonl 2>/dev/null | head -5; ls .expmon/ | head -30
+  ↳ .expmon/probes.jsonl:618:{"ts": "2026-12-26 10:30", "jobid": "206673", "metrics": {"judge_5000": "0.6648", "judge_infovqa": "0.4937", "judge_mpdocvqa": "0.7437", "judge_slidevqa": "0.7570", "n": "5000 (+29 lines)
+→ Bash: ls expQ/passes/ft_A_s42/eval 2>&1 | head -3; echo "=== queue check: anything reading ft_A_s42? ==="; squeue -u hdejean -o "%i %j %T" | head -10; echo "=== dry run ==="; expmon launch --exp passes --stage A_ft_s42 -p gpu-be --exclude='homer-…
+  ↳ ls: cannot access 'expQ/passes/ft_A_s42/eval': No such file or directory (+13 lines)
+→ Bash: expmon launch --exp passes --stage A_ft_s42 -p gpu-be --exclude='homer-[005-009]' --time 2:05:00 --env MNT=512 scripts/lowrate/eval_rate.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_A_s42/model pisco PX=1003520 /beegfs/scratch/u…
+  ↳ Submitted batch job 208587 (+7 lines)
+→ Bash: L=expQ/passes/ft_passes_208419.out && { ⏎ echo "ARM A-ft SEED 42 — FINETUNE HEALTH (job 208419), written $(date -u '+%Y-%m-%d %H:%M UTC')" ⏎ echo "log: $L   control twin: expQ/firstshot/ft_fs_199247.out (ft_D_s42, job 199247)" ⏎ echo ⏎ echo…
+  ↳ ARM A-ft SEED 42 — FINETUNE HEALTH (job 208419), written 2026-12-29 05:29 UTC (+30 lines)
+→ Bash: python3 -c " ⏎ import re ⏎ p='expQ/passes/ft_A_s42_health_208419.txt' ⏎ t=open(p).read() ⏎ t=t.replace(\"logged loss points (excluding the tail dump): 20\", ⏎  \"logged loss points: 43 real points (logging_steps 10 over 437 steps). The '63'…
+  ↳ ARM A-ft SEED 42 — FINETUNE HEALTH (job 208419), written 2026-12-29 05:29 UTC (+34 lines)
+→ Bash: expmon verdict 208419 best --long "ARM A-ft SEED 42 — THE FIRST FINETUNE FROM THE TWO-PASS STAGE 2 IS TRAINED AND PASSES EVERY LINE OF THE LAW'S FINETUNE HEALTH LIST (CAMPAIGN.md:40). COMPLETED 0:0 in 11:09:37 on homer-010 = 11.16 GPU-h. 43…
+  ↳ verdict recorded: 208419 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note --long -j 208587 "GATE 2, READ 1 OF 4 — THE DECIDING 5,000-QUESTION DOCUMENT READ OF ARM A's SEED-42 FINETUNE (expQ/passes/ft_A_s42/model, job 208419, health passed this wake). Launched argv for argv as its control twin 206673 (…
+  ↳ expmon note: 189 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: squeue -j 208587 -o "%i %j %T %R %L" ; echo "=== gripe check (note 80-word) ==="; expmon gripe --open --search "80 words" 2>&1 | head -12
+  ↳ JOBID NAME STATE NODELIST(REASON) TIME_LEFT (+14 lines)
+→ Bash: wc -l docs/passes_results.md && grep -n "^#\|^##" docs/passes_results.md | head -40
+  ↳ 452 docs/passes_results.md (+14 lines)
+→ Bash: sed -n '1,42p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+41 lines)
+→ Bash: sed -n '323,400p' docs/passes_results.md
+  ↳ ## 4. Gate 2 — do more passes change the answers? **both finetunes are training** (jobs 208419, 208456) (+77 lines)
+→ Bash: python3 - <<'PY' ⏎ import re ⏎ p='docs/passes_results.md' ⏎ t=open(p).read() ⏎  ⏎ old_head = """**Where it stands (2026-12-29 03:55).**""" ⏎ assert old_head in t ⏎ # Replace the sentence block about the smoke and the two finetunes training.…
+  ↳ header done (+25 lines)
+Now section 4 of the results doc:
+→ Bash: python3 - <<'PY' ⏎ p='docs/passes_results.md' ⏎ t=open(p).read() ⏎  ⏎ old = """## 4. Gate 2 — do more passes change the answers? **both finetunes are training** (jobs 208419, 208456) ⏎  ⏎ **State, 2026-12-29 03:55.** Gate 1 released the fin…
+  ↳ section 4 done (+18 lines)
+→ Bash: expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (12 rows: 0 results + 12 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the gr
+→ Bash: cat campaign_passes/known_issues.md | tail -25
+  ↳ | `expmon campaign retro` prints nothing for over two minutes and the wake harness moves it to the background; it then REWRITES RETRO.md at the end (close-out wake 16, 2026-12-18) | by design: retro r (+24 lines)
+→ Bash: expmon gripe --open --search "runs label" 2>&1 | head -8; echo "---"; expmon gripe --open --search "--exp positional" 2>&1 | head -8
+  ↳ == 34 open report(s) matching 'runs label', every machine, newest first == (+16 lines)
+→ Bash: expmon gripe --same fe898b40 "campaign passes wake 14 (ncp/pisco, 2026-12-29): cost one tool turn of a 300-turn headless wake. Reconciling before the wake's single allowed submission, 'expmon runs --exp passes' printed \"unknown argument '-…
+  ↳ logged as a +1 of fe898b40 (entry f97dbef9) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: timeout 120 expmon campaign report --exp passes --section leaves 2>&1 | head -60
+  ↳ **Settled** (+11 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 14 · 2026-12-29 14:30 · model claude-opus-5 · window open until 20…
+  ↳ written (+1 lines)
+→ Bash: printf 'wake-when job:208456,208587 max 4h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:208456,208587 max 4h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --long --did "WAKE 14 - the seed-42 finetune of the two-pass stage 2 ended COMPLETED 0:0 (job 208419, 11:09:37, 11.16 GPU-h) and passed every line of the law's finetune health list; the w…
+  ↳ expmon note: 203 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign point gate-answers-on-questions 0/4 "still 0 of 4 judged reads FINISHED, but the point is no longer waiting on training: the seed-42 finetune ended healthy (208419) and read 1 of 4 is RUNNING (208587, due ~16:00 today). Seed…
+  ↳ point gate-answers-on-questions = 0/4
+Wake complete. Here is what happened.
+
+## Done
+- **The seed-42 finetune of the two-pass model finished and is healthy.** Job 208419, COMPLETED exit 0, 11 h 10 min on one A100 = 11.2 GPU-hours. 437 of 437 optimizer steps = exactly 1.0 epoch = 27,968 of the 28,000 training rows. Config check `3 difference(s), 0 unexpected` — exactly what the law requires of a full finetune. 0 NaN, 0 inf, 0 out-of-memory, 0 traceback, gradient norm never zero. Model written to `expQ/passes/ft_A_s42/model`. Evidence: `expQ/passes/ft_A_s42_health_208419.txt`.
+- **Training loss sits below the control's — health only, and it decides nothing.** Mean of the last 10 logged points 0.3651 against the one-pass control's 0.3848; final epoch loss 0.3814 against 0.4061. Both runs log at the same steps and learning rates.
+- **Last wake's one open `provisional` is discharged by measurement**: the seed-43 run now prints the same `3 difference(s), 0 unexpected` config check.
+- `docs/passes_results.md` rewritten (header and gate-2 section), `display_passes.html` refreshed, `STATE.md` rewritten whole.
+
+## Running now
+| Job | What it is | State | Due |
+|---|---|---|---|
+| 208587 | **Gate 2, read 1 of 4** — judged read of the seed-42 finetune on the 5,000 document questions that decide the campaign | RUNNING, homer-011 | ~16:00 today (~1 h 26 min) |
+| 208456 | Seed-43 finetune of the two-pass model | RUNNING, 416 of 437 steps, clean | within the hour |
+
+The read was the wake's single allowed submission. Before paying for it, all six evaluation-code checksums were confirmed byte-equal to the control read's, and the launcher unchanged, so the two files pair.
+
+## Next
+Next wake (when both jobs leave the queue, at most 4 h): health of the seed-43 finetune, health and pairing of the seed-42 read against its control (judge accuracy 66.5%), then the one submission goes to seed 43's deciding read. Spend so far 86.1 GPU-hours of the 200 budgeted, 12 cells of 26.
+
+**Nothing needed from you.** No blocker, no question open; the only owner checkpoint in this campaign's law (four passes) is still one finetune and four reads away.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208456,208587 max 4h", "summary": "Seed-42 finetune of the two-pass stage 2 ended COMPLETED 0:0 (job 208419, 11:09:37, 11.16 GPU-h) and passed every line of the law's finetune health list: 437/437 ste…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.2535 turns=41 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208456,208587 max 4h", "summary": "Seed-42 finetune of the two-pass stage 2 ended COMPLETED 0:0 (job 208419, 11:09:37, 11.16 GPU-h) and passed every line of the law's finetune health list: 437/437 steps = epoch exactly 1.0 = 27,968 of 28,000 rows, config check 3 differences / 0 unexpected, 0 NaN / 0 inf in 43 logged loss points, 0 traceback / OOM / CUDA error, grad_norm never 0, model written to expQ/passes/ft_A_s42/model. Training…", "launched": ["208587 — gate 2 read 1 of 4: deciding 5,000-question document read of expQ/passes/ft_A_s42/model (scripts/lowrate/eval_rate.sbatch, -p gpu-be --exclude=homer-[005-009] --time 2:05:00 --env MNT=512)"], "verdicts": [{"jobid": "208419", "verdict": "best", "note": "Arm A seed-42 finetune TRAINED and HEALTHY on every line of CAMPAIGN.md:40 — COMPLETED 0:0 in 11:09:37 on homer-010 = 11.16 GPU-h; 437/437 steps = epoch 1.0 = 27,968 of 28,000 rows; config check 3 differences / 0 unexpected; 0 NaN, 0 inf, 0 OOM, 0 traceback; model written. Loss vs control (health only): last-10 0.3651 vs 0.3848."}], "gripes": ["+1 on fe898b40 (defect): `expmon runs --exp passes` still refused with \"unknown argument '--exp'\" while launch/sweep/display take it; cost one tool turn of a turn-capped headless wake."]}
+== final:
+{"next":"wake-when","wake_when":"job:208456,208587 max 4h","summary":"Seed-42 finetune of the two-pass stage 2 ended COMPLETED 0:0 (job 208419, 11:09:37, 11.16 GPU-h) and passed every line of the law's finetune health list: 437/437 steps = epoch exactly 1.0 = 27,968 of 28,000 rows, config check 3 differences / 0 unexpected, 0 NaN / 0 inf in 43 logged loss points, 0 traceback / OOM / CUDA error, grad_norm never 0, model written to expQ/passes/ft_A_s42/model. Training loss beside the control (health only, decides nothing): last-10 mean 0.3651 vs 0.3848, train_loss 0.3814 vs 0.4061. The wake's single allowed submission went to gate 2's FIRST judged read — the deciding 5,000-question document read of that finetune (job 208587, RUNNING homer-011, --time 2:05:00 from three measured twins), launched argv for argv as its control twin 206673 with all six eval-code md5s verified equal at 0 GPU-h before the cell. Last wake's one provisional is discharged: the seed-43 run (208456, 416/437 steps) now prints the same 3 differences / 0 unexpected config check. No code written or edited, no job killed, no file touched outside expQ/passes/**, campaign_passes/** and docs/passes_results.md. 86.1 GPU-h of 200 spent, 12 cells of 26.","launched":["208587 — gate 2 read 1 of 4: deciding 5,000-question document read of expQ/passes/ft_A_s42/model (scripts/lowrate/eval_rate.sbatch, -p gpu-be --exclude=homer-[005-009] --time 2:05:00 --env MNT=512)"],"verdicts":[{"jobid":"208419","verdict":"best","note":"Arm A seed-42 finetune TRAINED and HEALTHY on every line of CAMPAIGN.md:40 — COMPLETED 0:0 in 11:09:37 on homer-010 = 11.16 GPU-h; 437/437 steps = epoch 1.0 = 27,968 of 28,000 rows; config check 3 differences / 0 unexpected; 0 NaN, 0 inf, 0 OOM, 0 traceback; model written. Loss vs control (health only): last-10 0.3651 vs 0.3848."}],"gripes":["+1 on fe898b40 (defect): `expmon runs --exp passes` still refused with \"unknown argument '--exp'\" while launch/sweep/display take it; cost one tool turn of a turn-capped headless wake."]}
+== rc=0 secs=489
+== verify: 19/19
+== news n44f53e posted for pisco:passes by its tick: ARM A's SEED-42 FINETUNE IS TRAINED AND HEALTHY ON EVERY LINE OF THE LAW (job 208419, COMPLETED 0:0, 11:09:37 = 11.16 GPU-h; 437/437 steps = epoch 1.0 = 27,968 of 28,000 rows; config check 3 differences / 0 unexpected; 0 NaN / 0 inf; 0 traceback / OOM / CUDA error)
+== news nf955f2 posted for pisco:passes by its tick: Its training loss sits below the control's — health only, and it decides nothing (mean of the last 10 logged points 0.3651 vs 0.3848 = −0.0196; final train_loss 0.3814 vs 0.4061 = −0.0247, against control twin ft_D_s42, job 199247)
+== news nb243f6 posted for pisco:passes by its tick: The seed-43 finetune is clean and nearly done (job 208456, 416 of 437 steps at 90.20 s/step, config check 3 differences / 0 unexpected, 0 traceback / out of memory / NaN)
+== codereview: none
