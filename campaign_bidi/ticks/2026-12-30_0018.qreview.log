@@ -1,0 +1,61 @@
+== question review 2026-12-30_0018  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/QREVIEW_INPUT.md
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+== session 66cb0d73-97b4-4627-9210-4cae6e29b3d8  model claude-opus-5  tools 29
+I'll start by reading the review input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/QREVIEW_INPUT.md
+  ↳ 1	# Question review input -- campaign bidi (law sha 11f1214f0408fd18) (+204 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/QREVIEW_INPUT.md
+  ↳ 206	image under the runs' result dirs); name here only what goes beyond it. (+156 lines)
+→ Glob: {"pattern": "scripts/bidi/*"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bidi/bidi_pisco.py
+  ↳ 1	"""Bidirectional `<MEM>` slots for the compressor (campaign bidi, 2026-12-29). New file: `pisco/model.py` is untouched. (+144 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bidi/train_bidi.py
+  ↳ 1	"""pisco/train.py with BidiPISCO in place of PISCO (campaign bidi). Same Hydra command line as pisco/train.py, (+18 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bidi/ft_bidi.sbatch
+  ↳ 1	#!/bin/bash (+107 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bidi/eval_bidi.sbatch
+  ↳ 1	#!/bin/bash (+46 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/bidi/eval_bidi.py
+  ↳ 1	"""scripts/eval_mm_docqa.py, unedited, with BidiPISCO in place of PISCO (campaign bidi). Same command line. (+22 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/scripts/textonly/ft_to.sbatch
+  ↳ 1	#!/bin/bash (+118 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ 300	(+1.07 and +1.97 pt) are inside that band, whereas per seed the multi-hop +2.3 pt at seed 42 put 28,000 (+29 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 -c " ⏎ import json ⏎ c=json.load(open('expQ/firstshot/D/model/config.json')) ⏎ for k in ['lora_compressor','lora_r_compressor','lora_decoder','compr_rate','compressor_mem_layout','mem_positio…
+  ↳ <tool_use_error>Error: No such tool available: Bash. Bash is disabled for this session, in subagents as well as here.</tool_use_error>
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/firstshot/D/model/config.json
+  ↳ 1	{ (+40 lines)
+→ Glob: {"pattern": "expQ/bidi/**", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "expQ/bidi/*.txt", "path": "/beegfs/scratch/user/hdejean/pisco"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/QUESTION_REVIEW.md
+  ↳ 1	# QUESTION REVIEW -- 2026-12-30_0012   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake) (+18 lines)
+→ Grep: {"pattern": "PISCO|\\.compress\\(|from_pretrained", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/eval_mm_docqa.py", "output_mode": "content", "-n": true, "head_limit": 40}
+  ↳ 1:"""Multimodal document-QA eval: compressed PISCO vs. the uncompressed VLM reading raw pages. (+20 lines)
+→ Grep: {"pattern": "SHUF|shuffle|nodoc|wrong|NODOC", "path": "/beegfs/scratch/user/hdejean/pisco/eval_mm_4b.sh", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 43:XDARG=""; [[ -n "${XD:-}" ]] && { XDARG="--extra_distractors $XD"; SUF="${SUF}_xd${XD}"; }   # env XD=N: N more pages (other docs, shuffled); set TOPK=4+N
+→ Grep: {"pattern": "SHUF|floor|shuffle|nodoc", "path": "/beegfs/scratch/user/hdejean/pisco/scripts/longdoc", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ scripts/longdoc/build_mmlb.py:143:    random.Random(a.seed).shuffle(pool_q) (+3 lines)
+→ Grep: {"pattern": "wrong-document|wrong document|nodoc|floor", "path": "/beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md", "output_mode": "content", "-n": true, "head_limit": 25}
+  ↳ 79:with a bootstrap 95% confidence interval and an exact McNemar test; *pt* = percentage point; *floor* = the same (+10 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ 113	219-step cells at **38.5 to 39.4 s/step** (2.37 to 2.40 GPU-h: Z28 206340 / 206769) and the two lower-rate (+17 lines)
+I've read the review input, the campaign's code (`scripts/bidi/`), the reference launcher it copies, and the recorded reference numbers. Here is my review.
+→ StructuredOutput: {"decision": "\n<parameter name=\"text\">Keep today's causal compressor in the next text and page training chains, or switch those chains to a compressor whose memory slots attend to each other in both directions (a switch on pages would st…
+  ↳ Output does not match required schema: root: must have required property 'decisive', root: must have required property 'missing', root: must have required property 'summary', /decision: must be object
+→ decisive: {"answer": "yes", "why": "Two outcomes lead to two different owner actions: a pooled gain of at least +1.5 points at both seeds sends the new attention pattern on as a candidate for the next chains, anything else keeps the causal compressor…
+  ↳ <tool_use_error>Error: No such tool available: decisive</tool_use_error>
+→ missing: {"what": "Before any pass is reported, the trained bidirectional model is also read on wrong documents on both deciding sets (the two-part read of jobs 206936 and 206990, about 2.6 GPU-h) so that its own wrong-document floor stands in the r…
+  ↳ <tool_use_error>Error: No such tool available: missing</tool_use_error>
+→ missing: {"what": "Read the recorded reference once more through this campaign's own read script with the slot flag on and nothing opened (about 2.5 GPU-h out of the 3.1-hour reserve), so that the share of the measured difference that comes from the…
+  ↳ <tool_use_error>Error: No such tool available: missing</tool_use_error>
+→ StructuredOutput: {"decision": {"text": "Keep today's causal compressor in the next text and page training chains, or switch those chains to a compressor whose memory slots attend to each other in both directions (a switch on pages would still be a further q…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.5622 turns=26 is_error=False denials=0
+== declared: {"decision": {"text": "Keep today's causal compressor in the next text and page tra…", "evidence": "The decision it serves: whether the next training chains (te…", "file": ""}, "decisive": {"answer": "yes", "why": "Two outcomes lead to two different owner actions: a pooled g…", "evidence": "B − R ≥ +1.5 pt pooled over the two seeds (3,000 pairs) with…", "file": ""}, "missing": [{"what": "Before any pass is reported, the trained bidirectional model…", "why": "The law carries only the reference model's wrong-document fl…", "blocks": false, "evidence": "the wrong-document floor of the reference (MRQA **12.6**, Ho…", "file": ""}, {"what": "Read the recorded reference once more through this campaign'…", "why": "The arm is read with an explicit mask through the attention …", "blocks": false, "evidence": "`config.bidi_pairs=False` (with the flag on) opens nothing: …", "file": "scripts/bidi/bidi_pisco.py"}], "summary": "The campaign can settle what it is for: one trained model, c…"}
+== final:
+{"decision":{"text":"Keep today's causal compressor in the next text and page training chains, or switch those chains to a compressor whose memory slots attend to each other in both directions (a switch on pages would still be a further question to the owner, not an adoption here).","evidence":"The decision it serves: whether the next training chains (text and pages) keep the causal compressor or change it.","file":""},"decisive":{"answer":"yes","why":"Two outcomes lead to two different owner actions: a pooled gain of at least +1.5 points at both seeds sends the new attention pattern on as a candidate for the next chains, anything else keeps the causal compressor. The arm measures the quantity the decision needs, on a model and data that can show it: the compressor itself is trained during the 781-step question finetune the arm runs (the start checkpoint has lora_compressor true and freeze_compressor false), so its weights adapt to the new mask instead of being asked to work under a mask they were never trained for; the same mask is applied at read time through this campaign's own read script; and the metric is the project's paired judge accuracy on the two text question sets whose noise this project has measured. The bar is reachable: it is twice the measured standard error (+1.5 points pooled over 3,000 question-seed pairs), and other finetune-side changes in this project moved these same sets by +1.07 and +1.97 points pooled. Published results for a full bidirectional encoder are larger (+2.2 to +4.1 F1), while here the mask reaches 8 of 32 compressor layers, and the law states that scope in the written answer, so a null closes this mechanism rather than the idea.","evidence":"B − R ≥ +1.5 pt pooled over the two seeds (3,000 pairs) with the pooled 95% CI above 0, on chunked MRQA or on HotpotQA, AND positive at both seeds on that set","file":""},"missing":[{"what":"Before any pass is reported, the trained bidirectional model is also read on wrong documents on both deciding sets (the two-part read of jobs 206936 and 206990, about 2.6 GPU-h) so that its own wrong-document floor stands in the results table beside the reference's, and if the 30 GPU-hours do not cover it, that floor read is named in the one question to the owner as part of what confirms a pass.","why":"The law carries only the reference model's wrong-document floor, while the owner's standing rule asks every table to carry one. Without the arm's own floor, a gain of one to three points that came from the decoder leaning harder on what it already knows, rather than from better slots, would read exactly like a real gain - this project has seen that floor differ by 13 points between two models of the same family. It is advice, not a blocker, because a pass goes to the owner as a question in any case and a null needs no floor.","blocks":false,"evidence":"the wrong-document floor of the reference (MRQA **12.6**, HotpotQA **9.5**, jobs 206936 / 206990)","file":""},{"what":"Read the record
+== rc=0
+== question review: clear (decisive=yes, 0 missing that block, 2 advice, 0 dropped)

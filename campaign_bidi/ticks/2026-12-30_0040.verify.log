@@ -1,0 +1,78 @@
+== verifier 2026-12-30_0040  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/VERIFY_INPUT.md
+== session a2f71f56-65ea-40ce-9ca9-8d05734c534b  model claude-opus-5  tools 29
+I'll start by reading the verify input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign bidi (+195 lines)
+Now let me check the evidence files behind the claims.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/bidi/gate0/instrument.txt
+  ↳ 1	# gate 0(a) instrument check — campaign bidi — wake 1, 2026-12-30T00:54:39+09:00 (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/gate0_pairs.tsv
+  ↳ 1	# Campaign bidi, gate 0(a) — the instrument (CAMPAIGN.md "Decision gates" (a)). No model, no GPU: four recorded (+15 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ 540	| model directory | **`expQ/textonly/ft_S2_s42/model`** (seed 42) and **`expQ/textonly/ft_S2_s43/model`** (seed 43) — arm **S2**: page pretraining + the pinned 100,000-row question finetune at lr  (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/docs/textonly_reference.md
+  ↳ 84	## Table 1 — gate 0, does this campaign's instrument work at all (+34 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/gate0/instrument.txt
+  ↳ 1	# gate 0(a) instrument check — campaign textonly — 2026-12-25T01:37:27+09:00 (+50 lines)
+→ Glob: {"pattern": "expQ/bidi/**/*208747*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Glob: {"pattern": "expQ/bidi/*208747*"}
+→ Glob: {"pattern": "expQ/bidi/*"}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208747.out
+  ↳ 1	FACTORS kind=ft_text_bidi arm=B seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+123 lines)
+→ Grep: {"pattern": "loss|RESULT|Error|Traceback|OOM|nan|it/s\\]$", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208747.out", "output_mode": "content", "head_limit": 20, "-n": true}
+  ↳ 67: (+5 lines)
+→ Grep: {"pattern": "6edaec6d|2a1cc007|b788786d|5784a146|4c10b275", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_to_205740.out", "output_mode": "content", "-n": true}
+  ↳ 7:6edaec6d  pisco/train.py (+4 lines)
+→ Grep: {"pattern": "781|step|%\\|", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208747.out", "output_mode": "content", "head_limit": 10, "-n": true, "offset": 0}
+  ↳ 1:FACTORS kind=ft_text_bidi arm=B seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 (+13 lines)
+→ Grep: {"pattern": "difference\\(s\\)|unexpected|OutOfMemory|out of memory|absent", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208655.out", "output_mode": "content", "head_limit": 6, "-n": true}
+  ↳ 3:  UNEXPECTED collator_class: 'pisco.collator.FineTuningCollator' -> '<absent>' (+7 lines)
+→ Grep: {"pattern": "difference\\(s\\)|unexpected -> |OutOfMemory", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208663.out", "output_mode": "content", "head_limit": 6, "-n": true}
+  ↳ 6:[config_check] 4 difference(s), 0 unexpected -> OK
+→ Grep: {"pattern": "OutOfMemory|GiB in use", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/bidi_check_208657.out", "output_mode": "content", "head_limit": 4, "-n": true}
+  ↳ 98:[Omitted long matching line]
+→ Grep: {"pattern": "bidi_slots|judged|judge_unparseable|RESULT|questions", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/eval_bidi_208675.out", "output_mode": "content", "head_limit": 20, "-n": true}
+  ↳ 10:checkpoint bidi_slots = True (+2 lines)
+→ Grep: {"pattern": "RESULT|slots|passages|min_cos|median", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/bidi_check_208703.out", "output_mode": "content", "head_limit": 30, "-n": true}
+  ↳ 25:[fp32] stock model: attention kernel with the setting left unset = sdpa; 64 rows, 1749 slots, row lengths 24-289 (+15 lines)
+→ Grep: {"pattern": "judge|answers|50", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/eval_bidi_208675.out", "output_mode": "content", "head_limit": 25, "-n": true}
+  ↳ 5:02bc874887bce216c7da14dfab5b74f5  scripts/judge_mm_docqa.py (+15 lines)
+→ Grep: {"pattern": "s/it|it/s|RESULT|train_loss|20/20", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "head_limit": 12, "-n": true}
+  ↳ 70: (+26 lines)
+→ Grep: {"pattern": "20/20 \\[[0-9:]+<[^]]*\\],?\\s*[0-9.]+s?/?it", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-o": true, "head_limit": 5}
+  ↳ No matches found
+→ Grep: {"pattern": "s/it", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-o": true, "head_limit": 3}
+  ↳ 4376:s/it (+4 lines)
+→ Grep: {"pattern": "RESULT arm=B", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-n": true}
+  ↳ 4420:RESULT arm=B seed=42 rows=100000 last_loss=none train_loss=1.334 bidi_slots=true model=saved
+→ Grep: {"pattern": "20/20 \\[[^\\]]{0,30}\\][^ ]{0,5} ?[0-9.]{1,6}s/it", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-o": true, "head_limit": 3}
+  ↳ No matches found
+→ Grep: {"pattern": "100%\\|[^|]*\\| 20/20 [^ ]*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-o": true, "head_limit": 3}
+  ↳ 4376:100%|██████████| 20/20 [15:55<00:00, (+4 lines)
+→ Grep: {"pattern": "20/20 \\[1[0-9]:[0-9][0-9]<00:00, *[0-9.]+s/it", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208674.out", "output_mode": "content", "-o": true, "head_limit": 4}
+  ↳ 4376:20/20 [15:55<00:00, 40.18s/it (+3 lines)
+→ Grep: {"pattern": "100%\\|[^|]*\\| 20/20 [^ ]*", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_bidi_208679.out", "output_mode": "content", "-o": true, "head_limit": 3}
+  ↳ 4372:100%|██████████| 20/20 [15:57<00:00, (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/textonly/ft_S2_s42/training_config.yaml
+  ↳ 1	output_dir: ./outputs/run (+34 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/bidi/ft_B_s42/training_config.yaml
+  ↳ 1	output_dir: ./outputs/run (+36 lines)
+→ Grep: {"pattern": "208747|dependency|208746|homer-012|00:5", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_bidi/ticks/2026-12-30_0040.log", "output_mode": "content", "head_limit": 25, "-n": true}
+  ↳ 97:  ↳ Submitted batch job 208746 (+6 lines) (+20 lines)
+→ Grep: {"pattern": "208676|208662|off_maxdiff", "path": "/beegfs/scratch/user/hdejean", "glob": "campaign_bidi/*.md", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Grep: {"pattern": "208676|208662", "path": "/beegfs/scratch/user/hdejean/pisco/campaign_bidi/known_issues.md", "output_mode": "content", "-n": true, "-C": 2, "head_limit": 30}
+  ↳ 115-[Omitted long context line] (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/known_issues.md
+  ↳ 112	| the verifier marks a TL;DR sentence `unsupported` although every number under it is right (wake 11, 2026-12-26: "still no rung is within 10 points of the uncompressed decoder", with a bullet two (+7 lines)
+I have checked every claim against the grid, verdicts, probes and the underlying logs. Writing the structured verdict.
+→ StructuredOutput: {"claims": [{"claim": "The measuring instrument works: gate 0(a) PASSES. On question-by-question files already on disk it reproduces all four recorded text differences to the printed digit and gives exactly 0.000 for a file paired with itse…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.4402 turns=35 is_error=False denials=0
+== declared: {"claims": [{"claim": "The measuring instrument works: gate 0(a) PASSES. On questio…", "status": "supported", "reason": "expQ/bidi/gate0/instrument.txt lines 14-18 print n=1500 per …"}, {"claim": "Gates 0(b), 0(c) and 0(d) were passed before the campaign wa…", "status": "supported", "reason": "expQ/bidi/bidi_check_208703.out:25,43-45,84-85 on the start …"}, {"claim": "Three ✗ jobs of this label are the chat's pre-arming debuggi…", "status": "supported", "reason": "expQ/bidi/ft_bidi_208655.out:3-8 shows the config check list…"}, {"claim": "Arm B, seed 42 — the one trained cell this question needs: R…", "status": "supported", "reason": "expQ/bidi/ft_bidi_208747.out:2 'node homer-012', :19-24 the …"}, "… +2 more"], "summary": "Every Settled bullet and every \"Open, and running\" headline …"}
+== final:
+{"claims":[{"claim":"The measuring instrument works: gate 0(a) PASSES. On question-by-question files already on disk it reproduces all four recorded text differences to the printed digit and gives exactly 0.000 for a file paired with itself (n 1,500 pairs each): uncompressed − the text reference model = +8.9 pt [+6.6, +11.3] on out-of-domain text in 256-token chunks and +9.9 pt [+7.5, +12.5] on multi-hop text at 10 paragraphs; uncompressed − the page model = +9.5 pt (bar ≥ +5) and +23.4 pt (bar ≥ +10). Job 208746, exit 0, 0 GPU-h.","status":"supported","reason":"expQ/bidi/gate0/instrument.txt lines 14-18 print n=1500 per case and +0.089 [+0.066,+0.113], +0.099 [+0.075,+0.125], +0.095, +0.234 with 'self-pair 0.000' on every row and 'RESULT pooled_controls=PASS', exit 0; grid row 208746 carries the same probe (gate_a=PASS, n_pairs=1500) and verdict 'best'. The recorded targets match their sources: docs/textonly_reference.md:549 ('MRQA 8.9 … HotpotQA 9.9', seed 42) and :91-92 ('+9.5 pt … +23.4 pt'), and the D-model rows use the identical files and give the identical numbers as expQ/textonly/gate0/instrument.txt lines 35 and 48. The statistics come from scripts/paired_judge.py md5 b1b5135d, the md5 recorded for the reference reads (docs/textonly_reference.md:554); the driver substitution (scripts/spread/slice_pairs.py, md5 c2115294) and the 2-submission reason are documented in campaign_bidi/known_issues.md:118. Only caveat, not a downgrade: the two 'per seed' columns are the same seed-42 pair twice, as the spec header states, so 'pooled' is one seed, which is what the law pins."},{"claim":"Gates 0(b), 0(c) and 0(d) were passed before the campaign was armed (the pisco chat, jobs 208672–208704): the new forward equals today's model with the flag off (max difference 0), the mask reaches the slots (median slot cosine 0.9713 with the flag on against off), 6 of 6 unit tests, two 20-step smokes at 40 s/step, and the saved model carries bidi_slots=true and is loaded with the flag on by this campaign's read script.","status":"supported","reason":"expQ/bidi/bidi_check_208703.out:25,43-45,84-85 on the start model expQ/firstshot/D/model: '64 rows, 1749 slots', '(i) flag OFF against the stock model: max |diff| over 1749 slots = 0 (bar 0)' in fp32 and bf16, '(c) flag ON against OFF … median 0.9713, mean 0.9685, min 0.8223, under 0.99: 91.0%', 'gate 0(b) … PASS gate 0(c) … PASS'. Unit tests: grid probes 208654 and 208672 both 'tests=6 failed=0'. Smokes: expQ/bidi/ft_bidi_208674.out:4376 '20/20 [15:55<00:00, 40.18s/it' and :4420 'RESULT arm=B seed=42 … train_loss=1.334 bidi_slots=true model=saved'; the K smoke 208679 is in the grid with train_loss=1.283, bidi_slots=false. Flag persistence: probe 208704 'gate_b=PASS gate_c=PASS flag_saved=True' and expQ/bidi/eval_bidi_208675.out:10,37 'checkpoint bidi_slots = True' / '[bidi] loaded …ft_B_s42_smoke20/model: bidi_slots=True'. Noted, not contradicting the claim: the grid also holds earlier FAIL probes of the same check
+== rc=0

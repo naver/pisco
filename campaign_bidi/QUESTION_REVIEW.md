@@ -1,0 +1,18 @@
+# QUESTION REVIEW -- 2026-12-30_0018   (a READ-ONLY reviewer that did not write the law; written by expmon, not by a wake)
+
+Law reviewed: sha 11f1214f0408fd18. Editing CAMPAIGN.md voids this review: run `expmon campaign review-question` again.
+
+**Verdict: CLEAR, the campaign may be armed.** The campaign can settle what it is for: one trained model, compared question by question with the recorded text reference built on the same recipe, decides whether the next training chains keep the compressor as it is or let its memory slots attend to each other, and both answers are reachable at a bar set just above this project's measured noise. The compressor is trained during the run that carries the change and is read back with the same attention pattern, so the test is not the old failure of scoring a model that was never trained for what is being measured. Two additions would make a pas
+
+## What decision is this campaign for?
+Keep today's causal compressor in the next text and page training chains, or switch those chains to a compressor whose memory slots attend to each other in both directions (a switch on pages would still be a further question to the owner, not an adoption here).
+
+## Can an outcome of these arms change it?
+**yes**. Two outcomes lead to two different owner actions: a pooled gain of at least +1.5 points at both seeds sends the new attention pattern on as a candidate for the next chains, anything else keeps the causal compressor. The arm measures the quantity the decision needs, on a model and data that can show it: the compressor itself is trained during the 781-step question finetune the arm runs (the start checkpoint has lora_compressor true and freeze_compressor false), so its weights adapt to the new mas
+> B − R ≥ +1.5 pt pooled over the two seeds (3,000 pairs) with the pooled 95% CI above 0, on chunked MRQA or on HotpotQA, AND positive at both seeds on that set
+
+## What is missing?
+- Advice: Before any pass is reported, the trained bidirectional model is also read on wrong documents on both deciding sets (the two-part read of jobs 206936 and 206990, about 2.6 GPU-h) so that its own wrong-document floor stands in the results table beside the reference's, and if the 30 GPU-hours do not cover it, that floor read is named in the one question to the owner as part of what confirms a pass. The law carries only the reference model's wrong-document floor, while the owner's standing rule asks every table to carry one. Without the arm's own floor, a gain of one to three points that came from the decoder leaning harder on what it already knows, rather than from better slots, would read exactly like a real gain - this project has seen that floor differ by 13 points between two models of t
+  > the wrong-document floor of the reference (MRQA **12.6**, HotpotQA **9.5**, jobs 206936 / 206990)
+- Advice: Read the recorded reference once more through this campaign's own read script with the slot flag on and nothing opened (about 2.5 GPU-h out of the 3.1-hour reserve), so that the share of the measured difference coming from the explicit attention mask the arm uses, rather than from the slots seeing each other, is measured on answers without training anything. The arm is read with an explicit mask through the attention kernel, while the reference's recorded read took the kernel's built-in causal path; the planned read-path check compares the two launchers only with the flag off, so that kernel difference is checked on slots and never on answers. The code already contains this control, and it costs about a tenth of the causal twin the law names as the co
+  > `config.bidi_pairs=False` (with the flag on) opens nothing: the same explicit mask, causal. It is the control that (scripts/bidi/bidi_pisco.py)
