@@ -13,27 +13,39 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 16:10).** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 17:40).** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
 document pages the two-pass model rebuilds **79.4%** of the reference page's words against the one-pass control's
 **74.9%** = **+4.5 points** [+2.3, +6.7], 210 pages better and 88 worse (sign test p = 1.2e-12). On 100 dense PDF
 pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
-model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire: the campaign may pay for the
-finetunes. **Both finetunes of the two-pass model are trained and healthy**, and **the first of the two deciding answer
-reads is in — and it is positive.** On the 5,000 document questions, the two-pass model's seed-42 finetune scores
-**69.1%** judge accuracy against its one-pass control's **66.5%** = **+2.6 points** [+1.6, +3.8], 424 questions won
-and 292 lost of 5,000, McNemar p < 0.001, at exactly the same compression (107.1 slots per page, 8 tokens per slot).
-The gap to the uncompressed decoder shrinks from 15.2 to **12.6 points**. The gain is larger on the 1,865 older
-questions (+4.3 pt) than on the 3,135 new ones (+1.6 pt), and it is carried by infographics (+5.5 pt) more than by
-scanned pages (+1.4) or slides (+1.0).
+model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire.
 
-**This is one seed of two, so it is not yet the verdict.** The owner's bar asks for the two seeds pooled at
-≥ +1.0 pt with both positive; the seed-43 finetune finished healthy at 14:57 (job 208456) and its deciding read
-(job 208588) started at 15:58 and takes about 1 h 25 min. Two seeds of one recipe were measured on this same set to
-sit 0.4 pt apart (interval [−0.6, +1.3]), so a +2.6-pt single seed is well outside seed noise, but the bar is written
-on the pooled number and only that decides.
+**THE DECIDING NUMBER IS IN AT BOTH SEEDS, AND IT CLEARS THE OWNER'S BAR.** Both finetunes of the two-pass model are
+trained and healthy, and both have now been read on the 5,000 document questions, each paired question by question
+against the one-pass control finetune of the **same** seed:
+
+| Judge accuracy (%, higher is better), 5,000 document questions, compressed slots only | Two passes (%) | One pass (%) | Difference (pt) | 95% interval (pt) | Won / lost |
+|---|---|---|---|---|---|
+| **Both seeds pooled (n = 10,000 question-seed pairs) — THE DECIDING NUMBER** | **68.7** | **66.7** | **+2.1** | **[+1.4, +2.8]** | 844 / 636 |
+| Seed 42 alone (n = 5,000) | 69.1 | 66.5 | +2.6 | [+1.6, +3.8] | 424 / 292 |
+| Seed 43 alone (n = 5,000) | 68.4 | 66.8 | +1.5 | [+0.5, +2.6] | 420 / 344 |
+
+The bar the owner set on 2026-12-28 is **pooled ≥ +1.0 pt with both seeds above 0**: measured **+2.1 pt**, seeds
+**+2.6** and **+1.5**, so the documents side of gate 2 is cleared — and it also clears the **+2.0-pt** bar this law
+carried until 2026-12-28, which the owner asked to see beside it. Compression is held exactly constant (107.1 slots
+per page at 8 tokens per slot, identical to the decimal in all four reads), so none of the gain is bought with more
+slots. The gap to the uncompressed decoder narrows from 15.0 to **13.0 points** pooled. Older questions gain more
+than new ones (+3.5 vs +1.2 pt), and all three document sources are positive pooled (infographics +3.5, scanned
+pages +1.9, slides +0.9).
+
+**This is NOT yet a campaign pass, and the difference matters.** The law fails gate 2 if any guard set loses ≥ 1 pt
+with its interval wholly below 0 — photographs, single-passage text, and multi-paragraph text (HotpotQA at 10
+paragraphs). **Those guard reads have not been run yet**: the seed-42 read started at 17:33 (job 208589) and the
+seed-43 one follows. In the earlier first-shot campaign, multi-paragraph text (HotpotQA at 10 paragraphs) lost
+**2.5 / 2.4 pt** with its interval wholly below 0 at both seeds — exactly the shape of a guard failure — so a
+positive documents number is a candidate, never a verdict.
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -44,8 +56,9 @@ The yardstick is in place and proven to pair.
 **What the pre-finetune reading was worth.** This project had measured a stage-2 head start of +2.3 points vanish to
 −0.9 / 0.0 after the question finetune (`docs/firstshot_dataset.md`), which is why this campaign's law calls a
 pre-finetune gain a reason to continue and never a result. Here, for the first time in this project, a pre-finetune
-gain (+4.5 pt of page words rebuilt) has survived the finetune at one seed (+2.6 pt of answers). Whether it survives
-at both is the next read.
+gain (+4.5 pt of page words rebuilt) has **survived the finetune at both seeds** (+2.6 and +1.5 pt of answers,
++2.1 pooled). It is also the first time in this project that the amount of page pretraining — not the content of its
+dataset — has moved the answers.
 
 ---
 
@@ -330,9 +343,9 @@ stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`d
 of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
 it. Gate 2 decides.
 
-## 4. Gate 2 — do more passes change the answers? **seed 42 is in at +2.6 pt; seed 43 is reading** (jobs 208419, 208456, 208587, 208588)
+## 4. Gate 2 — do more passes change the answers? **YES on documents at both seeds: +2.1 pt pooled** (jobs 208419, 208456, 208587, 208588; guards 208589 reading)
 
-**State, 2026-12-29 16:10.** Gate 1 released the finetunes, and both seeds were trained side by side — they do not
+**State, 2026-12-29 17:40.** Gate 1 released the finetunes, and both seeds were trained side by side — they do not
 depend on each other, and the campaign's law allows two trainings at once, which saved about 11 hours of wall clock.
 Each one takes the two-pass stage-2 model (`expQ/passes/A/model`, job 206620) through the control's own finetune
 recipe, unchanged except for that start model: 28,000 rows = 437 optimizer steps = 1 epoch, batch 1 ×
@@ -396,12 +409,66 @@ How to read it, and what it does **not** yet say:
   0 unparseable, 0 `exceeds`, longest answer 1,037 characters against a 512-token cap, the six eval-code checksums
   equal to the control read's line for line.
 
-**The remaining reads, one submission per wake:** seed 43's deciding read (running, job 208588), then the six house
-sets of each seed for the guards (photographs `mm_naturalqa_1500`, text `text_mrqa_ood_1500`, HotpotQA at 10
-paragraphs) — a guard losing ≥ 1 pt with its interval wholly below 0 fails the gate whatever the documents say.
+### The deciding read, seed 43 — **+1.5 points on the same 5,000 questions** (job 208588, 1.42 GPU-h)
 
-Still to come in this section, as each read lands: seed 43's row of the table above, the pooled two-seed number the
-bar is read against, and the guards (photographs, text, multi-paragraph text) for both seeds.
+Same set, same launcher, same cap, same exclusions; the only thing that changes is the finetune seed
+(`expQ/passes/gate2_s43_A_minus_D_5000.txt`, `gate2_s43_splits.txt`):
+
+| Questions (n), 5,000-question document test | Two passes, seed 43 (%) | One pass, seed 43 (%) | Difference (pt) | Paired SE (pt) | 95% interval (pt) | Won / lost | Uncompressed decoder (%) | Gap to it (pt) |
+|---|---|---|---|---|---|---|---|---|
+| **All questions (n = 5,000)** | **68.4** | **66.8** | **+1.5** | 0.55 | **[+0.5, +2.6]** | 420 / 344 | 81.7 | 13.3 |
+| Older questions: gating + held-out (n = 1,865) | 66.4 | 63.8 | +2.6 | 0.94 | [+0.8, +4.5] | 178 / 129 | — | — |
+| New questions (n = 3,135) | 69.5 | 68.7 | +0.9 | 0.68 | [−0.5, +2.3] | 242 / 215 | — | — |
+| of which the 1,500 gating questions | 67.3 | 64.6 | +2.7 | 1.03 | [+0.8, +4.7] | 140 / 99 | — | — |
+| of which the 365 held-out questions | 62.5 | 60.3 | +2.2 | 2.26 | [−2.2, +6.6] | 38 / 30 | — | — |
+| Infographics (n = 1,667) | 52.5 | 51.2 | +1.4 | 1.07 | [−0.7, +3.5] | 172 / 149 | 71.1 | 18.6 |
+| Scanned document pages (n = 1,666) | 76.1 | 73.8 | +2.3 | 0.99 | [+0.4, +4.3] | 156 / 117 | 88.5 | 12.4 |
+| Slides (n = 1,667) | 76.4 | 75.6 | +0.8 | 0.82 | [−0.7, +2.4] | 92 / 78 | 85.4 | 8.9 |
+
+Health passes on every line (`expQ/passes/gate2_s43_read_health_208588.txt`): COMPLETED 0:0 in 1 h 25 min,
+5,000 of 5,000 judged, 0 unparseable, 0 `exceeds` / traceback / out-of-memory, longest answer 1,202 characters
+(1 of 5,000 over 1,200 = 0.02%, bar 5%), the six eval-code checksums equal to the control read 206773's line for
+line, and the same 107.10 slots per page.
+
+The two seeds agree on the direction and differ in size (+2.6 and +1.5 pt), and **which source carries the gain
+changes between them** — infographics at seed 42 (+5.5 pt), scanned pages at seed 43 (+2.3 pt). That is why the law
+makes per-source rows report-only: this set was measured letting one source swing 1.8 pt between two seeds of one
+recipe.
+
+### The pooled number the bar is read against — **+2.1 points**, both seeds positive
+
+The two seeds' judged files are concatenated with each question id tagged by its seed, so the comparison is
+10,000 question-seed pairs, each against its own control (`expQ/passes/gate2_pooled_A_minus_D_10000.txt`,
+`gate2_pooled_splits.txt`; the same split script reproduces the recorded seed-42 numbers exactly as its
+known-positive control):
+
+| Judge accuracy (%, higher is better), both seeds pooled | Two passes (%) | One pass (%) | Difference (pt) | Paired SE (pt) | 95% interval (pt) | Won / lost | Exact McNemar p |
+|---|---|---|---|---|---|---|---|
+| **All questions (n = 10,000 question-seed pairs) — DECIDES** | **68.7** | **66.7** | **+2.1** | 0.38 | **[+1.4, +2.8]** | 844 / 636 | < 0.001 |
+| Older questions: gating + held-out (n = 3,730) | 67.0 | 63.5 | +3.5 | 0.65 | [+2.2, +4.7] | 362 / 232 | — |
+| New questions (n = 6,270) | 69.8 | 68.5 | +1.2 | 0.47 | [+0.3, +2.1] | 482 / 404 | — |
+| of which the 1,500 gating questions × 2 seeds (n = 3,000) | 67.8 | 64.3 | +3.4 | 0.71 | [+2.0, +4.8] | 280 / 177 | — |
+| of which the 365 held-out questions × 2 seeds (n = 730) | 63.8 | 60.1 | +3.7 | 1.60 | [+0.6, +6.7] | 82 / 55 | — |
+| Infographics (n = 3,334) | 53.7 | 50.3 | +3.5 | 0.75 | [+2.0, +5.0] | 373 / 258 | < 0.001 |
+| Scanned document pages (n = 3,332) | 76.0 | 74.1 | +1.9 | 0.68 | [+0.6, +3.2] | 285 / 222 | 0.006 |
+| Slides (n = 3,334) | 76.5 | 75.6 | +0.9 | 0.55 | [−0.2, +2.0] | 186 / 156 | 0.117 |
+
+**Against the bar.** The owner's bar (2026-12-28) is pooled **≥ +1.0 pt** with **both seeds above 0**: measured
+**+2.1 pt** with seeds **+2.6** and **+1.5** → the documents side is **cleared**. Read against the **+2.0-pt** bar
+this law carried from 2026-12-24 to 2026-12-28, which the owner asked to see beside it: **+2.08 pt also clears it,
+but only just** — the margin there is a tenth of a point, so the +2-pt reading is a pass that a single seed's luck
+could have taken away, while the +1-pt bar it is actually judged on is cleared by 1.1 pt. Under the earlier
+"+3 pt at both seeds" bar used before the 5,000-question set existed, read on the 1,500 gating questions alone
+(+4.1 and +2.7 pt), it would **not** have passed at seed 43.
+
+**Both halves of the question set move the same way** (the project rule of 2026-12-28): older questions +3.5 pt
+[+2.2, +4.7] and new questions +1.2 pt [+0.3, +2.1], both positive and both intervals above 0. The gain is about
+three times larger on the older questions, which are the ones every earlier campaign of this project tuned its
+reading on; the new questions, which no campaign has ever looked at, still gain.
+
+**The remaining reads, one submission per wake:** the six house sets of seed 42 (**running, job 208589**), then the
+six of seed 43 — the guards (photographs `mm_naturalqa_1500`, single-passage text `text_mrqa_ood_1500`, HotpotQA at
+10 paragraphs). **A guard losing ≥ 1 pt with its interval wholly below 0 fails gate 2 whatever the documents say.**
 
 Reference points already on disk, for the reader's bearings — judge accuracy (%, higher is better) on documents:
 
@@ -411,18 +478,20 @@ Reference points already on disk, for the reader's bearings — judge accuracy (
 | One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | **66.5** (job 206673) | 8 | 107.1 |
 | One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | **66.8** (job 206773) | 8 | 107.1 |
 | **Two-pass stage 2 + finetune, seed 42 (`ft_A_s42`)** | **68.2** | **69.1** (job 208587) | 8 | 107.1 |
+| **Two-pass stage 2 + finetune, seed 43 (`ft_A_s43`)** | **67.3** | **68.4** (job 208588) | 8 | 107.1 |
 | One-pass stage 2, read with no finetune at all | 60.3 | — | 8 | 107.1 |
 
 The compression column is recomputed, not carried over: on the deciding set every one of the 5,000 questions holds
-exactly 4 pages, and the two control reads **and the two-pass arm's seed-42 read** each used 2,141,991 slots over
-those 20,000 pages = **107.10 slots per page** (mean 428.4 slots per question, min 168, max 488), at `compr_rate`
-8 tokens per slot (`expQ/passes/armC_slots_per_page.txt`, `gate2_s42_read_health_208587.txt`; identical to the
-decimal, 0 GPU-h).
+exactly 4 pages, and **all four reads — the two controls and the two-pass arm at both seeds** — each used
+2,141,991 slots over those 20,000 pages = **107.10 slots per page** (mean 428.4 slots per question, min 168,
+max 488), at `compr_rate` 8 tokens per slot (`expQ/passes/armC_slots_per_page.txt`,
+`gate2_s42_read_health_208587.txt`, `gate2_s43_read_health_208588.txt`; identical to the decimal, 0 GPU-h).
 
 The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions and **14.8 to 15.2 pt** on
-the 5,000 for the one-pass controls; the two-pass seed-42 finetune narrows it to **14.2 pt** and **12.6 pt**. The
-owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is still far from it on
-documents — a second pass closes about a sixth of that distance at one seed.
+the 5,000 for the one-pass controls; the two-pass finetunes narrow it to **12.6 pt** (seed 42) and **13.3 pt**
+(seed 43) on the 5,000, i.e. **13.0 pt pooled** against 15.0 pt before. The owner's "good enough" bar is within 2 pt
+at 8 tokens per slot or fewer, so compression is still far from it on documents — a second pass closes about an
+eighth of that distance, measured at both seeds.
 
 **How far apart two seeds of the SAME recipe land on the deciding set — measured here, not transferred.** The two
 control finetunes differ only in their training seed, so comparing them question by question measures the noise any
