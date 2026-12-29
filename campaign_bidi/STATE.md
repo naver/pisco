@@ -1,6 +1,6 @@
 # STATE — campaign bidi   (rewritten WHOLESALE by every LLM wake; never append)
-wake 2 — 2026-12-30 01:45, model claude-opus-5. Submissions 1 of 2. GPU-hours: **about 1.1 spent, 11.2 committed
-of the law's 30** (training 8.7 + read-path check 2.5; the instrument cell was CPU-only, 0).
+wake 3 — 2026-12-30 04:35, model claude-opus-5. Submissions 0 of 2. GPU-hours: **2.2 spent, 8.6 committed and
+running, 3.5 planned for seed 42 — 14.3 of the law's 30**. One question is with the owner (`BLOCKED.md`).
 
 ## TL;DR — where this leaves the question (readable as an email)
 **Settled**
@@ -18,32 +18,46 @@ of the law's 30** (training 8.7 + read-path check 2.5; the instrument cell was C
   (minimum cosine **1.000000**, bar 0.999); the mask does reach the slots (median cosine **0.9713** flag on
   against off — wiring, never a stop rule, owner 2026-12-30); 6 of 6 unit tests; two 20-step smokes at 40 s/step
   that save a model carrying `bidi_slots=true`.
+- **GATE 0(e) DOES NOT MEET ITS BAR, AND THE CAUSE IS NOT THIS CAMPAIGN'S CODE** (job 208765, COMPLETED 0:0,
+  02:13:23 on homer-012 = **2.22 GPU-h**, healthy on every line of the law's read list: both parts rc=0,
+  1,500/1,500 rows judged in each, `unparseable: 0` twice, 0 `exceeds` in the log, 0 empty answers, 0 answers
+  over 1,200 characters, mean answer 180.6 / 169.8 characters, six eval-code md5s equal the recorded read's).
+  The **same** reference model read by this campaign's launcher differs from its recorded read by **30 of 1,500**
+  verdicts on out-of-domain text in 256-token chunks (judge accuracy ↑ .7227 against .7173 = **+0.53 pt**
+  [−0.20, +1.27], won/lost 19/11, McNemar p .200) and **19 of 1,500** on multi-hop text at 10 paragraphs (.7173
+  against .7127 = **+0.47 pt** [−0.07, +1.07], 13/6, p .167); **289 and 202 of 1,500 answer TEXTS** differ.
+  Bar: 0 on each. Excluded by measurement, at 0 GPU-h: the judge (0 of 1,211 identical answer texts flip on
+  MRQA, 1 of 1,298 on HotpotQA), the inputs (`mems_used` and `decoder_prompt_tokens` identical on 1,500/1,500 in
+  both sets), and this campaign's code (flag off calls `super().compress`, `scripts/bidi/bidi_pisco.py:94-95`,
+  the wrapped layers pass through `:55-59`, and gate 0(b)(i) measured max |Δ| **0** in fp32 and bf16).
+  **What is left is the machine**: recorded read 206055 on homer-010, this read on homer-012; answers agree for
+  ~100 characters and then split. Not proven — proving it costs one 2.2 GPU-h re-read pinned to homer-010.
+- **provisional: the project's "a re-read changes 0 verdicts" was never a cross-machine test.**
+  `docs/lost_questions.md` section 3 rests on jobs **195853, 196288, 196714**, and `sacct -X` puts all three on
+  **homer-010**, the same node as the read they were compared with. Marked provisional because it rests on three
+  job records, not on a new measurement. Posted to the sibling campaigns as news `n0d8fea`.
 - **Three ✗ jobs of this label are the pisco chat's pre-arming debugging, closed, never to relaunch**: 208655 /
   208656 (config check FAIL exit 3, no resolved config yet — superseded by 208663 / 208664, "0 unexpected → OK")
   and 208657 (out of memory, two fp32 models on one 80 GB card — superseded by 208662 / 208673 / 208703).
-  Their campaign POINT ("three-jobs-of-this-label-are = 208655/208656") was the tick's fraction scraper reading
-  two job ids as a metric; closed this wake, +1 filed on gripe 57cf94ec.
 
 **Open, and running**
-- **The last gate-0 check is RUNNING: do the two read paths pair?** (job 208765, started 01:47 on homer-012,
-  `gpu-be`, ≈ 2.5 GPU-h.) The recorded text reference model is read by THIS campaign's own script on both sets
-  that gate 1 can pass on. Bar: **0 of 1,500 verdicts differ on each** against its recorded read. The log
-  confirms the reference is read causally, as it was trained (`checkpoint bidi_slots = None`,
-  `[bidi] loaded … bidi_slots=False`), and that the launcher's copy of the eval driver differs from the frozen
-  one by exactly the one line that swaps in this campaign's loader.
-- **Arm B, seed 42 — the one trained cell the question needs: RUNNING and on track** (job 208747, homer-012,
-  started 00:52). 67 of 781 steps at 01:42 = 8,576 of 99,936 rows (1 epoch), 39.9 s/step → ≈ 8.7 h, inside its
-  14 h wall. 0 NaN, 0 OOM, 0 traceback in the log. Config check "5 difference(s), 0 unexpected → OK".
+- **Arm B, seed 42 — the one trained cell the question needs: RUNNING and healthy** (job 208747, homer-012,
+  started 00:52). **313 of 781 steps at 04:20 = 40,064 of 99,936 rows (1 epoch)**, 39.5 s/step → ≈ 8.6 GPU-h,
+  ends about 09:40, inside its 14 h wall. 0 NaN, 0 out-of-memory, 0 traceback. Config check "5 difference(s),
+  0 unexpected → OK". No `{'loss': …}` point yet: stdout is block-buffered, the first burst is due near step 400
+  (known_issues row, wake 2).
+- **One question with the owner** (`BLOCKED.md`): which reading of the reference model does arm B get compared
+  against. Recommended, **0 extra GPU-h**: the reading this campaign's own launcher just made (job 208765), with
+  arm B's read pinned to the same machine. The law's named alternative on a gate 0(e) failure — a causal twin K
+  at both seeds, ≈ 24 GPU-h — does not fit the 30 and was declined by the owner on 2026-12-30.
 - **Nothing is known yet about the question itself** (does the new mask give better slots): no trained cell has
-  been read, and none may be paired with the reference until gate 0(e) passes.
+  been read.
 
 ## Owned jobs (jobid | arm | state | elapsed | step/total | eta | note)
-- 208747 | B seed 42 | RUNNING homer-012 | 1.0 h | 67 / 781 steps (1 epoch = 99,936 rows) | ≈ 7.7 h left |
+- 208747 | B seed 42 | RUNNING homer-012 | 3.5 h | 313 / 781 steps (1 epoch = 99,936 rows) | ≈ 5.2 h left |
   `-p gpu --requeue --time 14:00:00`, 1 A100, writes `expQ/bidi/ft_B_s42/`; launched `afterok:208746`
-- 208765 | gate 0(e) read-path check | RUNNING homer-012 | 0.1 h | set 1 of 2 | ≈ 2.4 h left |
-  `-p gpu-be --exclude=homer-[005-009] --time 4:30:00`, env `MNT=512 PX=1003520`; writes
-  `expQ/bidi/ref_S2_s42/eval/` (the model path is a symlink and the driver takes its dirname, so nothing is
-  written into campaign textonly's dir)
+- 208765 | gate 0(e) read-path check | COMPLETED 0:0, 2.22 GPU-h | 2.2 h | 2 of 2 parts rc=0 | — | verdict
+  `closed`: bar not met (30 / 19 verdicts), files KEPT — they are the candidate control read for arm B
 - 208746 | gate 0(a) instrument | COMPLETED exit 0 | < 2 min | — | — | CPU only, verdict `best`
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
@@ -55,35 +69,41 @@ of the law's 30** (training 8.7 + read-path check 2.5; the instrument cell was C
 | arm | status | next decision |
 |---|---|---|
 | G0. feasibility of the code (jobs 208672–208704) | DONE before arming | none |
-| G0a. the instrument | **PASS** (208746) | none — quoted above and in `docs/bidi_results.md` |
-| read-path check, gate 0(e) | **RUNNING** (208765) | read it when the job ends: 0 differing verdicts on each set → arm B's read may be paired; any difference → BLOCKED.md naming the causal twin K (≈ 24 GPU-h) as the owner's option, before any B read is read |
-| B. slot-to-slot bidirectional, seed 42 | RUNNING (208747), 67 / 781 steps | at the end: health list, then the 0.1 GPU-h saved-model check and the three-part read, chained |
-| B. seed 43 | not started | only if seed 42's B − R is above 0 on chunked MRQA or on HotpotQA (seed rule, owner 2026-12-30) |
-| R, the control | recorded, adopted | never re-run: `expQ/textonly/ft_S2_s4{2,3}` |
+| G0a. the instrument | **PASS** (208746) | none |
+| read-path check, gate 0(e) | **FAIL on its bar, cause diagnosed** (208765) | the owner's answer in `BLOCKED.md`: pair arm B against this read (0 GPU-h) or against the recorded one |
+| B. slot-to-slot bidirectional, seed 42 | RUNNING (208747), 313 / 781 steps | when it ends: the law's health list, then the 0.1 GPU-h saved-model check (`bidi_check.sbatch --model expQ/bidi/ft_B_s42/model`), which is NOT blocked; its read waits for the owner |
+| B. seed 43 | not started | only if seed 42's B − R is above 0 on chunked MRQA or on HotpotQA (seed rule, owner 2026-12-30). Needs its own control read (+2.2 GPU-h) under the recommendation |
+| R, the control | **in question** | recorded `expQ/textonly/ft_S2_s4{2,3}` (never re-run) vs this campaign's own read `expQ/bidi/ref_S2_s42/eval/` (208765) |
 
 ## Health evidence this wake (numbers, not adjectives)
-- 208747: progress bar `67/781 [47:10<7:55:18, 39.94s/it]`; `grep -ciE "nan|out of memory|Traceback"` = **0**;
-  `[config_check] 5 difference(s), 0 unexpected -> OK` (allowed keys `model_name_or_path`,
-  `attn_implementation=sdpa`, `bidi_slots=True`, `torch_dtype=bfloat16`, `frozen_base_dtype=None`).
-- 208765 start-up: nine md5s printed, `pisco/model.py 2a1cc007…` equals the reference read's; the driver copy
-  differs from `eval_mm_4b.sh` by 2 diff lines = the one changed line (the launcher exits 3 otherwise);
-  `FACTORS … mode=pisco ckpt=ref_S2_s42 data=text_mrqa_ood_1500 limit=all topk=4 max_pixels=1003520
-  max_new_tokens=512`; compressor max length 256, decoder 1024 — the chunked read gate 1 needs.
-- Capacity at launch: `gpucap land a100 1` = yes, 13 free nodes, `gpu` QOS 3 of 8 used. Disk 4.7 T free.
-- Cells used since arming: 3 of CAMP_MAX_CELLS=12 (instrument, training, read-path check).
+- 208747: progress bar `313/781 [3:29:28<5:08:49, 39.59s/it]`; `grep -ciE "nan|out of memory|Traceback"` = **0**;
+  `[config_check] 5 difference(s), 0 unexpected -> OK`.
+- 208765: `=== eval_bidi set 1 rc=0` (:1751) and `set 2 rc=0` (:3469); `[1500/1500]` in both parts (:1690, :3428);
+  `unparseable: 0` (:1749, :3467); `exceeds` count 0; the launcher's copy of the eval driver differs from
+  `eval_mm_4b.sh` by exactly the one changed line; `checkpoint bidi_slots = None` and
+  `[bidi] loaded … bidi_slots=False bidi_pairs=True` — the reference was read causally, as it was trained.
+- Budget: 2.22 GPU-h spent (208765) + 8.6 running (208747) + 0.1 + 3.4 planned for seed 42 = **14.3 of 30**.
+  With seed 43 and its control read: 28.6 of 30, reserve 1.4; the lever if that is too thin is to drop the third
+  read part (one-chunk out-of-domain text), which the law reports but does not decide on (−2.4 GPU-h).
+- Cells used since arming: 3 of CAMP_MAX_CELLS=12.
 
 ## Method notes a reader should not have to re-derive
+- **Hold the machine constant when pairing a fresh read against a recorded one.** Two A100 nodes give the same
+  model different answers on 13–19% of questions and about half a point of score (above). Either pin both reads
+  (`--nodelist`) or re-read the control beside the arm (≈2.2 GPU-h for the two text sets).
 - **A missing loss line is not a fault.** Both launchers run `pixi run python` without `-u`, so the Trainer's
-  stdout is block-buffered: in the reference run of this recipe (`expQ/textonly/ft_to_205740.out`) the first
-  eight loss points (steps 50…400) all appear in one burst where the bar reads `400/781`. Arm B's first burst is
-  due about 4.4 h in. New known_issues row; judge an in-flight training by the bar and by NaN/OOM/traceback
-  counts instead.
-- Gate 0(a) ran through the frozen driver `scripts/spread/slice_pairs.py --pooled` (md5 c2115294), which imports
-  `scripts/paired_judge.py`'s statistics unedited, because `cpu.sbatch` runs one python file and
-  `paired_judge.py` takes exactly two files. No code was written or edited in either wake.
+  stdout is block-buffered; in the reference run of this recipe the first eight loss points appear in one burst
+  near step 400.
+- **The flag-off read path is a literal pass-through.** `BidiPISCO.compress` returns `super().compress(...)` when
+  `bidi_slots` is false, and the wrapped layers only touch `attention_mask` when a context is set. The read of
+  the reference (208765) therefore ran today's model, not the explicit-mask control; a kernel-path control read
+  would need `--config_override bidi_slots=true bidi_pairs=false` (`scripts/bidi/eval_bidi.py:5-7`).
 - `expQ/bidi/ref_S2_s42/model` is a symlink to `expQ/textonly/ft_S2_s42/model`; `eval_mm_4b.sh` takes
   `dirname "$CKPT"` textually, so the check's result files land under `expQ/bidi/`, and campaign textonly's
   recorded files are only read.
 
 ## Blockers / needs the owner
-(none)
+- `BLOCKED.md`, written this wake: which reading of the reference model arm B is compared against. The
+  recommendation costs **0 extra GPU-h**, weakens no judge, guard or rule of this law, changes nothing about what
+  is being tested, and can be undone — so it is sized for the owner's standing rule. Arm B's training, its health
+  list and its saved-model check are not blocked; only the pairing of its read is.

@@ -1,0 +1,147 @@
+== campaign bidi wake 2026-12-30_0410  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798571401 live=208747:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=7.1 idle_h=0.0 min_util=95 alert=0 unpushed=0 cron=19 daemon=1 disk_gb=4111 sig=c27887bb same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=1 uplaw=0 push_rc=0 next=wake-when_job:208765_max_6h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/hook.log
+== wait condition met: job:208765 (ended)   (NEXT was: wake-when job:208765 max 6h)
+== session 90a021c7-c24c-4cde-940e-3aaee4a65470  model claude-opus-5  tools 27
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/BRIEF.md
+  ↳ # Wake brief — campaign bidi — 2026-12-30_0410   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+117 lines)
+My wait on job 208765 (the read-path check) is over. Let me read the law, state, and known issues.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_bidi && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n '^#\{1,3\} ' CAMPAIGN.md && echo "---- wc ----" && wc -l CAMPAIGN.md
+  ↳ 1:# CAMPAIGN bidi — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+16 lines)
+→ Bash: sed -n '16,190p' CAMPAIGN.md
+  ↳ <persisted-output> (+11 lines)
+→ Bash: sed -n '37,101p' CAMPAIGN.md | fold -w 200 | head -200
+  ↳ ## Decision gates (+130 lines)
+→ Bash: sed -n '102,190p' CAMPAIGN.md | fold -w 200
+  ↳ ## Budget and caps (+151 lines)
+→ Bash: echo "=== STATE.md ===" && cat STATE.md | fold -w 200 && echo && echo "=== known_issues.md ===" && wc -l known_issues.md
+  ↳ === STATE.md === (+93 lines)
+Now the key work: job 208765 (gate 0(e), the read-path check) has ended. Let me check how it ended.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 208765 -X --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End 2>&1 | head -20; echo "=== outdir ==="; ls -la expQ/bidi/ref_S2_s42/eval/ 2>&1 | head -30; echo "=== logs ==="; …
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList               Start                 End  (+16 lines)
+COMPLETED 0:0, 2.22 GPU-h. Now the gate itself — do the verdicts match the recorded read exactly?
+→ Bash: echo "=== recorded files present? ==="; ls -la expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.jso…
+  ↳ === recorded files present? === (+5 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ p='expQ/bidi/ref_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json' ⏎ d=json.load(open(p)) ⏎ print('summary:', json.dumps(d['summary'])[:800]) ⏎ r=d['records'][0] ⏎ print('n record…
+  ↳ summary: {"em": 0.006, "em/mrqa_BioASQ": 0.0, "f1": 0.1649963943660718, "f1/mrqa_BioASQ": 0.1667154243453421, "anls": 0.010687211838169662, "anls/mrqa_BioASQ": 0.0, "match": 0.7573333333333333, "match (+3 lines)
+→ Bash: python3 -c " ⏎ import json ⏎ pairs=[('chunked MRQA','expQ/bidi/ref_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json','expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_15…
+  ↳ == chunked MRQA (+21 lines)
+Gate 0(e)'s bar is 0 differing verdicts; I measure 30 and 19. I must diagnose the cause before writing anything. Let me read both logs.
+→ Bash: L=expQ/bidi/eval_bidi_208765.out && echo "=== size ==="; wc -l $L; echo "=== head 60 ==="; sed -n '1,60p' $L | cut -c1-200
+  ↳ === size === (+68 lines)
+Gate 0(e) does not meet its bar. Before concluding anything, let me pin the cause — judge nondeterminism or the generation path.
+→ Bash: python3 -c " ⏎ import json ⏎ pairs=[('chunked MRQA','expQ/bidi/ref_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json','expQ/textonly/ft_S2_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_15…
+  ↳ == chunked MRQA (+11 lines)
+The judge is deterministic and the inputs are byte-identical (0 of 1,500 differ in slots used and prompt tokens). Let me confirm the recorded read's own conditions.
+→ Bash: grep -rl "text_mrqa_ood_1500" expQ/textonly/*.out 2>/dev/null | head; echo "--- which job wrote ft_S2_s42 eval ---"; ls -la expQ/textonly/ft_S2_s42/eval/.done/ 2>/dev/null | head -20
+  ↳ expQ/textonly/cpu_204838.out (+16 lines)
+→ Bash: L=expQ/textonly/eval_seq_206055.out; ls -la $L 2>/dev/null || find expQ -name '*206055*.out' | head; echo "=== head ==="; sed -n '1,25p' expQ/textonly/eval_seq_206055.out 2>/dev/null | cut -c1-180; echo "=== node/attn ==="; grep -inE "atten…
+  ↳ expQ/longdoc/eval_seq_206055.out (+5 lines)
+→ Bash: L=expQ/longdoc/eval_seq_206055.out; echo "=== md5 head ==="; sed -n '1,12p' $L | cut -c1-160; echo "=== attention lines ==="; grep -inE "attn_impl|attention=|flash_att|sdpa|GPU 0:" $L | head -10; echo "=== health ==="; grep -cE "exceeds" $L…
+  ↳ === md5 head === (+18 lines)
+→ Bash: grep -n -A 12 -iE "^#+ *3\.|re-read" docs/lost_questions.md | sed -n '1,60p' | cut -c1-220
+  ↳ 79:## 3. The noise floor (+12 lines)
+Cause is pinned. Let me check the campaign config thresholds and the health lines of both jobs.
+→ Bash: echo "=== campaign.conf (read-only) ==="; grep -iE "AUTO_ACCEPT|MAX_SUBMIT|MAX_CELLS|MAX_TRAIN|PATCH_LINES|UNTIL|NOISE|DISK|RETRY|IDLE" .expmon/campaign/bidi/campaign.conf 2>/dev/null || find .expmon -name 'campaign.conf' -path '*bidi*' | h…
+  ↳ === campaign.conf (read-only) ===
+→ Bash: find . -name 'campaign.conf' 2>/dev/null | head -5; echo "---"; for f in $(find . -name 'campaign.conf' 2>/dev/null | grep -i bidi | head -2); do echo "## $f"; grep -iE "AUTO_ACCEPT|MAX_SUBMIT|MAX_CELLS|MAX_TRAIN|PATCH|UNTIL|NOISE|DISK|RETR…
+  ↳ ./campaign_instr/campaign.conf (+25 lines)
+→ Bash: L=expQ/bidi/eval_bidi_208765.out; echo "=== health of the read-path check (208765) ==="; grep -nE "judge_unparseable|\[1500/1500\]|rc=|exceeds|bidi\] loaded|bidi_slots" $L | cut -c1-190 | head -20; echo "--- counts ---"; echo "exceeds: $(gr…
+  ↳ === health of the read-path check (208765) === (+16 lines)
+→ Bash: grep -ciE "unparseable" expQ/bidi/eval_bidi_208765.out; grep -inE "unparse" expQ/bidi/eval_bidi_208765.out | head -4 | cut -c1-160; echo "=== ARM B 208747 ==="; L=$(ls -t expQ/bidi/ft_bidi_208747.out 2>/dev/null || find expQ/bidi -name '*20…
+  ↳ 2 (+21 lines)
+Let me get the exact flag semantics from the code, and compute the paired statistics properly.
+→ Bash: grep -nE "bidi_pairs|bidi_slots|wrapped|is_causal|attn_mask|def " scripts/bidi/bidi_pisco.py | head -50 | cut -c1-170
+  ↳ 3:BidiPISCO = PISCO + one flag, `config.bidi_slots`: (+32 lines)
+The flag-off path delegates to the stock `compress`, so my first hypothesis is wrong. Let me find what actually differs in the read path.
+→ Bash: echo "=== diff eval_bidi.py vs eval_mm_docqa.py ==="; diff scripts/eval_mm_docqa.py scripts/bidi/eval_bidi.py | head -60 | cut -c1-200; echo "=== attn_implementation in bidi code ==="; grep -nE "attn_implementation|_bidi_impl|sdpa|flash" sc…
+  ↳ === diff eval_bidi.py vs eval_mm_docqa.py === (+65 lines)
+→ Bash: echo "=== eval_bidi.py (full) ==="; cat -n scripts/bidi/eval_bidi.py | cut -c1-200
+  ↳ === eval_bidi.py (full) === (+22 lines)
+The shim only swaps the class. Let me read the wrapper itself — what it does when the flag is off.
+→ Bash: sed -n '26,131p' scripts/bidi/bidi_pisco.py | cat -n | cut -c1-200
+  ↳ 1	from pisco.model import PISCO (+105 lines)
+The flag-off path is a true pass-through. Let me compare the exact invocations of both reads, part by part.
+→ Bash: echo "### NEW read 208765 ###"; grep -nE "^FACTORS|eval_bidi set|python .*eval_|--compressor_max_length|batch" expQ/bidi/eval_bidi_208765.out | head -12 | cut -c1-260; echo; echo "### RECORDED read 206055 ###"; grep -nE "^FACTORS|eval_seq s…
+  ↳ ### NEW read 208765 ### (+24 lines)
+Identical argv and identical decoder prompts. Let me diff the model-loading sections of the two logs.
+→ Bash: echo "### NEW 208765 (lines 18-45) ###"; sed -n '18,45p' expQ/bidi/eval_bidi_208765.out | grep -vE "^Loading weights|pad_token_id" | cut -c1-170; echo; echo "### RECORDED 206055 (lines 9-40) ###"; sed -n '9,40p' expQ/longdoc/eval_seq_206055…
+  ↳ ### NEW 208765 (lines 18-45) ### (+57 lines)
+Load paths match; only the physical GPU and the class swap differ. The project's determinism claim is the key evidence — let me check whether those re-reads were on different nodes.
+→ Bash: sed -n '70,95p' docs/lost_questions.md | cut -c1-200; echo "=== section 3 job ids ==="; grep -nE "job|20[0-9]{4}" docs/lost_questions.md | sed -n '1,25p' | cut -c1-200
+  ↳ What the table shows: (+28 lines)
+→ Bash: for d in longread instr firstshot; do echo "## $d"; ls expQ/$d/*/eval/.done/*mm_docqa_1500* 2>/dev/null | head -6; done 2>/dev/null | cut -c1-160
+  ↳ ## longread (+20 lines)
+→ Bash: sacct -j 195853,196288,196714 -X --format=JobID,State,Elapsed,NodeList 2>&1 | head -8; echo "=== are the models the same object? ==="; ls -ld expQ/longread/ctl_P_s42/model expQ/longread/ctl_P_s42_m2/model expQ/firstshot/ctl_P_s42/model 2>&1…
+  ↳ JobID             State    Elapsed        NodeList  (+8 lines)
+Decisive: all three re-reads behind the project's "evaluation adds no noise" claim ran on the **same node** (homer-010), as did the recorded reference read — my new read ran on homer-012. Let me check the launcher's capability and compute proper paired statistics.
+→ Bash: echo "=== eval_bidi.sbatch usage/args ==="; sed -n '1,60p' scripts/bidi/eval_bidi.sbatch | cut -c1-170
+  ↳ === eval_bidi.sbatch usage/args === (+46 lines)
+→ Bash: python3 -c " ⏎ import json, math ⏎ def mcnemar(b,c): ⏎     n=b+c ⏎     if n==0: return 1.0 ⏎     k=min(b,c) ⏎     p=sum(math.comb(n,i) for i in range(0,k+1))*2/2**n ⏎     return min(1.0,p) ⏎ for name,a,b in [('chunked MRQA (deciding)','expQ…
+  ↳ chunked MRQA (deciding)    new(homer-012,bidi launcher) 72.27%  recorded(homer-010,stock) 71.73%  diff +0.53 pt  95% CI [-0.20,+1.27]  won/lost 19/11  McNemar p=0.200  answers differing 289/1500 (+1 lines)
+I have the full diagnosis. Let me check expmon's verdict vocabulary and search existing gripes before recording.
+→ Bash: expmon verdict --help 2>&1 | head -25; echo "=== gripe search ==="; expmon gripe --open --search "read node" 2>&1 | head -15; echo "---"; expmon gripe --open --search "compare result" 2>&1 | head -15
+  ↳ verdict [<jobid> <v> [note]] | [<label>]  set/list STRUCTURED run disposition (open|closed|best| (+32 lines)
+Now I'll record the findings. First the verdict and notes.
+→ Bash: expmon verdict 208765 closed "GATE 0(e) FAILS ITS WRITTEN BAR (0 verdicts differing), but the cell is healthy and its files are KEPT as the control read. COMPLETED 0:0 in 02:13:23 on homer-012 = 2.22 GPU-h, both parts rc=0, 1500/1500 rows j…
+  ↳ verdict recorded: 208765 -> closed   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note -e bidi "WAKE 3: gate 0(e) FAILS as written, and the cause is not this campaign's code. 0 submissions, 0 GPU-h spent this wake, no code written or edited, no job killed." --saw "208765 COMPLETED 0:0 2.22 GPU-h, healthy; the refe…
+  ↳ expmon note: 216 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls -la docs/bidi_results.md 2>&1; echo "---"; [ -f docs/bidi_results.md ] && wc -l docs/bidi_results.md && head -30 docs/bidi_results.md | cut -c1-150
+  ↳ -rw-r--r-- 1 hdejean hdejean 5700 Dec 30 01:45 docs/bidi_results.md (+31 lines)
+Now the owner question. Writing BLOCKED.md.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/BLOCKED.md
+  ↳ File created successfully at: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/BLOCKED.md (file state is current in your context — no need to Read it back)
+Now the deliverable — updating the gate-0 table with the decided check.
+→ Bash: sed -n '14,56p' docs/bidi_results.md
+  ↳ ## Table 1 — gate 0: is the test sound before any training hour is spent? (+42 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/bidi_results.md') ⏎ t = p.read_text() ⏎  ⏎ old_state = """**State: the answer is not in yet.** The code and the measuring instrument are proven; the one trained model the ⏎ question…
+  ↳ written 101 lines
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_bidi && head -8 known_issues.md | cut -c1-200; echo "..."; tail -4 known_issues.md | cut -c1-230
+  ↳ # Known issues — campaign bidi   (symptom → verdict → action; check here BEFORE diagnosing) (+12 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | two reads of the SAME trained model disagree: 30 of 1,500 and 19 of 1,500 judged verdicts, 19% and 13% of answer texts, +0.5 pt of score (gate 0(e), job 208765 against recorded read 206055, wake 3, 2026-12…
+  ↳ rows now: 117
+Now telling the sibling campaigns, since both pair fresh reads against recorded ones.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon handoff tell "READS OF THE SAME MODEL ARE NOT REPRODUCIBLE ACROSS MACHINES, ONLY ON ONE MACHINE. The recorded text reference ft_S2_s42 read twice - job 206055 on homer-010, job 208765 on homer…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 1151): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "The same model read twice on DIFFERENT A100 nodes is not the same result: 30 of 1,500 and 19 of 1,500 judged verdicts differ, 19% and 13% of answer texts, +0.5 pt of score. Reads are reproducible on ONE machine only. Pa…
+  ↳ news n0d8fea posted by pisco:bidi: The same model read twice on DIFFERENT A100 nodes is not the same result: 30 of 1,500 and 19 of 1,500 judged verdicts differ, 19% and 13% of answer texts, +0.5 pt of (+1 lines)
+→ Bash: expmon gripe --same 03ddb534 "pisco/bidi, 2026-12-30: not only the GPU TYPE - the same physical NODE matters. The same model read by two jobs on two A100-SXM4-80GB nodes (homer-010 vs homer-012), same argv, same six eval-code md5s, differs …
+  ↳ logged as a +1 of 03ddb534 (entry 1213cb8d) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: tail -c 600 expQ/bidi/ft_bidi_208747.out | tr '\r' '\n' | tail -3 | cut -c1-120; echo "--- loss points so far ---"; grep -oE "'loss': [0-9.]+" expQ/bidi/ft_bidi_208747.out | tail -5 | tr '\n' ' '; echo; echo "--- nan/oom ---"; grep -ciE "na…
+  ↳ 40%|███▉      | 311/781 [3:28:09<5:09:21, 39.49s/it] (+8 lines)
+→ Bash: expmon probe 208747 --step 313 steps_done=313 steps_total=781 rows_seen=40064 rows_total=99936 sec_per_step=39.5 nan=0 oom=0 traceback=0 2>&1 | tail -2
+  ↳ probe recorded: 208747 @313 (steps_done=313 steps_total=781 rows_seen=40064 rows_total=99936 sec_per_step=39.5 nan=0 oom=0 traceback=0)   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/probes.jsonl)
+Now rewriting STATE.md wholesale.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_bidi/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_bidi && printf 'wake-when job:208747 max 7h\nfull\n' > NEXT && cat NEXT && echo "--- files written this wake ---" && ls -la BLOCKED.md STATE.md NEXT known_issues.md ../docs/bidi_results.md | aw…
+  ↳ wake-when job:208747 max 7h (+7 lines)
+**Gate 0(e) did not meet its bar — and the cause is not this campaign's code.** One question is now with the owner; arm B keeps training.
+
+**What happened.** The last check before any trained model is read asks whether this campaign's reading script gives the same verdicts as the recorded reading, on the same model. Bar: 0 of 1,500 verdicts differ, on each of the two deciding sets. Measured (job 208765, healthy, 2.22 GPU-h):
+
+| Set (text, 1,500 questions) | Verdicts differing ↓ (bar 0) | Answer texts differing | Judge accuracy ↑ (%), new read | recorded read | Difference (pt) | 95% CI | McNemar p |
+|---|---|---|---|---|---|---|---|
+| Out-of-domain text, 256-token chunks | **30** (2.0%) | 289 (19%) | 72.27 | 71.73 | +0.53 | [−0.20, +1.27] | 0.200 |
+| Multi-hop text, 10 paragraphs | **19** (1.3%) | 202 (13%) | 71.73 | 71.27 | +0.47 | [−0.07, +1.07] | 0.167 |
+
+**Diagnosis, at 0 GPU-hours.** Three candidates excluded by measurement: not the judge (where both runs wrote the identical answer, 0 of 1,211 verdicts flip), not the inputs (slots used and decoder prompt length identical on 1,500 of 1,500 rows, both sets), not the campaign's code (with the flag off it calls today's `compress` directly, `bidi_pisco.py:94-95`; gate 0(b) measured max |Δ| 0 in fp32 *and* bf16). What is left: the two jobs ran on different A100 nodes (homer-010 vs homer-012); answers agree for ~100 characters then split — a borderline next word under rounding.
+
+**A correction the whole project should carry:** `docs/lost_questions.md` records "the same model read again by another job changes 0 verdicts". Its three jobs (195853, 196288, 196714) all ran on homer-010 — it was never a cross-machine test. Posted to the sibling campaigns as news; they pair fresh reads against recorded ones too.
+
+**Your decision** (`campaign_bidi/BLOCKED.md`): which reading of the old model the new one is compared against. Recommended, **0 extra GPU-hours** — the reading this campaign's own script just made, with the new model's read pinned to the same machine, so script, settings and machine are all held constant and only the mask differs. The law's named alternative, a causal twin at ≈24 GPU-h, does not fit the 30 this campaign has and you declined a new causal control on 2026-12-30.
+
+Arm B seed 42 is unaffected: 313 of 781 steps (40,064 of 99,936 rows, 39.5 s/step, 0 NaN, 0 out-of-memory), ending about 09:40. Its health list and 0.1 GPU-h saved-model check run with or without an answer; only the pairing of its read waits.
+→ StructuredOutput: {"blocked": "Which reading of the reference model arm B is paired against: the reading this campaign's own launcher just made (job 208765, already on disk, 0 extra GPU-h, read pinned to the same machine) or the recorded stock read. Gate 0(e…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.0957 turns=50 is_error=False denials=0
+== declared: {"blocked": "Which reading of the reference model arm B is paired against: the reading this campaign's own launcher just made (job 20…", "gripes": ["+1 on 03ddb534 (wish): not only GPU type — the same physical NODE matters; no 'land this cell where cell <jid> ran' flag…", "+1 on b2827430 (wish): had to hand-diff two judged result JSONs for a GATE; suggestion 'expmon diffresults <A> <B>' prin…"], "launched": [], "next": "wake-when", "summary": "Gate 0(e) (do the two read paths pair?) FAILED its bar and the cause was diagnosed to something outside this campaign's …", "verdicts": [{"jobid": "208765", "note": "Gate 0(e) bar not met (30 and 19 of 1,500 verdicts differ, bar 0) but the cell is healthy and its files are KEPT as the …", "verdict": "closed"}], "wake_when": "job:208747 max 7h"}
+== final:
+{"blocked":"Which reading of the reference model arm B is paired against: the reading this campaign's own launcher just made (job 208765, already on disk, 0 extra GPU-h, read pinned to the same machine) or the recorded stock read. Gate 0(e) failed its bar (30 and 19 of 1,500 verdicts differ) because two reads of the SAME model on different A100 nodes disagree by ~0.5 pt; the law's named alternative on that failure, a causal twin K at both seeds (~24 GPU-h), does not fit the 30 GPU-h budget and the owner declined a new causal control on 2026-12-30. Recommendation is sized for the standing auto-accept rule: 0 extra GPU-h, weakens no judge/guard/rule, undoable, no change of direction.","gripes":["+1 on 03ddb534 (wish): not only GPU type — the same physical NODE matters; no 'land this cell where cell <jid> ran' flag, so the wake copies a node name out of sacct into --nodelist by hand","+1 on b2827430 (wish): had to hand-diff two judged result JSONs for a GATE; suggestion 'expmon diffresults <A> <B>' printing n, verdicts differing, answers differing, won/lost, difference with CI and McNemar p"],"launched":[],"next":"wake-when","summary":"Gate 0(e) (do the two read paths pair?) FAILED its bar and the cause was diagnosed to something outside this campaign's code. Job 208765 COMPLETED 0:0, 2:13:23 on homer-012 = 2.22 GPU-h, healthy on every line (both parts rc=0, 1500/1500 judged, unparseable 0, 0 exceeds, 0 empty, mean answer 180.6/169.8 chars). The same reference model read by this campaign's launcher differs from its recorded read by 30 of 1,500 verdicts on chunked MRQA (.7227 vs .7173 = +0.53 pt [-0.20,+1.27], 19/11, McNemar p .200) and 19 of 1,500 on HotpotQA k10 (.7173 vs .7127 = +0.47 pt [-0.07,+1.07], 13/6, p .167); 289 and 202 of 1,500 answer TEXTS differ. Excluded by measurement at 0 GPU-h: the judge (0 of 1,211 identical answers flip on MRQA, 1 of 1,298 on HotpotQA), the inputs (mems_used and decoder_prompt_tokens identical 1500/1500 both sets), and the campaign's code (flag off = super().compress, bidi_pisco.py:94-95, wrapped layers pass through :55-59, gate 0(b)(i) max |delta| 0 in fp32 AND bf16). Remaining candidate: the physical GPU - recorded read 206055 on homer-010, this read on homer-012; answers agree ~100 chars then split. Also found: docs/lost_questions.md section 3's 'a re-read changes 0 verdicts' rests on jobs 195853/196288/196714 that ALL ran on homer-010, so it was never a cross-node test - posted to siblings as news n0d8fea. 0 submissions, 0 GPU-h spent this wake, no code written or edited, no job killed. Arm B seed 42 healthy at 313/781 steps (40,064 of 99,936 rows, 39.5 s/step, 0 NaN/OOM/traceback), ends about 09:40. Wrote BLOCKED.md, rewrote STATE.md, updated docs/bidi_results.md (new Table 1a), added one known_issues row.","verdicts":[{"jobid":"208765","note":"Gate 0(e) bar not met (30 and 19 of 1,500 verdicts differ, bar 0) but the cell is healthy and its files are KEPT as the candidate control read for arm B; cause traced
+== rc=0 secs=929
+== verify: 6/8
+== codereview: none
