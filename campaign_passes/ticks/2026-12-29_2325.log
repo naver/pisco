@@ -1,0 +1,126 @@
+== campaign passes wake 2026-12-29_2325  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798554302 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=32.8 idle_h=0.3 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=1970 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208640_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:208640 (ended)   (NEXT was: wake-when job:208640 max 3h)
+== session 7dc1aac3-ee92-4791-a3a4-7e1b9ba476f2  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-29_2325   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+157 lines)
+→ Bash: cat campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' campaign_passes/CAMPAIGN.md
+  ↳ # CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+119 lines)
+→ Bash: sed -n '120,220p' campaign_passes/CAMPAIGN.md
+  ↳ case) runs first. A smoke is not a counted run and is named as one in its verdict (nle_sim ownengine: 13 scarce pod (+71 lines)
+→ Bash: cat campaign_passes/STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+263 lines)
+→ Bash: sacct -j 208640 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Partition 2>/dev/null | head -20; echo "---- ledger tail"; expmon ledger 6 2>/dev/null | tail -30
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList  Partition  (+23 lines)
+→ Bash: ls -la expQ/passes/A/ 2>/dev/null | head -30; echo "=== eval dir"; find expQ/passes/A -name '*.json' -newermt '2026-12-29' | head -20; echo "=== log"; ls -la expQ/longdoc/eval_seq_208640.out
+  ↳ total 13 (+18 lines)
+→ Bash: cat expQ/passes/gate2_s43_guards_read_health_208600.txt 2>/dev/null | head -60
+  ↳ GUARD READ HEALTH - job 208600 (arm A seed 43, six house sets, one job) (+7 lines)
+→ Bash: L=expQ/longdoc/eval_seq_208640.out && echo "size: $(stat -c%s $L)"; echo "--- rc lines"; grep -nE '^=== eval_seq set|rc=|DONE|exit' $L | tail -30; echo "--- errors"; grep -ciE 'traceback' $L; grep -ciE 'out of memory' $L; grep -ciE 'cuda er…
+  ↳ size: 368983 (+12 lines)
+→ Bash: echo "=== 208640 md5 lines"; grep -nE 'md5|MD5' expQ/longdoc/eval_seq_208640.out | head -20; echo; echo "=== control 201221 log"; ls expQ/longdoc/eval_seq_201221.out 2>/dev/null || find expQ -name '*201221*' | head
+  ↳ === 208640 md5 lines (+3 lines)
+→ Bash: head -20 expQ/longdoc/eval_seq_208640.out; echo "=====CONTROL====="; head -20 expQ/longdoc/eval_seq_201221.out
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+48 lines)
+→ Bash: ls -la expQ/qgen/D_s2/eval/
+  ↳ total 3802 (+7 lines)
+→ Bash: python3 -I - <<'PY' > expQ/passes/gate1ii_read_health_208640.txt ⏎ import json, glob, os ⏎ print("GATE 1(ii) NO-FINETUNE READ HEALTH - job 208640 (arm A two-pass stage-2 model, NO finetune, three sets, one job)") ⏎ print("script run verbati…
+  ↳ Traceback (most recent call last): (+6 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/passes/A/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json')) ⏎ print(type(d), list(d.keys())[:10] if isinstance(d,dict) else len(d)) ⏎ if isinstance(d,dict): ⏎     for k,v in …
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ d=json.load(open('expQ/passes/A/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json')) ⏎ print(json.dumps(d['summary'], indent=1)[:1800]) ⏎ print('--- record keys:', list(d['records'][0].keys())) ⏎ "
+  ↳ { (+48 lines)
+→ Bash: python3 -I - <<'PY' | tee expQ/passes/gate1ii_read_health_208640.txt ⏎ import json, glob, os ⏎ print("GATE 1(ii) NO-FINETUNE READ HEALTH - job 208640 (arm A two-pass stage-2 model, NO finetune, three sets, one job)") ⏎ print("built inside w…
+  ↳ GATE 1(ii) NO-FINETUNE READ HEALTH - job 208640 (arm A two-pass stage-2 model, NO finetune, three sets, one job) (+5 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json, glob, os ⏎ for f in sorted(glob.glob("expQ/qgen/D_s2/eval/*1500*.json")): ⏎     d = json.load(open(f)); rows=d["records"]; s=d["summary"] ⏎     mem=[r for r in rows if r.get("mems_used") and r.get("n_image…
+  ↳ mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json | n 1500 | judge 0.68 | unparseable 0 | slots/page nan | total slots 0 | pages 0 (+6 lines)
+→ Bash: for s in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500 mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500; do echo "===== $s"; python3 -I scripts/paired_judge.py expQ/passes/A/eva…
+  ↳ ===== mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m (+29 lines)
+→ Bash: { echo "GATE 1(ii) AS A REPORT - the two-pass stage-2 model read with NO finetune, paired against the one-pass control's same read"; echo "arm  : expQ/passes/A/eval/        (job 208640, arm A = 2 passes of page pretraining, no finetune)"; e…
+  ↳ 40 expQ/passes/gate1ii_nofinetune_A_minus_D.txt
+→ Bash: grep -n '^#' docs/passes_results.md | head -40; echo "---- total lines"; wc -l docs/passes_results.md
+  ↳ 1:# How many passes of page pretraining? — results (+22 lines)
+→ Bash: sed -n '326,360p' docs/passes_results.md
+  ↳ wholesale — the previous campaign's set 39.0% → the first-shot set shown once 44.9% (job 206311, gate 0) — and (+34 lines)
+→ Bash: sed -n '294,306p' docs/passes_results.md
+  ↳ ### (i-bis) The same, on 100 dense pages no stage 2 ever trained on — **+12.7 points**, so it is not memorisation (+11 lines)
+→ Bash: grep -rn "uncompressed" docs/passes_results.md | head -20
+  ↳ docs/passes_results.md:39:slots. The gap to the uncompressed decoder narrows from 15.0 to **13.0 points** pooled. Older questions gain more (+6 lines)
+→ Bash: ls expQ/*/eval/*base*naturalqa* expQ/*/*base*naturalqa* 2>/dev/null | head; find expQ -name '*base*mrqa*' -o -name '*base*naturalqa*' 2>/dev/null | head -10
+  ↳ (eval):1: no matches found: expQ/*/*base*naturalqa* (+10 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import json,glob ⏎ for f in ["expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json", ⏎           "expQ/base_qwen35_4b/eval/mm_docqa_base_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json"]: ⏎  …
+  ↳ mm_docqa_base_px1003520_mnt512_mm_naturalqa_1500.json | n 1500 | judge 0.7073333333333334 | prompt rubric | model Qwen/Qwen3-8B | unparseable 0 (+6 lines)
+→ Bash: sed -n '1,72p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+71 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p="docs/passes_results.md" ⏎ t=open(p).read() ⏎  ⏎ old_start = "### (ii) Answers with no finetune at all — now a report, not a gate" ⏎ old_end = "### What gate 1 does and does not establish" ⏎ i = t.index(o…
+  ↳ ok 59362
+→ Bash: grep -n '208640\|RUNNING\|running' docs/passes_results.md | head -20
+  ↳ 55:**So gate 2 passes on both of its halves, and the campaign's question has its answer: running the SAME page (+4 lines)
+→ Bash: sed -n '690,720p' docs/passes_results.md
+  ↳ | Compression unchanged | 8 tokens per slot | **107.10 slots per page**, identical to the decimal in all four deciding reads | **PASS** | (+19 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="docs/passes_results.md"; t=open(p).read() ⏎ t = t.replace("""**Spend so far: 101.3 GPU-hours of the 200 the owner budgeted**, over 16 cells. ⏎  ⏎ **Open:** the owner checkpoint for arm B (four passes) — written up i…
+  ↳ ok (+1 lines)
+→ Bash: grep -n "pre-finetune reading was worth" -A 8 docs/passes_results.md | cat -A | sed -n '1,20p' | cut -c1-200
+  ↳ 64:**What the pre-finetune reading was worth.** This project had measured a stage-2 head start of +2.3 points vanish to$ (+8 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="docs/passes_results.md"; t=open(p).read() ⏎ old = """pre-finetune gain a reason to continue and never a result. Here, for the first time in this project, a pre-finetune ⏎ gain (+4.5 pt of page words rebuilt) has **s…
+  ↳ ok (+7 lines)
+Now record the verdict and probe for 208640, then refresh the display.
+→ Bash: expmon probe 208640 judge_docs1500=0.6327 judge_photos=0.6160 judge_mrqa=0.6807 diff_docs_pt=2.9 diff_docs_ci_lo_pt=0.7 diff_docs_ci_hi_pt=5.0 diff_photos_pt=0.1 diff_mrqa_pt=0.1 slots_per_page=107.67 sets_done=3 unparseable=0 gpu_hours=1.5…
+  ↳ probe recorded: 208640 (judge_docs1500=0.6327 judge_photos=0.6160 judge_mrqa=0.6807 diff_docs_pt=2.9 diff_docs_ci_lo_pt=0.7 diff_docs_ci_hi_pt=5.0 diff_photos_pt=0.1 diff_mrqa_pt=0.1 slots_per_page=10
+→ Bash: expmon verdict 208640 best "GATE 1(ii) AS A REPORT - TWO PASSES ALREADY ANSWER DOCUMENT QUESTIONS BETTER BEFORE ANY FINETUNE: +2.9 pt. COMPLETED 0:0 in 01:31:25 on homer-011 = 1.52 GPU-h, 3 of 3 sets rc=0. Health (expQ/passes/gate1ii_read_h…
+  ↳ verdict recorded: 208640 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (29 rows: 13 results + 16 runs; 0 media files) — the results rows come from recorded probes (the results command printed no row)
+→ Bash: expmon gripe --open --search "health read" 2>&1 | head -20; echo "===="; expmon gripe --open --search "paired judge" 2>&1 | head -20
+  ↳ == 11 open report(s) matching 'health read', every machine, newest first == (+30 lines)
+→ Bash: expmon gripe --same af99bb93 "campaign passes wake 20: the campaign's last read (job 208640, gate 1(ii)) needed three hand-run 'python3 -I scripts/paired_judge.py <arm>.json <ctl>.json' calls, with the arm file FIRST or the sign flips, then…
+  ↳ logged as a +1 of af99bb93 (entry ab56214e) -> /home/hdejean/.claude/feedback/ncp.log (+2 lines)
+→ Bash: expmon handoff tell "campaign passes, pre-finetune read now in: running the SAME page-pretraining dataset a second time already answers document questions better BEFORE any finetune (+2.9 pt, .633 vs .603, n 1,500, McNemar p 0.010), with ph…
+  ↳ expmon handoff: news is one line, at most 400 characters (this one: 532): the detail belongs in your STATE.md
+→ Bash: expmon handoff tell "passes: a 2nd pass over the SAME page-pretraining rows already answers documents better before any finetune (+2.9 pt, .633 vs .603, n 1,500, p 0.010; photos and text flat +0.1), and the head start survives the finetune …
+  ↳ news n3da7a5 posted by pisco:passes: passes: a 2nd pass over the SAME page-pretraining rows already answers documents better before any finetune (+2.9 pt, .633 vs .603, n 1,500, p 0.010; photos and te (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="docs/passes_results.md"; t=open(p).read() ⏎ t=t.replace("**Spend so far: 102.8 GPU-hours of the 200 the owner budgeted**, over 17 cells.", ⏎             "**Spend so far: 102.7 GPU-hours of the 200 the owner budgeted…
+  ↳ ok (+1 lines)
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cat > campaign_passes/STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 20 · 2026-12-29 23:25 · model claude-opus-5 · window open until 2027-03-24 ⏎  ⏎ ## What this wake was for: …
+  ↳ NEXT: (+2 lines)
+→ Bash: sed -n '1,25p' campaign_passes/BLOCKED.md
+  ↳ # BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status note de-escalated by wake 19, 22:00) (+24 lines)
+→ Bash: python3 -I - <<'PY' ⏎ p="campaign_passes/BLOCKED.md"; t=open(p).read() ⏎ old = """Two decisions are now the owner's. The campaign launches nothing toward either until he answers; the only ⏎ cell still running is the cheap no-finetune read o…
+  ↳ ok (+15 lines)
+→ Bash: expmon note --exp passes "WAKE 20 - the campaign's last funded cell landed and the record is complete. The no-finetune read of the two-pass stage-2 model (208640) COMPLETED 0:0 in 01:31:25 = 1.52 GPU-h; health clean on every line and the si…
+  ↳ expmon note: 274 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: sed -n '334,360p' docs/passes_results.md; echo "=== git status (changed since wake start)"; git status --porcelain | grep -E 'passes|docs/passes|display_passes' | head -10
+  ↳ rows the stage 2 already has moves this reading by an amount of the same ORDER as changing the dataset did. Which (+34 lines)
+Done. Everything the law funds without the owner has now run; the campaign is parked on his two questions.
+
+**What happened this wake**
+
+The campaign's last cell — the two-pass page-pretraining model read with **no finetune at all** (job 208640) — finished clean (COMPLETED 0:0, 1 h 31 min, 1.52 GPU-hours, 3 of 3 sets, every record judged, 0 unparseable, 0 errors in the log). It pairs with the one-pass control's stored read: the six evaluation-code checksums are identical line for line, and the slot count is identical to the unit.
+
+| Judge accuracy (%, higher is better), stage-2 model with NO finetune, paired question by question | n (questions) | One pass (%) | Two passes (%) | Difference (pt) | 95% interval (pt) | McNemar p | Uncompressed decoder, same questions (%) | Slots per page (8 tokens per slot) |
+|---|---|---|---|---|---|---|---|---|
+| **Document questions** | 1,500 | 60.3 | **63.3** | **+2.9** | [+0.7, +5.0] | 0.010 | 82.4 | 107.67 (both) |
+| Photographs | 1,500 | 61.5 | 61.6 | +0.1 | [−1.6, +1.9] | 0.941 | 70.7 | 52.88 (both) |
+| Single-passage text | 1,500 | 68.0 | 68.1 | +0.1 | [−1.6, +1.8] | 1.000 | 80.7 | text, no page image |
+
+So the gain from repeating the page-pretraining rows is already present **before** the question finetune, and it is specific to documents. No test compares this with the +2.08 pt measured **after** the finetune (different model pairs), but the head start did not vanish the way the earlier first-shot one did (+2.3 pt before, −0.9 / 0.0 pt after).
+
+Written up in `docs/passes_results.md` section 3(ii) (and the overstated "so it is not memorisation" wording on the 100 held-out pages was corrected there, as the verifier asked in the previous wake). Display page refreshed, result posted to the sibling campaigns, two expmon gaps +1'd (no paired-compare step, no health readout). 0 of 1 submissions used, no code written, no job killed. Spend 102.7 of 200 GPU-hours over 16 cells, nothing in the queue.
+
+**Your decision:** `campaign_passes/BLOCKED.md` still holds the same two questions — (1) four passes: continue the two-pass model for two more (≤ 96 GPU-hours, fits the budget, recommended) vs. train four from scratch (160 GPU-hours, needs the budget raised to ~265) vs. stop; (2) whether the new-pages control (same number of steps on pages the stage 2 never saw) opens next. Nothing launches until you answer.
+→ StructuredOutput: {"next": "waiting-owner", "summary": "Wake 20: the campaign's last funded cell, the no-finetune read of the two-pass stage-2 model (job 208640), COMPLETED 0:0 in 01:31:25 = 1.52 GPU-h, healthy on every line (3/3 sets rc=0, 1,500 records eac…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.0745 turns=48 is_error=False denials=0
+== declared: {"next": "waiting-owner", "summary": "Wake 20: the campaign's last funded cell, the no-finetune read of the two-pass stage-2 model (job 208640), COMPLETED 0:0…", "launched": [], "verdicts": [{"jobid": "208640", "verdict": "best", "note": "Gate 1(ii) as a report: two passes answer documents +2.9 pt [+0.7, +5.0] (.633 vs .603, n 1,500, McNemar p 0.010) with N…"}], "blocked": "BLOCKED.md holds two owner decisions, unchanged: (1) arm B, four passes — B1 continue the two-pass model for two more pa…", "gripes": ["+1 on af99bb93 (gap): expmon still has no paired-compare step — three hand-run `python3 -I scripts/paired_judge.py <arm>…", "+1 on 2c245dc0 (gap): no `expmon health <jid>` readout — records, missing judge values, judge_unparseable, longest answe…"]}
+== final:
+{"next":"waiting-owner","summary":"Wake 20: the campaign's last funded cell, the no-finetune read of the two-pass stage-2 model (job 208640), COMPLETED 0:0 in 01:31:25 = 1.52 GPU-h, healthy on every line (3/3 sets rc=0, 1,500 records each, 0 unparseable, 0 traceback/OOM/CUDA error, longest answers 1,249/1,962/2,534 chars) and proven to pair (six eval-code md5s equal control read 201221's; slots identical to the unit: documents 646,042 over 6,000 pages = 107.67 per page in both files, photographs 52.88 in both). Three pre-registered pairings run on CPU at 0 GPU-h: documents .633 vs .603 = +2.9 pt [+0.7, +5.0], 161 won / 117 lost, McNemar p 0.010 (scanned pages +6.2 p 0.006, slides +1.8, infographics +0.8); photographs +0.1 pt p 0.941; single-passage text +0.1 pt p 1.000. Uncompressed decoder on the same questions .824/.707/.807, so the gap at two passes is 19.1/9.1/12.6 pt. The pre-finetune gain is therefore real and document-specific; no test compares it with the post-finetune +2.08 pt pooled (different model pairs), but the head start did not vanish as first-shot's +2.3 pt did. Verdict `best` recorded, gate 1(ii) closed as a report, docs/passes_results.md section 3(ii) rewritten (plus the verifier's correction to the \"not memorisation\" wording on the 100 held-out dense pages), display_passes.html refreshed, BLOCKED.md status preamble updated with the two questions untouched, STATE.md rewritten. 0 of 1 submissions used, no code written or edited, no job killed. Spend 102.7 of 200 GPU-h over 16 cells, nothing in flight.","launched":[],"verdicts":[{"jobid":"208640","verdict":"best","note":"Gate 1(ii) as a report: two passes answer documents +2.9 pt [+0.7, +5.0] (.633 vs .603, n 1,500, McNemar p 0.010) with NO finetune; photographs +0.1, single-passage text +0.1, both p >= 0.94. 1.52 GPU-h, health clean on every line, six eval-code md5s equal control 201221's, compression identical (107.67 slots per page in both files)."}],"blocked":"BLOCKED.md holds two owner decisions, unchanged: (1) arm B, four passes — B1 continue the two-pass model for two more passes (<= 96 GPU-h, fits the 200-h budget, recommended), B2 a fresh 4-pass run (160 GPU-h, needs the budget raised to ~265), B3 stop; (2) whether the new-pages control (same number of steps on pages the stage 2 never saw) opens as its own campaign, and before or after arm B. Both are choices of direction well above 5 GPU-h, so neither returns automatically. The campaign has nothing else to run.","gripes":["+1 on af99bb93 (gap): expmon still has no paired-compare step — three hand-run `python3 -I scripts/paired_judge.py <arm>.json <ctl>.json` calls with the arm file first, then diff/CI/McNemar copied by hand into the verdict, the probe and the results doc; suggestion `expmon pair <jid> --against <jid|path>`.","+1 on 2c245dc0 (gap): no `expmon health <jid>` readout — records, missing judge values, judge_unparseable, longest answer, share over 1,200 chars, judge prompt/model and total slots over total pa
+== rc=0 secs=627
+== verify: 28/30
+== codereview: none

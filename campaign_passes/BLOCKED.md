@@ -1,16 +1,18 @@
-# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status note de-escalated by wake 19, 22:00)
+# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status refreshed by wake 20, 23:30 — the two questions are unchanged)
 
 The campaign's first question is **answered and the answer is yes**: running the *same* page-pretraining dataset a
 **second** time is worth **+2.1 points of document answers** (5,000 questions, two seeds pooled, both positive),
 with **nothing lost** on photographs, single-passage text or multi-paragraph text, and at exactly the same
 compression (107.1 slots per page, 8 tokens per slot). Full tables: `docs/passes_results.md` sections 4–6.
 
-Two decisions are now the owner's. The campaign launches nothing toward either until he answers; the only
-cell still running is the cheap no-finetune read of the two-pass stage-2 model (job 208640, ~1.6 GPU-hours,
-started 21:33), a report that completes the record by showing how much of the gain existed before the
-finetune. It is paired on CPU at 0 GPU-hours when it ends; after that the campaign has nothing left to run
-until this file is answered. (That note is status, not a third question: wake 19 removed the `## ` heading
-it used to carry because the escalation check read every section of this file as a question for the owner.)
+Two decisions are now the owner's, and **the campaign has nothing else left to run**: its last cell — the
+no-finetune read of the two-pass stage-2 model (job 208640, 1.52 GPU-hours) — finished clean at 23:05 and was
+paired on CPU at 0 GPU-hours. It completes the record: the two-pass model answers document questions **+2.9
+points** better than the one-pass control **before any finetune touches it** (.633 against .603, n 1,500,
+McNemar p 0.010), with photographs and single-passage text flat (+0.1 point each); `docs/passes_results.md`
+section 3(ii). **102.7 of the 200 budgeted GPU-hours are spent; the queue holds no job of this campaign.**
+(This paragraph is status, not a third question: wake 19 removed the `## ` heading it used to carry, because
+the escalation check reads every section of this file as a question for the owner.)
 
 ---
 

@@ -13,14 +13,15 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 21:30) — GATE 2 IS COMPLETE AND PASSED, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 23:30) — GATE 2 IS COMPLETE AND PASSED, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
 document pages the two-pass model rebuilds **79.4%** of the reference page's words against the one-pass control's
 **74.9%** = **+4.5 points** [+2.3, +6.7], 210 pages better and 88 worse (sign test p = 1.2e-12). On 100 dense PDF
-pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
-model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire.
+pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], which argues against
+the second pass simply storing the pages it sees twice (it does not settle it — the control that would, the same
+number of steps on new pages, has not been run). Gate 1 is a stop, and it does **not** fire.
 
 **THE DECIDING NUMBER IS IN AT BOTH SEEDS, AND IT CLEARS THE OWNER'S BAR.** Both finetunes of the two-pass model are
 trained and healthy, and both have now been read on the 5,000 document questions, each paired question by question
@@ -63,8 +64,9 @@ The yardstick is in place and proven to pair.
 **What the pre-finetune reading was worth.** This project had measured a stage-2 head start of +2.3 points vanish to
 −0.9 / 0.0 after the question finetune (`docs/firstshot_dataset.md`), which is why this campaign's law calls a
 pre-finetune gain a reason to continue and never a result. Here, for the first time in this project, a pre-finetune
-gain (+4.5 pt of page words rebuilt) has **survived the finetune at both seeds** (+2.6 and +1.5 pt of answers,
-+2.1 pooled). It is also the first time in this project that the amount of page pretraining — not the content of its
+gain has **survived the finetune at both seeds**: +4.5 pt of page words rebuilt and **+2.9 pt of document answers
+with no finetune at all** (job 208640, section 3(ii)), then +2.6 and +1.5 pt of answers after the finetune
+(+2.1 pooled). It is also the first time in this project that the amount of page pretraining — not the content of its
 dataset — has moved the answers.
 
 ---
@@ -291,16 +293,17 @@ Null control run on the same code in the same minute: the control's file paired 
 **+0.000 pt** on every row, 0 pages better and 0 worse — so the +4.5 is not an artefact of the pairing script
 (`expQ/passes/gate1/gate1_null_DvsD.txt`).
 
-### (i-bis) The same, on 100 dense pages no stage 2 ever trained on — **+12.7 points**, so it is not memorisation
+### (i-bis) The same, on 100 dense pages no stage 2 ever trained on — **+12.7 points**
 
 | Share of the reference page's words rebuilt (%, higher better), paired page by page | One-pass control D (%) | Two-pass arm A (%) | Difference (pt) | 95% interval (pt) | Pages better / worse | Sign test p |
 |---|---|---|---|---|---|---|
 | Held-out dense PDF pages (n = 100, `slotcheck_dense100_heldout`) | 69.9 | 82.6 | **+12.7** | [+8.9, +16.6] | 87 / 13 | 1.3e-14 |
 
-This is the reading that separates the two things a second pass could be doing. If the gain were the model
-*memorising* the 159,353 rows it now sees twice, pages outside that training set would gain nothing. They gain
-**almost three times as much** as the gold evaluation pages. What a second pass buys is a better page-rebuilding
-skill, not a stored copy of the pages it trained on.
+These 100 pages are outside the 159,353 rows the stage 2 trains on, and they gain too — which argues against the
+second pass simply storing the pages it now sees twice. It does not settle the matter: this is a **page-rebuild**
+reading, not an answer reading, and the proper control (the same number of optimizer steps on NEW pages) has not
+been run — it is one of the two open questions in `campaign_passes/BLOCKED.md`. No test compares this +12.7 with
+the +4.5 on the gold pages either: different page sets, different baselines.
 
 ### Numbers and names kept **together with what they refer to** — reported, deciding nothing
 
@@ -331,18 +334,39 @@ width, and no test was run between the two differences. What they support is onl
 rows the stage 2 already has moves this reading by an amount of the same ORDER as changing the dataset did. Which
 of the two is larger is not established here, and this campaign is not designed to establish it.
 
-### (ii) Answers with no finetune at all — now a report, not a gate
+### (ii) Answers with no finetune at all — the report is IN: **+2.9 points on documents before any finetune**
 
-| Read | What it measures | n | Against | State |
-|---|---|---|---|---|
-| (ii) Answers straight from the stage-2 model, **no finetune** | judge accuracy (%, higher better) on the 1,500 gating document questions | 1,500 questions | the control D's stored read, **60.3%** (job 201221) | **RUNNING** — job 208640, started 2026-12-29 21:33 on homer-011, ~1.6 GPU-h |
-| the same job, two more sets | photographs and single-passage text with no finetune | 1,500 + 1,500 | the same control job's stored reads | **RUNNING** in the same job |
+Job 208640, COMPLETED 0:0 in 1 h 31 min on homer-011 = **1.52 GPU-hours**, 3 of 3 sets `rc=0`. It reads the
+two-pass stage-2 model (`expQ/passes/A/model`) with **no finetune at all**, on the same three sets in the same
+order as the one-pass control's stored read (job 201221, `expQ/qgen/D_s2/eval/`). The two reads pair: the six
+eval-code checksums printed by the two logs are identical line for line, and the slot count is identical to the
+unit (documents 646,042 slots over 6,000 pages = **107.67 per page** in both files; photographs 79,322 over 1,500
+= **52.88** in both), so none of the difference below is bought with more slots.
 
-It is worth its ~1.6 GPU-hours because it is the one reading that says whether richer slots already answer better
-*before* a finetune touches them — and now that gate 2 has passed, it says how much of the +2.1-point answer gain
-was already there before the finetune. It is launched exactly as its control (job 201221): the same launcher
-unedited, the same three sets in the same order, `MNT=512 PX=1003520`, `--exclude homer-[005-009]`, and the six
-eval-code checksums equal to that job's. It can no longer stop or release anything.
+| Judge accuracy (%, higher is better), stage-2 model with NO finetune, paired question by question | n (questions) | One pass, control D (%) | Two passes, arm A (%) | Difference (pt) | 95% interval (pt) | Won / lost | McNemar p | Uncompressed decoder, same questions (%) | Gap to it, two passes (pt) | Slots per page (8 tokens per slot) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Document questions** `mm_docqa_1500_1m` | 1,500 | 60.3 | **63.3** | **+2.9** | [+0.7, +5.0] | 161 / 117 | 0.010 | 82.4 | 19.1 | 107.67 |
+| Photographs `mm_naturalqa_1500` | 1,500 | 61.5 | 61.6 | +0.1 | [−1.6, +1.9] | 91 / 89 | 0.941 | 70.7 | 9.1 | 52.88 |
+| Single-passage text `text_mrqa_ood_1500` | 1,500 | 68.0 | 68.1 | +0.1 | [−1.6, +1.8] | 94 / 93 | 1.000 | 80.7 | 12.6 | text rows, no page image |
+
+Per document source, reported and deciding nothing: scanned document pages **+6.2 pt** [+1.8, +10.4] (p 0.006),
+slides **+1.8** [−1.2, +5.0] (p 0.314), infographics **+0.8** [−3.0, +4.6] (p 0.760). Evidence
+`expQ/passes/gate1ii_nofinetune_A_minus_D.txt`; health `expQ/passes/gate1ii_read_health_208640.txt` — every record
+judged, `judge_unparseable` 0 in all three files, 0 traceback / out-of-memory / CUDA error in the 369 KB log,
+longest answer 1,249 / 1,962 / 2,534 chars with 0.07 / 0.07 / 0.27% of answers over 1,200 chars (bar ≤ 5%), judge
+prompt `rubric` and model `Qwen/Qwen3-8B` on all three.
+
+**What it says, and what it does not.** A second pass over the same page rows already answers document questions
+better **before any finetune touches the model**, by +2.9 pt on the 1,500 gating questions, while photographs and
+single-passage text do not move (+0.1 pt each, both intervals straddling 0). After the question finetune the same
+arm-minus-control contrast on those same 1,500 questions is **+3.4 pt** pooled over the two seeds (section 5), and
+on the deciding 5,000 questions **+2.1 pt** (section 4). **No test was run between the before-finetune and the
+after-finetune difference** — they are different model pairs — so nothing here says one is larger than the other.
+What it does say is that the head start did not vanish: the earlier first-shot arm led by +2.3 pt before its
+finetune and ended at −0.9 / 0.0 pt after it (`docs/firstshot_dataset.md`), and this one did not.
+
+This read could no longer stop or release anything: the law turned it into a report once gate 1(i) released the
+finetunes (`CAMPAIGN.md`, gate 1). It cost 1.52 GPU-hours.
 
 ### What gate 1 does and does not establish
 
@@ -679,8 +703,13 @@ pages" at the level of answers — the page-rebuild read argues against memorisa
 stage 2 ever saw), but the proper control is the same number of steps on NEW pages, which the law puts out of scope
 as its own campaign.
 
-**Spend so far: 101.3 GPU-hours of the 200 the owner budgeted**, over 16 cells.
+**Spend so far: 102.7 GPU-hours of the 200 the owner budgeted**, over 16 cells (63.8 of them the two-pass
+training itself). Everything the law funds without
+the owner is now finished.
 
-**Open:** the owner checkpoint for arm B (four passes) — written up in `campaign_passes/BLOCKED.md` with the two
-costed options — and the no-finetune read of the two-pass stage-2 model (section 3(ii)), which is running as a
-report.
+**Open: one owner decision, and nothing else.** Arm B (four passes) is written up in `campaign_passes/BLOCKED.md`
+with its two costed options (continue the two-pass model for two more passes, ≤ 96 GPU-hours and inside the
+budget; or train four passes from scratch, 160 GPU-hours, which needs the budget raised to about 265) and a
+recommendation; beside it sits the question of whether the new-pages control (the same number of steps on pages
+the stage 2 has never seen) opens as its own campaign, and before or after arm B. The campaign launches nothing
+toward either until the owner answers.
