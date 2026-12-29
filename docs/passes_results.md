@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 14:30).** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 16:10).** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
@@ -21,11 +21,19 @@ document pages the two-pass model rebuilds **79.4%** of the reference page's wor
 **74.9%** = **+4.5 points** [+2.3, +6.7], 210 pages better and 88 worse (sign test p = 1.2e-12). On 100 dense PDF
 pages **no stage 2 ever trained on** the same comparison gives **+12.7 points** [+8.9, +16.6], so the gain is not the
 model memorising the rows it saw twice. Gate 1 is a stop, and it does **not** fire: the campaign may pay for the
-finetunes. **The seed-42 finetune of the two-pass model is now trained and healthy** (job 208419, 437 of 437
-optimizer steps = 1 epoch = 27,968 of 28,000 rows, 11.2 GPU-hours, config check 3 differences and 0 unexpected,
-0 NaN, 0 out-of-memory, 0 traceback) and **its deciding read of the 5,000 document questions is running**
-(job 208587, started 14:29, about 1 h 30 min). The seed-43 finetune (job 208456) is at 416 of 437 steps and ends
-within the hour.
+finetunes. **Both finetunes of the two-pass model are trained and healthy**, and **the first of the two deciding answer
+reads is in — and it is positive.** On the 5,000 document questions, the two-pass model's seed-42 finetune scores
+**69.1%** judge accuracy against its one-pass control's **66.5%** = **+2.6 points** [+1.6, +3.8], 424 questions won
+and 292 lost of 5,000, McNemar p < 0.001, at exactly the same compression (107.1 slots per page, 8 tokens per slot).
+The gap to the uncompressed decoder shrinks from 15.2 to **12.6 points**. The gain is larger on the 1,865 older
+questions (+4.3 pt) than on the 3,135 new ones (+1.6 pt), and it is carried by infographics (+5.5 pt) more than by
+scanned pages (+1.4) or slides (+1.0).
+
+**This is one seed of two, so it is not yet the verdict.** The owner's bar asks for the two seeds pooled at
+≥ +1.0 pt with both positive; the seed-43 finetune finished healthy at 14:57 (job 208456) and its deciding read
+(job 208588) started at 15:58 and takes about 1 h 25 min. Two seeds of one recipe were measured on this same set to
+sit 0.4 pt apart (interval [−0.6, +1.3]), so a +2.6-pt single seed is well outside seed noise, but the bar is written
+on the pooled number and only that decides.
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -33,10 +41,11 @@ the law puts on a control read, including the one that could have stopped the ca
 the 5,000 give back each model's stored 1,500-question file with **0 of 1,500 verdicts differing, at both seeds**.
 The yardstick is in place and proven to pair.
 
-**What is still unknown — and it is the whole question.** Nothing here says the richer slots give better *answers*.
-This project has measured a stage-2 head start of +2.3 points vanish to −0.9 / 0.0 after the question finetune
-(`docs/firstshot_dataset.md`), which is why this campaign's law calls a pre-finetune gain a reason to continue and
-never a result. The answer comes from gate 2: the first of its four judged reads is running now.
+**What the pre-finetune reading was worth.** This project had measured a stage-2 head start of +2.3 points vanish to
+−0.9 / 0.0 after the question finetune (`docs/firstshot_dataset.md`), which is why this campaign's law calls a
+pre-finetune gain a reason to continue and never a result. Here, for the first time in this project, a pre-finetune
+gain (+4.5 pt of page words rebuilt) has survived the finetune at one seed (+2.6 pt of answers). Whether it survives
+at both is the next read.
 
 ---
 
@@ -321,25 +330,24 @@ stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`d
 of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
 it. Gate 2 decides.
 
-## 4. Gate 2 — do more passes change the answers? **seed 42 trained; its deciding read is running** (jobs 208419, 208456, 208587)
+## 4. Gate 2 — do more passes change the answers? **seed 42 is in at +2.6 pt; seed 43 is reading** (jobs 208419, 208456, 208587, 208588)
 
-**State, 2026-12-29 14:30.** Gate 1 released the finetunes, and both seeds were trained side by side — they do not
+**State, 2026-12-29 16:10.** Gate 1 released the finetunes, and both seeds were trained side by side — they do not
 depend on each other, and the campaign's law allows two trainings at once, which saved about 11 hours of wall clock.
 Each one takes the two-pass stage-2 model (`expQ/passes/A/model`, job 206620) through the control's own finetune
 recipe, unchanged except for that start model: 28,000 rows = 437 optimizer steps = 1 epoch, batch 1 ×
 accumulation 64, learning rate 2e-5, bf16, 1,003,520 pixels.
 
-| Finetune of the two-pass model | Job | Seed | State at 2026-12-29 14:30 | Rows seen | GPU-hours | Pairs against |
+| Finetune of the two-pass model | Job | Seed | State | Rows seen | GPU-hours | Pairs against |
 |---|---|---|---|---|---|---|
 | Arm A, seed 42 | 208419 | 42 | **COMPLETED 0:0**, 11 h 10 min on homer-010 | 27,968 of 28,000 = 1.0 epoch | 11.2 | `expQ/firstshot/ft_D_s42` (read .665) |
-| Arm A, seed 43 | 208456 | 43 | RUNNING, 416 of 437 steps | 26,624 of 28,000 = 0.95 epoch | ~10.5 so far | `expQ/firstshot/ft_D_s43` (read .668) |
+| Arm A, seed 43 | 208456 | 43 | **COMPLETED 0:0**, 10 h 59 min on homer-018 | 27,968 of 28,000 = 1.0 epoch | 11.0 | `expQ/firstshot/ft_D_s43` (read .668) |
 
-**Seed 42 passes every line of the law's finetune health list** (`expQ/passes/ft_A_s42_health_208419.txt`): 437 of
-437 optimizer steps, final epoch exactly 1.0; config check **3 differences, 0 unexpected**, exactly what the law
-requires of a full finetune and no fourth; 0 NaN and 0 inf in the 43 logged loss points; 0 matches for traceback,
-out-of-memory or CUDA error in the whole log; gradient norm never zero; model written
-(`expQ/passes/ft_A_s42/model`). The seed-43 run prints the same config-check line
-(`expQ/passes/ft_passes_208456.out:96`) and is also clean so far.
+**Both seeds pass every line of the law's finetune health list** (`expQ/passes/ft_A_s42_health_208419.txt`,
+`expQ/passes/ft_A_s43_health_208456.txt`): 437 of 437 optimizer steps, final epoch exactly 1.0; config check
+**3 differences, 0 unexpected**, exactly what the law requires of a full finetune and no fourth; 0 NaN and 0 inf in
+the 43 logged loss points; 0 matches for traceback, out-of-memory or CUDA error in either log; gradient norm never
+zero; one segment each, no resume; both models written.
 
 Training loss beside the control's — **health only, and it decides nothing** (the owner's rule: a loss is not a task
 score). Both runs log at the same steps and the same learning rates:
@@ -348,20 +356,52 @@ score). Both runs log at the same steps and the same learning rates:
 |---|---|---|---|
 | Mean of the last 10 logged points, seed 42 | 0.3651 | 0.3848 | −0.0196 |
 | Final `train_loss` over the epoch, seed 42 | 0.3814 | 0.4061 | −0.0247 |
+| Mean of the last 10 logged points, seed 43 | 0.3713 | 0.3892 | −0.0179 |
+| Final `train_loss` over the epoch, seed 43 | 0.3779 | 0.4046 | −0.0267 |
 
 Before the full runs, the 20-step plumbing smoke of this exact recipe came back clean (job 208399: 20 of 20 steps,
 config check 4 differences and 0 unexpected — the three the law expects plus the smoke's own step cap — loss
 0.482 → 0.468, exit 0, 0.59 GPU-hours).
 
-**The first of the four judged reads is running: job 208587**, the deciding 5,000-question document read of the
-seed-42 finetune, launched argv for argv as its control twin (job 206673) with all six eval-code checksums equal to
-the control read's, so the two files pair. Three reads follow, one submission per wake: seed 42's six house sets,
-then seed 43's deciding read and its six house sets.
+### The deciding read, seed 42 — **+2.6 points on the 5,000 document questions** (job 208587, 1.40 GPU-h)
 
-The table here will carry, for every arm: judge accuracy on the 5,000 document questions per seed and pooled, the
-uncompressed decoder on the same questions (**.817**, job 204890) and the gap to it, the guards (photographs, text,
-multi-paragraph text), and the compression column (tokens per slot, slots per page — held at 8 tokens per slot, 92 to
-118 slots per page throughout).
+Judge accuracy (%, higher is better) on `eval_data/mm_docqa_5000_bal_1m`, every question answered from compressed
+slots only, paired question by question against the one-pass control finetune of the **same seed**
+(`expQ/passes/gate2_s42_A_minus_D_5000.txt`, `gate2_s42_splits.txt`):
+
+| Questions (n), 5,000-question document test | Two passes, seed 42 (%) | One pass, seed 42 (%) | Difference (pt) | Paired SE (pt) | 95% interval (pt) | Won / lost | Uncompressed decoder (%) | Gap to it (pt) |
+|---|---|---|---|---|---|---|---|---|
+| **All questions (n = 5,000)** | **69.1** | **66.5** | **+2.6** | 0.53 | **[+1.6, +3.8]** | 424 / 292 | 81.7 | 12.6 |
+| Older questions: gating + held-out (n = 1,865) | 67.6 | 63.3 | +4.3 | 0.90 | [+2.6, +6.1] | 184 / 103 | — | — |
+| New questions (n = 3,135) | 70.0 | 68.4 | +1.6 | 0.66 | [+0.3, +2.9] | 240 / 189 | — | — |
+| of which the 1,500 gating questions | 68.2 | 64.1 | +4.1 | 0.98 | [+2.2, +6.1] | 140 / 78 | 82.4 | 14.2 |
+| of which the 365 held-out questions | 65.2 | 60.0 | +5.2 | 2.26 | [+0.8, +9.6] | 44 / 25 | — | — |
+| Infographics (n = 1,667) | 54.9 | 49.4 | +5.5 | 1.05 | [+3.5, +7.6] | 201 / 109 | 71.1 | 16.3 |
+| Scanned document pages (n = 1,666) | 75.8 | 74.4 | +1.4 | 0.92 | [−0.4, +3.2] | 129 / 105 | 88.5 | 12.7 |
+| Slides (n = 1,667) | 76.7 | 75.7 | +1.0 | 0.79 | [−0.6, +2.5] | 94 / 78 | 85.4 | 8.7 |
+
+Compression is held constant: both reads used **2,141,991 slots over the same 20,000 pages = 107.10 slots per page**
+at **8 tokens per slot**, identical to the decimal, so none of the gain is bought with more slots.
+
+How to read it, and what it does **not** yet say:
+
+- **It is one seed of the two the bar is written on.** Pass = the pooled difference over 10,000 question-seed pairs
+  is ≥ +1.0 pt with both seeds above 0. Seed 43's read (job 208588) started at 15:58.
+- **It is outside seed noise, measured on these same models.** Two finetunes of the one-pass recipe differing only in
+  seed sit **+0.4 pt** apart on this set [−0.6, +1.3]; +2.6 pt is five times that distance, with McNemar p < 0.001.
+- **Old questions gain more than new ones** (+4.3 vs +1.6 pt), as the project rule of 2026-12-28 asks to be shown
+  side by side. Both halves are positive and both intervals exclude 0, so the result does not rest on one half.
+- **Per-source rows report and never decide** (one source was measured swinging 1.8 pt between seeds).
+- The read passes health on every line (`expQ/passes/gate2_s42_read_health_208587.txt`): 5,000 of 5,000 judged,
+  0 unparseable, 0 `exceeds`, longest answer 1,037 characters against a 512-token cap, the six eval-code checksums
+  equal to the control read's line for line.
+
+**The remaining reads, one submission per wake:** seed 43's deciding read (running, job 208588), then the six house
+sets of each seed for the guards (photographs `mm_naturalqa_1500`, text `text_mrqa_ood_1500`, HotpotQA at 10
+paragraphs) — a guard losing ≥ 1 pt with its interval wholly below 0 fails the gate whatever the documents say.
+
+Still to come in this section, as each read lands: seed 43's row of the table above, the pooled two-seed number the
+bar is read against, and the guards (photographs, text, multi-paragraph text) for both seeds.
 
 Reference points already on disk, for the reader's bearings — judge accuracy (%, higher is better) on documents:
 
@@ -370,16 +410,19 @@ Reference points already on disk, for the reader's bearings — judge accuracy (
 | Uncompressed decoder (no compression at all) | 82.4 | 81.7 | — | — |
 | One-pass stage 2 + finetune, seed 42 (`ft_D_s42`) | 64.1 | **66.5** (job 206673) | 8 | 107.1 |
 | One-pass stage 2 + finetune, seed 43 (`ft_D_s43`) | 64.6 | **66.8** (job 206773) | 8 | 107.1 |
+| **Two-pass stage 2 + finetune, seed 42 (`ft_A_s42`)** | **68.2** | **69.1** (job 208587) | 8 | 107.1 |
 | One-pass stage 2, read with no finetune at all | 60.3 | — | 8 | 107.1 |
 
 The compression column is recomputed, not carried over: on the deciding set every one of the 5,000 questions holds
-exactly 4 pages, and the two control reads each used 2,141,991 slots over those 20,000 pages = **107.10 slots per
-page** (mean 428.4 slots per question, min 168, max 488), at `compr_rate` 8 tokens per slot
-(`expQ/passes/armC_slots_per_page.txt`, both seeds identical, 0 GPU-h).
+exactly 4 pages, and the two control reads **and the two-pass arm's seed-42 read** each used 2,141,991 slots over
+those 20,000 pages = **107.10 slots per page** (mean 428.4 slots per question, min 168, max 488), at `compr_rate`
+8 tokens per slot (`expQ/passes/armC_slots_per_page.txt`, `gate2_s42_read_health_208587.txt`; identical to the
+decimal, 0 GPU-h).
 
 The gap to the uncompressed decoder is **17.1 to 18.3 pt** on the 1,500 gating questions and **14.8 to 15.2 pt** on
-the 5,000. The owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is far from it
-on documents today.
+the 5,000 for the one-pass controls; the two-pass seed-42 finetune narrows it to **14.2 pt** and **12.6 pt**. The
+owner's "good enough" bar is within 2 pt at 8 tokens per slot or fewer, so compression is still far from it on
+documents — a second pass closes about a sixth of that distance at one seed.
 
 **How far apart two seeds of the SAME recipe land on the deciding set — measured here, not transferred.** The two
 control finetunes differ only in their training seed, so comparing them question by question measures the noise any
