@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-29 17:40).** The feasibility gate passed in both its parts; the first trained arm —
+**Where it stands (2026-12-29 19:35).** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
 rows = 2 full passes, 63.8 GPU-hours on one A100, one segment, no preemption; health table in section 2b); and
 **gate 1's page-rebuild read is in: a second pass makes the slots hold markedly more of a page.** On the 360 gold
@@ -40,12 +40,13 @@ slots. The gap to the uncompressed decoder narrows from 15.0 to **13.0 points** 
 than new ones (+3.5 vs +1.2 pt), and all three document sources are positive pooled (infographics +3.5, scanned
 pages +1.9, slides +0.9).
 
-**This is NOT yet a campaign pass, and the difference matters.** The law fails gate 2 if any guard set loses ≥ 1 pt
-with its interval wholly below 0 — photographs, single-passage text, and multi-paragraph text (HotpotQA at 10
-paragraphs). **Those guard reads have not been run yet**: the seed-42 read started at 17:33 (job 208589) and the
-seed-43 one follows. In the earlier first-shot campaign, multi-paragraph text (HotpotQA at 10 paragraphs) lost
-**2.5 / 2.4 pt** with its interval wholly below 0 at both seeds — exactly the shape of a guard failure — so a
-positive documents number is a candidate, never a verdict.
+**The guard side, half of it now measured: at seed 42 nothing loses — every one of the six other test sets is
+flat or better.** The law fails gate 2 if any guard set loses ≥ 1 pt with its interval wholly below 0. Seed 42's six
+house sets were read in one job (208589, 1.76 GPU-h, section 5): photographs **+0.4 pt**, single-passage text
+**+0.9 pt**, and multi-paragraph text at 10 paragraphs **+3.7 pt** — the set that killed the earlier first-shot arm
+(it lost 2.5 / 2.4 pt there with its interval wholly below 0 at both seeds) **gains** here. House documents +4.1,
+held-out documents +5.2, held-out charts +3.2. **Seed 43's six sets are reading now (job 208600, started 19:31,
+~1 h 45 min).** Gate 2 is therefore one read from a verdict, and nothing measured so far stands against it.
 
 Beside this, **both** one-pass control finetunes are already read on the deciding 5,000 document questions — judge
 accuracy **66.5%** at seed 42 (job 206673) and **66.8%** at seed 43 (job 206773) — and each passed all three checks
@@ -343,7 +344,7 @@ stage-2 head start turn into −0.9 / 0.0 points after the question finetune (`d
 of this campaign names that as the trap to avoid: a pre-finetune read may stop the campaign early, it never decides
 it. Gate 2 decides.
 
-## 4. Gate 2 — do more passes change the answers? **YES on documents at both seeds: +2.1 pt pooled** (jobs 208419, 208456, 208587, 208588; guards 208589 reading)
+## 4. Gate 2 — do more passes change the answers? **YES on documents at both seeds: +2.1 pt pooled** (jobs 208419, 208456, 208587, 208588; guards in section 5)
 
 **State, 2026-12-29 17:40.** Gate 1 released the finetunes, and both seeds were trained side by side — they do not
 depend on each other, and the campaign's law allows two trainings at once, which saved about 11 hours of wall clock.
@@ -466,9 +467,9 @@ could have taken away, while the +1-pt bar it is actually judged on is cleared b
 three times larger on the older questions, which are the ones every earlier campaign of this project tuned its
 reading on; the new questions, which no campaign has ever looked at, still gain.
 
-**The remaining reads, one submission per wake:** the six house sets of seed 42 (**running, job 208589**), then the
-six of seed 43 — the guards (photographs `mm_naturalqa_1500`, single-passage text `text_mrqa_ood_1500`, HotpotQA at
-10 paragraphs). **A guard losing ≥ 1 pt with its interval wholly below 0 fails gate 2 whatever the documents say.**
+**The guard reads that complete gate 2:** seed 42's six house sets are **in and all clear** (job 208589,
+section 5); seed 43's are **reading** (job 208600). **A guard losing ≥ 1 pt with its interval wholly below 0 fails
+gate 2 whatever the documents say.**
 
 Reference points already on disk, for the reader's bearings — judge accuracy (%, higher is better) on documents:
 
@@ -577,3 +578,50 @@ and the simulation on these measured errors puts a true 0 pt through the bar 1% 
   the arms' reads of the 5,000 questions can be paired against these control reads without a correction — the
   comparison the campaign will decide on rests on reads made alike. **The 4 GPU-hours the law reserves for a control
   re-read stay unspent.**
+
+---
+
+## 5. Gate 2's guards — **seed 42: all six other test sets are flat or better, none loses** (job 208589, 1.76 GPU-h, 1 h 45 min on homer-016)
+
+Why this section exists: documents are what the campaign asks about, but the law only calls gate 2 a pass if the
+same model has not paid for its document gain somewhere else. So the two-pass finetune is read on the **six house
+test sets the one-pass control finetune was read on**, in one job, in the same order, with the same launcher,
+answer cap (512 tokens), pixel budget and node exclusions. Three of them are the law's named **guards** — one per
+modality: photographs, single-passage text, and multi-paragraph text. **A guard losing ≥ 1 point with its 95%
+interval wholly below 0 fails gate 2 whatever the documents say.**
+
+| Judge accuracy (%, higher is better), seed 42, paired question by question against the one-pass control `ft_D_s42` | Role | n (questions) | Two passes (%) | One pass (%) | Difference (pt) | 95% interval (pt) | Won / lost | Exact McNemar p |
+|---|---|---|---|---|---|---|---|---|
+| Photographs `mm_naturalqa_1500` | **GUARD** (images) | 1,500 | 69.5 | 69.1 | **+0.4** | [−1.3, +2.1] | 88 / 82 | 0.701 |
+| Single-passage text `text_mrqa_ood_1500` | **GUARD** (text) | 1,500 | 72.1 | 71.2 | **+0.9** | [−0.7, +2.6] | 92 / 78 | 0.319 |
+| Multi-paragraph text, HotpotQA at 10 paragraphs | **GUARD** (mixed / long text) | 1,500 | 61.5 | 57.8 | **+3.7** | [+2.0, +5.6] | 126 / 70 | < 0.001 |
+| House documents `mm_docqa_1500_1m` | report | 1,500 | 68.2 | 64.1 | +4.1 | [+2.3, +6.1] | 140 / 78 | < 0.001 |
+| Held-out documents `heldout_docs_1m` | report | 365 | 65.2 | 60.0 | +5.2 | [+0.8, +9.6] | 44 / 25 | 0.029 |
+| Held-out charts `heldout_charts_1m` | report | 500 | 39.8 | 36.6 | +3.2 | [+0.6, +5.8] | 30 / 14 | 0.023 |
+
+**Verdict on this half of the guard rule: nothing loses.** No set's difference is negative at all, so the rule
+("≥ 1 pt lost with the interval wholly below 0") is nowhere near firing. The only negative number anywhere in the
+six tables is a **−0.2 pt** sub-row inside photographs (`vizwiz`, n 500, interval [−3.6, +3.0]), and sub-rows
+report, never decide.
+
+**The guard that mattered.** In the earlier first-shot campaign — the one that changed the *content* of the stage-2
+dataset — multi-paragraph text at 10 paragraphs lost **2.5 and 2.4 pt** at the two seeds with its interval wholly
+below 0, the exact shape of a guard failure. Running the *same* dataset twice instead gives **+3.7 pt** on that set
+at seed 42, with both of its sub-kinds up (bridge questions +3.5, comparison questions +4.6). More practice on page
+pretraining did not cost the model its multi-passage text reading; it helped it.
+
+**Health of the read** (`expQ/passes/gate2_s42_guards_read_health_208589.txt`): six of six sets finished `rc=0`,
+every record carries a judge verdict, `unparseable` 0 in all six, 0 `exceeds` / traceback / out-of-memory / CUDA
+error in the whole 569 KB log, longest answer 2,262 characters with **0.07%** of answers over 1,200 characters
+against a ≤ 5% bar. **Pairing**: the six eval-code checksums this job printed are identical line for line to those
+of control read 199747, which wrote the files it is paired against; the two the launcher does not print
+(`scripts/paired_judge.py` b1b5135d, `pisco/mm_collator.py` 5a8bb256) are at their recorded values with a clean
+working tree.
+
+Evidence: `expQ/passes/gate2_s42_guards_A_minus_D.txt` (the six paired tables with every sub-row),
+`gate2_s42_guards_read_health_208589.txt`, read log `expQ/longdoc/eval_seq_208589.out`, answers under
+`expQ/passes/ft_A_s42/eval/`, control answers under `expQ/firstshot/ft_D_s42/eval/`.
+
+**Still outstanding: seed 43's six sets** (job 208600, started 2026-12-29 19:31 on homer-016, ~1 h 45 min). When
+they are in, gate 2 is decided at 0 GPU-h and the campaign writes its answer plus the owner checkpoint for arm B
+(four passes).
