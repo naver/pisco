@@ -1,6 +1,6 @@
-# Campaign report — textonly (2026-12-29 19:41)
+# Campaign report — textonly (2026-12-29 20:39)
 Successor of campaign 'firstshot' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/REPORT.md). Open at hand-off: nothing — the previous campaign settled every arm. **Question (owner, pisco chat 2026-12-24, `campaign_textonly/QUESTION.md`): on plain text only, which training steps does a compressed model need to answer as well as the uncompressed decoder, and how large must the question finetune be?** Run the ladder — **F** the paper's finetune alone with no pretraining, **S1** text pretraining + the same finetune, **S2** today's page-pretrained stage 2 + the same finetune — at 8 tokens per slot, read on the two text question sets with today's judge, and leave ONE fixed text-only reference (model, recipe, scores, cost) against which a new training-set recipe is tested before it is tried on pages. **The numbers that decide it**, paired per question at BOTH seeds on `eval_data/text_mrqa_ood_1500` and `eval_data/text_hotpotqa_1500` (10 paragraphs): **gate 1** = S1 − F and S2 − S1 (which stages earn their cost); **gate 2** = 100k − 28k, 500k − 100k and lr 2e-5 − lr 1e-4 at one start (how large the finetune must be, at which rate).
-window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 227 ticks · 18 wakes (0 rc≠0) · 153.9 GPU-h over 28 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
+window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 229 ticks · 19 wakes (0 rc≠0) · 153.9 GPU-h over 30 runs (SLURM only; off-cluster compute: expmon probe <jid> card_h=<hours>)
 
 ## Where this leaves the question
 **Settled**
@@ -13,7 +13,8 @@ window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 227 ticks · 18 wakes (0 
 - … 22 more
 
 **Open, and running**
-- (none)
+- START_ARM=F — job 208610 RUNNING 1:04
+- MNT=512 PX=1003520 — job 208611 PENDING 0:00
 
 ## Arms
 | arm | job | state | GPU-h | verdict | headline (last verdict, else latest probe) |
@@ -38,7 +39,7 @@ window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 227 ticks · 18 wakes (0 
 | kind=ft_text arm=L seed=42 max_steps=full start=S2 rows=100000 lr=2e-5 bs=4 accum=32 cml=256 dml=512 | 206616 | COMPLETED | 8.8 | best | ARM L SEED 42 (lr 2e-5) TRAINED AND HEALTHY — 8.77 GPU-h, 781/781 steps = 99,936 |
 | kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Z28_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520 | 206768 | COMPLETED | 3.3 | best | --long READ OF ARM Z28 SEED 42 (28,000 rows) COMPLETE AND HEALTHY — gate 2's fir |
 | kind=ft_text arm=Z28 seed=43 max_steps=full start=S2 rows=28000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 | 206769 | COMPLETED | 2.4 | best | --long ARM Z28 SEED 43 (28,000 rows) COMPLETE AND HEALTHY. COMPLETED 0:0 02:22:1 |
-| … 8 more | | | | | |
+| … 10 more | | | | | |
 
 ## Findings (from verdicts, not prose)
 - GATE 2's LAST READ — 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt. (job 207830, best)
@@ -49,9 +50,10 @@ window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 227 ticks · 18 wakes (0 
 
 ## What went wrong
 - 1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 206936.
+- BLOCKED.md is standing: BLOCKED — campaign textonly — written wake 19, 2026-12-29.
 
 ## Left, and what it costs
-- 0 arm(s) without a verdict
+- 2 arm(s) without a verdict; at the median arm cost of 3.3 GPU-h that is ~6.6 GPU-h
 - window: until 2027-03-24
 
 ## Artifacts
@@ -82,5 +84,5 @@ window 2026-12-25 → 2026-12-29 (until 2027-03-24) · 227 ticks · 18 wakes (0 
 - /beegfs/scratch/user/hdejean/pisco/expQ/205058
 - /beegfs/scratch/user/hdejean/pisco/expQ/204967
 - /beegfs/scratch/user/hdejean/pisco/expQ/204966
-- campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_textonly (STATE.md)
-- ledger: 53 entries of this campaign — expmon ledger (linked, never pasted)
+- campaign dir: /beegfs/scratch/user/hdejean/pisco/campaign_textonly (STATE.md, BLOCKED.md)
+- ledger: 55 entries of this campaign — expmon ledger (linked, never pasted)

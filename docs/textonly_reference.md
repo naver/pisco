@@ -8,12 +8,15 @@ text-only maybe a easy one to have"*.
 **The question.** On plain text only, which training steps does a compressed model need to answer as well as the
 uncompressed decoder, and how large must the question finetune be?
 
-**Status 2026-12-29 (wake 19): every cell this campaign funded is trained and read. Gate 1 is CLOSED in full
-at both training seeds; gate 2's two trained comparisons — how many question rows, at which learning rate —
-are closed; and the last rung, the whole published question set with NO pretraining at all, finished
-training and was read today (jobs 207829 and 207830, both COMPLETED, 43.6 GPU-hours together).
-ONE question now waits on the owner: a second training seed of that last rung (`campaign_textonly/BLOCKED.md`),
-which the owner's own rule makes askable and which overruns the budget by about 13 GPU-hours.**
+**Status 2026-12-29 (wake 20): gate 1 is CLOSED in full at both training seeds; gate 2's two trained
+comparisons — how many question rows, at which learning rate — are closed; gate 3's reference is written and
+final. The last rung, the whole published question set with NO pretraining at all, is trained and read at the
+first seed (jobs 207829 and 207830, both COMPLETED, 43.6 GPU-hours together). **The owner answered "yes" on
+2026-12-29 20:13 and funded its second training seed**: the finetune is RUNNING (job 208610, about 40 GPU-hours,
+roughly two days) with its three-part read chained behind it (job 208611, about 3 GPU-hours). Until those two
+land, every number below about that rung is **one seed only**. The campaign is then at 197.5 of its 185-GPU-hour
+budget — an overrun the owner accepted in the same words — and at 30 of 30 cells. Nothing else is left to
+launch.**
 
 **The new fact, and it is the campaign's second lesson: 4.5 times the question rows almost replace the
 pretraining stage.** The same finetune recipe with no pretraining answered 37.8 % / 29.3 % of the two question
@@ -65,11 +68,11 @@ Every rung that has a pretraining stage is still **7.7 to 12.2 points** short of
 text uncompressed — measured question by question, **twenty-three** paired readings, every interval above
 zero — so the owner's 2-point good-enough bar is met by **no rung**. The new 452,959-row rung is **11.9 and
 12.3 points** short, the two 100,000-row rungs with no pretraining 40.7 to 51.9 points short, all measured the
-same way. Spend **153.9 of 185 GPU-h** over **28 of 30 cells**, nothing running. **One thing waits on the
-owner**: the second training seed of the 452,959-row rung. The owner's own condition for asking is that the
-first seed lands within 10 points of the text-pretrained 100,000-row rung — it lands within **2.5** — so the
-question is written in `campaign_textonly/BLOCKED.md`. It costs about **43.6 GPU-hours** and takes the
-campaign about 13 GPU-hours past its 185-hour budget; nothing is launched for it without the owner's word.
+same way. Spend **153.9 of 185 GPU-h** so far over **30 of 30 cells**. **The one open item is now running, not
+waiting**: the owner funded the second training seed of the 452,959-row rung on 2026-12-29 ("yes"), so the
+finetune (job 208610) and its chained read (job 208611) are in the queue for about **43.6 GPU-hours**, taking
+the campaign to **197.5 of 185 GPU-hours** — an overrun he accepted. When they land, the 2-to-4-point shortfall
+to the pretrained rung is re-read pooled over the two seeds, the way every other number here is read.
 
 Terms used once: *slot* = one `<MEM>` token, the compressed stand-in for 8 text tokens; *judge accuracy* = share of
 questions a Qwen3-8B rubric judge marks answered; *paired* = the same 1,500 questions for both models, difference
@@ -327,7 +330,7 @@ So on the full evidence **3.6 times the finetune rows buy about 1 to 2 points of
 out-of-domain**. The law's third prediction ("100,000 beat 28,000 by more than +2 to +5 pt on MRQA") is
 **wrong on MRQA at both seeds** (+0.9 and +1.3 pt) and is marked so in `CAMPAIGN.md`.
 
-### Gate 2's third difference — the whole published question set, with no pretraining: **READ at one seed — 4.5× the rows nearly replace the pretraining stage**
+### Gate 2's third difference — the whole published question set, with no pretraining: **READ at seed 42, seed 43 training (jobs 208610 / 208611) — 4.5× the rows nearly replace the pretraining stage**
 
 The owner funded this rung on 2026-12-27 in one form: **the paper's recipe at the paper's size** — all
 452,959 rows of the published finetune set, **no pretraining stage at all**, one training seed. What it asks:
@@ -372,10 +375,13 @@ pretraining stage this project measured at **4 A100 × 80.6 h ≈ 322 GPU-hours*
 pretrained compressor, the cheap route gets within 2 to 4 points of the expensive one.
 
 **Limits, stated because they matter more than the headline.**
-- **One seed.** No pooled reading is possible, and this campaign's pass marks are pooled over two seeds. The
-  owner's rule for funding the second seed — the first seed lands within 10 points of the text-pretrained
-  rung — **is met (2.5 points)**, so the question is in `campaign_textonly/BLOCKED.md`; nothing is launched
-  without his word, because the second seed costs ≈ 43.6 GPU-hours and takes the campaign past its budget.
+- **One seed so far — the second is training.** No pooled reading is possible yet, and this campaign's pass
+  marks are pooled over two seeds. The owner's rule for funding the second seed — the first seed lands within
+  10 points of the text-pretrained rung — was met (2.5 points), and he funded it on 2026-12-29 ("yes",
+  ≈ 43.6 GPU-hours, 12.5 past the budget): the seed-43 finetune is job **208610** (same launcher line
+  `scripts/textonly/ft_to.sbatch Z500 43`, `START_ARM=F`, the seven training-code md5s identical to seed 42's
+  run) with its three-part read chained `afterok` as job **208611**. Every reading in this section is seed 42
+  alone until both land.
 - **Not read as the size question.** This rung differs from the 100,000-row rung of gate 2 in two things at
   once — rows *and* starting weights — so it cannot close "how large must the finetune be" on the page
   chain's start. **That question stays open above 100,000 rows**, and this document records it as a limit of

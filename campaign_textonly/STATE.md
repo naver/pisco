@@ -1,83 +1,90 @@
 # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 19 · 2026-12-29 19:40 · model claude-opus-5 · reason: the wait `wake-when job:207829,207830` was met —
-both jobs left the queue COMPLETED 0:0 · window to 2027-03-24
+Wake 20 · 2026-12-29 20:45 · model claude-opus-5 · reason: `gate,request` — the owner answered the one open
+question · window to 2027-03-24
 
-**THE LAST CELL LANDED AND THE CAMPAIGN'S SECOND LESSON IS MEASURED: 4.5 times the question rows, with NO
-pretraining at all, come within 2 to 4 points of the pretrained rung. The 452,959-row rung trained clean
-(job 207829, 40.48 GPU-h, 3,539/3,539 steps = exactly 1 epoch) and was read clean (job 207830, 3.14 GPU-h,
-3/3 parts). Deciding, one knob: +31.0 pt out-of-domain and +39.7 pt multi-hop over the 100,000-row rung that
-differs from it only in rows. Reported: −2.5 / −1.9 pt against the text-pretrained rung, which MEETS the
-owner's own "within 10 pt" condition for a second seed — so ONE question is in BLOCKED.md and nothing was
-launched (0 of 2 submissions used, 0 jobs killed, 0 code written). Both jobs verdicted `best`,
-`docs/textonly_reference.md` rewritten, the law's 500,000-row prediction marked. NEXT is `waiting-owner`.**
+**THE OWNER SAID YES AND THE SECOND SEED IS RUNNING. The REQUEST of 2026-12-29 20:13 (option 1 of the
+answered BLOCKED.md, in the owner's words "yes") funds a second training seed of the 452,959-row text rung —
+the recipe with NO pretraining at all that came within 2 to 4 points of the pretrained rung. Both cells were
+launched this wake, inside the 2-submission cap: the finetune `ft_to.sbatch Z500 43` as job 208610 (RUNNING on
+homer-006 within a minute of submission) and its three-part text read chained `--dependency afterok:208610`
+as job 208611 (PENDING, Dependency). Nothing was killed, no code was written or edited, and the pairing of both
+cells was proven at 0 GPU-hours before either was submitted. REQUEST executed and deleted; the answered
+BLOCKED.md deleted; the empty `GATE` left alone (known_issues row 109 — the tick removes it). NEXT is
+`wake-when job:208610,208611 max 60h` + `full`.**
 
 ## TL;DR — where this leaves the question (readable as an email)
 
 **On plain text, one pretraining stage before the question finetune is what makes compression work at all
-(+31.7 to +41.5 points, question by question, at both seeds) — but it is not the ONLY way to get there. Train
-the same finetune on all 452,959 published question rows instead of 100,000, with no pretraining whatsoever,
-and it reaches 68.8 % out-of-domain text and 68.9 % multi-hop text against the pretrained rung's 71.3 / 70.8:
-a shortfall of 2.5 and 1.9 points, significant on one set and not on the other, where at 100,000 rows the
-same recipe was 31 to 42 points behind. In cost: 40.5 GPU-hours of question rows against a pretraining stage
-this project measured at about 322 GPU-hours plus 8.7 of finetune. Which pretraining corpus is used does not
-matter (all four readings inside ±2 points); the learning rate does not matter (+0.5 to −1.0 points);
-tripling the question rows from 28,000 to 100,000 is worth +1.97 points pooled on multi-hop text and +1.07
-out-of-domain — real in direction, below this law's +2-point level, so 28,000 stays the recommended size. The
-text-only reference the owner asked for is written and now final: arm S2 (page pretraining + the pinned
-100,000-row finetune), out-of-domain text 71.7 / 71.7 % and multi-hop text 71.3 / 70.9 %, still 8.9 to 10.3
-points behind the same decoder reading the text uncompressed — four to five times the owner's 2-point
-good-enough bar, met by no rung. Spend 153.9 of 185 GPU-hours, 28 of 30 cells, nothing running. ONE thing
-waits on the owner: a second seed of the 452,959-row rung, 43.6 GPU-hours, 12.5 past the budget.**
+(+31.7 to +41.5 points, question by question, at both seeds) — and training on 4.5 times the question rows
+with no pretraining at all gets most of the way there instead (68.8 % out-of-domain text and 68.9 % multi-hop
+text against the pretrained rung's 71.3 / 70.8, a shortfall of 2.5 and 1.9 points, at one seed). That one
+quotable line — cheap question rows nearly replace a 322-GPU-hour pretraining stage — was the only number in
+this campaign resting on a single seed, and the owner has now funded its replicate: the seed-43 finetune
+started this evening and its read is chained behind it, about 43.6 GPU-hours and two days of wall clock.
+Everything else is closed. Which pretraining corpus is used does not matter (all four readings inside
+±2 points); the learning rate does not matter (+0.5 to −1.0 points); tripling the question rows from 28,000 to
+100,000 is worth +1.97 points pooled on multi-hop text and +1.07 out-of-domain — real in direction, below this
+law's +2-point level, so 28,000 stays the recommended size. The fixed text-only reference the owner asked for
+is written and final: arm S2 (page pretraining + the pinned 100,000-row finetune), out-of-domain text 71.7 /
+71.7 % and multi-hop text 71.3 / 70.9 %, still 8.9 to 10.3 points behind the same decoder reading the text
+uncompressed — four to five times the owner's 2-point good-enough bar, met by no rung. Spend 153.9 of 185
+GPU-hours so far, 30 of 30 cells, two running; the funded overrun ends at 197.5.**
 
 ## What this wake did
 
-**1. Health-listed both jobs against CAMPAIGN.md:64 — both pass every line.** Training 207829: COMPLETED 0:0,
-1 d 16 h 28 min on homer-005 = 40.48 GPU-h, one segment, no resume; **3,539 / 3,539 optimizer steps = final
-epoch exactly 1 = 452,959 rows** (`train_samples_per_second` 3.111 × 1.456e5 s = 452,962); config check
-**15 differences, 0 unexpected → OK** under the law's allow list for a `START_ARM=F` Z500 cell
-(`ft_to_207829.out:32`); **0 NaN / 0 inf** in the 90 logged loss points; grad_norm never 0 (0.016 to 1.086);
-**0 traceback / 0 out-of-memory / 0 CUDA error** in the 491 KB log; training loss 1.459 → 0.5656 with the
-last-10 mean 0.5677 below its own first point. Read 207830: COMPLETED 0:0, 03:08:36 on homer-011 = 3.14
-GPU-h, **3 / 3 parts rc=0**, 1,500 / 1,500 rows judged per part, `judge_unparseable` **0** three times, **0**
-`exceeds` in the log, longest answer 722 characters against a 512-token cap (0 of 4,500 at the cap), mean
-answer 170 to 186 characters, the **six eval-code md5s identical to reference read 204778's** line for line.
-Evidence `expQ/textonly/gate2/z500_health_207829_207830.txt`.
+**1. Executed the owner's REQUEST, which is the whole wake.** Read as option 1 of the BLOCKED.md it answers:
+fund seed 43 of the 452,959-row rung, ≈ 43.6 GPU-hours, 2 cells, budget 197.5 of 185 accepted. Both cells
+launched, then REQUEST deleted and the answered BLOCKED.md deleted. The 0-byte `GATE` of the same minute is
+left alone: `known_issues.md` row 109 records that `expmon campaign resolve` touches it and the tick removes it
+on a clean exit.
 
-**2. Ran the three pairings the law fixed BEFORE the cell ended** (CPU, 0 GPU-h, files already on disk;
-`expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt`, which carries `paired_judge.py` md5 `b1b5135d` in its
-header as this law requires).
+**2. Proved the second seed is the SAME recipe before spending anything** (CPU, 0 GPU-hours). The seven
+training-code md5s on disk are byte-identical to the ones job 207829 printed in its own log header —
+`train.py 6edaec6d`, `model.py 2a1cc007`, `collator.py b788786d`, `collator_utils.py 5784a146`,
+`finetune.yaml 4c10b275`, `ft_to.sbatch b3aefe9b`, `config_check.py 29ad1852` — and `scripts/textonly/` is
+git-clean. So seed 43 differs from seed 42 in `+hf_training.seed=43` and nothing else.
 
-**3. Wrote the one question the owner's own rule makes askable** (`BLOCKED.md`), and launched nothing for it.
+**3. Proved the read will pair before launching it** (CPU, 0 GPU-hours). The six eval-code md5s on disk equal
+the reference set job 204778 printed and job 207830 re-printed: `eval_seq a0a2a212`, `eval_mnt 900ddc3e`,
+`eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`, `judge_mm_docqa 02bc8748`, `model.py 2a1cc007`; all five eval
+files are git-clean. Without this the two seeds could not be pooled.
 
-**4. Rewrote the deliverable whole** (`docs/textonly_reference.md`: status block, Table 2's rung row, the
-rung's section with all three pairings and its limits, the gap table, the health tables, Table 3's
-provisional label discharged, the sources) and **marked the law's 500,000-row prediction** as the law requires
-a wrong or inapplicable prediction to be marked, never deleted.
+**4. Checked the launch would land before submitting.** `gpucap land a100 1` = yes, 12 free nodes, gpu QOS
+4 of 8 used; `expQ/textonly/ft_Z500fromF_s43` did not exist (no collision, no duplicate of a running cell);
+trainings of this campaign in flight 0 before the launch, 1 after, of `CAMP_MAX_TRAIN=2`; disk 2.0 T free
+against a 200 G floor; date inside `CAMP_UNTIL`. Both submissions were `--dry-run` first and the printed
+partition / exclude / time matched job 207829's and 207830's recorded rows exactly.
+
+**5. Rewrote the deliverable and marked the law.** `docs/textonly_reference.md`: the status block, the
+spend paragraph and the rung's "one seed" limit now say the second seed is funded and running with its two job
+ids, instead of saying a question waits on the owner. `CAMPAIGN.md` gate 2(b) carries the owner's answer and
+the exact launch lines, and records that when both cells land the rung's readings are re-run POOLED over the
+two seeds as every other gate of this law is read.
 
 **Settled**
-- **4.5× THE QUESTION ROWS WITH NO PRETRAINING NEARLY REPLACE THE PRETRAINING STAGE (seed 42, the only seed
-  funded).** The 452,959-row rung scores **chunked MRQA .6880** (the deciding read), one-chunk MRQA .6760,
-  **HotpotQA at 10 paragraphs .6893**. **Deciding, one knob — rows only**, against the 100,000-row rung built
-  the same way from the config (jobs 205119 + 205741, n 1,500 paired each): **+31.0 pt [+28.1, +33.7]**
-  chunked MRQA (535 won / 70 lost), **+29.9 pt [+27.1, +32.7]** one chunk, **+39.7 pt [+36.9, +42.6]**
-  HotpotQA (665 / 70), McNemar **p .000** on all three. No single source carries it: on MRQA the gain runs
-  +9.6 pt (TextbookQA) to +45.2 (DuoRC) and +44.4 (RelationExtraction); on HotpotQA bridge +47.8, comparison
-  +7.6. Jobs 207829 + 207830, 43.62 GPU-h. Evidence
+- **4.5× THE QUESTION ROWS WITH NO PRETRAINING NEARLY REPLACE THE PRETRAINING STAGE (seed 42; seed 43 now
+  training as job 208610).** The 452,959-row rung scores **chunked MRQA .6880** (the deciding read), one-chunk
+  MRQA .6760, **HotpotQA at 10 paragraphs .6893**. **Deciding, one knob — rows only**, against the 100,000-row
+  rung built the same way from the config (jobs 205119 + 205741, n 1,500 paired each): **+31.0 pt
+  [+28.1, +33.7]** chunked MRQA (535 won / 70 lost), **+29.9 pt [+27.1, +32.7]** one chunk, **+39.7 pt
+  [+36.9, +42.6]** HotpotQA (665 / 70), McNemar **p .000** on all three. No single source carries it: on MRQA
+  the gain runs +9.6 pt (TextbookQA) to +45.2 (DuoRC) and +44.4 (RelationExtraction); on HotpotQA bridge
+  +47.8, comparison +7.6. Jobs 207829 + 207830, 43.62 GPU-h. Evidence
   `expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt`.
 - **AND IT IS STILL 2 TO 4 POINTS SHORT OF PRETRAINING, at this one seed.** Against the text-pretrained
   100,000-row rung (jobs 205120 + 205955): **−2.5 pt [−4.7, −0.3] p .025** chunked MRQA, **−4.2 pt
   [−6.4, −2.0] p .000** one chunk, **−1.9 pt [−4.3, +0.5] p .116** HotpotQA. Against gate 3's reference
-  (205740 + 206055): −2.9 / −5.4 / −2.3 pt. The shortfall is the same order as this project's measured
-  seed spread on these sets (0.1 to 1.0 pt), which is exactly why the second seed is the owner's question.
-- **GATE 3's REFERENCE IS FINAL — the 452,959-row rung cannot replace it, and that is now measured.** Gate 3
+  (205740 + 206055): −2.9 / −5.4 / −2.3 pt. The shortfall is the same order as this project's measured seed
+  spread on these sets (0.1 to 1.0 pt), which is exactly why the owner funded the second seed; it is pooled
+  only when 208610 + 208611 land.
+- **GATE 3's REFERENCE IS FINAL — the 452,959-row rung cannot replace it, and that is measured.** Gate 3
   picks the rung highest at BOTH seeds; at the only seed both have, this rung sums **137.7 of 200** against
-  the reference's **143.0**. The `provisional:` label the reference carried for exactly this contingency is
-  discharged. Reference = **arm S2**, models `expQ/textonly/ft_S2_s42/model` and `ft_S2_s43/model`, chunked
-  MRQA **.7173 / .7167**, HotpotQA **.7127 / .7093**, gap to the uncompressed decoder 8.9 / 9.0 and 9.9 /
-  10.3 pt (paired, all p .000), 8 tokens per slot / 53.3 slots per question, 23.9 GPU-h for the pair, git
-  `29dfced`. Tie-break, not a measured win: S2 is the only rung within 0.4 pt of the best at both seeds and
-  has the highest two-seed total (285.6 of 400).
+  the reference's **143.0**, a 5.3-point deficit no seed can close. Reference = **arm S2**, models
+  `expQ/textonly/ft_S2_s42/model` and `ft_S2_s43/model`, chunked MRQA **.7173 / .7167**, HotpotQA
+  **.7127 / .7093**, gap to the uncompressed decoder 8.9 / 9.0 and 9.9 / 10.3 pt (paired, all p .000), 8 tokens
+  per slot / 53.3 slots per question, 23.9 GPU-h for the pair, git `29dfced`. Tie-break, not a measured win:
+  S2 is the only rung within 0.4 pt of the best at both seeds and has the highest two-seed total (285.6 of 400).
 - **GATE 1 IS CLOSED IN FULL AND READS THE SAME UNDER EVERY BAR.** **S1 − F**: chunked MRQA +33.5 pt
   [+30.7, +36.4] and +31.7 pt [+28.9, +34.3]; HotpotQA +41.5 pt [+38.7, +44.4] and +40.7 pt [+37.7, +43.8],
   all p .000, n 1,500 per reading → text pretraining earns its place, sixteen to twenty times the bar.
@@ -125,25 +132,29 @@ a wrong or inapplicable prediction to be marked, never deleted.
   (s43); on MRQA the two are level. `ft_Tfull` is not an arm of this campaign and differs in start weights,
   training set and stage set at once — a waypoint, not a control.
 
-**Open** (**0 of 2 submissions used this wake; nothing running**)
-- **ONE OWNER QUESTION — the second training seed of the 452,959-row rung** (`BLOCKED.md` section 1).
-  Condition the owner set himself (REQUEST 2026-12-27 23:09, `CAMPAIGN.md` gate 2(b)): ask only if seed 42
-  lands within 10 pt of the text-pretrained rung. It lands within **2.5 pt**, so the condition is met. Cost
-  **≈ 43.6 GPU-h** (40.5 train + 3.1 read) and 2 cells → 197.5 of the 185-GPU-h budget (12.5 over) and
-  exactly 30 of 30 cells. Recommendation written: fund it, because the deciding reading cannot move with a
-  seed (+31 to +40 pt against a 0.1-to-1.0 pt seed spread) but the quotable 2-to-4-pt shortfall rests on one
-  seed. Alternatives offered: close at one seed (0 GPU-h, the shortfall is never pooled), or fund it later
-  from another budget (0 GPU-h now, everything stays on disk). **Nothing is launched until he answers.**
+**Open** (**2 of 2 submissions used this wake; 2 cells running**)
+- **THE SECOND SEED OF THE 452,959-ROW RUNG — the campaign's last two cells, both launched this wake.**
+  Finetune **208610** (RUNNING, homer-006, `-p gpu --requeue --time 2-12:00:00`, `START_ARM=F`, 3,539 steps =
+  452,959 rows = 1 epoch, save_steps 500 so a preemption resumes) and its chained read **208611** (PENDING on
+  Dependency, `-p gpu-be --exclude=homer-[005-009] --time 4:20:00`, three parts). Expected ≈ 40.5 + 3.2 GPU-h
+  and about two days of wall clock. **When they land**, the next wake health-lists both against
+  `CAMPAIGN.md:64`, then runs on CPU at 0 GPU-h: (a) the deciding one-knob pairing `Z500fromF − F(100k)` at
+  seed 43 (controls 205956 + 206225), (b) the reported `Z500fromF − S1(100k)` at seed 43 (206056 + 206339),
+  and (c) the **pooled** form of both over the two seeds (n 3,000 question-seed pairs, the
+  `gate2_pooled_*.txt` shape), which is the reading this law's bars use. Then the deliverable, the retro and
+  the stand-down.
 
 ## Failures this wake
-**None.** Both waited-on jobs ended COMPLETED 0:0. `expmon check` printed no ✗ line for this campaign before
-the wake, and no new symptom appeared, so `known_issues.md` gains no row.
+**None.** `expmon check` printed no ✗ line for this campaign, no campaign job is in a failed state, and no new
+symptom appeared, so `known_issues.md` gains no row.
 
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm / cell | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| **207829** | **Z500 from F, seed 42 — the whole published set, no pretraining** | **ended COMPLETED 0:0, `best`** | 1-16:28:40 | **3,539 / 3,539 steps = 452,959 rows = 1 epoch** | 40.48 GPU-h; loss 1.459 → 0.566; 0 NaN/OOM/traceback; cfg 15 diffs / 0 unexpected |
-| **207830** | **read of Z500 from F, seed 42 (3 parts)** | **ended COMPLETED 0:0, `best`** | 03:08:36 | **3 / 3 parts** | 3.14 GPU-h; .6880 chunked MRQA / .6760 one chunk / .6893 HotpotQA |
+| **208610** | **Z500 from F, seed 43 — the whole published set, no pretraining (the owner-funded replicate)** | **RUNNING** | just started | 0 of 3,539 steps | `-p gpu --time 2-12:00:00`; 41.1 s/step measured on 207829 → ≈ 40.5 GPU-h, 50.5 h × 1.25 inside the 60 h wall |
+| **208611** | **read of Z500 from F, seed 43 (3 parts)** | **PENDING (Dependency)** | — | waits on 208610 | `-p gpu-be --time 4:20:00`; six eval md5s = 204778's, so it pairs with 207830 |
+| 207829 | Z500 from F, seed 42 | ended COMPLETED 0:0, `best` | 1-16:28:40 | 3,539 / 3,539 steps = 452,959 rows = 1 epoch | 40.48 GPU-h; loss 1.459 → 0.566; 0 NaN/OOM/traceback; cfg 15 diffs / 0 unexpected |
+| 207830 | read of Z500 from F, seed 42 (3 parts) | ended COMPLETED 0:0, `best` | 03:08:36 | 3 / 3 parts | 3.14 GPU-h; .6880 chunked MRQA / .6760 one chunk / .6893 HotpotQA |
 | 205119 | arm F seed 42, full cell | ended COMPLETED 0:0, `best` | 8:38:06 | 781 / 781 steps | 8.64 GPU-h |
 | 205741 | read of arm F seed 42 (3 parts) | ended COMPLETED 0:0, `best` | 3:27:15 | 3 / 3 parts | 3.45 GPU-h; .3780 / .3767 / .2927 |
 | 205120 | arm S1 seed 42, full cell | ended COMPLETED 0:0, `best` | 8:40:21 | 781 / 781 steps | 8.67 GPU-h |
@@ -179,65 +190,66 @@ the wake, and no new symptom appeared, so `known_issues.md` gains no row.
 |---|---|---|
 | G0 feasibility | (a) (b) (c) (d) all PASS — closed | nothing |
 | F no pretraining, s42 + s43 | trained and READ at both seeds | closed; it was the CONTROL of the 452,959-row rung |
-| S1 text pretraining, s42 + s43 | trained and READ at both seeds | closed; it is the owner's "within 10 points" yardstick, and the condition is met |
-| S2 page pretraining, s42 + s43 | trained and READ at both seeds; floor measured on both sets | **closed — it IS gate 3's reference, now final** |
+| S1 text pretraining, s42 + s43 | trained and READ at both seeds | closed; it was the owner's "within 10 points" yardstick, and the condition was met |
+| S2 page pretraining, s42 + s43 | trained and READ at both seeds; floor measured on both sets | **closed — it IS gate 3's reference, final** |
 | Z28 28,000 rows, s42 + s43 | trained and READ at both seeds | **closed: under this law's pooled bar it is the recommended size** (`provisional:` — the recommendation turns on 0.03 pt) |
 | L lr 2e-5, s42 + s43 | trained and READ at both seeds | **closed**: no difference registered per seed or pooled; the page chain's 2e-5 stands |
-| **Z500 from F, seed 42** | **trained and READ (207829 / 207830), both `best`** | **the only open item: a second seed is the owner's call** (`BLOCKED.md`), 43.6 GPU-h, 12.5 past the budget. At one seed its readings are written per seed, never as a pooled verdict |
+| **Z500 from F** | **seed 42 trained and READ (207829 / 207830, both `best`); seed 43 RUNNING (208610) with its read chained (208611)** | **when both land: health-list, then the per-seed and POOLED pairings at 0 GPU-h, then the deliverable, retro and stand-down. This is the last open item in the law** |
 
 ## Health evidence this wake (numbers, not adjectives)
-- Both waited-on jobs **COMPLETED 0:0** (`sacct -X`): 207829 1-16:28:40 homer-005, 207830 03:08:36 homer-011.
-- Training 207829: **3,539 / 3,539 steps**, epoch exactly 1, 41.1 s/step (1.456e5 s / 3,539), 90 logged loss
-  points with **0 NaN / 0 inf**, grad_norm 0.016 to 1.086 and never 0, in-training eval loss 1.218 → 0.5226
-  (health only, decides nothing), **0 traceback / OOM / CUDA error**, config check **15 diffs, 0 unexpected**.
-- Read 207830: **3 / 3 parts rc=0**, 1,500 / 1,500 judged per part, `judge_unparseable` 0 three times, **0**
-  `exceeds` in the log, longest answer 722 characters (cap 512 tokens → 0 of 4,500 at the cap), six md5s =
-  204778's: `eval_seq a0a2a212`, `eval_mnt 900ddc3e`, `eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`,
-  `judge_mm_docqa 02bc8748`, `model.py 2a1cc007`.
-- **Submissions 0 of 2 used. Cells 28 of 30. Spend 153.9 of 185 GPU-h** (`expmon campaign report`), nothing
-  running, nothing queued. Disk 2.0 T free against a 200 G floor. Date inside CAMP_UNTIL (2027-03-24).
+- **Both submissions landed in the queue**: `squeue` shows 208610 RUNNING on homer-006 (partition `gpu`) and
+  208611 PENDING with reason `Dependency` (partition `gpu-be`), one minute after submission.
+- **The training cell started clean** (log read 8 minutes in, `expQ/textonly/ft_to_208610.out`): one A100-80GB,
+  `restart 0`, `FACTORS … arm=Z500 seed=43 start=F rows=500000`, config check **"16 difference(s), 0 unexpected
+  -> OK"** (seed 42's 15 plus `hf_training.seed 43`, on the allow list), **0 traceback / out-of-memory / CUDA
+  error**, and the optimizer is stepping (2 / 3,539). The model dir it writes is
+  `expQ/textonly/ft_Z500fromF_s43`.
+- **Same recipe, proven at 0 GPU-h**: the seven training-code md5s equal job 207829's log header exactly
+  (`train.py 6edaec6d`, `model.py 2a1cc007`, `collator.py b788786d`, `collator_utils.py 5784a146`,
+  `finetune.yaml 4c10b275`, `ft_to.sbatch b3aefe9b`, `config_check.py 29ad1852`); `git status --porcelain
+  scripts/textonly` is empty.
+- **The read will pair, proven at 0 GPU-h**: the six eval-code md5s equal reference read 204778's and job
+  207830's (`eval_seq a0a2a212`, `eval_mnt 900ddc3e`, `eval_mm_4b b46cb720`, `eval_mm_docqa ef3c2b35`,
+  `judge_mm_docqa 02bc8748`, `model.py 2a1cc007`); the five eval files are git-clean.
+- **No duplicate, no collision**: `expQ/textonly/ft_Z500fromF_s43` did not exist before the launch, and the
+  launcher itself refuses to overwrite a finished `model/` (`ft_to.sbatch`, "refusing to overwrite").
+- **Capacity**: `gpucap land a100 1` = yes, 12 free nodes, gpu QOS 4 of 8 used. Disk 2.0 T free against the
+  200 G floor. Date inside `CAMP_UNTIL` (2027-03-24).
+- **Caps**: submissions **2 of 2** used; trainings in flight **1 of CAMP_MAX_TRAIN=2**; cells **30 of 30** —
+  the campaign can launch nothing more, which is exactly what the owner funded.
+- **Spend 153.9 of 185 GPU-h recorded so far** (`expmon campaign report`); the two running cells add ≈ 43.6
+  for a final **197.5 of 185**, the overrun the owner accepted in writing.
 - **No code was written or edited this wake** (`CAMP_PATCH_LINES=0` anyway), so nothing is owed
-  `--after-commit` and no code review is due. Files written: `expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt`,
-  `expQ/textonly/gate2/z500_health_207829_207830.txt`, `docs/textonly_reference.md` (rewritten in place),
-  `campaign_textonly/BLOCKED.md`, the marked prediction in `campaign_textonly/CAMPAIGN.md`, and this file.
-- Everything computed this wake beyond the two SLURM jobs was **CPU-only on files already on disk** (hard
-  rule 9 allows `python3` on small JSON for `paired_judge.py`).
-- `expmon display --exp textonly` refreshed (**28 rows**). It still writes "0 results + 28 runs — no results
+  `--after-commit` and no code review is due. Files written: `campaign_textonly/STATE.md` (this file),
+  `campaign_textonly/NEXT`, `docs/textonly_reference.md` (status block, spend paragraph, the rung's heading
+  and its "one seed" limit), `campaign_textonly/CAMPAIGN.md` gate 2(b) (the owner's answer recorded).
+  Files deleted: `campaign_textonly/REQUEST` (executed) and `campaign_textonly/BLOCKED.md` (answered).
+- `expmon display --exp textonly` refreshed (**30 rows**). It still writes "0 results + 30 runs — no results
   table": the open expmon defect `a95163a1` (already +1'd), so the deliverable table lives in
   `docs/textonly_reference.md` by hand.
-- **One self-inflicted slip, fixed in the same wake and recorded here rather than hidden**: typing
-  `expmon campaign point --exp textonly` to LIST the campaign's points instead CREATED a junk point
-  (id `exp`, value `textonly`), which then hid the four real ones. Closed immediately with
-  `expmon campaign point exp --close "…"`; the listing is back to "no point recorded yet", which is where it
-  was (the brief's four points are re-derived by the tick from this file's fractions each tick, not stored).
-  The working lister is `expmon campaign points <label>`. +1'd on the open expmon defect `ce8db7f9` and
-  added to `known_issues.md`.
-- **Two expmon reports this wake, both +1s of open ones after searching first** (no new report): `dff8e6c8`
-  (`expmon runs` is the one subcommand that refuses `--exp <label>`) and `ce8db7f9` (`campaign point` has no
-  lister and the obvious guess creates a junk point).
 
-**Verifier findings of wake 18 and what this wake did.** VERIFY.md listed 4 `provisional:` claims, 0
-unsupported. (1) *The pooled size verdict* — unchanged, still `provisional:`, numbers re-stated above.
-(2) *The floor read* — stays `provisional:` by its own terms. (3) *Gate 3's reference* — **discharged this
-wake**: its one contingency was a second seed of the 452,959-row rung re-opening the choice, and the seed-42
-read shows that rung 5.3 points below the reference at the only seed both have, so it cannot be highest at
-both seeds whatever a seed 43 does. (4) *The `ft_Tfull` comparison* — stays `provisional:` on purpose; a
-waypoint, not a control. The fourth entry of VERIFY.md, the running job's progress, is superseded by the
-final health list above.
+**Verifier.** The ALERT of 2026-12-29 19:57 says the verifier of wake 19 did **not run** — it stopped at its own
+turn cap after 41 turns — so wake 19's STATE.md claims are UNCHECKED, not refuted. Nothing in this wake depends
+on them: every number re-stated above is copied from the same evidence files wake 19 named, and the only new
+work is two launches whose preconditions were re-derived from the files on disk this wake. The brief's own
+re-derivation of the four earlier `provisional:` claims agreed with them line for line. The check retries after
+this wake.
 
 ## Blockers / needs the owner
-**ONE question, `BLOCKED.md` section 1: fund a second training seed of the 452,959-row rung?** ≈ 43.6 GPU-h,
-2 cells, about 2 days wall; it takes the campaign to 197.5 of its 185-GPU-h budget and to exactly 30 of 30
-cells. The owner pre-set the condition for asking and it is met (the rung lands 2.5 points from the
-text-pretrained rung, against his 10-point threshold). Recommendation written: fund it. Nothing is launched
-until he answers; the standing auto-accept rule does not apply (it covers recommendations up to 5 GPU-h).
+**None.** The one question is answered ("yes", REQUEST 2026-12-29 20:13) and executed. The campaign is now
+waiting only on its own two jobs.
 
 ## What the next wake does
-1. **If a REQUEST appears**: execute it first. If it funds the second seed, launch
-   `scripts/textonly/ft_to.sbatch Z500 43` with `--time` from the measured **41.1 s/step × 3,539 × 1.25**
-   and the read chained `--dependency afterok`, exactly as seed 42 was launched (jobs 207829 / 207830), then
-   `wake-when job:<both>`. If it declines, record the decline and go to step 2.
-2. **Otherwise the stop rule is met** (gates 1 and 2 read, gate 3's reference written and final, the one
-   remaining cell declined or out of budget): `expmon campaign report` → `expmon campaign retro` → fill
-   `RETRO.md` "Lessons" → one `expmon gripe -c retro` line → `expmon campaign standby`.
-3. Nothing else is left to launch or decide in this law.
+1. **When 208610 and 208611 have both left the queue**: health-list both against `CAMPAIGN.md:64` (training —
+   3,539 / 3,539 steps, epoch exactly 1, 0 NaN, 0 OOM, 0 traceback, config check 0 unexpected, last-10 loss
+   below the run's first point; read — 3/3 parts rc=0, every row judged, `judge_unparseable` 0, 0 `exceeds` in
+   the LOG, ≤ 5 % of answers at the cap, the six md5s equal 204778's), then `expmon verdict` each.
+2. **Then the pairings, CPU, 0 GPU-h, files already on disk**: seed 43's `Z500fromF − F(100k)` (controls
+   205956 + 206225) and `Z500fromF − S1(100k)` (206056 + 206339), and the **pooled** two-seed form of both in
+   the `expQ/textonly/gate2/gate2_pooled_*.txt` shape, which is what this law's bars read.
+3. **Then close the campaign**: rewrite `docs/textonly_reference.md` whole with the pooled numbers,
+   `expmon campaign report`, `expmon campaign retro`, fill `RETRO.md` "Lessons", one `expmon gripe -c retro`
+   line, and `expmon campaign standby` as the last act. Nothing else is left to launch — cells are 30 of 30.
+4. **If a cell fails**: the pre-authorised relaunch rules apply (a TIMEOUT with an advanced `checkpoint-N`
+   resumes the same recipe, max 4; a transient failure relaunches once with `--time` re-derived, max 2), and a
+   quoted line of the run's own log must name the cause before any relaunch.

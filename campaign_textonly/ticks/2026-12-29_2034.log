@@ -1,0 +1,131 @@
+== campaign textonly wake 2026-12-29_2034  reasons=gate,request  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798544041 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=22.7 idle_h=1.3 min_util=- alert=1 unpushed=0 cron=18 daemon=1 disk_gb=1983 sig=260cc69f same=1 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=waiting-owner
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/hook.log
+== session 2c36d2bb-283b-4916-86e2-dd19d5b619c8  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/textonly/BRIEF.md
+  ↳ # Wake brief — campaign textonly — 2026-12-29_2034   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+165 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && sed -n '1,400p' CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: grep -n '^## \|^### ' CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '40,215p' CAMPAIGN.md
+  ↳ <persisted-output> (+13 lines)
+→ Bash: sed -n '104,160p' CAMPAIGN.md
+  ↳ ## Budget and caps (+56 lines)
+→ Bash: wc -l STATE.md known_issues.md && sed -n '1,120p' STATE.md
+  ↳ 243 STATE.md (+122 lines)
+→ Bash: sed -n '120,243p' STATE.md
+  ↳ - **The read regime is not a confound** (with its control): chunked minus one-chunk MRQA is +0.1 pt (arm F (+123 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon ledger 40 2>/dev/null | grep -n -A4 -B2 '20782[89]\|207830' | head -120
+  ↳ 22-  - saw: ARM W'S DOCUMENT COST, pooled over two seeds on eval_data/mm_docqa_5000_bal_1m: arm W (12,000 text rows, 40,000 total) minus control T-full (4,000 text rows, 32,000 total) = -0.45 pt judge (+15 lines)
+→ Bash: grep -n '207829\|207830' EXPERIMENTS.md | head -20
+  ↳ 3123:- 2026-12-27 23:40 [job 207829] ROUND 3 CELL — Z500 at ONE seed, the owner's REQUEST of 2026-12-27 23:09 (option (ii), 500,000 rows with NO pretraining, seed 42, ~43 GPU-h inside the budget). scr (+8 lines)
+→ Bash: echo "=== GATE ==="; cat campaign_textonly/GATE; echo "=== REQUEST ==="; cat campaign_textonly/REQUEST; echo "=== git status scripts/textonly ==="; git status --porcelain scripts/textonly docs/textonly_reference.md; echo "=== ls expQ/texton…
+  ↳ === GATE === (+50 lines)
+→ Bash: grep -n 'Z500' campaign_textonly/CAMPAIGN.md | head -40
+  ↳ 24:| **Z500. the finetune at 500,000 rows** (**owner checkpoint first**) | `ft_to.sbatch Z500 <seed>` | `data.samples` → 500,000 = the WHOLE set, which holds 453,023 rows (3,539 steps; `overlap_check. (+10 lines)
+→ Bash: cat scripts/textonly/ft_to.sbatch
+  ↳ #!/bin/bash (+117 lines)
+→ Bash: gpucap land a100 1 2>&1 | tail -20; echo "=== git status eval path ==="; git status --porcelain scripts/longdoc/eval_seq.sbatch scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py eval_mm_4b.sh pisco/model.py; echo "(clean if empty)"; echo "…
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+9 lines)
+→ Bash: grep -n 'md5sum' scripts/longdoc/eval_seq.sbatch
+  ↳ 21:md5sum scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_mnt.sbatch
+→ Bash: md5sum scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_mnt.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py pisco/model.py | cut -c1-8,33- ; echo "--- recorded for 207830 / 204778 ---"; echo "a0a2a212 eval_seq / …
+  ↳ a0a2a212  scripts/longdoc/eval_seq.sbatch (+7 lines)
+→ Bash: echo "=== 207829 log header md5s ==="; sed -n '1,25p' expQ/textonly/ft_to_207829.out | grep -a -E '^[0-9a-f]{8}  ' ; echo "=== today ==="; md5sum pisco/train.py pisco/model.py pisco/collator.py pisco/collator_utils.py pisco/configs/finetune…
+  ↳ === 207829 log header md5s === (+15 lines)
+→ Bash: expmon runs --exp textonly 2>/dev/null | grep -E '207829|207830' ; echo "---"; expmon runs 2>/dev/null | grep -E '207829|207830'
+  ↳ --- (+2 lines)
+→ Bash: sed -n '1,30p' scripts/longdoc/eval_seq.sbatch; echo "=== 207830 out header ==="; ls expQ/textonly/*207830* expQ/207830 2>/dev/null; find expQ -maxdepth 2 -name '*207830*' 2>/dev/null | head
+  ↳ #!/bin/bash (+32 lines)
+→ Bash: grep -a -n 'eval_seq set\|eval_seq: export' expQ/longdoc/eval_seq_207830.out | head -20
+  ↳ 3:eval_seq: export CML=4096 (+11 lines)
+→ Bash: sed -n '1,6p' expQ/longdoc/eval_seq_207830.out | cat -v | head -10; echo "=== model arg from sacct ==="; sacct -j 207830 -o JobID,JobName%40,Submit,Elapsed -X 2>/dev/null
+  ↳ a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+9 lines)
+→ Bash: grep -a -m3 -n 'ft_Z500fromF_s42' expQ/longdoc/eval_seq_207830.out | head -5
+  ↳ 10:FACTORS kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Z500fromF_s42 data=text_mrqa_ood_1500 limit=all image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_ (+2 lines)
+→ Bash: expmon launch --exp textonly --stage Z500 --env START_ARM=F -p gpu --requeue --time 2-12:00:00 --dry-run scripts/textonly/ft_to.sbatch Z500 43 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu --requeue --time 2-12:00:00 scripts/textonly/ft_to.sbatch Z500 43 (+4 lines)
+→ Bash: expmon launch --exp textonly --stage Z500 --env START_ARM=F -p gpu --requeue --time 2-12:00:00 scripts/textonly/ft_to.sbatch Z500 43 2>&1 | tail -10
+  ↳ Submitted batch job 208610 (+7 lines)
+Training cell launched. Now the chained read:
+→ Bash: expmon launch --exp textonly --stage Z500 --env MNT=512 --env PX=1003520 -p gpu-be --exclude=homer-[005-009] --requeue --dependency afterok:208610 --time 4:20:00 --dry-run scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_Z500fromF_s43/model…
+  ↳ (eval):1: no matches found: --exclude=homer-[005-009]
+→ Bash: expmon launch --exp textonly --stage Z500 --env MNT=512 --env PX=1003520 -p gpu-be '--exclude=homer-[005-009]' --requeue --dependency afterok:208610 --time 4:20:00 --dry-run scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_Z500fromF_s43/mod…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --requeue --dependency afterok:208610 --time 4:20:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_Z500fromF_s43/model pisco CML=4096 eval_d (+4 lines)
+→ Bash: expmon launch --exp textonly --stage Z500 --env MNT=512 --env PX=1003520 -p gpu-be '--exclude=homer-[005-009]' --requeue --dependency afterok:208610 --time 4:20:00 scripts/longdoc/eval_seq.sbatch expQ/textonly/ft_Z500fromF_s43/model pisco C…
+  ↳ Submitted batch job 208611 (+7 lines)
+→ Bash: squeue -u hdejean -h -o '%i %T %P %R' | grep -E '20861[01]'
+  ↳ 208610 RUNNING gpu homer-006 (+1 lines)
+→ Bash: ls -la campaign_textonly/GATE campaign_textonly/REQUEST; echo "=== grep GATE in law/state ==="; grep -n 'GATE' campaign_textonly/CAMPAIGN.md campaign_textonly/known_issues.md 2>/dev/null | head -20
+  ↳ -rw-rw-r-- 1 hdejean hdejean   0 Dec 29 20:13 campaign_textonly/GATE (+6 lines)
+→ Bash: expmon note -j 208610 "ROUND 3, SECOND SEED — the owner's REQUEST of 2026-12-29 20:13 ('yes', option 1 of BLOCKED.md): the 452,959-row text rung, NO pretraining, seed 43. scripts/textonly/ft_to.sbatch Z500 43 with --env START_ARM=F, the com…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --long -j 208610 "ROUND 3, SECOND SEED — the owner's REQUEST of 2026-12-29 20:13 ('yes', option 1 of BLOCKED.md): the 452,959-row text rung, NO pretraining, seed 43. scripts/textonly/ft_to.sbatch Z500 43 with --env START_ARM=F, …
+  ↳ expmon note: 190 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon note --long -j 208611 "ROUND 3 READ, SECOND SEED — the three-part text read of the 452,959-row rung at seed 43, CHAINED --dependency afterok:208610 so it starts the moment the finetune saves expQ/textonly/ft_Z500fromF_s43/model and n…
+  ↳ expmon note: 156 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign report --exp textonly 2>/dev/null | head -40 || expmon campaign report textonly 2>/dev/null | head -40
+  ↳ # Campaign report — textonly (2026-12-29 20:39) (+39 lines)
+→ Bash: wc -l docs/textonly_reference.md && sed -n '1,45p' docs/textonly_reference.md
+  ↳ 585 docs/textonly_reference.md (+45 lines)
+→ Bash: grep -n 'one seed\|ONE SEED\|second seed\|BLOCKED' docs/textonly_reference.md | head -30
+  ↳ 15:ONE question now waits on the owner: a second training seed of that last rung (`campaign_textonly/BLOCKED.md`), (+10 lines)
+→ Bash: sed -n '62,80p' docs/textonly_reference.md; echo "---- 330-385 ----"; sed -n '366,382p' docs/textonly_reference.md
+  ↳ on the out-of-domain set and −0.6 on the multi-hop set. (+36 lines)
+Now I'll update the deliverable's three places that say the question is waiting on the owner.
+→ Bash: python3 - <<'PY' ⏎ import io ⏎ p='docs/textonly_reference.md' ⏎ s=open(p,encoding='utf-8').read() ⏎  ⏎ old_status = """**Status 2026-12-29 (wake 19): every cell this campaign funded is trained and read. Gate 1 is CLOSED in full ⏎ at both tr…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ p='docs/textonly_reference.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ old="### Gate 2's third difference — the whole published question set, with no pretraining: **READ at one seed — 4.5× the rows nearly replace the pretra…
+  ↳ ok
+Now remove the answered owner question and the executed request:
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_textonly && rm -f REQUEST BLOCKED.md && ls -la | grep -E 'REQUEST|BLOCKED|GATE|NEXT|STATE'
+  ↳ -rw-rw-r--  1 hdejean hdejean     0 Dec 29 20:13 GATE (+2 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && python3 - <<'PY' ⏎ p='campaign_textonly/CAMPAIGN.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ old="""The REQUEST funds a second seed only if seed 42 lands **within 10 pt** of that rung, and that second …
+  ↳ ok
+Now I'll rewrite STATE.md wholesale:
+→ Bash: cat > campaign_textonly/STATE.md <<'EOF' ⏎ # STATE — campaign textonly   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 20 · 2026-12-29 20:45 · model claude-opus-5 · reason: `gate,request` — the owner answered the one open …
+  ↳ 250 campaign_textonly/STATE.md
+→ Bash: expmon display --exp textonly 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_textonly.html   (30 rows: 0 results + 30 runs; 0 media files) — no results table (the results command printed no row); the Runs table carries the 
+→ Bash: expmon note --exp textonly --did "WAKE 20 - executed the owner's REQUEST of 2026-12-29 20:13 ('yes'): launched the second training seed of the 452,959-row no-pretraining text rung, finetune 208610 (RUNNING homer-006) with its three-part rea…
+  ↳ expmon note --did '<what you ran>' --saw '<the number>' --next '<what it implies>' (+1 lines)
+→ Bash: expmon note --long --exp textonly --did "WAKE 20 - executed the owner's REQUEST of 2026-12-29 20:13 ('yes'): launched the second training seed of the 452,959-row no-pretraining text rung, finetune 208610 (RUNNING homer-006) with its three-p…
+  ↳ expmon note: 228 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: printf 'wake-when job:208610,208611 max 60h\nfull\n' > campaign_textonly/NEXT && cat campaign_textonly/NEXT && echo "--- queue ---" && squeue -u hdejean -h -o '%i %T %P %R' | grep -E '20861[01]'
+  ↳ wake-when job:208610,208611 max 60h (+4 lines)
+→ Bash: ls -la expQ/textonly/ft_to_208610.out 2>/dev/null && sed -n '1,20p' expQ/textonly/ft_to_208610.out && echo "--- errors? ---" && grep -a -ciE 'traceback|out of memory|CUDA error' expQ/textonly/ft_to_208610.out
+  ↳ -rw-r--r-- 1 hdejean hdejean 205725 Dec 29 20:42 expQ/textonly/ft_to_208610.out (+22 lines)
+→ Bash: grep -a -E 'difference\(s\)|UNEXPECTED|EXIT CODE' expQ/textonly/ft_to_208610.out | head -5; echo "--- first step rate ---"; tr '\r' '\n' < expQ/textonly/ft_to_208610.out | grep -aoE '[0-9]+/3539 \[[^]]*\]' | tail -2
+  ↳ [config_check] 16 difference(s), 0 unexpected -> OK (+3 lines)
+→ Bash: python3 - <<'PY' ⏎ p='campaign_textonly/STATE.md' ⏎ s=open(p,encoding='utf-8').read() ⏎ old="""- **Both submissions landed in the queue**: `squeue` shows 208610 RUNNING on homer-006 (partition `gpu`) and ⏎   208611 PENDING with reason `Depe…
+  ↳ ok
+**Done — the owner's "yes" is executed and the campaign's last two cells are in the queue.**
+
+## Done
+- **Executed the REQUEST of 2026-12-29 20:13** (owner's word: *"yes"*, option 1 of BLOCKED.md): funded a second training seed of the 452,959-row text rung — the recipe with no pretraining at all that came within 2 to 4 points of the pretrained one.
+- **Launched both cells** (2 of 2 submissions, the campaign's cells 29 and 30 of 30):
+  - **Job 208610** — the finetune, `ft_to.sbatch Z500 43` with `START_ARM=F`, `-p gpu --requeue --time 2-12:00:00`. Already RUNNING on an A100-80GB, config check *"16 difference(s), 0 unexpected → OK"*, 0 traceback / out-of-memory, stepping. ≈ 40.5 GPU-hours.
+  - **Job 208611** — its three-part text read, chained `--dependency afterok:208610`, `-p gpu-be --time 4:20:00`. ≈ 3.2 GPU-hours.
+- **Proved both preconditions on CPU at 0 GPU-hours before submitting**: the seven training-code md5s are byte-identical to seed 42's run (so seed 43 differs in `+hf_training.seed=43` and nothing else), and the six eval-code md5s equal the reference read's (so the two seeds will pair and pool). No existing output dir, so no duplicate of anything on disk.
+- **Files**: REQUEST deleted (executed), the answered BLOCKED.md deleted, the 0-byte GATE left alone as known_issues row 109 prescribes. `docs/textonly_reference.md` and the law's gate 2(b) now record the owner's decision and the two job ids; STATE.md rewritten; display refreshed (30 rows).
+- No code written or edited, nothing killed, no failures to diagnose.
+
+## Running now
+Both cells, about two days of wall clock. Spend is 153.9 of the 185-GPU-hour budget; these two take it to **197.5**, the overrun the owner accepted in the same words.
+
+## Next
+When both leave the queue: health-list them, then at 0 GPU-hours run seed 43's two pairings and — the number this was funded for — the **pooled two-seed** reading of the 2-to-4-point shortfall to the pretrained rung. Then the deliverable rewrite, retro and stand-down. Nothing else is left to launch.
+
+## Your action
+Nothing needed from you.
+→ StructuredOutput: {"summary": "Executed the owner's REQUEST (\"yes\") funding a second training seed of the 452,959-row no-pretraining text rung. Launched both cells: finetune 208610 (RUNNING on an A100, config check 16 diffs / 0 unexpected -> OK, 0 tracebac…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.8505 turns=49 is_error=False denials=0
+== declared: {"summary": "Executed the owner's REQUEST (\"yes\") funding a second training seed of the 452,959-row no-pretraining text rung. Launched both cells: finetune 208610 (RUNNING on an A100, config check 16 diffs / 0 unexpected -> OK, 0 traceback/OOM, stepping) and its three-part read 208611 chained afterok (PENDING, Dependency). Before submitting, proved on CPU at 0 GPU-h that the seven training-code md5s are byte-identical to seed 42's run (job 207829) — so seed 43 differs only in +hf_training.seed=43 — and that the six eval-code md5s equal reference read 204778's, so the seed-43 read will pair and pool with 207830's. No collision (ft_Z500fromF_s43 did not exist), gpucap land a100 1 = yes with 12 free nodes, cells now 30 of 30, spend 153.9 of 185 GPU-h rising to 197.5 when these land — the overrun the owner accepted. REQUEST and the answered BLOCKED.md deleted, the 0-byte GATE left alone (known_issues row 109). docs/textonly_reference.md and CAMPAIGN.md gate 2(b) updated to record the decision and the l…", "next": "wake-when", "wake_when": "job:208610,208611 max 60h", "launched": ["208610 — Z500 from F seed 43, the 452,959-row no-pretraining text finetune (ft_to.sbatch Z500 43, START_ARM=F, -p gpu --requeue --time 2-12:00:00), ≈40.5 GPU-h", "208611 — its three-part text read chained --dependency afterok:208610 (eval_seq.sbatch, -p gpu-be --exclude=homer-[005-009] --time 4:20:00), ≈3.2 GPU-h"], "verdicts": [], "gripes": []}
+== final:
+{"summary":"Executed the owner's REQUEST (\"yes\") funding a second training seed of the 452,959-row no-pretraining text rung. Launched both cells: finetune 208610 (RUNNING on an A100, config check 16 diffs / 0 unexpected -> OK, 0 traceback/OOM, stepping) and its three-part read 208611 chained afterok (PENDING, Dependency). Before submitting, proved on CPU at 0 GPU-h that the seven training-code md5s are byte-identical to seed 42's run (job 207829) — so seed 43 differs only in +hf_training.seed=43 — and that the six eval-code md5s equal reference read 204778's, so the seed-43 read will pair and pool with 207830's. No collision (ft_Z500fromF_s43 did not exist), gpucap land a100 1 = yes with 12 free nodes, cells now 30 of 30, spend 153.9 of 185 GPU-h rising to 197.5 when these land — the overrun the owner accepted. REQUEST and the answered BLOCKED.md deleted, the 0-byte GATE left alone (known_issues row 109). docs/textonly_reference.md and CAMPAIGN.md gate 2(b) updated to record the decision and the launch lines; STATE.md rewritten; display refreshed (30 rows). No code written or edited, nothing killed, no failures.","next":"wake-when","wake_when":"job:208610,208611 max 60h","launched":["208610 — Z500 from F seed 43, the 452,959-row no-pretraining text finetune (ft_to.sbatch Z500 43, START_ARM=F, -p gpu --requeue --time 2-12:00:00), ≈40.5 GPU-h","208611 — its three-part text read chained --dependency afterok:208610 (eval_seq.sbatch, -p gpu-be --exclude=homer-[005-009] --time 4:20:00), ≈3.2 GPU-h"],"verdicts":[],"gripes":[]}
+== rc=0 secs=556
+== verify: 7/13
+== codereview: none

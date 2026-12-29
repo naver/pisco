@@ -1,7 +1,7 @@
 {
  "label": "textonly",
  "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly",
- "generated": "2026-12-29 19:41",
+ "generated": "2026-12-29 20:39",
  "mission": "Successor of campaign 'firstshot' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner, pisco chat 2026-12-24, `campaign_textonly/QUESTION.md`): on plain text only, which training steps does a compressed model need to answer as well as the uncompressed decoder, and how large must the question finetune be?** Run the ladder \u2014 **F** the paper's finetune alone with no pretraining, **S1** text pretraining + the same finetune, **S2** today's page-pretrained stage 2 + the same finetune \u2014 at 8 tokens per slot, read on the two text question sets with today's judge, and leave ONE fixed text-only reference (model, recipe, scores, cost) against which a new training-set recipe is tested before it is tried on pages. **The numbers that decide it**, paired per question at BOTH seeds on `eval_data/text_mrqa_ood_1500` and `eval_data/text_hotpotqa_1500` (10 paragraphs): **gate 1** = S1 \u2212 F and S2 \u2212 S1 (which stages earn their cost); **gate 2** = 100k \u2212 28k, 500k \u2212 100k and lr 2e-5 \u2212 lr 1e-4 at one start (how large the finetune must be, at which rate).",
  "window": [
   "2026-12-25",
@@ -9,8 +9,8 @@
  ],
  "until": "2027-03-24",
  "over": false,
- "ticks": 227,
- "wakes": 18,
+ "ticks": 229,
+ "wakes": 19,
  "wakes_bad": 0,
  "gpu_h": 153.9,
  "card_h": 0,
@@ -20,7 +20,7 @@
   {
    "jobid": "207830",
    "verdict": "best",
-   "arm": "MNT=512 PX=1003520",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Z500fromF_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
    "note": "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt.",
    "text": "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt. \u2014 job 207830, best",
    "jobs": [
@@ -298,7 +298,20 @@
    ]
   }
  ],
- "open": [],
+ "open": [
+  {
+   "jobid": "208610",
+   "state": "RUNNING",
+   "arm": "START_ARM=F",
+   "text": "START_ARM=F \u2014 job 208610 RUNNING 1:04"
+  },
+  {
+   "jobid": "208611",
+   "state": "PENDING",
+   "arm": "MNT=512 PX=1003520",
+   "text": "MNT=512 PX=1003520 \u2014 job 208611 PENDING 0:00"
+  }
+ ],
  "void": [],
  "findings": [
   "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt. (job 207830, best)",
@@ -308,7 +321,8 @@
   "ARM L SEED 43 READ COMPLETE AND HEALTHY \u2014 COMPLETED 0:0 03:10:44 homer-012 = 3.18 GPU-h, 3/3 parts rc=0 (eval_seq_206867.out:1740,3479,5199): chunked MRQA .7133 (deciding), one-chunk MRQA .7253, HotpotQA k10 .6993. 1,500/1,500 rows judged per part, judge_unparseable 0 three times (:1738,3477,5197), 0 'exceeds' in the log, 0 empty predictions, 1 of 4,500 answers above 1,200 characters, mean answer 171.1 / 165.7 / 174.0 characters. Six eval-code md5s equal reference read 204778's. It closes gate 2's learning-rate difference. (job 206867, best)"
  ],
  "wrong": [
-  "1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 206936."
+  "1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 206936.",
+  "BLOCKED.md is standing: BLOCKED \u2014 campaign textonly \u2014 written wake 19, 2026-12-29."
  ],
  "arms": [
   {
@@ -528,12 +542,28 @@
    "headline": "THE 500,000-ROW RUNG IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:64). COMPLETED 0:0 in 1-16:28:40 on homer-005 = 40.48 GPU-h, one segment, no resume. 3,539 of 3,539 optimizer steps = final epoch exactly 1 = 452,959 published question rows (train_samples_per_second 3.111 x 1.456e5 s = 452,962). Config check '15 difference(s), 0 unexpected -> OK' under the law's allow-list for a START_ARM=F Z500 cell (ft_to_207829.out:32). 0 NaN and 0 inf in the 90 logged loss points, grad_norm never 0 (0.016 to 1.086), 0 traceback / out of memory / CUDA error in the 491 KB log. Training loss 1.459 first logged point -> 0.5656 last, mean of the last 10 points 0.5677, so below the run's own first point as the law requires. Model written to expQ/textonly/ft_Z500fromF_s42/model. Evidence expQ/textonly/gate2/z500_health_207829_207830.txt."
   },
   {
-   "arm": "MNT=512 PX=1003520",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_Z500fromF_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
    "jobid": "207830",
    "state": "COMPLETED",
    "gpu_h": 3.1,
    "verdict": "best",
    "headline": "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt."
+  },
+  {
+   "arm": "START_ARM=F",
+   "jobid": "208610",
+   "state": "RUNNING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
+  },
+  {
+   "arm": "MNT=512 PX=1003520",
+   "jobid": "208611",
+   "state": "PENDING",
+   "gpu_h": 0.0,
+   "verdict": "-",
+   "headline": "-"
   }
  ],
  "artifacts": [
@@ -565,5 +595,5 @@
   "/beegfs/scratch/user/hdejean/pisco/expQ/204967",
   "/beegfs/scratch/user/hdejean/pisco/expQ/204966"
  ],
- "ledger_entries": 53
+ "ledger_entries": 55
 }
