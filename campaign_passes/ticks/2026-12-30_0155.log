@@ -1,0 +1,74 @@
+== campaign passes wake 2026-12-30_0155  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798563302 live=208752:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=31.5 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=4757 sig=362ea388 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208751_max_2h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:208751 (ended)   (NEXT was: wake-when job:208751 max 2h)
+== session 833d681c-7423-4408-9562-2a6c1a602799  model claude-opus-5  tools 52
+I'll start by reading the brief.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-30_0155   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+121 lines)
+→ Bash: cat campaign_passes/VERIFY.md
+  ↳ # VERIFY — campaign passes — 2026-12-30_0055   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+23 lines)
+→ Bash: sed -n 1,400p campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n "^## \|^### " campaign_passes/CAMPAIGN.md | head -60
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n 15,135p campaign_passes/CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+119 lines)
+→ Bash: cat campaign_passes/STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+197 lines)
+→ Bash: sacct -j 208751 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Partition,AllocTRES%60 2>/dev/null | head -20; echo "=== 208752 ==="; sacct -j 208752 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Partition 2>/dev/null …
+  ↳ JobID                     JobName      State ExitCode    Elapsed        NodeList  Partition                                                    AllocTRES  (+8 lines)
+→ Bash: ls -la expQ/passes/pt_passes_208751.out expQ/passes/pt_passes_208752.out 2>&1; echo "=== smoke config_check / steps / nan ==="; grep -n "config_check\|ALLOWED\|UNEXPECTED\|EXIT CODE\|task counts\|arm=" expQ/passes/pt_passes_208751.out | hea…
+  ↳ -rw-r--r-- 1 hdejean hdejean 217082 Dec 30 01:28 expQ/passes/pt_passes_208751.out (+11 lines)
+→ Bash: grep -n "mm-pretrain\|task counts" expQ/passes/pt_passes_208751.out | head -5; echo "=== loss lines (last) ==="; grep -o "'loss': [0-9.naif]*" expQ/passes/pt_passes_208751.out | tail -5; echo "=== count loss points / nan ==="; grep -c "'los…
+  ↳ 4410:[mm-pretrain] task mix {'image_ae': 0.2, 'text': 0.5, 'image_cont': 0.05, 'desc': 0.15, 'find': 0.1}, image_compr_rate=None (+13 lines)
+→ Bash: grep -n "'loss'" expQ/passes/pt_passes_208751.out | tail -6 | cut -c1-300; echo "=== train_loss summary ==="; grep -n "train_runtime\|train_loss" expQ/passes/pt_passes_208751.out | tail -3 | cut -c1-400
+  ↳ 4425: (+22 lines)
+→ Bash: head -20 expQ/passes/pt_passes_208752.out | cut -c1-200; echo "=== config check ==="; grep -n "config_check\|ALLOWED\|UNEXPECTED" expQ/passes/pt_passes_208752.out | head -10; echo "=== task mix ==="; grep -n "task mix" expQ/passes/pt_passes…
+  ↳ FACTORS kind=pt_stage2 arm=B passes=2 form=cont data=firstshot seed=43 max_steps=full start=A rows=159353 bs=8 accum=8 lr=3e-5 px=1003520 fp32=1 (+35 lines)
+→ Bash: cat campaign_passes/known_issues.md | head -60
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+59 lines)
+→ Bash: expmon verdict 208751 best "arm B1 smoke PASSES, plumbing only, decides nothing: 20/20 steps of the continued four-pass recipe, COMPLETED 0:0 in 00:25:50 on homer-005 (1 A100 80GB) = 0.43 GPU-h. [config_check] 3 difference(s), 0 unexpected …
+  ↳ verdict recorded: 208751 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: expmon note -j 208752 "result: arm B1 main training started and is healthy at the 29-minute mark: 26 of 4,978 steps (1,664 of 318,578 rows) on homer-005, 45.8 s/step measured against arm A's 46.1, projected 63.3 GPU-h inside the 84-h wall t…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md (+1 lines)
+→ Bash: expmon campaign point arm-b-four-passes 2/10 "config check and smoke done and passed; the main training is step 26 of 4,978" 2>&1 | tail -3
+  ↳ point arm-b-four-passes = 2/10
+→ Bash: expmon display --exp passes 2>&1 | tail -3; grep -c '<tr' display_passes.html
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (33 rows: 14 results + 19 runs; 0 media files) — the results rows come from recorded probes (the results command printed no row) (+1 lines)
+Now I'll rewrite STATE.md.
+→ Bash: cat > campaign_passes/STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 22 · 2026-12-30 02:00 · model claude-opus-5 · window open until 2027-03-24 ⏎  ⏎ ## What this wake was for: …
+  ↳ wake-when job:208752 max 24h (+1 lines)
+→ Bash: expmon note -e passes "did: WAKE 22 - the four-pass smoke passed, so the 63-hour training it was holding is now running. 0 of 1 allowed submissions, 0.43 GPU-h spent, no code written or edited, no job killed, no owner file touched" --saw "2…
+  ↳ expmon note: 164 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: ls campaign_passes/ && echo "---" && cat campaign_passes/NEXT && echo "--- questions ---" && expmon questions 2>&1 | tail -5
+  ↳ campaign.conf (+21 lines)
+**Wake 22 done — the four-pass training is clear to run; nothing needed from anyone.**
+
+## Done this wake
+- **The 20-step plumbing smoke of arm B passed** (job 208751): 20 of 20 steps, finished clean in 25 min 50 s on one A100 = **0.43 GPU-hours**; training loss 0.7872; 0 NaN, 0 out-of-memory, 0 crash; config check **3 differences, 0 unexpected** (all three allowed and named in the law); the training task mix matches the one-pass control's exactly. Verdict recorded as `best`. It decides nothing about the science — it only proved the recipe runs.
+- **The main training started** (job 208752, held until the smoke succeeded): at the 29-minute mark it was at **26 of 4,978 steps (1,664 of 318,578 rows)** on homer-005, **45.8 s/step** against the two-pass run's measured 46.1 — so ≈ **63.3 GPU-hours**, inside the 84-hour wall time asked. Config check 2 differences / 0 unexpected; the seven training-code checksums are identical to the two-pass run's, so the two arms pair.
+- **The verifier's one downgrade was taken**: the headline is written as two separate things — the *measurement* (+2.08 pt, every number re-derived) and the *recipe claim*, now marked `provisional:` because the page pretraining has one run per side, not two.
+
+## Running now
+| What | Job | State | Progress | Cost |
+|---|---|---|---|---|
+| Four passes, continued from the two-pass model | 208752 | training | 26 of 4,978 steps (1,664 of 318,578 rows) | ≈ 63.3 GPU-h projected |
+
+Spend: **103.1 GPU-hours of the 210 the owner allowed**, finished; 63.3 in flight. 0 submissions this wake (cap 1).
+
+## Next
+Nothing can be launched for about 63 hours — gate 1 needs the finished model. I check in once a day (`wake-when job:208752 max 24h`) to compare this run's loss curve with the two-pass run's at the same epoch and to catch a preemption. When the training ends: gate 1 (page rebuild + a read with no finetune, ≈ 3.8 GPU-h, judged against the **two-pass** arm, not the one-pass control); if it moves nothing on both, the law stops the arm before paying for its finetunes.
+
+**Your action: none.** No question is open for this campaign.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208752 max 24h", "summary": "Wake 22: arm B's 20-step smoke (208751) passed every health line — 20/20 steps, 0.43 GPU-h, train_loss 0.7872, 0 NaN/OOM/traceback, config check 3 differences / 0 unexpect…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=2.2823 turns=21 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208752 max 24h", "summary": "Wake 22: arm B's 20-step smoke (208751) passed every health line — 20/20 steps, 0.43 GPU-h, train_loss 0.7872, 0 NaN/OOM/traceback, config check 3 differences / 0 unexpected, arm D's task mix — so the 63-hour four-pass training (208752) it was holding started and is healthy at 26 of 4,978 steps (1,664 of 318,578 rows), 45.8 s/step vs arm A's 46.1, config check 2 diffs / 0 unexpected, seven training-code md5s equal arm A's. 0 submissions (cap 1), no code written, no job killed, no owner file touched. The verifier's single downgrade was taken: STATE.md now separates the re-derived measurement (+2.08 pt pooled) from the recipe claim, written provisional: until one stage-2 repeat exists. Spend 103.1 GPU-h of 210 finished, 63.3 in flight. Next: daily check-in on the curve against arm A's at the same epoch; gate 1 (3.8 GPU-h) when the training ends, judged against arm A.", "launched": [], "verdicts": [{"jobid": "208751", "verdict": "best", "note": "arm B 20-step smoke, plumbing only: 20/20 steps, COMPLETED 0:0 in 00:25:50 on one A100 = 0.43 GPU-h, train_loss 0.7872, 0 NaN/OOM/traceback, [config_check] 3 difference(s) 0 unexpected, task mix = arm D's, EXIT CODE 0"}], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:208752 max 24h","summary":"Wake 22: arm B's 20-step smoke (208751) passed every health line — 20/20 steps, 0.43 GPU-h, train_loss 0.7872, 0 NaN/OOM/traceback, config check 3 differences / 0 unexpected, arm D's task mix — so the 63-hour four-pass training (208752) it was holding started and is healthy at 26 of 4,978 steps (1,664 of 318,578 rows), 45.8 s/step vs arm A's 46.1, config check 2 diffs / 0 unexpected, seven training-code md5s equal arm A's. 0 submissions (cap 1), no code written, no job killed, no owner file touched. The verifier's single downgrade was taken: STATE.md now separates the re-derived measurement (+2.08 pt pooled) from the recipe claim, written provisional: until one stage-2 repeat exists. Spend 103.1 GPU-h of 210 finished, 63.3 in flight. Next: daily check-in on the curve against arm A's at the same epoch; gate 1 (3.8 GPU-h) when the training ends, judged against arm A.","launched":[],"verdicts":[{"jobid":"208751","verdict":"best","note":"arm B 20-step smoke, plumbing only: 20/20 steps, COMPLETED 0:0 in 00:25:50 on one A100 = 0.43 GPU-h, train_loss 0.7872, 0 NaN/OOM/traceback, [config_check] 3 difference(s) 0 unexpected, task mix = arm D's, EXIT CODE 0"}],"gripes":[]}
+== rc=0 secs=327
+== verify: 14/16
+== news n34974d posted for pisco:passes by its tick: COMPRESSION IS HELD CONSTANT AT 107.10 slots per page, 8 tokens per slot, identical to the decimal in all four deciding reads (expQ/passes/armC_slots_per_page.txt: 2,141,991 slots over 20,000 pages, the same line in gate2_s42_read_health_208587.txt / gate2_s43_read_health_208588.txt). None of the gain is bought with slots.
+== news n84a230 posted for pisco:passes by its tick: ARM B'S TWO PLUMBING CELLS BOTH PASS, AT 0.43 GPU-h IN TOTAL. Config check 208750 (0 GPU-h, CPU): exactly 2 differences from the one-pass control recipe, both allowed and both listed in the law. Smoke 208751: 20 of 20 steps, COMPLETED 0:0 in 00:25:50 on one A100 = 0.43 GPU-h, train_loss 0.7872, 0 NaN / inf, 0 OOM, 0 traceback, config check 3 differences / 0 unexpected, task mix = arm D's. …
+== codereview: none
