@@ -3217,3 +3217,10 @@ status). Append with `expmon note`; read with `expmon ledger`. Newest at the bot
 - 2026-12-29 21:39 [exp passes] did: WAKE 18 - GATE 2 IS COMPLETE AND PASSED: seed 43's six guard sets came in clean, so no guard loses at either seed
   - saw: 208600 COMPLETED 0:0 01:46:28 = 1.77 GPU-h, 6/6 rc=0, unparseable 0, md5s equal control 199748. Seed 43 paired vs ft_D_s43: photographs -0.4 pt [-2.3,+1.5], MRQA text +1.5, HotpotQA10 +2.1 [+0.4,+3.8], docs +2.7, held-out docs +2.2, charts +1.2. Pooled over both seeds photographs is exactly +0.000 (180/180 of 3,000). Documents pooled +2.08 pt, both seeds positive, bar +1.0
   - next: BLOCKED.md written: arm B's form (B1 continued 96 GPU-h recommended vs B2 fresh 160) and the new-pages control. One submission: the no-finetune report read 208640
+- 2026-12-29 22:00 [exp decsize] decoder-size read (owner 'yes' 2026-12-29): June twins 149908 (4B dec) vs 149907 (9B dec), 16 tokens/slot, read causally (trained with the bidirectional flag: handicap on both), 128-token chunks, MRQA + HotpotQA-10
+  - did: bar written BEFORE data
+  - saw: hint only (small test): 9B gap to its own uncompressed decoder smaller than the 4B gap by >= 2 SE pooled over both sets, positive on each; void if a compressed twin is under 50% on a set
+  - next: 3 reads, then scripts/evalcheck/decoder_size.py
+- 2026-12-29 22:02 [exp passes] did: WAKE 19, bookkeeping only: 0 of 1 submissions, 0 GPU-h, no code.
+  - saw: The returned BLOCKED.md section asked nothing (the law's status note), so it was decided here and its heading removed; two real owner questions remain. Verifier's two wordings rewritten, no number changed. Job 208640 RUNNING 24 min, set 1 of 3, 0 errors, no result yet.
+  - next: wake-when job:208640 max 3h (full): pair its three sets on CPU at 0 GPU-h, then waiting-owner.

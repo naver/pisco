@@ -1,11 +1,16 @@
-# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18)
+# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status note de-escalated by wake 19, 22:00)
 
 The campaign's first question is **answered and the answer is yes**: running the *same* page-pretraining dataset a
 **second** time is worth **+2.1 points of document answers** (5,000 questions, two seeds pooled, both positive),
 with **nothing lost** on photographs, single-passage text or multi-paragraph text, and at exactly the same
 compression (107.1 slots per page, 8 tokens per slot). Full tables: `docs/passes_results.md` sections 4–6.
 
-Two decisions are now the owner's. The campaign launches nothing toward either until he answers.
+Two decisions are now the owner's. The campaign launches nothing toward either until he answers; the only
+cell still running is the cheap no-finetune read of the two-pass stage-2 model (job 208640, ~1.6 GPU-hours,
+started 21:33), a report that completes the record by showing how much of the gain existed before the
+finetune. It is paired on CPU at 0 GPU-hours when it ends; after that the campaign has nothing left to run
+until this file is answered. (That note is status, not a third question: wake 19 removed the `## ` heading
+it used to carry because the escalation check read every section of this file as a question for the owner.)
 
 ---
 
@@ -84,12 +89,3 @@ now due. It also needs a second page set of about 160,000 rows to exist, which i
 — the two cost about the same (~96 GPU-hours each) and **only one of them fits in what is left of this campaign's
 budget.** No recommendation is offered on the order: it is a choice of direction, which the law reserves to the
 owner.
-
----
-
-## What the campaign does meanwhile
-
-Nothing is launched toward either question. The one cell still running is the cheap no-finetune read of the two-pass
-stage-2 model (job 208640, ~1.6 GPU-hours, started 21:33) — a **report** that completes the record by showing how
-much of the gain existed before the finetune. It is paired and written up next wake; after that the campaign has
-nothing left to run until this file is answered.

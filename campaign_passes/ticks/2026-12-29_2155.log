@@ -1,0 +1,93 @@
+== campaign passes wake 2026-12-29_2155  reasons=returned  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798548935 live=208640:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=33.1 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=18 daemon=1 disk_gb=1981 sig=0bb6ccb5 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208640_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session 7bf6f2c0-97ea-42e8-9adb-900f3ba1ae7b  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ <persisted-output> (+22 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/7bf6f2c0-97ea-42e8-9adb-900f3ba1ae7b/tool-results/bwpk8mjiu.txt
+  ↳ <persisted-output> (+22 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ 1	# Wake brief — campaign passes — 2026-12-29_2155   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+163 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && wc -l CAMPAIGN.md STATE.md known_issues.md BLOCKED.md NEXT 2>/dev/null; ls
+  ↳ 191 CAMPAIGN.md (+19 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+191 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ 1	# STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+253 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/BLOCKED.md
+  ↳ 1	# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18) (+95 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/VERIFY.md
+  ↳ 1	# VERIFY — campaign passes — 2026-12-29_2125   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+36 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -u hdejean -o "%.9i %.20j %.9T %.10M %.9P %R" 2>/dev/null; echo "--- sacct 208640"; sacct -j 208640 --format=JobID,State,ExitCode,Elapsed,NodeList -P 2>/dev/null | head -5; date
+  ↳ JOBID                 NAME     STATE       TIME PARTITION NODELIST(REASON) (+12 lines)
+→ Bash: expmon gripe --open --search "BLOCKED section" 2>&1 | head -40; echo "=== 2"; expmon gripe --open --search "question section" 2>&1 | head -40
+  ↳ == 12 open report(s) matching 'blocked section', every machine, newest first == (+27 lines)
+→ Bash: ls -la expQ/longdoc/eval_seq_208640.out 2>/dev/null && tail -5 expQ/longdoc/eval_seq_208640.out && echo "--- set markers" && grep -n "=== eval_seq set" expQ/longdoc/eval_seq_208640.out | tail -5
+  ↳ -rw-r--r-- 1 hdejean hdejean 89361 Dec 29 21:58 expQ/longdoc/eval_seq_208640.out (+7 lines)
+→ Bash: grep -ci "traceback\|out of memory\|CUDA error" expQ/longdoc/eval_seq_208640.out
+  ↳ 0
+→ Bash: expmon gripe --same 91c22bf6 "passes wake 19 (2026-12-29 21:55): the escalation check returned a BLOCKED.md section titled 'What the campaign does meanwhile' that contains no question at all - it is the law's required status note saying not…
+  ↳ logged as a +1 of 91c22bf6 (entry 2f8e8f29) -> /home/hdejean/.claude/feedback/ncp.log
+Now I'll remove the non-question section from BLOCKED.md, folding its content into the preamble.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && python3 -I - <<'PY' ⏎ import re ⏎ p='BLOCKED.md' ⏎ s=open(p).read() ⏎ # 1. drop the trailing non-question section ⏎ i=s.index('\n---\n\n## What the campaign does meanwhile') ⏎ s=s[:i]…
+  ↳ 1:# BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status note de-escalated by wake 19, 22:00) (+4 lines)
+→ Bash: head -12 known_issues.md && echo "..." && tail -6 known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+18 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | the wake is woken with reason `returned` and the escalation check hands back a BLOCKED.md section that asks nothing (campaign passes wake 19, 2026-12-29: a section headed "What the campaign does meanwhile"…
+  ↳ | the wake is woken with reason `returned` and the escalation check hands back a BLOCKED.md section that asks nothing (c
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && timeout 120 expmon campaign report --section leaves 2>&1 | head -60
+  ↳ **Settled** (+10 lines)
+Now I'll rewrite STATE.md wholesale, fixing the two bullets the verifier downgraded.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'MDEOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 19 · 2026-12-29 22:05 · model claude-opus-5 · window open until …
+  ↳ 264 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note "WAKE 19 (reason 'returned', 0 submissions, 0 GPU-h) - bookkeeping only, no result moved. (1) The escalation check handed back the BLOCKED.md section 'What the campaign does meanwhile'; i…
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note --did "WAKE 19 (reason 'returned', 0 of 1 submissions, 0 GPU-h): decided the returned non-question, removed its '## ' heading from BLOCKED.md, rewrote the verifier's two downgraded wordings in STATE.md, added a known_issues row …
+  ↳ rewritten wholesale every wake and is the right home for it). Then either: (+2 lines)
+→ Bash: expmon note 2>&1 | head -40
+  ↳ Usage: expmon note [-j <jobid>] [--exp <label>] [--long] [--dry-run] [--did T] [--saw T] [--next T] ['<headline>'] (+5 lines)
+→ Bash: expmon note --exp passes --did "WAKE 19, bookkeeping only: 0 of 1 submissions, 0 GPU-h, no code." --saw "The returned BLOCKED.md section asked nothing (the law's status note), so it was decided here and its heading removed; two real owner q…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:208640 max 3h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:208640 max 3h (+1 lines)
+→ Bash: sed -n '1,16p' BLOCKED.md && echo "...[snip]..." && tail -8 BLOCKED.md
+  ↳ # BLOCKED — campaign passes — 2026-12-29 21:40 (wake 18; status note de-escalated by wake 19, 22:00) (+24 lines)
+Wake 19 was bookkeeping only — no result moved, nothing launched.
+
+## Done
+
+**The returned section was not a question, and is gone.** The escalation check handed back `BLOCKED.md`'s section "What the campaign does meanwhile". It asks nothing: it is the status note the law requires (`CAMPAIGN.md:76`, "While waiting: … the campaign runs what does not depend on it"). Decided here under that rule — its `## ` heading is removed and the text now sits in the file's preamble as plain prose, so it cannot be escalated again. `BLOCKED.md` now holds exactly the **two real owner questions**: arm B's form (four passes), and whether the new-pages control campaign opens next.
+
+**The verifier's two downgraded wordings are rewritten, not defended** (`VERIFY.md`, 25 of 28 claims supported):
+
+| What the bullet said | What it now says | Number changed? |
+|---|---|---|
+| "the guard that killed the first-shot arm gains here" | this campaign's own pair only — HotpotQA at 10 paragraphs, arm A minus control D: **+3.7 pt** (seed 42), **+2.1 pt** (seed 43), **+2.9 pooled**; the first-shot −2.5 / −2.4 pt is named as a **different pair** (first-shot stage 2 minus control P) with **no test between them** | no |
+| "and it is NOT memorisation: +12.7 pt on held-out dense pages" | a **page-rebuild** reading (the law files it as deciding nothing) that argues against memorisation but cannot settle it — it is not an answer measurement; the proper control, the same steps on **new** pages, is unrun and is `BLOCKED.md` question 2 | no |
+
+Also filed: one row in `known_issues.md`, and a +1 on open gripe `91c22bf6` (every `## ` section of a `BLOCKED.md` is read as an owner question; this one cost a full-tier wake to delete a heading).
+
+## Running now
+
+Job 208640 — the no-finetune read of the two-pass stage-2 model, a **report** that says how much of the +2.08-pt answer gain existed before the finetune. 24 minutes in on homer-011, set 1 of 3, 0 traceback / out-of-memory / CUDA error in its log. Expected to end ~23:13. **No result yet.**
+
+## Next
+
+When 208640 ends: health-list it, pair its three sets against the control read on CPU at **0 GPU-hours**, write the pre-finetune row into `docs/passes_results.md`, refresh the display, then `waiting-owner`.
+
+## Your action
+
+Nothing new. The two questions already in `campaign_passes/BLOCKED.md` are unchanged and still waiting: **arm B** (recommendation: B1, two more passes continued from the trained two-pass model, ≤ 96 GPU-hours, only 67.6 if the cheap page-rebuild gate stops it; plus raising the budget 200 → 210 as margin) and **the order of the new-pages control campaign** (no recommendation — a choice of direction). The campaign launches nothing toward either until you answer.
+→ StructuredOutput: {"blocked": "BLOCKED.md holds two owner questions, both unchanged from wake 18: (1) arm B, four passes — B1 continued from arm A (<=96 GPU-h, 67.6 if gate 1 stops it, recommended, plus budget 200->210 as margin) vs B2 fresh 4-pass (160 GPU-…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.0661 turns=26 is_error=False denials=0
+== declared: {"blocked": "BLOCKED.md holds two owner questions, both unchanged from wake 18: (1) arm B, four passes — B1 continued from arm A (<=96 GPU-h, 67.6 if gate 1 stops it, recommended, plus budget 200->210 as margin) vs B2 fresh 4-pass (160 GPU-h, needs budget ->265) vs B3 stop; (2) whether the new-pages control campaign (same steps, different pages, ~96 GPU-h) opens next and before or after arm B — no recommendati…", "gripes": ["+1 on open gripe 91c22bf6 (gap): the escalation check reads every '## ' section of BLOCKED.md as an owner question with no routing field; this time it returned a section titled 'What the campaign does meanwhile' that asks nothing, and because 'returned' is a wake reason it burned a full-tier claude-opus-5 wake to delete a heading while the only running job was 24 min into a 100-min read. Suggested…"], "launched": [], "next": "wake-when", "summary": "Bookkeeping wake, 0 of 1 submissions, 0 GPU-h, no code written. (1) The escalation check returned the BLOCKED.md section 'What the campaign does meanwhile'; it asks nothing and is the status note CAMPAIGN.md:76 requires, so it was decided here under that rule, its '## ' heading removed and its text folded into the preamble — BLOCKED.md now holds exactly the two real owner questions. (2) The read-o…", "verdicts": [], "wake_when": "job:208640 max 3h"}
+== final:
+{"blocked":"BLOCKED.md holds two owner questions, both unchanged from wake 18: (1) arm B, four passes — B1 continued from arm A (<=96 GPU-h, 67.6 if gate 1 stops it, recommended, plus budget 200->210 as margin) vs B2 fresh 4-pass (160 GPU-h, needs budget ->265) vs B3 stop; (2) whether the new-pages control campaign (same steps, different pages, ~96 GPU-h) opens next and before or after arm B — no recommendation, it is a choice of direction. Only one of the two fits the ~97 GPU-h left.","gripes":["+1 on open gripe 91c22bf6 (gap): the escalation check reads every '## ' section of BLOCKED.md as an owner question with no routing field; this time it returned a section titled 'What the campaign does meanwhile' that asks nothing, and because 'returned' is a wake reason it burned a full-tier claude-opus-5 wake to delete a heading while the only running job was 24 min into a 100-min read. Suggested: treat a section whose first line is not 'In plain words:' as not-a-question, and do not count a returned non-question as a wake reason."],"launched":[],"next":"wake-when","summary":"Bookkeeping wake, 0 of 1 submissions, 0 GPU-h, no code written. (1) The escalation check returned the BLOCKED.md section 'What the campaign does meanwhile'; it asks nothing and is the status note CAMPAIGN.md:76 requires, so it was decided here under that rule, its '## ' heading removed and its text folded into the preamble — BLOCKED.md now holds exactly the two real owner questions. (2) The read-only verifier's two downgraded wordings were rewritten rather than defended: the HotpotQA-at-10-paragraphs guard is now stated as this campaign's own pair (+3.7 pt seed 42, +2.1 pt seed 43, +2.9 pooled, arm A minus control D) with the first-shot -2.5/-2.4 pt named as a different pair (first-shot stage 2 minus control P) and no test between them; the 100 held-out dense pages (+12.7 pt) are now a page-rebuild reading that argues against memorisation but cannot settle it, with the unrun control (same steps on NEW pages) named. No measured number changed, only what is claimed from it. (3) Job 208640, the gate-1(ii) no-finetune read filed as a report, is RUNNING 24 min on homer-011, set 1 of 3, 0 traceback / out-of-memory / CUDA error in its 89 KB log, no result yet. Added one known_issues.md row and a +1 on gripe 91c22bf6; STATE.md rewritten wholesale; nothing touched outside campaign_passes/.","verdicts":[],"wake_when":"job:208640 max 3h"}
+== rc=0 secs=389
+== verify: 27/29
+== news n02aae6 posted for pisco:passes by its tick: THE MULTI-PARAGRAPH TEXT GUARD IS POSITIVE HERE AT BOTH SEEDS: +3.7 (s42) and +2.1 (s43), +2.9 pooled; the first-shot figure is a different pair and no test compares the two.
+== news n723871 posted for pisco:passes by its tick: THE SAME RISE APPEARS ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON: +12.7 pt — .826 against .699 [+8.9, +16.6], 87 better / 13 worse, sign p 1.3e-14; a page-rebuild reading that argues against memorisation but cannot rule out that the answer gain comes from the repeated pages; the proper control has not been run.
+== news n7045f0 posted for pisco:passes by its tick: One replicate is missing by design, and the owner is told so: both finetune seeds on each side start from ONE page-pretraining run (seed 43). The finetune is replicated; the page pretraining is not.
+== codereview: none
