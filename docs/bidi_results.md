@@ -123,14 +123,21 @@ COMPLETED exit 0 in 8 h 40 min on one A100 (homer-012) = **8.67 GPU-h**, one seg
 ### 2b — reported, decides nothing: the same recipe run with the ordinary causal mask
 
 The reference `ft_S2_s42` (job 205740) is the *same* 781 steps over the *same* rows at the *same* learning rate,
-with the compressor's ordinary left-to-right mask. The two training curves sit on top of each other.
+with the compressor's ordinary left-to-right mask. The two training curves track each other closely, but they
+are not identical point by point: the largest gap between them is 0.0120 (corrected 2026-12-30; an earlier
+version of this section said every point agreed to 0.001, and only 3 of the 15 points do).
 
 | training-loss point (↓, nats; decides nothing — owner 2026-12-24) | arm B, slots see each other | reference, causal | difference |
 |---|---|---|---|
 | first logged point | 0.7596 | 0.7603 | −0.0007 |
 | last logged point | 0.5709 | 0.5710 | −0.0001 |
 | mean over the whole run | 0.6169 | 0.6166 | +0.0003 |
+| largest gap of the 15 logged points (point 4 of 15) | 0.6368 | 0.6488 | **−0.0120** |
+| mean \|gap\| over the 15 logged points | — | — | 0.0040 |
+| mean signed gap over the 15 logged points | — | — | +0.00046 |
 | held-out set at epoch 1 (n = **64 rows** only) | 0.5718 | 0.5834 | −0.0116 |
+
+All 15 points, side by side: `expQ/bidi/health/curve_points_208747_vs_205740.txt`.
 
 In plain words: switching the mask on changed what the model *learned to predict* by almost nothing. That is not
 the campaign's answer — the question is decided by whether a judge marks the model's answers right on 1,500
