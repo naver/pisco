@@ -5,16 +5,18 @@ slot, that slot sees only what came before it. Does letting the slots of one chu
 directions** give the decoder better slots to answer from? One variable: the compressor's attention mask. Text
 only, at 8 text tokens per slot, against the recorded text-only reference of campaign textonly.
 
-**State: the bidirectional model is trained, its reading is running, and one question is with the owner.** The
-code and the measuring instrument are proven. The one trained model the question needs **finished on 2026-12-30 at
-09:33** and is healthy on every line of the law's list (job 208747, 781 of 781 steps = 1 epoch = 99,936 question
-rows, 8.67 GPU-h; Table 2), and the separate check that it really was *trained* with the new mask has passed
-(job 208938). Its reading of the 4,500 questions is running on the same machine as its control reading. The last gate-0 check **did not meet
-its bar**: two runs of the *same* reference model, one by this campaign's script and one recorded earlier,
-disagree on 30 of 1,500 and 19 of 1,500 verdicts (bar: 0), and on 19% and 13% of the answer texts. The cause is
-not the judge, not the inputs and not this campaign's code; the only candidate left is the machine the job landed
-on (see Table 1a). **Until the owner answers `campaign_bidi/BLOCKED.md`, no reading of the trained model is paired
-with anything** — the reading is being made, its score is not being compared.
+**State: the bidirectional model is trained, it has been read, and one question is with the owner.** The code and
+the measuring instrument are proven. The one trained model the question needs **finished on 2026-12-30 at 09:33**
+and is healthy on every line of the law's list (job 208747, 781 of 781 steps = 1 epoch = 99,936 question rows,
+8.67 GPU-h; Table 2a), the separate check that it really was *trained* with the new mask has passed (job 208938),
+and its reading of the 4,500 questions **finished at 13:01, healthy on every line** (job 208940, 3.16 GPU-h;
+Table 2c). The last gate-0 check **did not meet its bar**: two runs of the *same* reference model, one by this
+campaign's script and one recorded earlier, disagree on 30 of 1,500 and 19 of 1,500 verdicts (bar: 0), and on 19%
+and 13% of the answer texts. The cause is not the judge, not the inputs, not this campaign's code and **not the
+graphics card** (Table 1c, measured 2026-12-30 at 0 GPU-h); the candidate left is the machine the job landed on
+(Table 1a). **Until the owner answers `campaign_bidi/BLOCKED.md`, no score of the trained model is paired with
+anything** — the reading has been made, it is not being compared.
+
 Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 
 ## Table 1 — gate 0: is the test sound before any training hour is spent?
@@ -66,6 +68,8 @@ be told apart from the effect being measured.
 - *Not this campaign's code.* With the flag off the new class hands the call straight to today's model
   (`scripts/bidi/bidi_pisco.py:94-95`) and the wrapped layers pass their arguments through (`:55-59`); gate 0(b)(i)
   measured the largest slot difference between the two at **0**, in fp32 and in bf16, over 1,749 slots.
+- *Not the graphics card either* (measured 2026-12-30, Table 1c). The same model, the same 1,500 questions, the
+  same node, **two different A100 cards**: 0 of 1,500 answers differ, 0 of 1,500 verdicts differ.
 - *What is left: the machine.* The two runs landed on different A100 nodes. The answers agree for the first ~100
   characters and then split — a borderline next-word choice under tiny rounding differences, not a different prompt
   and not a different model. This is the remaining candidate, not a proven cause; proving it costs one 2.2 GPU-h
@@ -74,11 +78,12 @@ be told apart from the effect being measured.
 **A correction this project should carry beyond this campaign.** `docs/lost_questions.md` section 3 records "the
 same model read again by another job changes 0 verdicts, answer texts identical too". The three jobs behind that
 line — 195853, 196288, 196714 — all ran on **homer-010**, the same machine as the read they were compared with
-(the node records are now in `expQ/bidi/gate0/nodes.txt`; the three job numbers themselves were recovered from the
-result files' own done-markers, not from that document, and those three were page reads while gate 0(e) is a text
-read — so this correction is a warning, not a measurement). So
-reads are reproducible *on one machine*; across machines they are not, by about 1.3 to 2.0% of verdicts and about
-half a point of score. Every campaign that pairs a fresh read against a recorded one carries that term.
+(node records in `expQ/bidi/gate0/nodes.txt`, card records in `expQ/bidi/gate0/cards.txt`; the three job numbers
+were recovered from the result files' own done-markers, not from that document, and those three were page reads
+while gate 0(e) is a text read). Two of them (196288 and 196714) did sit on **different cards** of that one
+machine and agreed byte for byte (Table 1c), so the line is a real cross-card result. So reads are reproducible
+*on one machine*; across machines they are not, by about 1.3 to 2.0% of verdicts and about half a point of
+score. Every campaign that pairs a fresh read against a recorded one carries that term.
 
 ## Table 1b — how much the new mask still changes the slots, once a model is trained
 
@@ -97,12 +102,28 @@ writes for the same 64 passages (1,749 slots), in fp32. A cosine of 1.000 means 
 than a hundredth). After the finetune — bidirectional or causal — it moves almost none. Whatever the finetune
 teaches the compressor, it makes the slots it writes largely *independent* of whether they were allowed to see
 each other. That is a reading, not the answer: whether the trained model answers questions better is decided by
-the judge on 1,500 questions per set (job 208940, running), not by a cosine.
+the judge on 1,500 questions per set (job 208940, done — Table 2c), not by a cosine.
+
+## Table 1c — is it the graphics card? No. (0 GPU-h, files already on disk)
+
+Arm B's reading was pinned to the same *node* as its candidate control reading, but SLURM gave it a **different
+physical card** on that node (`GPU-cf109b63…` against `GPU-beb42a26…`), so the pin had to be tested. Two readings
+already on disk give that test for free: same model, same questions, same node, two different cards.
+
+| What is held constant | What differs | n (paired questions) | Answer texts differing ↓ | Verdicts differing ↓ | Judge accuracy ↑ (%, full system) | Difference (pt) |
+|---|---|---|---|---|---|---|
+| model `expQ/rebuild/ft_P_s42/model`, set `mm_docqa_1500_1m`, node homer-010, generation + judge code md5-identical | **the physical A100**: `GPU-0e3489bc…` (job 196288) against `GPU-26c8ba63…` (job 196714) | 1,500 | **0** | **0** | 65.00 against 65.00 | **+0.00** |
+| the same, machine **not** held constant: node homer-010 against homer-012 (Table 1a) | the machine | 1,500 | 289 (19%) | 30 (2.0%) | 71.73 against 72.27 | +0.53 |
+
+**Read it as:** two A100s in one machine give byte-identical answers; two machines do not. `--nodelist` pins the
+thing that moves answers even though it does not pin the card. It also fixes the record: the project's
+"a re-read changes 0 verdicts" evidence (`docs/lost_questions.md` section 3) **was** a test across two cards on one
+machine and it passed — it was never a test across two machines. Evidence `expQ/bidi/gate0/cards.txt`.
 
 ## Table 2 — the arms
 
-**No judged score yet.** Arm B at seed 42 is **trained**; its reading of the questions is running and nothing has
-been paired with anything.
+**Arm B at seed 42 is trained and read. No score is paired with anything** — which reading of the reference is the
+control is the owner's open question (`campaign_bidi/BLOCKED.md`).
 
 ### 2a — arm B seed 42, the training (job 208747): healthy on every line of the law's list
 
@@ -145,7 +166,34 @@ questions per set, not by a loss — but it is consistent with the prediction wr
 (`CAMPAIGN.md:161`: the gain lands between −1 and +1.5 pt, because the compressor was pretrained causally and the
 new mask reaches only 8 of its 32 layers).
 
-### 2c — the control **R** is still in question
+### 2c — arm B seed 42, the read (job 208940): healthy, and its own numbers
+
+COMPLETED exit 0 in 3 h 10 min on one A100 (homer-012) = **3.16 GPU-h**, three parts, `MNT=512 PX=1003520`.
+
+| line of the law's read-health list | bar | measured |
+|---|---|---|
+| the checkpoint carries the arm, and is loaded **with** the mask | `bidi_slots = True` in the log, three times | **`checkpoint bidi_slots = True`; `[bidi] loaded … bidi_slots=True bidi_pairs=True`** in all three parts |
+| every part returned 0 | 3 of 3 | **3 of 3** |
+| rows judged | 1,500 of 1,500 per part | **1,500 / 1,500 / 1,500** |
+| unreadable judge answers | 0 | **0, 0, 0** |
+| `exceeds` in the eval LOG (never in the json) | 0 | **0** |
+| answers at the 512-token cap | ≤ 5% | **0%** — longest answer 740 / 706 / 632 characters |
+| NaN, out of memory, traceback, CUDA error (5,206-line log) | 0 | **0** |
+| generation + judge code against the control read 208765 | identical | **all nine md5s identical** |
+
+**Arm B's own reading — reported, paired with nothing, deciding nothing** (8 tokens per slot throughout):
+
+| Set (text, 1,500 questions each) | Judge accuracy ↑ (%, full system), arm B alone | Slots per question | Decoder prompt (tokens) | Mean answer length (characters) |
+|---|---|---|---|---|
+| Out-of-domain text, 256-token chunks (deciding set) | 72.07 | 54.6 | 118 | 177.3 |
+| Out-of-domain text, one chunk (reported only) | 71.93 | 53.3 | 117 | 181.2 |
+| Multi-hop text, 10 paragraphs (deciding set) | 70.40 | 177.3 | 286 | 169.7 |
+
+By source, judge accuracy ↑ (%, full system), 250 questions each: out-of-domain text in 256-token chunks — BioASQ
+88.8, DROP 67.6, DuoRC 55.6, RACE 54.0, RelationExtraction 86.8, TextbookQA 79.6; multi-hop text — bridge 69.67
+(n 1,197), comparison 73.27 (n 303). Evidence `expQ/bidi/health/armB_s42_read_208940.txt`.
+
+### 2d — the control **R** is still in question
 
 Either the reading of the reference made by this campaign's own script on the same machine (job 208765:
 out-of-domain text in 256-token chunks **72.3 %**, multi-hop text at 10 paragraphs **71.7 %**), or the recorded

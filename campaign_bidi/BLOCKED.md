@@ -81,3 +81,35 @@ saves 2.4 GPU-h and brings the total to 26.2.
 **Nothing else is blocked.** Arm B seed 42 keeps training (300 of 781 steps at 04:15, 0.38 of its single epoch,
 39.5 s/step, 0 NaN, 0 out-of-memory, 0 traceback), and its health list and 0.1 GPU-h saved-model check run when it
 ends, with or without an answer here. Only the *pairing* of its read waits.
+
+---
+
+### Update 2026-12-30 13:25 — the question is UNCHANGED; two new facts, both free
+
+**1. The new model's reading is finished and healthy** (job 208940, COMPLETED, 3 h 10 min on one A100 =
+3.16 GPU-hours). All three parts returned 0, 1,500 of 1,500 questions judged in each, 0 unreadable judge
+answers, 0 answers at the length cap (longest 740 characters), and the nine code fingerprints are identical to
+the old model's reading this question is about. The model was read with its own attention mask, which is the
+line that prevents reading a bidirectionally trained model as a causal one. **Its scores have not been compared
+with anything and will not be until this question is answered.** Evidence:
+`expQ/bidi/health/armB_s42_read_208940.txt`.
+
+**2. Pinning the machine worked, but not the way it was written — and it still holds.** The new model's
+reading was pinned to the same *node* as the old model's reading (homer-012), but SLURM gave it a **different
+physical graphics card** on that node (`GPU-cf109b63…` against `GPU-beb42a26…`). That could have undone the
+whole point of the pin, so it was tested on files already on disk, at **0 GPU-hours**: the same older model,
+the same 1,500 page questions, the same node (homer-010), **two different cards** (jobs 196288 and 196714) →
+**0 of 1,500 answers differ and 0 of 1,500 verdicts differ**, judge accuracy 65.00 against 65.00. **So the card
+does not matter; the node does.** The pin held the thing that moves answers.
+
+What this changes for the choice below: **nothing is removed and nothing is added to the options** — option 1
+is simply not wrong for the reason it could have been wrong. It is still your call, because it swaps the
+control this law froze.
+
+What it also corrects, for the record: the project's "a re-read changes 0 verdicts" evidence
+(`docs/lost_questions.md` section 3) **was** a test across two cards on one machine, and it passed. It was
+never a test across two machines. That half of the earlier note stands.
+
+**Still waiting on your one word.** Nothing else in this campaign can move: the next step either way is the
+comparison this question is about, and whether the second seed (12.2 GPU-hours) is trained at all depends on
+which reading is the control.
