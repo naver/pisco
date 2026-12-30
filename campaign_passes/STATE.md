@@ -1,13 +1,18 @@
 # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 22 · 2026-12-30 02:00 · model claude-opus-5 · window open until 2027-03-24
+Wake 23 · 2026-12-31 02:25 · model claude-opus-5 · window open until 2027-03-24
 
-## What this wake was for: the four-pass smoke ended, so the 64-hour training was cleared to run
+## What this wake was for: the daily check-in on the four-pass training, nothing else could run
 
-Woken by my own `wake-when job:208751`. The 20-step smoke of arm B (four passes, continued form) **passed every
-health line**, so the training it was holding started. **0 submissions** (cap 1), no code written or edited
-(`CAMP_PATCH_LINES=0`), no job killed, no owner file touched. The verifier's one downgrade of the last wake
-(the headline is a measurement, not yet a replicated recipe) is carried below as `provisional:`.
+Woken because the 24-hour maximum of my own `wake-when job:208752 max 24h` was reached (heartbeat, scheduled),
+not by a failure or an alert. **0 submissions** (cap 1), **0 GPU-h spent by the wake**, no code written or edited
+(`CAMP_PATCH_LINES=0`), no job killed, no owner file touched. The training is the only cell the campaign can run
+and every remaining cell needs its finished model. The verifier found **0 unsupported claims** in the last
+STATE.md (14 supported, the 2 marked `provisional:` stay provisional on purpose).
+
+**New work this wake, beyond the check-in:** arm A's settled result was posted to the two sibling campaigns the
+owner linked (`bidi`, `textonly`) as news `na03600` and `nc4767d` — it had been settled for a day without
+reaching them.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
@@ -18,13 +23,14 @@ health line**, so the training it was holding started. **0 submissions** (cap 1)
   [+1.37, +2.83], 844 won / 636 lost, McNemar p < 0.001; `expQ/passes/gate2_pooled_A_minus_D_10000.txt`,
   jobs 208587 / 208588 against 206673 / 206773), both seeds positive (**+2.64** and **+1.52**). The owner's bar
   (2026-12-28) is pooled ≥ +1.0 pt with both seeds above 0; it also clears the +2.0-pt reading this law carried
-  until that day. A read-only verifier re-derived every number of this measurement from the named files.
+  until that day. A read-only verifier re-derived every number of this measurement from the named files, twice.
 - **provisional: as a RECIPE, "run stage 2 for two passes" still needs ONE repeat.** The finetune is replicated
   (seeds 42 and 43 on each side); the **page pretraining is not** — each side rests on ONE stage-2 run (seed 43):
   the two-pass run 206620 against the one-pass run campaign `firstshot` left on disk. This is why the verifier
   keeps the recipe statement provisional while every number is supported. The owner-facing write-up says so —
   `docs/passes_results.md`, section "One replicate is missing, by design", with the price (≈ 64 GPU-h for a
-  second-seed stage 2 plus its two finetunes). Nobody has run it; this campaign does not fund it.
+  second-seed stage 2 plus its two finetunes). Nobody has run it; this campaign cannot fund it (≈ 198 of its
+  210 GPU-h are already spent or committed).
 - **GATE 2'S GUARDS: NOT ONE OF THE SIX HOUSE SETS LOSES, AT EITHER SEED** (jobs 208589, 208600). Eleven of the
   twelve whole-set numbers are positive; the single negative is photographs at seed 43, **−0.4 pt** [−2.3, +1.5]
   (n 1,500, 92 won / 98 lost, p 0.717) — the rule needs a ≥ 1-pt loss with the CI wholly below 0, so it does not
@@ -65,25 +71,35 @@ health line**, so the training it was holding started. **0 submissions** (cap 1)
 - **GATE 0 IS CLOSED IN BOTH PARTS** (206311, 206364): numbers in order 39.0 → 44.9% = +5.9 pt [+2.8, +9.1]
   (bar ≥ +2.8), reference against itself 98.7% (bar ≥ 95), shuffled floors 6.0 / 6.2 / 7.2% (bar ≤ 10).
 - **ARM B'S TWO PLUMBING CELLS BOTH PASS, AT 0.43 GPU-h IN TOTAL.** Config check 208750 (0 GPU-h, CPU): exactly
-  2 differences from the one-pass control recipe, both allowed and both listed in the law. Smoke 208751 (NEW this
-  wake): **20 of 20 steps**, COMPLETED 0:0 in 00:25:50 on one A100 = **0.43 GPU-h**, train_loss 0.7872, 0 NaN /
-  inf, 0 OOM, 0 traceback, config check **3 differences, 0 unexpected** (the two above plus `max_steps` 20),
-  task mix text .5 / image AE .2 / image continuation .05 / describe .15 / find .1 = arm D's mix
-  (`expQ/passes/pt_passes_208751.out:101-104, 4410, 4862`). Plumbing only — it decides nothing about passes.
-- **ARM B PAIRS WITH ARM A ON CODE**: the seven training-code md5s printed by arm B's own job
+  2 differences from the one-pass control recipe, both allowed and both listed in the law. Smoke 208751:
+  **20 of 20 steps**, COMPLETED 0:0 in 00:25:50 on one A100 = **0.43 GPU-h**, train_loss 0.7872, 0 NaN / inf,
+  0 OOM, 0 traceback, config check **3 differences, 0 unexpected**, task mix text .5 / image AE .2 / image
+  continuation .05 / describe .15 / find .1 = arm D's mix. Plumbing only — it decides nothing about passes.
+- **ARM B PAIRS WITH ARM A ON CODE**: the seven training-code md5s printed by arm B's own TRAINING job
   (`pt_mm_4b.sh`, `pisco/train.py`, `pisco/model.py`, `pisco/mm_collator.py`, `pisco/mm_utils.py`,
   `scripts/passes/pt_passes.sbatch`, `scripts/rebuild/config_check.py`) are identical to arm A's run 206620:
   `0c35864a 6edaec6d 2a1cc007 5a8bb256 c3ddfd97 62303305 29ad1852`.
+- **THE SIBLING CAMPAIGNS NOW HAVE ARM A'S RESULT** (new this wake): news `na03600` (the +2.08 pt decision with
+  its guards and slot count) and `nc4767d` (the head start survived the finetune here, unlike campaign
+  `firstshot`'s new dataset) are posted to `pisco`, so `bidi` and `textonly` read them in their next brief.
 
 **Open, and running**
 
 - **ARM B — FOUR PASSES, the continued form the owner ordered 2026-12-30.** Job **208752** is TRAINING on
-  homer-005: at 02:00 it was at **26 of 4,978 steps (1,664 of 318,578 rows)**, **45.8 s/step** against arm A's
-  measured 46.1, so ≈ **63.3 GPU-h** and ≈ 2 days 15 h of wall clock inside the 3-12:00:00 asked. Health so far:
-  config check 2 differences / 0 unexpected, 0 NaN, 0 OOM, 0 traceback, D's task mix. It reads the same 159,353
-  first-shot stage-2 rows, same seed 43, started from `expQ/passes/A/model` → **four passes in total**, output
-  `expQ/passes/B`. Too early for the mid-run curve comparison with arm A (the first comparable point is ~1,900
-  steps, about a day from now).
+  homer-005, **past a third**: **1,930 of 4,978 steps = 123,520 of 318,578 rows = 0.78 of the 2 passes this
+  continuation runs**, which is **overall pass 2.8 of 4** (it starts from arm A's model, which had seen the rows
+  twice). **45.1 s/step** over the last 10 steps → **about 38 h of training left**; 24.9 h elapsed, **≈ 63.1
+  GPU-h projected**, inside the 84 h of wall clock asked (`3-12:00:00`). **restart 0** — no preemption, one
+  segment so far; `checkpoint-1750` written at 00:07, so a requeue would resume there.
+  Health, this wake, from the job's own log (5,678 lines): **0 NaN and 0 inf in 193 logged loss points** (the 39
+  `inf` grep hits are the word `INFO`), **0 OOM, 0 traceback, 0 CUDA error**, config check 2 differences /
+  0 unexpected, loss range 0.609–0.937, largest grad norm 18.9, D's task mix.
+- **The law's mid-run curve comparison, HEALTH ONLY — a loss alone decides nothing (owner, hard rule 7).**
+  Matched tenth by tenth of each run's OWN linear schedule, arm B's mean training loss is below arm A's
+  everywhere, by −0.53 at epoch 0.0 shrinking to −0.074 at epoch 0.7 — the shape a continuation from an already
+  trained model should have. Against arm A's **own second pass** (its epochs 1.0–1.8, the nearest like-for-like
+  stretch): arm B 0.7789 over its first 0.8 epoch against arm A 0.8056. **This is not "on track to beat arm A"**:
+  the two runs start from different models, and the campaign's number is the judge accuracy at gate 2.
 
 **Waiting on the owner**
 
@@ -92,7 +108,7 @@ health line**, so the training it was holding started. **0 submissions** (cap 1)
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| 208752 | **B, four passes (continued) — THE MAIN CELL** | RUNNING | 29 min | 26/4,978 steps = 1,664 of 318,578 rows | ≈ 63.3 GPU-h projected at 45.8 s/step |
+| 208752 | **B, four passes (continued) — THE MAIN CELL** | RUNNING | 24.9 h | 1,930/4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4 | ≈ 63.1 GPU-h projected at 45.1 s/step, ≈ 38 h left, restart 0 |
 | 208751 | B, 20-step smoke | COMPLETED 0:0 | 00:25:50 | 20/20 steps, train_loss 0.7872 | verdict `best`, **0.43 GPU-h**, plumbing only |
 | 208750 | B, config check (CPU) | COMPLETED 0:0 | 00:00:58 | 2 allowed differences, 0 unexpected | verdict `best`, **0 GPU-h** |
 | 208640 | gate 1(ii), no-finetune read (report) | COMPLETED 0:0 | 01:31:25 | 3/3 sets `rc=0`, all judged | verdict `best`, 1.52 GPU-h; documents **+2.9 pt** |
@@ -113,8 +129,8 @@ health line**, so the training it was holding started. **0 submissions** (cap 1)
 | 206313 | gate 0(b), first try | CANCELLED at 0 s | 00:00:00 | — | verdict `closed`, 0 GPU-h |
 
 ## Adopted jobs (found running in this project, not launched by the campaign — never killed, never duplicated)
-None. The project's other live jobs are the expmon daemon (204808, unlabelled), campaign `textonly`'s 208610 /
-208611, campaign `bidi`'s 208747 / 208765 and the Reranking project's 198427. None was touched.
+None. The project's other live jobs are the expmon daemon (204808, unlabelled), campaign `textonly`'s 208610
+(running) and 208611 (pending on a dependency), and the Reranking project's 198427. None was touched.
 
 ## Open arms and the next decision for each
 | arm | status | next decision |
@@ -122,16 +138,16 @@ None. The project's other live jobs are the expmon daemon (204808, unlabelled), 
 | **G0. feasibility** | **CLOSED, PASSED in both parts** | none |
 | **C. control reads** | **CLOSED** | none |
 | **A. two passes** | **DECIDED: gate 1 and gate 2 both passed**, +2.08 pt pooled | none — a candidate recipe awaiting one stage-2 repeat (not funded here) |
-| **B. four passes (continued)** | **TRAINING** (both plumbing cells passed) | gate 1 when the training ends: page rebuild + no-finetune read, against ARM A |
+| **B. four passes (continued)** | **TRAINING, 39% of the way** (both plumbing cells passed) | gate 1 when the training ends: page rebuild + no-finetune read, against ARM A |
 | follow-up: same training on NEW pages | **DEFERRED by the owner** ("wait for the new pages"): its own campaign, after arm B | none here; the page set still has to be built |
 
 ## The submission order from here, and why
-1. **Nothing for about 63 hours.** 208752 is the only cell that can run; gate 1 needs its finished model. It is
+1. **Nothing for about 38 hours.** 208752 is the only cell that can run; gate 1 needs its finished model. It is
    resumable in place (`pisco/train.py` reloads the last `checkpoint-N` in the same run dir) and the law
    pre-authorises up to 4 resume relaunches while `global_step` advances.
-2. **Check-in each day** (`wake-when job:208752 max 24h`): probe the curve, compare arm B's loss with arm A's at
-   the same epoch (the law's mid-run gate), and catch a preemption the sensors would otherwise only show as a
-   stall.
+2. **Check in each day** (`wake-when job:208752 max 24h`): probe the curve, compare arm B's loss with arm A's at
+   the same point of the schedule (the law's mid-run gate, health only), and catch a preemption the sensors
+   would otherwise only show as a stall.
 3. **After training: gate 1 for arm B, against ARM A** (not against the one-pass control) — one recall job
    (`scripts/passes/recall_passes.sbatch`) and one no-finetune read (`scripts/longdoc/eval_seq.sbatch`,
    `MNT=512 PX=1003520`), ≈ 3.8 GPU-h. If **both** are inside ±1.2 pt the law stops the arm before its finetunes.
@@ -139,35 +155,42 @@ None. The project's other live jobs are the expmon daemon (204808, unlabelled), 
    pooled ≥ +1.0 pt with both seeds positive, no guard losing.
 
 ## Decisions taken by the wake itself this time
-- **The smoke was verdicted `best` on its numbers, not on its exit code**: 20/20 steps, 0 NaN, config check
-  3 differences / 0 unexpected, D's task mix. Its 0.43 GPU-h is counted as spend even though it decides nothing.
-- **Nothing was launched.** The one cell the campaign can run is already running; the per-wake cap is back to 1
-  now that `REQUEST` is gone, and there is no cell that does not depend on 208752's model.
-- **The verifier's single downgrade was taken, not argued**: the headline bullet now separates the *measurement*
-  (fully re-derived) from the *recipe claim*, which is written `provisional:` until one stage-2 repeat exists.
+- **Nothing was launched** (cap 1, used 0). The one cell the campaign can run is already running, and no cell in
+  the law is independent of 208752's model.
+- **Arm A's result was posted to the sibling campaigns.** The brief names `bidi` and `textonly` as depending on
+  this campaign's results, and the only `passes` news on record was gate 0's instrument check from 4 days ago.
+  Two lines went out: the +2.08 pt decision, and the fact that a longer stage 2's head start survived the
+  finetune where a new stage-2 dataset's did not.
+- **The 39 `inf` matches in the training log were checked before being called clean**, not assumed: every one is
+  the word `INFO` / `info` / `information`; 0 loss value is NaN or inf.
+- **The mid-run curve was computed but explicitly not read as a result.** Arm B's loss being below arm A's is
+  what a continuation must look like; the campaign's number is judge accuracy at gate 2.
 
 ## Health evidence this wake (numbers, not adjectives)
-- `sacct -j 208751`: `COMPLETED 0:0 00:25:50 homer-005`, `gres/gpu:a100-sxm4-80gb=1` → 0.43 GPU-h.
-- `expQ/passes/pt_passes_208751.out`: `[config_check] 3 difference(s), 0 unexpected -> OK`; `20/20 [23:04<00:00]`;
-  `{'train_loss': '0.7872', 'epoch': '0.008035'}`; `=== EXIT CODE 0 ===`.
-- `sacct -j 208752`: `RUNNING 00:28:59 homer-005`; log `26/4978 [26:54<62:59:40, 45.80s/it]`;
-  `[config_check] 2 difference(s), 0 unexpected -> OK`; 0 matches for `Traceback` / `out of memory`.
-- Disk 4.7 T free under the project (floor 200 G); 47 GPUs free cluster-wide.
+- `sacct -j 208752`: `RUNNING 1-00:58:46 homer-005 gres/gpu:a100-sxm4-80gb=1`, ExitCode 0:0, no requeue.
+- `expQ/passes/pt_passes_208752.out`: `1930/4978 [24:55:35<38:12:29, 45.13s/it]`;
+  `{'loss': '0.8376', 'learning_rate': '1.934e-05', 'ce': '0.7498', 'kd': '0.1758', 'epoch': '0.7754'}`;
+  `[config_check] 2 difference(s), 0 unexpected -> OK`; 0 matches for `Traceback`, `out of memory`, `CUDA error`.
+- 193 logged loss points, min 0.6089, max 0.9369, last-10 mean 0.8134; largest grad norm 18.91.
+- `expQ/passes/B/checkpoint-1750` written 00:07 (and `checkpoint-1500` at 20:55) — a requeue resumes.
+- Disk 3.0 T free under the project (floor 200 G); 29 GPUs free cluster-wide.
 
 ## Spend
-- **103.1 GPU-h of 210 finished over 18 runs** (208751 added 0.43). **In flight: ≈ 63.3 GPU-h** (the training).
-  **19 cells of the law's ≈ 26.**
+- **103.5 GPU-h of 210 finished over 19 runs.** **In flight: 24.9 GPU-h burned of the ≈ 63.1 the training will
+  cost.** **19 cells of the law's ≈ 26.**
 - Arm B needs ≈ 7 more cells after the training (recall, no-finetune read, 2 finetunes, 2 six-set reads, 2
   deciding reads, possibly a finetune smoke), taking the campaign to ≈ 26–27 cells. `CAMP_MAX_CELLS` is advisory,
   not enforced, and the law's own per-arm list adds up to more than 26; flagged so the overrun stays visible.
-- Projected total if arm B runs to a gate-2 decision: 103.1 + 63.3 + 32 (gate-1 reads, finetunes, gate-2 reads) =
-  **≈ 198 of 210**, leaving ≈ 12 h for one preemption (a resumed segment loses up to 3.4 GPU-h). If gate 1 stops
+- Projected total if arm B runs to a gate-2 decision: 103.5 + 63.1 + 32 (gate-1 reads, finetunes, gate-2 reads) =
+  **≈ 199 of 210**, leaving ≈ 11 h for one preemption (a resumed segment loses up to 3.4 GPU-h). If gate 1 stops
   arm B, ≈ 167 are spent.
 
 ## Deviations this wake, stated plainly
-- **0 submissions** (cap 1). No code written or edited, no job killed, no `--after-commit` owed.
-- Files written: this file, `NEXT`, `display_passes.html`. No owner file created or deleted; nothing under
-  another label's dir; `known_issues.md` unchanged (no new symptom — the smoke passed).
+- **0 submissions** (cap 1). No code written or edited, no job killed, no `--after-commit` owed, 0 GPU-h spent by
+  the wake itself.
+- Files written: this file, `NEXT`, `display_passes.html`, two ledger entries (`expmon note`, `expmon probe`),
+  the campaign point `arm-b-four-passes` 2/10 → 3/10, and two news lines. No owner file created or deleted;
+  nothing under another label's dir; `known_issues.md` unchanged (no new symptom).
 
 ## Blockers / needs the owner
 **None.** The campaign runs arm B unattended. The next owner-facing moment is arm B's gate-2 result, or a gate-1

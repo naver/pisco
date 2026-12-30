@@ -1,0 +1,80 @@
+== campaign passes wake 2026-12-31_0225  reasons=heartbeat,scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798651501 live=208752:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=24.0 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=19 daemon=1 disk_gb=3061 sig=362ea388 same=49 behind=0 upstream=0 upfiles=0 upmine=0 upsib=5 uplaw=0 push_rc=0 next=wake-when_job:208752_max_24h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session d4f6f9ff-95cc-4ac3-bf88-598754784e6b  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2026-12-31_0225   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+108 lines)
+→ Bash: cat campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' campaign_passes/CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+129 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 130	written and smoke-tested by the pisco chat on 2026-12-24 (owner: "yes, write the launcher scripts") — must be committed (+59 lines)
+→ Bash: wc -l campaign_passes/STATE.md campaign_passes/VERIFY.md campaign_passes/known_issues.md 2>&1
+  ↳ 174 campaign_passes/STATE.md (+3 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ 1	# STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+174 lines)
+→ Bash: cat campaign_passes/VERIFY.md
+  ↳ # VERIFY — campaign passes — 2026-12-30_0155   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+37 lines)
+→ Bash: ls -la expQ/passes/pt_passes_208752.out && tail -c 3000 expQ/passes/pt_passes_208752.out | tr '\r' '\n' | tail -30
+  ↳ -rw-r--r-- 1 hdejean hdejean 422268 Dec 31 02:26 expQ/passes/pt_passes_208752.out (+30 lines)
+→ Bash: L=expQ/passes/pt_passes_208752.out ⏎ echo "--- health greps (log lines: $(wc -l < $L)) ---" ⏎ for pat in Traceback "out of memory" "CUDA error" "nan" "NaN" "inf" "RuntimeError" "requeue" "DUE TO" ; do ⏎   printf "%-16s %s\n" "$pat" "$(grep …
+  ↳ --- health greps (log lines: 5678) --- (+24 lines)
+→ Bash: L=expQ/passes/pt_passes_208752.out ⏎ echo "--- what 'inf' matches look like ---" ⏎ grep -io "[a-z]*inf[a-z]*" $L | sort | uniq -c | sort -rn | head ⏎ echo "--- loss values that are nan/inf ---" ⏎ grep -o "'loss': '[^']*'" $L | grep -Eic "na…
+  ↳ --- what 'inf' matches look like --- (+12 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import re, statistics as st ⏎ def pts(path): ⏎     out=[] ⏎     for m in re.finditer(r"\{'loss': '([0-9.]+)'.*?'epoch': '([0-9.]+)'\}", open(path, errors='ignore').read()): ⏎         out.append((float(m.group(2)), floa…
+  ↳ arm A logged points 527 epochs 0.004..1.997 (+19 lines)
+→ Bash: expmon handoff list 2>&1 | tail -30
+  ↳ 6 open hand-off(s) for or from pisco (+18 lines)
+→ Bash: expmon handoff tell --help 2>&1 | head -20; echo "=== news list ==="; expmon handoff news 2>&1 | head -40
+  ↳ expmon handoff -- work one loop or chat files for another, instead of asking the owner to relay it. (+60 lines)
+→ Bash: expmon handoff 2>&1 | grep -A8 "tell"
+  ↳ expmon handoff tell "<what is now true>" --proof "<job, commit or file>"   NEWS for the project's other campaigns: one (+8 lines)
+→ Bash: expmon handoff tell "Two passes of page pretraining (stage 2) beat one on document answers: +2.08 pt judge accuracy pooled over finetune seeds 42+43 (10,000 question-seed pairs on eval_data/mm_docqa_5000_bal_1m, .687 vs .667, [+1.37,+2.83],…
+  ↳ news na03600 posted by pisco:passes: Two passes of page pretraining (stage 2) beat one on document answers: +2.08 pt judge accuracy pooled over finetune seeds 42+43 (10,000 question-seed pairs on eval (+1 lines)
+→ Bash: expmon handoff tell "A longer stage 2 keeps its head start THROUGH the finetune, unlike a new stage-2 dataset: +2.9 pt on 1,500 document questions with no finetune, then +2.08 pt pooled after it (campaign firstshot led +2.3 pt before its fi…
+  ↳ news nc4767d posted by pisco:passes: A longer stage 2 keeps its head start THROUGH the finetune, unlike a new stage-2 dataset: +2.9 pt on 1,500 document questions with no finetune, then +2.08 pt poole (+1 lines)
+→ Bash: expmon probe 208752 --step 0.775 steps_done=1930 steps_total=4978 rows_seen=123520 rows_total=318578 passes_done_of_this_run=0.775 overall_pass=2.78 sec_per_step=45.1 eta_h=38.2 nan=0 oom=0 traceback=0 loss_last10=0.8134 loss_bin07_armB=0.8…
+  ↳ probe recorded: 208752 @0.775 (steps_done=1930 steps_total=4978 rows_seen=123520 rows_total=318578 passes_done_of_this_run=0.775 overall_pass=2.78 sec_per_step=45.1 eta_h=38.2 nan=0 oom=0 traceback=0 
+→ Bash: expmon note -j 208752 "WAKE 23 (daily check-in, the 24 h max of my own wake-when was reached) — ARM B, FOUR PASSES, PAST A THIRD, HEALTHY, NO ACTION TAKEN, 0 GPU-h spent by the wake. 1,930 of 4,978 steps = 123,520 of 318,578 rows = 0.78 of …
+  ↳ expmon note: 197 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon campaign point arm-b-four-passes 3/10 "training 39% done: 1,930 of 4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4, 38 h left at 45.1 s/step, 0 NaN/OOM/traceback, restart 0; 25.3 of arm B's ~96 GPU-h spent (smoke 0.43 +…
+  ↳ point arm-b-four-passes = 3/10
+→ Bash: expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (103 rows: 84 results + 19 runs; 0 media files)
+Now I'll rewrite STATE.md wholesale.
+→ Bash: cat > campaign_passes/STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 23 · 2026-12-31 02:25 · model claude-opus-5 · window open until 2027-03-24 ⏎  ⏎ ## What this wake was for: …
+  ↳ 197 campaign_passes/STATE.md (+2 lines)
+→ Bash: expmon gripe --open --search "probe stale" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "training progress" 2>&1 | head -20
+  ↳ == 4 open report(s) matching 'probe stale', every machine, newest first == (+13 lines)
+→ Bash: expmon gripe --open --search "tqdm" 2>&1 | head -12; echo "=== 2 ==="; expmon gripe --open --search "point stalled" 2>&1 | head -12
+  ↳ == 1 open report(s) matching 'tqdm', every machine, newest first == (+11 lines)
+→ Bash: expmon gripe --show ec336139 2>&1 | head -25
+  ↳ expmon gripe: '--show' is not a gripe flag — NOTHING was logged. (+5 lines)
+→ Bash: expmon gripe --open --search "s/step" 3 2>&1 | head -20
+  ↳ == 2 open report(s) matching 's/step', every machine, newest first == (+5 lines)
+→ Bash: expmon gripe --same ec336139 "Same missing parse, different cost: for a RUNNING training the brief's grid RESULT and its Points block keep the LAST LLM WAKE's hand-typed probe, so this wake's 25-hour-old healthy stage-2 run (208752) was sho…
+  ↳ logged as a +1 of ec336139 (entry ecbd3677) -> /home/hdejean/.claude/feedback/ncp.log
+Daily check-in done. Everything is healthy and nothing needed launching.
+
+**Arm B (four passes of page pretraining) is 39% trained and clean.** Job 208752 on one A100: 1,930 of 4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4, at 45.1 s/step → about 38 hours left (24.9 h elapsed, ≈63 GPU-h projected, 84 h of wall clock asked, no preemption, `checkpoint-1750` on disk so a requeue resumes). Health from the job's own log: 0 NaN and 0 inf in 193 logged loss points (the 39 `inf` grep hits are the word `INFO` — checked, not assumed), 0 OOM, 0 traceback, 0 CUDA error, config check 2 differences / 0 unexpected.
+
+**The law's mid-run curve comparison, health only — a training loss decides nothing here.** Matched tenth by tenth of each run's own schedule, arm B's loss sits below arm A's everywhere (−0.53 at the start shrinking to −0.074 at epoch 0.7), which is what a continuation from an already-trained model must look like. Against arm A's own second pass, arm B's first 0.8 epoch means 0.7789 vs 0.8056. Not a result — the campaign's number is judge accuracy at gate 2.
+
+**The one real gap I closed this wake:** arm A's settled result had been sitting for a day without reaching the two sibling campaigns the owner linked to this one (`bidi`, `textonly`). Two news lines are now posted — the decision (two passes of page pretraining beat one by +2.08 pt judge accuracy on documents, pooled over two finetune seeds, 10,000 question-seed pairs, both seeds positive, no guard set lost, slots per page unchanged at 107.10) and the mechanism worth reusing (a longer stage 2 keeps its head start through the finetune: +2.9 pt before, +2.08 pt after — where a *new* stage-2 dataset led +2.3 pt before and ended at −0.9 / 0.0 pt after).
+
+0 submissions of the 1 allowed, 0 GPU-hours spent by the wake, no code touched, no job killed. The verifier found 0 unsupported claims in the last state file; the two `provisional:` ones stay provisional on purpose (each side of the comparison still rests on one page-pretraining run, so the *recipe* needs one repeat that this campaign cannot fund — ≈199 of its 210 GPU-hours are spent or committed).
+
+Nothing needed from you.
+→ StructuredOutput: {"summary": "Daily check-in on campaign passes while arm B (four passes of page pretraining) trains. Job 208752 is 39% through — 1,930 of 4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4, 45.1 s/step, ≈38 h left, ≈63 GPU-h proj…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.3569 turns=29 is_error=False denials=0
+== declared: {"summary": "Daily check-in on campaign passes while arm B (four passes of page pretraining) trains. Job 208752 is 39% through — 1,930 of 4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4, 45.1 s/step, ≈38 h left, ≈63 GPU-h projected, restart 0, checkpoint-1750 on disk. Health clean: 0 NaN / 0 inf in 193 logged loss points (the 39 \"inf\" grep hits are the word INFO, checked), 0 OOM, 0 traceback, 0 C…", "next": "wake-when", "wake_when": "job:208752 max 24h", "launched": [], "verdicts": [], "gripes": ["ecbd3677 (+1 of ec336139, gap): for a RUNNING training the brief's grid RESULT and Points keep the last LLM wake's hand-typed probe, so a healthy 25-hour stage-2 run showed as 'steps_done=26' and 'unchanged for 24 h' while it was at 1,930/4,978 — it reads as a stall and costs a full-model wake to disprove; the tick already tails the log for sensors, so have it parse the same tqdm line into steps_d…"]}
+== final:
+{"summary":"Daily check-in on campaign passes while arm B (four passes of page pretraining) trains. Job 208752 is 39% through — 1,930 of 4,978 steps = 123,520 of 318,578 rows = overall pass 2.8 of 4, 45.1 s/step, ≈38 h left, ≈63 GPU-h projected, restart 0, checkpoint-1750 on disk. Health clean: 0 NaN / 0 inf in 193 logged loss points (the 39 \"inf\" grep hits are the word INFO, checked), 0 OOM, 0 traceback, 0 CUDA error, config check 2 differences / 0 unexpected. Ran the law's mid-run curve comparison as health only (a loss decides nothing here): arm B sits below arm A at every matched tenth of the schedule (−0.53 → −0.074), and 0.7789 vs arm A's own second pass at 0.8056 — the shape a continuation must have, not evidence of a win. Closed a real gap: arm A's settled +2.08 pt result had never been posted to the two sibling campaigns the owner linked (bidi, textonly); two news lines went out. 0 submissions of 1 allowed, 0 GPU-h spent by the wake, no code edited, no job killed, no owner file touched. Verifier found 0 unsupported claims; the two provisional ones stay provisional (one page-pretraining run per side, so the recipe still needs one repeat this campaign cannot fund). STATE.md rewritten, point arm-b-four-passes 2/10 → 3/10, display refreshed.","next":"wake-when","wake_when":"job:208752 max 24h","launched":[],"verdicts":[],"gripes":["ecbd3677 (+1 of ec336139, gap): for a RUNNING training the brief's grid RESULT and Points keep the last LLM wake's hand-typed probe, so a healthy 25-hour stage-2 run showed as 'steps_done=26' and 'unchanged for 24 h' while it was at 1,930/4,978 — it reads as a stall and costs a full-model wake to disprove; the tick already tails the log for sensors, so have it parse the same tqdm line into steps_done / steps_total / s_per_step / eta"]}
+== rc=0 secs=433
+== verify: 16/18
+== codereview: none
