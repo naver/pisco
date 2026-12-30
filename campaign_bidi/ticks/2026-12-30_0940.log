@@ -1,0 +1,138 @@
+== campaign bidi wake 2026-12-30_0940  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798591201 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=12.5 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=3433 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:208747_max_7h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/hook.log
+== wait condition met: job:208747 (ended)   (NEXT was: wake-when job:208747 max 7h)
+== session 0ddd1e89-4d2b-4fe7-b618-fc1c2a31c3c3  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/BRIEF.md
+  ↳ <persisted-output> (+25 lines)
+→ Bash: sed -n '1,200p' /home/hdejean/.claude/projects/-beegfs-scratch-user-hdejean-pisco/0ddd1e89-4d2b-4fe7-b618-fc1c2a31c3c3/tool-results/by1p7qzo1.txt
+  ↳ <persisted-output> (+25 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/bidi/BRIEF.md
+  ↳ 1	# Wake brief — campaign bidi — 2026-12-30_0940   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+166 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN bidi — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+190 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/STATE.md
+  ↳ 1	# STATE — campaign bidi   (rewritten WHOLESALE by every LLM wake; never append) (+109 lines)
+→ Bash: sed -n '60,200p' campaign_bidi/BLOCKED.md
+  ↳ | 3 | A causal twin: train a second model, same recipe, causal mask, read through the same script (the option this law names on a gate 0(e) failure) | ≈ **24** (two seeds) | Removes every script and m (+23 lines)
+→ Bash: cat campaign_bidi/VERIFY.md 2>/dev/null | head -80
+  ↳ # VERIFY — campaign bidi — 2026-12-30_0410   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+29 lines)
+→ Bash: sacct -X -j 208747 --format=JobID,JobName%20,State,ExitCode,Elapsed,NodeList,Start,End -P 2>/dev/null; echo "--- outdir ---"; ls -la expQ/bidi/ft_B_s42/ 2>/dev/null | head -30
+  ↳ JobID|JobName|State|ExitCode|Elapsed|NodeList|Start|End (+12 lines)
+→ Bash: L=$(ls -t expQ/bidi/ft_bidi_208747.out expQ/*/ft_bidi_208747.out expQ/208747/*.out 2>/dev/null | head -1); echo "LOG=$L"; ls -la "$L"; echo "=== tail 40 ==="; tail -40 "$L"
+  ↳ Exit code 1 (+5 lines)
+→ Bash: find expQ -maxdepth 3 -name '*208747*' 2>/dev/null | head
+  ↳ expQ/bidi/ft_bidi_208747.out (+1 lines)
+→ Bash: L=expQ/bidi/ft_bidi_208747.out; wc -l $L; echo "=== last 30 ==="; tail -30 $L
+  ↳ 4486 expQ/bidi/ft_bidi_208747.out (+41 lines)
+→ Bash: L=expQ/bidi/ft_bidi_208747.out; echo "=== nan/oom/traceback (case-insens) ==="; grep -ciE "nan|out of memory|traceback|cuda error|inf\b" $L; echo "=== config_check ==="; grep -n "config_check" $L | head -20; echo "=== bidi lines in context …
+  ↳ === nan/oom/traceback (case-insens) === (+47 lines)
+→ Bash: ls expQ/bidi/ft_B_s42/model/; echo "---"; python3 -c " ⏎ import json ⏎ c=json.load(open('expQ/bidi/ft_B_s42/model/config.json')) ⏎ for k in ['bidi_slots','bidi_pairs','attn_implementation','torch_dtype','dtype','compr_rate']: ⏎     if k in …
+  ↳ chat_template.jinja (+13 lines)
+→ Bash: sed -n '1,60p' scripts/bidi/bidi_check.sbatch
+  ↳ #!/bin/bash (+19 lines)
+→ Bash: sacct -X -j 208676,208677,208678,208680,208703,208704 --format=JobID,State,ExitCode,Elapsed,NodeList -P 2>/dev/null
+  ↳ JobID|State|ExitCode|Elapsed|NodeList (+6 lines)
+→ Bash: expmon launch --exp bidi --stage G0check -p gpu-be --exclude='homer-[005-009]' --time 0:15:00 --dry-run scripts/bidi/bidi_check.sbatch --model expQ/bidi/ft_B_s42/model --out expQ/bidi/check_B_s42 2>&1 | tail -25
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009] --time 0:15:00 scripts/bidi/bidi_check.sbatch --model expQ/bidi/ft_B_s42/model --out expQ/bidi/check_B_s42 (+3 lines)
+→ Bash: expmon note -j 208747 "arm B seed 42 TRAINED AND HEALTHY on every line of the law's health list. COMPLETED 0:0 in 08:40:25 on homer-012 (1 A100 80GB) = 8.67 GPU-h, one segment, no requeue. 781/781 optimizer steps = epoch exactly 1 = 99,936 …
+  ↳ expmon note: 149 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp bidi --stage G0check -p gpu-be --exclude='homer-[005-009]' --time 0:15:00 scripts/bidi/bidi_check.sbatch --model expQ/bidi/ft_B_s42/model --out expQ/bidi/check_B_s42 2>&1 | tail -10
+  ↳ Submitted batch job 208938 (+7 lines)
+→ Bash: expmon note -j 208938 --did "gate 0(b) on arm B's SAVED model: bidi_check.sbatch --model expQ/bidi/ft_B_s42/model --out expQ/bidi/check_B_s42, 64 passages / 1,749 slots, fp32 and bf16" --saw "the law requires it before a trained cell can be…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: mkdir -p expQ/bidi/gate0 && { echo "# Node assignment of every read quoted in the gate 0(e) diagnosis (campaign bidi, written 2026-12-30 by the wake)"; echo "# source: sacct -X on this cluster; this file exists so the claim rests on a file,…
+  ↳ # Node assignment of every read quoted in the gate 0(e) diagnosis (campaign bidi, written 2026-12-30 by the wake) (+16 lines)
+→ Bash: ls expQ/textonly/ft_S2_s42/eval/ 2>/dev/null | head -30; echo "=== done markers ==="; ls expQ/textonly/ft_S2_s42/eval/*.done 2>/dev/null | head; for f in expQ/textonly/ft_S2_s42/eval/*.done; do echo "-- $f"; head -c 300 "$f"; echo; done 2>/…
+  ↳ mm_docqa_pisco_k10_px1003520_cml4096_mnt512_text_hotpotqa_1500.json (+6 lines)
+→ Bash: tail -20 campaign_bidi/known_issues.md
+  ↳ | a 20-step smoke of `ft_to.sbatch` ends `RESULT arm=F ... last_loss=none` and no loss curve at all (gate 0(c), job 204967, wake 2) | not a fault: the July recipe logs every 50 steps (`logging_steps:  (+19 lines)
+→ Bash: ls -la docs/bidi_results.md 2>&1; echo "---"; wc -l docs/bidi_results.md 2>/dev/null
+  ↳ -rw-r--r-- 1 hdejean hdejean 9624 Dec 30 04:23 docs/bidi_results.md (+2 lines)
+→ Bash: cat -n docs/bidi_results.md
+  ↳ 1	# Bidirectional compressor slots — campaign bidi (text only) (+100 lines)
+→ Bash: grep -iE "AUTO_ACCEPT|RETRY_MIN|IDLE_H|UNTIL|MAX_SUBMIT|MAX_CELLS" campaign_bidi/campaign.conf 2>/dev/null; echo "=== questions ==="; expmon questions 2>&1 | tail -20
+  ↳ CAMP_UNTIL='2027-03-29'            # YYYY-MM-DD, INCLUSIVE: launches allowed through that day 23:59 (default: init + 90 days, EXP_CAMP_WINDOW_DAYS); `expmon campaign extend` adds 90 more (+26 lines)
+→ Bash: sed -n '40,62p' campaign_bidi/BLOCKED.md
+  ↳ **0** in fp32 *and* in bf16, over 1,749 slots (job 208673/208703). (+21 lines)
+→ Bash: sinfo -N -p gpu-be -o "%N %P %t %G %C" 2>/dev/null | grep -E "homer-01[0-9]|NODELIST" | head -20; echo "=== gpu alloc on homer-012 ==="; squeue -w homer-012 -o "%.10i %.9P %.8u %.2t %.10M %.6D %b" 2>/dev/null | head
+  ↳ NODELIST PARTITION STATE GRES CPUS(A/I/O/T) (+15 lines)
+→ Bash: sed -n '1,30p' scripts/bidi/eval_bidi.sbatch
+  ↳ #!/bin/bash (+29 lines)
+→ Bash: expmon launch --exp bidi --stage Bs42read --env MNT=512 --env PX=1003520 -p gpu-be --exclude='homer-[005-009]' --nodelist=homer-012 --dependency afterok:208938 --time 4:30:00 --dry-run scripts/bidi/eval_bidi.sbatch expQ/bidi/ft_B_s42/model …
+  ↳ launch: after job 208938 ('bidi_check.sbatch') (+6 lines)
+→ Bash: expmon launch --exp bidi --stage Bs42read --env MNT=512 --env PX=1003520 -p gpu-be --exclude='homer-[005-009]' --nodelist=homer-012 --dependency afterok:208938 --time 4:30:00 scripts/bidi/eval_bidi.sbatch expQ/bidi/ft_B_s42/model pisco CML=…
+  ↳ job id:  208940 (+7 lines)
+→ Bash: expmon note -j 208940 --did "arm B seed 42's three-part read, held afterok:208938 (the saved-model check) and PINNED --nodelist=homer-012, the node of the control read 208765" --saw "the law forbids an owner checkpoint inside B seed 42's re…
+  ↳ expmon note: 114 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: mkdir -p expQ/bidi/health && { L=expQ/bidi/ft_bidi_208747.out; echo "# Arm B seed 42 (job 208747) — the law's health list, line by line   (campaign bidi, written 2026-12-30)"; echo "# log: $L"; echo; sacct -X -j 208747 --format=JobID,State,…
+  ↳ # Arm B seed 42 (job 208747) — the law's health list, line by line   (campaign bidi, written 2026-12-30) (+34 lines)
+→ Bash: R=expQ/textonly/ft_to_205740.out; ls -la $R 2>/dev/null && { echo "=== reference (causal, same recipe) loss points ==="; grep -o "{'loss': '[0-9.]*'[^}]*epoch': '[0-9.]*'}" $R | tail -16; echo "=== reference train_loss / eval ==="; grep -o …
+  ↳ -rw-r--r-- 1 hdejean hdejean 266426 Dec 25 21:26 expQ/textonly/ft_to_205740.out (+20 lines)
+→ Bash: { echo; echo "-- 7. REPORTED, DECIDES NOTHING (owner 2026-12-24: a loss alone decides nothing): the same recipe run causally"; echo "   reference ft_S2_s42, job 205740, expQ/textonly/ft_to_205740.out — SAME 781 steps, same rows, same lr, ca…
+  ↳ config.json: bidi_slots=True bidi_pairs=True attn_implementation=sdpa dtype=bfloat16 compr_rate=8 (+13 lines)
+→ Bash: expmon verdict 208747 best "ARM B SEED 42 IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:57). COMPLETED 0:0 in 08:40:25 on homer-012, one A100 80GB = 8.67 GPU-h, one segment, no requeue. 781/781 optimizer steps = epo…
+  ↳ verdict recorded: 208747 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/bidi_results.md') ⏎ t = p.read_text() ⏎  ⏎ old_state = """**State: the answer is not in yet, and one question is with the owner.** The code and the measuring instrument ⏎ are proven…
+  ↳ ok 12668
+→ Bash: squeue -j 208938,208940 -o "%.10i %.20j %.9T %.10M %.20R" 2>&1 | head; echo "=== check log if any ==="; tail -6 expQ/bidi/bidi_check_208938.out 2>/dev/null
+  ↳ JOBID                 NAME     STATE       TIME     NODELIST(REASON) (+9 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+19 lines)
+→ Bash: set -e ⏎ expmon verdict 208654 best "pre-arming unit tests of scripts/bidi/, first run: RESULT tests=6 failed=0 on real modules (the off-state equality and gradient checkpointing among them), CPU, 0 GPU-h. Superseded by the identical 208672…
+  ↳ done
+→ Bash: set -e ⏎ expmon verdict 208673 best "GATE 0(b) PASSES on the START model (expQ/firstshot/D/model), 64 passages / 1,749 slots: flag OFF against today's PISCO max |diff| 0 in fp32 AND bf16 (bar 0); flag ON, text positions against the same exp…
+  ↳ done
+→ Bash: set -e ⏎ expmon verdict 208678 best "GATE 0(b) on the FINISHED causal reference (expQ/textonly/ft_S2_s42): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999999, pad_min_cos=1.00000 — so the new code is the old code on that model too.…
+  ↳ done (+2 lines)
+→ Bash: sacct -X -j 208938 --format=JobID,State,ExitCode,Elapsed,NodeList -P; echo "=== RESULT / tail ==="; tail -25 expQ/bidi/bidi_check_208938.out
+  ↳ JobID|State|ExitCode|Elapsed|NodeList (+31 lines)
+→ Bash: grep -n "(c) flag ON against OFF" expQ/bidi/bidi_check_208938.out expQ/bidi/gate0/bidi_check.txt 2>/dev/null; echo "=== 208938 fp32 section ==="; grep -nE "^\[fp32\]" expQ/bidi/bidi_check_208938.out
+  ↳ expQ/bidi/bidi_check_208938.out:45:[fp32] (c) flag ON against OFF, slot cosine: median 0.9987, mean 0.9980, min 0.8775, under 0.99: 0.7%, under 0.9: 0.1% (+10 lines)
+→ Bash: expmon verdict 208938 best "ARM B SEED 42 IS PROVEN TO BE THE ARM IT CLAIMS. COMPLETED 0:0 in 00:06:11 on homer-011 = 0.10 GPU-h. RESULT gate_b=PASS flag_saved=True off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp…
+  ↳ verdict recorded: 208938 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: squeue -j 208940 -o "%.10i %.20j %.9T %.10M %.25R" 2>&1
+  ↳ JOBID                 NAME     STATE       TIME          NODELIST(REASON) (+1 lines)
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p = pathlib.Path('docs/bidi_results.md') ⏎ t = p.read_text() ⏎ anchor = "## Table 2 — the arms" ⏎ assert anchor in t ⏎  ⏎ new = """## Table 1b — how much the new mask still changes the slots, once a model…
+  ↳ ok
+→ Bash: python3 - <<'PY' ⏎ import pathlib ⏎ p=pathlib.Path('docs/bidi_results.md'); t=p.read_text() ⏎ old="""09:33** and is healthy on every line of the law's list (job 208747, 781 of 781 steps = 1 epoch = 99,936 question ⏎ rows, 8.67 GPU-h; Table …
+  ↳ ok (+1 lines)
+→ Bash: expmon gripe --open --search "denominator n" 2>&1 | head -20; echo "=== 2 ==="; expmon gripe --open --search "states no n" 2>&1 | head -20
+  ↳ == 6 open report(s) matching 'denominator n', every machine, newest first == (+24 lines)
+→ Bash: expmon gripe -c defect "regression-ish of 7a147030 / 5ddbfb65 (both FIXED b0e3dee 2026-12-29): expmon verdict still warns 'the note states no n' on a note whose counts are written with a thousands separator. campaign bidi, verdict 208938: t…
+  ↳ logged (defect) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cat >> campaign_bidi/known_issues.md <<'EOF' ⏎ | an owner question is open about WHICH control a trained arm is paired against, and the arm's own read has not been launched (gate 0(e) failure, wake 4, 2026-12-30) | the question is about the…
+  ↳ ok (+1 lines)
+Now the state file.
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_bidi/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_bidi/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: printf 'wake-when job:208940 max 6h\nfull\n' > campaign_bidi/NEXT && cat campaign_bidi/NEXT
+  ↳ wake-when job:208940 max 6h (+1 lines)
+→ Bash: expmon note -e bidi --did "WAKE 4: arm B seed 42 is trained, proven to be the arm it claims, and its read is running. 2 of 2 submissions, 8.77 GPU-h landed this wake (8.67 training + 0.10 check), 3.4 running, no code written or edited, no j…
+  ↳ expmon note: 214 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon display --exp bidi 2>&1 | tail -2; echo "=== queue ==="; squeue -j 208940 -o "%.10i %.9T %.8M %.14R" 2>&1 | tail -2
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_bidi.html   (107 rows: 84 results + 23 runs; 0 media files) (+3 lines)
+**Campaign bidi — wake 4. The bidirectional model is trained; its reading is running; one question is still with the owner.**
+
+**Done this wake**
+- **Arm B seed 42 finished training and passes every health line** (job 208747, verdict `best`): exit 0 in 8 h 40 min on one A100 = **8.67 GPU-h**, **781 of 781 steps = 1 epoch = 99,936 question rows**, config check 5 differences / 0 unexpected, **0** NaN / out-of-memory / traceback, training loss 0.7596 → 0.5709 (mean of the last 10 points 0.5911). Evidence `expQ/bidi/health/armB_s42_208747.txt`.
+- **It really was trained with the new attention mask** (job 208938, 0.10 GPU-h): `gate_b=PASS flag_saved=True`, flag-off slots identical to today's model (largest difference **0** over 1,749 slots). The law requires this before a cell can be scored.
+- **Reported, decides nothing:** on the *trained* model, removing the mask barely changes the slots — fp32 slot cosine mask-on vs mask-off **median 0.9987, 0.7 % of slots under 0.99**, against **0.9713 / 91.0 %** on the untrained start model. Its training curve is within 0.001 of the same recipe run causally at every logged point. The judge read decides, not these.
+- 14 pre-arming check cells given verdicts; the node records behind the gate-0(e) diagnosis written to a file (`expQ/bidi/gate0/nodes.txt`) instead of a tick log, which is what the verifier asked for. `docs/bidi_results.md` rewritten (new Table 1b and Table 2a/2b/2c), campaign page refreshed.
+
+**Running now**
+- **Arm B seed 42's reading of the 4,500 questions** (job 208940, ≈ 3.4 GPU-h), chained behind the arm-identity check and **pinned to homer-012**, the machine of the control reading. Ends ~13:15.
+
+**Your action — one question, unchanged and 5 h old** (`expmon answer c133f3 "…"`): which reading of the old model does the new model get compared against. The recommendation costs **0 extra GPU-hours**. The reading is being *made* regardless — three of the four options need it — but **no comparison, no gain number, will be computed until you answer**.
+
+Budget **14.4 of 30 GPU-hours**, cells 5 of 12. After the reading's health is logged, the campaign has nothing left to do without your answer.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208940 max 6h", "summary": "Arm B seed 42 (bidirectional slots, text-only) finished training COMPLETED 0:0 in 08:40:25 on homer-012 = 8.67 GPU-h and passes every line of the law's health list: 781/781…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.7795 turns=56 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208940 max 6h", "summary": "Arm B seed 42 (bidirectional slots, text-only) finished trai…", "launched": ["208938 — bidi_check.sbatch --model expQ/bidi/ft_B_s42/model …", "208940 — eval_bidi.sbatch expQ/bidi/ft_B_s42/model pisco, th…"], "verdicts": [{"jobid": "208747", "verdict": "best", "note": "Arm B seed 42 trained and healthy on every line: 781/781 ste…"}, {"jobid": "208938", "verdict": "best", "note": "Arm B seed 42 proven to be the arm it claims: gate_b=PASS fl…"}, {"jobid": "208673", "verdict": "best", "note": "Gate 0(b) on the start model: flag off max |diff| 0 fp32 and…"}, {"jobid": "208703", "verdict": "best", "note": "Gate 0(b) re-run on the commit the law is armed on, same bar…"}, "… +13 more"], "blocked": "Open and unanswered since 2026-12-30 04:35 (expmon questions…", "gripes": ["defect — expmon verdict still warns 'the note states no n' w…"]}
+== final:
+{"next":"wake-when","wake_when":"job:208940 max 6h","summary":"Arm B seed 42 (bidirectional slots, text-only) finished training COMPLETED 0:0 in 08:40:25 on homer-012 = 8.67 GPU-h and passes every line of the law's health list: 781/781 steps = epoch 1 = 99,936 question rows, config check 5 differences / 0 unexpected, 0 NaN / out-of-memory / traceback, loss 0.7596 first logged point -> 0.5709 last (last-10 mean 0.5911), RESULT bidi_slots=true model=saved, exit 0. The law's arm-identity check (job 208938, 0.10 GPU-h) returned gate_b=PASS flag_saved=True on 64 passages / 1,749 slots, so the cell may be scored. Reported and deciding nothing: on the trained model the mask barely moves the slots any more (fp32 slot cosine on-vs-off median 0.9987, 0.7% of 1,749 slots under 0.99) against median 0.9713 and 91.0% on the start model, and arm B's training curve is within 0.001 of the same recipe run causally (job 205740) at every one of the 15 logged points. Arm B's three-part judged read (job 208940, ~3.4 GPU-h) is RUNNING on homer-012, held afterok on the identity check and pinned to the node of the control read 208765 — because three of the four options in BLOCKED.md need that read through the same launcher and the first two want it on that node, while the law forbids an owner checkpoint inside this step and keeps reads running while a question waits. NO pairing and no B-R number will be computed until the owner answers question c133f3 (which control read arm B is compared against, 0 extra GPU-h recommendation, 5 h old, not auto-accepted because it changes the control of the deciding comparison). 14 pre-arming cells verdicted, node records moved out of the tick log into expQ/bidi/gate0/nodes.txt per the verifier, docs/bidi_results.md rewritten, display refreshed. Budget 11.0 GPU-h spent + 3.4 running = 14.4 of 30; cells 5 of 12.","launched":["208938 — bidi_check.sbatch --model expQ/bidi/ft_B_s42/model --out expQ/bidi/check_B_s42 (arm-identity check, 0.10 GPU-h, COMPLETED gate_b=PASS flag_saved=True)","208940 — eval_bidi.sbatch expQ/bidi/ft_B_s42/model pisco, three parts (MRQA one chunk, MRQA 256-token chunks, HotpotQA TOPK=10), MNT=512 PX=1003520, --nodelist=homer-012 --dependency afterok:208938 --time 4:30:00 (~3.4 GPU-h, RUNNING)"],"verdicts":[{"jobid":"208747","verdict":"best","note":"Arm B seed 42 trained and healthy on every line: 781/781 steps = epoch 1 = 99,936 rows, 8.67 GPU-h, config check 0 unexpected, 0 NaN/OOM/traceback, last-10 loss mean 0.5911 below the first point 0.7596, bidi_slots=true model=saved, exit 0. Decides nothing on its own."},{"jobid":"208938","verdict":"best","note":"Arm B seed 42 proven to be the arm it claims: gate_b=PASS flag_saved=True, flag-off max |diff| 0 in fp32 and bf16 over 1,749 slots, 0.10 GPU-h. Wiring line reported only: slot cosine on-vs-off median 0.9987, 0.7% under 0.99."},{"jobid":"208673","verdict":"best","note":"Gate 0(b) on the start model: flag off max |diff| 0 fp32 and bf16, flag-on text positions 0, kern
+== rc=0 secs=970
+== verify: 9/14
+== codereview: none

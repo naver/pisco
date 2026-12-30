@@ -5,13 +5,16 @@ slot, that slot sees only what came before it. Does letting the slots of one chu
 directions** give the decoder better slots to answer from? One variable: the compressor's attention mask. Text
 only, at 8 text tokens per slot, against the recorded text-only reference of campaign textonly.
 
-**State: the answer is not in yet, and one question is with the owner.** The code and the measuring instrument
-are proven. The one trained model the question needs is training (job 208747, 300 of 781 steps at 04:15, about
-8.6 GPU-h in total). The last gate-0 check **did not meet its bar**: two runs of the *same* reference model, one
-by this campaign's script and one recorded earlier, disagree on 30 of 1,500 and 19 of 1,500 verdicts (bar: 0), and
-on 19% and 13% of the answer texts. The cause is not the judge, not the inputs and not this campaign's code; the
-only candidate left is the machine the job landed on (see Table 1a). Until the owner answers
-`campaign_bidi/BLOCKED.md`, no reading of the trained model is paired with anything.
+**State: the bidirectional model is trained, its reading is running, and one question is with the owner.** The
+code and the measuring instrument are proven. The one trained model the question needs **finished on 2026-12-30 at
+09:33** and is healthy on every line of the law's list (job 208747, 781 of 781 steps = 1 epoch = 99,936 question
+rows, 8.67 GPU-h; Table 2), and the separate check that it really was *trained* with the new mask has passed
+(job 208938). Its reading of the 4,500 questions is running on the same machine as its control reading. The last gate-0 check **did not meet
+its bar**: two runs of the *same* reference model, one by this campaign's script and one recorded earlier,
+disagree on 30 of 1,500 and 19 of 1,500 verdicts (bar: 0), and on 19% and 13% of the answer texts. The cause is
+not the judge, not the inputs and not this campaign's code; the only candidate left is the machine the job landed
+on (see Table 1a). **Until the owner answers `campaign_bidi/BLOCKED.md`, no reading of the trained model is paired
+with anything** — the reading is being made, its score is not being compared.
 Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 
 ## Table 1 — gate 0: is the test sound before any training hour is spent?
@@ -27,7 +30,7 @@ Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 | 0(b) the new forward, flag ON | largest difference at the TEXT positions against the same explicit mask with nothing opened | 1,749 slots | **0** | 0 | **PASS** |
 | 0(b) two attention code paths | smallest slot cosine, explicit mask with nothing opened against the flag off, fp32 | 1,749 slots | **1.000000** | ≥ 0.9999 | **PASS** |
 | 0(b) no padding leak | smallest slot cosine, a passage alone against the same passage padded in a batch of 8, fp32 | 1,749 slots | **1.000000** | ≥ 0.999 | **PASS** |
-| 0(c) wiring: does the mask reach the slots | slot cosine with the flag ON against OFF, fp32, on the start model (reported, never a stop rule — owner 2026-12-30) | 1,749 slots | median **0.9713**, minimum 0.8223, 91.0% under 0.99 | minimum under 0.99 | **PASS (wiring confirmed)** |
+| 0(c) wiring: does the mask reach the slots | slot cosine with the flag ON against OFF, fp32, on the start model (reported, never a stop rule — owner 2026-12-30) | 1,749 slots | median **0.9713**, minimum 0.8223, 91.0% under 0.99 | minimum under 0.99 | **PASS (wiring confirmed)** — on the *trained* model it is median 0.9987, see Table 1b |
 | 0(d) plumbing | a 20-step smoke of each arm: steps run, config check, saved flag, speed | 20 steps = 2,560 rows | 20/20, config check 0 unexpected, training loss 1.334 (B) / 1.283 (K), `bidi_slots=true` in the saved model, 40 s/step | the path runs and the model carries its arm | **PASS** |
 | 0(e) do the two read paths pair | verdicts differing between this campaign's read script and the recorded read of the SAME reference model, out-of-domain text in 256-token chunks | 1,500 | **30** (2.0%) | 0 | **FAIL** |
 | 0(e) do the two read paths pair | same, multi-hop text at 10 paragraphs | 1,500 | **19** (1.3%) | 0 | **FAIL** |
@@ -70,21 +73,80 @@ be told apart from the effect being measured.
 
 **A correction this project should carry beyond this campaign.** `docs/lost_questions.md` section 3 records "the
 same model read again by another job changes 0 verdicts, answer texts identical too". The three jobs behind that
-line — 195853, 196288, 196714 — all ran on **homer-010**, the same machine as the read they were compared with. So
+line — 195853, 196288, 196714 — all ran on **homer-010**, the same machine as the read they were compared with
+(the node records are now in `expQ/bidi/gate0/nodes.txt`; the three job numbers themselves were recovered from the
+result files' own done-markers, not from that document, and those three were page reads while gate 0(e) is a text
+read — so this correction is a warning, not a measurement). So
 reads are reproducible *on one machine*; across machines they are not, by about 1.3 to 2.0% of verdicts and about
 half a point of score. Every campaign that pairs a fresh read against a recorded one carries that term.
 
+## Table 1b — how much the new mask still changes the slots, once a model is trained
+
+Reported by the law, never a pass-or-fail condition (`CAMPAIGN.md:57`, owner 2026-12-30). Each row loads one model
+twice — once with the slots allowed to see each other, once without — and compares the memory slots the compressor
+writes for the same 64 passages (1,749 slots), in fp32. A cosine of 1.000 means the mask changed nothing.
+
+| model, same 64 passages / 1,749 slots | slot cosine, mask ON against OFF: median ↑ | minimum | share of slots under 0.99 | job |
+|---|---|---|---|---|
+| the **start** model, before any question finetune (`expQ/firstshot/D/model`) | 0.9713 | 0.8223 | **91.0 %** | 208673 |
+| after **20 steps** of the bidirectional finetune (smoke) | 0.9993 | — | 0.1 % under 0.9 | 208677 |
+| **arm B seed 42, after a full bidirectional epoch** (99,936 rows) | **0.9987** | 0.8775 | **0.7 %** | 208938 |
+| the finished **causal** reference `ft_S2_s42`, for comparison | 0.9909 | — | 3.9 % under 0.9 | 208678 |
+
+**In plain words.** Before any finetuning, switching the mask on moves almost every slot (91 % of them by more
+than a hundredth). After the finetune — bidirectional or causal — it moves almost none. Whatever the finetune
+teaches the compressor, it makes the slots it writes largely *independent* of whether they were allowed to see
+each other. That is a reading, not the answer: whether the trained model answers questions better is decided by
+the judge on 1,500 questions per set (job 208940, running), not by a cosine.
+
 ## Table 2 — the arms
 
-Nothing to report yet: **arm B at seed 42 is training** (job 208747, 99,936 rows = 1 epoch = 781 steps, start
-`expQ/firstshot/D/model`, lr 1e-4, batch 4 × 32, chunks of 256 tokens, bf16, seed 42) and its read has not run.
-Its control **R** is now in question (see Table 1a and `campaign_bidi/BLOCKED.md`): either the reading of the
-reference made by this campaign's own script on the same machine (job 208765: out-of-domain text in 256-token
-chunks **72.3 %**, multi-hop text at 10 paragraphs **71.7 %**), or the recorded text reference
-`expQ/textonly/ft_S2_s42` / `ft_S2_s43` (judge accuracy ↑:
-out-of-domain text in 256-token chunks **71.7 / 71.7 %**, multi-hop text at 10 paragraphs **71.3 / 70.9 %**;
-uncompressed decoder on the same questions **80.7 / 81.2 %**; wrong-document floor **12.6 / 9.5 %**; 8 text
-tokens per slot, 53.3 slots per question). Seed 43 of arm B runs only if seed 42 gains on one of the two sets.
+**No judged score yet.** Arm B at seed 42 is **trained**; its reading of the questions is running and nothing has
+been paired with anything.
+
+### 2a — arm B seed 42, the training (job 208747): healthy on every line of the law's list
+
+| line of the law's health list | bar | measured |
+|---|---|---|
+| steps run | 781 of 781 = epoch exactly 1 = 99,936 question rows | **781 / 781, epoch 1, 99,936 rows** |
+| NaN, infinite loss, out of memory, traceback, CUDA error (whole 4,486-line log) | 0 | **0** |
+| config check against the frozen recipe | 0 unexpected differences | **5 differences, 0 unexpected** — all five on the law's allow-list |
+| training loss, mean of the last 10 logged points | below the run's own first logged point (0.7596) | **0.5911** |
+| the launcher's own result line | `bidi_slots=true model=saved` | **`RESULT arm=B seed=42 rows=100000 last_loss=0.5709 train_loss=0.6169 bidi_slots=true model=saved`**, exit code 0 |
+| the saved model carries the arm | `bidi_slots: true` in its `config.json` | **true** (plus `bidi_pairs: true`, `attn_implementation: sdpa`, `dtype: bfloat16`, 8 tokens per slot) |
+| it was *trained* that way, not only labelled | `gate_b=PASS`, `flag_saved=True` | **both** — job 208938, COMPLETED exit 0 in 6 min = 0.10 GPU-h, on the same 64 passages / 1,749 slots (flag off against today's model: largest slot difference **0** in fp32 and bf16) |
+
+COMPLETED exit 0 in 8 h 40 min on one A100 (homer-012) = **8.67 GPU-h**, one segment, no requeue. Recipe: start
+`expQ/firstshot/D/model`, 99,936 rows of `maxoul/pisco_finetuning_data` = 1 epoch = 781 steps, lr 1e-4, batch
+4 × 32, chunks of 256 tokens, bf16, seed 42. Evidence `expQ/bidi/health/armB_s42_208747.txt`.
+
+### 2b — reported, decides nothing: the same recipe run with the ordinary causal mask
+
+The reference `ft_S2_s42` (job 205740) is the *same* 781 steps over the *same* rows at the *same* learning rate,
+with the compressor's ordinary left-to-right mask. The two training curves sit on top of each other.
+
+| training-loss point (↓, nats; decides nothing — owner 2026-12-24) | arm B, slots see each other | reference, causal | difference |
+|---|---|---|---|
+| first logged point | 0.7596 | 0.7603 | −0.0007 |
+| last logged point | 0.5709 | 0.5710 | −0.0001 |
+| mean over the whole run | 0.6169 | 0.6166 | +0.0003 |
+| held-out set at epoch 1 (n = **64 rows** only) | 0.5718 | 0.5834 | −0.0116 |
+
+In plain words: switching the mask on changed what the model *learned to predict* by almost nothing. That is not
+the campaign's answer — the question is decided by whether a judge marks the model's answers right on 1,500
+questions per set, not by a loss — but it is consistent with the prediction written before any cell ran
+(`CAMPAIGN.md:161`: the gain lands between −1 and +1.5 pt, because the compressor was pretrained causally and the
+new mask reaches only 8 of its 32 layers).
+
+### 2c — the control **R** is still in question
+
+Either the reading of the reference made by this campaign's own script on the same machine (job 208765:
+out-of-domain text in 256-token chunks **72.3 %**, multi-hop text at 10 paragraphs **71.7 %**), or the recorded
+text reference `expQ/textonly/ft_S2_s42` / `ft_S2_s43` (judge accuracy ↑: out-of-domain text in 256-token chunks
+**71.7 / 71.7 %**, multi-hop text at 10 paragraphs **71.3 / 70.9 %**). On the same questions the uncompressed
+decoder scores **80.7 / 81.2 %** and the reference answering from the *wrong* documents scores **12.6 / 9.5 %**;
+compression throughout is 8 text tokens per slot, 53.3 slots per question. See Table 1a and
+`campaign_bidi/BLOCKED.md`. Seed 43 of arm B runs only if seed 42 gains on one of the two sets.
 
 ## Table 3 — the one answer
 
