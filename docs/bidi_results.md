@@ -5,17 +5,26 @@ slot, that slot sees only what came before it. Does letting the slots of one chu
 directions** give the decoder better slots to answer from? One variable: the compressor's attention mask. Text
 only, at 8 text tokens per slot, against the recorded text-only reference of campaign textonly.
 
-**State: the bidirectional model is trained, it has been read, and one question is with the owner.** The code and
-the measuring instrument are proven. The one trained model the question needs **finished on 2026-12-30 at 09:33**
-and is healthy on every line of the law's list (job 208747, 781 of 781 steps = 1 epoch = 99,936 question rows,
-8.67 GPU-h; Table 2a), the separate check that it really was *trained* with the new mask has passed (job 208938),
-and its reading of the 4,500 questions **finished at 13:01, healthy on every line** (job 208940, 3.16 GPU-h;
-Table 2c). The last gate-0 check **did not meet its bar**: two runs of the *same* reference model, one by this
-campaign's script and one recorded earlier, disagree on 30 of 1,500 and 19 of 1,500 verdicts (bar: 0), and on 19%
-and 13% of the answer texts. The cause is not the judge, not the inputs, not this campaign's code and **not the
-graphics card** (Table 1c, measured 2026-12-30 at 0 GPU-h); the candidate left is the machine the job landed on
-(Table 1a). **Until the owner answers `campaign_bidi/BLOCKED.md`, no score of the trained model is paired with
-anything** — the reading has been made, it is not being compared.
+**ANSWER (2026-12-31): no gain registered. The bidirectional mask does not get carried to the page chains.**
+Letting the memory slots of a chunk see each other during the question finetune changes the score by
+**−0.20 pt** on out-of-domain text read in 256-token chunks (95% CI −1.9 to +1.5 pt, 93 questions won against 96
+lost of 1,500, McNemar p 0.88) and **−1.33 pt** on multi-hop text at 10 paragraphs (CI −3.1 to +0.5 pt), against
+the same recipe with today's causal mask. The bar was **+1.5 pt**, written before any cell ran. Neither set is
+even above zero, so the law's seed rule closed the campaign at **one seed** instead of spending 12 more GPU-hours
+on a second one. Table 2e has every number; Table 3 states what this does and does not close.
+
+**How it got there.** The code and the measuring instrument were proven before a training hour was spent (Table
+1). The one trained model finished 2026-12-30 at 09:33, healthy on every line of the law's list (job 208747, 781
+of 781 steps = 1 epoch = 99,936 question rows, 8.67 GPU-h; Table 2a); a separate check proved it really was
+*trained* with the new mask (job 208938); its reading of the 4,500 questions finished at 13:01, healthy on every
+line (job 208940, 3.16 GPU-h; Table 2c). One gate-0 check **did not meet its bar**: two runs of the *same*
+reference model, one by this campaign's script and one recorded five days earlier, disagree on 30 of 1,500 and 19
+of 1,500 verdicts (bar: 0) and on 19% and 13% of the answer texts — not the judge, not the inputs, not this
+campaign's code and not the graphics card (Tables 1a and 1c), the candidate left being the machine the job landed
+on. That is why the comparison above uses **this campaign's own reading of the reference model, made by the same
+script on the same machine** (job 208765) — the owner's decision of 2026-12-31 (`REQUEST`, answering
+`BLOCKED.md`). The recorded reference numbers are reported beside it in Table 2e with that offset named
+(+0.5 pt on both sets): against them arm B reads +0.33 / −0.87 / −1.07 pt, the same answer.
 
 Law: `campaign_bidi/CAMPAIGN.md`. Live state: `campaign_bidi/STATE.md`.
 
@@ -84,6 +93,13 @@ while gate 0(e) is a text read). Two of them (196288 and 196714) did sit on **di
 machine and agreed byte for byte (Table 1c), so the line is a real cross-card result. So reads are reproducible
 *on one machine*; across machines they are not, by about 1.3 to 2.0% of verdicts and about half a point of
 score. Every campaign that pairs a fresh read against a recorded one carries that term.
+
+**Settled, 2026-12-31:** the owner answered this campaign's question (`REQUEST`, "yes" to option 1): arm B is
+paired against **this campaign's own read** of the reference, job 208765, made by the same script on the same
+machine — 0 extra GPU-hours. The recorded read stays in Table 2e beside it with this +0.5 pt offset named. The
+alternative the law offered on a gate 0(e) failure, a causal twin trained at both seeds (≈ 24 GPU-h), was not
+taken: it does not fit the 30 GPU-h budget and the owner had already declined a new causal control on
+2026-12-30.
 
 ## Table 1b — how much the new mask still changes the slots, once a model is trained
 
@@ -193,20 +209,64 @@ By source, judge accuracy ↑ (%, full system), 250 questions each: out-of-domai
 88.8, DROP 67.6, DuoRC 55.6, RACE 54.0, RelationExtraction 86.8, TextbookQA 79.6; multi-hop text — bridge 69.67
 (n 1,197), comparison 73.27 (n 303). Evidence `expQ/bidi/health/armB_s42_read_208940.txt`.
 
-### 2d — the control **R** is still in question
+### 2d — the control **R**: settled by the owner, 2026-12-31
 
-Either the reading of the reference made by this campaign's own script on the same machine (job 208765:
-out-of-domain text in 256-token chunks **72.3 %**, multi-hop text at 10 paragraphs **71.7 %**), or the recorded
-text reference `expQ/textonly/ft_S2_s42` / `ft_S2_s43` (judge accuracy ↑: out-of-domain text in 256-token chunks
-**71.7 / 71.7 %**, multi-hop text at 10 paragraphs **71.3 / 70.9 %**). On the same questions the uncompressed
-decoder scores **80.7 / 81.2 %** and the reference answering from the *wrong* documents scores **12.6 / 9.5 %**;
-compression throughout is 8 text tokens per slot, 53.3 slots per question. See Table 1a and
-`campaign_bidi/BLOCKED.md`. Seed 43 of arm B runs only if seed 42 gains on one of the two sets.
+The control is the reading of the reference model made by **this campaign's own script, on the same machine**
+(job 208765, `expQ/bidi/ref_S2_s42/eval/`): out-of-domain text in 256-token chunks **72.27 %**, multi-hop text at
+10 paragraphs **71.73 %**. Owner's words, `REQUEST` 2026-12-31 18:52: "yes" to the recommendation of
+`BLOCKED.md` — option 1, 0 extra GPU-hours. The recorded text reference `expQ/textonly/ft_S2_s42` (**71.73 %** and
+**71.27 %**) stays in the table beside it, with the offset between the two readings named (+0.5 pt on each set,
+Table 2e). The reference answering from the *wrong* documents scores **12.60 / 9.47 %** (jobs 206936 / 206990),
+the uncompressed decoder **80.7 / 81.2 %**; compression throughout is 8 text tokens per slot (54.6 slots per
+question chunked, 53.3 one chunk, 177.3 on multi-hop text).
+
+### 2e — GATE 1, THE DECIDING TABLE (arm B seed 42, judge accuracy ↑ in %, n 1,500 paired questions per cell)
+
+Positive = the bidirectional mask is better. Bar, written before any cell ran: **+1.5 pt** with the 95% interval
+above 0, and positive at both seeds. Jobs 210256 (all twelve pairings, `expQ/bidi/gate1/pooled.md`) and 210257
+(the deciding set's exact counts), both CPU, **0 GPU-h**.
+
+| comparison (text, 1,500 questions each) | arm B ↑ (%) | control ↑ (%) | **B − R (pt)** | 95% CI (pt) | won / lost | McNemar p | verdict against the +1.5 pt bar |
+|---|---|---|---|---|---|---|---|
+| **DECIDES — out-of-domain text, 256-token chunks**, vs this campaign's read of the reference (208765) | 72.07 | 72.27 | **−0.20** | [−1.9, +1.5] | 93 / 96 (net −3) | 0.884 | **no gain registered** |
+| **DECIDES — multi-hop text, 10 paragraphs**, vs the same read (208765) | 70.40 | 71.73 | **−1.33** | [−3.1, +0.5] | net −20 | not computed | **no gain registered** |
+| reported — out-of-domain text, 256-token chunks, vs the RECORDED reference read | 72.07 | 71.73 | +0.33 | [−1.4, +2.0] | net +5 | not computed | same answer |
+| reported — multi-hop text, 10 paragraphs, vs the RECORDED reference read | 70.40 | 71.27 | −0.87 | [−2.7, +0.9] | net −13 | not computed | same answer |
+| reported — out-of-domain text, one chunk, vs the RECORDED reference read | 71.93 | 73.00 | −1.07 | [−2.8, +0.7] | net −16 | not computed | same answer |
+| the offset between the two readings of the SAME reference model — out-of-domain text, chunks (here the two columns are: this campaign's read, then the recorded read — no arm is involved) | 72.27 | 71.73 | +0.53 | [−0.2, +1.3] | net +8 | — | why the first row is the deciding one |
+| the same offset — multi-hop text (again: this campaign's read, then the recorded read) | 71.73 | 71.27 | +0.47 | [−0.1, +1.1] | net +7 | — | — |
+
+Per source on the deciding set (250 questions each, B − R in pt): BioASQ +1.2, DROP +0.8, DuoRC −1.2, RACE −0.4,
+RelationExtraction −0.4, TextbookQA −1.2. No source moves beyond its own interval.
+
+**Gap to the uncompressed decoder on the same questions** (owner's good-enough bar: within 2 pt at ≤ 8 tokens per
+slot — **not met, and not met by the causal reference either**): out-of-domain text in chunks **+8.6 pt**, one
+chunk **+8.7 pt**, multi-hop text **+10.8 pt**. The reference's own gaps are +8.9 and +9.9 pt, so the
+bidirectional mask neither closes nor widens that distance by more than the instrument resolves.
+
+**The instrument, re-derived on these same files in the same job** (blocking control, `CAMPAIGN.md:55`): the
+uncompressed decoder minus the reference recovers **+8.9** and **+9.9 pt** exactly, every file paired with itself
+gives **0.000** on all twelve lines, `RESULT pooled_controls=PASS`.
+
+**Seed 43 was never trained.** The law's seed rule (`CAMPAIGN.md:33`, owner 2026-12-30) opens it only if seed
+42's B − R is above 0 on one of the two deciding sets. Neither is. The campaign therefore closes at one seed and
+keeps the 12.2 GPU-hours it would have cost.
 
 ## Table 3 — the one answer
 
-Not yet. It is due when arm B has been read at seed 42 (and at seed 43 if the seed rule opens it): carry the
-bidirectional mask to the page training chains, or keep the causal compressor.
+**Do not carry the bidirectional mask to the page training chains. The chains keep the causal compressor.**
+
+No gain registered at one seed, n 1,500 per set: −0.20 pt on out-of-domain text in 256-token chunks and −1.33 pt
+on multi-hop text at 10 paragraphs, both inside the ±1.5 pt band the law calls "nothing is a result", neither
+above zero. This is **not** a finding that the two masks are equal: it is that no difference was registered by a
+test that resolves about 1.5 pt at this size. Spent: **14.2 of the 30 GPU-hours** the owner allowed.
+
+One reading to carry forward, reported and deciding nothing: after a single bidirectional epoch **the slots stop
+caring about the mask** — switching it off moves 0.7% of slots below cosine 0.99, against 91.0% on the start
+model (Table 1b). The model appears to have learned slots that do not depend on seeing their neighbours.
+
+**The drafter's written prediction was right**: "B − R lands between −1 and +1.5 pt pooled, i.e. at or below the
+bar, because the compressor was pretrained causally and only a quarter of its layers see the new mask."
 
 **Scope, fixed before any cell ran:** the new attention pattern was switched on only for the 781-step question
 finetune of a compressor that was **pretrained causally**, and it reaches **8 of its 32 layers** (the

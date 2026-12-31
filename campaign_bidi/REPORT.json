@@ -1,0 +1,523 @@
+{
+ "label": "bidi",
+ "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_bidi",
+ "generated": "2026-12-31 19:25",
+ "mission": "Successor of campaign 'textonly' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_textonly/REPORT.md). **Campaign textonly's last two jobs (finetune 208610, its read 208611) are its own: never touch, kill or re-read them.** **The question (owner, pisco chat 2026-12-29, `campaign_bidi/QUESTION.md:9-13`): does a bidirectional compressor \u2014 the compressor's attention sees later `<MEM>` slots too, instead of only what comes before \u2014 give slots the decoder answers better from than today's causal compressor? Text-only first, on the text-only reference of campaign textonly, at 8 tokens per slot, two seeds, judge accuracy paired per question against the causal reference and against the uncompressed decoder. Leave ONE answer: bidirectional is worth carrying to the page chain, or it is not.** It is one variable: the attention pattern of the compressor. The decision it serves: whether the next training chains keep the causal compressor. **Owner decisions, pisco chat 2026-12-30 \u2014 \"take your picks and arm it\", answering the chat's three questions and its note that the guessed lines of this law were the owner's to confirm:** (1) **no new causal control is trained**: the bidirectional model is compared with the recorded text reference, which is the same recipe (first rule under the arms table); **seed 42 first, seed 43 only if seed 42 is positive**; (2) \"does the mask move the slots\" is a **wiring check, not a stop rule**; (3) the form is **slots see each other, the text stays causal**; (4) **30 GPU-h** (the chat's figures: 12 for the first seed, 12 more for the second, plus the read-path check and a reserve).",
+ "window": [
+  "2026-12-30",
+  "2026-12-31"
+ ],
+ "until": "2027-03-29",
+ "over": false,
+ "ticks": 85,
+ "wakes": 6,
+ "wakes_bad": 0,
+ "wakes_usage_limit": 0,
+ "gpu_h": 15.7,
+ "gpu_h_final_attempts": 15.7,
+ "card_h": 0,
+ "idle_max_h": 29.6,
+ "idle_counted_h": 0.6058333333333366,
+ "not_idle_h": {
+  "waiting for the owner": 29.0,
+  "with its jobs queued": 0.0,
+  "with the model held (a usage limit or a cap)": 0.0
+ },
+ "idle_flag": false,
+ "settled": [
+  {
+   "jobid": "210257",
+   "verdict": "best",
+   "arm": "kind=qgen_cpu script=paired_judge.py args=expQ/bidi/ft_B_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json_expQ/bidi/ref_S2_s42/eval/m",
+   "note": "THE DECIDING SET, EXACT COUNTS. CPU, 0 GPU-h, COMPLETED 0:0 in 3 s. Arm B seed 42 against this campaign's own read of the reference, out-of-domain text in 256-token chunks, n 1,500 paired (arm FIRST on the command line, so the printed diff IS B - R; known_issues row 89). judge accuracy .721 vs .723, diff -0.002 pt-equivalent -0.20 pt, SE 0.009, 95% CI [-0.019, +0.017], won 93 / lost 96 = net -3 questions of 1,500, McNemar p 0.884. Per source (250 each): BioASQ +1.2, DROP +0.8, DuoRC -1.2, RACE -0.4, RelationExtraction -0.4, TextbookQA -1.2 pt; no source moves beyond its own interval. Nothing distinguishes the two masks on this set. Evidence expQ/qgen/cpu_210257.out",
+   "text": "THE DECIDING SET, EXACT COUNTS. CPU, 0 GPU-h, COMPLETED 0:0 in 3 s. Arm B seed 42 against this campaign's own read of the reference, out-of-domain text in 256-token chunks, n 1,500 paired (arm FIRST on the command line, so the printed diff IS B - R; known_issues row 89). judge accuracy .721 vs .723, diff -0.002 pt-equivalent -0.20 pt, SE 0.009, 95% CI [-0.019, +0.017], won 93 / lost 96 = net -3 questions of 1,500, McNemar p 0.884. Per source (250 each): BioASQ +1.2, DROP +0.8, DuoRC -1.2, RACE -0.4, RelationExtraction -0.4, TextbookQA -1.2 pt; no source moves beyond its own interval. Nothing distinguishes the two masks on this set. Evidence expQ/qgen/cpu_210257.out \u2014 job 210257, best",
+   "jobs": [
+    "210257"
+   ]
+  },
+  {
+   "jobid": "210256",
+   "verdict": "best",
+   "arm": "kind=qgen_cpu script=slice_pairs.py args=--pooled_campaign_bidi/gate1_pairs.tsv_--out_expQ/bidi/gate1",
+   "note": "GATE 1 IS READ AT SEED 42 AND REGISTERS NO GAIN. CPU, 0 GPU-h, COMPLETED 0:0 in 14 s. Control: the owner's REQUEST of 2026-12-31 ('yes' = BLOCKED option 1) makes the control this campaign's OWN read of the reference, job 208765, same launcher and same node (homer-012) as arm B's read 208940. DECIDING, n 1,500 paired per set, seed 42: B - R = -0.002 (-0.20 pt) [-0.019, +0.015] on out-of-domain text in 256-token chunks and -0.013 (-1.33 pt) [-0.031, +0.005] on multi-hop text at 10 paragraphs. Both inside the +-1.5 pt band and NEITHER above 0, so the law's seed rule (CAMPAIGN.md:33) closes the campaign at one seed. REPORTED: against the RECORDED reference read +0.003 / -0.009 / -0.011 (chunked, HotpotQA, one chunk); gap to the uncompressed decoder +8.6 / +8.7 / +10.8 pt (good-enough bar 2 pt, not met); the two reads of the same reference model differ by +0.005 on both sets. Blocking known positives re-derived on the same files: +0.089 and +0.099 exactly, self-pair 0.000 on all 12 lines, RESULT pooled_controls=PASS. Evidence expQ/bidi/gate1/pooled.md and expQ/qgen/cpu_210256.out",
+   "text": "GATE 1 IS READ AT SEED 42 AND REGISTERS NO GAIN. CPU, 0 GPU-h, COMPLETED 0:0 in 14 s. Control: the owner's REQUEST of 2026-12-31 ('yes' = BLOCKED option 1) makes the control this campaign's OWN read of the reference, job 208765, same launcher and same node (homer-012) as arm B's read 208940. DECIDING, n 1,500 paired per set, seed 42: B - R = -0.002 (-0.20 pt) [-0.019, +0.015] on out-of-domain text in 256-token chunks and -0.013 (-1.33 pt) [-0.031, +0.005] on multi-hop text at 10 paragraphs. Both inside the +-1.5 pt band and NEITHER above 0, so the law's seed rule (CAMPAIGN.md:33) closes the campaign at one seed. REPORTED: against the RECORDED reference read +0.003 / -0.009 / -0.011 (chunked, HotpotQA, one chunk); gap to the uncompressed decoder +8.6 / +8.7 / +10.8 pt (good-enough bar 2 pt, not met); the two reads of the same reference model differ by +0.005 on both sets. Blocking known positives re-derived on the same files: +0.089 and +0.099 exactly, self-pair 0.000 on all 12 lines, RESULT pooled_controls=PASS. Evidence expQ/bidi/gate1/pooled.md and expQ/qgen/cpu_210256.out \u2014 job 210256, best",
+   "jobs": [
+    "210256"
+   ]
+  },
+  {
+   "jobid": "208940",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "ARM B SEED 42'S READ IS HEALTHY \u2014 HEALTH ONLY, NOTHING COMPARED WITH ANYTHING. COMPLETED 0:0 in 03:09:36 on homer-012 = 3.16 GPU-h. 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, 0 NaN/OOM/traceback over 5,206 lines, longest answer 740 characters against a 512-token cap, all NINE eval-code md5s equal the control read 208765's. The model was read WITH its mask: 'checkpoint bidi_slots = True' and '[bidi] loaded expQ/bidi/ft_B_s42/model: bidi_slots=True bidi_pairs=True' in all three parts \u2014 the line that prevents the failure of 2026-11-02. REPORTED, DECIDING NOTHING: arm B's own judge accuracy 72.07 (out-of-domain text in 256-token chunks), 71.93 (one chunk), 70.40 (multi-hop at 10 paragraphs), n 1,500 each, at 8 tokens per slot and 53.3 slots per question. NOT PAIRED with the reference or the uncompressed decoder: gate 0(e) did not meet its bar and owner question c133f3 decides which control read is the comparison. Evidence expQ/bidi/health/armB_s42_read_208940.txt.",
+   "text": "ARM B SEED 42'S READ IS HEALTHY \u2014 HEALTH ONLY, NOTHING COMPARED WITH ANYTHING. COMPLETED 0:0 in 03:09:36 on homer-012 = 3.16 GPU-h. 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, 0 NaN/OOM/traceback over 5,206 lines, longest answer 740 characters against a 512-token cap, all NINE eval-code md5s equal the control read 208765's. The model was read WITH its mask: 'checkpoint bidi_slots = True' and '[bidi] loaded expQ/bidi/ft_B_s42/model: bidi_slots=True bidi_pairs=True' in all three parts \u2014 the line that prevents the failure of 2026-11-02. REPORTED, DECIDING NOTHING: arm B's own judge accuracy 72.07 (out-of-domain text in 256-token chunks), 71.93 (one chunk), 70.40 (multi-hop at 10 paragraphs), n 1,500 each, at 8 tokens per slot and 53.3 slots per question. NOT PAIRED with the reference or the uncompressed decoder: gate 0(e) did not meet its bar and owner question c133f3 decides which control read is the comparison. Evidence expQ/bidi/health/armB_s42_read_208940.txt. \u2014 job 208940, best",
+   "jobs": [
+    "208940"
+   ]
+  },
+  {
+   "jobid": "208938",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_expQ/bidi/ft_B_s42/model_--out_expQ/bidi/check_B_s42",
+   "note": "ARM B SEED 42 IS PROVEN TO BE THE ARM IT CLAIMS. COMPLETED 0:0 in 00:06:11 on homer-011 = 0.10 GPU-h. RESULT gate_b=PASS flag_saved=True off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 pad_min_cos=1.00000, on 64 passages / 1,749 slots. The saved checkpoint reads back bidi_slots=True and is loaded with the mask on, so it cannot be scored as a causal model by mistake (the failure of 2026-11-02). REPORTED, NEVER A HEALTH CONDITION (CAMPAIGN.md:57) - the wiring line on the TRAINED model, fp32 slot cosine with the mask ON against OFF: median 0.9987, min 0.8775, 0.7% of slots under 0.99, against median 0.9713 and 91.0% under 0.99 on the START model (job 208673). After one bidirectional epoch the slots barely move when the mask is removed. It is a reading to carry into the report, not a fault and not the answer: the question is decided by job 208940's paired judge read.",
+   "text": "ARM B SEED 42 IS PROVEN TO BE THE ARM IT CLAIMS. COMPLETED 0:0 in 00:06:11 on homer-011 = 0.10 GPU-h. RESULT gate_b=PASS flag_saved=True off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 pad_min_cos=1.00000, on 64 passages / 1,749 slots. The saved checkpoint reads back bidi_slots=True and is loaded with the mask on, so it cannot be scored as a causal model by mistake (the failure of 2026-11-02). REPORTED, NEVER A HEALTH CONDITION (CAMPAIGN.md:57) - the wiring line on the TRAINED model, fp32 slot cosine with the mask ON against OFF: median 0.9987, min 0.8775, 0.7% of slots under 0.99, against median 0.9713 and 91.0% under 0.99 on the START model (job 208673). After one bidirectional epoch the slots barely move when the mask is removed. It is a reading to carry into the report, not a fault and not the answer: the question is decided by job 208940's paired judge read. \u2014 job 208938, best",
+   "jobs": [
+    "208938"
+   ]
+  },
+  {
+   "jobid": "208704",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "note": "GATE 0(d), the arm-identity half: bidi_check on the model SAVED by arm B's 20-step smoke prints flag_saved=True with gate_b=PASS (kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998). It is the line that prevents the failure of 2026-11-02, a bidirectionally trained model read causally.",
+   "text": "GATE 0(d), the arm-identity half: bidi_check on the model SAVED by arm B's 20-step smoke prints flag_saved=True with gate_b=PASS (kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998). It is the line that prevents the failure of 2026-11-02, a bidirectionally trained model read causally. \u2014 job 208704, best",
+   "jobs": [
+    "208704"
+   ]
+  },
+  {
+   "jobid": "208703",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0",
+   "note": "GATE 0(b) re-run after the last pre-arming code change, same bars, same model: RESULT gate_b=PASS gate_c=PASS off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 kernel_min_cos_bf16=0.9999 pad_min_cos=1.00000. flag_saved=False is correct here: the start model carries no flag. This is the run the law is armed on.",
+   "text": "GATE 0(b) re-run after the last pre-arming code change, same bars, same model: RESULT gate_b=PASS gate_c=PASS off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 kernel_min_cos_bf16=0.9999 pad_min_cos=1.00000. flag_saved=False is correct here: the start model carries no flag. This is the run the law is armed on. \u2014 job 208703, best",
+   "jobs": [
+    "208703"
+   ]
+  },
+  {
+   "jobid": "208680",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeK",
+   "note": "GATE 0(b) on arm K's 20-step smoke model (the causal-twin launcher the law keeps unlaunched): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99974. Plumbing, decides nothing; arm K itself is the owner's option, never a wake's launch.",
+   "text": "GATE 0(b) on arm K's 20-step smoke model (the causal-twin launcher the law keeps unlaunched): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99974. Plumbing, decides nothing; arm K itself is the owner's option, never a wake's launch. \u2014 job 208680, best",
+   "jobs": [
+    "208680"
+   ]
+  },
+  {
+   "jobid": "208679",
+   "verdict": "best",
+   "arm": "kind=ft_text_bidi arm=K seed=42 max_steps=20 start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "GATE 0(d) plumbing, arm K 20-step smoke (causal control launcher): 20/20 steps, config check 0 unexpected, train_loss 1.283, RESULT bidi_slots=false model=saved. Decides nothing; arm K is never launched by a wake.",
+   "text": "GATE 0(d) plumbing, arm K 20-step smoke (causal control launcher): 20/20 steps, config check 0 unexpected, train_loss 1.283, RESULT bidi_slots=false model=saved. Decides nothing; arm K is never launched by a wake. \u2014 job 208679, best",
+   "jobs": [
+    "208679"
+   ]
+  },
+  {
+   "jobid": "208678",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_refS2",
+   "note": "GATE 0(b) on the FINISHED causal reference (expQ/textonly/ft_S2_s42): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999999, pad_min_cos=1.00000 \u2014 so the new code is the old code on that model too. Its wiring line (on_off_median_cos 0.9909, 3.9% of slots under 0.9) is reported, never a stop rule; it is the reading that shows the share moves with training (47.2% under cosine 0.99 here against 11.5% after 20 causal steps).",
+   "text": "GATE 0(b) on the FINISHED causal reference (expQ/textonly/ft_S2_s42): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999999, pad_min_cos=1.00000 \u2014 so the new code is the old code on that model too. Its wiring line (on_off_median_cos 0.9909, 3.9% of slots under 0.9) is reported, never a stop rule; it is the reading that shows the share moves with training (47.2% under cosine 0.99 here against 11.5% after 20 causal steps). \u2014 job 208678, best",
+   "jobs": [
+    "208678"
+   ]
+  },
+  {
+   "jobid": "208677",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "note": "GATE 0(b) on arm B's 20-step smoke model: off_maxdiff_fp32=0 and bf16=0, text_maxdiff_fp32=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998. gate_c=FAIL is the WIRING line only (on_off_median_cos 0.9993, 0.1% of slots under 0.9 after 20 bidirectional steps) and is not a health condition (owner 2026-12-30). Plumbing, decides nothing.",
+   "text": "GATE 0(b) on arm B's 20-step smoke model: off_maxdiff_fp32=0 and bf16=0, text_maxdiff_fp32=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998. gate_c=FAIL is the WIRING line only (on_off_median_cos 0.9993, 0.1% of slots under 0.9 after 20 bidirectional steps) and is not a health condition (owner 2026-12-30). Plumbing, decides nothing. \u2014 job 208677, best",
+   "jobs": [
+    "208677"
+   ]
+  },
+  {
+   "jobid": "208675",
+   "verdict": "best",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42_smoke20 data=text_mrqa_ood_1500 limit=50 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=50 MNT=512 PX=1003520",
+   "note": "GATE 0(d) plumbing, the read path: a 50-question LIMIT read of arm B's smoke model through eval_bidi.sbatch. 50 of 50 questions answered and judged, the log shows 'checkpoint bidi_slots = True' and '[bidi] loaded ... bidi_slots=True' \u2014 a model trained with the mask is read with the mask. The score is never quoted (all 50 rows are one source). Decides nothing.",
+   "text": "GATE 0(d) plumbing, the read path: a 50-question LIMIT read of arm B's smoke model through eval_bidi.sbatch. 50 of 50 questions answered and judged, the log shows 'checkpoint bidi_slots = True' and '[bidi] loaded ... bidi_slots=True' \u2014 a model trained with the mask is read with the mask. The score is never quoted (all 50 rows are one source). Decides nothing. \u2014 job 208675, best",
+   "jobs": [
+    "208675"
+   ]
+  },
+  {
+   "jobid": "208674",
+   "verdict": "best",
+   "arm": "kind=ft_text_bidi arm=B seed=42 max_steps=20 start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "GATE 0(d) plumbing, arm B 20-step smoke: 20/20 steps at 40 s/step, [config_check] 0 unexpected -> OK, train_loss 1.334, RESULT bidi_slots=true model=saved. A smoke decides nothing (CAMPAIGN.md:58); it proved the path arm B's full cell 208747 then ran.",
+   "text": "GATE 0(d) plumbing, arm B 20-step smoke: 20/20 steps at 40 s/step, [config_check] 0 unexpected -> OK, train_loss 1.334, RESULT bidi_slots=true model=saved. A smoke decides nothing (CAMPAIGN.md:58); it proved the path arm B's full cell 208747 then ran. \u2014 job 208674, best",
+   "jobs": [
+    "208674"
+   ]
+  },
+  {
+   "jobid": "208673",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=",
+   "note": "GATE 0(b) PASSES on the START model (expQ/firstshot/D/model), 64 passages / 1,749 slots: flag OFF against today's PISCO max |diff| 0 in fp32 AND bf16 (bar 0); flag ON, text positions against the same explicit mask with nothing opened max |diff| 0 (bar 0); the two SDPA code paths agree to a minimum slot cosine 1.000000 fp32 / 0.9999 bf16 (bar 0.9999); no padding leak, minimum cosine 1.00000 (bar 0.999). Its gate_c line (median slot cosine 0.9713 flag on against off, 0.6% of slots under 0.9) is the WIRING reading, never a stop rule (owner 2026-12-30). Evidence expQ/bidi/gate0/bidi_check.txt.",
+   "text": "GATE 0(b) PASSES on the START model (expQ/firstshot/D/model), 64 passages / 1,749 slots: flag OFF against today's PISCO max |diff| 0 in fp32 AND bf16 (bar 0); flag ON, text positions against the same explicit mask with nothing opened max |diff| 0 (bar 0); the two SDPA code paths agree to a minimum slot cosine 1.000000 fp32 / 0.9999 bf16 (bar 0.9999); no padding leak, minimum cosine 1.00000 (bar 0.999). Its gate_c line (median slot cosine 0.9713 flag on against off, 0.6% of slots under 0.9) is the WIRING reading, never a stop rule (owner 2026-12-30). Evidence expQ/bidi/gate0/bidi_check.txt. \u2014 job 208673, best",
+   "jobs": [
+    "208673"
+   ]
+  },
+  {
+   "jobid": "208672",
+   "verdict": "best",
+   "arm": "kind=qgen_cpu script=test_bidi.py args=",
+   "note": "GATE 0(b) unit tests on the code the law is armed on: RESULT tests=6 failed=0, real modules, CPU, 0 GPU-h. The six cover the flag-off equality with today's PISCO and gradient checkpointing.",
+   "text": "GATE 0(b) unit tests on the code the law is armed on: RESULT tests=6 failed=0, real modules, CPU, 0 GPU-h. The six cover the flag-off equality with today's PISCO and gradient checkpointing. \u2014 job 208672, best",
+   "jobs": [
+    "208672"
+   ]
+  },
+  {
+   "jobid": "208664",
+   "verdict": "best",
+   "arm": "ft_bidi.sbatch",
+   "note": "pre-arming config-only cell, arm B: [config_check] 0 unexpected -> OK, same fix as 208663. Plumbing, decides nothing.",
+   "text": "pre-arming config-only cell, arm B: [config_check] 0 unexpected -> OK, same fix as 208663. Plumbing, decides nothing. \u2014 job 208664, best",
+   "jobs": [
+    "208664"
+   ]
+  },
+  {
+   "jobid": "208663",
+   "verdict": "best",
+   "arm": "ft_bidi.sbatch",
+   "note": "pre-arming config-only cell, arm K: [config_check] 4 difference(s), 0 unexpected -> OK. It is what fixed 208655/208656 (which read every key '<absent>'). Plumbing, 0 GPU-h-scale, decides nothing.",
+   "text": "pre-arming config-only cell, arm K: [config_check] 4 difference(s), 0 unexpected -> OK. It is what fixed 208655/208656 (which read every key '<absent>'). Plumbing, 0 GPU-h-scale, decides nothing. \u2014 job 208663, best",
+   "jobs": [
+    "208663"
+   ]
+  },
+  {
+   "jobid": "208662",
+   "verdict": "best",
+   "arm": "kind=bidi_check args=--debug",
+   "note": "pre-arming gate 0(b) debug run: the first cell that fits one 80 GB card (it replaced 208657, which held two fp32 models at once). off_maxdiff_fp32=0 and off_maxdiff_bf16=0 over 64 passages / 1,749 slots; gate_b printed FAIL only because the kernel-path cosine was not yet computed in this version. Superseded by 208673. Plumbing, decides nothing.",
+   "text": "pre-arming gate 0(b) debug run: the first cell that fits one 80 GB card (it replaced 208657, which held two fp32 models at once). off_maxdiff_fp32=0 and off_maxdiff_bf16=0 over 64 passages / 1,749 slots; gate_b printed FAIL only because the kernel-path cosine was not yet computed in this version. Superseded by 208673. Plumbing, decides nothing. \u2014 job 208662, best",
+   "jobs": [
+    "208662"
+   ]
+  },
+  {
+   "jobid": "208654",
+   "verdict": "best",
+   "arm": "kind=qgen_cpu script=test_bidi.py args=",
+   "note": "pre-arming unit tests of scripts/bidi/, first run: RESULT tests=6 failed=0 on real modules (the off-state equality and gradient checkpointing among them), CPU, 0 GPU-h. Superseded by the identical 208672 after the last code change; both kept as gate 0(b)'s test evidence.",
+   "text": "pre-arming unit tests of scripts/bidi/, first run: RESULT tests=6 failed=0 on real modules (the off-state equality and gradient checkpointing among them), CPU, 0 GPU-h. Superseded by the identical 208672 after the last code change; both kept as gate 0(b)'s test evidence. \u2014 job 208654, best",
+   "jobs": [
+    "208654"
+   ]
+  },
+  {
+   "jobid": "208676",
+   "verdict": "closed",
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "note": "pre-arming attempt at gate 0(b) on a SAVED model, superseded within the hour: gate_b=FAIL with off_maxdiff_fp32=1.03 / bf16=1.01 because this version compared the saved model against the START model's weights, not against itself with the flag off. Fixed and re-run as 208677 (same model, off_maxdiff 0). Never relaunch.",
+   "text": "pre-arming attempt at gate 0(b) on a SAVED model, superseded within the hour: gate_b=FAIL with off_maxdiff_fp32=1.03 / bf16=1.01 because this version compared the saved model against the START model's weights, not against itself with the flag off. Fixed and re-run as 208677 (same model, off_maxdiff 0). Never relaunch. \u2014 job 208676, closed",
+   "jobs": [
+    "208676"
+   ]
+  },
+  {
+   "jobid": "208747",
+   "verdict": "best",
+   "arm": "kind=ft_text_bidi arm=B seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "note": "ARM B SEED 42 IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:57). COMPLETED 0:0 in 08:40:25 on homer-012, one A100 80GB = 8.67 GPU-h, one segment, no requeue. 781/781 optimizer steps = epoch exactly 1 = 99,936 question rows. [config_check] 5 difference(s), 0 unexpected -> OK, all five on the law's allow-list. 0 NaN / inf / out-of-memory / traceback / CUDA error in the 4,486-line log. Loss 0.7596 first logged point -> 0.5709 last, mean of the last 10 = 0.5911, below the run's own first point; train_loss 0.6169, held-out 0.5718. RESULT arm=B seed=42 bidi_slots=true model=saved, EXIT CODE 0. Saved config.json carries bidi_slots=true. Evidence expQ/bidi/health/armB_s42_208747.txt. It decides NOTHING on its own: the arm-identity proof is job 208938 and the number that decides is the paired judge read 208940.",
+   "text": "ARM B SEED 42 IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:57). COMPLETED 0:0 in 08:40:25 on homer-012, one A100 80GB = 8.67 GPU-h, one segment, no requeue. 781/781 optimizer steps = epoch exactly 1 = 99,936 question rows. [config_check] 5 difference(s), 0 unexpected -> OK, all five on the law's allow-list. 0 NaN / inf / out-of-memory / traceback / CUDA error in the 4,486-line log. Loss 0.7596 first logged point -> 0.5709 last, mean of the last 10 = 0.5911, below the run's own first point; train_loss 0.6169, held-out 0.5718. RESULT arm=B seed=42 bidi_slots=true model=saved, EXIT CODE 0. Saved config.json carries bidi_slots=true. Evidence expQ/bidi/health/armB_s42_208747.txt. It decides NOTHING on its own: the arm-identity proof is job 208938 and the number that decides is the paired judge read 208940. \u2014 job 208747, best",
+   "jobs": [
+    "208747"
+   ]
+  },
+  {
+   "jobid": "208765",
+   "verdict": "closed",
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ref_S2_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "note": "GATE 0(e) FAILS ITS WRITTEN BAR (0 verdicts differing), but the cell is healthy and its files are KEPT as the control read. COMPLETED 0:0 in 02:13:23 on homer-012 = 2.22 GPU-h, both parts rc=0, 1500/1500 rows judged each, unparseable 0 twice, 0 'exceeds', 0 empty, 0 answers over 1200 chars, mean answer 180.6 / 169.8 chars. The recorded reference model read through THIS campaign's launcher differs from its recorded stock read by 30 of 1500 verdicts on chunked MRQA (judge accuracy .7227 vs .7173 = +0.53 pt [-0.20,+1.27], won/lost 19/11, McNemar p .200) and 19 of 1500 on HotpotQA k10 (.7173 vs .7127 = +0.47 pt [-0.07,+1.07], 13/6, p .167); 289 and 202 of 1500 ANSWER TEXTS differ. Cause is NOT the judge (0 of 1211 identical answers flip on MRQA, 1 of 1298 on HotpotQA), NOT the inputs (mems_used and decoder_prompt_tokens identical on 1500/1500 in both parts) and NOT the campaign's code within one node (flag off, bidi_pisco.py:94-95 calls super().compress and the wrapped layers pass through, gate 0(b)(i) max |delta| 0 in fp32 AND bf16). The one uncontrolled difference left is the physical GPU: recorded read 206055 on homer-010, this read on homer-012. BLOCKED.md written.",
+   "text": "GATE 0(e) FAILS ITS WRITTEN BAR (0 verdicts differing), but the cell is healthy and its files are KEPT as the control read. COMPLETED 0:0 in 02:13:23 on homer-012 = 2.22 GPU-h, both parts rc=0, 1500/1500 rows judged each, unparseable 0 twice, 0 'exceeds', 0 empty, 0 answers over 1200 chars, mean answer 180.6 / 169.8 chars. The recorded reference model read through THIS campaign's launcher differs from its recorded stock read by 30 of 1500 verdicts on chunked MRQA (judge accuracy .7227 vs .7173 = +0.53 pt [-0.20,+1.27], won/lost 19/11, McNemar p .200) and 19 of 1500 on HotpotQA k10 (.7173 vs .7127 = +0.47 pt [-0.07,+1.07], 13/6, p .167); 289 and 202 of 1500 ANSWER TEXTS differ. Cause is NOT the judge (0 of 1211 identical answers flip on MRQA, 1 of 1298 on HotpotQA), NOT the inputs (mems_used and decoder_prompt_tokens identical on 1500/1500 in both parts) and NOT the campaign's code within one node (flag off, bidi_pisco.py:94-95 calls super().compress and the wrapped layers pass through, gate 0(b)(i) max |delta| 0 in fp32 AND bf16). The one uncontrolled difference left is the physical GPU: recorded read 206055 on homer-010, this read on homer-012. BLOCKED.md written. \u2014 job 208765, closed",
+   "jobs": [
+    "208765"
+   ]
+  },
+  {
+   "jobid": "208746",
+   "verdict": "best",
+   "arm": "kind=qgen_cpu script=slice_pairs.py args=--pooled_campaign_bidi/gate0_pairs.tsv_--out_expQ/bidi/gate0",
+   "note": "GATE 0(a) PASSES: the instrument recovers all four recorded text differences exactly and gives 0.000 for a file paired with itself. COMPLETED exit 0 in under 2 min on CPU, 0 GPU-h. n 1,500 pairs each: uncompressed minus the text reference ft_S2_s42 = +8.9 pt [+6.6,+11.3] on MRQA in 256-token chunks and +9.9 pt [+7.5,+12.5] on HotpotQA at 10 paragraphs (recorded +8.9 / +9.9, tolerance 0.1 pt); uncompressed minus the page model ft_D_s42 = +9.5 pt (bar >= +5) and +23.4 pt (bar >= +10); self-pair 0.000 on every A file. Evidence expQ/bidi/gate0/instrument.txt and pooled.md.",
+   "text": "GATE 0(a) PASSES: the instrument recovers all four recorded text differences exactly and gives 0.000 for a file paired with itself. COMPLETED exit 0 in under 2 min on CPU, 0 GPU-h. n 1,500 pairs each: uncompressed minus the text reference ft_S2_s42 = +8.9 pt [+6.6,+11.3] on MRQA in 256-token chunks and +9.9 pt [+7.5,+12.5] on HotpotQA at 10 paragraphs (recorded +8.9 / +9.9, tolerance 0.1 pt); uncompressed minus the page model ft_D_s42 = +9.5 pt (bar >= +5) and +23.4 pt (bar >= +10); self-pair 0.000 on every A file. Evidence expQ/bidi/gate0/instrument.txt and pooled.md. \u2014 job 208746, best",
+   "jobs": [
+    "208746"
+   ]
+  },
+  {
+   "jobid": "208657",
+   "verdict": "closed",
+   "arm": "kind=bidi_check args=",
+   "note": "pre-arming check cell of the pisco chat: CUDA out of memory in fp32 on one 80 GB A100 (bidi_check_208657.out:98 'torch.OutOfMemoryError ... 79.22 GiB in use'), the first version of bidi_check.py held both models at once; reduced before arming, re-run as 208662/208673 which pass gate 0(b). Not a campaign cell.",
+   "text": "pre-arming check cell of the pisco chat: CUDA out of memory in fp32 on one 80 GB A100 (bidi_check_208657.out:98 'torch.OutOfMemoryError ... 79.22 GiB in use'), the first version of bidi_check.py held both models at once; reduced before arming, re-run as 208662/208673 which pass gate 0(b). Not a campaign cell. \u2014 job 208657, closed",
+   "jobs": [
+    "208657"
+   ]
+  },
+  {
+   "jobid": "208656",
+   "verdict": "closed",
+   "arm": "ft_bidi.sbatch",
+   "note": "same as 208655: pre-arming config-only cell, config_check FAIL exit 3 with every key '<absent>' (ft_bidi_208656.out:last); fixed before arming, 208663/208664 print '0 unexpected -> OK'.",
+   "text": "same as 208655: pre-arming config-only cell, config_check FAIL exit 3 with every key '<absent>' (ft_bidi_208656.out:last); fixed before arming, 208663/208664 print '0 unexpected -> OK'. \u2014 job 208656, closed",
+   "jobs": [
+    "208656"
+   ]
+  },
+  {
+   "jobid": "208655",
+   "verdict": "closed",
+   "arm": "ft_bidi.sbatch",
+   "note": "pre-arming config-only cell of the pisco chat: config_check FAIL exit 3, every key read '<absent>' (ft_bidi_208655.out:last, '28 difference(s), 27 unexpected -> FAIL') because no resolved training_config.yaml was written yet; superseded by 208663/208664 ('0 unexpected -> OK'). Not a campaign cell, never relaunched.",
+   "text": "pre-arming config-only cell of the pisco chat: config_check FAIL exit 3, every key read '<absent>' (ft_bidi_208655.out:last, '28 difference(s), 27 unexpected -> FAIL') because no resolved training_config.yaml was written yet; superseded by 208663/208664 ('0 unexpected -> OK'). Not a campaign cell, never relaunched. \u2014 job 208655, closed",
+   "jobs": [
+    "208655"
+   ]
+  }
+ ],
+ "open": [],
+ "needs_verdict": [],
+ "void": [],
+ "findings": [
+  "THE DECIDING SET, EXACT COUNTS. CPU, 0 GPU-h, COMPLETED 0:0 in 3 s. Arm B seed 42 against this campaign's own read of the reference, out-of-domain text in 256-token chunks, n 1,500 paired (arm FIRST on the command line, so the printed diff IS B - R; known_issues row 89). judge accuracy .721 vs .723, diff -0.002 pt-equivalent -0.20 pt, SE 0.009, 95% CI [-0.019, +0.017], won 93 / lost 96 = net -3 questions of 1,500, McNemar p 0.884. Per source (250 each): BioASQ +1.2, DROP +0.8, DuoRC -1.2, RACE -0.4, RelationExtraction -0.4, TextbookQA -1.2 pt; no source moves beyond its own interval. Nothing distinguishes the two masks on this set. Evidence expQ/qgen/cpu_210257.out (job 210257, best)",
+  "GATE 1 IS READ AT SEED 42 AND REGISTERS NO GAIN. CPU, 0 GPU-h, COMPLETED 0:0 in 14 s. Control: the owner's REQUEST of 2026-12-31 ('yes' = BLOCKED option 1) makes the control this campaign's OWN read of the reference, job 208765, same launcher and same node (homer-012) as arm B's read 208940. DECIDING, n 1,500 paired per set, seed 42: B - R = -0.002 (-0.20 pt) [-0.019, +0.015] on out-of-domain text in 256-token chunks and -0.013 (-1.33 pt) [-0.031, +0.005] on multi-hop text at 10 paragraphs. Both inside the +-1.5 pt band and NEITHER above 0, so the law's seed rule (CAMPAIGN.md:33) closes the campaign at one seed. REPORTED: against the RECORDED reference read +0.003 / -0.009 / -0.011 (chunked, HotpotQA, one chunk); gap to the uncompressed decoder +8.6 / +8.7 / +10.8 pt (good-enough bar 2 pt, not met); the two reads of the same reference model differ by +0.005 on both sets. Blocking known positives re-derived on the same files: +0.089 and +0.099 exactly, self-pair 0.000 on all 12 lines, RESULT pooled_controls=PASS. Evidence expQ/bidi/gate1/pooled.md and expQ/qgen/cpu_210256.out (job 210256, best)",
+  "ARM B SEED 42'S READ IS HEALTHY \u2014 HEALTH ONLY, NOTHING COMPARED WITH ANYTHING. COMPLETED 0:0 in 03:09:36 on homer-012 = 3.16 GPU-h. 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, 0 NaN/OOM/traceback over 5,206 lines, longest answer 740 characters against a 512-token cap, all NINE eval-code md5s equal the control read 208765's. The model was read WITH its mask: 'checkpoint bidi_slots = True' and '[bidi] loaded expQ/bidi/ft_B_s42/model: bidi_slots=True bidi_pairs=True' in all three parts \u2014 the line that prevents the failure of 2026-11-02. REPORTED, DECIDING NOTHING: arm B's own judge accuracy 72.07 (out-of-domain text in 256-token chunks), 71.93 (one chunk), 70.40 (multi-hop at 10 paragraphs), n 1,500 each, at 8 tokens per slot and 53.3 slots per question. NOT PAIRED with the reference or the uncompressed decoder: gate 0(e) did not meet its bar and owner question c133f3 decides which control read is the comparison. Evidence expQ/bidi/health/armB_s42_read_208940.txt. (job 208940, best)",
+  "ARM B SEED 42 IS PROVEN TO BE THE ARM IT CLAIMS. COMPLETED 0:0 in 00:06:11 on homer-011 = 0.10 GPU-h. RESULT gate_b=PASS flag_saved=True off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 pad_min_cos=1.00000, on 64 passages / 1,749 slots. The saved checkpoint reads back bidi_slots=True and is loaded with the mask on, so it cannot be scored as a causal model by mistake (the failure of 2026-11-02). REPORTED, NEVER A HEALTH CONDITION (CAMPAIGN.md:57) - the wiring line on the TRAINED model, fp32 slot cosine with the mask ON against OFF: median 0.9987, min 0.8775, 0.7% of slots under 0.99, against median 0.9713 and 91.0% under 0.99 on the START model (job 208673). After one bidirectional epoch the slots barely move when the mask is removed. It is a reading to carry into the report, not a fault and not the answer: the question is decided by job 208940's paired judge read. (job 208938, best)",
+  "GATE 0(d), the arm-identity half: bidi_check on the model SAVED by arm B's 20-step smoke prints flag_saved=True with gate_b=PASS (kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998). It is the line that prevents the failure of 2026-11-02, a bidirectionally trained model read causally. (job 208704, best)"
+ ],
+ "wrong": [
+  "No campaign job ran for up to 29.6 h, not counted as idle: 29.0 h waiting for the owner.",
+  "3 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 208655 208656 208657."
+ ],
+ "arms": [
+  {
+   "arm": "kind=qgen_cpu script=test_bidi.py args=",
+   "jobid": "208654",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "pre-arming unit tests of scripts/bidi/, first run: RESULT tests=6 failed=0 on real modules (the off-state equality and gradient checkpointing among them), CPU, 0 GPU-h. Superseded by the identical 208672 after the last code change; both kept as gate 0(b)'s test evidence."
+  },
+  {
+   "arm": "ft_bidi.sbatch",
+   "jobid": "208655",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "pre-arming config-only cell of the pisco chat: config_check FAIL exit 3, every key read '<absent>' (ft_bidi_208655.out:last, '28 difference(s), 27 unexpected -> FAIL') because no resolved training_config.yaml was written yet; superseded by 208663/208664 ('0 unexpected -> OK'). Not a campaign cell, never relaunched."
+  },
+  {
+   "arm": "ft_bidi.sbatch",
+   "jobid": "208656",
+   "state": "FAILED",
+   "gpu_h": 0.0,
+   "verdict": "closed",
+   "headline": "same as 208655: pre-arming config-only cell, config_check FAIL exit 3 with every key '<absent>' (ft_bidi_208656.out:last); fixed before arming, 208663/208664 print '0 unexpected -> OK'."
+  },
+  {
+   "arm": "kind=bidi_check args=",
+   "jobid": "208657",
+   "state": "FAILED",
+   "gpu_h": 0.1,
+   "verdict": "closed",
+   "headline": "pre-arming check cell of the pisco chat: CUDA out of memory in fp32 on one 80 GB A100 (bidi_check_208657.out:98 'torch.OutOfMemoryError ... 79.22 GiB in use'), the first version of bidi_check.py held both models at once; reduced before arming, re-run as 208662/208673 which pass gate 0(b). Not a campaign cell."
+  },
+  {
+   "arm": "kind=bidi_check args=--debug",
+   "jobid": "208662",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "pre-arming gate 0(b) debug run: the first cell that fits one 80 GB card (it replaced 208657, which held two fp32 models at once). off_maxdiff_fp32=0 and off_maxdiff_bf16=0 over 64 passages / 1,749 slots; gate_b printed FAIL only because the kernel-path cosine was not yet computed in this version. Superseded by 208673. Plumbing, decides nothing."
+  },
+  {
+   "arm": "ft_bidi.sbatch",
+   "jobid": "208663",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "pre-arming config-only cell, arm K: [config_check] 4 difference(s), 0 unexpected -> OK. It is what fixed 208655/208656 (which read every key '<absent>'). Plumbing, 0 GPU-h-scale, decides nothing."
+  },
+  {
+   "arm": "ft_bidi.sbatch",
+   "jobid": "208664",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "pre-arming config-only cell, arm B: [config_check] 0 unexpected -> OK, same fix as 208663. Plumbing, decides nothing."
+  },
+  {
+   "arm": "kind=qgen_cpu script=test_bidi.py args=",
+   "jobid": "208672",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "GATE 0(b) unit tests on the code the law is armed on: RESULT tests=6 failed=0, real modules, CPU, 0 GPU-h. The six cover the flag-off equality with today's PISCO and gradient checkpointing."
+  },
+  {
+   "arm": "kind=bidi_check args=",
+   "jobid": "208673",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(b) PASSES on the START model (expQ/firstshot/D/model), 64 passages / 1,749 slots: flag OFF against today's PISCO max |diff| 0 in fp32 AND bf16 (bar 0); flag ON, text positions against the same explicit mask with nothing opened max |diff| 0 (bar 0); the two SDPA code paths agree to a minimum slot cosine 1.000000 fp32 / 0.9999 bf16 (bar 0.9999); no padding leak, minimum cosine 1.00000 (bar 0.999). Its gate_c line (median slot cosine 0.9713 flag on against off, 0.6% of slots under 0.9) is the WIRING reading, never a stop rule (owner 2026-12-30). Evidence expQ/bidi/gate0/bidi_check.txt."
+  },
+  {
+   "arm": "kind=ft_text_bidi arm=B seed=42 max_steps=20 start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "208674",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "GATE 0(d) plumbing, arm B 20-step smoke: 20/20 steps at 40 s/step, [config_check] 0 unexpected -> OK, train_loss 1.334, RESULT bidi_slots=true model=saved. A smoke decides nothing (CAMPAIGN.md:58); it proved the path arm B's full cell 208747 then ran."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42_smoke20 data=text_mrqa_ood_1500 limit=50 image_rate=ckpt topk=4 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 LIMIT=50 MNT=512 PX=1003520",
+   "jobid": "208675",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(d) plumbing, the read path: a 50-question LIMIT read of arm B's smoke model through eval_bidi.sbatch. 50 of 50 questions answered and judged, the log shows 'checkpoint bidi_slots = True' and '[bidi] loaded ... bidi_slots=True' \u2014 a model trained with the mask is read with the mask. The score is never quoted (all 50 rows are one source). Decides nothing."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "jobid": "208676",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "closed",
+   "headline": "pre-arming attempt at gate 0(b) on a SAVED model, superseded within the hour: gate_b=FAIL with off_maxdiff_fp32=1.03 / bf16=1.01 because this version compared the saved model against the START model's weights, not against itself with the flag off. Fixed and re-run as 208677 (same model, off_maxdiff 0). Never relaunch."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "jobid": "208677",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(b) on arm B's 20-step smoke model: off_maxdiff_fp32=0 and bf16=0, text_maxdiff_fp32=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998. gate_c=FAIL is the WIRING line only (on_off_median_cos 0.9993, 0.1% of slots under 0.9 after 20 bidirectional steps) and is not a health condition (owner 2026-12-30). Plumbing, decides nothing."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_refS2",
+   "jobid": "208678",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(b) on the FINISHED causal reference (expQ/textonly/ft_S2_s42): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999999, pad_min_cos=1.00000 \u2014 so the new code is the old code on that model too. Its wiring line (on_off_median_cos 0.9909, 3.9% of slots under 0.9) is reported, never a stop rule; it is the reading that shows the share moves with training (47.2% under cosine 0.99 here against 11.5% after 20 causal steps)."
+  },
+  {
+   "arm": "kind=ft_text_bidi arm=K seed=42 max_steps=20 start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "208679",
+   "state": "COMPLETED",
+   "gpu_h": 0.3,
+   "verdict": "best",
+   "headline": "GATE 0(d) plumbing, arm K 20-step smoke (causal control launcher): 20/20 steps, config check 0 unexpected, train_loss 1.283, RESULT bidi_slots=false model=saved. Decides nothing; arm K is never launched by a wake."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeK",
+   "jobid": "208680",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(b) on arm K's 20-step smoke model (the causal-twin launcher the law keeps unlaunched): off_maxdiff_fp32=0 and bf16=0, kernel_min_cos_fp32=0.999997, pad_min_cos=0.99974. Plumbing, decides nothing; arm K itself is the owner's option, never a wake's launch."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0",
+   "jobid": "208703",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(b) re-run after the last pre-arming code change, same bars, same model: RESULT gate_b=PASS gate_c=PASS off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 kernel_min_cos_bf16=0.9999 pad_min_cos=1.00000. flag_saved=False is correct here: the start model carries no flag. This is the run the law is armed on."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_model_--out_gate0_smokeB",
+   "jobid": "208704",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "GATE 0(d), the arm-identity half: bidi_check on the model SAVED by arm B's 20-step smoke prints flag_saved=True with gate_b=PASS (kernel_min_cos_fp32=0.999997, pad_min_cos=0.99998). It is the line that prevents the failure of 2026-11-02, a bidirectionally trained model read causally."
+  },
+  {
+   "arm": "kind=qgen_cpu script=slice_pairs.py args=--pooled_campaign_bidi/gate0_pairs.tsv_--out_expQ/bidi/gate0",
+   "jobid": "208746",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "GATE 0(a) PASSES: the instrument recovers all four recorded text differences exactly and gives 0.000 for a file paired with itself. COMPLETED exit 0 in under 2 min on CPU, 0 GPU-h. n 1,500 pairs each: uncompressed minus the text reference ft_S2_s42 = +8.9 pt [+6.6,+11.3] on MRQA in 256-token chunks and +9.9 pt [+7.5,+12.5] on HotpotQA at 10 paragraphs (recorded +8.9 / +9.9, tolerance 0.1 pt); uncompressed minus the page model ft_D_s42 = +9.5 pt (bar >= +5) and +23.4 pt (bar >= +10); self-pair 0.000 on every A file. Evidence expQ/bidi/gate0/instrument.txt and pooled.md."
+  },
+  {
+   "arm": "kind=ft_text_bidi arm=B seed=42 max_steps=full start=S2 rows=100000 lr=1e-4 bs=4 accum=32 cml=256 dml=512",
+   "jobid": "208747",
+   "state": "COMPLETED",
+   "gpu_h": 8.7,
+   "verdict": "best",
+   "headline": "ARM B SEED 42 IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:57). COMPLETED 0:0 in 08:40:25 on homer-012, one A100 80GB = 8.67 GPU-h, one segment, no requeue. 781/781 optimizer steps = epoch exactly 1 = 99,936 question rows. [config_check] 5 difference(s), 0 unexpected -> OK, all five on the law's allow-list. 0 NaN / inf / out-of-memory / traceback / CUDA error in the 4,486-line log. Loss 0.7596 first logged point -> 0.5709 last, mean of the last 10 = 0.5911, below the run's own first point; train_loss 0.6169, held-out 0.5718. RESULT arm=B seed=42 bidi_slots=true model=saved, EXIT CODE 0. Saved config.json carries bidi_slots=true. Evidence expQ/bidi/health/armB_s42_208747.txt. It decides NOTHING on its own: the arm-identity proof is job 208938 and the number that decides is the paired judge read 208940."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ref_S2_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "208765",
+   "state": "COMPLETED",
+   "gpu_h": 2.2,
+   "verdict": "closed",
+   "headline": "GATE 0(e) FAILS ITS WRITTEN BAR (0 verdicts differing), but the cell is healthy and its files are KEPT as the control read. COMPLETED 0:0 in 02:13:23 on homer-012 = 2.22 GPU-h, both parts rc=0, 1500/1500 rows judged each, unparseable 0 twice, 0 'exceeds', 0 empty, 0 answers over 1200 chars, mean answer 180.6 / 169.8 chars. The recorded reference model read through THIS campaign's launcher differs from its recorded stock read by 30 of 1500 verdicts on chunked MRQA (judge accuracy .7227 vs .7173 = +0.53 pt [-0.20,+1.27], won/lost 19/11, McNemar p .200) and 19 of 1500 on HotpotQA k10 (.7173 vs .7127 = +0.47 pt [-0.07,+1.07], 13/6, p .167); 289 and 202 of 1500 ANSWER TEXTS differ. Cause is NOT the judge (0 of 1211 identical answers flip on MRQA, 1 of 1298 on HotpotQA), NOT the inputs (mems_used and decoder_prompt_tokens identical on 1500/1500 in both parts) and NOT the campaign's code within one node (flag off, bidi_pisco.py:94-95 calls super().compress and the wrapped layers pass through, gate 0(b)(i) max |delta| 0 in fp32 AND bf16). The one uncontrolled difference left is the physical GPU: recorded read 206055 on homer-010, this read on homer-012. BLOCKED.md written."
+  },
+  {
+   "arm": "kind=bidi_check args=--model_expQ/bidi/ft_B_s42/model_--out_expQ/bidi/check_B_s42",
+   "jobid": "208938",
+   "state": "COMPLETED",
+   "gpu_h": 0.1,
+   "verdict": "best",
+   "headline": "ARM B SEED 42 IS PROVEN TO BE THE ARM IT CLAIMS. COMPLETED 0:0 in 00:06:11 on homer-011 = 0.10 GPU-h. RESULT gate_b=PASS flag_saved=True off_maxdiff_fp32=0 off_maxdiff_bf16=0 text_maxdiff_fp32=0 kernel_min_cos_fp32=1.000000 pad_min_cos=1.00000, on 64 passages / 1,749 slots. The saved checkpoint reads back bidi_slots=True and is loaded with the mask on, so it cannot be scored as a causal model by mistake (the failure of 2026-11-02). REPORTED, NEVER A HEALTH CONDITION (CAMPAIGN.md:57) - the wiring line on the TRAINED model, fp32 slot cosine with the mask ON against OFF: median 0.9987, min 0.8775, 0.7% of slots under 0.99, against median 0.9713 and 91.0% under 0.99 on the START model (job 208673). After one bidirectional epoch the slots barely move when the mask is removed. It is a reading to carry into the report, not a fault and not the answer: the question is decided by job 208940's paired judge read."
+  },
+  {
+   "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_B_s42 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
+   "jobid": "208940",
+   "state": "COMPLETED",
+   "gpu_h": 3.2,
+   "verdict": "best",
+   "headline": "ARM B SEED 42'S READ IS HEALTHY \u2014 HEALTH ONLY, NOTHING COMPARED WITH ANYTHING. COMPLETED 0:0 in 03:09:36 on homer-012 = 3.16 GPU-h. 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, 0 NaN/OOM/traceback over 5,206 lines, longest answer 740 characters against a 512-token cap, all NINE eval-code md5s equal the control read 208765's. The model was read WITH its mask: 'checkpoint bidi_slots = True' and '[bidi] loaded expQ/bidi/ft_B_s42/model: bidi_slots=True bidi_pairs=True' in all three parts \u2014 the line that prevents the failure of 2026-11-02. REPORTED, DECIDING NOTHING: arm B's own judge accuracy 72.07 (out-of-domain text in 256-token chunks), 71.93 (one chunk), 70.40 (multi-hop at 10 paragraphs), n 1,500 each, at 8 tokens per slot and 53.3 slots per question. NOT PAIRED with the reference or the uncompressed decoder: gate 0(e) did not meet its bar and owner question c133f3 decides which control read is the comparison. Evidence expQ/bidi/health/armB_s42_read_208940.txt."
+  },
+  {
+   "arm": "kind=qgen_cpu script=slice_pairs.py args=--pooled_campaign_bidi/gate1_pairs.tsv_--out_expQ/bidi/gate1",
+   "jobid": "210256",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "GATE 1 IS READ AT SEED 42 AND REGISTERS NO GAIN. CPU, 0 GPU-h, COMPLETED 0:0 in 14 s. Control: the owner's REQUEST of 2026-12-31 ('yes' = BLOCKED option 1) makes the control this campaign's OWN read of the reference, job 208765, same launcher and same node (homer-012) as arm B's read 208940. DECIDING, n 1,500 paired per set, seed 42: B - R = -0.002 (-0.20 pt) [-0.019, +0.015] on out-of-domain text in 256-token chunks and -0.013 (-1.33 pt) [-0.031, +0.005] on multi-hop text at 10 paragraphs. Both inside the +-1.5 pt band and NEITHER above 0, so the law's seed rule (CAMPAIGN.md:33) closes the campaign at one seed. REPORTED: against the RECORDED reference read +0.003 / -0.009 / -0.011 (chunked, HotpotQA, one chunk); gap to the uncompressed decoder +8.6 / +8.7 / +10.8 pt (good-enough bar 2 pt, not met); the two reads of the same reference model differ by +0.005 on both sets. Blocking known positives re-derived on the same files: +0.089 and +0.099 exactly, self-pair 0.000 on all 12 lines, RESULT pooled_controls=PASS. Evidence expQ/bidi/gate1/pooled.md and expQ/qgen/cpu_210256.out"
+  },
+  {
+   "arm": "kind=qgen_cpu script=paired_judge.py args=expQ/bidi/ft_B_s42/eval/mm_docqa_pisco_px1003520_chunk_cml256_mnt512_text_mrqa_ood_1500.json_expQ/bidi/ref_S2_s42/eval/m",
+   "jobid": "210257",
+   "state": "COMPLETED",
+   "gpu_h": 0.0,
+   "verdict": "best",
+   "headline": "THE DECIDING SET, EXACT COUNTS. CPU, 0 GPU-h, COMPLETED 0:0 in 3 s. Arm B seed 42 against this campaign's own read of the reference, out-of-domain text in 256-token chunks, n 1,500 paired (arm FIRST on the command line, so the printed diff IS B - R; known_issues row 89). judge accuracy .721 vs .723, diff -0.002 pt-equivalent -0.20 pt, SE 0.009, 95% CI [-0.019, +0.017], won 93 / lost 96 = net -3 questions of 1,500, McNemar p 0.884. Per source (250 each): BioASQ +1.2, DROP +0.8, DuoRC -1.2, RACE -0.4, RelationExtraction -0.4, TextbookQA -1.2 pt; no source moves beyond its own interval. Nothing distinguishes the two masks on this set. Evidence expQ/qgen/cpu_210257.out"
+  }
+ ],
+ "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/210257",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/210256",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208940",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208938",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208704",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208703",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208680",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208679",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208678",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208677",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208675",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208674",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208673",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208672",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208664",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208663",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208662",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208654",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208747",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208746"
+ ],
+ "ledger_entries": 35,
+ "untracked": [
+  "display_bidi.html",
+  "display_passes.html",
+  "display_textonly.html"
+ ]
+}
