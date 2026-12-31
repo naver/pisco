@@ -1,22 +1,50 @@
 {
  "label": "textonly",
  "dir": "/beegfs/scratch/user/hdejean/pisco/campaign_textonly",
- "generated": "2026-12-29 22:07",
+ "generated": "2026-12-31 16:47",
  "mission": "Successor of campaign 'firstshot' (its report: /beegfs/scratch/user/hdejean/pisco/campaign_firstshot/REPORT.md). Open at hand-off: nothing \u2014 the previous campaign settled every arm. **Question (owner, pisco chat 2026-12-24, `campaign_textonly/QUESTION.md`): on plain text only, which training steps does a compressed model need to answer as well as the uncompressed decoder, and how large must the question finetune be?** Run the ladder \u2014 **F** the paper's finetune alone with no pretraining, **S1** text pretraining + the same finetune, **S2** today's page-pretrained stage 2 + the same finetune \u2014 at 8 tokens per slot, read on the two text question sets with today's judge, and leave ONE fixed text-only reference (model, recipe, scores, cost) against which a new training-set recipe is tested before it is tried on pages. **The numbers that decide it**, paired per question at BOTH seeds on `eval_data/text_mrqa_ood_1500` and `eval_data/text_hotpotqa_1500` (10 paragraphs): **gate 1** = S1 \u2212 F and S2 \u2212 S1 (which stages earn their cost); **gate 2** = 100k \u2212 28k, 500k \u2212 100k and lr 2e-5 \u2212 lr 1e-4 at one start (how large the finetune must be, at which rate).",
  "window": [
   "2026-12-25",
-  "2026-12-29"
+  "2026-12-31"
  ],
  "until": "2027-03-24",
  "over": false,
- "ticks": 233,
- "wakes": 20,
+ "ticks": 317,
+ "wakes": 21,
  "wakes_bad": 0,
- "gpu_h": 155.4,
+ "wakes_usage_limit": 0,
+ "gpu_h": 199.2,
+ "gpu_h_final_attempts": 197.2,
  "card_h": 0,
  "idle_max_h": 17.9,
+ "idle_counted_h": 0.0,
+ "not_idle_h": {
+  "waiting for the owner": 18.5,
+  "with its jobs queued": 0.5,
+  "with the model held (a usage limit or a cap)": 0.0
+ },
  "idle_flag": false,
  "settled": [
+  {
+   "jobid": "208611",
+   "verdict": "best",
+   "arm": "MNT=512 PX=1003520",
+   "note": "SEED 43 OF THE 452,959-ROW RUNG IS READ, AND IT REPLICATES SEED 42 \u2014 THE CAMPAIGN'S LAST CELL. COMPLETED 0:0 in 03:21:23 on homer-012 = 3.36 GPU-h; 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, longest answer 693 characters against a 512-token cap, all six eval-code md5s equal job 204778's and seed 42's read 207830's. Scores: out-of-domain text in 256-token chunks (the deciding read) .6933, one chunk .6913, multi-hop text at 10 paragraphs .6993 (seed 42: .6880 / .6760 / .6893). DECIDING, one knob (rows only) against the 100,000-row rung built the same way, POOLED over the two seeds, n 3,000 pairs: +30.6 pt chunked MRQA [+28.7,+32.6], +29.5 pt one chunk, +39.2 pt HotpotQA, McNemar p .000 on all three, positive at both seeds. REPORTED against the text-pretrained 100,000-row rung, pooled n 3,000: -1.97 pt chunked MRQA [-3.4,-0.5], -4.00 pt one chunk, -1.93 pt HotpotQA \u2014 the two deciding reads are INSIDE this law's +/-2 pt band. Evidence expQ/textonly/gate2/gate2_s43_Z500fromF_pairings.txt and gate2_pooled_Z500fromF_pairings.txt.",
+   "text": "SEED 43 OF THE 452,959-ROW RUNG IS READ, AND IT REPLICATES SEED 42 \u2014 THE CAMPAIGN'S LAST CELL. COMPLETED 0:0 in 03:21:23 on homer-012 = 3.36 GPU-h; 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, longest answer 693 characters against a 512-token cap, all six eval-code md5s equal job 204778's and seed 42's read 207830's. Scores: out-of-domain text in 256-token chunks (the deciding read) .6933, one chunk .6913, multi-hop text at 10 paragraphs .6993 (seed 42: .6880 / .6760 / .6893). DECIDING, one knob (rows only) against the 100,000-row rung built the same way, POOLED over the two seeds, n 3,000 pairs: +30.6 pt chunked MRQA [+28.7,+32.6], +29.5 pt one chunk, +39.2 pt HotpotQA, McNemar p .000 on all three, positive at both seeds. REPORTED against the text-pretrained 100,000-row rung, pooled n 3,000: -1.97 pt chunked MRQA [-3.4,-0.5], -4.00 pt one chunk, -1.93 pt HotpotQA \u2014 the two deciding reads are INSIDE this law's +/-2 pt band. Evidence expQ/textonly/gate2/gate2_s43_Z500fromF_pairings.txt and gate2_pooled_Z500fromF_pairings.txt. \u2014 job 208611, best",
+   "jobs": [
+    "208611"
+   ]
+  },
+  {
+   "jobid": "208610",
+   "verdict": "best",
+   "arm": "kind=ft_text arm=Z500 seed=43 max_steps=full start=F rows=500000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 START_ARM=F",
+   "note": "THE OWNER-FUNDED SECOND SEED OF THE 452,959-ROW RUNG IS TRAINED AND HEALTHY. COMPLETED 0:0 in 1-15:55:25 on homer-006 = 39.92 GPU-h. 3,539 / 3,539 optimizer steps = 452,959 published question rows = exactly 1 epoch, restart 0 (no preemption). Loss 1.458 -> last-10 mean 0.5499 (seed 42: 1.459 -> 0.5677, the same curve), 0 NaN, 0 OOM, 0 traceback, 0 CUDA error in 4,825 log lines, config check 16 differences / 0 unexpected. RESULT arm=Z500 seed=43 rows=500000 model=saved. Health list: expQ/textonly/gate2/z500_health_208610_208611.txt.",
+   "text": "THE OWNER-FUNDED SECOND SEED OF THE 452,959-ROW RUNG IS TRAINED AND HEALTHY. COMPLETED 0:0 in 1-15:55:25 on homer-006 = 39.92 GPU-h. 3,539 / 3,539 optimizer steps = 452,959 published question rows = exactly 1 epoch, restart 0 (no preemption). Loss 1.458 -> last-10 mean 0.5499 (seed 42: 1.459 -> 0.5677, the same curve), 0 NaN, 0 OOM, 0 traceback, 0 CUDA error in 4,825 log lines, config check 16 differences / 0 unexpected. RESULT arm=Z500 seed=43 rows=500000 model=saved. Health list: expQ/textonly/gate2/z500_health_208610_208611.txt. \u2014 job 208610, best",
+   "jobs": [
+    "208610"
+   ]
+  },
   {
    "jobid": "207830",
    "verdict": "best",
@@ -298,30 +326,19 @@
    ]
   }
  ],
- "open": [
-  {
-   "jobid": "208610",
-   "state": "RUNNING",
-   "arm": "START_ARM=F",
-   "text": "START_ARM=F \u2014 job 208610 RUNNING 1:29:36"
-  },
-  {
-   "jobid": "208611",
-   "state": "PENDING",
-   "arm": "MNT=512 PX=1003520",
-   "text": "MNT=512 PX=1003520 \u2014 job 208611 PENDING 0:00"
-  }
- ],
+ "open": [],
+ "needs_verdict": [],
  "void": [],
  "findings": [
+  "SEED 43 OF THE 452,959-ROW RUNG IS READ, AND IT REPLICATES SEED 42 \u2014 THE CAMPAIGN'S LAST CELL. COMPLETED 0:0 in 03:21:23 on homer-012 = 3.36 GPU-h; 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, longest answer 693 characters against a 512-token cap, all six eval-code md5s equal job 204778's and seed 42's read 207830's. Scores: out-of-domain text in 256-token chunks (the deciding read) .6933, one chunk .6913, multi-hop text at 10 paragraphs .6993 (seed 42: .6880 / .6760 / .6893). DECIDING, one knob (rows only) against the 100,000-row rung built the same way, POOLED over the two seeds, n 3,000 pairs: +30.6 pt chunked MRQA [+28.7,+32.6], +29.5 pt one chunk, +39.2 pt HotpotQA, McNemar p .000 on all three, positive at both seeds. REPORTED against the text-pretrained 100,000-row rung, pooled n 3,000: -1.97 pt chunked MRQA [-3.4,-0.5], -4.00 pt one chunk, -1.93 pt HotpotQA \u2014 the two deciding reads are INSIDE this law's +/-2 pt band. Evidence expQ/textonly/gate2/gate2_s43_Z500fromF_pairings.txt and gate2_pooled_Z500fromF_pairings.txt. (job 208611, best)",
+  "THE OWNER-FUNDED SECOND SEED OF THE 452,959-ROW RUNG IS TRAINED AND HEALTHY. COMPLETED 0:0 in 1-15:55:25 on homer-006 = 39.92 GPU-h. 3,539 / 3,539 optimizer steps = 452,959 published question rows = exactly 1 epoch, restart 0 (no preemption). Loss 1.458 -> last-10 mean 0.5499 (seed 42: 1.459 -> 0.5677, the same curve), 0 NaN, 0 OOM, 0 traceback, 0 CUDA error in 4,825 log lines, config check 16 differences / 0 unexpected. RESULT arm=Z500 seed=43 rows=500000 model=saved. Health list: expQ/textonly/gate2/z500_health_208610_208611.txt. (job 208610, best)",
   "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt. (job 207830, best)",
   "THE 500,000-ROW RUNG IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST (CAMPAIGN.md:64). COMPLETED 0:0 in 1-16:28:40 on homer-005 = 40.48 GPU-h, one segment, no resume. 3,539 of 3,539 optimizer steps = final epoch exactly 1 = 452,959 published question rows (train_samples_per_second 3.111 x 1.456e5 s = 452,962). Config check '15 difference(s), 0 unexpected -> OK' under the law's allow-list for a START_ARM=F Z500 cell (ft_to_207829.out:32). 0 NaN and 0 inf in the 90 logged loss points, grad_norm never 0 (0.016 to 1.086), 0 traceback / out of memory / CUDA error in the 491 KB log. Training loss 1.459 first logged point -> 0.5656 last, mean of the last 10 points 0.5677, so below the run's own first point as the law requires. Model written to expQ/textonly/ft_Z500fromF_s42/model. Evidence expQ/textonly/gate2/z500_health_207829_207830.txt. (job 207829, best)",
-  "GATE 3's FLOOR READ IS COMPLETE AT BOTH SETS. The reference ft_S2_s42 on wrong documents: out-of-domain text (MRQA) .1260 (job 206936 part 1) and multi-hop text (HotpotQA) .0947 (this job). Paired against the page model it replaces (ft_D_s42, job 204875, same sets, same argv): -13.1 pt [-15.1, -10.9] MRQA and -14.5 pt [-16.6, -12.4] HotpotQA, n 1,500 paired each, McNemar p .000 (expQ/textonly/nodoc/floor_S2_minus_D_{mrqa,hotpotqa}.txt). The reference leans far less on what the decoder already knows, so its .7173 / .7127 is more credible, not less. Healthy: rc=0, 1,500/1,500 judged, unparseable 0, 0 empty, 0 over 1,200 chars, six md5s = 204778's. (job 206990, best)",
-  "PARTIAL \u2014 TIMEOUT at the wall, part 1 KEPT and healthy, part 2 relaunched as 206990. TIMEOUT 0:0 01:20:04 of --time 1:20:00 on homer-012 (sacct -D -X). PART 1 (gate 3's floor read of the reference on out-of-domain text, ft_S2_s42 answering the MRQA questions from ANOTHER question's documents) is COMPLETE: judge .1260, 1500/1500 rows, a judge on every row, judge_unparseable 0 (eval_seq_206936.out:1730,1738,1740), 0 empty predictions, 0 of 1500 answers over 1200 characters, mean answer 234.4 characters, 0 'exceeds' in the log, six eval-code md5s equal reference read 204778's (:1,2,5,6,7,8). Against the same read of ft_D_s42 (job 204875, .2567) the reference leaks LESS from parametric memory. PART 2 (HotpotQA shuffled) reached [30/1500] (:1800) and was cut by the wall. CAUSE: the wall was derived from 204875's 1:02:50 total, but ft_S2_s42 decodes 2.7575 s/question against ft_D_s42's 0.8863 (:1711 of each log) because it writes 234.4 characters per answer against 71.1 - part 1's generation alone took 4310 s (:1679). Not a code or model fault; no relaunch of part 1. (job 206936, closed)",
-  "ARM L SEED 43 READ COMPLETE AND HEALTHY \u2014 COMPLETED 0:0 03:10:44 homer-012 = 3.18 GPU-h, 3/3 parts rc=0 (eval_seq_206867.out:1740,3479,5199): chunked MRQA .7133 (deciding), one-chunk MRQA .7253, HotpotQA k10 .6993. 1,500/1,500 rows judged per part, judge_unparseable 0 three times (:1738,3477,5197), 0 'exceeds' in the log, 0 empty predictions, 1 of 4,500 answers above 1,200 characters, mean answer 171.1 / 165.7 / 174.0 characters. Six eval-code md5s equal reference read 204778's. It closes gate 2's learning-rate difference. (job 206867, best)"
+  "GATE 3's FLOOR READ IS COMPLETE AT BOTH SETS. The reference ft_S2_s42 on wrong documents: out-of-domain text (MRQA) .1260 (job 206936 part 1) and multi-hop text (HotpotQA) .0947 (this job). Paired against the page model it replaces (ft_D_s42, job 204875, same sets, same argv): -13.1 pt [-15.1, -10.9] MRQA and -14.5 pt [-16.6, -12.4] HotpotQA, n 1,500 paired each, McNemar p .000 (expQ/textonly/nodoc/floor_S2_minus_D_{mrqa,hotpotqa}.txt). The reference leans far less on what the decoder already knows, so its .7173 / .7127 is more credible, not less. Healthy: rc=0, 1,500/1,500 judged, unparseable 0, 0 empty, 0 over 1,200 chars, six md5s = 204778's. (job 206990, best)"
  ],
  "wrong": [
-  "1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 206936."
+  "1 run(s) ended FAILED/TIMEOUT/NODE_FAIL: 206936.",
+  "BLOCKED.md stood 44 h (2026-12-26 03:57 \u2192 2026-12-27 23:58) before it was removed: an owner decision was pending that long."
  ],
  "arms": [
   {
@@ -424,7 +441,7 @@
    "arm": "kind=eval_mm max_new_tokens=512 mode=pisco ckpt=ft_F_s43 data=text_hotpotqa_1500 limit=all image_rate=ckpt topk=10 max_pixels=1003520 merged=0 samples_per_q=0 raw_policy=none answer_style=brief gold_only=0 mem_quant=none extra_distractors=0 rank=none drop=0 keep_ranked=0 MNT=512 PX=1003520",
    "jobid": "206225",
    "state": "COMPLETED",
-   "gpu_h": 2.4,
+   "gpu_h": 4.0,
    "verdict": "best",
    "headline": "ARM F SEED 43's THREE-PART READ COMPLETE and HEALTHY - ARM F's COLLAPSE REPLICATES AT THE SECOND SEED. COMPLETED 0:0 02:23:54 homer-010 = 2.40 GPU-h (plus ~1.5 h lost to one preemption at 03:40; part 1 was kept through the requeue by the .done markers). Judge accuracy, Qwen3-8B rubric, cap 512, n 1,500 per set: chunked MRQA (the deciding read) .3907, one-chunk MRQA .4000, HotpotQA at 10 paragraphs .3127 - against seed 42's .3780 / .3767 / .2927, so every part lands within 1.3 pt of the other seed. Health: 1,500/1,500 rows judged on all three sets, judge_unparseable 0, 0 'exceeds' in the log, 0 answers of 4,500 above 1,200 characters, mean answer 212 / 207 / 190 characters. The six eval-code md5s equal reference read 204778's (eval_seq a0a2a212, eval_mnt 900ddc3e, eval_mm_4b b46cb720, eval_mm_docqa ef3c2b35, judge_mm_docqa 02bc8748, model.py 2a1cc007). Per source on the deciding chunked read, the same shape as seed 42: DuoRC .108 and RACE .140 (the sources that need the passage) against TextbookQA .708 and BioASQ .692 (where the decoder answers from its own knowledge)."
   },
@@ -549,23 +566,25 @@
    "headline": "GATE 2's LAST READ \u2014 4.5x THE QUESTION ROWS WITH NO PRETRAINING AT ALL NEARLY REPLACES THE PRETRAINING STAGE, BUT DOES NOT QUITE REACH IT (seed 42 only). COMPLETED 0:0, 03:08:36 homer-011 = 3.14 GPU-h, 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0, 0 'exceeds' in the log, longest answer 722 characters against a 512-token cap, six eval-code md5s equal job 204778's reference set. Scores: MRQA in 256-token chunks (deciding) .6880, MRQA one chunk .6760, HotpotQA at 10 paragraphs .6893. DECIDING, one knob (rows only, both from a random connector): Z500fromF - F(100,000 rows) = +31.0 pt [+28.1, +33.7] chunked MRQA, +29.9 pt one chunk, +39.7 pt [+36.9, +42.6] HotpotQA, McNemar p .000 on all three, n 1,500 paired each. REPORTED: Z500fromF - S1(text pretraining + 100,000 rows) = -2.5 pt [-4.7, -0.3] p .025 chunked MRQA, -4.2 pt p .000 one chunk, -1.9 pt [-4.3, +0.5] p .116 HotpotQA; against the reference S2 -2.9 / -5.4 / -2.3 pt. Gap to the uncompressed decoder on the same questions 11.9 pt MRQA and 12.3 pt HotpotQA (bar 2 pt, not met). The owner's second-seed condition (within 10 pt of S1) IS met, so one question goes to him. Evidence expQ/textonly/gate2/gate2_s42_Z500fromF_pairings.txt."
   },
   {
-   "arm": "START_ARM=F",
+   "arm": "kind=ft_text arm=Z500 seed=43 max_steps=full start=F rows=500000 lr=1e-4 bs=4 accum=32 cml=256 dml=512 START_ARM=F",
    "jobid": "208610",
-   "state": "RUNNING",
-   "gpu_h": 1.5,
-   "verdict": "-",
-   "headline": "-"
+   "state": "COMPLETED",
+   "gpu_h": 39.9,
+   "verdict": "best",
+   "headline": "THE OWNER-FUNDED SECOND SEED OF THE 452,959-ROW RUNG IS TRAINED AND HEALTHY. COMPLETED 0:0 in 1-15:55:25 on homer-006 = 39.92 GPU-h. 3,539 / 3,539 optimizer steps = 452,959 published question rows = exactly 1 epoch, restart 0 (no preemption). Loss 1.458 -> last-10 mean 0.5499 (seed 42: 1.459 -> 0.5677, the same curve), 0 NaN, 0 OOM, 0 traceback, 0 CUDA error in 4,825 log lines, config check 16 differences / 0 unexpected. RESULT arm=Z500 seed=43 rows=500000 model=saved. Health list: expQ/textonly/gate2/z500_health_208610_208611.txt."
   },
   {
    "arm": "MNT=512 PX=1003520",
    "jobid": "208611",
-   "state": "PENDING",
-   "gpu_h": 0.0,
-   "verdict": "-",
-   "headline": "-"
+   "state": "COMPLETED",
+   "gpu_h": 3.8,
+   "verdict": "best",
+   "headline": "SEED 43 OF THE 452,959-ROW RUNG IS READ, AND IT REPLICATES SEED 42 \u2014 THE CAMPAIGN'S LAST CELL. COMPLETED 0:0 in 03:21:23 on homer-012 = 3.36 GPU-h; 3 of 3 parts rc=0, 1,500/1,500 rows judged in each, judge_unparseable 0 three times, 0 'exceeds' in the log, longest answer 693 characters against a 512-token cap, all six eval-code md5s equal job 204778's and seed 42's read 207830's. Scores: out-of-domain text in 256-token chunks (the deciding read) .6933, one chunk .6913, multi-hop text at 10 paragraphs .6993 (seed 42: .6880 / .6760 / .6893). DECIDING, one knob (rows only) against the 100,000-row rung built the same way, POOLED over the two seeds, n 3,000 pairs: +30.6 pt chunked MRQA [+28.7,+32.6], +29.5 pt one chunk, +39.2 pt HotpotQA, McNemar p .000 on all three, positive at both seeds. REPORTED against the text-pretrained 100,000-row rung, pooled n 3,000: -1.97 pt chunked MRQA [-3.4,-0.5], -4.00 pt one chunk, -1.93 pt HotpotQA \u2014 the two deciding reads are INSIDE this law's +/-2 pt band. Evidence expQ/textonly/gate2/gate2_s43_Z500fromF_pairings.txt and gate2_pooled_Z500fromF_pairings.txt."
   }
  ],
  "artifacts": [
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208611",
+  "/beegfs/scratch/user/hdejean/pisco/expQ/208610",
   "/beegfs/scratch/user/hdejean/pisco/expQ/207830",
   "/beegfs/scratch/user/hdejean/pisco/expQ/207829",
   "/beegfs/scratch/user/hdejean/pisco/expQ/206990",
@@ -594,5 +613,19 @@
   "/beegfs/scratch/user/hdejean/pisco/expQ/204967",
   "/beegfs/scratch/user/hdejean/pisco/expQ/204966"
  ],
- "ledger_entries": 55
+ "ledger_entries": 59,
+ "untracked": [
+  "display_bidi.html",
+  "display_passes.html",
+  "display_textarm.html",
+  "display_textonly.html",
+  "display_textslots.html",
+  "docs/batching_diagnosis.md",
+  "docs/big_document_test.md",
+  "docs/eval_power_proposal.md",
+  "scripts/evalcheck/bar_review.py",
+  "scripts/evalcheck/confirm_reads.py",
+  "scripts/evalcheck/decoder_size.py",
+  "scripts/evalcheck/old_vs_new.py"
+ ]
 }
