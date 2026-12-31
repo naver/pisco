@@ -1,0 +1,75 @@
+== campaign passes wake 2027-01-01_0255  reasons=heartbeat,scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798739702 live=208752:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=24.0 idle_h=0.0 min_util=100 alert=0 unpushed=0 cron=19 daemon=1 disk_gb=2649 sig=362ea388 same=98 behind=0 upstream=0 upfiles=0 upmine=0 upsib=2 uplaw=0 push_rc=0 next=wake-when_job:208752_max_24h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session ca4c8ead-7538-4714-9d6d-44697e0d65e3  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2027-01-01_0255   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+99 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && echo "=== CAMPAIGN.md ===" && cat CAMPAIGN.md && echo "=== known_issues.md ===" && cat known_issues.md
+  ↳ <persisted-output> (+15 lines)
+→ Bash: wc -l CAMPAIGN.md known_issues.md STATE.md VERIFY.md 2>/dev/null; echo "--- CAMPAIGN.md headings ---"; grep -n '^#' CAMPAIGN.md
+  ↳ 191 CAMPAIGN.md (+20 lines)
+→ Bash: sed -n '15,135p' CAMPAIGN.md
+  ↳ ## Arms — what varies, what is held constant (+119 lines)
+→ Bash: cat VERIFY.md
+  ↳ # VERIFY — campaign passes — 2026-12-31_0225   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+39 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+196 lines)
+→ Bash: sed -n '1,60p' known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+59 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && L=expQ/passes/pt_passes_208752.out && echo "=== log size ===" && wc -l $L && echo "=== last tqdm-ish line ===" && grep -oE '[0-9]+/4978 \[[^]]*\]' $L | tail -3 && echo "=== last loss dicts ===" && gr…
+  ↳ === log size === (+23 lines)
+→ Bash: L=expQ/passes/pt_passes_208752.out && echo "=== the 6 'nan' matches ===" && grep -in 'nan' $L | cut -c1-160 && echo "=== loss points: count / min / max / last10 ===" && grep -oE "'loss': '[0-9.naief-]+'" $L | sed "s/.*'loss': '//;s/'//" > /…
+  ↳ Exit code 1 (+14 lines)
+→ Bash: L=expQ/passes/pt_passes_208752.out && echo "=== max grad norm ===" && grep -oE "'grad_norm': '[0-9.e+-]+'" $L | sed "s/.*': '//;s/'//" | sort -g | tail -1 && echo "=== config_check ===" && grep -n 'config_check' $L | tail -3 && echo "=== re…
+  ↳ === max grad norm === (+19 lines)
+→ Bash: ls expQ/passes/A/ 2>/dev/null | head && echo "--- A trainer_state candidates ---" && find expQ/passes/A -name trainer_state.json -printf '%p %TY-%Tm-%Td_%TH:%TM\n' 2>/dev/null | head && echo "--- B ---" && find expQ/passes/B -name trainer_s…
+  ↳ checkpoint-4750 (+15 lines)
+→ Bash: python3 -I - <<'PY' > expQ/passes/armB_curve_vs_armA_208752.txt ⏎ import json, datetime ⏎ A="expQ/passes/A/checkpoint-4978/trainer_state.json" ⏎ B="expQ/passes/B/checkpoint-3750/trainer_state.json" ⏎ def pts(p): ⏎     h=json.load(open(p))["…
+  ↳ # MID-RUN TRAINING-LOSS CURVE, HEALTH ONLY — A LOSS ALONE DECIDES NOTHING (owner rule, CAMPAIGN.md hard rules) (+30 lines)
+→ Bash: echo "=== md5 lines recorded by arm A's gate-1 no-finetune read (208640) ===" && ls expQ/passes/*208640* 2>/dev/null; find expQ -maxdepth 3 -name '*208640*' 2>/dev/null | head
+  ↳ === md5 lines recorded by arm A's gate-1 no-finetune read (208640) === (+3 lines)
+→ Bash: echo "=== md5 block in 208640 log ===" && grep -iE '^[0-9a-f]{8,32}[[:space:]]+\S+\.(py|sh|sbatch)$' expQ/longdoc/eval_seq_208640.out | head -20 && echo "=== md5 block in recall job 208321 log ===" && find expQ -maxdepth 3 -name '*208321*' …
+  ↳ === md5 block in 208640 log === (+26 lines)
+→ Bash: for f in eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py scripts/paired_judge.py pisco/model.py pisco/mm_collator.py scripts/longdoc/mem_recall.py scripts/probe_mem_recall.py scripts/firstshot/recall.sbatch scripts/passes/r…
+  ↳ b46cb720  eval_mm_4b.sh (+13 lines)
+→ Bash: F=$(find expQ -maxdepth 3 -name '*208419*.out' | head -1); echo "log: $F"; grep -iE '^[0-9a-f]{8,32}[[:space:]]+\S+\.(py|sh|sbatch)$' "$F" | head -12
+  ↳ log: expQ/passes/ft_passes_208419.out (+7 lines)
+→ Bash: printf "%s  %s\n" "$(md5sum ft_mm_4b.sh | cut -c1-8)" ft_mm_4b.sh; printf "%s  %s\n" "$(md5sum pisco/train.py | cut -c1-8)" pisco/train.py; printf "%s  %s\n" "$(md5sum scripts/rebuild/config_check.py | cut -c1-8)" scripts/rebuild/config_che…
+  ↳ 2b2a9f00  ft_mm_4b.sh (+23 lines)
+→ Bash: {  ⏎ echo "# PAIRING PRE-FLIGHT for arm B's gate-1 and gate-2 reads — written $(date '+%Y-%m-%d %H:%M') by the campaign wake, 0 GPU-h" ⏎ echo "# Rule (CAMPAIGN.md, Arms): a recall file pairs only when the recall launcher's code md5s match t…
+  ↳ 23 (+5 lines)
+→ Bash: expmon note -j 208752 "WAKE 24 intent (daily check-in under wake-when, 24h max reached): health-check the four-pass training, store the mid-run curve the verifier could not re-derive, pre-check the pairing md5s for gate 1, update STATE/disp…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon probe 208752 steps_done=3839 steps_total=4978 rows_seen=245696 rows_total=318578 sec_per_step=45.6 nan=0 oom=0 traceback=0 cfg_diffs=2 cfg_unexpected=0 passes_done_of_this_run=1.539 overall_pass=3.54 eta_h=14.4 loss_last10=0.7116 res…
+  ↳ probe recorded: 208752 (steps_done=3839 steps_total=4978 rows_seen=245696 rows_total=318578 sec_per_step=45.6 nan=0 oom=0 traceback=0 cfg_diffs=2 cfg_unexpected=0 passes_done_of_this_run=1.539 overall
+→ Bash: expmon campaign point arm-b-four-passes 7/10 "training 77% done: 3,839 of 4,978 steps = 245,696 of 318,578 rows = overall pass 3.54 of 4; about 14 h left, restart 0, health clean" 2>&1 | tail -3
+  ↳ point arm-b-four-passes = 7/10
+→ Bash: expmon display --exp passes 2>&1 | tail -3; grep -c '<tr' display_passes.html
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (103 rows: 84 results + 19 runs; 0 media files) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 24 · 2027-01-01 02:55 · model claude-opus-5 · window open until 20…
+  ↳ 210 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note -j 208752 "WAKE 24 (daily check-in under a live wake-when) — ARM B, FOUR PASSES, THREE QUARTERS DONE, HEALTHY, NOTHING LAUNCHED, 0 GPU-h spent by the wake. 3,839 of 4,978 steps = 245,696 …
+  ↳ expmon note: 294 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:208752 max 16h\nfull\n' > NEXT && cat NEXT && echo "--- owner files ---" && ls -la ALERT REQUEST GATE BLOCKED.md 2>&1 | tail -2
+  ↳ wake-when job:208752 max 16h (+4 lines)
+Wake complete. Everything was a check-in plus two zero-cost pre-flights; nothing was launched.
+
+**Done this wake**
+- **Four-pass training (job 208752) is three quarters through and healthy**: 3,839 of 4,978 steps = 245,696 of 318,578 rows = overall pass 3.54 of 4, 45.6 s/step → ~14 h left (ends ≈ 17:30 today), 49.5 h elapsed, restart 0, `checkpoint-3750` on disk. 0 NaN / 0 inf among 383 logged loss points (the 6 `nan` grep hits read one by one — all inside printed sample text), 0 OOM / traceback / CUDA error in 6,584 lines, config check 2 differences / 0 unexpected, last-10 loss 0.7116.
+- **Fixed the verifier's second provisional mark at its root**: the mid-run loss curve now lives in a re-derivable file (`expQ/passes/armB_curve_vs_armA_208752.txt`), built from both runs' `trainer_state.json`. Health only, decides nothing. The previous wake's ledger figures (−0.53, 0.7789/0.8056) came from partial windows never saved; corrected — sign and shape unchanged (arm B below arm A in every matched tenth; whole-pass comparison 0.7793 vs 0.7993 = −0.0200).
+- **Pairing pre-flight pulled forward** (`expQ/passes/armB_pairing_preflight.txt`): 23 of 23 code md5s identical to the jobs arm B's reads must pair with (208321 recall, 208640 reads, 208419 finetunes), no modified tracked file. The pre-authorised control re-read (≤ 4 GPU-h) is not owed, so gate 1 launches straight away when the model lands.
+- The first provisional mark stays: the recipe rests on one stage-2 run per side; a second seed costs ≈ 64 GPU-h and this campaign cannot fund it. Already stated in `docs/passes_results.md`.
+
+**Next**: nothing for ~14 h. When 208752 ends: gate 1 for arm B against arm A (page rebuild + no-finetune read, ≈ 3.8 GPU-h); if both land inside ±1.2 pt the law stops the arm before its 22 GPU-h of finetunes.
+
+**Your action**: nothing needed.
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:208752 max 16h", "summary": "Daily check-in on the four-pass page-pretraining run (job 208752): 3,839 of 4,978 steps = 245,696 of 318,578 rows = overall pass 3.54 of 4, ~14 h left, restart 0, health c…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.2268 turns=27 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:208752 max 16h", "summary": "Daily check-in on the four-pass page-pretraining run (job 208752): 3,839 of 4,978 steps = 245,696 of 318,578 rows = overall pass 3.54 of 4, ~14 h left, restart 0, health clean (0 NaN/inf in 383 loss points, 0 OOM/traceback/CUDA error, config check 2 diffs / 0 unexpected, last-10 loss 0.7116). 0 submissions (cap 1), 0 GPU-h spent by the wake, no code written, no job killed, no owner file touched. Two zero-cost pre-flights added: the mid-run loss curve the verifier could not re-derive is now a stored file (expQ/passes/armB_curve_vs_armA_208752.txt; health only, arm B below arm A in every matched tenth, whole-pass -0.0200), with a correction of the previous wake's partial-window figures (-0.53 / 0.7789 vs 0.8056); and a pairing pre-flight (expQ/passes/armB_pairing_preflight.txt) showing 23 of 23 code md5s identical to jobs 208321/208640/208419, so no control re-read is owed and gate 1 can launch as soon as the model lands. STATE.md rewritten, display refreshed, point arm-b-four-passes 3/10 -> 7/10.", "launched": [], "verdicts": [], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:208752 max 16h","summary":"Daily check-in on the four-pass page-pretraining run (job 208752): 3,839 of 4,978 steps = 245,696 of 318,578 rows = overall pass 3.54 of 4, ~14 h left, restart 0, health clean (0 NaN/inf in 383 loss points, 0 OOM/traceback/CUDA error, config check 2 diffs / 0 unexpected, last-10 loss 0.7116). 0 submissions (cap 1), 0 GPU-h spent by the wake, no code written, no job killed, no owner file touched. Two zero-cost pre-flights added: the mid-run loss curve the verifier could not re-derive is now a stored file (expQ/passes/armB_curve_vs_armA_208752.txt; health only, arm B below arm A in every matched tenth, whole-pass -0.0200), with a correction of the previous wake's partial-window figures (-0.53 / 0.7789 vs 0.8056); and a pairing pre-flight (expQ/passes/armB_pairing_preflight.txt) showing 23 of 23 code md5s identical to jobs 208321/208640/208419, so no control re-read is owed and gate 1 can launch as soon as the model lands. STATE.md rewritten, display refreshed, point arm-b-four-passes 3/10 -> 7/10.","launched":[],"verdicts":[],"gripes":[]}
+== rc=0 secs=418
+== verify: fail
+== codereview: none
