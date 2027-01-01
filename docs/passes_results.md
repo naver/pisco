@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2026-12-30 01:00) — GATE 2 IS COMPLETE AND PASSED for two passes, and the OWNER HAS ORDERED THE FOUR-PASS ARM.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. Four passes are therefore now training (section 7), in the cheaper of the two costed forms — two more passes continued from the trained two-pass model — and the new-pages control (same training length on pages the model has never seen) waits until after it. Everything below about two passes stands unchanged.
+**Where it stands (2027-01-01 21:00) — GATE 2 IS COMPLETE AND PASSED for two passes; FOUR PASSES ARE TRAINED and have cleared the first half of their own gate 1.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. The four-pass arm (section 7) finished training healthy on 2027-01-01 and its page rebuild is now read: **four passes rebuild +2.8 points more of a gold page than two** [+1.0, +4.6] and +7.3 more than one, so the gate does **not** stop the arm and its two finetunes are released. The answer read with no finetune is in flight, and gate 2 — the 5,000 document questions at both seeds — follows. The new-pages control (same training length on pages the model has never seen) waits until after arm B. Everything below about two passes stands unchanged.
 
 **Gate 2 for two passes, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
@@ -714,7 +714,7 @@ no GPU time.
 
 ---
 
-## 7. Arm B — four passes: **TRAINED AND HEALTHY** (job 208752, 2026-12-30 01:28 → 2027-01-01 17:31, 64.05 GPU-h)
+## 7. Arm B — four passes: **TRAINED, HEALTHY, and gate 1's page rebuild PASSED** (jobs 208752 + 211464, 66.2 GPU-h)
 
 **What the owner decided.** Two answers, both on 2026-12-30, both recorded in `campaign_passes/CAMPAIGN.md`:
 
@@ -760,13 +760,69 @@ passes follow the usual diminishing return and are worth about +1 pt, the decidi
 time (measured: a true +3 pt passes 100% of the time, +2 pt 99%, +1.5 pt 88%, +1 pt 50%, +0.5 pt 12%). It is a real
 bet, which is why the law put it behind the owner.
 
-**What it must clear, and what is running now.** The same two gates as arm A, on the same sets, at the same bars.
-**Gate 1 is running** (job 211464, launched 2027-01-01 17:5x, ≈ 2.2 GPU-hours): one job rebuilds the same 360 gold
-document pages and the same 100 held-out dense PDF pages from the four-pass model's slots. The second half of
-gate 1, an answer read with no finetune at all on the 1,500 document questions, follows (≈ 1.5 GPU-hours). If
-**both** readings are inside ±1.2 points the arm is stopped before its 22 GPU-hours of finetunes are paid for.
-Then gate 2: the 5,000 document questions at seeds 42 and 43, pooled difference ≥ +1.0 point with both seeds
-positive and no guard set losing.
+### Gate 1(i) for arm B — the page rebuild is **IN, and it releases the gate** (job 211464, 2.16 GPU-h, 2 h 10 min on homer-012)
+
+One job rebuilt the same 360 gold document pages and the same 100 held-out dense PDF pages from the four-pass
+model's slots, with the same launcher, the same pixel budget and the same excluded nodes as arm A's job 208321 —
+all ten code checksums the launcher prints are identical to that job's, line for line, so the files pair. Health:
+360 and 100 records written, the 5-page plumbing pass printing stride 8 and non-empty text, exit code 0.
+
+The numbers below are the **share of the reference page's words that the model rebuilds from its slots alone**
+(%, higher is better; the reference is the uncompressed model's own transcription of the page), paired page by
+page. Every model here compresses the page to the same size: **8 tokens per slot**, about 107 slots per page.
+
+| Pages (n) | 1 pass (%) | 2 passes (%) | 4 passes (%) | 4 − 2 passes (pt) | 95% CI (pt) | better / worse | sign p |
+|---|---|---|---|---|---|---|---|
+| **360 gold document pages — the deciding half** | 74.9 | 79.4 | **82.2** | **+2.8** | [+1.0, +4.6] | 188 / 98 | 1.1e-07 |
+| 120 infographics | 60.5 | 65.9 | 69.8 | +3.9 | [+0.1, +7.8] | 64 / 50 | 0.22 |
+| 120 scanned pages | 79.3 | 83.6 | 87.0 | +3.5 | [+0.6, +6.5] | 78 / 30 | 4.3e-06 |
+| 120 slides | 84.8 | 88.8 | 89.8 | +1.0 | [−0.1, +2.3] | 46 / 18 | 0.00062 |
+| 100 dense PDF pages no stage 2 ever saw — reported only | 69.9 | 82.6 | 83.0 | +0.4 | [−2.7, +3.1] | 70 / 29 | 4.6e-05 |
+
+Against the **one-pass control** — the law's written comparator, and the owner's "1, 2 or 4 passes?" — four passes
+rebuild **+7.3 pt** more of a gold page (82.2 against 74.9, [+5.6, +9.2], 246 better / 57 worse, sign p 3.9e-29) and
+**+13.1 pt** more of a held-out dense page (83.0 against 69.9, [+8.4, +17.8]).
+
+**The gate does not stop arm B.** The law stops the arm before its 22 GPU-hours of finetunes only when **both**
+gate-1 readings are inside ±1.2 points. The page rebuild is +2.8 points against the two-pass model and +7.3 against
+the one-pass control — outside the band against either — so the finetunes are released whatever the second reading
+says, and the second reading becomes a report.
+
+**Null control, run on the same files:** arm B's own rebuild paired against itself gives **+0.000 pt** on every
+line, 0 better / 0 worse. All four pairings and both nulls were computed on the login node's CPU inside the wake,
+at **0 GPU-hours**.
+
+#### Numbers and names kept together with what they refer to — reported, deciding nothing
+
+Same 360 pages (`expQ/passes/gate1/gate1_binding_B_vs_A_vs_D.txt`). "In order" = the value is rebuilt **and** its
+nearest reference neighbour on each side is still within 3 tokens of it, i.e. two table cells were not swapped.
+
+| Measure on 360 gold pages | 1 pass (%) | 2 passes (%) | 4 passes (%) | 4 − 2 (pt) | 95% CI (pt) | shuffle floor (%) |
+|---|---|---|---|---|---|---|
+| Numbers rebuilt at all (n 336 pages) | 73.9 | 77.4 | **81.6** | +4.2 | [+2.0, +6.4] | — |
+| Numbers with both neighbours in order (n 330) | 44.9 | 52.8 | **57.3** | **+4.5** | [+2.4, +6.7] | 7.9 |
+| Numbers with their label words (n 336) | 63.5 | 70.1 | **74.5** | +4.3 | [+2.2, +6.5] | 37.6 |
+| Capitalised names in order (n 350) | 61.3 | 67.5 | **70.4** | +2.9 | [+1.1, +4.7] | 10.3 |
+
+Every figure stays far above its own shuffle floor (the same score after the rebuilt values are shuffled among
+their own positions), so the check is measuring binding and not coincidence; the same table against the one-pass
+control reads +12.4 pt on numbers in order and +9.1 pt on names.
+
+**What this half does and does not say.** It says the slots of a four-pass model hold more of a page than those of
+a two-pass model, on pages from the evaluation sets. It says nothing about answers: campaign `firstshot` led by
++2.3 points on document answers before its finetune and ended at −0.9 / 0.0 points after it. Only gate 2 decides.
+
+### What is still to clear
+
+**Gate 1(ii), running now** (job 211629, launched 2027-01-01 20:4x, ≈ 1.5 GPU-hours): the four-pass model read with
+**no finetune at all** on the 1,500 document questions, the 1,500 photograph questions and the 1,500 single-passage
+text questions — launched exactly as arm A's read (job 208640) and the one-pass control's (job 201221), whose six
+evaluation-code checksums are identical to today's files. It is now a **report**, not a stop, because gate 1(i)
+already released the finetunes.
+
+**Then gate 2**, unchanged: two finetunes (seeds 42 and 43, ≈ 22 GPU-hours, a 20-step smoke first) and four judged
+reads (≈ 6.4 GPU-hours) on the 5,000 document questions and the six house sets. Pass = the pooled difference of the
+two seeds is at least +1.0 point with both seeds positive and no guard set losing.
 
 **Which model arm B is measured against — both, and they answer different questions.** Against the **one-pass
 control** (the law's written comparator, and the owner's question "1, 2 or 4 passes?") and against **arm A, the
@@ -775,7 +831,7 @@ nothing extra: arm A's and the control's files are all on disk. The stop at gate
 arm B continues arm A's model, so a comparison with the one-pass control would be large whatever the extra passes
 did, and could never stop anything.
 
-**Budget after it.** 103.5 GPU-hours were spent before arm B; its training cost **64.05**, so **167.6 of 210** are
-spent now. Arm B's remaining cells — gate 1 (≈ 3.8), two finetunes (≈ 22) and four gate-2 reads (≈ 6.4) — would take
-the campaign to about **200 of 210**, leaving roughly 10 hours of margin. If gate 1 stops arm B, it ends at about
-**171**.
+**Budget after it.** 103.5 GPU-hours were spent before arm B; its training cost **64.05** and gate 1(i) **2.16**, so
+**169.8 of 210** are spent now, with ≈ 1.5 more committed by the read in flight. Arm B's remaining cells — two
+finetunes (≈ 22, after a ≈ 0.6 smoke) and four gate-2 reads (≈ 6.4) — would take the campaign to about **200 of
+210**, leaving roughly 10 hours of margin.
