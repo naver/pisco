@@ -714,7 +714,7 @@ no GPU time.
 
 ---
 
-## 7. Arm B — four passes: ordered by the owner on 2026-12-30, training now
+## 7. Arm B — four passes: **TRAINED AND HEALTHY** (job 208752, 2026-12-30 01:28 → 2027-01-01 17:31, 64.05 GPU-h)
 
 **What the owner decided.** Two answers, both on 2026-12-30, both recorded in `campaign_passes/CAMPAIGN.md`:
 
@@ -723,15 +723,30 @@ no GPU time.
 | Four passes — run it, and in which form? | *"run four passes, take your recommendation"* | the recommended form **B1**: two more passes **continued** from the trained two-pass model, ≤ 96 GPU-hours, inside the budget |
 | Open the new-pages control next, before or after? | *"raise the budget to 210, wait for the new pages"* | the campaign's budget goes **200 → 210 GPU-hours**; the new-pages control waits until after arm B |
 
-**What is running.** `scripts/passes/pt_passes.sbatch cont 2` — the same first-shot stage-2 recipe, the same
-159,353 rows, the same seed, started from the trained two-pass model `expQ/passes/A/model` and run for **two more
-passes**, so **four in total**. Three cells were submitted as one chain, each held until the one before it succeeds:
+**What ran, and how it ended.** `scripts/passes/pt_passes.sbatch cont 2` — the same first-shot stage-2 recipe, the
+same 159,353 rows, the same seed, started from the trained two-pass model `expQ/passes/A/model` and run for **two
+more passes**, so **four in total**. Three cells were submitted as one chain, each held until the one before it
+succeeded; all three are now finished:
 
-| Cell | Job | What it checks or does | Cost | State at 2026-12-30 01:00 |
+| Cell | Job | What it checks or does | Cost | Outcome |
 |---|---|---|---|---|
 | Config check (CPU) | 208750 | the recipe differs from the one-pass control's in **exactly 2 fields**, both allowed: number of passes 1 → 2 and the start model | **0 GPU-h** (58 s) | **PASSED**: 2 differences, 0 unexpected |
-| 20-step smoke | 208751 | plumbing only: the continued run starts, steps and writes no NaN | ≈ 0.5 GPU-h | queued behind the config check |
-| The training | 208752 | 4,978 optimizer steps = **318,578 rows = 2 more passes**, one A100 | ≈ 64 GPU-h (wall ≈ 64 h) | queued behind the smoke |
+| 20-step smoke | 208751 | plumbing only: the continued run starts, steps and writes no NaN | **0.43 GPU-h** | **PASSED**: 20 / 20 steps, loss 0.7872, 0 NaN |
+| The training | 208752 | 4,978 optimizer steps = **318,578 rows = 2 more passes** (overall pass 4 of 4), one A100 | **64.05 GPU-h** (2 d 16 h wall) | **COMPLETED 0:0**, one single segment, **restart 0** |
+
+**Health of the training, line by line** (`expQ/passes/pt_passes_208752.out`, 7,105 lines;
+`expQ/passes/B/checkpoint-4978/trainer_state.json`): 4,978 / 4,978 optimizer steps, final epoch exactly 2.0,
+reported `train_loss` 0.7574; **0 NaN and 0 inf among 527 logged loss points** (range 0.6061–0.9369, last-10 mean
+0.7462, largest gradient norm 18.91); 0 traceback, 0 out-of-memory, 0 CUDA error; config check **2 differences /
+0 unexpected**; the task-mix line on all four data workers reproduces the control's mix (text 53 %, image
+autoencoding 20.5 %, describe 14.2 %, find 9.4 %, image continuation 4.9 %); the model is written to
+`expQ/passes/B/model`. **This is health only — it says nothing about whether four passes answer better.**
+
+**Training loss per pass over the rows — reported, deciding nothing** (`expQ/passes/armB_curve_vs_armA_final.txt`;
+the owner's rule is that a training loss alone decides nothing). Mean training loss over each whole pass of the
+159,353 rows: pass 1 **0.9446**, pass 2 **0.7993** (arm A), pass 3 **0.7793**, pass 4 **0.7353** (arm B). The fall
+from pass 2 to pass 3 is −0.020 and from pass 3 to pass 4 −0.044; arm B's learning-rate schedule restarts at pass 3,
+so these are not comparable rungs of one curve.
 
 **Why this form, and the one thing it cannot settle.** The clean version of the experiment (train four passes from
 scratch, one learning-rate schedule) costs 160 GPU-hours and would have needed the budget raised to about 265; the
@@ -745,12 +760,22 @@ passes follow the usual diminishing return and are worth about +1 pt, the decidi
 time (measured: a true +3 pt passes 100% of the time, +2 pt 99%, +1.5 pt 88%, +1 pt 50%, +0.5 pt 12%). It is a real
 bet, which is why the law put it behind the owner.
 
-**What it must clear.** The same two gates as arm A, on the same sets, at the same bars: gate 1 (page words rebuilt
-from the slots, and an answer read with no finetune — if **both** are inside ±1.2 pt the arm is stopped before its
-22 GPU-hours of finetunes are paid for), then gate 2 (the 5,000 document questions at seeds 42 and 43, pooled
-difference ≥ +1.0 pt with both seeds positive, no guard set losing). Arm B is compared against **arm A**, the
-two-pass model — not against the one-pass control.
+**What it must clear, and what is running now.** The same two gates as arm A, on the same sets, at the same bars.
+**Gate 1 is running** (job 211464, launched 2027-01-01 17:5x, ≈ 2.2 GPU-hours): one job rebuilds the same 360 gold
+document pages and the same 100 held-out dense PDF pages from the four-pass model's slots. The second half of
+gate 1, an answer read with no finetune at all on the 1,500 document questions, follows (≈ 1.5 GPU-hours). If
+**both** readings are inside ±1.2 points the arm is stopped before its 22 GPU-hours of finetunes are paid for.
+Then gate 2: the 5,000 document questions at seeds 42 and 43, pooled difference ≥ +1.0 point with both seeds
+positive and no guard set losing.
 
-**Budget after it.** 102.7 spent + 96 for arm B = **198.7 of 210 GPU-hours**, leaving about 11 hours of margin for
-one preemption (a resumed training segment loses up to 3.4 GPU-hours). If gate 1 stops arm B, only 67.6 of the 96
-are spent.
+**Which model arm B is measured against — both, and they answer different questions.** Against the **one-pass
+control** (the law's written comparator, and the owner's question "1, 2 or 4 passes?") and against **arm A, the
+two-pass model** (the question "does a third and a fourth pass add anything to the second?"). Both pairings cost
+nothing extra: arm A's and the control's files are all on disk. The stop at gate 1 is read against **arm A** —
+arm B continues arm A's model, so a comparison with the one-pass control would be large whatever the extra passes
+did, and could never stop anything.
+
+**Budget after it.** 103.5 GPU-hours were spent before arm B; its training cost **64.05**, so **167.6 of 210** are
+spent now. Arm B's remaining cells — gate 1 (≈ 3.8), two finetunes (≈ 22) and four gate-2 reads (≈ 6.4) — would take
+the campaign to about **200 of 210**, leaving roughly 10 hours of margin. If gate 1 stops arm B, it ends at about
+**171**.
