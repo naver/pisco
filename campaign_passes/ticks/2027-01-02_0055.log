@@ -1,0 +1,110 @@
+== campaign passes wake 2027-01-02_0055  reasons=scheduled  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798818902 live=211864:RUNNING running=1 pending=0 problems=0 problems_other=0 new=0 gpuh24=22.6 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=2428 sig=8c81bdd3 same=2 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-in_60
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== session 7ec2a23a-ef3f-4163-974c-611199b27ef3  model claude-opus-5  tools 27
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2027-01-02_0055   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+95 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && wc -l CAMPAIGN.md STATE.md known_issues.md VERIFY.md 2>/dev/null; echo ---; cat CAMPAIGN.md
+  ↳ <persisted-output> (+19 lines)
+→ Bash: sed -n '1,100p' CAMPAIGN.md
+  ↳ # CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+99 lines)
+→ Bash: sed -n '100,192p' CAMPAIGN.md
+  ↳ |---|---|---| (+92 lines)
+→ Bash: sed -n '1,90p' STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+89 lines)
+→ Bash: sed -n '90,200p' STATE.md
+  ↳ this campaign cannot fund it. (The verifier confirms the claim is accurate and says it cannot be upgraded while (+110 lines)
+→ Bash: sed -n '200,285p' STATE.md
+  ↳ | 206618 | A, 20-step stage-2 smoke | COMPLETED 0:0 | 00:25:11 | 20/20 steps | verdict `best`, 0.42 GPU-h | (+85 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls -la expQ/passes/ft_passes_211864.out 2>/dev/null; echo "=== head 40 ==="; sed -n '1,40p' expQ/passes/ft_passes_211864.out
+  ↳ -rw-r--r-- 1 hdejean hdejean 212626 Jan  2 00:56 expQ/passes/ft_passes_211864.out (+41 lines)
+→ Bash: L=expQ/passes/ft_passes_211864.out; echo "lines: $(wc -l < $L)"; echo "=== config_check block ==="; grep -n "config_check" $L | head -20; echo "=== names of diffs ==="; sed -n "$(grep -n 'config_check' $L | head -1 | cut -d: -f1),+20p" $L; …
+  ↳ lines: 4418 (+29 lines)
+→ Bash: L=expQ/passes/ft_passes_211864.out; sed -n '94,100p' $L; echo "=== grep loss ==="; grep -n "'loss'" $L | tail -5; echo "=== progress bar tail ==="; tr '\r' '\n' < $L | grep -E "it/s|s/it" | tail -3
+  ↳ [config_check] /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_B_s42/training_config.yaml vs /beegfs/scratch/user/hdejean/pisco/expQ/ft_mm_4b_184778/training_config.yaml; allowed: ['model_name_or_pa (+80 lines)
+→ Bash: L=expQ/passes/ft_passes_211864.out; echo "nan/inf word-boundary hits: $(grep -cwE 'nan|inf|NaN|Inf' $L)"; echo "traceback: $(grep -ci 'traceback' $L)"; echo "oom: $(grep -ci 'out of memory' $L)"; echo "cuda error: $(grep -ci 'CUDA error' $L…
+  ↳ nan/inf word-boundary hits: 0 (+9 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -nE "ft_passes|finetune|seed|overwrite|land|gpu slots|per-user" known_issues.md | head -30
+  ↳ 7:| gate 1 reads flat (both inside ±1.2 pt) and the law says stop | a flat read before the finetune has NOT been shown to mean a flat result after it: campaign qv's stage 2 read +0.7 pt [−1.5, +2.9] o (+29 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -nE "expmon launch|--exp passes" campaign_passes/ticks/2027-01-01_2325.log 2>/dev/null | head -20; echo "=== launcher header ==="; sed -n '1,30p' scripts/passes/ft_passes.sbatch
+  ↳ 43:→ Bash: expmon launch --exp passes --stage B-ft --parent 208752 -p gpu --time 14:00:00 --dry-run scripts/passes/ft_passes.sbatch B 42 2>&1 | tail -25 (+34 lines)
+→ Bash: ls -d expQ/passes/ft_B_s43 2>&1; echo "--- gpucap ---"; gpucap land a100 1 2>&1 | tail -15
+  ↳ ls: cannot access 'expQ/passes/ft_B_s43': No such file or directory (+6 lines)
+→ Bash: for j in 211864 208456; do echo "--- $j ---"; sed -n '1,13p' expQ/passes/ft_passes_$j.out | grep -E "^[0-9a-f]{8}  "; done
+  ↳ --- 211864 --- (+15 lines)
+→ Bash: expmon launch --exp passes --stage B-ft --parent 208752 -p gpu --time 14:00:00 --dry-run scripts/passes/ft_passes.sbatch B 43 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu --time 14:00:00 scripts/passes/ft_passes.sbatch B 43 (+4 lines)
+→ Bash: expmon runs --exp passes 2>&1 | grep -E "208419|208456|211864|211774" 
+  ↳ 208419     ended     -           passes         e32364a+dirty  ft_passes.sbatch kind=ft_mm init=A samples=28000 bs=1 accum=64 topk=4 max_pixels=1003520 ft_data=mm_ft_natural_8k_teacher:8000 | p=gpu,t= (+3 lines)
+→ Bash: expmon launch --exp passes --stage B-ft --parent 208752 --factor seed=43 -p gpu --time 14:00:00 --dry-run scripts/passes/ft_passes.sbatch B 43 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu --time 14:00:00 scripts/passes/ft_passes.sbatch B 43 (+3 lines)
+→ Bash: expmon note --exp passes --did "WAKE 29 intent: launch arm B's seed-43 finetune (the last training cell)" --saw "seed-42 finetune 211864 healthy at 55/437 steps: config check 3 diffs / 0 unexpected, start model expQ/passes/B/model, 0 NaN, l…
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: expmon launch --exp passes --stage B-ft --parent 208752 --factor seed=43 -p gpu --time 14:00:00 scripts/passes/ft_passes.sbatch B 43 2>&1 | tail -10
+  ↳ Submitted batch job 211963 (+7 lines)
+→ Bash: squeue -j 211963 -o "%.10i %.12T %.12R %.12L" 2>&1; expmon note -j 211963 --did "launched arm B's seed-43 finetune, the last training cell of the campaign (scripts/passes/ft_passes.sbatch B 43 unedited, -p gpu --time 14:00:00, ~11 GPU-h)" -…
+  ↳ JOBID        STATE NODELIST(REASON)    TIME_LEFT (+2 lines)
+→ Bash: for j in 206673 208589; do f=$(ls expQ/passes/*${j}*.out expQ/lowrate/*${j}*.out expQ/longdoc/*${j}*.out 2>/dev/null | head -1); echo "--- $j : $f ---"; grep -E "^[0-9a-f]{8}  " "$f" | head -12; done
+  ↳ --- 206673 : expQ/lowrate/eval_rate_206673.out --- (+7 lines)
+→ Bash: echo "=== current md5s (first 8 hex) ==="; for f in scripts/lowrate/eval_rate.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_docqa.py pisco/model.py pisco/mm_collator.py scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_m…
+  ↳ === current md5s (first 8 hex) === (+11 lines)
+→ Bash: grep -nE "md5|[0-9a-f]{8} " expQ/longdoc/eval_seq_208589.out | head -15
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+14 lines)
+→ Bash: OUT=expQ/passes/gate2_B_pairing_preflight.txt; { ⏎ echo "GATE-2 PAIRING PRE-FLIGHT for ARM B's two reads — campaign passes, wake 29, 2027-01-02 01:0x" ⏎ echo "Purpose: before any GPU-hour of gate 2 is spent, check that the eval code that wi…
+  ↳ GATE-2 PAIRING PRE-FLIGHT for ARM B's two reads — campaign passes, wake 29, 2027-01-02 01:0x (+34 lines)
+→ Bash: expmon campaign point gate2-four-passes 2/6 "both arm-B finetunes now training (211864 seed 42 on homer-018, 211963 seed 43 on homer-012); 4 gate-2 reads left" 2>&1 | tail -3
+  ↳ point gate2-four-passes = 2/6
+→ Bash: wc -l docs/passes_results.md && grep -n "^#\|^##" docs/passes_results.md | head -30
+  ↳ 887 docs/passes_results.md (+26 lines)
+→ Bash: sed -n '1,20p' docs/passes_results.md; echo "..."; sed -n '855,887p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+53 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p = 'docs/passes_results.md' ⏎ s = io.open(p, encoding='utf-8').read() ⏎  ⏎ old1 = "**Where it stands (2027-01-01 23:40) — GATE 2 IS COMPLETE AND PASSED for two passes; FOUR PASSES ARE TRAINED and have clea…
+  ↳ header updated
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p = 'docs/passes_results.md' ⏎ s = io.open(p, encoding='utf-8').read() ⏎  ⏎ old = """**The seed-42 finetune is now training** (job 211864, launched 2027-01-01 23:36, `-p gpu --time 14:00:00`, ⏎ ≈ 11 GPU-hou…
+  ↳ section 7 'What is still to clear' rewritten
+→ Bash: PATH=$HOME/.pixi/bin:$PATH expmon display --exp passes 2>&1 | tail -6
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (108 rows: 84 results + 24 runs; 0 media files)
+→ Bash: expmon gripe --open --search "same factors" 2>&1 | head -20; echo "=== second search ==="; expmon gripe --open --search "positional arguments" 2>&1 | head -20
+  ↳ == 5 open report(s) matching 'same factors', every machine, newest first == (+17 lines)
+→ Bash: expmon gripe --same f56b72d5 "pisco/passes wake 29: the same blind spot now fires at LAUNCH time, not only when reading a past run back. 'expmon launch --dry-run ... ft_passes.sbatch B 43' warned 'same factors as run 211864, the grid will s…
+  ↳ logged as a +1 of f56b72d5 (entry 8afa959c) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 29 · 2027-01-02 01:05 · model claude-opus-5 · window open until 20…
+  ↳ 298 STATE.md
+→ Bash: head -6 VERIFY.md
+  ↳ # VERIFY — campaign passes — 2027-01-01_2325   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+4 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ p='STATE.md'; s=io.open(p,encoding='utf-8').read() ⏎ old = """The verifier's pass on the last STATE.md (VERIFY.md of 2027-01-01_2255) marked two bullets `provisional` and ⏎ confirmed both as accurate; neith…
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "23:36" docs/passes_results.md campaign_passes/STATE.md | head
+  ↳ campaign_passes/STATE.md:188:- **Slip corrected:** the last STATE.md said job 211864 was "submitted 23:36"; the queue and `sacct` give
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:211864 max 11h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:211864 max 11h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon note --exp passes --did "WAKE 29: arm B's SEED-43 finetune launched (211963, RUNNING homer-012, ~11 GPU-h) after reading the live seed-42 job's own log; 1 of 1 submission, 0 code edits, 0 GPU-…
+  ↳ expmon note: 129 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon status 2>&1 | head -10; echo "=== grid tail ==="; expmon grid passes 2>&1 | grep -E "^(211963|211864)" 
+  ↳ JOBID                 NAME    STATE        TIME   TIME_LEFT      PART   PRIORITY               START      PLANNED NODE(REASON) (+9 lines)
+→ Bash: python3 -I - <<'PY' ⏎ import io ⏎ for p, pairs in ( ⏎     ('campaign_passes/STATE.md', [ ⏎         ('| 43 | **211963** | 2027-01-02 01:03 | homer-012 | launched this wake, RUNNING 8 s after submit |', ⏎          '| 43 | **211963** | 2027-01…
+  ↳ fixed campaign_passes/STATE.md (+1 lines)
+Wake complete. Both finetunes of the four-pass model are now training; nothing is blocked.
+
+**What I did**
+
+- **Read the live seed-42 finetune's own log before committing more GPU time** (job 211864, 55 of 437 optimizer steps = 13%, ~89 s/step): in-job config check `3 difference(s), 0 unexpected` — the count a *full* finetune must print, where the 20-step smoke legitimately prints 4 — the log names the start model it loaded (`expQ/passes/B/model`, the four-pass stage 2), and there is no NaN, inf, traceback, out-of-memory or CUDA error in 4,418 lines. Training losses 0.5146 → 0.3515 sit beside the two-pass twin's 0.5224 → 0.3888 on the same rows; a loss decides nothing, this is health only.
+- **Launched the seed-43 finetune** — job 211963, RUNNING on homer-012 since 00:59:40, `scripts/passes/ft_passes.sbatch B 43` unedited, `-p gpu --time 14:00:00`, ≈ 11 GPU-hours. That is the campaign's last training cell (1 of 1 submission allowed).
+- **Pairing pre-flight for the four coming gate-2 reads, at 0 GPU-hours**: all twelve evaluation-code checksums are byte-identical to the reads that produced the controls, and none of the nine files is modified in git → no control has to be re-read (`expQ/passes/gate2_B_pairing_preflight.txt`).
+- Rewrote `campaign_passes/STATE.md`, the deliverable `docs/passes_results.md` and the display page; corrected one time the verifier flagged (job 211864 started 23:30:12, not 23:36).
+
+**Where the science stands** — two passes of page pretraining beat one on document answers by **+2.08 points of judge accuracy** (pooled over two finetune seeds, 10,000 question–seed pairs, bar +1.0). Four passes put **+2.8 points more of a page into the slots** than two, but get **+0.0 points more out as answers** before the finetune. Gate 2 — the 5,000 document questions at both seeds — decides whether the extra two passes are worth anything, and it cannot start until a finetune ends.
+
+**Next** — I wake when job 211864 leaves the queue (expected ~10:30 today), health-list it, and launch the seed-42 read of the 5,000 document questions. Spend: 172.2 of 210 GPU-hours finished, ~22 committed in flight, projected ~201 at the decision.
+
+**Nothing needed from you.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:211864 max 11h", "summary": "Read the live seed-42 finetune of the four-pass stage-2 model (job 211864) from its own log before committing more GPU time: 55/437 optimizer steps, config check 3 differe…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=4.7354 turns=43 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:211864 max 11h", "summary": "Read the live seed-42 finetune of the four-pass stage-2 model (job 211864) from its own log before committing more GPU time: 55/437 optimizer steps, config check 3 differences / 0 unexpected (a full finetune's count, against the smoke's 4), start model expQ/passes/B/model confirmed at line 136, 0 NaN/inf/traceback/OOM/CUDA error in 4,418 lines, losses 0.5146->0.3515 beside arm A's twin 0.5224->0.3888 (health only). Then launched the campaign's last training cell: arm B's seed-43 finetune, job 211963, RUNNING on homer-012, ~11 GPU-h, scripts/passes/ft_passes.sbatch B 43 unedited, -p gpu --time 14:00:00 (1 of 1 submission). At 0 GPU-h, pre-flighted the four coming gate-2 reads: all twelve eval checksums identical to control reads 206673 and 208589, nine files clean in git, so no control re-read is owed (expQ/passes/gate2_B_pairing_preflight.txt). Rewrote STATE.md, docs/passes_results.md and the display page; corrected the one slip the verifier flagged (211864 started 23:30:12, not 23:36)…", "launched": ["211963 — arm B seed-43 finetune (scripts/passes/ft_passes.sbatch B 43, -p gpu --time 14:00:00, ~11 GPU-h, RUNNING homer-012)"], "verdicts": [], "gripes": ["+1 of f56b72d5 (entry 8afa959c): expmon launch's duplicate-cell warning ignores the arguments after the script path, so ft_passes.sbatch B 42 and B 43 (two seeds) are flagged as the same cell; worked around with --factor seed=43"]}
+== final:
+{"next":"wake-when","wake_when":"job:211864 max 11h","summary":"Read the live seed-42 finetune of the four-pass stage-2 model (job 211864) from its own log before committing more GPU time: 55/437 optimizer steps, config check 3 differences / 0 unexpected (a full finetune's count, against the smoke's 4), start model expQ/passes/B/model confirmed at line 136, 0 NaN/inf/traceback/OOM/CUDA error in 4,418 lines, losses 0.5146->0.3515 beside arm A's twin 0.5224->0.3888 (health only). Then launched the campaign's last training cell: arm B's seed-43 finetune, job 211963, RUNNING on homer-012, ~11 GPU-h, scripts/passes/ft_passes.sbatch B 43 unedited, -p gpu --time 14:00:00 (1 of 1 submission). At 0 GPU-h, pre-flighted the four coming gate-2 reads: all twelve eval checksums identical to control reads 206673 and 208589, nine files clean in git, so no control re-read is owed (expQ/passes/gate2_B_pairing_preflight.txt). Rewrote STATE.md, docs/passes_results.md and the display page; corrected the one slip the verifier flagged (211864 started 23:30:12, not 23:36). Campaign point gate2-four-passes moved 1/6 -> 2/6. Spend 172.2 of 210 GPU-h finished, ~22 committed in flight, projected ~201 at the gate-2 decision. No code edited (CAMP_PATCH_LINES=0), no job killed, no owner file touched, no hook refusal.","launched":["211963 — arm B seed-43 finetune (scripts/passes/ft_passes.sbatch B 43, -p gpu --time 14:00:00, ~11 GPU-h, RUNNING homer-012)"],"verdicts":[],"gripes":["+1 of f56b72d5 (entry 8afa959c): expmon launch's duplicate-cell warning ignores the arguments after the script path, so ft_passes.sbatch B 42 and B 43 (two seeds) are flagged as the same cell; worked around with --factor seed=43"]}
+== rc=0 secs=629
+== verify: 24/27
+== codereview: none
