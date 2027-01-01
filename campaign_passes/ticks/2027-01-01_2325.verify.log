@@ -1,0 +1,85 @@
+== verifier 2027-01-01_2325  model=claude-opus-5  input=/beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/VERIFY_INPUT.md
+== session 9ed656cb-9916-4e1e-9450-6aa7a5f610bf  model claude-opus-5  tools 4
+I'll start by reading the verification input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/VERIFY_INPUT.md
+  ↳ 1	# Verifier input — campaign passes (+203 lines)
+I'll continue reading the verification input.
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/VERIFY_INPUT.md
+  ↳ 204	  arm B's own job equal arm A's run 206620 — `0c35864a 6edaec6d 2a1cc007 5a8bb256 c3ddfd97 62303305 29ad1852` (+149 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/VERIFY_INPUT.md
+  ↳ 354	 (+88 lines)
+Now let me check the backing files for the headline numbers. Starting with the key evidence files.
+→ Glob: {"pattern": "expQ/passes/**/*.txt"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_gold_B_minus_A.txt
+  ↳ 1	ref 360 / A 360 / B 360 pages; paired on 360 (+6 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1ii_nofinetune_B.txt
+  ↳ 1	GATE 1(ii) AS A REPORT - the FOUR-pass stage-2 model (arm B, continued from arm A) read with NO finetune (+90 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate2_pooled_A_minus_D_10000.txt
+  ↳ 1	# GATE 2 — THE DECISION — pooled over the two seeds (10,000 question-seed pairs), arm A (two passes of page pretraining) minus its one-pass control, same seed (+12 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_heldout_B_minus_A.txt
+  ↳ 1	ref 100 / A 100 / B 100 pages; paired on 100 (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_heldout_B_minus_D.txt
+  ↳ 1	ref 100 / A 100 / B 100 pages; paired on 100 (+4 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_binding_B_vs_A_vs_D.txt
+  ↳ 1	pages / passages scored: 360   window W=5 (+31 lines)
+→ Glob: {"pattern": "expQ/passes/*.txt"}
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate2_pooled_splits.txt
+  ↳ 1	# Splits of the POOLED deciding read — arm A (two passes) minus its one-pass control, BOTH SEEDS, 10,000 question-seed pairs. Wake 16, 2026-12-29. (+15 lines)
+  ↳ Ripgrep search timed out after 20 seconds. The search may have matched files but did not complete in time. Try searching a more specific path or pattern.
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate2_s43_guards_A_minus_D.txt
+  ↳ 1	######## mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json  (A = ft_A_s43 FIRST, B = ctl ft_D_s43; printed diff = A - B) (+61 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/armC_slots_per_page.txt
+  ↳ 1	# slots per page on the deciding set, recomputed from the two control reads (CPU, stdlib) (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_B_s42_smoke_health_211774.txt
+  ↳ 1	ARM B FINETUNE SMOKE, SEED 42 — health list (job 211774), written by campaign passes wake 28, 2027-01-01 (+32 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/armB_curve_vs_armA_final.txt
+  ↳ 1	arm B (four passes, continued from arm A) vs arm A (two passes, fresh) — TRAINING LOSS ONLY, HEALTH, DECIDES NOTHING (+27 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/ticks/2026-12-31_0225.log
+  ↳ 30	→ Bash: expmon handoff list 2>&1 | tail -30 (+14 lines)
+→ Grep: {"pattern": "seed|s42|s43|diff|CI", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes", "glob": "armC*seed*", "output_mode": "content", "head_limit": 30}
+  ↳ expQ/passes/armC_seed_spread_5000.txt:2:judge: ctl_s43 = expQ/passes/ctl_D_s43/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_5000_bal_1m.json (+2 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/armC_seed_spread_5000.txt
+  ↳ 1	[paired_judge] n: A 5000, B 5000, paired 5000 (+8 lines)
+→ Grep: {"pattern": "^(Submitted|\\[launch\\]|SLURM_JOB_ID|START|date)", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_passes_211864.out", "output_mode": "content", "head_limit": 20}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_passes_211864.out
+  ↳ 1	FACTORS kind=ft data=firstshot arm=B seed=42 max_steps=full start=passes_B rows=28000 bs=1 accum=64 lr=2e-5 px=1003520 (+29 lines)
+→ Grep: {"pattern": "config_check|loaded trainable state|\\d+/437", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_passes_211864.out", "output_mode": "content", "head_limit": 15}
+  ↳ 12:29ad1852  scripts/rebuild/config_check.py (+9 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/pt_passes_208752.out
+  ↳ 1	FACTORS kind=pt_stage2 arm=B passes=2 form=cont data=firstshot seed=43 max_steps=full start=A rows=159353 bs=8 accum=8 lr=3e-5 px=1003520 fp32=1 (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/pt_passes_206620.out
+  ↳ 1	FACTORS kind=pt_stage2 arm=A passes=2 form=fresh data=firstshot seed=43 max_steps=full start=pt_text_5M_spread rows=159353 bs=8 accum=8 lr=3e-5 px=1003520 fp32=1 (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/recall_211464.out
+  ↳ 1	GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-79ebca4c-60c0-eb68-63ab-43434e5ae2c6) (+13 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/recall_208321.out
+  ↳ 1	GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-bd3ac06b-91e1-0f29-7708-7b6c3d6e3617) (+13 lines)
+→ Grep: {"pattern": "train_loss|config_check\\] \\d+ difference|task counts|epoch': 2\\.0|'epoch': 2", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes/pt_passes_208752.out", "output_mode": "content", "head_limit": 12}
+  ↳ 104:[config_check] 2 difference(s), 0 unexpected -> OK (+13 lines)
+→ Grep: {"pattern": "'loss':", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes/pt_passes_208752.out", "output_mode": "count"}
+  ↳ expQ/passes/pt_passes_208752.out:527 (+2 lines)
+→ Grep: {"pattern": "204653", "path": "/beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md", "output_mode": "content", "-n": true, "head_limit": 6}
+  ↳ 2571:  - next: read of the old stage 2 with no finetune (job 204653) against the new one (201221) (+2 lines)
+→ Grep: {"pattern": "naturalqa|^ALL", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/passes/gate2_s42_guards_A_minus_D.txt", "output_mode": "content", "-n": true, "head_limit": 20}
+  ↳ 6:ALL             1500   0.682   0.641   +0.041   0.010 [+0.023, +0.061]     140      78    0.000 (+8 lines)
+→ Grep: {"pattern": "^[0-9a-f]{8}  ", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_211629.out", "output_mode": "content", "head_limit": 8}
+  ↳ No matches found
+→ Grep: {"pattern": "^[0-9a-f]{8}  ", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_208640.out", "output_mode": "content", "head_limit": 8}
+  ↳ No matches found
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_gold_B_minus_D.txt
+  ↳ 1	ref 360 / A 360 / B 360 pages; paired on 360 (+6 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/expQ/passes/gate1/gate1_null_BvsB.txt
+  ↳ 1	ref 360 / A 360 / B 360 pages; paired on 360 (+6 lines)
+→ Grep: {"pattern": "eval_mm_docqa.py|judge_mm_docqa.py|eval_seq.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_211629.out", "output_mode": "content", "head_limit": 8}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+6 lines)
+→ Grep: {"pattern": "eval_mm_docqa.py|judge_mm_docqa.py|eval_seq.sbatch", "path": "/beegfs/scratch/user/hdejean/pisco/expQ/longdoc/eval_seq_208640.out", "output_mode": "content", "head_limit": 8}
+  ↳ 1:a0a2a21259f5e3f80a962801a390f2d4  scripts/longdoc/eval_seq.sbatch (+6 lines)
+I have checked every claim against the named files, logs, grid rows and verdicts. Writing up the verification now.
+→ StructuredOutput: {"summary": "I re-derived every Settled bullet and both \"Open, and running\" headlines of campaign passes from the files, logs and grid rows they cite: 24 of 26 are supported — the gate-2 decision (+2.08 pt pooled, .687 vs .667, 10,000 que…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=3.3744 turns=38 is_error=False denials=0
+== declared: {"summary": "I re-derived every Settled bullet and both \"Open, and runnin…", "claims": [{"claim": "TWO PASSES OF PAGE PRETRAINING BEAT ONE ON DOCUMENT ANSWERS:…", "status": "supported", "reason": "expQ/passes/gate2_pooled_A_minus_D_10000.txt line 9: ALL n 1…"}, {"claim": "A THIRD AND A FOURTH PASS STILL ADD TO THE PAGE REBUILD: +2.…", "status": "supported", "reason": "gate1/gate1_gold_B_minus_A.txt line 6 (ALL 360 pages, .794 -…"}, {"claim": "BUT THE SAME TWO EXTRA PASSES ANSWER NO MORE OF THE PAGE BEF…", "status": "supported", "reason": "gate1/gate1ii_nofinetune_B.txt lines 21, 31, 41, 61: B-A doc…"}, {"claim": "GATE 1 IS COMPLETE AND IT RELEASED ARM B'S FINETUNES — the s…", "status": "supported", "reason": "Matches the law as quoted in VERIFY_INPUT lines 15-17, inclu…"}, "… +22 more"]}
+== final:
+{"summary":"I re-derived every Settled bullet and both \"Open, and running\" headlines of campaign passes from the files, logs and grid rows they cite: 24 of 26 are supported — the gate-2 decision (+2.08 pt pooled, .687 vs .667, 10,000 question-seed pairs, 844/636, in gate2_pooled_A_minus_D_10000.txt and gate2_pooled_splits.txt), arm B's gate-1 page rebuild (+2.8 pt vs arm A, 188/98, p 1.1e-07) and flat pre-finetune answer read (+0.000 pt, 115/115, p 1.000), the guards at both seeds, every pairing md5 set (I opened both logs in each of the three pairs) and the news ids in the tick log. Two claims stay below \"supported\": the recipe-level repeat bullet is provisional by construction (one stage-2 run per side, no second seed exists), and the live seed-42 finetune is a running cell that decides nothing yet and carries one checkable slip — STATE says \"submitted 23:36\" while the queue shows job 211864 starting 2027-01-01T23:30:12.","claims":[{"claim":"TWO PASSES OF PAGE PRETRAINING BEAT ONE ON DOCUMENT ANSWERS: +2.08 pt judge accuracy, pooled over two finetune seeds (10,000 question-seed pairs, .687 against .667, [+1.37, +2.83], 844 won / 636 lost, McNemar p < 0.001), both seeds positive (+2.64 and +1.52); clears the owner's bar (pooled >= +1.0 pt, both seeds above 0) and the older +2.0-pt reading.","status":"supported","reason":"expQ/passes/gate2_pooled_A_minus_D_10000.txt line 9: ALL n 10000, .687 vs .667, +0.021 [+0.014,+0.028], 844/636, p 0.000; gate2_pooled_splits.txt line 7 gives +2.08 pt SE 0.38 [+1.37,+2.83]; per-seed +2.64 (grid 208587, 424/292) and +1.52 (grid 208588, 420/344) against controls 206673/206773, whose pairing checks passed (0 verdicts differ of 1,500, known positive +15.2/+14.8). Note the law also asks for the 1,500 gating subset at the old +3-pt bar per seed; only the pooled gating value (+3.43 pt, n 3,000) is shown."},{"claim":"A THIRD AND A FOURTH PASS STILL ADD TO THE PAGE REBUILD: +2.8 pt over two passes (job 211464, 2.16 GPU-h) — .822 against .794 [+1.0, +4.6], 188 better / 98 worse, sign p 1.1e-07; against the one-pass control .822 vs .749 = +7.3 pt [+5.6, +9.2], 246/57, p 3.9e-29; per source +3.9 / +3.5 / +1.0; null self-pair +0.000.","status":"supported","reason":"gate1/gate1_gold_B_minus_A.txt line 6 (ALL 360 pages, .794 -> .822, +0.028 [+0.010,+0.046], 188/98, 1.1e-07) with per-source +0.039 infovqa / +0.035 mpdocvqa / +0.010 slidevqa; gate1_gold_B_minus_D.txt line 6 (+0.073 [+0.056,+0.092], 246/57, 3.9e-29); gate1_null_BvsB.txt +0.000 on all four lines; grid row 211464 matches; recall md5s identical to 208321 (recall_211464.out vs recall_208321.out lines 4-13)."},{"claim":"BUT THE SAME TWO EXTRA PASSES ANSWER NO MORE OF THE PAGE BEFORE THE FINETUNE: +0.0 pt (job 211629) — .6327 against arm A's .6327, 115 won / 115 lost, p 1.000, [-1.9, +1.9]; +2.9 pt [+0.7, +5.0] against the one-pass control; photographs +1.5 (p 0.073), text +0.5; the identical score is a coincidence, not a duplicate file.","status":"supported","r
+== rc=0

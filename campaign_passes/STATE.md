@@ -1,17 +1,17 @@
 # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 27 · 2027-01-01 22:25 · model claude-opus-5 · window open until 2027-03-24
+Wake 28 · 2027-01-01 23:25 · model claude-opus-5 · window open until 2027-03-24
 
-## What this wake was for: read the four-pass model's answers before any finetune, then start the finetunes
+## What this wake was for: health-list the four-pass finetune smoke, then start the real finetune
 
-Woken because my own `wake-when job:211629 max 3h` was met — the no-finetune answer read ended COMPLETED 0:0.
-**1 submission** (cap 1), **≈ 0.6 GPU-h committed**, no code written or edited (`CAMP_PATCH_LINES=0`), no job
+Woken because my own `wake-when job:211774 max 2h` was met — the 20-step finetune smoke ended COMPLETED 0:0.
+**1 submission** (cap 1), **≈ 11 GPU-h committed**, no code written or edited (`CAMP_PATCH_LINES=0`), no job
 killed, no owner file touched, the law untouched this wake.
 
-Done this wake: job 211629 was health-listed and given its verdict; its six pairings plus a null control were
-computed on CPU at **0 GPU-h**; gate 1 is now complete in both halves and does not stop arm B; **arm B's 20-step
-finetune smoke was launched** (job 211774); the owner-facing write-up, `known_issues.md` and this file were
-rewritten.
+Done this wake: job 211774 (the smoke) was health-listed from its own log and given its verdict `best`; **arm B's
+seed-42 finetune was launched** (job 211864, RUNNING on homer-018); the deliverable `docs/passes_results.md`, the
+display page and this file were rewritten. The verifier's two notes on the last STATE.md are dealt with below
+("What the verifier asked for").
 
 ## TL;DR — where this leaves the question (readable as an email)
 
@@ -39,7 +39,7 @@ rewritten.
   on every line. The identical whole-set document score is a **coincidence, not a duplicate file**: the per-source
   split differs (infographics .476 vs .462, scanned pages .704 vs .720, slides .718 vs .716), 230 of 1,500 verdicts
   changed and cancelled, and the log names the model directory it loaded (`expQ/passes/B/model`).
-- **GATE 1 IS COMPLETE AND IT RELEASES ARM B'S FINETUNES.** The law stops the arm only when **both** gate-1
+- **GATE 1 IS COMPLETE AND IT RELEASED ARM B'S FINETUNES.** The law stops the arm only when **both** gate-1
   readings are inside ±1.2 pt (`CAMPAIGN.md` gate 1, with wake 25's arm-B clarification). Reading (i) is +2.8 pt
   against arm A and +7.3 against the control — outside the band either way — so the stop cannot fire, whatever
   reading (ii) says. Against the one-pass control both readings are outside the band (+7.3 and +2.9). The
@@ -49,14 +49,27 @@ rewritten.
   reading a report, never a decision, so the finetunes run. A flat pre-finetune reading has never been followed
   through a finetune in this project; the one precedent runs the other way (campaign `firstshot` led by +2.3 pt
   before its finetune and ended at −0.9 / 0.0 pt after it, job 204653). **Gate 2 decides.**
+- **ARM B'S FINETUNE SMOKE PASSES — PLUMBING ONLY, IT DECIDES NOTHING ABOUT PASSES** (job 211774, COMPLETED 0:0
+  in 00:37:42 on homer-005 = **0.63 GPU-h**; started 22:31:34, ended 23:09:16). 20 of 20 optimizer steps of the
+  28,000-row finetune recipe (epoch 0.04582), `train_loss` 0.4509; **0 word-boundary NaN / inf in 4,476 log
+  lines**, 0 traceback, 0 out-of-memory, 0 CUDA error. Config check `4 difference(s), 0 unexpected -> OK` — the
+  three the law names for a finetune plus the smoke's own `hf_training.max_steps`, exactly as `known_issues.md`
+  says a smoke prints. The log names the start model it loaded: `[pisco] loaded trainable state from
+  expQ/passes/B/model (decoder=True, compressor=lora, connector=<All keys matched successfully>)` — the four-pass
+  stage 2. Beside arm A's smoke 208399, health only: `train_loss` 0.4509 against 0.4749, 91.40 against
+  87.45 s/step. Evidence `expQ/passes/ft_B_s42_smoke_health_211774.txt`.
+- **THE ARM-B FINETUNE WILL PAIR WITH ITS CONTROL.** The seven finetune code md5s printed by the smoke equal arm
+  A's seed-42 finetune 208419 line for line — `2b2a9f00 ft_mm_4b.sh · 6edaec6d pisco/train.py · 2a1cc007
+  pisco/model.py · 5a8bb256 pisco/mm_collator.py · c3ddfd97 pisco/mm_utils.py · 73b7d922
+  scripts/passes/ft_passes.sbatch · 29ad1852 scripts/rebuild/config_check.py` — and `git status --porcelain` on
+  all seven is empty. No control re-read is owed.
 - **ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON, THE TWO EXTRA PASSES ADD A SMALL AMOUNT ON MOST PAGES**
   (reported, decides nothing). Four minus two passes: the average gain is **+0.4 pt** and its interval straddles 0
   ([−2.7, +3.1], .830 against .826), while the paired per-page sign test on the same line is **significant in the
   positive direction** — **70 pages better, 29 worse, sign p 4.6e-05**. Both readings are quoted because they say
   different things: many pages improve by a little, and the average gain is too small for its own interval to clear
-  0. The previous wake read this as "two passes already saturated the rebuild"; **the file's own sign test does not
-  support that word** and it is withdrawn (the verifier's one downgrade of 2027-01-01_2025). Four minus one pass on
-  the same pages is **+13.1 pt** [+8.4, +17.8], 87 / 13 (`gate1_heldout_B_minus_A.txt`, `…_B_minus_D.txt`).
+  0. Four minus one pass on the same pages is **+13.1 pt** [+8.4, +17.8], 87 / 13
+  (`gate1_heldout_B_minus_A.txt`, `…_B_minus_D.txt`).
 - **NUMBERS AND NAMES STAY BOUND, AND KEEP IMPROVING** (360 pages, reported, deciding nothing;
   `gate1_binding_B_vs_A_vs_D.txt`). Numbers with both neighbours in order (n 330): 44.9 → 52.8 → **57.3%**, so four
   minus two passes **+4.5 pt** [+2.4, +6.7] and four minus one **+12.4 pt** [+9.9, +15.0]. Numbers rebuilt at all
@@ -75,7 +88,7 @@ rewritten.
   the two-pass run 206620 against the one-pass run campaign `firstshot` left on disk. Price of the missing
   repeat: **≈ 64 GPU-h for a second-seed stage-2 run, plus ≈ 22 GPU-h for its two finetunes**. Nobody has run it;
   this campaign cannot fund it. (The verifier confirms the claim is accurate and says it cannot be upgraded while
-  no second stage-2 seed exists.)
+  no second stage-2 seed exists, so it stays `provisional:` by construction.)
 - **GATE 2'S GUARDS FOR TWO PASSES: NOT ONE OF THE SIX HOUSE SETS LOSES, AT EITHER SEED** (jobs 208589, 208600).
   Eleven of the twelve whole-set numbers are positive; the single negative is photographs at seed 43, **−0.4 pt**
   [−2.3, +1.5] (n 1,500, 92 won / 98 lost, p 0.717) — the rule needs a ≥ 1-pt loss with the CI wholly below 0, so
@@ -112,8 +125,8 @@ rewritten.
   [−0.6, +1.3] on this set, so the pooled +2.08 pt is five times the seed spread.
 - **GATE 0 IS CLOSED IN BOTH PARTS** (206311, 206364): numbers in order 39.0 → 44.9% = +5.9 pt [+2.8, +9.1]
   (bar ≥ +2.8), reference against itself 98.7% (bar ≥ 95), shuffled floors 6.0 / 6.2 / 7.2% (bar ≤ 10).
-- **ARM B'S TWO PLUMBING CELLS BOTH PASS, AT 0.43 GPU-h IN TOTAL.** Config check 208750 (0 GPU-h, CPU): exactly
-  2 differences from the one-pass control recipe, both allowed and both listed in the law. Smoke 208751:
+- **ARM B'S TWO STAGE-2 PLUMBING CELLS BOTH PASS, AT 0.43 GPU-h IN TOTAL.** Config check 208750 (0 GPU-h, CPU):
+  exactly 2 differences from the one-pass control recipe, both allowed and both listed in the law. Smoke 208751:
   **20 of 20 steps**, COMPLETED 0:0 in 00:25:50 on one A100 = **0.43 GPU-h**, train_loss 0.7872, 0 NaN / inf,
   config check 3 differences / 0 unexpected, arm D's task mix. Plumbing only — it decides nothing about passes.
 - **EVERY ARM-B FILE PAIRS WITH THE FILES IT IS COMPARED TO.** Training: the seven training-code md5s printed by
@@ -123,7 +136,7 @@ rewritten.
   eval-code md5s printed by arm B's read 211629 equal arm A's read 208640 and control D's read 201221, line for
   line — `a0a2a212 eval_seq.sbatch · 900ddc3e eval_mnt.sbatch · b46cb720 eval_mm_4b.sh · ef3c2b35
   eval_mm_docqa.py · 02bc8748 judge_mm_docqa.py · 2a1cc007 model.py`. **No control re-read is owed** by any of the
-  three comparisons.
+  four comparisons (the finetune's seven are listed above).
 - **THE SIBLING CAMPAIGNS WERE TOLD ARM A'S RESULT**: news items `na03600` (the +2.08 pt decision with its guards
   and slot count) and `nc4767d` (the head start survived the finetune here, unlike campaign `firstshot`'s new
   dataset) were posted 2026-12-31 by `pisco:passes`; the on-disk record is
@@ -132,13 +145,13 @@ rewritten.
 
 **Open, and running**
 
-- **ARM B'S FINETUNE SMOKE, SEED 42.** Job **211774**, launched this wake at 22:38, RUNNING on homer-005,
-  `scripts/passes/ft_passes.sbatch B 42 20` — 20 optimizer steps, `-p gpu --time 1:10:00`, ≈ 0.6 GPU-h expected.
-  It is the launch line of arm A's smoke (job 208399) with the arm letter changed, and it is **plumbing only**:
-  it checks that the four-pass start model loads into the finetune recipe and that the in-job config check passes
-  before 11 GPU-h are spent on the real finetune. A smoke of this launcher prints `4 difference(s), 0 unexpected`
-  (`known_issues.md`: the smoke adds `hf_training.max_steps` to the allowed list), not the 3 the law's health line
-  names for a full finetune.
+- **ARM B'S FINETUNE, SEED 42 — THE LIVE CELL.** Job **211864**, submitted 23:36, RUNNING on homer-018,
+  `scripts/passes/ft_passes.sbatch B 42` unedited, `-p gpu --time 14:00:00`, ≈ 11 GPU-h expected. It trains the
+  four-pass stage-2 model (`expQ/passes/B/model`) on 28,000 rows = 437 optimizer steps = 1 epoch, bs 1 × accum 64,
+  lr 2e-5, bf16, 1,003,520 px, writing `expQ/passes/ft_B_s42/`. The only difference from the one-pass control
+  finetune `expQ/firstshot/ft_D_s42` is the start model. Wall time measured on arm B's **own** smoke
+  (437 × 91.40 s/step + 2.6 min model load = 11.14 h, × 1.25 = 13.9 h); arm A's twin finished in 11:09:37.
+  `gpucap land a100 1` said yes with 7 free nodes and 0 of the 8 per-user GPU slots in use.
 - **The training-loss curve of the four passes, HEALTH ONLY — a loss alone decides nothing (owner).** Stored and
   re-derivable: `expQ/passes/armB_curve_vs_armA_final.txt`, built from both runs' `trainer_state.json`
   (497 logged points each). Mean training loss over each whole pass of the 159,353 rows: pass 1 **0.9446**,
@@ -152,10 +165,21 @@ rewritten.
   2026-12-30 ("run four passes, take your recommendation"). Arm B runs its remaining cells unattended. The next
   owner-facing moment is arm B's gate-2 result.
 
+## What the verifier asked for (VERIFY.md of 2027-01-01_2225), and what this wake did
+
+- **Claim 9 (the missing stage-2 repeat) — kept, still `provisional:`.** The verifier calls it accurate and says
+  it cannot be upgraded while no second stage-2 seed exists anywhere in the label's runs. It is written above with
+  the prefix and with its price; nothing to fix.
+- **Claim 23 (the smoke) — now settled, and one detail corrected.** The verifier noted the cell then carried no
+  verdict; it does now (`best`, this wake). It also caught a wrong time: the last STATE.md said the smoke was
+  "launched this wake at 22:38", while `sacct` gives **START 2027-01-01T22:31:34**, END 23:09:16. The Settled
+  bullet above carries the `sacct` times.
+
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| 211774 | **B-ft, 20-step finetune smoke, seed 42 — THE LIVE CELL** | RUNNING | launched 22:38 | 20 steps of 28,000-row recipe | ≈ 0.6 GPU-h expected, `--time 1:10:00`; plumbing only |
+| 211864 | **B-ft, finetune seed 42 — THE LIVE CELL** | RUNNING | started 23:36 | 437 steps = 28,000 rows = 1 epoch | ≈ 11 GPU-h expected, `--time 14:00:00` |
+| 211774 | B-ft, 20-step finetune smoke, seed 42 | COMPLETED 0:0 | 00:37:42 | 20/20 steps, train_loss 0.4509 | verdict `best`, **0.63 GPU-h**, plumbing only |
 | 211629 | **B, gate 1(ii): no-finetune answer read — READ, a report** | COMPLETED 0:0 | 01:49:17 | 3/3 sets × 1,500 questions, all judged | verdict `best`, **1.82 GPU-h**; documents **+0.0 pt** vs two passes, **+2.9** vs one |
 | 211464 | **B, gate 1(i): page rebuild — DECIDED, releases the finetunes** | COMPLETED 0:0 | 02:09:49 | 360 gold + 100 held-out dense pages, 2 specs, 1 job | verdict `best`, **2.16 GPU-h**; **+2.8 pt** vs two passes, +7.3 vs one |
 | 208752 | **B, four passes (continued) — THE MAIN CELL** | COMPLETED 0:0 | 2-16:03:12 | 4,978/4,978 steps = 318,578 rows = overall pass 4 of 4 | verdict `best`, **64.05 GPU-h**, restart 0 |
@@ -188,23 +212,24 @@ None. The project's other live jobs are the expmon daemon (204808, unlabelled) a
 | **G0. feasibility** | **CLOSED, PASSED in both parts** | none |
 | **C. control reads** | **CLOSED** | none |
 | **A. two passes** | **DECIDED: gate 1 and gate 2 both passed**, +2.08 pt pooled | none — a candidate recipe awaiting one stage-2 repeat (not funded here) |
-| **B. four passes (continued)** | **TRAINED; gate 1 COMPLETE in both halves and it does not stop the arm** (page rebuild +2.8 pt vs two passes, no-finetune answers +0.0 pt vs two passes); the finetune smoke is running | health-list the smoke, then the two finetunes (seeds 42 and 43), then the four gate-2 reads |
+| **B. four passes (continued)** | **TRAINED; gate 1 COMPLETE and it does not stop the arm; the smoke passed; the seed-42 finetune is training** | launch the seed-43 finetune once seed 42 is healthy at ~35 steps, then the four gate-2 reads |
 | follow-up: same training on NEW pages | **DEFERRED by the owner** ("wait for the new pages"): its own campaign, after arm B | none here; the page set still has to be built |
 
 ## The submission order from here, and why
 The per-wake cap is **1 submission**, so each of the next cells costs one wake. In order:
 
-1. **Next wake (when 211774 ends, ≈ 30 min): health-list the smoke and launch arm B's finetune at seed 42** —
-   `scripts/passes/ft_passes.sbatch B 42`, `-p gpu --time 13:30:00` (from job 208419's 11:09:37 × 1.2), ≈ 11 GPU-h.
-   The smoke passes if it prints 20 / 20 steps, 0 NaN and `config_check … 0 unexpected`.
-2. **Then the finetune at seed 43**, next wake (`ft_passes.sbatch B 43`, `--time 13:50:00` from 208456's 10:58:33,
-   ≈ 11 GPU-h). `CAMP_MAX_TRAIN=2` allows both in flight, so the second goes out while the first runs.
-3. **Then gate 2's four reads**, one per wake: the deciding read of the 5,000 document questions per seed
+1. **Next wake (≈ 1 h): launch arm B's finetune at seed 43** — `scripts/passes/ft_passes.sbatch B 43`,
+   `-p gpu --time 14:00:00`, ≈ 11 GPU-h. `CAMP_MAX_TRAIN=2` allows both in flight, which saves ~11 h of wall
+   clock. The one hour of waiting is not idle caution: it is how arm A was run (job 208456 went out once 208419
+   had shown 34 of 437 steps healthy), and it buys the FULL finetune's own config check — a full run must print
+   **3 differences / 0 unexpected**, not the smoke's 4 — plus a first loss trace, before 11 more GPU-hours are
+   committed.
+2. **Then gate 2's four reads**, one per wake: the deciding read of the 5,000 document questions per seed
    (`scripts/lowrate/eval_rate.sbatch`, the command of arm C, ≈ 1.4 GPU-h each) and the six house sets per seed
    (`scripts/longdoc/eval_seq.sbatch`, ≈ 1.8 GPU-h each). Bar unchanged: pooled ≥ +1.0 pt with both seeds positive,
    no guard losing. Both pairings come free from files on disk: **B − D** (the law's bar) and **B − A** (the
    extra-passes question).
-4. **Writing the answer.** A null is written **"two more passes continued from the two-pass model did not move
+3. **Writing the answer.** A null is written **"two more passes continued from the two-pass model did not move
    documents"**, never "four passes do not help" — the schedule restart is a second difference and the clean
    1/2/4 ladder was costed at 160 GPU-h and refused at the checkpoint (`known_issues.md`, the schedule-restart row).
    The pre-finetune reading now in hand (+0.0 pt against two passes) is a hint in that direction and **no more**:
@@ -212,48 +237,49 @@ The per-wake cap is **1 submission**, so each of the next cells costs one wake. 
    finetune in the other direction.
 
 ## Decisions taken by the wake itself this time
-- **Gate 1(ii) was read, paired and closed from files on disk at 0 GPU-h.** Six pairings (three sets × two
-  comparators) plus a null self-pair through `scripts/paired_judge.py`, unedited, `python3 -I`, on the login node
-  — `known_issues.md` row 117 measures these at seconds. The **arm was put first on every command line**, so the
-  printed `diff` is arm − control and is quoted with its own sign (row 94).
-- **The finetunes were launched despite the flat answer reading, because the law says so.** Gate 1 stops the arm
-  only if **both** readings are inside ±1.2 pt; the page rebuild is +2.8 / +7.3 pt, so the stop cannot fire. The
-  law also states the general reason: a pre-finetune read "only STOPS the campaign early; it never decides it",
-  and the campaign's own precedent shows a pre-finetune difference changing sign through a finetune.
-- **The identical whole-set score was checked before it was reported, not explained away.** Three proofs on
-  existing files (per-source split, 115 / 115 won-lost counts, the model directory named in the log) establish that
-  arms A and B produced different answers; a `known_issues.md` row now saves the next wake the same scare.
-- **No control re-read was owed.** The six eval-code md5s printed by 211629 equal both twin reads line for line.
+- **The smoke was read from its own log, line by line, before 11 GPU-h were committed.** The `4 difference(s),
+  0 unexpected` line was checked against the NAMES in the config-check block, not against the count
+  (`known_issues.md`: a smoke legitimately prints 4 where a full finetune prints 3), and the start-model line was
+  read to confirm the four-pass model — not arm A's — was loaded.
+- **`--time 14:00:00` was measured on arm B's own smoke, not copied from arm A's launch.** Arm B's smoke runs at
+  91.40 s/step against arm A's 87.45 (4.5% slower), so the law's rule (s/step × steps × 1.25) gives 13.9 h where
+  arm A used 13:30:00. The extra half-hour costs nothing: `--time` is a ceiling, and the job is billed for what
+  it uses.
+- **The seed-43 finetune was NOT launched in the same wake.** The cap is 1 submission per wake, and the next wake
+  also wants the full finetune's own config check before committing the second 11 GPU-hours.
 
 ## Health evidence this wake (numbers, not adjectives)
-- `sacct -j 211629`: COMPLETED 0:0, 01:49:17, homer-020, 1 × A100-SXM4-80GB = 1.82 GPU-h.
-- `expQ/longdoc/eval_seq_211629.out` (5,188 lines): `=== eval_seq set <n> rc=0` three times, `judge_unparseable 0`
-  three times, 0 `exceeds` / traceback / CUDA error, longest answer 1,950 / 1,384 / 2,520 characters with 0.13% of
-  answers over 1,200 characters (bar ≤ 5% at the cap), judge `Qwen/Qwen3-8B` prompt `rubric` in all three files.
-- New files this wake: `expQ/passes/gate1/gate1ii_nofinetune_B.txt` (the six pairings + the null),
-  `expQ/passes/gate1ii_read_health_211629.txt`.
-- Job 211774 RUNNING on homer-005, first optimizer step 256 s against arm A's smoke 208399 at 250.8 s for its own
-  first step (which then settled to 87 s/step and finished 20 steps in 33 min), so the same shape and comfortably
-  inside the 1:10:00 wall asked; `gpucap land a100 1` said yes with 7 free nodes.
+- `sacct -j 211774`: COMPLETED 0:0, 00:37:42, homer-005, 1 × A100-SXM4-80GB = 0.63 GPU-h; START 22:31:34,
+  END 23:09:16.
+- `expQ/passes/ft_passes_211774.out` (4,476 lines): 20/20 steps at 91.40 s/it, `train_loss` 0.4509, epoch
+  0.04582; 0 word-boundary `nan`/`inf`, 0 traceback, 0 `out of memory`, 0 `CUDA error`; `[config_check] 4
+  difference(s), 0 unexpected -> OK` at line 101 with all four names ALLOWED.
+- New file this wake: `expQ/passes/ft_B_s42_smoke_health_211774.txt` (the health list, the md5 comparison and the
+  config-check block, so the verifier can re-derive them).
+- `expmon launch --dry-run` before the real submit printed `partition=gpu constraint=- exclude=- time=14:00:00
+  gres=gpu:1 cpus=8 mem=96G`; job 211864 was RUNNING on homer-018 eight seconds after submit.
+- `expQ/passes/ft_B_s42` and `ft_B_s43` did not exist before the launch, so the launcher's overwrite guard was
+  not in play.
 - Disk 2.5 T free under the project (floor 200 G).
 
 ## Spend
-- **171.6 GPU-h of 210 finished over 22 runs** (169.8 before this wake + 1.82 for the no-finetune read), plus
-  ≈ 0.6 GPU-h committed in flight by job 211774. **22 cells of the law's ≈ 26.**
-- Arm B needs ≈ 4 more cells after the smoke: 2 finetunes, 2 six-set reads, 2 deciding reads — 6 cells, taking the
-  campaign to ≈ 28. `CAMP_MAX_CELLS` is advisory, not enforced, and the law's own per-arm list already adds up to
-  more than 26; flagged so the overrun stays visible.
-- Projected total to arm B's gate-2 decision: 171.6 + 0.6 (smoke) + 22 (finetunes) + 6.4 (gate-2 reads)
-  ≈ **201 of 210**, leaving ≈ 9 h of margin.
+- **172.2 GPU-h of 210 finished over 23 runs** (171.6 before this wake + 0.63 for the finetune smoke), plus
+  ≈ 11 GPU-h committed in flight by job 211864. **23 cells of the law's ≈ 26.**
+- Arm B needs 5 more cells after the running finetune: 1 finetune, 2 six-set reads, 2 deciding reads — taking the
+  campaign to ≈ 28 cells. `CAMP_MAX_CELLS` is advisory, not enforced, and the law's own per-arm list already adds
+  up to more than 26; flagged so the overrun stays visible.
+- Projected total to arm B's gate-2 decision: 172.2 + 22 (two finetunes) + 6.4 (gate-2 reads) ≈ **201 of 210**,
+  leaving ≈ 9 h of margin.
 
 ## Deviations this wake, stated plainly
-- **1 submission** (cap 1): job 211774, arm B's finetune smoke. No code written or edited
+- **1 submission** (cap 1): job 211864, arm B's seed-42 finetune. No code written or edited
   (`CAMP_PATCH_LINES=0`); nothing is owed `--after-commit`. No job killed, no owner file created or deleted,
   nothing written under another label's directory, no rule touched.
-- Files written: this file, `NEXT`, `known_issues.md` (one new row), `docs/passes_results.md` (the header's
-  "where it stands" paragraph, section 6's two stale lines, and section 7 extended with gate 1(ii)'s table and the
-  new budget), `display_passes.html`, two artifacts under `expQ/passes/`, and ledger entries (`expmon note`,
-  `expmon verdict`, `expmon probe`). `CAMPAIGN.md` unchanged this wake.
+- Files written: this file, `NEXT`, `docs/passes_results.md` (the header's "where it stands" paragraph, section
+  7's "What is still to clear" and its budget paragraph), `display_passes.html`, one artifact under
+  `expQ/passes/`, and ledger entries (`expmon note`, `expmon verdict`, `expmon campaign point`).
+  `CAMPAIGN.md` and `known_issues.md` unchanged this wake — the smoke raised no new symptom (the `4 vs 3`
+  config-check row was already written at wake 12).
 
 ## Blockers / needs the owner
 **None.** The campaign runs arm B unattended. The next owner-facing moment is arm B's gate-2 result.
