@@ -1,0 +1,153 @@
+== campaign passes wake 2027-01-01_2225  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798809901 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=23.1 idle_h=0.0 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=2464 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:211629_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:211629 (ended)   (NEXT was: wake-when job:211629 max 3h)
+== session ba7e21e3-d876-4d84-a08f-ee596738bf81  model claude-opus-5  tools 52
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2027-01-01_2225   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+97 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: sed -n '1,120p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/CAMPAIGN.md
+  ↳ 1	# CAMPAIGN passes — pisco   (the law; the agent re-reads this every wake; rewrite, never append) (+192 lines)
+→ Read: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ 1	# STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+242 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 211629 --format=JobID,JobName%24,State,ExitCode,Elapsed,NodeList,AllocTRES%60 2>/dev/null | head -20; echo "=== ls expQ/longdoc | grep 211629 ==="; ls -la expQ/longdoc/ | grep 211629
+  ↳ JobID                         JobName      State ExitCode    Elapsed        NodeList                                                    AllocTRES  (+7 lines)
+→ Bash: L=expQ/longdoc/eval_seq_211629.out; echo "lines: $(wc -l < $L)"; echo "=== head 40 ==="; sed -n '1,40p' $L
+  ↳ lines: 5188 (+45 lines)
+→ Bash: L=expQ/longdoc/eval_seq_211629.out; echo "=== rc / set lines ==="; grep -n "=== eval_seq\|rc=\|EXIT CODE\|judge_unparseable\|unparseable\|judge=\|judge " $L | tail -40
+  ↳ === rc / set lines === (+16 lines)
+→ Bash: L=expQ/longdoc/eval_seq_211629.out; sed -n '1705,1730p' $L; echo "..."; sed -n '3428,3450p' $L; echo "..."; sed -n '5165,5188p' $L
+  ↳ [judge] mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json 16/1500 (+74 lines)
+→ Bash: LA=$(ls expQ/longdoc/eval_seq_208640.out 2>/dev/null || echo MISSING); echo "A log: $LA"; grep -n "^=== /beegfs\|  judge \|judge/" $LA | head -40
+  ↳ A log: expQ/longdoc/eval_seq_208640.out (+18 lines)
+→ Bash: L=expQ/longdoc/eval_seq_211629.out; echo "exceeds hits: $(grep -c -i exceeds $L)"; echo "traceback: $(grep -c -i traceback $L)"; echo "CUDA error: $(grep -ci 'cuda error' $L)"; echo "--- known_issues rows 94 / 117 ---"; grep -n "row\|^| 9[0…
+  ↳ exceeds hits: 0 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -n "paired_judge prints\|sign must be flipped\|control goes FIRST\|recall_pair\|0.7 s and 13.7" known_issues.md | head -20; echo "=== tail rows ==="; tail -12 known_issues.md | c…
+  ↳ 78:| a re-read of the recorded new-type recall files gives pooled .629 on 267 pages where CAMPAIGN.md gate 0(c) quotes .631 on 261 (app screens .541 on 60 vs .539 on 54) (wake 1, 2026-12-11) | the law (+17 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && ls expQ/passes/B/eval/ expQ/passes/A/eval/ && echo "=== D ===" && ls expQ/qgen/D_s2/eval/ 2>/dev/null
+  ↳ expQ/passes/A/eval/: (+13 lines)
+→ Bash: ls expQ/passes/gate1/ 2>/dev/null; echo "=== A's gate1ii artifact ==="; cat expQ/passes/gate1ii_nofinetune_A_minus_D.txt 2>/dev/null | head -60
+  ↳ gate1_binding_A_vs_D.txt (+49 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ p='expQ/passes/B/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(p)) ⏎ print(type(d), (list(d.keys())[:12] if isinstance(d,dict) else len(d))) ⏎ rows = d['results'] if isinstanc…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ p='expQ/passes/B/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json' ⏎ d=json.load(open(p)) ⏎ recs=d['records'] ⏎ print('n records', len(recs)) ⏎ print(sorted(recs[0].keys())) ⏎ print({k:v for k,v in …
+  ↳ n records 1500 (+2 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ sets={'documents':'mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json', ⏎       'photographs':'mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json', ⏎       'text':'mm_docqa_pisco_px1003520_cml4096_mnt5…
+  ↳ Exit code 1 (+11 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ f='mm_docqa_pisco_px1003520_cml4096_mnt512_text_mrqa_ood_1500.json' ⏎ for k,dd in [('B','expQ/passes/B/eval/'),('A','expQ/passes/A/eval/'),('D','expQ/qgen/D_s2/eval/')]: ⏎     recs=json.load(open(dd+f))['reco…
+  ↳ B n 1500 longest answer 2520 chars; n_images sum 0 ; slots 80003 (+2 lines)
+→ Bash: mkdir -p expQ/passes/gate1 && OUT=expQ/passes/gate1/gate1ii_nofinetune_B.txt && { ⏎ cat <<'HDR' ⏎ GATE 1(ii) AS A REPORT - the FOUR-pass stage-2 model (arm B, continued from arm A) read with NO finetune ⏎ arm  : expQ/passes/B/eval/        (…
+  ↳ GATE 1(ii) AS A REPORT - the FOUR-pass stage-2 model (arm B, continued from arm A) read with NO finetune (+89 lines)
+→ Bash: sed -n '1,80p' scripts/passes/ft_passes.sbatch
+  ↳ #!/bin/bash (+74 lines)
+→ Bash: grep -rn "208399" .expmon/runs* 2>/dev/null | head -5; echo "---"; expmon runs passes 2>/dev/null | head -5; echo "--- cmd from run record ---"; python3 -I - <<'EOF' ⏎ import json,glob,os ⏎ for p in glob.glob('.expmon/**/*.json', recursive=…
+  ↳ .expmon/runs.jsonl:1753:{"ts": "2026-12-29 02:01", "jobid": "208399", "launcher": "scripts/passes/ft_passes.sbatch", "argv": ["A", "42", "20"], "git": "d035e98+dirty", "outdir": "/beegfs/scratch/user/ (+7 lines)
+→ Bash: gpucap land a100 1 2>&1 | head -20
+  ↳ Goal: 1 node(s) x 1 a100 GPU(s) = 1 GPUs , <=0h (+4 lines)
+→ Bash: expmon note -j 211629 "WAKE 27 intent: gate 1(ii) for arm B ended COMPLETED 0:0 at 22:23 after 01:49:17 on homer-020 = 1.82 GPU-h, 3/3 sets rc=0, 0 unparseable, 0 'exceeds'. Health-list and verdict it, quote the six pairings already compute…
+  ↳ expmon note: 89 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: expmon launch --exp passes --stage B-ft_smoke --parent 208752 -p gpu --time 1:10:00 --dry-run scripts/passes/ft_passes.sbatch B 42 20 2>&1 | tail -20
+  ↳ would submit: sbatch -p gpu --time 1:10:00 scripts/passes/ft_passes.sbatch B 42 20 (+3 lines)
+→ Bash: expmon launch --exp passes --stage B-ft_smoke --parent 208752 -p gpu --time 1:10:00 scripts/passes/ft_passes.sbatch B 42 20 2>&1 | tail -10
+  ↳ Submitted batch job 211774 (+7 lines)
+→ Bash: expmon probe 211629 judge_docs1500=0.6327 judge_photos=0.6307 judge_mrqa=0.6860 diff_docs_BmA_pt=0.0 diff_docs_BmA_ci_lo_pt=-1.9 diff_docs_BmA_ci_hi_pt=1.9 diff_docs_BmD_pt=2.9 diff_docs_BmD_ci_lo_pt=0.7 diff_docs_BmD_ci_hi_pt=5.0 diff_phot…
+  ↳ probe recorded: 211629 (judge_docs1500=0.6327 judge_photos=0.6307 judge_mrqa=0.6860 diff_docs_BmA_pt=0.0 diff_docs_BmA_ci_lo_pt=-1.9 diff_docs_BmA_ci_hi_pt=1.9 diff_docs_BmD_pt=2.9 diff_docs_BmD_ci_lo
+→ Bash: expmon verdict 211629 best "GATE 1(ii) FOR ARM B, A REPORT: THE EXTRA TWO PASSES REBUILD MORE OF A PAGE BUT ANSWER NO MORE OF IT BEFORE THE FINETUNE. COMPLETED 0:0 in 01:49:17 on homer-020 = 1.82 GPU-h. Health: 3 of 3 sets rc=0, 1,500/1,500…
+  ↳ verdict recorded: 211629 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: expmon note -j 211774 --did "launched arm B's 20-step finetune smoke, seed 42 (scripts/passes/ft_passes.sbatch B 42 20), -p gpu --time 1:10:00, about 0.6 GPU-h; the launch line of arm A's smoke 208399 with A -> B" --saw "gate 1 is fully pas…
+  ↳ expmon note: 83 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: wc -l docs/passes_results.md && grep -n "^#\|^##" docs/passes_results.md
+  ↳ 837 docs/passes_results.md (+25 lines)
+→ Bash: sed -n '1,40p' docs/passes_results.md
+  ↳ # How many passes of page pretraining? — results (+39 lines)
+→ Bash: sed -n '717,837p' docs/passes_results.md
+  ↳ ## 7. Arm B — four passes: **TRAINED, HEALTHY, and gate 1's page rebuild PASSED** (jobs 208752 + 211464, 66.2 GPU-h) (+120 lines)
+→ Bash: sed -n '341,383p' docs/passes_results.md
+  ↳ ### (ii) Answers with no finetune at all — the report is IN: **+2.9 points on documents before any finetune** (+41 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ fs=[('documents','expQ/passes/B/eval/mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json'), ⏎     ('photographs','expQ/passes/B/eval/mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json'), ⏎     ('text','…
+  ↳ documents: n 1500 longest 1950 chars, over 1200 chars 2 = 0.13%, judged 1500 (+5 lines)
+→ Bash: cat > expQ/passes/gate1ii_read_health_211629.txt <<'EOF' ⏎ HEALTH of job 211629 — gate 1(ii) for arm B: the FOUR-pass stage-2 model read with NO finetune ⏎ (read by wake 27, 2027-01-01, from the job's own files; nothing assumed) ⏎  ⏎ sacct …
+  ↳ 21 expQ/passes/gate1ii_read_health_211629.txt
+→ Bash: python3 -I - <<'PYEOF' ⏎ import io ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎  ⏎ old_head_start = "**Where it stands (2027-01-01 21:00)" ⏎ i = s.index(old_head_start) ⏎ j = s.index("\n\n", i) ⏎ new_head = """**Where it stands (2027-0…
+  ↳ written 74912 (+3 lines)
+→ Bash: sed -n '687,716p' docs/passes_results.md
+  ↳ ## 6. The campaign's answer so far, and what it costs to go further (+28 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ a="""next point (4 passes) the owner ordered on 2026-12-30 and which is training now (section 7).""" ⏎ b="""next point (4 passes) the owner ordered on 2026-12-30: that…
+  ↳ ok
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && head -6 known_issues.md | cut -c1-250; echo "..."; wc -l known_issues.md
+  ↳ # Known issues — campaign passes   (symptom → verdict → action; check here BEFORE diagnosing) (+7 lines)
+→ Bash: cat >> known_issues.md <<'EOF' ⏎ | two models' whole-set judge accuracy on the same 1,500 questions comes out IDENTICAL to four decimals and the wake suspects the wrong checkpoint was read or a file was reused (campaign passes wake 27, 2027…
+  ↳ | two models' whole-set judge accuracy on the same 1,500 questions comes out IDENTICAL to four decimals and the wake sus
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon display --exp passes 2>&1 | tail -5
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (106 rows: 84 results + 22 runs; 0 media files)
+→ Bash: squeue -j 211774 -o "%.10i %.12j %.8T %.10M %.10L %.9P %R" 2>&1 | head -5
+  ↳ JOBID         NAME    STATE       TIME  TIME_LEFT PARTITION NODELIST(REASON) (+1 lines)
+→ Bash: expmon campaign report --section leaves 2>&1 | head -40
+  ↳ **Settled** (+10 lines)
+→ Write: /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md
+  ↳ The file /beegfs/scratch/user/hdejean/pisco/campaign_passes/STATE.md has been updated successfully. (file state is current in your context — no need to Read it back)
+→ Bash: cat expQ/passes/gate1/gate1_heldout_B_minus_A.txt | head -20
+  ↳ ref 100 / A 100 / B 100 pages; paired on 100 (+3 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && sed -n '1,60p' VERIFY.md
+  ↳ # VERIFY — campaign passes — 2027-01-01_2025   (written by the tick from a READ-ONLY verifier wake on claude-opus-5; the wake may not edit this file) (+43 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n -i "saturat" docs/passes_results.md campaign_passes/STATE.md | cut -c1-200
+  ↳ campaign_passes/STATE.md:52:- **ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON, TWO PASSES ALREADY SATURATED THE REBUILD** (reported,
+→ Bash: python3 -I - <<'PYEOF' ⏎ p='campaign_passes/STATE.md' ⏎ s=open(p).read() ⏎ old = """- **ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON, TWO PASSES ALREADY SATURATED THE REBUILD** (reported, ⏎   decides nothing): four minus two passes **+…
+  ↳ ok
+→ Bash: python3 -I - <<'PYEOF' ⏎ p='docs/passes_results.md' ⏎ s=open(p).read() ⏎ anchor = """Against the **one-pass control** — the law's written comparator, and the owner's "1, 2 or 4 passes?" — four passes ⏎ rebuild **+7.3 pt** more of a gold pag…
+  ↳ ok
+→ Bash: expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"   (the list: expmon campaign points)
+→ Bash: expmon campaign point arm-b-four-passes --close "both halves of gate 1 are read: page rebuild +2.8 pt over two passes (job 211464) and the no-finetune answer read +0.0 pt on documents against two passes, +2.9 pt against one (job 211629). Th…
+  ↳ point arm-b-four-passes closed (+2 lines)
+→ Bash: printf 'wake-when job:211774 max 2h\nfull\n' > campaign_passes/NEXT && cat campaign_passes/NEXT
+  ↳ wake-when job:211774 max 2h (+1 lines)
+→ Bash: expmon gripe --open --search paired sign 2>&1 | head -20
+  ↳ == 5 open report(s) matching 'paired sign', every machine, newest first == (+10 lines)
+→ Bash: expmon gripe --same 563e4982 "campaign passes, wake 27 (2027-01-01): the same missing paired primitive now costs correctness, not only power. Every gate read here is a paired arm-vs-control comparison run through a project script whose two …
+  ↳ logged as a +1 of 563e4982 (entry b3530683) -> /home/hdejean/.claude/feedback/ncp.log
+→ Bash: tail -20 expQ/passes/ft_passes_211774.out 2>/dev/null | cut -c1-200; echo "=== state ==="; squeue -j 211774 -o "%.8T %.10M" 2>&1 | tail -2
+  ↳ features: ['docs', 'doc_images', 'query', 'answers', 'gold_positions', 'source', 'query_id', 'gold_label', 'mistral_label'], (+24 lines)
+→ Bash: tr '\r' '\n' < expQ/passes/ft_passes_208399.out 2>/dev/null | grep -aoE "[0-9]+/20 \[[0-9:]+<[0-9:]+, +[0-9.]+s/it\]" | head -8; echo "..."; tr '\r' '\n' < expQ/passes/ft_passes_208399.out | grep -aoE "[0-9]+/20 \[[0-9:]+<[0-9:]+, +[0-9.]+s…
+  ↳ 1/20 [04:10<1:19:24, 250.78s/it] (+11 lines)
+→ Bash: python3 -I - <<'PYEOF' ⏎ p='campaign_passes/STATE.md' ⏎ s=open(p).read() ⏎ old = "- Job 211774 RUNNING on homer-005 at 22:41, 1:07 of 1:10 left; `gpucap land a100 1` said yes with 7 free nodes." ⏎ new = """- Job 211774 RUNNING on homer-005,…
+  ↳ ok
+→ Bash: awk 'NR>=820 && NR<=840 && /^\|/ {n=gsub(/\|/,"|"); print NR": "n-1" cells"}' docs/passes_results.md
+  ↳ 834: 13 cells (+4 lines)
+Wake complete. Here is what happened.
+
+## Done this wake
+
+**The four-pass model's answers, read with no finetune at all, came back level with two passes.** Job 211629 (1.82 GPU-h, 1 h 49 min, COMPLETED 0:0, 3 of 3 sets `rc=0`, every row judged, 0 unparseable):
+
+| Judge accuracy (%, higher is better), stage-2 model with NO finetune, 1,500 questions per set, paired question by question | 1 pass (%) | 2 passes (%) | 4 passes (%) | 4 − 2 passes (pt) | 95% interval (pt) | Won / lost | McNemar p | Slots per page (8 tokens/slot) |
+|---|---|---|---|---|---|---|---|---|
+| **Document questions** | 60.3 | 63.3 | **63.3** | **+0.0** | [−1.9, +1.9] | 115 / 115 | 1.000 | 107.67 |
+| Photographs | 61.5 | 61.6 | 63.1 | +1.5 | [−0.1, +2.9] | 80 / 58 | 0.073 | 52.88 |
+| Single-passage text | 68.0 | 68.1 | 68.6 | +0.5 | [−1.0, +2.1] | 81 / 73 | 0.573 | text, no image |
+
+Against the **one-pass** control, four passes are +2.9 pt on documents [+0.7, +5.0] — exactly the +2.9 pt two passes already had. Null self-pair +0.000 pt. The identical 63.3 % at two and four passes is a coincidence, not a duplicate file: the per-source split differs and 230 of 1,500 verdicts changed and cancelled (proofs in `known_issues.md`, new row).
+
+**So arm B's two readings disagree**: the extra two passes put more of the page *into* the slots (+2.8 pt rebuilt, job 211464) and get no more of it *out* as answers before the finetune. The law makes the answer read a report, never a decision, and gate 1's stop needs **both** readings inside ±1.2 pt — the rebuild is +2.8 / +7.3 pt, so the stop cannot fire. **The finetunes are released.**
+
+**Launched (1 of 1 allowed):** job 211774, arm B's 20-step finetune smoke, seed 42 — the launch line of arm A's smoke with the arm letter changed. Running on homer-005, first step 256 s against arm A's 250.8 s, which settled to 87 s/step and finished in 33 min.
+
+**Also:** verdict + probe recorded for 211629; six pairings and a null computed on CPU at 0 GPU-h; the verifier's one downgrade fixed (the word "saturated" on the 100 held-out dense pages is withdrawn — its own sign test, 70 better / 29 worse, p 4.6e-05, does not support it, and both tests are now printed side by side); `docs/passes_results.md`, the display page, `known_issues.md` and STATE.md rewritten; a +1 filed on the missing paired-comparison primitive.
+
+**Spend: 171.6 GPU-h of 210 finished, ≈ 0.6 more in flight.** Projection to arm B's decision ≈ 201 of 210.
+
+## Your action
+Nothing needed. Next wake health-lists the smoke and launches the first real finetune; the gate-2 answer (the 5,000 document questions at two seeds) is the next owner-facing moment.
+→ StructuredOutput: {"blocked": "", "gripes": ["+1 on 563e4982 (gap): no expmon primitive for a paired arm-vs-control comparison, so each campaign hand-rolls argument order and sign; asked for --arm/--control by name plus a --null self-pair mode"], "launched":…
+  ↳ Structured output provided successfully
+== result: subtype=success cost=6.6052 turns=59 is_error=False denials=0
+== declared: {"blocked": "", "gripes": ["+1 on 563e4982 (gap): no expmon primitive for a paired arm-vs-control comparison, so each campaign hand-rolls argument order and sign; asked for --arm/--control by name plus a --null self-pair mode"], "launched": ["211774 — arm B 20-step finetune smoke, seed 42 (scripts/passes/ft_passes.sbatch B 42 20), -p gpu --time 1:10:00, ~0.6 GPU-h"], "next": "wake-when", "summary": "Gate 1(ii) for arm B is read and gate 1 is complete: four passes of page pretraining answer document questions exactly level with two passes before any finetune (+0.0 pt, 115 won / 115 lost of 1,500, p 1.000) while being +2.9 pt above one pass — the same lead two passes already had — even though the page rebuild gained +2.8 pt over two passes. The law's stop needs both readings inside ±1.2 pt, so …", "verdicts": [{"jobid": "211629", "verdict": "best", "note": "Gate 1(ii) for arm B, a report: documents .6327 = +0.0 pt vs two passes [-1.9,+1.9] (115/115, p 1.000) and +2.9 pt vs one pass [+0.7,+5.0] (161/117, p 0.010); photographs +1.5, text +0.5 pt; null self-pair +0.000; compression identical (107.67 slots per page, 8 tokens per slot); 1.82 GPU-h"}], "wake_when": "job:211774 max 2h"}
+== final:
+{"blocked":"","gripes":["+1 on 563e4982 (gap): no expmon primitive for a paired arm-vs-control comparison, so each campaign hand-rolls argument order and sign; asked for --arm/--control by name plus a --null self-pair mode"],"launched":["211774 — arm B 20-step finetune smoke, seed 42 (scripts/passes/ft_passes.sbatch B 42 20), -p gpu --time 1:10:00, ~0.6 GPU-h"],"next":"wake-when","summary":"Gate 1(ii) for arm B is read and gate 1 is complete: four passes of page pretraining answer document questions exactly level with two passes before any finetune (+0.0 pt, 115 won / 115 lost of 1,500, p 1.000) while being +2.9 pt above one pass — the same lead two passes already had — even though the page rebuild gained +2.8 pt over two passes. The law's stop needs both readings inside ±1.2 pt, so it cannot fire and the finetunes are released; arm B's 20-step finetune smoke (job 211774) was launched and is running healthy. Job 211629 health-listed (COMPLETED 0:0, 1.82 GPU-h, 3/3 sets rc=0, 0 unparseable, 0 'exceeds', six eval-code md5s equal to both twin reads), verdict and probe recorded, six pairings plus a null self-pair computed on CPU at 0 GPU-h. The verifier's single downgrade was fixed: the word 'saturated' on the 100 held-out dense pages is withdrawn because the file's own sign test (70 better / 29 worse, p 4.6e-05) does not support it. Spend 171.6 of 210 GPU-h over 22 cells.","verdicts":[{"jobid":"211629","verdict":"best","note":"Gate 1(ii) for arm B, a report: documents .6327 = +0.0 pt vs two passes [-1.9,+1.9] (115/115, p 1.000) and +2.9 pt vs one pass [+0.7,+5.0] (161/117, p 0.010); photographs +1.5, text +0.5 pt; null self-pair +0.000; compression identical (107.67 slots per page, 8 tokens per slot); 1.82 GPU-h"}],"wake_when":"job:211774 max 2h"}
+== rc=0 secs=796
+== verify: 22/24
+== codereview: none
