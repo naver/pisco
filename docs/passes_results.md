@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2027-01-02 01:05) — GATE 2 IS COMPLETE AND PASSED for two passes; FOUR PASSES ARE TRAINED, have cleared the whole of their own gate 1, and both of their finetunes are now training.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. The four-pass arm (section 7) finished training healthy on 2027-01-01, and both halves of its gate 1 are now read: **four passes rebuild +2.8 points more of a gold page than two** [+1.0, +4.6] and +7.3 more than one, while the answers read **with no finetune at all** come out **exactly level with two passes** (+0.0 pt on 1,500 document questions, 115 won / 115 lost) and +2.9 pt above one pass — the same +2.9 pt two passes already had. So the extra two passes put more of the page into the slots without, so far, getting more of it out as answers. The gate is a stop and it does not fire, so the two finetunes are released: the 20-step plumbing smoke passed (job 211774, 0.63 GPU-hours) and **both finetunes of the four-pass model are training now**: seed 42 since 2027-01-01 23:30 (job 211864, healthy, 55 of 437 optimizer steps at the last look) and seed 43 since 2027-01-02 00:59 (job 211963), ≈ 11 GPU-hours each. Gate 2 — the 5,000 document questions at both seeds, plus the six house sets as guards — follows, one judged read per wake. The new-pages control (same training length on pages the model has never seen) waits until after arm B. Everything below about two passes stands unchanged.
+**Where it stands (2027-01-02 11:05) — GATE 2 IS COMPLETE AND PASSED for two passes; FOUR PASSES ARE TRAINED, have cleared the whole of their own gate 1, the FIRST of their two finetunes is trained and its deciding read is running.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. The four-pass arm (section 7) finished training healthy on 2027-01-01, and both halves of its gate 1 are read: **four passes rebuild +2.8 points more of a gold page than two** [+1.0, +4.6] and +7.3 more than one, while the answers read **with no finetune at all** come out **exactly level with two passes** (+0.0 pt on 1,500 document questions, 115 won / 115 lost) and +2.9 pt above one pass — the same +2.9 pt two passes already had. So the extra two passes put more of the page into the slots without, so far, getting more of it out as answers. The gate is a stop and it does not fire, so the two finetunes were released. **The seed-42 finetune of the four-pass model finished on 2027-01-02 at 10:46 — 437 of 437 optimizer steps = 27,968 rows = 1 epoch, healthy on every line** (job 211864, 11.27 GPU-hours) — and its deciding read of the 5,000 document questions started immediately (job 212623). The seed-43 finetune (job 211963) is at 395 of 437 steps, about an hour from the end. Gate 2 — the 5,000 document questions at both seeds, plus the six house sets as guards — is four judged reads, one per wake; **no number about four passes after the finetune exists yet**. The new-pages control (same training length on pages the model has never seen) waits until after arm B. Everything below about two passes stands unchanged.
 
 **Gate 2 for two passes, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
@@ -865,25 +865,32 @@ in 4,476 log lines, 0 traceback, 0 out-of-memory, 0 CUDA error; the in-job confi
 model it loaded, `expQ/passes/B/model` — the four-pass stage 2. The seven finetune code checksums are identical to
 arm A's seed-42 finetune, so the arm-B finetune will pair with its control.
 
-**BOTH finetunes of the four-pass model are now training**, the last two training cells of the campaign. Each
-trains 28,000 rows = 437 optimizer steps = 1 epoch on the control finetune recipe, whose only change is the start
-model (`expQ/passes/B/model`, the four-pass stage 2), at `-p gpu --time 14:00:00` and ≈ 11 GPU-hours. The wall-time
+**The two finetunes of the four-pass model**, the last two training cells of the campaign. Each trains 28,000 rows
+= 437 optimizer steps = 1 epoch on the control finetune recipe, whose only change is the start model
+(`expQ/passes/B/model`, the four-pass stage 2), at `-p gpu --time 14:00:00` and ≈ 11 GPU-hours. The wall-time
 ceiling is measured from arm B's own smoke (437 × 91.40 s/step + 2.6 min model load, × 1.25), not copied from arm A.
 
-| finetune of the four-pass model | job | started | where | state at 2027-01-02 01:05 |
+| finetune of the four-pass model | job | ran | where | state at 2027-01-02 11:05 |
 |---|---|---|---|---|
-| seed 42 | 211864 | 2027-01-01 23:30 | homer-018 | 55 of 437 optimizer steps (13%), ≈ 89 s/step, about 9.5 h left |
-| seed 43 | 211963 | 2027-01-02 00:59 | homer-012 | just started |
+| seed 42 | 211864 | 2027-01-01 23:30 → 2027-01-02 10:46 | homer-018 | **DONE**: COMPLETED 0:0 in 11 h 16 min = **11.27 GPU-hours**, 437 of 437 optimizer steps = 27,968 rows = epoch 1.0 |
+| seed 43 | 211963 | 2027-01-02 00:59 → ~12:15 | homer-012 | 395 of 437 optimizer steps (90%), about 1 h left |
 
-Seed 42 is healthy on every line the law asks for: the in-job config check prints `3 difference(s), 0 unexpected`
-(what a FULL finetune must print, against the smoke's 4), the log names the start model it loaded
-(`expQ/passes/B/model`), there is no NaN, inf, traceback, out-of-memory or CUDA error in its 4,418 lines, and the
-first five logged training losses (0.5146, 0.4655, 0.3950, 0.3863, 0.3515) sit beside arm A's twin finetune on the
-same rows and learning rates (0.5224, 0.4773, 0.3888, 0.4199, 0.3888). **A training loss decides nothing** (owner's
-rule): this is a health reading only.
+**Seed 42 passed every line of the law's finetune health list** (`expQ/passes/ft_B_s42_health_211864.txt`): the
+in-job config check prints `3 difference(s), 0 unexpected` — what a FULL finetune must print, against the smoke's 4 —
+with only the three names the law allows; the log names the start model it loaded (`expQ/passes/B/model`, the
+four-pass stage 2); there is no NaN, inf, traceback, out-of-memory or CUDA error in its 4,741 lines; all 43 logged
+gradient norms lie between 0.0835 and 0.6328 and none is zero; and the trained model was written to
+`expQ/passes/ft_B_s42/model` at 10:46. Beside arm A's twin finetune on the same rows and learning rates, **health
+only**: mean of the last 10 logged training losses 0.3488 against 0.3651, reported `train_loss` 0.3624 against
+0.3814. **A training loss decides nothing** (owner's rule). Seed 43 shows the same config check and start-model
+line and no NaN, inf, traceback or out-of-memory at 90% of the way through.
 
 **Then gate 2's four judged reads** (≈ 6.4 GPU-hours), one cell per wake: the 5,000 document questions per seed and
-the six house sets per seed. Pass = the pooled difference of the two seeds is at least +1.0 point with both seeds
+the six house sets per seed. **The first of the four is running** — job 212623, the 5,000 document questions on the
+seed-42 finetune of the four-pass model, started 2027-01-02 10:59 on homer-012, launched argument for argument as
+its one-pass control read 206673 and as arm A's read 208587 (`scripts/lowrate/eval_rate.sbatch <model> pisco
+PX=1003520 eval_data/mm_docqa_5000_bal_1m`, answer cap 512 tokens, `-p gpu-be --exclude=homer-[005-009]`,
+`--time 2:05:00` against the twins' measured 1 h 24–26 min), ≈ 1.4 GPU-hours. Pass = the pooled difference of the two seeds is at least +1.0 point with both seeds
 positive and no guard set losing. **The code that will do those reads is already checked**: all twelve eval
 checksums are byte-identical to the reads that produced the controls, and none of the nine files is modified in the
 working tree (`expQ/passes/gate2_B_pairing_preflight.txt`), so no control has to be re-read and no GPU-hour is owed
@@ -896,7 +903,8 @@ nothing extra: arm A's and the control's files are all on disk. The stop at gate
 arm B continues arm A's model, so a comparison with the one-pass control would be large whatever the extra passes
 did, and could never stop anything.
 
-**Budget after it.** 103.5 GPU-hours were spent before arm B; its training cost **64.05**, gate 1(i) **2.16** and
-gate 1(ii) **1.82**, and the finetune smoke **0.63**, so **172.2 of 210** are
-spent now, with ≈ 22 more committed by the two finetunes in flight. Arm B's remaining cells — the four gate-2 reads
-(≈ 6.4) — would take the campaign to about **201 of 210**, leaving roughly 9 hours of margin.
+**Budget after it.** 103.5 GPU-hours were spent before arm B; its training cost **64.05**, gate 1(i) **2.16**,
+gate 1(ii) **1.82**, the finetune smoke **0.63** and the seed-42 finetune **11.27**. `sacct` over all 25 runs of the
+label, counting the two jobs in flight for the time they have already run, reads **193.2 of 210**. The seed-43
+finetune has ≈ 1.1 hours left and the running read ≈ 1.4, and the three gate-2 reads after them cost ≈ 5.0, so the
+campaign should finish arm B at about **201 of 210**, leaving roughly 9 hours of margin.

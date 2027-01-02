@@ -1,19 +1,19 @@
 # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append)
 
-Wake 29 · 2027-01-02 01:05 · model claude-opus-5 · window open until 2027-03-24
+Wake 30 · 2027-01-02 11:05 · model claude-opus-5 · window open until 2027-03-24
 
-## What this wake was for: check the first finetune of the four-pass model, then start the second
+## What this wake was for: the first finetune of the four-pass model ended — health-read it, then start its deciding read
 
-Woken on the previous wake's plain timer (`wake-in 60`); no alert, no failure, no owner file.
-**1 submission** (cap 1), **≈ 11 GPU-h committed**, no code written or edited (`CAMP_PATCH_LINES=0`), no job
+Woken by the condition the last wake wrote (`wake-when job:211864`); no alert, no failure, no owner file.
+**1 submission** (cap 1), **≈ 1.4 GPU-h committed**, no code written or edited (`CAMP_PATCH_LINES=0`), no job
 killed, no owner file touched, the law untouched this wake.
 
-Done this wake: the live seed-42 finetune (job 211864) was health-read from its own log before a second 11
-GPU-hours were committed; **arm B's seed-43 finetune was launched** (job 211963, RUNNING on homer-012) — the last
-training cell of the campaign; the four coming gate-2 reads were pairing-checked at 0 GPU-h
-(`expQ/passes/gate2_B_pairing_preflight.txt`); the deliverable `docs/passes_results.md`, the display page and this
-file were rewritten. The verifier raised nothing new this wake (both of its notes on the last STATE.md were
-already dealt with and are repeated below).
+Done this wake: job 211864 (the seed-42 finetune of the four-pass model) ended COMPLETED 0:0, was health-read
+from its own files and verdicted `best` (artifact `expQ/passes/ft_B_s42_health_211864.txt`); **gate 2's first of
+four judged reads was launched** (job 212623, the 5,000 document questions on that finetune, RUNNING on
+homer-012); the six eval-code checksums were re-checked at 0 GPU-h and still pair; the deliverable
+`docs/passes_results.md`, the display page and this file were rewritten. The verifier raised nothing new; its two
+standing notes are answered below.
 
 ## TL;DR — where this leaves the question (readable as an email)
 
@@ -25,6 +25,19 @@ already dealt with and are repeated below).
   jobs 208587 / 208588 against 206673 / 206773), both seeds positive (**+2.64** and **+1.52**). The owner's bar
   (2026-12-28) is pooled ≥ +1.0 pt with both seeds above 0; it also clears the +2.0-pt reading this law carried
   until that day. A read-only verifier re-derived every number of this measurement from the named files, twice.
+- **ARM B's SEED-42 FINETUNE IS TRAINED AND PASSES EVERY LINE OF THE LAW'S HEALTH LIST** (job 211864, COMPLETED
+  0:0 in **11:16:30** on homer-018 = **11.27 GPU-h**; evidence `expQ/passes/ft_B_s42_health_211864.txt`).
+  **437 of 437 optimizer steps = 27,968 rows = final epoch exactly 1.0** (437 × 64 accumulation × batch 1; the
+  log's own `train_samples_per_second` 0.691 × 40,450 s = 27,951). In-job config check
+  **`3 difference(s), 0 unexpected -> OK`** — what a FULL finetune must print, against a smoke's 4 — the three
+  names all allowed (`model_name_or_path`, `torch_dtype`, `frozen_base_dtype`). **0 word-boundary NaN and 0 inf in
+  4,741 log lines, 0 traceback, 0 out-of-memory, 0 CUDA error**; 43 logged gradient norms, min 0.0835, max 0.6328,
+  **none zero**; logged loss 0.5146 down to 0.3013. The job's own line 136 names the start model it loaded:
+  `expQ/passes/B/model`, the four-pass stage 2. Model written to `expQ/passes/ft_B_s42/model` at 10:46
+  (`decoder_state.pt` 1.58 GB, `connector.pt` 42 MB, `compressor/`). Beside arm A's twin finetune 208419 on the
+  same rows and learning rates, **HEALTH ONLY and deciding nothing**: last-10 mean 0.3488 against 0.3651,
+  reported `train_loss` 0.3624 against 0.3814. (The one-pass control `ft_D_s42` keeps no
+  `checkpoint-437/trainer_state.json` — its checkpoints were pruned — so only arm A's twin is quoted.)
 - **A THIRD AND A FOURTH PASS STILL ADD TO THE PAGE REBUILD: +2.8 pt over two passes** (job 211464, **2.16 GPU-h**;
   `expQ/passes/gate1/gate1_gold_B_minus_A.txt`). Share of the reference page's words rebuilt from the slots alone,
   360 gold document pages, paired page by page: **.822 against .794** [+1.0, +4.6], 188 pages better / 98 worse,
@@ -50,20 +63,26 @@ already dealt with and are repeated below).
   (+2.8 pt rebuilt) and no more comes **out** as answers (+0.0 pt) before the finetune. The law makes the answer
   reading a report, never a decision, so the finetunes run. A flat pre-finetune reading has never been followed
   through a finetune in this project; the one precedent runs the other way (campaign `firstshot` led by +2.3 pt
-  before its finetune and ended at −0.9 / 0.0 pt after it, job 204653). **Gate 2 decides.**
+  before its finetune and ended at −0.9 / 0.0 pt after it, job 204653). **Gate 2 decides, and none of its four
+  reads has returned a number yet.**
 - **ARM B'S FINETUNE SMOKE PASSES — PLUMBING ONLY, IT DECIDES NOTHING ABOUT PASSES** (job 211774, COMPLETED 0:0
-  in 00:37:42 on homer-005 = **0.63 GPU-h**; started 22:31:34, ended 23:09:16). 20 of 20 optimizer steps of the
-  28,000-row finetune recipe (epoch 0.04582), `train_loss` 0.4509; **0 word-boundary NaN / inf in 4,476 log
-  lines**, 0 traceback, 0 out-of-memory, 0 CUDA error. Config check `4 difference(s), 0 unexpected -> OK` — the
-  three the law names for a finetune plus the smoke's own `hf_training.max_steps`, exactly as `known_issues.md`
-  says a smoke prints. Evidence `expQ/passes/ft_B_s42_smoke_health_211774.txt`.
-- **THE FOUR GATE-2 READS WILL PAIR WITH THEIR CONTROLS — CHECKED THIS WAKE AT 0 GPU-h**
-  (`expQ/passes/gate2_B_pairing_preflight.txt`). For the deciding read, all **six** eval checksums are identical
-  to control read 206673's log (`45f94e82 eval_rate.sbatch · b46cb720 eval_mm_4b.sh · ef3c2b35 eval_mm_docqa.py ·
-  02bc8748 judge_mm_docqa.py · 2a1cc007 model.py · 5a8bb256 mm_collator.py`); for the six house sets, all **six**
-  are identical to read 208589's (`a0a2a212 eval_seq.sbatch · 900ddc3e eval_mnt.sbatch` + the same four).
-  `git status --porcelain` on all nine files (those plus `scripts/paired_judge.py`, `b1b5135d`) is empty.
-  **No control re-read is owed**, so no GPU-hour of the remaining budget goes to pairing.
+  in 00:37:42 on homer-005 = **0.63 GPU-h**). 20 of 20 optimizer steps of the 28,000-row finetune recipe
+  (epoch 0.04582), `train_loss` 0.4509; **0 word-boundary NaN / inf in 4,476 log lines**, 0 traceback, 0
+  out-of-memory, 0 CUDA error. Config check `4 difference(s), 0 unexpected -> OK` — the three the law names for a
+  finetune plus the smoke's own `hf_training.max_steps`, exactly as `known_issues.md` says a smoke prints.
+  Evidence `expQ/passes/ft_B_s42_smoke_health_211774.txt`.
+- **THE FOUR GATE-2 READS PAIR WITH THEIR CONTROLS — RE-CHECKED THIS WAKE AT 0 GPU-h, AND THE FIRST ONE IS
+  LAUNCHED ON THOSE FILES.** `md5sum` in this wake returns `45f94e82 scripts/lowrate/eval_rate.sbatch ·
+  b46cb720 eval_mm_4b.sh · ef3c2b35 scripts/eval_mm_docqa.py · 02bc8748 scripts/judge_mm_docqa.py ·
+  2a1cc007 pisco/model.py · 5a8bb256 pisco/mm_collator.py · b1b5135d scripts/paired_judge.py` — the first six are
+  the checksums control read 206673's log printed, and `git status --porcelain` on all seven plus
+  `scripts/longdoc/eval_seq.sbatch` is empty. **No control re-read is owed**, so no GPU-hour of the remaining
+  budget goes to pairing. The earlier full comparison is `expQ/passes/gate2_B_pairing_preflight.txt`.
+  **The running read's OWN log now prints the same six checksums** (`expQ/lowrate/eval_rate_212623.out` lines 2-7:
+  `45f94e82 · b46cb720 · ef3c2b35 · 02bc8748 · 2a1cc007 · 5a8bb256`), so the pairing no longer rests on a
+  comparison of the working tree — it rests on what the arm's own job printed, which is what the verifier asked
+  for. Its `FACTORS` line records `ckpt=ft_B_s42 data=mm_docqa_5000_bal_1m limit=all max_pixels=1003520
+  max_new_tokens=512`, identical to control read 206673's but for the checkpoint.
 - **ON 100 DENSE PDF PAGES NO STAGE 2 EVER TRAINED ON, THE TWO EXTRA PASSES ADD A SMALL AMOUNT ON MOST PAGES**
   (reported, decides nothing). Four minus two passes: the average gain is **+0.4 pt** and its interval straddles 0
   ([−2.7, +3.1], .830 against .826), while the paired per-page sign test on the same line is **significant in the
@@ -135,9 +154,9 @@ already dealt with and are repeated below).
   (`pt_passes_208752.out` lines 6-12 against `pt_passes_206620.out` lines 6-12). Page rebuild: all **ten** recall
   md5s of job 211464 equal job 208321's, line for line. Answer read: the **six** eval-code md5s printed by arm B's
   read 211629 equal arm A's read 208640 and control D's read 201221. Finetunes: the seven md5s printed by the
-  live seed-42 job 211864 equal **both** arm-A finetunes, 208419 and 208456, line for line
+  finished seed-42 job 211864 equal **both** arm-A finetunes, 208419 and 208456, line for line
   (`2b2a9f00 ft_mm_4b.sh · 6edaec6d train.py · 2a1cc007 model.py · 5a8bb256 mm_collator.py · c3ddfd97 mm_utils.py ·
-  73b7d922 ft_passes.sbatch · 29ad1852 config_check.py`), so both seeds will pair with their own control.
+  73b7d922 ft_passes.sbatch · 29ad1852 config_check.py`), so both seeds pair with their own control.
 - **THE SIBLING CAMPAIGNS WERE TOLD ARM A'S RESULT**: news items `na03600` (the +2.08 pt decision with its guards
   and slot count) and `nc4767d` (the head start survived the finetune here, unlike campaign `firstshot`'s new
   dataset) were posted 2026-12-31 by `pisco:passes`; the on-disk record is
@@ -146,30 +165,22 @@ already dealt with and are repeated below).
 
 **Open, and running**
 
-- **BOTH FINETUNES OF THE FOUR-PASS MODEL ARE TRAINING — the last two training cells of the campaign.** Each runs
-  `scripts/passes/ft_passes.sbatch B <seed>` unedited, `-p gpu --time 14:00:00`, ≈ 11 GPU-h, on 28,000 rows = 437
-  optimizer steps = 1 epoch, bs 1 × accum 64, lr 2e-5, bf16, 1,003,520 px, from `expQ/passes/B/model` (the
-  four-pass stage 2). The only difference from the one-pass control finetune `expQ/firstshot/ft_D_s<seed>` is the
-  start model.
+| what | job | started | node | state at 11:05 | expected |
+|---|---|---|---|---|---|
+| **gate 2, deciding read 1 of 4: the 5,000 document questions on the seed-42 finetune of the four-pass model** | **212623** | 2027-01-02 10:59 | homer-012 | RUNNING, **180 of 5,000 questions** answered at 247 s, pacing with its twins | ≈ 1 h 25 min = **1.4 GPU-h**, ends ≈ 12:25 |
+| **arm B's seed-43 finetune** (the last training cell of the campaign) | **211963** | 2027-01-02 00:59 | homer-012 | RUNNING, **395 of 437 optimizer steps** (90%), 0 NaN / inf / traceback / OOM, config check `3 difference(s), 0 unexpected`, start model `expQ/passes/B/model` | ≈ 11 GPU-h, ends ≈ 12:15 |
 
-  | seed | job | started | node | state at 01:05 | writes |
-  |---|---|---|---|---|---|
-  | 42 | **211864** | 2027-01-01 23:30 | homer-018 | 55 of 437 steps (13%), ≈ 89 s/step, ≈ 9.5 h left | `expQ/passes/ft_B_s42/` |
-  | 43 | **211963** | 2027-01-02 00:59:40 | homer-012 | launched this wake, RUNNING seconds after submit | `expQ/passes/ft_B_s43/` |
-
-- **SEED 42 IS HEALTHY ON EVERY LINE THE LAW ASKS FOR, read this wake before the second 11 GPU-h were committed**
-  (`expQ/passes/ft_passes_211864.out`, 4,418 lines): in-job config check **`3 difference(s), 0 unexpected -> OK`**
-  — what a FULL finetune must print, against the smoke's 4 — with all three names allowed (`model_name_or_path`,
-  `torch_dtype`, `frozen_base_dtype`); `[pisco] loaded trainable state from …/expQ/passes/B/model` at line 136, so
-  the four-pass model and not arm A's was loaded; **0 word-boundary NaN / inf, 0 traceback, 0 out-of-memory, 0 CUDA
-  error**; first five logged training losses 0.5146 / 0.4655 / 0.3950 / 0.3863 / 0.3515 at grad norms 0.11–0.63,
-  beside arm A's twin finetune 208419 on the same rows and learning rates, 0.5224 / 0.4773 / 0.3888 / 0.4199 /
-  0.3888. **A training loss decides nothing (owner's rule): this is health only.**
-- **The training-loss curve of the four passes, HEALTH ONLY.** Stored and re-derivable:
-  `expQ/passes/armB_curve_vs_armA_final.txt`, built from both runs' `trainer_state.json` (497 logged points each).
-  Mean training loss over each whole pass of the 159,353 rows: pass 1 **0.9446**, pass 2 **0.7993** (arm A),
-  pass 3 **0.7793**, pass 4 **0.7353** (arm B). Arm B's learning-rate schedule restarts at pass 3, so these are NOT
-  comparable rungs of one curve, and none of this is evidence about answers.
+- **Read 212623 was launched argument for argument as the files it will be paired with.** Launcher
+  `scripts/lowrate/eval_rate.sbatch`, arguments `<expQ/passes/ft_B_s42/model> pisco PX=1003520
+  eval_data/mm_docqa_5000_bal_1m`, `--env MNT=512`, `-p gpu-be --exclude=homer-[005-009]`, `--time 2:05:00`. The
+  `--time` is measured, not guessed: the same launcher read the same set in 01:25:50 (206673), 01:25:47 (206773)
+  and 01:24:13 (208587). The dry run printed the submit line before the real submit and the two are identical.
+  **The wall time is not at risk**: after a fixed ~76 s model load the twins answered 5,000 questions in 4,570 s
+  (208587) and 4,662 s (206673) = 0.90 s per question, and this read is at 0.95 s per question over its first 180,
+  which projects to ≈ 4,830 s of answering inside a 7,500 s limit, with judging after it as in the twins.
+  It will pair against **the one-pass control read 206673** (.6648 — the law's written bar) and against **arm A's
+  read 208587** (.6912 — the "does a third and fourth pass add anything" question); both files are on disk, so
+  both pairings cost 0 GPU-h.
 
 **Waiting on the owner**
 
@@ -179,20 +190,24 @@ already dealt with and are repeated below).
 
 ## What the verifier asked for, and what this wake did
 
-The verifier's pass on the last STATE.md (`VERIFY.md` of 2027-01-01_2325) found **24 of 26 claims supported, 2
-provisional, 0 unsupported**, and raised one checkable slip, now corrected.
+The verifier's pass on the last STATE.md marked 3 claims `provisional` and 0 unsupported.
+- **"The four gate-2 reads will pair"** — the verifier's point was fair: the pre-flight compared the CURRENT TREE
+  to the control logs, and no arm-B read had run yet. **That is now discharged for the first of the four**: read
+  212623 was submitted on exactly those files, its own log will print the six checksums, and the comparison will
+  be re-read from the arm's own log when it is paired next wake. The wording above no longer claims the four reads
+  will pair; it claims the files are identical today and names the one read launched on them.
 - **The missing stage-2 repeat** — kept, still `provisional:` by construction: it cannot be upgraded while no
   second stage-2 seed exists anywhere in the label's runs. Written above with the prefix and with its price.
-- **The live seed-42 finetune** — the verifier re-derived it as real and healthy from the queue and the job's own
-  log. It is now read in detail (above) and still running.
-- **Slip corrected:** the last STATE.md said job 211864 was "submitted 23:36"; the queue and `sacct` give
-  **START 2027-01-01T23:30:12**. Every line of this file now uses 23:30.
+- **"Seed 42 is healthy"** — the verifier confirmed every quoted line of the part-way reading. The finetune has
+  now FINISHED and the full health list is re-derived from its own files in the Settled block above, with the
+  artifact `expQ/passes/ft_B_s42_health_211864.txt` the verifier can read line for line.
 
 ## Owned jobs (jobid | arm | state | elapsed | progress | note)
 | job | arm | state | elapsed | progress | note |
 |---|---|---|---|---|---|
-| 211963 | **B-ft, finetune seed 43 — LAUNCHED THIS WAKE** | RUNNING | started 00:59:40 | 437 steps = 28,000 rows = 1 epoch | ≈ 11 GPU-h expected, `--time 14:00:00`, homer-012 |
-| 211864 | **B-ft, finetune seed 42 — LIVE** | RUNNING | started 23:30 | 55 of 437 steps = 13% | ≈ 11 GPU-h expected, healthy, homer-018 |
+| 212623 | **gate 2, deciding read seed 42 — LAUNCHED THIS WAKE** | RUNNING | started 10:59 | 5,000 document questions, one job | ≈ 1.4 GPU-h expected, `--time 2:05:00`, homer-012 |
+| 211963 | **B-ft, finetune seed 43 — LIVE** | RUNNING | started 00:59:40 | 395 of 437 steps = 90% | ≈ 11 GPU-h expected, healthy, homer-012 |
+| 211864 | **B-ft, finetune seed 42 — DONE AND HEALTHY** | COMPLETED 0:0 | 11:16:30 | 437/437 steps = 27,968 rows = epoch 1.0 | verdict `best`, **11.27 GPU-h**, model at `expQ/passes/ft_B_s42/model` |
 | 211774 | B-ft, 20-step finetune smoke, seed 42 | COMPLETED 0:0 | 00:37:42 | 20/20 steps, train_loss 0.4509 | verdict `best`, **0.63 GPU-h**, plumbing only |
 | 211629 | **B, gate 1(ii): no-finetune answer read — a report** | COMPLETED 0:0 | 01:49:17 | 3/3 sets × 1,500 questions, all judged | verdict `best`, **1.82 GPU-h**; documents **+0.0 pt** vs two passes, **+2.9** vs one |
 | 211464 | **B, gate 1(i): page rebuild — DECIDED, releases the finetunes** | COMPLETED 0:0 | 02:09:49 | 360 gold + 100 held-out dense pages, 2 specs, 1 job | verdict `best`, **2.16 GPU-h**; **+2.8 pt** vs two passes, +7.3 vs one |
@@ -226,20 +241,20 @@ None. The project's other live jobs are the expmon daemon (204808, unlabelled) a
 | **G0. feasibility** | **CLOSED, PASSED in both parts** | none |
 | **C. control reads** | **CLOSED** | none |
 | **A. two passes** | **DECIDED: gate 1 and gate 2 both passed**, +2.08 pt pooled | none — a candidate recipe awaiting one stage-2 repeat (not funded here) |
-| **B. four passes (continued)** | **TRAINED; gate 1 complete and it does not stop the arm; BOTH finetunes training** | nothing to launch until a finetune ends; then its two gate-2 reads |
+| **B. four passes (continued)** | **TRAINED; gate 1 complete and it does not stop the arm; seed-42 finetune DONE, seed-43 at 90%; gate-2 read 1 of 4 running** | pair read 212623 when it ends; then the three remaining reads, one per wake |
 | follow-up: same training on NEW pages | **DEFERRED by the owner** ("wait for the new pages"): its own campaign, after arm B | none here; the page set still has to be built |
 
 ## The submission order from here, and why
-The per-wake cap is **1 submission**, so each of the four remaining cells costs one wake. Nothing can be launched
-before a finetune ends — both gate-2 reads of a seed need that seed's trained model. In order:
+The per-wake cap is **1 submission**, so each of the three remaining cells costs one wake. In order:
 
-1. **When job 211864 (seed 42) ends** — expected around 10:30 on 2027-01-02: health-list it (437/437 steps =
-   28,000 rows = 1 epoch, 0 NaN, config check 3 differences / 0 unexpected, last-10 loss beside the control's),
-   then launch **the deciding read of the 5,000 document questions for seed 42** — `scripts/lowrate/eval_rate.sbatch`
-   through a pointer dir under `expQ/passes/`, the command of arm C, `--env MNT=512 --exclude=homer-[005-009]`,
-   ≈ 1.4 GPU-h. Its six eval checksums were verified identical to control 206673's this wake.
-2. **Then, one per wake:** the six house sets for seed 42 (`scripts/longdoc/eval_seq.sbatch`, ≈ 1.8 GPU-h), and the
-   same two reads for seed 43 once 211963 ends (expected around 12:00).
+1. **When job 211963 (seed 43) and job 212623 (the seed-42 deciding read) have both ended** — expected ≈ 12:15 and
+   ≈ 12:25, which is why this wake waits on both at once: health-list the finetune (437/437 steps = 27,968 rows =
+   1 epoch, 0 NaN, config check 3 differences / 0 unexpected, last-10 loss beside arm A's twin 208456), pair read
+   212623 at 0 GPU-h against **206673** (B − D, the law's bar) and **208587** (B − A, the extra-passes question),
+   and spend the wake's single submission on **the deciding read of the 5,000 questions for seed 43**
+   (`scripts/lowrate/eval_rate.sbatch` through `expQ/passes/ft_B_s43/model`, ≈ 1.4 GPU-h).
+2. **Then, one per wake:** the six house sets for seed 42 and for seed 43 (`scripts/longdoc/eval_seq.sbatch`,
+   `--env MNT=512 --env PX=1003520`, ≈ 1.8 GPU-h each), which carry the guards.
 3. **The decision.** Bar unchanged: on the 5,000 questions the pooled difference of the two seeds ≥ **+1.0 pt**
    with **both seeds positive**, and no guard set losing ≥ 1 pt with its CI wholly below 0. Both pairings come free
    from files on disk: **B − D** (the law's written bar) and **B − A** (the extra-passes question).
@@ -249,52 +264,54 @@ before a finetune ends — both gate-2 reads of a seed need that seed's trained 
    The pre-finetune reading in hand (+0.0 pt against two passes) is a hint in that direction and **no more**.
 
 ## Decisions taken by the wake itself this time
-- **The second 11 GPU-hours were committed only after the first finetune's OWN log was read**, not after the
-  smoke's: the full run must print `3 difference(s), 0 unexpected` where the smoke prints 4, and it does
-  (`known_issues.md`, the 4-vs-3 row). The start-model line and the first 55 steps were read too.
-- **`--factor seed=43` was added to the launch.** `expmon launch --dry-run` warned that the new job carried the
-  same factors as 211864 and that the grid would show the two seeds as one cell — the launcher passes the seed
-  positionally and expmon does not record post-script arguments. The flag changes nothing in the submitted
-  `sbatch` line (verified in the dry run, identical before and after) and only separates the two rows. Logged as a
-  +1 of gripe `f56b72d5`.
-- **The gate-2 pairing pre-flight was run now, not at read time**, because it is free (`md5sum` + `git status`, no
-  GPU, no pixi) and because a difference would owe a control re-read that costs GPU-hours the budget has little
-  room for. All twelve checksums are identical; artifact `expQ/passes/gate2_B_pairing_preflight.txt`.
-- **Both finetunes run at once.** `CAMP_MAX_TRAIN=2` allows it, `gpucap land a100 1` reported 10 free nodes and 1
-  of the 8 per-user GPU slots in use, and running them in parallel saves ~11 h of wall clock on the campaign's
-  last training stage.
+- **The deciding read was launched the minute the finetune's OWN log was read**, not on the smoke's evidence: the
+  full run must print `3 difference(s), 0 unexpected` where the smoke prints 4, and it does
+  (`known_issues.md`, the 4-vs-3 row); the start-model line, the step count, the epoch and the gradient norms were
+  read from the job's files before a GPU-hour was committed.
+- **The six eval checksums were re-run this wake rather than trusted from last wake's file.** They are free
+  (`md5sum` + `git status`, no GPU, no pixi) and the tick commits between wakes, so a stale check is a real risk.
+  All seven match; no control re-read is owed.
+- **`--factor seed=42` was added to the launch** for the same reason as last wake's seed-43 finetune: the launcher
+  passes the model path, not the seed, so without the flag the grid would merge the two seeds' reads into one cell.
+  The dry run printed the identical `sbatch` line with and without it. Logged as a +1 of gripe `f56b72d5`.
+- **One wait on two jobs, not two waits.** Both end within ten minutes of each other, and the next wake's single
+  submission needs the finetune while the pairing needs the read — waiting on both at once spends one wake where
+  two would be spent otherwise.
 
 ## Health evidence this wake (numbers, not adjectives)
-- `expQ/passes/ft_passes_211864.out` (4,418 lines at 00:56): `[config_check] 3 difference(s), 0 unexpected -> OK`
-  at line 98 with the three names ALLOWED; `[pisco] loaded trainable state from
-  /beegfs/scratch/user/hdejean/pisco/expQ/passes/B/model` at line 136; step 55 of 437 at 89–91 s/it; losses
-  0.5146 → 0.3515 over steps 10–50; 0 `nan`/`inf` word-boundary hits, 0 traceback, 0 `out of memory`,
-  0 `CUDA error`.
-- The seven finetune code md5s of 211864 equal **both** 208419's and 208456's, line for line (printed above).
-- `expmon launch --dry-run` printed `partition=gpu constraint=- exclude=- time=14:00:00 gres=gpu:1 cpus=8 mem=96G`,
-  submit line `sbatch -p gpu --time 14:00:00 scripts/passes/ft_passes.sbatch B 43`; job 211963 was RUNNING on
-  homer-012 when checked seconds after submit (START 2027-01-02T00:59:40), TIME_LEFT 13:59:46.
-- `expQ/passes/ft_B_s43` did not exist before the launch, so the launcher's overwrite guard was not in play.
-- New file this wake: `expQ/passes/gate2_B_pairing_preflight.txt` (12 checksum comparisons + `git status`).
-- `gpucap land a100 1`: yes, 10 free nodes, per-user GPU cap gpu=8 with 1 in use. Disk 2.4 T free (floor 200 G).
+- `sacct -j 211864`: `COMPLETED 0:0 11:16:30 2027-01-01T23:30:12 → 2027-01-02T10:46:42 homer-018`,
+  `gres/gpu:a100-sxm4-80gb=1` → 11.27 GPU-h.
+- `expQ/passes/ft_B_s42_health_211864.txt` (written this wake): steps 437/437, epoch 1.0, rows 27,968, 43 logged
+  loss points (min 0.3013, max 0.5146, last-10 mean 0.3488), `train_runtime` 4.045e+04 s,
+  `train_samples_per_second` 0.691, `train_loss` 0.3624; config check block quoted in full; 0 nan / inf /
+  traceback / out-of-memory / CUDA error over 4,741 lines; 43 gradient norms 0.0835–0.6328, none zero; the
+  start-model line; the model file listing; the seven code md5s.
+- `expQ/passes/ft_passes_211963.out` (seed 43, live): 395/437 steps at 09:58:33 elapsed,
+  `[config_check] 3 difference(s), 0 unexpected -> OK` at line 94, `loaded trainable state from
+  …/expQ/passes/B/model` at line 137, 0 nan / inf / traceback / out-of-memory.
+- `md5sum` of the seven eval files, this wake: `45f94e82 · b46cb720 · ef3c2b35 · 02bc8748 · 2a1cc007 · 5a8bb256 ·
+  b1b5135d`; `git status --porcelain` on those plus `scripts/longdoc/eval_seq.sbatch` empty.
+- `expmon launch --dry-run` printed `partition=gpu-be constraint=- exclude=homer-[005-009] time=2:05:00 gres=gpu:1
+  cpus=4 mem=16G`; job 212623 was RUNNING on homer-012 eleven seconds after submit, TIME_LEFT 2:04:49.
+- Free GPUs at launch: 60 cluster-wide (the tick's brief). Disk 2.2 T free (floor 200 G).
 
 ## Spend
-- **172.2 GPU-h of 210 finished over 23 runs**; `sacct` counting the running job's elapsed time reads 173.3.
-  **≈ 22 GPU-h are committed in flight** by the two finetunes. **24 cells** launched of the law's ≈ 26.
-- Arm B needs 4 more cells after the two finetunes (2 deciding reads + 2 six-set reads), taking the campaign to
-  **≈ 28 cells**. `CAMP_MAX_CELLS` is advisory, not enforced, and the law's own per-arm list already adds up to
-  more than 26; flagged so the overrun stays visible.
-- Projected total to arm B's gate-2 decision: 172.2 + 22 (the two finetunes) + 6.4 (four reads) ≈ **201 of 210**,
-  leaving ≈ 9 h of margin.
+- **193.2 GPU-h of 210 over 25 runs** (`expmon campaign report`, `sacct`, counting the two jobs in flight for the
+  time they have already run). **24 cells** launched before this wake, **25** now.
+- Still to come: the seed-43 finetune's remaining ≈ 1.1 h, the running read's ≈ 1.4 h, and three gate-2 reads
+  (≈ 1.4 + 1.8 + 1.8 = 5.0 h). Projected total at arm B's decision ≈ **201 of 210**, leaving ≈ 9 h of margin.
+- Arm B needs 3 more cells after the running read, taking the campaign to **≈ 28 cells**. `CAMP_MAX_CELLS` (26) is
+  advisory, not enforced, and the law's own per-arm list already adds up to more than 26; flagged so the overrun
+  stays visible.
 
 ## Deviations this wake, stated plainly
-- **1 submission** (cap 1): job 211963, arm B's seed-43 finetune. No code written or edited
+- **1 submission** (cap 1): job 212623, gate 2's first judged read of arm B. No code written or edited
   (`CAMP_PATCH_LINES=0`); nothing is owed `--after-commit`. No job killed, no owner file created or deleted,
   nothing written under another label's directory, no rule touched, no hook refusal hit.
 - Files written: this file, `NEXT`, `docs/passes_results.md` (the header's "where it stands" paragraph and
-  section 7's "What is still to clear", including its budget paragraph), `display_passes.html`,
-  `expQ/passes/gate2_B_pairing_preflight.txt`, and ledger entries (`expmon note`, `expmon campaign point`).
-  `CAMPAIGN.md` and `known_issues.md` unchanged this wake — no new symptom appeared.
+  section 7's finetune table, read paragraph and budget paragraph), `display_passes.html`,
+  `expQ/passes/ft_B_s42_health_211864.txt`, and ledger entries (`expmon note`, `expmon verdict`,
+  `expmon campaign point`). `CAMPAIGN.md` and `known_issues.md` unchanged this wake — no new symptom appeared.
 
 ## Blockers / needs the owner
 **None.** The campaign runs arm B unattended. The next owner-facing moment is arm B's gate-2 result.
