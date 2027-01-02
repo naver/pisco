@@ -921,6 +921,42 @@ control's, and the `FACTORS` line differs only in the checkpoint name. Compressi
 compared here: 2,141,991 slots over 20,000 pages = **107.10 slots per page** at 8 tokens per slot.
 Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_health_212647.txt`.
 
+### Gate 2's guards for four passes — **seed 42 read, not one of the six other test sets loses** (job 212747, 1.78 GPU-h)
+
+The guards ask the opposite question from the document test: did the longer page pretraining *cost* anything
+anywhere else? Each set is the same set the one-pass control finetune was read on, paired question by question.
+
+| other test set (judge accuracy, pt, higher better) | n (questions) | four passes, seed 42 (%) | one-pass control, seed 42 (%) | difference (pt) | 95% interval (pt) |
+|---|---|---|---|---|---|
+| house documents (`mm_docqa_1500_1m`) | 1,500 | 67.5 | 64.1 | **+3.5** | [+1.3, +5.5] |
+| photographs (`mm_naturalqa_1500`) | 1,500 | 69.1 | 69.1 | −0.1 | [−1.8, +1.7] |
+| held-out documents | 365 | 66.0 | 60.0 | **+6.0** | [+1.4, +10.1] |
+| held-out charts | 500 | 39.2 | 36.6 | +2.6 | [+0.0, +5.4] |
+| single-passage text (MRQA out-of-domain) | 1,500 | 71.7 | 71.2 | +0.5 | [−1.2, +2.1] |
+| HotpotQA at 10 paragraphs | 1,500 | 61.1 | 57.8 | **+3.3** | [+1.5, +5.1] |
+
+The law fails gate 2 only when a set loses **at least 1 point AND** has its interval wholly below 0. The single
+negative reading is photographs at −0.1 point with an interval across 0, so no guard fires at seed 42. Null
+self-pair +0.000 point, 0 won / 0 lost. Files: `expQ/passes/gate2_s42_guards_B_minus_D.txt`,
+`gate2_s42_guards_read_health_212747.txt`, `gate2_s42_guards_null_BvsB.txt`.
+
+Reported, deciding nothing — the same six sets, four passes minus **two** passes at seed 42: −0.7, −0.5, +0.8,
+−0.6, −0.5, −0.5 points, every interval across 0 (`gate2_s42_guards_B_minus_A.txt`). The third and fourth pass
+move nothing on these six sets either way.
+
+**Seed 43's guard read is the last cell of the campaign** (job 212813, launched 2027-01-02 17:00 on homer-016, ≈ 1.8 GPU-h).
+
+### Read health, both deciding reads
+
+5,000 of 5,000 rows judged, `unparseable` 0, 0 `exceeds` and 0 traceback in the logs, `rc=0`; longest answer 1,386
+characters (seed 42) and 1,788 (seed 43) against a 512-token cap, with 0.02% and 0.06% of answers over 1,000
+characters — far under the law's 5% bar. The six eval-code checksums each read printed are identical to its
+control's, and the `FACTORS` line differs only in the checkpoint name. Compression is identical in all six files
+compared here: 2,141,991 slots over 20,000 pages = **107.10 slots per page** at 8 tokens per slot.
+Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_health_212647.txt`. The guard read
+is as clean: six sets `rc=0`, every record judged, `unparseable` 0, 0 `exceeds`, one judge throughout
+(Qwen3-8B, rubric prompt).
+
 ### What this says, and what is still missing
 
 - Against the **one-pass recipe in production**, four passes of page pretraining are worth **+2.9 points** of judge
@@ -931,12 +967,12 @@ Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_he
 - This is written as *"two more passes continued from the two-pass model did not move documents"*, never "four
   passes do not help": the continuation restarts the learning-rate schedule, which is a second difference from
   arm A, and the clean 1 / 2 / 4 ladder was costed at 160 GPU-hours and refused at the owner checkpoint.
-- **Still missing before the gate is closed:** the guards — the six house sets per seed, against the same control
-  finetunes. Job 212747 (seed 42) is running; seed 43's follows. A guard set losing at least 1 point with its
-  confidence interval wholly below 0 fails gate 2 whatever the documents say. The guard that killed the first-shot
-  arm is HotpotQA at 10 paragraphs; for two passes it GAINED (+3.7 / +2.1 points).
-- The compressed model is still **12.1 points** under the uncompressed decoder on these questions (69.6 against
-  81.7), far outside the owner's "good enough" band of 2 points.
+- **Still missing before the gate is closed:** the guards at seed 43 (job 212813). Seed 42's six sets are read and
+  none loses. The guard that killed the first-shot arm is HotpotQA at 10 paragraphs; here it GAINS at seed 42
+  (+3.3 points), as it did for two passes (+3.7 / +2.1).
+- The gap to the **uncompressed decoder** on these 5,000 questions, per seed (never mixed): seed 42 one pass 15.2
+  → two passes 12.6 → four passes 12.2 points; seed 43 one pass 14.8 → two passes 13.3 → four passes 12.1 points.
+  Every ladder is far outside the owner's "good enough" band of 2 points.
 
-**Budget.** `sacct` over the label's 27 runs reads **197.1 of 210 GPU-hours**, counting the read in flight. The two
-guard reads cost ≈ 1.8 each, so the campaign should finish arm B at about **200.7 of 210**.
+**Budget.** `sacct` over the label's 28 finished runs reads **198.9 of 210 GPU-hours**. Seed 43's guard read costs
+≈ 1.8 more, so the campaign should finish arm B at about **200.8 of 210**.

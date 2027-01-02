@@ -1,0 +1,116 @@
+== campaign passes wake 2027-01-02_1655  reasons=condition  tier=full  model=claude-opus-5  patch=0  max_turns=300  claude=2.1.318 (Claude Code)
+== sensors: ts=1798876502 live=- running=0 pending=0 problems=0 problems_other=0 new=0 gpuh24=32.2 idle_h=0.1 min_util=- alert=0 unpushed=0 cron=19 daemon=1 disk_gb=2194 sig=3f0317b9 same=0 behind=0 upstream=0 upfiles=0 upmine=0 upsib=0 uplaw=0 push_rc=0 next=wake-when_job:212747_max_3h
+== brief: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md   settings: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/wake.settings.json   hook log: /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/hook.log
+== wait condition met: job:212747 (ended)   (NEXT was: wake-when job:212747 max 3h)
+== session d9c54507-7094-4675-978f-a38b81a82dfb  model claude-opus-5  tools 27
+I'll start by reading the brief the tick just wrote.
+→ Bash: cat /beegfs/scratch/user/hdejean/pisco/.expmon/campaign/passes/BRIEF.md
+  ↳ # Wake brief — campaign passes — 2027-01-02_1655   (written by the tick; READ THIS instead of running status / check / grid / new / free / df yourself) (+99 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && sed -n '1,200p' CAMPAIGN.md
+  ↳ <persisted-output> (+14 lines)
+→ Bash: grep -n '^## \|^### ' CAMPAIGN.md
+  ↳ 5:## Mission (+13 lines)
+→ Bash: sed -n '36,135p' CAMPAIGN.md
+  ↳ ## Decision gates (+99 lines)
+→ Bash: cat STATE.md
+  ↳ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) (+262 lines)
+→ Bash: wc -l VERIFY.md known_issues.md && sed -n '1,80p' VERIFY.md
+  ↳ 56 VERIFY.md (+58 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && sacct -j 212747 --format=JobID,JobName%24,State,ExitCode,Elapsed,Start,End,NodeList,AllocTRES%60 2>/dev/null | head -20; echo "=== artifacts ==="; ls -t expQ/passes/ | head -40
+  ↳ JobID                         JobName      State ExitCode    Elapsed               Start                 End        NodeList                                                    AllocTRES  (+45 lines)
+→ Bash: ls expQ/passes/*.txt | head -50; echo "=== guard files of arm A ==="; ls -la expQ/passes/ | grep -i guard; echo "=== ft_B_s42 dir ==="; ls -R expQ/passes/ft_B_s42 | head -40
+  ↳ expQ/passes/armA_curve_vs_D.txt (+97 lines)
+→ Bash: ls -la expQ/passes/ft_B_s42/eval/ ; echo "=== health file template (arm A seed42 guards) ==="; cat expQ/passes/gate2_s42_guards_read_health_208589.txt; echo "=== pairing file head ==="; head -40 expQ/passes/gate2_s42_guards_A_minus_D.txt
+  ↳ total 6176 (+60 lines)
+→ Bash: find . -name "*212747*" -newermt "2027-01-02" 2>/dev/null | head; echo "---"; ls -la expQ/passes/ | grep 212747
+  ↳ ./expQ/longdoc/eval_seq_212747.out (+10 lines)
+→ Bash: L=expQ/longdoc/eval_seq_212747.out; wc -l $L; echo "=== rc lines ==="; grep -n "rc=" $L | tail -20; echo "=== exceeds ==="; grep -c -i "exceeds" $L; echo "=== traceback ==="; grep -c -i "traceback" $L; echo "=== unparseable ==="; grep -n -i…
+  ↳ 7980 expQ/longdoc/eval_seq_212747.out (+33 lines)
+→ Bash: echo "=== 212747 head ==="; sed -n '1,14p' expQ/longdoc/eval_seq_212747.out; echo; echo "=== 208589 head (arm A seed42 guards) ==="; sed -n '1,14p' expQ/longdoc/eval_seq_208589.out 2>/dev/null || find . -name "*208589*out" | head
+  ↳ === 212747 head === (+49 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && grep -n "paired_judge\|frontend\|pixi run\|row 94\|guard" known_issues.md | head -30
+  ↳ 36:| `expmon launch` REFUSED "closed as a dead arm by run <a closed smoke>" for a cell with other factors (2026-11-11 04:00, cited smoke 188421 for the L1024 full cell and for a stage-2 cell) | false  (+16 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && grep -n "expmon launch" campaign_passes/ticks/2027-01-02_1455.log | tail -5
+  ↳ 51:→ Bash: expmon launch --dry-run --exp passes --stage B_ft_s42_guards --parent 211864 --factor seed=42 -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 --env MN (+1 lines)
+→ Bash: sed -n '53p' campaign_passes/ticks/2027-01-02_1455.log | cut -c1-2000; echo "=== full cmd from job record ==="; scontrol show job 212747 2>/dev/null | grep -i "command\|workdir" ; echo "=== batch script args (sacct) ==="; sacct -j 212747 --…
+  ↳ → Bash: expmon launch --exp passes --stage B_ft_s42_guards --parent 211864 --factor seed=42 -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 --env MNT=512 --env P (+4 lines)
+→ Bash: sed -n '1,60p' scripts/longdoc/eval_seq.sbatch
+  ↳ #!/bin/bash (+30 lines)
+→ Bash: grep -n "eval_seq: export\|=== eval_seq set [0-9]:" expQ/longdoc/eval_seq_212747.out; echo "=== arm A 208589 ==="; grep -n "eval_seq: export\|=== eval_seq set [0-9]:" expQ/longdoc/eval_seq_208589.out
+  ↳ 3:=== eval_seq set 1: /beegfs/scratch/user/hdejean/pisco/eval_data/mm_docqa_1500_1m  (TOPK= CML= DML= KEEPF= KEEPM= MNT=512) (+16 lines)
+→ Bash: { echo "GUARD READ PAIRING PREFLIGHT — seed 43 (wake 33, 2027-01-02)"; echo "-- md5 of the working tree now:"; md5sum scripts/longdoc/eval_seq.sbatch scripts/longdoc/eval_mnt.sbatch eval_mm_4b.sh scripts/eval_mm_docqa.py scripts/judge_mm_do…
+  ↳ GUARD READ PAIRING PREFLIGHT — seed 43 (wake 33, 2027-01-02) (+25 lines)
+→ Bash: ls expQ/passes/ft_B_s43/model | head; echo "--- existing eval outputs for s43 ---"; ls -la expQ/passes/ft_B_s43/eval/ 2>/dev/null; echo "--- gpucap ---"; gpucap land a100 1 2>&1 | tail -5
+  ↳ chat_template.jinja (+18 lines)
+→ Bash: expmon launch --dry-run --exp passes --stage B_ft_s43_guards --parent 211963 --factor seed=43 -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 --env MNT=512 --env PX=1003520 -- scripts/longdoc/eval_seq.…
+  ↳ would submit: sbatch -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 scripts/longdoc/eval_seq.sbatch /beegfs/scratch/user/hdejean/pisco/expQ/passes/ft_B_s43/mode (+4 lines)
+→ Bash: expmon launch --exp passes --stage B_ft_s43_guards --parent 211963 --factor seed=43 -p gpu-be --exclude=homer-[005-009],homer-[011-014],homer-017,homer-019 --time 2:15:00 --env MNT=512 --env PX=1003520 -- scripts/longdoc/eval_seq.sbatch /be…
+  ↳ env:     MNT=512 PX=1003520   (recorded in the run row) (+5 lines)
+→ Bash: expmon note -j 212813 "GATE 2, GUARD READ 2 OF 2 (the last cell of the campaign): the six house sets on the SEED-43 finetune of the four-pass model (expQ/passes/ft_B_s43/model, job 211963). Launched argument for argument as arm A's seed-43 …
+  ↳ expmon note: 183 words (ledger entries should be <= 80; --did/--saw/--next keeps them skimmable) (+1 lines)
+→ Bash: python3 -I - <<'PY' | tee expQ/passes/gate2_s42_guards_read_health_212747.txt ⏎ import json, os, glob ⏎ d = "expQ/passes/ft_B_s42/eval" ⏎ print("GUARD READ HEALTH — job 212747 (arm B seed 42, six house sets, one job)") ⏎ print("file | recor…
+  ↳ Traceback (most recent call last): (+5 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ rows=json.load(open('expQ/passes/ft_B_s42/eval/mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json')) ⏎ print(type(rows), list(rows)[:8] if isinstance(rows,dict) else len(rows)) ⏎ if isinstance(rows,dict): ⏎…
+  ↳ <class 'dict'> ['summary', 'records'] (+1 lines)
+→ Bash: python3 -I -c " ⏎ import json ⏎ r=json.load(open('expQ/passes/ft_B_s42/eval/mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json')) ⏎ print(list(r['records'][0].keys())) ⏎ print({k:v for k,v in r['summary'].items() if 'judge' in k or 'n' ==…
+  ↳ ['query_id', 'source', 'query', 'answers', 'prediction', 'em', 'f1', 'anls', 'match', 'mems_used', 'n_images', 'decoder_prompt_tokens', 'judge', 'judge_raw'] (+1 lines)
+→ Bash: python3 -I - <<'PY' | tee expQ/passes/gate2_s42_guards_read_health_212747.txt ⏎ import json, os ⏎ d = "expQ/passes/ft_B_s42/eval" ⏎ print("GUARD READ HEALTH — job 212747 (arm B seed 42, six house sets, one job)") ⏎ print("file | records | j…
+  ↳ GUARD READ HEALTH — job 212747 (arm B seed 42, six house sets, one job) (+12 lines)
+→ Bash: for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json mm_docqa_pisco_px1003520_mnt512_heldout_charts_1m.json mm_docqa_pisco…
+  ↳ ######## mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json  (A = ft_B_s42 FIRST, B = ctl ft_D_s42; printed diff = B-arm minus D-control) (+17 lines)
+→ Bash: for f in mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json mm_docqa_pisco_px1003520_mnt512_mm_naturalqa_1500.json mm_docqa_pisco_px1003520_mnt512_heldout_docs_1m.json mm_docqa_pisco_px1003520_mnt512_heldout_charts_1m.json mm_docqa_pisco…
+  ↳ ######## mm_docqa_pisco_px1003520_mnt512_mm_docqa_1500_1m.json  (A = ft_B_s42 FIRST, B = ft_A_s42; printed diff = four passes minus two passes) (+14 lines)
+→ Bash: expmon probe 212747 judge_docs1500=0.6753 judge_photos=0.6907 judge_heldout_docs=0.6603 judge_charts=0.3920 judge_mrqa=0.7167 judge_hotpot10=0.6107 guards_lost=0 diff_docs_BmD_pt=3.5 diff_photos_BmD_pt=-0.1 diff_heldoutdocs_BmD_pt=6.0 diff_…
+  ↳ probe recorded: 212747 (judge_docs1500=0.6753 judge_photos=0.6907 judge_heldout_docs=0.6603 judge_charts=0.3920 judge_mrqa=0.7167 judge_hotpot10=0.6107 guards_lost=0 diff_docs_BmD_pt=3.5 diff_photos_B
+→ Bash: expmon verdict 212747 best "ARM B's SEED-42 GUARDS ARE IN AND NOT ONE OF THE SIX HOUSE SETS LOSES. COMPLETED 0:0 in 01:46:35 on homer-016 = 1.78 GPU-h. Health: 6 of 6 sets rc=0 (log lines 1724, 3446, 3912, 4523, 6261, 7979), every record ju…
+  ↳ verdict recorded: 212747 -> best   (-> /beegfs/scratch/user/hdejean/pisco/.expmon/verdicts.jsonl; also ledgered) (+1 lines)
+→ Bash: grep -n "^## \|^### " docs/passes_results.md | tail -20; echo "--- lines ---"; wc -l docs/passes_results.md
+  ↳ 375:### What gate 1 does and does not establish (+21 lines)
+→ Bash: sed -n '905,942p' docs/passes_results.md
+  ↳ ### Older and new questions side by side (the owner asks for both, 2026-12-28) (+37 lines)
+→ Bash: grep -o "gap_to_uncompressed_pt=[0-9.]*" .expmon/campaign/passes/brief/grid.txt | head; echo "---"; awk '/^20858[78]/ {print substr($0,1,12); for(i=1;i<=NF;i++) if($i ~ /gap_to_uncompressed_pt|known_positive_pt/) print "  "$i}' .expmon/camp…
+  ↳ gap_to_uncompressed_pt=12.6 (+11 lines)
+→ Bash: head -923 docs/passes_results.md > /tmp/pr_head.md && cat >> /tmp/pr_head.md <<'EOF' ⏎ ### Gate 2's guards for four passes — **seed 42 read, not one of the six other test sets loses** (job 212747, 1.78 GPU-h) ⏎  ⏎ The guards ask the opposit…
+  ↳ → two passes 12.6 → four passes 12.2 points; seed 43 one pass 14.8 → two passes 13.3 → four passes 12.1 points. (+5 lines)
+→ Bash: sacct -j 212813 --format=JobID,State,Submit,Start,NodeList -n | head -3; echo "=== campaign report spend ==="; expmon campaign report --exp passes 2>/dev/null | grep -i "gpu\|hour" | head -8
+  ↳ 212813          RUNNING 2027-01-02T16:59:59 2027-01-02T16:59:59       homer-016  (+10 lines)
+→ Bash: sed -i 's/launched 2027-01-02 17:0x, ≈ 1.8 GPU-h/launched 2027-01-02 17:00 on homer-016, ≈ 1.8 GPU-h/; s/reads \*\*199.0 of 210 GPU-hours\*\*/reads **198.9 of 210 GPU-hours**/' docs/passes_results.md && grep -n "homer-016, ≈ 1.8\|198.9 of 2…
+  ↳ 947:**Seed 43's guard read is the last cell of the campaign** (job 212813, launched 2027-01-02 17:00 on homer-016, ≈ 1.8 GPU-h). (+2 lines)
+→ Bash: PATH=$HOME/.pixi/bin:$PATH timeout 300 expmon display --exp passes 2>&1 | tail -4
+  ↳ display -> /beegfs/scratch/user/hdejean/pisco/display_passes.html   (112 rows: 84 results + 28 runs; 0 media files)
+Now I'll rewrite STATE.md wholesale, fixing the three wording items the verifier flagged.
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && cat > STATE.md <<'EOF' ⏎ # STATE — campaign passes   (rewritten WHOLESALE by every LLM wake; never append) ⏎  ⏎ Wake 33 · 2027-01-02 16:55 · model claude-opus-5 · window open until 20…
+  ↳ 283 STATE.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && expmon campaign point 2>&1 | head -20
+  ↳ Usage: expmon campaign point <id> <value> ["what it counts"]   |   expmon campaign point <id> --close "<why>"   (the list: expmon campaign points)
+→ Bash: expmon campaign points 2>&1 | head -20
+  ↳ POINT                              VALUE      SOURCE        UNCHANGED FOR (+2 lines)
+→ Bash: expmon campaign point gate2-four-passes 3/4 "gate-2 READS paired for arm B, of the four the law asks for (two deciding reads on the 5,000 document questions + one guard read of the six house sets per seed): seed 42 deciding +3.04 pt vs one …
+  ↳ point gate2-four-passes = 3/4
+→ Bash: expmon note --long --exp passes --did "WAKE 33: arm B's seed-42 GUARDS are in and NOT ONE of the six house sets loses (212747, 1.78 GPU-h, verdict best); the wake's single submission went to the campaign's LAST cell, the seed-43 guard read …
+  ↳ noted -> /beegfs/scratch/user/hdejean/pisco/EXPERIMENTS.md
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco/campaign_passes && printf 'wake-when job:212813 max 3h\nfull\n' > NEXT && cat NEXT
+  ↳ wake-when job:212813 max 3h (+1 lines)
+→ Bash: cd /beegfs/scratch/user/hdejean/pisco && squeue -j 212813 -h -o "%i %T %M %N" 2>/dev/null; ls -la expQ/passes/gate2_s42_guards_*.txt expQ/passes/gate2_s43_guards_pairing_preflight.txt | awk '{print $5, $9}'
+  ↳ 212813 RUNNING 6:32 homer-016 (+7 lines)
+Wake complete. Everything is recorded; the campaign's last cell is running.
+
+**Done this wake**
+- **Seed-42 guards for four passes of page pretraining are in and nothing loses** (job 212747, 1.78 GPU-hours, verdict `best`). Health: 6 of 6 sets `rc=0`, every record judged, 0 unparseable, 0 `exceeds`, 0 traceback in 7,980 log lines; the six evaluation-code checksums equal the two-pass arm's guard read line for line.
+- Paired per question, four passes minus the one-pass production control, seed 42 (judge accuracy, points, higher is better): house documents **+3.5** [+1.3, +5.5] n 1,500 · photographs **−0.1** [−1.8, +1.7] n 1,500 · held-out documents **+6.0** [+1.4, +10.1] n 365 · charts **+2.6** [+0.0, +5.4] n 500 · single-passage text **+0.5** [−1.2, +2.1] n 1,500 · HotpotQA at 10 paragraphs **+3.3** [+1.5, +5.1] n 1,500. The guard fails only on a loss of at least 1 point **with** its interval wholly below 0 — the one negative is −0.1 point with an interval across 0, so no guard fires. Null self-pair +0.000.
+- Reported only: the same six sets, four passes minus **two** passes, all six between −0.7 and +0.8 points with every interval across 0 — matching the +0.40 point those two extra passes gave on the 5,000 document questions at this seed.
+- **Launched the campaign's last cell** (1 of 1 submission): the seed-43 guard read, job 212813, argument for argument as its twins, after checking the eight checksums on the working tree match and no output file would be overwritten.
+- Fixed the three wording faults the verifier flagged (no test claimed between old and new questions; the gap-to-uncompressed ladder now written per seed — seed 42: 15.2 → 12.6 → 12.2 points, seed 43: 14.8 → 13.3 → 12.1; the page-rebuild versus answers synthesis now stated as a juxtaposition). Deliverable `docs/passes_results.md` and the page `display_passes.html` refreshed.
+
+**Where the question stands**: four passes beat the one-pass recipe in production by **+2.89 points** on documents (pooled, both seeds positive — clears the owner's +1.0 bar), but the third and fourth pass add only **+0.81 points** over two passes, under the bar. Spend 198.9 of 210 GPU-hours, ~200.7 committed.
+
+**Nothing needed from you.**
+→ StructuredOutput: {"next": "wake-when", "wake_when": "job:212813 max 3h", "summary": "Seed-42 guard read (job 212747, 1.78 GPU-h) came back COMPLETED and healthy: 6/6 sets rc=0, every row judged, 0 unparseable, 0 exceeds, md5s equal the two-pass arm's guard …
+  ↳ Structured output provided successfully
+== result: subtype=success cost=5.0475 turns=46 is_error=False denials=0
+== declared: {"next": "wake-when", "wake_when": "job:212813 max 3h", "summary": "Seed-42 guard read (job 212747, 1.78 GPU-h) came back COMPLETED and healthy: 6/6 sets rc=0, every row judged, 0 unparseable, 0 exceeds, md5s equal the two-pass arm's guard read. Paired at 0 GPU-h against the one-pass control: house documents +3.5 pt, photographs -0.1, held-out documents +6.0, charts +2.6, single-passage text +0.5, HotpotQA at 10 paragraphs +3.3 — no guard fires (the rule needs a 1…", "launched": ["212813 — gate 2 guard read 2 of 2: six house sets on the seed-43 finetune of the four-pass model (scripts/longdoc/eval_seq.sbatch, ~1.8 GPU-h)"], "verdicts": [{"jobid": "212747", "verdict": "best", "note": "Arm B seed-42 guards: 6/6 sets rc=0, every row judged, unparseable 0, 0 exceeds, md5s equal 208589's; no guard loses (worst -0.1 pt with interval across 0), house documents +3.5, held-out documents +6.0, HotpotQA at 10 paragraphs +3.3; null self-pair +0.000; 1.78 GPU-h"}], "gripes": []}
+== final:
+{"next":"wake-when","wake_when":"job:212813 max 3h","summary":"Seed-42 guard read (job 212747, 1.78 GPU-h) came back COMPLETED and healthy: 6/6 sets rc=0, every row judged, 0 unparseable, 0 exceeds, md5s equal the two-pass arm's guard read. Paired at 0 GPU-h against the one-pass control: house documents +3.5 pt, photographs -0.1, held-out documents +6.0, charts +2.6, single-passage text +0.5, HotpotQA at 10 paragraphs +3.3 — no guard fires (the rule needs a 1-pt loss AND an interval wholly below 0). Against two passes the same six sets move -0.7 to +0.8 pt, all intervals across 0. Spent the wake's one submission on the campaign's last cell, the seed-43 guard read (job 212813, RUNNING homer-016, ~1.8 GPU-h), after verifying the eight eval-code md5s and that no output would be overwritten. Rewrote the three wording items the verifier flagged (no untested split comparison, per-seed gap-to-uncompressed ladder, juxtaposition language), refreshed docs/passes_results.md with the guard table and rebuilt display_passes.html. Gate 2 stands at +2.89 pt vs one pass (clears the +1.0 bar, both seeds positive) and +0.81 pt vs two passes (under it). Spend 198.9 of 210 GPU-h, ~200.7 committed.","launched":["212813 — gate 2 guard read 2 of 2: six house sets on the seed-43 finetune of the four-pass model (scripts/longdoc/eval_seq.sbatch, ~1.8 GPU-h)"],"verdicts":[{"jobid":"212747","verdict":"best","note":"Arm B seed-42 guards: 6/6 sets rc=0, every row judged, unparseable 0, 0 exceeds, md5s equal 208589's; no guard loses (worst -0.1 pt with interval across 0), house documents +3.5, held-out documents +6.0, HotpotQA at 10 paragraphs +3.3; null self-pair +0.000; 1.78 GPU-h"}],"gripes":[]}
+== rc=0 secs=645
+== verify: 24/26
+== codereview: none
