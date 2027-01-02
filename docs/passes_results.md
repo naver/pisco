@@ -13,7 +13,7 @@ project rule of 2026-12-28 in `CLAUDE.md`): the pooled difference of the two see
 above 0, no other test set losing.** It was ≥ +2.0 pt from 2026-12-24 until then; every table below reports the result
 under +1 pt (which decides) with the +2-pt reading beside it, as the owner asked.
 
-**Where it stands (2027-01-02 15:05) — GATE 2 IS COMPLETE AND PASSED for two passes; for FOUR passes both deciding reads are now in and only the guard reads are left.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. The four-pass arm (sections 7 and 8) trained healthy, cleared the whole of its gate 1 — it rebuilds **+2.8 points** more of a gold page than two passes and +7.3 more than one, while answering **+0.0 pt** more than two passes before any finetune — and both of its finetunes trained healthy (jobs 211864, 211963). Its two deciding reads of the 5,000 document questions are in: pooled over the two seeds, **four passes beat the one-pass production recipe by +2.89 pt** [+2.13, +3.65] and **beat two passes by +0.81 pt** [+0.10, +1.52], both seeds positive on both pairings. So against the owner's +1.0-pt bar the four-pass model passes as a recipe, while the campaign's own question — does a third and a fourth pass add anything to the second? — comes out **under the bar**. What is left of gate 2 is the guards: the six house sets per seed (job 212747 running, seed 43's to follow). The new-pages control (same training length on pages the model has never seen) waits until after arm B. Everything below about two passes stands unchanged.
+**Where it stands (2027-01-02 19:10) — THE CAMPAIGN IS COMPLETE. GATE 2 IS READ AT BOTH SEEDS FOR BOTH ARMS, AND BOTH ARMS PASS IT.** On 2026-12-30 the owner answered the campaign's two open questions: *"run four passes, take your recommendation"* and *"raise the budget to 210, wait for the new pages"*. The four-pass arm (sections 7 and 8) trained healthy, cleared the whole of its gate 1 — it rebuilds **+2.8 points** more of a gold page than two passes and +7.3 more than one, while answering **+0.0 pt** more than two passes before any finetune — both of its finetunes trained healthy (jobs 211864, 211963), and all four of its gate-2 reads are in. Pooled over the two finetune seeds, **four passes beat the one-pass production recipe by +2.89 pt** [+2.13, +3.65] on the 5,000 document questions, both seeds positive, and **not one of the six other test sets loses at either seed** — so arm B passes gate 2 on the owner's +1.0-pt bar, as arm A did at +2.08 pt. The campaign's own follow-up question — does a third and a fourth pass add anything to the **second**? — reads **+0.81 pt** [+0.10, +1.52] pooled, both seeds positive, McNemar p 0.028: a real but small increment that sits inside this project's 1.2-pt noise band and has **no bar of its own in the law** (the +1.0-pt bar is written for the arm against the ONE-pass control). Under the law's "promising, then one repeat" clause that makes it *promising*, not a fail, and no repeat data exists. The new-pages control (same training length on pages the model has never seen) is the owner's next campaign. Everything below about two passes stands unchanged.
 
 **Gate 2 for two passes, at both seeds, on documents and on every guard.** The feasibility gate passed in both its parts; the first trained arm —
 **two passes of page pretraining** — finished training healthy (job 206620, 4,978 of 4,978 optimizer steps = 318,578
@@ -684,38 +684,59 @@ tables with every sub-row), `gate2_pooled_guards_A_minus_D.txt` (the pooled tabl
 
 ---
 
-## 6. The campaign's answer so far, and what it costs to go further
+## 6. The campaign's answer, and what it does not say
 
-**Gate 2 is complete and PASSED for arm A (two passes of page pretraining).** Both of its halves:
+**Gate 2 is complete and PASSED for BOTH arms** — two passes (arm A) and four passes (arm B), each against the
+one-pass recipe in production, each at two finetune seeds:
 
-| Gate 2, the law's two conditions | Bar | Measured | Verdict |
+| Gate 2, the law's three conditions | Bar | Two passes (arm A) | Four passes (arm B) |
 |---|---|---|---|
-| Documents, 5,000 questions, pooled over the two seeds | ≥ +1.0 pt pooled **and** both seeds above 0 | **+2.08 pt** [+1.37, +2.83]; seeds **+2.64** and **+1.52** | **PASS** (also clears the +2.0-pt reading the law carried until 2026-12-28) |
-| Guards, six house sets at each seed | no set loses ≥ 1 pt with its interval wholly below 0 | worst whole-set number **−0.4 pt** [−2.3, +1.5] (photographs, seed 43); pooled photographs **+0.0** | **PASS** |
-| Compression unchanged | 8 tokens per slot | **107.10 slots per page**, identical to the decimal in all four deciding reads | **PASS** |
+| Documents, 5,000 questions, pooled over the two seeds (judge accuracy, pt) | ≥ +1.0 pt pooled **and** both seeds above 0 | **+2.08** [+1.37, +2.83]; seeds +2.64 / +1.52 → **PASS** | **+2.89** [+2.13, +3.65]; seeds +3.04 / +2.74 → **PASS** |
+| Guards, six house sets at each seed (judge accuracy, pt) | no set loses ≥ 1 pt with its interval wholly below 0 | worst whole-set −0.4 [−2.3, +1.5] (photographs, seed 43) → **PASS** | worst whole-set −0.1 [−1.8, +1.7] (photographs, seed 42) → **PASS** |
+| Compression unchanged | 8 tokens per slot | **107.10 slots per page** in every read → **PASS** | **107.10 slots per page** in every read → **PASS** |
+
+Both readings also clear the **+2.0-pt** bar the law carried until 2026-12-28, which the owner asked to see beside
+the +1.0-pt one.
+
+**The ladder, which is the campaign's real answer** (judge accuracy on the 5,000 document questions, pooled over
+the two finetune seeds, paired per question, same compression throughout):
+
+| page pretraining | judge accuracy (%, 10,000 question-seed pairs) | vs one pass (pt) | added by the previous step (pt) | gap to the uncompressed decoder (pt, lower better) |
+|---|---|---|---|---|
+| **one pass** (production today) | 66.66 | — | — | 15.0 |
+| **two passes** | 68.74 | **+2.08** [+1.37, +2.83] | +2.08 | 13.0 |
+| **four passes** (continued from the two-pass model) | 69.55 | **+2.89** [+2.13, +3.65] | **+0.81** [+0.10, +1.52], p 0.028 | 12.1 |
+| uncompressed decoder, same questions | 81.7 | — | — | 0 |
 
 **What this says about the project's question.** Of everything tried on stage 2 so far, this is the first change
 that moves document answers after the finetune: changing the *content* of the stage-2 dataset gave −0.9 / 0.0 pt
 (campaign `firstshot`) and adding detail questions plus value targets gave +2.6 / +0.7 pt against a +3-pt bar
-(campaign `qv`). Showing the **same** dataset a **second** time gives **+2.1 pt pooled with both seeds positive and
-no guard lost**. The amount of page pretraining, not the content of its dataset, is the lever that moved.
+(campaign `qv`). Showing the **same** dataset a **second** time gives **+2.1 pt pooled with both seeds positive
+and no guard lost**. The amount of page pretraining, not the content of its dataset, is the lever that moved.
+Doubling the length again adds **+0.8 pt** — real by the paired test, inside the noise band, and with no bar of
+its own in this law — so the curve flattens: the second pass buys most of what is there to buy.
 
-**What it does not say.** It does not say that more is better without limit: 2 passes is one point on a curve whose
-next point (4 passes) the owner ordered on 2026-12-30: that arm is trained, it has cleared gate 1, and its finetunes
-start now (section 7). It also does not
-separate "more practice on these pages" from "memorising these pages" at the level of answers — the page-rebuild
-read argues against memorisation (+12.7 pt on 100 dense pages no stage 2 ever saw), but the proper control is the
-same number of steps on NEW pages; the owner's words on 2026-12-30 were *"wait for the new pages"*, so that control
-becomes its own campaign after arm B, and the page set it needs still has to be built. And, as stated above, the
-page pretraining itself is run once per side: the result is a candidate recipe awaiting one repeat.
+**What it does not say.**
+- It does not separate *"more practice on these pages"* from *"memorising these pages"* at the level of answers.
+  The page-rebuild read argues against memorisation (+12.7 pt on 100 dense pages no stage 2 ever saw), but the
+  proper control is the same number of steps on NEW pages. The owner's words on 2026-12-30 were *"wait for the new
+  pages"*: that control is its own campaign, and the page set it needs still has to be built.
+- It does not settle a clean 1 / 2 / 4 ladder. Arm B **continues** arm A's trained model, so it restarts the
+  linear learning-rate schedule — a second difference from arm A beside the two extra passes. The fresh four-pass
+  run that would remove it was costed at 160 GPU-hours and refused at the owner checkpoint.
+- It does not make either recipe an adopted default. The page pretraining itself is run **once per side**: the
+  result is a candidate recipe awaiting one repeat (≈ 64 GPU-hours for a second-seed stage-2 run plus ≈ 22 for its
+  two finetunes), which this campaign may not fund.
+- It does not reach "good enough". The owner's bar is within 2 pt of the uncompressed decoder on documents; four
+  passes still sit **12.1 pt** under it.
 
-**Spend so far: 171.6 GPU-hours of the 210 the owner budgeted** (200 until 2026-12-30, raised by him that day),
-over 21 finished cells — 63.8 of them the two-pass training and 64.05 the four-pass continuation, so the two
-trainings alone are three quarters of the campaign.
+**Spend: 200.6 GPU-hours of the 210 the owner budgeted** (200 until 2026-12-30, raised by him that day), over 28
+finished cells — 63.8 of them the two-pass training and 64.05 the four-pass continuation, so the two trainings
+alone are nearly two thirds of the campaign.
 
 ---
 
-## 7. Arm B — four passes: **TRAINED, HEALTHY, gate 1 PASSED in both halves** (gate 2 is section 8) (jobs 208752 + 211464 + 211629, 68.0 GPU-h)
+## 7. Arm B — four passes: **TRAINED, HEALTHY, gate 1 PASSED in both halves** (gate 2 is section 8, and it PASSED) (jobs 208752 + 211464 + 211629, 68.0 GPU-h)
 
 **What the owner decided.** Two answers, both on 2026-12-30, both recorded in `campaign_passes/CAMPAIGN.md`:
 
@@ -871,7 +892,7 @@ for health only, the reported `train_loss` was 0.3624 (seed 42) and 0.3659 (seed
 and 0.3779. The finetune smoke before them (job 211774, 0.63 GPU-hours, 20 of 20 steps) was plumbing and decided
 nothing.
 
-## 8. Gate 2 for arm B — do a third and a fourth pass change the answers? **The two deciding reads are in**
+## 8. Gate 2 for arm B — do a third and a fourth pass change the answers? **COMPLETE: four passes pass the bar against the one-pass recipe (+2.9 pt); against two passes they add +0.8 pt, inside the noise**
 
 Test set: `eval_data/mm_docqa_5000_bal_1m`, 5,000 document questions, 4 pages each, answer cap 512 new tokens,
 judged by the frozen Qwen3-8B rubric judge, paired per question against the control read of the same finetune seed.
@@ -885,7 +906,7 @@ as the control reads 206673 / 206773 and as arm A's reads 208587 / 208588.
 | one pass (control D), seed 42 | 66.48 | — | — | 107.10 | 15.2 |
 | one pass (control D), seed 43 | 66.84 | — | — | 107.10 | 14.8 |
 | two passes (arm A), seed 42 | 69.12 | **+2.64** | — | 107.10 | 12.6 |
-| two passes (arm A), seed 43 | 68.36 | **+1.52** | — | 107.10 | 13.4 |
+| two passes (arm A), seed 43 | 68.36 | **+1.52** | — | 107.10 | 13.3 |
 | **four passes (arm B), seed 42** | **69.52** | **+3.04** [+1.97, +4.11] | **+0.40** [−0.61, +1.41] | 107.10 | 12.2 |
 | **four passes (arm B), seed 43** | **69.58** | **+2.74** [+1.67, +3.81] | **+1.22** [+0.21, +2.23] | 107.10 | 12.1 |
 | uncompressed decoder (no compression, same questions) | 81.7 | — | — | — (raw pages) | 0 |
@@ -912,67 +933,83 @@ control — arm B's own file paired against itself — reads +0.000 pt on every 
 
 File: `expQ/passes/gate2_pooled_B_splits.txt` (per seed: `gate2_s42_B_splits.txt`, `gate2_s43_B_splits.txt`).
 
-### Read health, both reads
-
-5,000 of 5,000 rows judged, `unparseable` 0, 0 `exceeds` and 0 traceback in the logs, `rc=0`; longest answer 1,386
-characters (seed 42) and 1,788 (seed 43) against a 512-token cap, with 0.02% and 0.06% of answers over 1,000
-characters — far under the law's 5% bar. The six eval-code checksums each read printed are identical to its
-control's, and the `FACTORS` line differs only in the checkpoint name. Compression is identical in all six files
-compared here: 2,141,991 slots over 20,000 pages = **107.10 slots per page** at 8 tokens per slot.
-Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_health_212647.txt`.
-
-### Gate 2's guards for four passes — **seed 42 read, not one of the six other test sets loses** (job 212747, 1.78 GPU-h)
+### Gate 2's guards for four passes — **both seeds read, not one of the six other test sets loses** (jobs 212747 + 212813, 1.78 + 1.80 GPU-h)
 
 The guards ask the opposite question from the document test: did the longer page pretraining *cost* anything
-anywhere else? Each set is the same set the one-pass control finetune was read on, paired question by question.
+anywhere else? Each set is the same set the one-pass control finetune was read on, paired question by question,
+one job per seed.
 
-| other test set (judge accuracy, pt, higher better) | n (questions) | four passes, seed 42 (%) | one-pass control, seed 42 (%) | difference (pt) | 95% interval (pt) |
-|---|---|---|---|---|---|
-| house documents (`mm_docqa_1500_1m`) | 1,500 | 67.5 | 64.1 | **+3.5** | [+1.3, +5.5] |
-| photographs (`mm_naturalqa_1500`) | 1,500 | 69.1 | 69.1 | −0.1 | [−1.8, +1.7] |
-| held-out documents | 365 | 66.0 | 60.0 | **+6.0** | [+1.4, +10.1] |
-| held-out charts | 500 | 39.2 | 36.6 | +2.6 | [+0.0, +5.4] |
-| single-passage text (MRQA out-of-domain) | 1,500 | 71.7 | 71.2 | +0.5 | [−1.2, +2.1] |
-| HotpotQA at 10 paragraphs | 1,500 | 61.1 | 57.8 | **+3.3** | [+1.5, +5.1] |
+| other test set (judge accuracy, pt, higher better) | n (questions, per seed) | four passes, seed 42 (%) | one pass, seed 42 (%) | difference, seed 42 (pt) [95% CI] | four passes, seed 43 (%) | one pass, seed 43 (%) | difference, seed 43 (pt) [95% CI] |
+|---|---|---|---|---|---|---|---|
+| house documents (`mm_docqa_1500_1m`) | 1,500 | 67.5 | 64.1 | **+3.5** [+1.3, +5.5] | 68.1 | 64.6 | **+3.5** [+1.5, +5.4] |
+| photographs (`mm_naturalqa_1500`) | 1,500 | 69.1 | 69.1 | −0.1 [−1.8, +1.7] | 68.1 | 68.1 | +0.0 [−1.7, +1.7] |
+| held-out documents | 365 | 66.0 | 60.0 | **+6.0** [+1.4, +10.1] | 67.4 | 60.3 | **+7.1** [+3.0, +11.5] |
+| held-out charts | 500 | 39.2 | 36.6 | +2.6 [+0.0, +5.4] | 40.0 | 36.0 | **+4.0** [+1.2, +6.8] |
+| single-passage text (MRQA out-of-domain) | 1,500 | 71.7 | 71.2 | +0.5 [−1.2, +2.1] | 71.7 | 71.5 | +0.3 [−1.4, +1.9] |
+| HotpotQA at 10 paragraphs | 1,500 | 61.1 | 57.8 | **+3.3** [+1.5, +5.1] | 60.9 | 58.5 | **+2.5** [+0.7, +4.3] |
 
-The law fails gate 2 only when a set loses **at least 1 point AND** has its interval wholly below 0. The single
-negative reading is photographs at −0.1 point with an interval across 0, so no guard fires at seed 42. Null
-self-pair +0.000 point, 0 won / 0 lost. Files: `expQ/passes/gate2_s42_guards_B_minus_D.txt`,
-`gate2_s42_guards_read_health_212747.txt`, `gate2_s42_guards_null_BvsB.txt`.
+The law fails gate 2 only when a set loses **at least 1 point AND** has its interval wholly below 0, and it reads
+the rule **per seed**. Across the twelve readings the only negative is photographs at seed 42, −0.1 point with an
+interval across 0. **No guard fires at either seed, so gate 2 is passed in both of its halves and arm B passes.**
+Null self-pair +0.000 point, 0 won / 0 lost, at both seeds.
 
-Reported, deciding nothing — the same six sets, four passes minus **two** passes at seed 42: −0.7, −0.5, +0.8,
-−0.6, −0.5, −0.5 points, every interval across 0 (`gate2_s42_guards_B_minus_A.txt`). The third and fourth pass
-move nothing on these six sets either way.
+The same six sets pooled over the two seeds (each seed against its own control, 3,000 / 730 / 1,000 question-seed
+pairs) — reported, deciding nothing, since the law reads the guard per seed: house documents **+3.5 pt**
+[+2.0, +4.9], photographs **−0.0 pt** [−1.2, +1.2], held-out documents **+6.6 pt** [+3.4, +9.7], held-out charts
+**+3.3 pt** [+1.5, +5.2], single-passage text **+0.4 pt** [−0.9, +1.6], HotpotQA at 10 paragraphs **+2.9 pt**
+[+1.5, +4.2]. Files: `expQ/passes/gate2_s42_guards_B_minus_D.txt`, `gate2_s43_guards_B_minus_D.txt`,
+`gate2_pooled_guards_B_minus_D.txt`, the two read-health files and the two null self-pairs.
 
-**Seed 43's guard read is the last cell of the campaign** (job 212813, launched 2027-01-02 17:00 on homer-016, ≈ 1.8 GPU-h).
+Reported, deciding nothing — the same six sets, four passes minus **two** passes: at seed 42 −0.7, −0.5, +0.8,
+−0.6, −0.5, −0.5 points and at seed 43 +0.7, +0.4, +4.9, +2.8, −1.3, +0.3 points; every interval crosses 0 except
+held-out documents at seed 43 (+4.9 points [+0.5, +9.3], n 365). The third and fourth pass move nothing on these
+six sets either way, which matches their +0.81 point on the 5,000 document questions
+(`gate2_s42_guards_B_minus_A.txt`, `gate2_s43_guards_B_minus_A.txt`).
 
-### Read health, both deciding reads
+**Two sub-sources inside a guard set read below 0 and are named here for honesty; neither is a guard the law
+names, and each is one slice of a set that gains overall.** Against the one-pass control at seed 43, VizWiz inside
+the photographs set is −3.8 points [−7.2, −0.6] (n 500) while the whole set is +0.0; against **two** passes at
+seed 42, ChartQA inside the held-out charts set is −7.9 points [−14.3, −1.6] (n 63, the smallest slice in any
+table here) while the whole set is −0.6. With twelve whole-set readings and roughly thirty sub-source readings in
+these files, one or two intervals below 0 by chance is expected; neither was predicted in advance and neither is
+tested here.
 
-5,000 of 5,000 rows judged, `unparseable` 0, 0 `exceeds` and 0 traceback in the logs, `rc=0`; longest answer 1,386
-characters (seed 42) and 1,788 (seed 43) against a 512-token cap, with 0.02% and 0.06% of answers over 1,000
-characters — far under the law's 5% bar. The six eval-code checksums each read printed are identical to its
-control's, and the `FACTORS` line differs only in the checkpoint name. Compression is identical in all six files
-compared here: 2,141,991 slots over 20,000 pages = **107.10 slots per page** at 8 tokens per slot.
-Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_health_212647.txt`. The guard read
-is as clean: six sets `rc=0`, every record judged, `unparseable` 0, 0 `exceeds`, one judge throughout
-(Qwen3-8B, rubric prompt).
+### Read health — all four arm-B reads
+
+The two deciding reads: 5,000 of 5,000 rows judged, `unparseable` 0, 0 `exceeds` and 0 traceback in the logs,
+`rc=0`; longest answer 1,386 characters (seed 42) and 1,788 (seed 43) against a 512-token cap, with 0.02% and
+0.06% of answers over 1,000 characters — far under the law's 5% bar. The two guard reads: six sets `rc=0` each,
+every record judged with 0 missing judge values, `unparseable` 0 on all twelve files, 0 `exceeds` and 0 traceback
+in 7,980 log lines each, longest answer 2,652 (seed 42) and 1,615 characters (seed 43) with 0.13% and 0.07% over
+1,200, one judge throughout (Qwen3-8B, rubric prompt). Every read printed the same six eval-code checksums as the
+control read it is paired with, and its `FACTORS` line differs only in the checkpoint name. Compression is
+identical in all six deciding files: 2,141,991 slots over 20,000 pages = **107.10 slots per page** at 8 tokens per
+slot. Evidence: `expQ/passes/gate2_s42_B_read_health_212623.txt`, `gate2_s43_B_read_health_212647.txt`,
+`gate2_s42_guards_read_health_212747.txt`, `gate2_s43_guards_read_health_212813.txt`.
 
 ### What this says, and what is still missing
 
 - Against the **one-pass recipe in production**, four passes of page pretraining are worth **+2.9 points** of judge
-  accuracy on documents, at the same compression. Two passes were worth +2.1 points on the same test.
-- Against **two passes**, the third and fourth pass are worth **+0.8 points** — both seeds positive, but under the
-  +1.0-point bar the owner set, so by this campaign's own rule the extra two passes do **not** pass. Most of what
-  more page pretraining buys is already bought by the second pass.
-- This is written as *"two more passes continued from the two-pass model did not move documents"*, never "four
-  passes do not help": the continuation restarts the learning-rate schedule, which is a second difference from
-  arm A, and the clean 1 / 2 / 4 ladder was costed at 160 GPU-hours and refused at the owner checkpoint.
-- **Still missing before the gate is closed:** the guards at seed 43 (job 212813). Seed 42's six sets are read and
-  none loses. The guard that killed the first-shot arm is HotpotQA at 10 paragraphs; here it GAINS at seed 42
-  (+3.3 points), as it did for two passes (+3.7 / +2.1).
+  accuracy on documents, at the same compression, with no other test set losing at either seed. Two passes were
+  worth +2.1 points on the same test, also with no set losing. **Both arms pass gate 2.**
+- Against **two passes**, the third and fourth pass are worth **+0.8 points** pooled — both seeds positive,
+  McNemar p 0.028, but inside this project's 1.2-point noise band. This comparison has **no pass bar of its own**
+  in the campaign's law: the +1.0-point bar is written for an arm against the one-pass control. Under the law's
+  "promising, then one repeat" clause it is *promising*, and the repeat it would need does not exist — the
+  held-out questions that would have served are now inside the deciding set. **Most of what more page pretraining
+  buys on documents is already bought by the second pass: +2.1 of the +2.9 points.**
+- This is written as *"two more passes continued from the two-pass model added +0.8 point, inside the noise"*,
+  never "four passes do not help": the continuation restarts the learning-rate schedule, which is a second
+  difference from arm A, and the clean 1 / 2 / 4 ladder was costed at 160 GPU-hours and refused at the owner
+  checkpoint.
+- The guard that killed the earlier first-shot arm is HotpotQA at 10 paragraphs; here it **gains** at both seeds
+  for four passes (+3.3 / +2.5 points), as it did for two (+3.7 / +2.1).
 - The gap to the **uncompressed decoder** on these 5,000 questions, per seed (never mixed): seed 42 one pass 15.2
   → two passes 12.6 → four passes 12.2 points; seed 43 one pass 14.8 → two passes 13.3 → four passes 12.1 points.
-  Every ladder is far outside the owner's "good enough" band of 2 points.
+  Every ladder is far outside the owner's "good enough" band of 2 points: more page pretraining narrows the gap
+  by about a fifth and does not close it.
+- **The one replicate still missing** (unchanged by this section): the finetune is replicated at two seeds on each
+  side, the **page pretraining is not** — every arm rests on one stage-2 run. A repeat costs ≈ 64 GPU-hours for the
+  stage-2 run plus ≈ 22 for its two finetunes, and this campaign may not fund it.
 
-**Budget.** `sacct` over the label's 28 finished runs reads **198.9 of 210 GPU-hours**. Seed 43's guard read costs
-≈ 1.8 more, so the campaign should finish arm B at about **200.8 of 210**.
+**Budget.** `sacct` over the label's 28 finished runs reads **200.6 of 210 GPU-hours**. Nothing is left to launch.
